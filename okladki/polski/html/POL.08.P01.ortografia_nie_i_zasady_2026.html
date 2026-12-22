@@ -1295,6 +1295,19 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     ['Dziś poszło mi nie najlepiej.', 1, 'Nowy zapis: nienajlepiej.'],
     ['Kupiłem niebieskiego Forda.', 0, 'Wielką literą piszemy teraz także pojedynczy egzemplarz wyrobu. Dawniej: niebieskiego forda.'],
     ['Napisałbym do niej, gdybym miał adres.', 2, '„By” z osobową formą czasownika zawsze pisaliśmy łącznie.']]};
+  OCE.odpowiedz = {co: 'Odpowiedź', op: ['1 punkt', '0 punktów'], pyt: 'Tekst: „Podpisy pod zdjęciami podawały datę i krótki opis”. Polecenie: Wyjaśnij, dlaczego podpisy pomagały zwiedzającym.', z: [
+    ['Bo były pomocne.', 1, 'Powtarza polecenie innymi słowami. Nie wiadomo, na czym polegała pomoc.'],
+    ['Podpisy pomagały, ponieważ dzięki dacie i opisowi zwiedzający wiedzieli, kiedy zrobiono zdjęcie i co ono przedstawia.', 0, 'Jest odpowiedź, dowód z tekstu i związek między nimi.'],
+    ['Podpisy zawierały datę i krótki opis.', 1, 'To prawda, ale tylko przepisana z tekstu. Brakuje słowa „dlaczego”: co zwiedzający dzięki temu zyskali?'],
+    ['Zwiedzający mogli sprawdzić w podpisie datę, więc rozumieli, z jakich czasów pochodzi zdjęcie.', 0, 'Krótko, bez słowa „ponieważ”, a związek jest jasny. Schemat to pomoc, a nie wymóg.'],
+    ['Podpisy pomagały, bo były duże i kolorowe, więc każdy je zauważył.', 1, 'Tekst nic nie mówi o wielkości ani kolorze. Dopisany szczegół nie jest dowodem.']]};
+  OCE.zacheta = {co: 'Zdanie', op: ['argument', 'puste hasło'], pyt: 'Zaproszenie na warsztaty kaligrafii. Czy to argument, który zachęca właśnie do nich?', z: [
+    ['Na pewno będzie super!', 1, 'Pasuje do każdego wydarzenia na świecie.'],
+    ['Nauczysz się ozdobnie podpisywać kartki świąteczne.', 0, 'Konkretna korzyść, której nie da turniej szachowy ani mecz.'],
+    ['Serdecznie zapraszamy wszystkich chętnych.', 1, 'To uprzejmość, a nie powód, żeby przyjść.'],
+    ['Pracę ze stalówką pokaże ci zawodowa kaligrafka.', 0, 'Rzadka okazja związana z tym wydarzeniem.'],
+    ['Warto przyjść, bo warto rozwijać zainteresowania.', 1, 'Zbyt ogólne. Dopisz, jaką umiejętność i do czego ją wykorzystasz.'],
+    ['Powolne pisanie uspokaja po tygodniu pełnym sprawdzianów.', 0, 'Drugi rodzaj korzyści: samopoczucie. Dobrze łączy się z argumentem o umiejętności.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {

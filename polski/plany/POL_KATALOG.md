@@ -65,12 +65,12 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | D01 | Czytanie ze zrozumieniem tekstu nieliterackiego | ISTNIEJE | `polski/blok_D/audyty/D01_AUDYT.md` | 1 | ? | — |
 | D02 | Fakt, opinia, teza, argument, przykład, wniosek | ISTNIEJE | `polski/blok_D/audyty/D02_AUDYT.md` | 1 | ? | — |
 | D03 | Wnioskowanie i łączenie informacji | ISTNIEJE | `polski/blok_D/audyty/D03_AUDYT.md` | 1 | ? | — |
-| D04 | Odpowiedź pełnym zdaniem i uzasadnienie | ISTNIEJE | `polski/blok_D/audyty/D04_AUDYT.md` | 0 | ? | — |
+| D04 | Odpowiedź pełnym zdaniem i uzasadnienie | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D04.odpowiedz_pelna_i_uzasadnienie.md` (+1) | 17 | PRZEBUDOWANA | — |
 | D05 | Rozprawka — stanowisko, argumentacja, kompozycja | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D05.rozprawka.md` (+1) | 21 | PRZEBUDOWANA | — |
 | D06 | Opowiadanie twórcze | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D06.opowiadanie_tworcze.md` (+1) | 20 | PRZEBUDOWANA | — |
 | D07 | Przemówienie | ISTNIEJE | `polski/blok_D/audyty/D07_AUDYT.md` | 0 | ? | — |
 | D08 | List oficjalny | ISTNIEJE | `polski/blok_D/audyty/D08_AUDYT.md` | 0 | ? | — |
-| D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/audyty/D09_AUDYT.md` | 0 | ? | — |
+| D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D09.krotkie_formy_uzytkowe.md` (+1) | 18 | PRZEBUDOWANA | — |
 | D10 | Streszczenie i przekształcanie tekstu | ISTNIEJE | `polski/blok_D/audyty/D10_AUDYT.md` | 0 | ? | — |
 | D11 | Lektura jako dowód w odpowiedzi | ISTNIEJE | `polski/blok_D/audyty/D11_AUDYT.md` | 0 | ? | — |
 | D12 | Kontrola języka, ortografii i interpunkcji | ISTNIEJE | `polski/blok_D/audyty/D12_AUDYT.md` | 0 | ? | — |

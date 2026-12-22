@@ -274,6 +274,7 @@
   "lancuch-przemian": "klocek",
   "karta-bhp": "klocek",
   "uklad-okresowy": "klocek",
+  "pis-elementy": "klocek",
   "kolo-toczenie": "klocek",
   "kolo-kawalki": "klocek",
   "kolo-figury": "klocek",
@@ -865,6 +866,9 @@
   "uklad-okresowy": {
    "P01": 1
   },
+  "pis-elementy": {
+   "POL.04.D09.krotkie_formy_uzytkowe": 1
+  },
   "kolo-toczenie": {},
   "kolo-kawalki": {},
   "kolo-figury": {},
@@ -873,8 +877,10 @@
    "POL.04.D06.opowiadanie_tworcze": 1
   },
   "pis-ocena": {
+   "POL.04.D04.odpowiedz_pelna_i_uzasadnienie": 1,
    "POL.04.D05.rozprawka": 1,
    "POL.04.D06.opowiadanie_tworcze": 1,
+   "POL.04.D09.krotkie_formy_uzytkowe": 1,
    "POL.08.P01.ortografia_nie_i_zasady_2026": 2
   },
   "pis-warsztat": {
@@ -882,8 +888,10 @@
    "POL.04.D06.opowiadanie_tworcze": 1
   },
   "pol-budowa": {
+   "POL.04.D04.odpowiedz_pelna_i_uzasadnienie": 1,
    "POL.04.D05.rozprawka": 1,
    "POL.04.D06.opowiadanie_tworcze": 1,
+   "POL.04.D09.krotkie_formy_uzytkowe": 1,
    "POL.08.E01.probny_e8_2026_12": 2
   },
   "petla-regulacji": {
@@ -1764,6 +1772,7 @@
   "reaktor-tlenku",
   "trend-tlenkow",
   "uklad-okresowy",
+  "pis-elementy",
   "profil-energii",
   "haworth",
   "elektroliza-wody",

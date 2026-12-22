@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (140)
+## Wszystkie klocki (141)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `petla-regulacji` | petla_regulacji.js | Pętla regulacji z pięciu elementów (bodziec, receptor, ośrodek, efektor, efekt) z krążącym impulsem. | {zestaw: 'temperatura', szer: 560, wys: 340} | — |
 | `ph-indicators-v03` | ph_panel.js | Panel pH — wskaźniki, roztwory, drabinka · v0.05 | (port; opcje z widoku) | N03×1, N04×1 |
 | `pier-kwadrat` | mat_liczby.js | Pierwiastek kwadratowy jako bok kwadratu o danym polu: między jakimi liczbami całkowitymi leży i jak wyłączyć czynnik. | {n: 40} | — |
+| `pis-elementy` | pol_formy.js | Kontrola krótkiej formy: zaznaczasz obecne elementy i sprawdzasz punktację. | {} | — |
 | `pis-model` | pol_wypracowanie.js | Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami. | {t: 'rozprawka'} | — |
 | `pis-ocena` | pol_wypracowanie.js | Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem. | {t: 'rozprawka'} | — |
 | `pis-przecinek` | pol_przecinek.js | Stawianie przecinków dotknięciem i sprawdzenie z regułą. | {t: 'spojniki'} | — |

@@ -7,7 +7,7 @@ wersja: 3.0
 poziom: E8 + rozszerzenie konkursowe
 status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
 wymaga: czytanie ze zrozumieniem, podstawowe pojęcia tekstu
-zalecane: PL.D02, PL.D03, PL.D04
+zalecane: PL.D02, PL.D03, POL-D04
 ---
 
 # D01. Czytanie ze zrozumieniem tekstu nieliterackiego

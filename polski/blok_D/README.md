@@ -17,12 +17,12 @@ status: mapa kanoniczna; D01–D13 v3.0 po drugim audycie wewnętrznym; niezale�
 | 01 | PL.D01 | Czytanie ze zrozumieniem tekstu nieliterackiego | [Otwórz lekcję](lekcje/POL.04.D01.czytanie_ze_zrozumieniem.md) | [Audyt](audyty/D01_AUDYT.md) |
 | 02 | PL.D02 | Fakt, opinia, teza, argument, przykład i wniosek | [Otwórz lekcję](lekcje/POL.04.D02.fakt_opinia_teza_argument_wniosek.md) | [Audyt](audyty/D02_AUDYT.md) |
 | 03 | PL.D03 | Wnioskowanie i łączenie informacji | [Otwórz lekcję](lekcje/POL.04.D03.wnioskowanie_i_laczenie_informacji.md) | [Audyt](audyty/D03_AUDYT.md) |
-| 04 | PL.D04 | Odpowiedź pełnym zdaniem i uzasadnienie | [Otwórz lekcję](lekcje/POL.04.D04.odpowiedz_pelna_i_uzasadnienie.md) | [Audyt](audyty/D04_AUDYT.md) |
+| 04 | POL-D04 | Odpowiedź pełnym zdaniem i uzasadnienie | [Otwórz lekcję](lekcje/POL.04.D04.odpowiedz_pelna_i_uzasadnienie.md) | [Audyt](audyty/D04_AUDYT.md) |
 | 05 | POL-D05 | Rozprawka | [Otwórz lekcję](lekcje/POL.04.D05.rozprawka.md) | [Audyt](audyty/D05_AUDYT.md) |
 | 06 | POL-D06 | Opowiadanie twórcze | [Otwórz lekcję](lekcje/POL.04.D06.opowiadanie_tworcze.md) | [Audyt](audyty/D06_AUDYT.md) |
 | 07 | PL.D07 | Przemówienie | [Otwórz lekcję](lekcje/POL.04.D07.przemowienie.md) | [Audyt](audyty/D07_AUDYT.md) |
 | 08 | PL.D08 | List oficjalny | [Otwórz lekcję](lekcje/POL.04.D08.list_oficjalny.md) | [Audyt](audyty/D08_AUDYT.md) |
-| 09 | PL.D09 | Krótkie formy użytkowe | [Otwórz lekcję](lekcje/POL.04.D09.krotkie_formy_uzytkowe.md) | [Audyt](audyty/D09_AUDYT.md) |
+| 09 | POL-D09 | Krótkie formy użytkowe | [Otwórz lekcję](lekcje/POL.04.D09.krotkie_formy_uzytkowe.md) | [Audyt](audyty/D09_AUDYT.md) |
 | 10 | PL.D10 | Streszczenie i przekształcanie | [Otwórz lekcję](lekcje/POL.04.D10.streszczenie_i_przeksztalcanie.md) | [Audyt](audyty/D10_AUDYT.md) |
 | 11 | PL.D11 | Lektura jako dowód | [Otwórz lekcję](lekcje/POL.04.D11.lektura_jako_dowod.md) | [Audyt](audyty/D11_AUDYT.md) |
 | 12 | PL.D12 | Kontrola języka, ortografii i interpunkcji | [Otwórz lekcję](lekcje/POL.04.D12.kontrola_jezyka_i_zapisu.md) | [Audyt](audyty/D12_AUDYT.md) |

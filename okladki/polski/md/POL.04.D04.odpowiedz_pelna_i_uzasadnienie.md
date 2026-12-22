@@ -1,236 +1,324 @@
 ---
-kod: PL.D04
-przedmiot: język polski
-blok: D
-numer: 4
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: PL.D01–D03
+kod: POL-D04
+tytul: Odpowiedź, która dostaje punkt: „wyjaśnij” i „uzasadnij”
+lead: Wiele punktów przepada, choć uczeń znał odpowiedź. Zabrakło jednego zdania: skąd to wiem i co z tego wynika.
+plakietki: [[basic:E8]] [[understand:ZADANIA OTWARTE]] [[exam:CZĘŚĆ PIERWSZA]]
+zakres: podstawa programowa: czytanie utworów i tekstów, wyszukiwanie informacji, wnioskowanie, argumentowanie, cytat i parafraza; zadania otwarte krótkiej odpowiedzi
+powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), rozprawka (D05), krótkie formy (D09), lektura jako dowód (D11), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: czytanie ze zrozumieniem (D01)
+opis: Rozbiór polecenia, czasowniki operacyjne, wzór odpowiedzi z uzasadnieniem, cytat i parafraza, porównanie dwóch tekstów, granice wnioskowania, ocenianie odpowiedzi, zadania z kluczem
+zrodla: Informator CKE z języka polskiego od 2024/2025, zasady oceniania testu diagnostycznego z grudnia 2024, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D04
 ---
 
-# D04. Odpowiedź pełnym zdaniem i uzasadnienie
+::: minimum | Muszę umieć — 7 punktów
+1. Podkreślić w poleceniu każdy **czasownik** i każdą **liczbę**.
+2. Zacząć odpowiedź od słów z polecenia.
+3. Do „wyjaśnij” i „uzasadnij” dodać **dowód** i napisać, **co z niego wynika**.
+4. Odwołać się do **obu** tekstów, jeśli polecenie o nich mówi.
+5. Odróżnić **cytat** (cudzysłów, dokładne słowa) od **parafrazy**.
+6. Nie dopisywać tego, czego w tekście nie ma.
+7. Podać tytuł, bohatera i zdarzenie, gdy dowodem ma być lektura.
+:::
 
-## 1. Co oznacza dobra odpowiedź?
+## Pojęcia i oznaczenia {#pojecia}
 
-Dobra odpowiedź nie musi być długa. Musi być trafna, kompletna, jednoznaczna i zgodna z poleceniem. Rozbudowane zdanie, które nie odpowiada na pytanie, nie jest lepsze od krótkiej odpowiedzi precyzyjnej.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **stanowisko** | twoja odpowiedź: tak, nie, wybór | *Nie zgadzam się z…* |
+| **dowód** | konkret z tekstu | data, czyn bohatera, cytat |
+| **uzasadnienie** | dowód razem z wyjaśnieniem | *…, co pokazuje, że…* |
+| **cytat** | dokładne słowa w cudzysłowie | „Dobrze widzi się tylko sercem” |
+| **parafraza** | ten sam sens własnymi słowami | *Lis uważa, że ważniejsze są uczucia.* |
+| **ogólnik** | zdanie pasujące do wszystkiego | *Było to ważne.* |
 
-Przed napisaniem odpowiedzi ustal: **co mam podać, ile elementów, na jakiej podstawie i czy mam wyjaśnić związek**.
+## Przypomnienie {#przypomnienie}
 
-## 2. Czasowniki operacyjne
+„Wystawę otwarto w maju” i „Wystawa była piękna”. Które zdanie to fakt, a które opinia?
 
-- **Wskaż** — podaj konkretną informację.
-- **Wymień** — wypisz wszystkie wymagane elementy.
-- **Określ** — nazwij cechę, temat, funkcję lub cel.
-- **Wyjaśnij** — pokaż, jak lub dlaczego coś zachodzi.
-- **Uzasadnij** — podaj rację lub dowód wspierający odpowiedź.
-- **Porównaj** — wskaż podobieństwa i/lub różnice według polecenia.
-- **Oceń** — sformułuj ocenę według kryterium i ją uzasadnij.
-- **Zacytuj** — przytocz dokładne słowa źródła.
-- **Sformułuj wniosek** — wyprowadź uogólnienie z przesłanek.
-- **Wykaż** — przedstaw dowód i wyjaśnij, co potwierdza.
+::: odp | Sprawdź
+Pierwsze to fakt, bo da się go sprawdzić. Drugie to opinia.
+:::
 
-## 3. Model odpowiedzi
+## 1 | Wykład — dlaczego dobra odpowiedź dostaje zero {#wyklad}
 
-Polecenie: „Wyjaśnij, dlaczego podpisy pod fotografiami ułatwiały zwiedzanie wystawy”.
+Uczeń czyta: „Wyjaśnij, dlaczego Skawiński nie zapalił latarni”. Pisze: „Bo czytał”. Wie, o co chodzi. Pamięta paczkę z książkami, „Pana Tadeusza” i łzy. Egzaminator tego nie widzi. Widzi dwa słowa i nie może dopisać reszty za ucznia.
 
-- **Za słabo:** „Bo były pomocne”. Nie wyjaśnia, na czym polegała pomoc.
-- **Niepełnie:** „Podpisy zawierały daty”. Podaje informację, ale nie łączy jej z celem.
-- **Dobrze:** „Podpisy ułatwiały zwiedzanie, ponieważ podawały datę i krótki opis każdej fotografii, dzięki czemu odbiorcy mogli lepiej zrozumieć, co przedstawia zdjęcie”.
+Pisz do kogoś, kto **nie zna pytania i nie siedzi w twojej głowie**. Taka osoba potrzebuje trzech rzeczy:
 
-Schemat: **odpowiedź bezpośrednia + dowód/przesłanka + wyjaśnienie związku**. Nie każda odpowiedź wymaga wszystkich trzech elementów, ale polecenie „wyjaśnij” zwykle wymaga pokazania związku.
+1. **Odpowiedzi:** co twierdzisz. *Skawiński nie zapalił latarni, …*
+2. **Dowodu:** skąd to wiadomo. *…ponieważ zaczytał się w „Panu Tadeuszu”…*
+3. **Związku:** co jedno ma wspólnego z drugim. *…i tak mocno wrócił myślami do ojczyzny, że zapomniał o obowiązkach.*
 
-## 4. Odpowiedź na pytanie złożone
+Całość mieści się w jednym zdaniu. Dobra odpowiedź nie musi być długa. Musi być **kompletna**.
 
-Polecenie: „Wymień dwie korzyści inicjatywy i wyjaśnij, która z nich może mieć największe znaczenie dla młodszych uczniów”.
+::: karta understand | W skrócie — wzór
+**Stanowisko** + ponieważ + **dowód** + **co z niego wynika**. Przy poleceniu „wskaż” albo „podaj” wystarczy pierwszy klocek.
+:::
 
-Zaznacz trzy obowiązki:
-1. korzyść pierwsza;
-2. korzyść druga;
-3. wybór jednej korzyści i wyjaśnienie znaczenia.
+::: karta basic | Czy oceniają tu przecinki?
+W zadaniach z krótką odpowiedzią liczy się treść. Poprawność językowa jest oceniana tylko wtedy, gdy mówi o tym polecenie, na przykład przy zaproszeniu. Pisz jednak czytelnie: błąd, przez który nie wiadomo, o co chodzi, może kosztować punkt.
+:::
 
-Częsty błąd to wykonanie tylko pierwszej części. Po napisaniu odpowiedzi wróć do polecenia i odhacz każdy czasownik.
+## 2 | Rozbierz polecenie {#polecenie}
 
-## 5. Cytat, parafraza i dowód
+| Czasownik | Czego chce |
+|---|---|
+| **wskaż, podaj, wymień** | samej informacji, tyle razy, ile napisano |
+| **zacytuj** | dokładnych słów w cudzysłowie |
+| **określ, nazwij** | jednego słowa lub krótkiego zwrotu: cechy, uczucia, funkcji |
+| **wyjaśnij** | przyczyny, celu albo sensu |
+| **uzasadnij** | stanowiska z dowodem |
+| **porównaj** | podobieństwa lub różnicy z obu stron |
+| **rozstrzygnij** | jasnego „tak” lub „nie”, zwykle z uzasadnieniem |
 
-Cytat zapisuje dokładne słowa tekstu. Parafraza przedstawia sens własnymi słowami. Jeśli podajesz cytat, nie zmieniaj jego brzmienia; jeśli skracasz, nie zmieniaj sensu. Nie wkładaj w cudzysłów własnej parafrazy.
+*Podaj tytuł lektury obowiązkowej i jej bohatera. Wyjaśnij, na czym polegała jego przemiana.*
 
-Przy uzasadnieniu cytat nie powinien zastępować wyjaśnienia. Po cytacie dopowiedz, co on potwierdza.
+Podkreślasz: **podaj tytuł**, **podaj bohatera**, **wyjaśnij przemianę**. Trzy zadania w jednym. Po napisaniu odhacz każde z nich.
 
-## 6. Najczęstsze błędy
+::: karta warning | Małe słowa, duża różnica
+„Na podstawie **drugiego akapitu**”, „**dwa** przykłady”, „**własnymi słowami**”, „odwołaj się do **obu** tekstów”, „lektura **obowiązkowa**”. Pominięte ograniczenie zwykle oznacza utratę punktu, nawet gdy reszta jest mądra.
+:::
 
-- odpowiedź obok pytania;
-- ogólnik zamiast konkretu;
-- brak drugiego elementu;
-- przykład bez wyjaśnienia;
-- powtórzenie pytania bez odpowiedzi;
-- zbyt szeroki wniosek;
-- cytat bez komentarza;
-- odpowiedź sprzeczna z tekstem;
-- dopisanie wiedzy spoza materiału, gdy polecenie wymaga odpowiedzi na jego podstawie.
+## 3 | Zostań egzaminatorem {#egzaminator}
 
-## 7. Ćwiczenia
+@klocek pis-ocena {t="odpowiedz"} | Punkt czy zero?
+@opis Pięć odpowiedzi uczniów na to samo polecenie: wyjaśnij, dlaczego podpisy pod zdjęciami pomagały zwiedzającym. Tekst źródłowy mówi, że podpisy podawały datę i krótki opis. Pod każdą odpowiedzią przyciski 1 punkt i 0 punktów, a po wyborze wyjaśnienie: powtórzone polecenie, przepisany tekst, dopisany szczegół albo pełna odpowiedź. Wniosek: punkt daje dowód połączony z wyjaśnieniem, a nie długość.
 
-### Ćwiczenie 1 — popraw odpowiedź
+## 4 | Złóż odpowiedź z części {#czesci}
 
-Tekst: „Wystawa obejmowała zdjęcia szkoły sprzed kilkudziesięciu lat. Podpisy zawierały daty i krótkie opisy”.
+@klocek pol-budowa {t="uzasadnienie"} | Wyłącz część i zobacz, czego zabraknie
+@opis Odpowiedź na pytanie, czy dwa teksty tak samo przedstawiają czytanie książek, złożona z trzech części: stanowisko, odwołanie do pierwszego tekstu i odwołanie do drugiego. Przyciski włączają i wyłączają części, a pod spodem pojawia się lista braków. W innych zakładkach są argument, ogłoszenie i plan opowiadania. Wniosek: gdy polecenie mówi o obu tekstach, pominięcie jednego kosztuje punkt.
 
-Polecenie: „Wyjaśnij, w jaki sposób podpisy pomagały odbiorcom”.
+**Porównanie** ma swój wzór: *Autor pierwszego tekstu uważa, że…, **natomiast** autor drugiego…*. Oba zdania muszą dotyczyć tej samej sprawy. „Pierwszy lubi góry, a drugi ma psa” to nie jest porównanie.
 
-Odpowiedź ucznia: „Były pod zdjęciami”. Popraw ją, wykorzystując informację z tekstu.
+## 5 | Cytat czy własne słowa? {#cytat}
 
-### Ćwiczenie 2 — liczba elementów
+- **Zacytuj:** przepisz dokładnie, w cudzysłowie. Tylko tyle, ile trzeba.
+- **Wyjaśnij własnymi słowami:** przepisane zdanie nie wystarczy.
+- **Uzasadnij cytatem:** po cytacie dodaj, co on pokazuje.
 
-Polecenie: „Wymień dwie przyczyny zainteresowania uczniów wystawą i wyjaśnij, jak jedna z nich wpływała na odbiór zdjęć”. Zapisz plan odpowiedzi w trzech punktach.
+*Słabo:* Lis jest mądry, bo mówi: „Dobrze widzi się tylko sercem”.
+*Dobrze:* Lis uczy Małego Księcia, że uczucia mówią o drugiej osobie więcej niż wygląd. Świadczą o tym słowa: „Dobrze widzi się tylko sercem”.
 
-### Ćwiczenie 3 — cytat
+Jeśli wycinasz środek cytatu, zaznacz to: **[…]**.
 
-Tekst: „Wprowadzono nowy rozkład dyżurów, ponieważ poprzedni powodował, że przy wejściu często brakowało osoby odpowiedzialnej za pomoc”.
+## 6 | Wykład — granica wnioskowania {#granica}
 
-Polecenie A: Zacytuj przyczynę zmiany.  
-Polecenie B: Wyjaśnij własnymi słowami, dlaczego zmieniono rozkład.
+Tekst: *Organizatorzy przenieśli kiermasz z boiska do sali, ponieważ zapowiadano ulewę. Zmniejszyli też liczbę stoisk, bo część sprzętu się nie zmieściła.*
 
-### Ćwiczenie 4 — porównanie
-
-Tekst 1: „Pierwsza grupa przygotowała plakat”.  
-Tekst 2: „Druga grupa nagrała krótki film”.
-
-Polecenie: „Porównaj sposób prezentacji rezultatów”. Napisz odpowiedź wskazującą różnicę, a nie tylko streszczającą oba zdania.
-
-### Ćwiczenie 5 — poziom konkursowy
-
-> Po zmianie godzin otwarcia biblioteki liczba odwiedzin po lekcjach wzrosła. Nie zebrano jednak danych o liczbie uczniów pozostających w szkole po lekcjach.
-
-Odpowiedz: „Czy tekst dowodzi, że nowy harmonogram zwiększył zainteresowanie biblioteką? Uzasadnij”.
-
-## 8. Klucz odpowiedzi
-
-1. „Podpisy pomagały, ponieważ podawały daty i opisy zdjęć, więc odbiorcy mogli ustalić, kiedy powstały fotografie i co przedstawiają”.
-2. Np. dwie korzyści/cechy oraz wyjaśnienie wpływu jednej z nich. Odpowiedź musi zawierać trzy elementy.
-3A. „poprzedni powodował, że przy wejściu często brakowało osoby odpowiedzialnej za pomoc”. 3B. Zmieniono rozkład, ponieważ w poprzednim układzie nie zawsze była dostępna osoba pomagająca przy wejściu.
-4. „Pierwsza grupa zaprezentowała rezultat w formie plakatu, natomiast druga wykorzystała nagranie filmowe”.
-5. Nie można tego rozstrzygnąć. Liczba odwiedzin wzrosła, ale brak danych o liczbie uczniów pozostających po lekcjach, więc nie wiadomo, czy zmieniła się skłonność do odwiedzania biblioteki.
-
-## 9. Test końcowy
-
-Przygotuj odpowiedzi do trzech poleceń na podstawie dowolnego krótkiego tekstu informacyjnego:
-1. Wskaż jedną informację jawną.
-2. Wyjaśnij jeden wniosek, podając przesłankę.
-3. Zacytuj krótki fragment i napisz, co on potwierdza.
-
-### Samoocena
-Przed oddaniem odpowiedzi sprawdzam czasownik, liczbę wymaganych elementów, dowód i kompletność. Umiem odróżnić cytat od parafrazy i wyjaśnić związek między przykładem a odpowiedzią.
-
-## 10. Dodatkowy warsztat: odpowiedź pod ograniczenie
-
-Polecenie może zawierać ograniczenia, np. „na podstawie akapitu drugiego”, „w jednym zdaniu”, „podaj dwa przykłady”, „bez cytowania” albo „użyj cytatu”. Ograniczenia są częścią zadania. Nawet merytorycznie poprawna odpowiedź może być niepełna, jeśli je ignoruje.
-
-### Ćwiczenie A
-
-Polecenie: „Na podstawie ostatniego akapitu podaj jedną przyczynę odroczenia decyzji. Odpowiedz jednym zdaniem”.
-
-Odpowiedź: „Szkoła nie zdecydowała od razu. W całym tekście można znaleźć wiele powodów, na przykład brak ankiety i koszty”.
-
-Wskaż dwa błędy: odpowiedź ma więcej niż jedno zdanie i odwołuje się do całego tekstu zamiast do wskazanego akapitu. Poprawna odpowiedź musi korzystać wyłącznie z właściwego fragmentu.
-
-### Ćwiczenie B — odpowiedź w dwóch częściach
-
-Polecenie: „Podaj stanowisko autora i przytocz dowód, który je potwierdza”.
-
-Zapisz odpowiedź w formie: „Autor uważa, że … . Świadczy o tym fragment …”. Nie używaj cytatu, jeśli tekst nie zawiera jednoznacznego stanowiska; w takim przypadku wyjaśnij, że autor przedstawia różne stanowiska, ale nie rozstrzyga sporu.
-
-### Ćwiczenie C — skróć bez utraty sensu
-
-Odpowiedź ucznia: „Moim zdaniem można przypuszczać, że być może szkoła postanowiła zebrać większą liczbę opinii, ponieważ prawdopodobnie chciała wiedzieć, co o tym wszystkim myślą różni uczniowie”.
-
-Zwięźlej: „Szkoła chce zebrać więcej opinii, aby poznać zdanie szerszej grupy uczniów”. Zwięzłość jest zaletą, jeśli nie usuwa wymaganego uzasadnienia.
-
-## 11. Pełna praktyka: od polecenia do gotowej odpowiedzi
-
-Przeczytaj:
-
-> W konkursie plastycznym uczestnicy mogli wybrać dowolną technikę. Jury przyznało nagrody za trzy prace, a organizatorzy opublikowali krótkie uzasadnienia decyzji. Nie opublikowano jednak punktacji wszystkich zgłoszeń.
-
-**Polecenia:**
-1. Wskaż, co mogli wybrać uczestnicy.
-2. Wymień dwa działania organizatorów po konkursie.
-3. Wyjaśnij, dlaczego nie można na podstawie tekstu ustalić dokładnej kolejności wszystkich prac.
-4. Zacytuj informację o zakresie opublikowanych danych.
-
-**Klucz:** 1. Dowolną technikę. 2. Jury przyznało nagrody za trzy prace; organizatorzy opublikowali uzasadnienia. 3. Tekst nie podaje punktacji wszystkich zgłoszeń, więc nie można odtworzyć pełnego rankingu. 4. „Nie opublikowano jednak punktacji wszystkich zgłoszeń”.
-
-## 12. Samodzielne ocenianie odpowiedzi
-
-Oceń swoją odpowiedź w czterech krokach: **trafność** (czy odpowiada na pytanie?), **kompletność** (czy uwzględnia wszystkie elementy?), **podstawa** (czy wynika z tekstu?), **forma** (czy spełnia ograniczenia polecenia?). Jeśli któryś krok wypada słabo, popraw tylko ten element, zamiast przepisywać wszystko od początku.
-
-
-
-## 13. Macierz polecenia — jak nie zgubić żadnego wymagania
-
-Zanim odpowiesz, przepisz polecenie na krótką listę obowiązków. Zaznacz:
-- **operację** — co zrobić (wskazać, wyjaśnić, porównać, ocenić);
-- **przedmiot** — czego dotyczy odpowiedź;
-- **liczbę** — ile informacji/przykładów podać;
-- **źródło** — z którego tekstu, akapitu, lektury lub tabeli skorzystać;
-- **formę** — cytat, własne słowa, jedno zdanie, tabela, określona liczba argumentów;
-- **uzasadnienie** — czy trzeba podać dowód i wyjaśnić jego związek z odpowiedzią.
-
-### Przykład rozbioru polecenia
-
-„Na podstawie drugiego akapitu podaj dwie przyczyny odroczenia decyzji i wyjaśnij, która z nich miała większe znaczenie”.
-
-Lista kontrolna: (1) korzystam wyłącznie z drugiego akapitu; (2) podaję dwie przyczyny; (3) wybieram jedną z nich; (4) wyjaśniam jej znaczenie; (5) nie zastępuję wyjaśnienia samym powtórzeniem przyczyny.
-
-## 14. Minimalna, pełna i nadmierna odpowiedź
-
-**Polecenie:** „Wyjaśnij, dlaczego organizatorzy przełożyli wydarzenie”. Tekst informuje, że prognozowano silne opady, a część atrakcji miała odbywać się na zewnątrz.
-
-- **Minimalna, ale niepełna:** „Z powodu pogody”. Nie wskazuje, dlaczego pogoda miała znaczenie.
-- **Pełna:** „Organizatorzy przełożyli wydarzenie, ponieważ prognozowano silne opady, które mogły utrudnić przeprowadzenie atrakcji zaplanowanych na zewnątrz”.
-- **Nadmierna i ryzykowna:** „Organizatorzy przełożyli wydarzenie, bo na pewno doszłoby do wypadków i wszyscy uczestnicy by zmokli”. Tekst nie potwierdza takich pewników.
-
-Pełna odpowiedź nie jest odpowiedzią najdłuższą. Jest odpowiedzią, w której każdy element wykonuje potrzebną pracę.
-
-## 15. Jak ocenić odpowiedź otwartą — treningowa lista kontrolna
-
-Każdy punkt oceniaj jako spełniony / częściowo spełniony / niespełniony:
-1. Odpowiedź jest bezpośrednia i dotyczy pytania.
-2. Wykorzystuje właściwy materiał źródłowy.
-3. Zawiera wymaganą liczbę elementów.
-4. Podaje dowód, gdy jest wymagany.
-5. Wyjaśnia związek między dowodem a wnioskiem.
-6. Nie dopisuje niepotwierdzonych faktów.
-7. Spełnia ograniczenia formy i długości.
-8. Jest zrozumiała językowo.
-
-To narzędzie samokontroli, a nie oficjalna rubryka CKE. W rzeczywistym zadaniu należy stosować kryteria wskazane w aktualnym informatorze i arkuszu.
-
-## 16. Zadanie wieloetapowe z kluczem
-
-Tekst:
-
-> Szkoła planowała zorganizować kiermasz na boisku. Według prognozy w dniu wydarzenia miały wystąpić intensywne opady. Organizatorzy przenieśli kiermasz do sali gimnastycznej, ale ograniczyli liczbę stoisk, ponieważ część wyposażenia nie mieściła się w nowym miejscu. Informację o zmianie opublikowano na stronie szkoły.
-
-**A. Wskaż przyczynę przeniesienia kiermaszu.**  
-**B. Podaj skutek zmiany miejsca.**  
-**C. Wyjaśnij, dlaczego nie wszystkie stoiska mogły zostać ustawione.**  
-**D. Zacytuj informację o sposobie powiadomienia uczestników.**  
-**E. Sformułuj wniosek, którego tekst nie uzasadnia.**
-
-**Klucz:** A. Prognozowane intensywne opady. B. Kiermasz przeniesiono do sali gimnastycznej. C. Część wyposażenia nie mieściła się w nowym miejscu. D. „Informację o zmianie opublikowano na stronie szkoły”. E. Np. „Wszyscy uczestnicy na pewno przeczytali komunikat” — tekst podaje publikację, ale nie potwierdza, że każdy się z nią zapoznał.
-
-## 17. Kontrola po drugim cyklu
-
-- [x] Dodano macierz rozbioru polecenia uwzględniającą operację, liczbę, źródło i formę.
-- [x] Pokazano różnicę między odpowiedzią niepełną, pełną i nadinterpretacją.
-- [x] Dodano treningową listę kryteriów bez podszywania się pod oficjalną punktację.
-- [x] Dodano zadanie wieloetapowe z jednoznacznym kluczem i pytaniem o granice wnioskowania.
-- [ ] Pozostaje niezależna recenzja polonistyczna i walidacja względem aktualnych wymagań egzaminacyjnych.
-
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
-
-**Doprecyzowanie kontrolne:** Pełna odpowiedź zawiera wszystkie elementy wymagane poleceniem oraz uzasadnienie, jeśli jest wymagane; długość sama w sobie nie gwarantuje kompletności.
-
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+Wyobraź sobie, że jesteś w sądzie. Wolno ci powiedzieć tylko to, na co masz dowód.
+
+| Zdanie | Czy tekst to potwierdza? |
+|---|---|
+| Powodem przeniesienia była pogoda. | tak, wprost |
+| W sali było mniej miejsca niż na boisku. | tak, to wniosek: sprzęt się nie zmieścił |
+| Kiermasz się nie udał. | nie, tekst o tym milczy |
+| Uczniowie byli rozczarowani. | nie, to domysł |
+
+Drugie zdanie jest najcenniejsze. Autor nie napisał go wprost, ale **można je udowodnić**. Właśnie o takie wnioski pytają zadania.
+
+::: karta understand | W skrócie — pytanie kontrolne
+Pokaż palcem miejsce w tekście, z którego to wiesz. Nie umiesz? To domysł.
+:::
+
+## 7 | Gdy dowodem jest lektura {#lektura}
+
+Częste polecenie: *Podaj tytuł lektury obowiązkowej i wyjaśnij, co łączy obrazek z losem bohatera.*
+
+Potrzebne są **tytuł** i **konkret**: kto, co zrobił, w jakiej sytuacji.
+
+*Obrazek: latarnia morska.* Odpowiedź: *„Latarnik” Henryka Sienkiewicza. Skawiński, stary tułacz, znalazł w latarni spokojną pracę, ale stracił ją, gdy zaczytany w „Panu Tadeuszu” nie zapalił światła.*
+
+::: karta warning | Błąd rzeczowy zabiera wszystko
+Jeśli pomylisz bohatera albo zdarzenie, odpowiedź o lekturze jest warta 0 punktów. Pisz mniej, ale to, czego jesteś pewien.
+:::
+
+## 8 | Klinika błędów {#klinika}
+
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| Bo tak. / Bo był smutny. | Profesor był smutny, ponieważ nikt go nie odwiedził. | Wiadomo kto i dlaczego. |
+| Tak, zgadzam się. | Tak, ponieważ… (dowód) | Stanowisko bez uzasadnienia. |
+| przepisane pół akapitu | jedno zdanie własnymi słowami | Egzaminator nie szuka odpowiedzi za ciebie. |
+| jeden przykład zamiast dwóch | dwa, ponumerowane | Liczba jest częścią polecenia. |
+| cytat bez komentarza | cytat i „to pokazuje, że…” | Cytat sam niczego nie wyjaśnia. |
+| „Na pewno wszyscy byli źli.” | „Tekst nie podaje, co czuli.” | Brak dowodu. |
+| „W tej lekturze bohater pomógł.” | tytuł, imię, zdarzenie | Ogólnik pasuje do wielu książek. |
+:::
+
+::: mity
+Im dłużej, tym lepiej. || Każde dodatkowe zdanie to okazja do błędu. Liczy się kompletność.
+Trzeba użyć słowa „ponieważ”. || Nie trzeba. Związek musi być jasny.
+Jeśli nie wiem, zostawiam puste. || Za złą odpowiedź nie ma punktów ujemnych. Zawsze napisz to, co potrafisz uzasadnić.
+:::
+
+## 9 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Odpowiedź otwarta
+  - polecenie
+    - czasowniki
+    - liczby i ograniczenia
+  - odpowiedź
+    - stanowisko
+    - dowód z tekstu lub lektury
+    - co z tego wynika
+  - rodzaje dowodu
+    - parafraza
+    - cytat z komentarzem
+    - zdarzenie z lektury
+  - kontrola
+    - każdy czasownik odhaczony
+    - żadnych domysłów
+:::
+
+## 10 | Zadania {#zadania}
+
+*Tekst do zadań 1–4:* **Szkolny ogród założyli uczniowie klasy szóstej. Początkowo opiekowało się nim trzydzieści osób, ale po wakacjach zostało ich dziewięć. „Myśleliśmy, że rośliny rosną same” – przyznaje Maja. Wiosną grupa podzieliła dyżury i każdy odpowiadał za jedną grządkę. Od tego czasu nikt nie zrezygnował.**
+
+::: karta exam | Zadanie 1 (0–1)
+Wyjaśnij, co Maja chciała powiedzieć słowami: „Myśleliśmy, że rośliny rosną same”.
+:::
+::: odp | Rozwiązanie
+Uczniowie nie zdawali sobie sprawy, że ogród wymaga stałej pracy. **1 pkt** za sens: zaskoczenie ilością pracy. Zdanie „Myśleli, że rośliny rosną same” to powtórzenie cytatu: 0 pkt.
+:::
+
+::: karta exam | Zadanie 2 (0–1)
+Czy podział na grządki pomógł grupie? Uzasadnij, odwołując się do tekstu.
+:::
+::: odp | Rozwiązanie
+Tak, ponieważ od kiedy każdy odpowiadał za własną grządkę, nikt nie zrezygnował, a wcześniej odeszło ponad dwadzieścia osób. **1 pkt** za stanowisko razem z dowodem.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Podaj dwie informacje, których tekst **nie** zawiera, choć czytelnik mógłby się ich domyślać.
+:::
+::: odp | Przykładowe rozwiązanie
+Na przykład: dlaczego konkretne osoby odeszły; co rosło w ogrodzie; czy plony były udane. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 4 (0–1)
+Zacytuj zdanie, które świadczy o trwałym sukcesie zmian.
+:::
+::: odp | Rozwiązanie
+„Od tego czasu nikt nie zrezygnował”. **1 pkt** za dokładny zapis.
+:::
+
+::: karta exam | Zadanie 5 (0–2)
+Obrazek przedstawia klucze i worek pieniędzy. Podaj tytuł lektury obowiązkowej, z którą go połączysz, i wyjaśnij związek z losem bohatera.
+:::
+::: odp | Przykładowe rozwiązanie
+„Opowieść wigilijna” Charlesa Dickensa. Ebenezer Scrooge gromadził pieniądze i zamykał się przed ludźmi, a po wizycie duchów zaczął dzielić się majątkiem z innymi.
+**1 pkt** za tytuł, **1 pkt** za konkretny związek. Sam tytuł: 1 pkt.
+:::
+
+## 11 | Poziom konkursowy {#konkurs}
+
+::: adv | Następstwo to nie przyczyna | konkurs
+„Po zmianie godzin otwarcia biblioteki wzrosła liczba odwiedzin”. Czy to dowód, że zmiana pomogła? Jeszcze nie. W tym samym czasie mogły się zacząć na przykład przygotowania do konkursu. Ostrożna odpowiedź brzmi: *Tekst pokazuje, że wzrost nastąpił po zmianie, ale nie dowodzi, że był jej skutkiem.*
+
+**Pułapka:** słowa „po” i „przez” znaczą co innego.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Tekst A: „Telefon zabiera nam ciszę, a bez ciszy nie ma myślenia”. Tekst B: „Dzięki telefonowi rozmawiam codziennie z babcią, która mieszka tysiąc kilometrów stąd”. Wskaż jedną wspólną cechę obu wypowiedzi, jedną różnicę i wyjaśnij, czy autorzy naprawdę się spierają.
+
+**Przykładowe rozwiązanie.** Wspólne: obie mówią o wpływie telefonu na życie. Różnica: autor A wskazuje stratę (cisza), a B zysk (kontakt z bliskimi). Nie muszą się spierać, bo mówią o różnych sprawach: A o skupieniu, B o relacjach. Można zgodzić się z oboma.
+
+**Punktacja:** 1 pkt podobieństwo, 1 pkt różnica, 2 pkt wyjaśnienie. **Pułapka:** uznanie, że różne zdania zawsze są sprzeczne.
+:::
+
+## 12 | Test {#test}
+
+::: test
+? Polecenie: „Uzasadnij, że bohater jest odważny”. Która odpowiedź jest pełna?
++ Rudy jest odważny, bo mimo tortur nie wydał przyjaciół.
+- Rudy jest odważny, bo ma w sobie odwagę.
+- Rudy z „Kamieni na szaniec”.
+- Bohater zawsze zachowywał się odważnie.
+! Jest cecha i konkretne zachowanie, które ją pokazuje.
+? „Odwołaj się do obu tekstów”. Co jest konieczne?
++ konkret z pierwszego i z drugiego tekstu
+- cytat z jednego tekstu
+- własna opinia o temacie
+- streszczenie obu tekstów
+! Brak jednego tekstu to niepełna odpowiedź.
+? Polecenie brzmi „zacytuj”. Poprawna odpowiedź to
++ dokładne słowa tekstu w cudzysłowie
+- sens zdania własnymi słowami
+- streszczenie akapitu
+- tytuł i autor
+! Parafraza nie jest cytatem.
+? „Zapisało się 40 osób, przyszło 25”. Który wniosek jest uprawniony?
++ Część zapisanych nie przyszła.
+- Wydarzenie było nudne.
+- Piętnaście osób zachorowało.
+- Organizatorzy popełnili błąd.
+! Pozostałe zdania podają przyczynę, której tekst nie zna.
+? Co zrobić z cytatem użytym w uzasadnieniu?
++ dopisać, co z niego wynika
+- przepisać go dwa razy
+- zostawić bez komentarza
+- usunąć cudzysłów
+! Cytat jest dowodem, a dowód trzeba objaśnić.
+:::
+
+## 13 | Słownik {#slownik}
+
+::: slownik
+Stanowisko :: jasna odpowiedź na pytanie lub ocena twierdzenia
+Dowód :: konkret z tekstu lub lektury, który potwierdza stanowisko
+Uzasadnienie :: dowód wraz z wyjaśnieniem związku ze stanowiskiem
+Cytat :: dokładne przytoczenie czyichś słów w cudzysłowie
+Parafraza :: przekazanie tego samego sensu własnymi słowami
+Wniosek :: myśl, której autor nie napisał wprost, ale którą da się udowodnić
+Ogólnik :: zdanie tak ogólne, że pasuje do wielu sytuacji
+Domysł :: przypuszczenie bez potwierdzenia w tekście
+:::
+
+## 14 | Fiszki {#fiszki}
+
+::: fiszki
+Pierwszy krok przy poleceniu | podkreśl czasowniki i liczby | basic:podstawa
+Wzór uzasadnienia | stanowisko, dowód, co z niego wynika | basic:podstawa
+„Zacytuj” | dokładne słowa w cudzysłowie | exam:egzamin
+„Własnymi słowami” | parafraza, bez przepisywania | exam:egzamin
+„Odwołaj się do obu tekstów” | konkret z każdego | exam:egzamin
+Wniosek a domysł | wniosek da się pokazać w tekście | understand:rozumienie
+Lektura jako dowód | tytuł, bohater, zdarzenie | exam:egzamin
+Błąd rzeczowy w odpowiedzi o lekturze | 0 punktów | exam:pułapka
+Pominięty fragment cytatu | […] | basic:podstawa
+„Po” a „przez” | następstwo to nie przyczyna | extra:konkurs
+Punkty ujemne | nie ma ich, nie zostawiaj pustych pól | exam:egzamin
+:::
+
+## 15 | Mosty i ciekawostki {#ciekawostki}
+
+**Biologia:** wniosek z doświadczenia też musi wynikać z obserwacji, a nie z wiedzy, którą masz skądinąd. **Matematyka:** „uzasadnij” oznacza ciąg kroków, z których każdy ma powód (MAT-R03). **Historia:** analiza źródła zaczyna się od pytania, czego ono **nie** mówi.
+
+::: karta extra | Detektyw i dowody
+Sherlock Holmes, bohater Arthura Conana Doyle’a, wyciąga wnioski z drobiazgów: błota na butach czy śladu na rękawie. Zawsze potrafi pokazać, z czego je wyciągnął. To różni wniosek od zgadywania.
+:::
+
+::: karta extra | Cudzysłów po polsku
+W polskim druku pierwszy znak cudzysłowu stoi na dole, a drugi u góry: „tak”. W angielskim oba są u góry. W cytacie w środku cytatu używa się znaków «takich».
+:::
+
+::: karta extra | Klątwa wiedzy
+Psychologowie nazywają tak zjawisko, w którym ktoś, kto coś wie, nie umie sobie wyobrazić, że inni tego nie wiedzą. To dlatego „Bo czytał” wydaje się autorowi pełną odpowiedzią.
+:::
+
+## 16 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025” (oke.krakow.pl, część dokumentu, 2026-12-22): zadania krótkiej odpowiedzi, kiedy ocenia się poprawność.
+- CKE, zasady oceniania testu diagnostycznego OPOP-800-2412 z 2.12.2024 (oke.poznan.pl, pobrano 2026-12-22): punktacja odpowiedzi o lekturze, błąd rzeczowy.
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0. Przeniesione: czasowniki polecenia, trzy poziomy odpowiedzi (podpisy pod zdjęciami), cytat i parafraza, ograniczenia polecenia, tekst o kiermaszu, przykład z biblioteką (następstwo a przyczyna). Dodane: wykłady, lektura jako dowód, zadania z punktacją, test, fiszki, słownik.
+- Zestaw `odpowiedz` w klocku `pis-ocena`.
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D04.odpowiedz_pelna_i_uzasadnienie_v3.0.md`.

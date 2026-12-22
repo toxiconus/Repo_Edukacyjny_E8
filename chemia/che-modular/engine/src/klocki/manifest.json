@@ -95,7 +95,8 @@
     "mat_praktyka.js": "matematyka: liczby w praktyce — os-skok, os-zaokr, dzial-klik, rzym-buduj",
     "mat_zliczanie.js": "matematyka: zliczanie — zl-drzewo, zl-kod, zl-pary",
     "pol_wypracowanie.js": "polski: wypracowanie — pis-model (wzorcowa praca z komentarzami), pis-ocena, pis-warsztat (licznik wyrazów); t = rozprawka | opowiadanie",
-    "pol_przecinek.js": "polski: interpunkcja — pis-przecinek (stawianie przecinków dotknięciem); t = spojniki | ktory | imieslow | pulapki | tekst"
+    "pol_przecinek.js": "polski: interpunkcja — pis-przecinek (stawianie przecinków dotknięciem); t = spojniki | ktory | imieslow | pulapki | tekst",
+    "pol_formy.js": "polski: krótkie formy — pis-elementy (zaznacz elementy zaproszenia, punktacja CKE)"
   },
   "lekcje": {
     "P01": [
@@ -886,6 +887,21 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "pol_wypracowanie.js"
+    ],
+    "POL-D04": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_pisanie.js",
+      "pol_wypracowanie.js"
+    ],
+    "POL-D09": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_pisanie.js",
+      "pol_wypracowanie.js",
+      "pol_formy.js"
     ]
   },
   "css": [

@@ -1,205 +1,350 @@
 ---
-kod: PL.D09
-przedmiot: język polski
-blok: D
-numer: 9
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
+kod: POL-D09
+tytul: Zaproszenie i ogłoszenie: 3 punkty z listy
+lead: To najbardziej przewidywalne zadanie w całym arkuszu. Pięć elementów, dwa argumenty i mało błędów. Naucz się listy, a punkty zostaną z tobą.
+plakietki: [[basic:E8]] [[understand:KRÓTKIE FORMY]] [[exam:3 PUNKTY]]
+zakres: podstawa programowa: tworzenie wypowiedzi, formy użytkowe (zaproszenie, ogłoszenie), dostosowanie do odbiorcy; podziękowanie i życzenia jako uzupełnienie
+powiazania: odpowiedź z uzasadnieniem (D04), przemówienie (D07), list oficjalny (D08), przecinek (P03), ortografia (P01), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: różnica między faktem a opinią (D02)
+opis: Punktacja zaproszenia i ogłoszenia według CKE, pięć elementów, dobre argumenty, gotowe wzory, zapis dat i zwrotów, podziękowanie i życzenia, ćwiczenie z oceną elementów
+zrodla: Informator CKE z języka polskiego od 2024/2025, zasady oceniania testu diagnostycznego z grudnia 2024, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D09
 ---
 
-# D09. Krótkie formy użytkowe: ogłoszenie, zaproszenie, podziękowanie i życzenia
+::: minimum | Muszę umieć — 7 punktów
+1. Pięć elementów: **kto** zaprasza, **kogo**, **na co**, **kiedy**, **gdzie**.
+2. Dwa **argumenty**, jeśli polecenie o nie prosi. Zwykle prosi.
+3. Argument dotyczy **tego** wydarzenia, a nie każdego.
+4. Dokładny termin: **data i godzina**.
+5. Tytuł formy i podpis.
+6. Najwyżej **2 błędy** w całym tekście: językowe, ortograficzne i interpunkcyjne razem.
+7. Jeden sposób zwracania się do odbiorcy: „Ty” albo „Państwo”, do końca.
+:::
 
-## 1. Zasada ogólna
+## Pojęcia i oznaczenia {#pojecia}
 
-Krótka forma użytkowa ma praktyczny cel: przekazać potrzebne informacje, zaprosić, podziękować lub złożyć życzenia. Każda forma ma inne elementy obowiązkowe. Zanim napiszesz, zaznacz w poleceniu wszystkie informacje, które muszą się znaleźć w tekście.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **nadawca** | ten, kto pisze i zaprasza | Samorząd Uczniowski |
+| **adresat** | ten, do kogo piszesz | uczniowie klas ósmych |
+| **zaproszenie** | prośba o przyjście, skierowana do kogoś | *zaprasza Klasę 8a* |
+| **ogłoszenie** | informacja dla wielu osób | *uwaga, zbiórka książek* |
+| **argument zachęcający** | konkretna korzyść z przyjścia | *zrobisz własną świecę* |
+| **forma użytkowa** | tekst, który ma załatwić sprawę | list, podanie, ogłoszenie |
 
-## 2. Ogłoszenie
+## Przypomnienie {#przypomnienie}
 
-Ogłoszenie informuje o wydarzeniu, zmianie, poszukiwaniu przedmiotu lub innej sprawie ważnej dla odbiorców. Zwykle powinno jasno podawać:
-- co się wydarzy lub czego dotyczy komunikat;
-- kiedy i gdzie;
-- kto organizuje albo z kim należy się skontaktować, jeśli to potrzebne;
-- co odbiorca ma zrobić;
-- dodatkowe warunki, jeśli są istotne.
+Które zdanie zawiera konkret: „Będzie ciekawie” czy „Zobaczysz przez teleskop pierścienie Saturna”?
 
-Ogłoszenie nie musi zawierać rozbudowanych argumentów. Najważniejsza jest czytelność i kompletność.
+::: odp | Sprawdź
+Drugie. Pierwsze jest ogólnikiem, który pasuje do wszystkiego.
+:::
 
-## 3. Zaproszenie
+## 1 | Za co są punkty {#punkty}
 
-Sprawdź, czy wiadomo:
-- kto zaprasza;
-- kogo zaprasza;
-- na jakie wydarzenie;
-- kiedy i gdzie się ono odbędzie;
-- jaki jest charakter wydarzenia lub cel spotkania, jeśli polecenie tego wymaga.
+| Kryterium | Punkty | Warunek |
+|---|---|---|
+| Treść i forma | **2** | 5 elementów i 2 argumenty |
+| | **1** | 4 elementy i 2 argumenty albo 5 elementów i 1 argument |
+| | **0** | nie na temat albo najwyżej 3 elementy |
+| Poprawność | **1** | najwyżej 2 błędy razem |
 
-Zaproszenie powinno mieć ton dopasowany do relacji. Wersja oficjalna wymaga większej formalności niż zaproszenie kierowane do przyjaciela.
+Oba kryteria ocenia się osobno. Można stracić punkt za formę i zachować punkt za poprawność.
 
-## 4. Podziękowanie
+Tak punktuje przykład w informatorze CKE. W teście diagnostycznym z grudnia 2024 roku było łagodniej: polecenie nie wymagało argumentów, a dopuszczalne były 3 błędy. Dlatego **najpierw czytaj polecenie**, a przygotuj się na trudniejszą wersję.
 
-Podziękowanie wskazuje odbiorcę, powód wdzięczności i — jeśli to właściwe — znaczenie otrzymanej pomocy. Unikaj pustego „dziękuję za wszystko”, jeśli polecenie wymaga konkretu.
+::: karta understand | W skrócie — krócej znaczy bezpieczniej
+Trzy, cztery zdania wystarczą. Każde kolejne to nowa okazja do błędu, a dodatkowych punktów za długość nie ma.
+:::
 
-## 5. Życzenia
+## 2 | Wykład — pięć pytań listonosza {#wyklad}
 
-Życzenia powinny pasować do okazji, odbiorcy i relacji. Nie wystarczy przepisać ogólnej formułki, jeśli polecenie wskazuje konkretną osobę lub sytuację. Wybierz życzenia stosowne, szczere w tonie i nieprzesadzone.
+Wyobraź sobie, że twoja kartka zgubiła się na korytarzu i podnosi ją ktoś obcy. Czy wie, o co chodzi? Zada pięć pytań: **Kto** zaprasza? Czy **mnie**? **Na co**? **Kiedy**? **Gdzie**? Jeśli choć na jedno nie znajdzie odpowiedzi, nie przyjdzie.
 
-## 6. Rejestr i kompletność
+Najczęściej gubi się pytanie drugie. „Serdecznie zapraszamy na turniej” brzmi naturalnie, ale nie mówi, **kogo** zapraszasz. Wystarczą dwa słowa: „zapraszamy **wszystkich uczniów**”, „zapraszam **Cię, Olu**”.
 
-Nie mieszaj form. Zaproszenie nie powinno wyglądać jak długi list argumentacyjny, a ogłoszenie nie powinno ukrywać daty w rozbudowanym wstępie. Styl może być kreatywny, ale informacje niezbędne muszą pozostać czytelne.
+Drugie miejsce zajmuje termin. „W piątek” to za mało, bo piątków jest wiele. Napisz: „w piątek 15 stycznia 2027 roku o godzinie 14:00”.
 
-## 7. Ćwiczenia
+Wszystko mieści się w jednym zdaniu. Oto szkielet, który możesz zapamiętać:
 
-### Ćwiczenie 1 — ogłoszenie
+> **[Kto]** zaprasza **[kogo]** na **[co]**, które odbędzie się **[kiedy]** o godzinie **[której]** w **[gdzie]**.
 
-Napisz ogłoszenie o zbiórce książek do szkolnej półki wymiany. Wymyśl spójne dane dotyczące terminu, miejsca i zasad przyjmowania książek.
+Potem dwa zdania z argumentami i podpis. To cały tekst.
 
-### Ćwiczenie 2 — zaproszenie
+@klocek pis-elementy {} | Znajdź elementy i policz punkty
+@opis Pięć krótkich zaproszeń, między innymi na noc filmową, turniej szachowy, premierę „Zemsty”, spotkanie z autorką i kiermasz ciast. Pod każdym siedem przycisków: kto zaprasza, kogo, na co, kiedy, gdzie, argument 1 i argument 2. Uczeń zaznacza to, co jest w tekście. Po sprawdzeniu przy obecnych elementach jest zielony znak, przy brakujących czerwony, a pod spodem punkty za treść i formę oraz wyjaśnienie. Wniosek: najczęściej brakuje adresata, terminu albo drugiego argumentu.
 
-Przygotuj zaproszenie na szkolną wymianę książek. Uwzględnij organizatora, odbiorców, datę, godzinę, miejsce i zasadę przynoszenia książek.
+## 3 | Argument, który naprawdę zachęca {#argument}
 
-### Ćwiczenie 3 — podziękowanie
+Zapytaj siebie: *co ten człowiek będzie miał z przyjścia, czego nie dostanie nigdzie indziej?*
 
-Napisz krótkie podziękowanie dla wolontariuszy, którzy pomogli przygotować wydarzenie. Podaj konkretny powód wdzięczności.
+| Rodzaj korzyści | Warsztaty kaligrafii | Mecz charytatywny |
+|---|---|---|
+| **umiejętność** | nauczysz się ozdobnych liter | poznasz zasady futsalu |
+| **przeżycie** | napiszesz list gęsim piórem | zobaczysz nauczycieli w bramce |
+| **pożytek** | zrobisz oryginalną kartkę na prezent | pomożesz schronisku dla zwierząt |
+| **ludzie** | poznasz osoby z tą samą pasją | pokibicujesz razem z klasą |
 
-### Ćwiczenie 4 — życzenia
+Weź dwa argumenty z **różnych wierszy**. Wtedy na pewno nie powiesz dwa razy tego samego.
 
-Napisz życzenia dla osoby, która kończy ważny etap nauki. Dopasuj ton do odbiorcy i unikaj nieadekwatnych obietnic.
+@klocek pis-ocena {t="zacheta"} | Argument czy puste hasło?
+@opis Sześć zdań z zaproszenia na warsztaty kaligrafii, między innymi „Na pewno będzie super”, „Nauczysz się ozdobnie podpisywać kartki świąteczne” i „Serdecznie zapraszamy wszystkich chętnych”. Pod każdym przyciski: argument i puste hasło. Po wyborze pojawia się wyjaśnienie, a na końcu liczba trafień. Wniosek: argument podaje korzyść związaną właśnie z tym wydarzeniem.
 
-### Ćwiczenie 5 — analiza braków
+## 4 | Zaproszenie i ogłoszenie: czym się różnią {#roznice}
 
-Oceń zaproszenie: „Zapraszam na wydarzenie w przyszłym tygodniu. Będzie ciekawie!”. Wskaż, jakich informacji brakuje, by odbiorca mógł wziąć udział.
+| | Zaproszenie | Ogłoszenie |
+|---|---|---|
+| do kogo | do konkretnej osoby lub grupy | do wszystkich, którzy przeczytają |
+| ton | serdeczny, osobisty | rzeczowy, zwięzły |
+| typowe słowa | *mam zaszczyt zaprosić, serdecznie zapraszam* | *informujemy, uwaga, poszukujemy* |
+| wygląd | tekst ciągły | nagłówek, data, krótkie zdania |
+| wspólne | kto, kogo, co, kiedy, gdzie | tak samo, jeśli dotyczy wydarzenia |
 
-## 8. Klucz i wskazówki
+Ogłoszenie może też dotyczyć innej sprawy, na przykład zguby: *co zginęło, jak wygląda, gdzie i kiedy, jak się skontaktować*.
 
-W ćwiczeniach 1–4 dane mogą być różne, ale forma musi zawierać wszystkie elementy wymagane poleceniem. W ćwiczeniu 5 brakuje co najmniej dokładnego terminu, miejsca, nazwy lub celu wydarzenia oraz informacji, kto zaprasza i kogo. „Będzie ciekawie” nie zastępuje konkretnych informacji.
+@klocek pol-budowa {t="ogloszenie"} | Złóż ogłoszenie z części
+@opis Ogłoszenie o turnieju gier planszowych złożone z pięciu części: nagłówek z zaproszeniem, termin i miejsce, argument pierwszy, argument drugi i podpis. Przyciski włączają i wyłączają części, a pod spodem widać, czego brakuje i dlaczego jest to potrzebne. Wniosek: dopiero komplet części spełnia polecenie.
 
-## 9. Lista kontrolna
+::: karta basic | A podpis i nagłówek?
+W kryteriach CKE nie ma ich na liście pięciu elementów, ale przykładowe rozwiązanie je zawiera. Pisz je zawsze. Podpis odpowiada przy okazji na pytanie „kto zaprasza”.
+:::
 
-- [ ] Rozpoznałem właściwą formę.
-- [ ] Uwzględniłem wszystkie wymagane informacje.
-- [ ] Tekst jest zwięzły i zrozumiały.
-- [ ] Ton odpowiada odbiorcy i sytuacji.
-- [ ] Nie dopisałem sprzecznych danych.
-- [ ] Sprawdziłem pisownię i interpunkcję.
+## 5 | Trzy wzory {#wzory}
 
-## 10. Samoocena
-
-Czy odbiorca, który nie zna kontekstu, wie, co, gdzie, kiedy i w jakim celu się wydarzy? Czy podziękowanie wskazuje konkretny powód, a życzenia pasują do osoby? Punktacja treningowa nie jest oficjalną punktacją CKE.
-
-## 11. Przykłady do porównania
-
-**Niekompletne ogłoszenie:** „Zapraszamy na wymianę książek. Przyjdźcie licznie!”. Odbiorca nie wie, kiedy i gdzie wydarzenie się odbędzie ani jakie zasady obowiązują.
-
-**Ogłoszenie pełniejsze:** „Samorząd uczniowski zaprasza na szkolną wymianę książek w czwartek 14 listopada, w godzinach 10.00–13.00, przy bibliotece. Przynieś książkę w dobrym stanie i wybierz inny tytuł. Książki przyjmujemy od poniedziałku do środy u opiekuna samorządu”. Daty w tym przykładzie są fikcyjne i należy je dostosować do realnej sytuacji.
-
-**Zaproszenie a ogłoszenie:** ogłoszenie kieruje komunikat do szerszego grona i przekazuje fakty organizacyjne; zaproszenie wyraźniej zaprasza konkretną osobę lub grupę i podkreśla wydarzenie. W praktyce formy mogą się częściowo pokrywać, dlatego ostatecznie kieruj się poleceniem.
-
-## 12. Ćwiczenie: dopasuj formę
-
-1. Chcesz przekazać wszystkim uczniom, że jutro zmienia się miejsce spotkania.
-2. Chcesz zaprosić konkretną osobę na uroczystość.
-3. Chcesz podziękować zespołowi za pomoc w organizacji.
-4. Chcesz złożyć życzenia bliskiej osobie z okazji sukcesu.
-
-Dobierz formę i wypisz informacje, które muszą się znaleźć. Następnie napisz tekst i sprawdź, czy odbiorca nie musi domyślać się najważniejszych danych.
-
-## 13. Pułapka: wymyślone dane
-
-W ćwiczeniu twórczym można samodzielnie wymyślić termin lub miejsce, jeśli polecenie na to pozwala. W zadaniu opartym na podanym materiale nie wolno dopisywać danych sprzecznych z tekstem. Zawsze rozpoznaj, czy polecenie wymaga stworzenia sytuacji, czy przetworzenia informacji już podanych.
-
-## 14. Test końcowy — wybór i wykonanie formy
-
-Wybierz trzy z czterech zadań:
-1. Napisz ogłoszenie o zmianie terminu spotkania koła zainteresowań.
-2. Napisz zaproszenie dla wybranej osoby na szkolną uroczystość.
-3. Napisz podziękowanie dla wolontariuszy za konkretną pomoc.
-4. Napisz życzenia dla koleżanki lub kolegi z okazji ważnego sukcesu.
-
-Po każdym tekście wypisz, jakie elementy polecenia zostały spełnione. Poproś drugą osobę, by przeczytała tekst i odpowiedziała, czy wie, czego dotyczy, kto jest nadawcą, do kogo tekst jest kierowany i jakie informacje są najważniejsze.
-
-## 15. Jak oceniać krótką formę?
-
-Sprawdź zgodność z formą, kompletność danych, dopasowanie stylu, zwięzłość i poprawność zapisu. Nie dodawaj informacji niepotrzebnych tylko po to, by tekst był dłuższy. Jeżeli polecenie wymaga konkretnego elementu, musi on być czytelny, a nie ukryty w domyśle.
-
-
-
-## 16. Wzorce kompletnych form — cztery różne cele
-
-Poniższe przykłady używają fikcyjnych danych treningowych. W zadaniu opartym na materiale źródłowym należy zachować informacje z polecenia i nie wymyślać sprzecznych szczegółów.
-
-### A. Ogłoszenie
-
-**SZKOLNA ZBIÓRKA KSIĄŻEK**
-
-Samorząd uczniowski organizuje zbiórkę książek w dobrym stanie na potrzeby półki wymiany. Książki można przynosić od poniedziałku do środy do biblioteki szkolnej, przed pierwszą lekcją lub podczas długiej przerwy. Prosimy, aby egzemplarze były kompletne i czyste. Szczegółowych informacji udziela opiekun samorządu.
-
-**Dlaczego działa?** Nagłówek wskazuje sprawę, treść podaje organizatora, cel, termin, miejsce, zasady i kontakt. Nie ukrywa najważniejszych informacji w ozdobnym wstępie.
-
-### B. Zaproszenie
-
+::: karta basic | Wzór 1: zaproszenie dla grupy
 **Zaproszenie**
 
-Samorząd uczniowski serdecznie zaprasza uczniów klas VII–VIII na szkolne spotkanie wymiany książek, które odbędzie się w piątek o godz. 12.00 w bibliotece. Zachęcamy do przyniesienia jednej książki w dobrym stanie oraz krótkiej rekomendacji dla kolejnego czytelnika. Będzie to okazja do poznania nowych tytułów i podzielenia się własnymi zainteresowaniami.
+Koło Biologiczne zaprasza uczniów klas VII i VIII na warsztaty „Noc sów”, które odbędą się 29 stycznia 2027 r. o godzinie 17:00 w sali 12. Nauczysz się rozpoznawać sowy po głosie, a pod mikroskopem zobaczysz, dlaczego ich pióra nie szeleszczą. Przyjdź i posłuchaj ciszy!
 
-**Dlaczego działa?** Jasno wskazuje, kto zaprasza, kogo, na co, kiedy i gdzie. Jeśli polecenie wymaga dokładnej daty, nie wystarczy „w piątek” — trzeba podać datę.
+Koło Biologiczne
+:::
 
-### C. Podziękowanie
+::: karta basic | Wzór 2: zaproszenie oficjalne
+**Zaproszenie**
 
-Dziękujemy wolontariuszom za przygotowanie regału, uporządkowanie książek i pomoc uczestnikom podczas pierwszego dnia wymiany. Dzięki Waszej pracy wydarzenie przebiegło sprawnie, a uczniowie mogli szybko znaleźć interesujące ich tytuły. Doceniamy poświęcony czas i gotowość do współpracy.
+Samorząd Uczniowski ma zaszczyt zaprosić Panią Dyrektor Annę Lis na premierę „Zemsty”, która odbędzie się 5 marca 2027 r. o godzinie 17:00 w auli szkoły. Spektakl uczniowie przygotowali samodzielnie, od kostiumów po muzykę. Po przedstawieniu aktorzy opowiedzą Pani o pracy nad rolami.
 
-**Dlaczego działa?** Podziękowanie wskazuje odbiorców, konkretne działania i ich znaczenie. Nie ogranicza się do ogólnego „dziękujemy za wszystko”.
+Samorząd Uczniowski
+:::
 
-### D. Życzenia
+::: karta basic | Wzór 3: ogłoszenie
+**Uwaga, miłośnicy książek!**
 
-Z okazji zakończenia roku życzę Ci satysfakcji z osiągnięć, odwagi w podejmowaniu nowych wyzwań i wielu ciekawych okazji do rozwijania pasji. Niech wakacje przyniosą Ci odpoczynek, dobre spotkania i energię do kolejnych planów!
+10 lutego 2027 r. podczas długiej przerwy w bibliotece szkolnej odbędzie się wymiana książek dla wszystkich uczniów. Przynieś tytuł, który już znasz, a wyjdziesz z nowym, nie wydając ani złotówki. Na każdej książce znajdziesz krótką rekomendację poprzedniego właściciela, więc łatwiej wybierzesz coś dla siebie.
 
-**Dlaczego działa?** Życzenia pasują do okazji, są pozytywne i nie obiecują rzeczy, na które nadawca nie ma wpływu.
+Organizatorzy: Klub Czytelniczy
+:::
 
-## 17. Różnice między formami — test wyboru
+Znajdź w każdym wzorze pięć elementów i dwa argumenty. W ogłoszeniu szukaj uważnie: „kogo” to „wszystkich uczniów”.
 
-| Sytuacja | Najlepsza forma | Główne zadanie |
-|---|---|---|
-| Informujesz uczniów o zmianie miejsca spotkania | Ogłoszenie/komunikat | Szybko i jasno przekazać dane |
-| Chcesz, by określona osoba przybyła na wydarzenie | Zaproszenie | Zachęcić do udziału i podać szczegóły |
-| Chcesz wyrazić wdzięczność za konkretną pomoc | Podziękowanie | Nazwać pomoc i jej znaczenie |
-| Chcesz uczcić czyjś sukces lub okazję | Życzenia | Dopasować treść do osoby i sytuacji |
+## 6 | Zapis, na którym łatwo stracić punkt {#zapis}
 
-W praktyce formy mogą się częściowo pokrywać, ale polecenie decyduje o tym, jak nazwać i zbudować wypowiedź. Nie dopisuj długiej argumentacji do ogłoszenia, jeśli nie jest potrzebna.
+- **Data:** *15 stycznia 2027 r.*, bez „15-go” i bez „styczeń”.
+- **Godzina:** *o godzinie 14:00* albo *o godz. 14.00*. Skrót „godz.” ma kropkę.
+- **Zwroty grzecznościowe** do adresata: *Ciebie, Was, Państwa, Pani* wielką literą.
+- **Państwo** z trzecią osobą: *zobaczą Państwo*, a nie *zobaczycie Państwo*.
+- **Przecinek** przed „które”: *na warsztaty**,** które odbędą się…*
+- **„Odbędzie się”** jedno wydarzenie, **„odbędą się”** warsztaty, zawody.
+- **Zgodność osoby:** *Przyjdź, a zobaczysz*, a nie *Przyjdź, a zobaczycie*.
 
-## 18. Ćwiczenie naprawcze z kluczem
+## 7 | Podziękowanie i życzenia {#inne}
 
-**Tekst:** „Zapraszamy na spotkanie. Przyjdźcie, będzie fajnie”.
+Te formy rzadziej pojawiają się w zadaniach, ale przydają się w życiu.
 
-**Zadanie:** popraw tekst, aby odbiorca mógł rzeczywiście wziąć udział. Uzupełnij organizatora, adresatów, nazwę wydarzenia, dokładny termin, miejsce i ewentualne zasady udziału. Jeśli tych danych nie podano, oznacz je jako brakujące zamiast wymyślać je w zadaniu, które wymaga pracy wyłącznie na źródle.
+**Podziękowanie:** komu, **za co dokładnie**, co to dało. *Dziękujemy Panu Markowi Wronie za naprawę szkolnego radiowęzła. Dzięki Pana pracy znowu słyszymy muzykę na przerwach. Klasa 8a*
 
-**Przykładowa poprawa w zadaniu twórczym:** „Samorząd uczniowski zaprasza uczniów klas VII–VIII na spotkanie wymiany książek w piątek 16 października o godz. 12.00 w bibliotece szkolnej. Można przynieść jedną książkę w dobrym stanie. Do zobaczenia!”. Data jest przykładowa i wymaga dostosowania do realnego polecenia.
+**Życzenia:** okazja, adresat, życzenia **dla tej osoby**. *Z okazji urodzin życzę Ci, Tomku, celnych rzutów, wygranego finału i kolan bez siniaków. Ola*
 
-## 19. Spójność danych i ekonomia formy
+::: karta understand | W skrócie — wspólna zasada
+W każdej formie usuń zdanie, które można by wysłać komukolwiek. Zostaw to, które pasuje tylko do tej osoby.
+:::
 
-W krótkiej formie sprawdzaj przede wszystkim:
-- czy termin jest jednoznaczny (data i godzina, jeśli wymagane);
-- czy miejsce można odnaleźć;
-- czy odbiorca wie, kto organizuje wydarzenie;
-- czy warunki uczestnictwa nie są sprzeczne;
-- czy podziękowanie odnosi się do realnej czynności;
-- czy życzenia pasują do relacji i okazji;
-- czy nie ma informacji, które odwracają uwagę od celu.
+## 8 | Klinika błędów {#klinika}
 
-Nie należy jednak stosować mechanicznej listy, jeśli polecenie wymaga tylko jednej krótkiej formy i wyraźnie ogranicza treść. Wykonaj wymagania, a potem usuń zbędne zdania.
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| Zapraszamy na mecz. | Zapraszamy uczniów klas 4–8 na mecz. | Brakuje adresata. |
+| w piątek po lekcjach | w piątek 15 stycznia o godzinie 14:00 | Termin musi być dokładny. |
+| Będzie fajnie i ciekawie. | Zagrasz z mistrzem województwa. | Ogólnik to nie argument. |
+| nauczysz się nowych rzeczy i zdobędziesz wiedzę | umiejętność i spotkanie z kimś | Dwa razy to samo. |
+| Zapraszamy Państwa. Przyjdź! | Zapraszamy Państwa. Prosimy o przybycie. | Jeden sposób zwracania się. |
+| warsztaty odbędzie się | warsztaty odbędą się | Liczba mnoga. |
+| 15-go styczeń | 15 stycznia | Poprawna odmiana daty. |
+:::
 
-## 20. Kontrola po drugim cyklu
+::: mity
+Trzeba wymyślić coś oryginalnego. || Wystarczy konkret. Oryginalność nie daje dodatkowego punktu.
+Nie wolno wymyślać szczegółów. || Można i trzeba: podaj datę, miejsce i organizatora, jeśli polecenie ich nie narzuca.
+Zaproszenie musi być długie i uroczyste. || Trzy, cztery zdania wystarczą.
+:::
 
-- [x] Dodano kompletne modele czterech form.
-- [x] Wskazano funkcję każdego modelu i najważniejsze elementy.
-- [x] Rozróżniono zadanie twórcze od zadania opartego na źródle.
-- [x] Podkreślono, że dane fikcyjne są tylko treningowe.
-- [ ] Pozostaje niezależna recenzja polonistyczna i walidacja względem aktualnego informatora.
+## 9 | Mapa pojęć {#mapa}
 
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
+::: drzewo
+- Zaproszenie i ogłoszenie
+  - pięć elementów
+    - kto, kogo, na co
+    - kiedy: data i godzina
+    - gdzie
+  - dwa argumenty
+    - umiejętność
+    - przeżycie
+    - pożytek
+    - ludzie
+  - forma
+    - nagłówek i podpis
+    - Ty albo Państwo
+  - poprawność
+    - najwyżej 2 błędy
+:::
 
-**Doprecyzowanie kontrolne:** Krótkie formy użytkowe oceniaj przede wszystkim przez kompletność wymaganych informacji, adresata, cel i rejestr językowy.
+## 10 | Zadania {#zadania}
 
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+::: karta exam | Zadanie 1 (0–3)
+Napisz zaproszenie na szkolny pokaz doświadczeń chemicznych. Zachęć do udziału, używając dwóch argumentów.
+:::
+::: odp | Przykładowe rozwiązanie
+**Zaproszenie.** Koło Chemiczne zaprasza wszystkich uczniów na pokaz doświadczeń, który odbędzie się 19 lutego 2027 r. o godzinie 13:00 w pracowni chemicznej. Zobaczysz, jak bezbarwny roztwór w jednej chwili zmienia się w malinowy. Dowiesz się też, które z tych doświadczeń możesz bezpiecznie powtórzyć w kuchni. *Koło Chemiczne*
+Policz: kto, kogo, na co, kiedy, gdzie, dwa argumenty: **2 pkt**. Najwyżej 2 błędy: **1 pkt**.
+:::
+
+::: karta exam | Zadanie 2 (0–2)
+Czego brakuje? *Zapraszamy na festyn 6 czerwca o godzinie 11:00. Spróbujesz lemoniady z naszego ogrodu i wygrasz nagrody w loterii. Rada Rodziców*
+:::
+::: odp | Rozwiązanie
+Adresata (kogo) i miejsca (gdzie). Po **1 pkt**. W takim stanie praca ma 3 elementy z 5, czyli 0 punktów za treść i formę.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Zamień hasła na argumenty zachęcające do udziału w rajdzie rowerowym: a) „Będzie super!”, b) „Warto się ruszać”.
+:::
+::: odp | Przykładowe rozwiązanie
+a) „Zjemy kiełbaski przy ognisku nad zalewem”. b) „Przejedziesz trasę, której sam byś nie znalazł, bo poprowadzi nas leśnik”. Po **1 pkt** za konkret związany z rajdem.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+Popraw trzy błędy: *Serdecznie zapraszamy Państwa na warsztaty które odbędzie się 3-go marca o godzinie 16:00.*
+:::
+::: odp | Rozwiązanie
+Serdecznie zapraszamy Państwa na warsztaty**,** które **odbędą się** **3 marca** o godzinie 16:00. Po **1 pkt** za przecinek, liczbę mnogą i datę.
+:::
+
+::: karta exam | Zadanie 5 (0–3)
+Zredaguj ogłoszenie o zbiórce karmy dla schroniska. Podaj dwa argumenty.
+:::
+::: odp | Przykładowe rozwiązanie
+**Zbiórka karmy.** Szkolne Koło Wolontariatu zaprasza uczniów i rodziców do udziału w zbiórce karmy dla schroniska. Czekamy 25 stycznia 2027 r. od godziny 8:00 do 15:00 przy portierni. Jedna puszka to obiad dla psa, który czeka na dom. Każdy darczyńca dostanie zdjęcie podopiecznego z podziękowaniem. *Szkolne Koło Wolontariatu*
+Punktacja jak w zadaniu 1.
+:::
+
+## 11 | Poziom konkursowy {#konkurs}
+
+::: adv | Jedno wydarzenie, dwóch odbiorców | konkurs
+Zmień adresata, a zmienią się argumenty i ton. *Do kolegi:* „Pograsz na sprzęcie, którego nie masz w domu”. *Do dyrekcji:* „Zobaczy Pani, jak uczniowie uczą się programowania przez zabawę”. Fakty są te same, korzyści inne.
+
+**Pułapka:** ten sam argument dla wszystkich.
+:::
+
+::: adv | Zadanie K1 (5 pkt) | konkurs
+Papkin z „Zemsty” ogłasza pokaz swoich umiejętności. Napisz ogłoszenie w jego stylu, z pięcioma elementami i dwoma argumentami.
+
+**Przykładowe rozwiązanie.** *Baczność, płci piękna i mężowie rycerscy! Ja, Józef Papkin, lew Północy, zapraszam całe miasteczko na pokaz fechtunku, który odbędzie się w niedzielę 12 maja w samo południe pod murem granicznym. Ujrzycie Artemizę, szpadę, przed którą drżą narody! Usłyszycie też pieśń przy angielskiej gitarze, przy której mdleją najtwardsi. W razie deszczu, wiatru lub obecności Rejenta pokaz odwołany. Papkin*
+
+**Punktacja:** 2 pkt za elementy, 1 pkt za argumenty, 2 pkt za styl i zgodność z postacią. **Pułapka:** żart, który zasłania termin i miejsce.
+:::
+
+## 12 | Test {#test}
+
+::: test
+? Którego elementu brakuje: „Klub Filmowy zaprasza na seans 8 lutego o 16:00 w auli”?
++ adresata
+- miejsca
+- organizatora
+- terminu
+! Nie wiadomo, kogo klub zaprasza.
+? Praca ma 5 elementów, 1 argument i 1 błąd, a polecenie wymaga dwóch argumentów. Ile punktów według informatora?
++ 2
+- 3
+- 1
+- 0
+! Jeden za treść i formę, jeden za poprawność.
+? Który argument najlepiej zachęca do wieczoru gier planszowych?
++ Zagrasz w grę, której nie ma jeszcze w polskich sklepach.
+- Będzie bardzo miło.
+- Każdy lubi się bawić.
+- Serdecznie zapraszamy.
+! Dotyczy tylko tego wydarzenia.
+? Które zdanie jest poprawne?
++ Zapraszamy na zawody, które odbędą się 4 marca.
+- Zapraszamy na zawody które odbędą się 4 marca.
+- Zapraszamy na zawody, które odbędzie się 4 marca.
+- Zapraszamy na zawody, które odbędą się 4-go marzec.
+! Przecinek, liczba mnoga i poprawna data.
+? Zaczynasz: „Serdecznie zapraszam Państwa”. Dalej napiszesz
++ Zobaczą Państwo prace uczniów.
+- Zobaczysz prace uczniów.
+- Zobacz prace uczniów!
+- Przyjdź i zobacz.
+! Trzymaj się jednego sposobu zwracania się.
+:::
+
+## 13 | Słownik {#slownik}
+
+::: slownik
+Forma użytkowa :: tekst, który służy załatwieniu konkretnej sprawy
+Zaproszenie :: tekst z prośbą o udział w wydarzeniu, skierowany do określonej osoby lub grupy
+Ogłoszenie :: krótka informacja dla wielu odbiorców
+Nadawca :: osoba lub grupa, od której pochodzi tekst
+Adresat :: osoba lub grupa, do której kierujemy tekst
+Argument zachęcający :: konkretna korzyść z udziału
+Podziękowanie :: tekst wyrażający wdzięczność za określoną pomoc
+Zwrot grzecznościowy :: forma szacunku wobec adresata, zapisywana wielką literą
+:::
+
+## 14 | Fiszki {#fiszki}
+
+::: fiszki
+Pięć elementów | kto, kogo, na co, kiedy, gdzie | exam:egzamin
+Element, który ginie najczęściej | kogo zapraszamy | exam:pułapka
+Punkty za zadanie | 2 za treść i formę, 1 za poprawność | exam:egzamin
+Dopuszczalne błędy (informator) | 2 razem | exam:egzamin
+4 elementy i 2 argumenty | 1 punkt za treść i formę | exam:egzamin
+3 elementy | 0 punktów za treść i formę | exam:pułapka
+Dobry argument | korzyść tylko z tego wydarzenia | understand:rozumienie
+Dwa różne argumenty | z różnych rodzajów korzyści | basic:podstawa
+Termin | data i godzina | basic:podstawa
+Zawody, warsztaty | odbędą się | exam:pułapka
+Państwo + czasownik | zobaczą Państwo | exam:pułapka
+Zaproszenie a ogłoszenie | do określonej grupy; do wielu osób | basic:podstawa
+:::
+
+## 15 | Mosty i ciekawostki {#ciekawostki}
+
+**Angielski:** e-mail z zaproszeniem ma te same pytania: *who, what, when, where, why*. **Informatyka:** formularz z polami obowiązkowymi działa jak lista elementów, bez jednego pola nie wyślesz.
+
+::: karta extra | Pięć pytań dziennikarza
+Dziennikarze uczą się zaczynać wiadomość od odpowiedzi na pytania: kto, co, gdzie, kiedy i dlaczego. Twoja lista elementów to ich bliska krewna.
+:::
+
+::: karta extra | Skąd słupy ogłoszeniowe
+Okrągłe słupy na plakaty rozpowszechnił w połowie XIX wieku berliński drukarz Ernst Litfass. Miały zastąpić kartki przyklejane na każdym murze.
+:::
+
+::: karta extra | R.S.V.P.
+Skrót na eleganckich zaproszeniach pochodzi z francuskiego i znaczy „proszę o odpowiedź”. Kto go widzi, powinien dać znać, czy przyjdzie.
+:::
+
+## 16 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”, kryteria zaproszenia (oke.krakow.pl, część dokumentu, 2026-12-22). Dla ogłoszenia informator nie podaje osobnej tabeli; przyjęto tę samą.
+- CKE, zasady oceniania testu diagnostycznego OPOP-800-2412 z 2.12.2024, zadanie 12 (oke.poznan.pl, 2026-12-22).
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0. Przeniesione: cztery formy, porównanie form, wymiana książek, podziękowanie z konkretem, „Zapraszamy, będzie fajnie” jako błąd. Dodane: kryteria CKE, rodzaje argumentów, wzory, zapis dat i zwrotów, zadania z punktacją, test, fiszki, słownik.
+- Nowy klocek `pis-elementy` (`pol_formy.js`) i zestaw `zacheta` w `pis-ocena`.
+- Do W1: czy w arkuszu 2026 limit błędów wynosił 2 czy 3; ocena pracy z 5 elementami i bez argumentów (przyjęto 0 pkt jako treść niezgodną z poleceniem); opis szpady Papkina i jego przydomków w „Zemście”.
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D09.krotkie_formy_uzytkowe_v3.0.md`.
