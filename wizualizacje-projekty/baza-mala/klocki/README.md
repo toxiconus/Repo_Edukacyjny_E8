@@ -101,4 +101,6 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `row-waga`, `row-pasek`, `row-brak`, `row-ruch` | mat_rownania.js | Matematyka: równania i zadania tekstowe |
 | `naw-prostokat`, `naw-kwadrat`, `naw-roznica`, `naw-dopelnij` | mat_nawiasy.js | Matematyka: mnożenie nawiasów i wzory skróconego mnożenia jako pola |
 | `fig-reszta`, `fig-graniastoslup` | mat_figury.js | Matematyka: część zacieniowana jako całość bez reszty; graniastosłup z podstawą z boku |
+| `pole-wzory`, `bryla-siatka`, `bryla-ostroslup` | mat_bryly.js | Matematyka: skąd wzory na pola, siatka graniastosłupa, ostrosłup |
+| `ang-transformacje`, `ang-email` | ang_egzamin.js | Angielski E8: transformacje zdań, e-mail z trzech podpunktów z licznikiem wyrazów |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: masa × stężenie = masa substancji; mieszanie, dolewanie, dosypywanie, odparowanie |

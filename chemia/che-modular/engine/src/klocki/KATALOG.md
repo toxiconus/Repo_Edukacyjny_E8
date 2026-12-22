@@ -15,13 +15,17 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (92)
+## Wszystkie klocki (97)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
 | `acid-rain-v01` | acid_rain.js | Kwaśne deszcze — obieg SO₂/NOₓ → opad → skutki · v0.01 | (port; opcje z widoku) | N04×1 |
+| `ang-email` | ang_egzamin.js | E-mail egzaminacyjny składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {} | — |
+| `ang-transformacje` | ang_egzamin.js | Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów. | {} | — |
 | `bilans-rownania` | bilans_rownania.js | Dobieranie współczynników w równaniu reakcji z tabelą bilansu atomów. | {rownanie: 'H2 + O2 -> H2O', przyklady: 'H2 + O2 -> H2O; Mg + O2 -> Mg | C1c×1, C3×1, F17×1, LKO×2 |
 | `bilans-spalania` | bilans_spalania.js | Bilans spalania całkowitego alkanu: współczynniki z n i liczba atomów C, H, O po obu stronach równania. | {n: 3, szer: 560, wys: 330} | LKO×1 |
+| `bryla-ostroslup` | mat_bryly.js | Ostrosłup prawidłowy czworokątny: ukryty trójkąt prostokątny z wysokością bryły i wysokością ściany, pole powierzchni i objętość jako jedna trzecia graniastosłupa. | {o: 'a'} | — |
+| `bryla-siatka` | mat_bryly.js | Siatka graniastosłupa prostego: ściany boczne tworzą jeden prostokąt o wymiarach obwód podstawy × wysokość. | {p: 'trojkat'} | — |
 | `bufor` | kwasy_modele.js | Bufor octanowy (CH₃COOH + CH₃COONa) kontra czysta woda: dodawanie kropli HCl lub NaOH, dwa pehametry z barwą wskaźnika uniwersalnego, wykres pH oraz pozostała pojemność b | {} | N04×1 |
 | `cykl-miedzi` | szereg_metali.js | Obieg miedzi: Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO → Cu; barwy substancji, kolejne kroki na przycisk. | {} | LKO×1 |
 | `czasteczki-3d` | chemia_wstep.js | Obrotowy model kulkowy cząsteczki (przeciągnij, aby obrócić): O₂, O₃, H₂O, CO₂, SO₂, SO₃, NH₃, CH₄ z kątami między wiązaniami. | {mol: 'O₂,O₃,H₂O,CO₂'} | F02×1, N02×1 |
@@ -72,6 +76,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `pit-znajdz` | mat_pitagoras.js | Sześć sytuacji zadaniowych (drabina, ekran, trójkąt równoramienny, romb, punkty w układzie, ostrosłup): znajdź trójkąt prostokątny, odsłoń go, potem odsłoń rachunek. | {scena: 'drabina'} | — |
 | `plomien` | plomien.js | Płomień palnika: barwa powoli zmienia się z pomarańczowej w barwę metalu. | {metal: 'Na', barwa: '#f59e0b', nazwa: 'Na — żółty', szer: 480, wys: 3 | — |
 | `plytka-masa` | szereg_metali.js | Masa płytki metalu w roztworze soli: atomy płytki przechodzą do roztworu, atomy z soli osiadają; suwak liczy ubytek, przyrost i zmianę masy. | {para: 'Fe-Cu'} | LKO×1 |
+| `pole-wzory` | mat_bryly.js | Skąd wzory na pola: suwak przekłada trójkąt w równoległoboku albo dokłada obróconą kopię trójkąta lub trapezu. | {w: 'rownoleglobok'} | — |
 | `prawo-coulomba` | fizyka_elektrostatyka.js | Siła Coulomba F = k·q₁·q₂/(εr·r²): suwaki zmieniają ładunki, odległość i ośrodek; wykres F(r) z zaznaczonym punktem. | {q1: 2, q2: 3, r: 10} | FIZ01×2 |
 | `probowki` | probowki.js |  | {metale: 'Li,K,Ca', wskaznik: 1} | N04×1, P01×1 |
 | `probowki-odczyn` | probowki_odczyn.js | Probówki przed i po dodaniu odczynnika: zmiana barwy, opadający osad lub pęcherzyki gazu. | {tuby: 'Kontrola:bezbarwny:bezbarwny:brak,Woda wapienna + CO₂:bezbarwn | C2w×1, C4×3, LKO×4, N04×2 |

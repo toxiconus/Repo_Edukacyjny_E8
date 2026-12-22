@@ -77,7 +77,9 @@
     "mat_rownania.js": "matematyka: równania — row-waga, row-pasek, row-brak, row-ruch",
     "mat_nawiasy.js": "matematyka: mnożenie nawiasów i wzory skróconego mnożenia na polach — naw-prostokat, naw-kwadrat, naw-roznica, naw-dopelnij",
     "roztwor_prostokat.js": "roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie",
-    "mat_figury.js": "matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu)"
+    "mat_figury.js": "matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu)",
+    "mat_bryly.js": "matematyka: skąd wzory na pola i objętości — pole-wzory, bryla-siatka, bryla-ostroslup",
+    "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (trzy podpunkty, licznik wyrazów)"
   },
   "lekcje": {
     "P01": [
@@ -612,6 +614,19 @@
       "ui_klocki.js",
       "mat_rownania.js",
       "mat_figury.js"
+    ],
+    "MAT-G02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_figury.js",
+      "mat_bryly.js"
+    ],
+    "ANG-E01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_egzamin.js"
     ]
   },
   "css": [

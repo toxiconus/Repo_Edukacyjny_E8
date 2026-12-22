@@ -270,6 +270,8 @@ Zasada: po każdym audycie surowa odpowiedź trafia do `<przedmiot>/plany/audyty
 | chemia | LKO-ORG08 | Mol i gazy | 2026-10-14 (wynik audytu zewnętrznego) | W1 FULL nieprzyjęte — brak pełnego przeglądu; sprawdzono zależności, Vₘ, gęstości, wzór elementarny, zadanie łańcuchowe (38,4 g); bez zmian treści | `chemia/plany/audyty/LKO_ORG08_wynik_audytu_2026-10-14.md` | bez audytu W1 |
 | matematyka | MAT-A01 | Mnożenie nawiasów i wzory skróconego mnożenia | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-E01 | Próbny E8 grudzień 2026 według typów | 2026-12-22 (nowa) | 21 wyników przeliczonych skryptem i zgodnych z dwoma opracowaniami; zasady oceniania CKE niepobrane; W1 do zrobienia | log w lekcji | — |
+| matematyka | MAT-G02 | Pola figur, graniastosłupy i ostrosłupy | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| angielski | ANG-E01 | Próbny E8 grudzień 2026 według typów | 2026-12-22 (nowa) | klucz zgodny w dwóch opracowaniach; W1 do zrobienia | log w lekcji | — |
 | chemia | R03A | Mieszanie roztworów: §2.1 roztwór jako prostokąt | 2026-12-22 (dopisek) | rachunki sprawdzone; W1 zewnętrzny do zrobienia | log w lekcji | — |
 
 ## KB przed/po — zmiany 2026-10-20 (biologia, baza: 3bad086)

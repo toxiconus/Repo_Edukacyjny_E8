@@ -1,0 +1,57 @@
+/* KLOCKI angielskiego — zadania otwarte egzaminu E8.
+   ang-transformacje   zdanie, wyraz-klucz, limit 4 wyrazów: znaczenie → wzór → złożenie → liczenie wyrazów
+   ang-email           e-mail z trzech podpunktów: dokładasz rozwinięcia, widzisz tekst i liczbę wyrazów; pod spodem licznik własnego tekstu */
+(function () {
+  var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', TS = 'var(--text-soft,#4a5568)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  function glowny(b) { b.style.cssText += ';background:var(--accent,#0b6394);color:var(--bg,#fff);border-color:var(--accent,#0b6394);font-weight:700;padding:9px 16px'; return b; }
+  function klc(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:5px 10px;border-radius:8px;font-weight:700;color:var(--surface,#fff);background:' + (k || KA) + '">' + w + '</span>'; }
+  var TR = [
+    {k: 'SUCH', a: 'The film was so funny that we laughed all evening.', b: ['It was', 'that we laughed all evening.'], o: ['such', 'a', 'funny', 'film'], w: 'such + a/an + przymiotnik + rzeczownik', z: 'Film był tak śmieszny, że się śmialiśmy.', u: 'So stoi przed samym przymiotnikiem (so funny). Such potrzebuje rzeczownika (such a funny film).'},
+    {k: 'NEVER', a: 'This is my first trip to Spain.', b: ['I', 'to Spain before.'], o: ['have', 'never', 'been'], w: 'have/has + never + III forma', z: 'Jestem tam pierwszy raz, czyli nigdy wcześniej nie byłem.', u: '„Before” na końcu i brak daty podpowiadają Present Perfect.'},
+    {k: 'ENOUGH', a: 'Tim is too young to drive a car.', b: ['Tim isn’t', 'drive a car.'], o: ['old', 'enough', 'to'], w: 'not + przymiotnik + enough + to', z: 'Za młody, czyli nie dość stary.', u: 'Przymiotnik zmienia się na przeciwny, a enough stoi po nim.'},
+    {k: 'AS', a: 'Ben is taller than Adam.', b: ['Adam isn’t', 'Ben.'], o: ['as', 'tall', 'as'], w: 'not + as + przymiotnik + as', z: 'Ben jest wyższy, więc Adam nie jest tak wysoki jak Ben.', u: 'Między as i as stoi forma podstawowa: tall, nie taller.'},
+    {k: 'STOLEN', a: 'Somebody stole my bike yesterday.', b: ['My bike', 'yesterday.'], o: ['was', 'stolen'], w: 'was/were + III forma', z: 'Nie wiadomo kto, ważne co się stało: strona bierna.', u: 'Yesterday oznacza przeszłość, dlatego was, a nie is.'},
+    {k: 'FOR', a: 'Anna moved to this street three years ago.', b: ['Anna has', 'three years.'], o: ['lived', 'here', 'for'], w: 'has + III forma + for + okres', z: 'Przeprowadziła się trzy lata temu i nadal tu mieszka.', u: 'For łączy się z długością czasu (for three years), a since z początkiem (since 2023).'}
+  ];
+  KLOCKI.def('ang-transformacje', {
+    opis: 'Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="at-t" style="margin-bottom:6px"></div><div class="at-z" style="font-size:16.5px;line-height:1.7"></div><div class="at-b" style="margin-top:8px"></div><div class="at-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.at-' + z); }, i = 0, s = 0, cs = TR.map(function (t, n) { var c = KLOCKI.ui.chip(t.k, n === 0, function () { i = n; s = 0; cs.forEach(function (d, m) { KLOCKI.ui.zaznacz(d, m === n); }); rys(); }); q('t').appendChild(c); return c; });
+      var b1 = glowny(KLOCKI.ui.btn('', function () { s = (s + 1) % 4; rys(); })), b2 = KLOCKI.ui.btn('Wstecz', function () { if (s) { s--; rys(); } }); q('b').appendChild(b1); q('b').appendChild(b2);
+      function rys() {
+        var T = TR[i], lu = '<span style="display:inline-block;min-width:110px;border-bottom:2px dotted ' + KB + '">&nbsp;</span>';
+        q('z').innerHTML = '<div lang="en">' + T.a + '</div><div style="margin:4px 0">' + klc(T.k, KB) + '</div><div lang="en">' + T.b[0] + ' ' + (s === 3 ? T.o.map(function (w) { return klc(w, w.toUpperCase() === T.k ? KB : KA); }).join('') : lu) + ' ' + T.b[1] + '</div>';
+        b1.textContent = ['Co znaczy zdanie?', 'Jaki wzór?', 'Pokaż odpowiedź', 'Jeszcze raz'][s]; b2.style.visibility = s ? 'visible' : 'hidden';
+        q('w').innerHTML = s === 0 ? 'Uzupełnij lukę tak, żeby znaczenie zostało takie samo. Najwyżej 4 wyrazy, wyrazu-klucza nie wolno zmienić. Najpierw spróbuj sam.' : '<div><b>1. Znaczenie:</b> ' + T.z + '</div>' + (s > 1 ? '<div><b>2. Wzór:</b> ' + T.w + '</div>' : '') + (s > 2 ? '<div><b>3. Odpowiedź:</b> <span lang="en"><b>' + T.o.join(' ') + '</b></span>, wyrazów: ' + T.o.length + ' (limit 4).</div><div>' + T.u + '</div>' : '');
+      }
+      rys();
+    }
+  });
+
+  var EM = [
+    {n: 'Dlaczego zdecydowałeś się pomóc w schronisku', k: KA, z: ['I decided to help at an animal shelter last weekend.', 'I love dogs, but we can’t have one at home because our flat is too small.', 'My cousin works there, so she showed me everything.']},
+    {n: 'Co tam robiłeś', k: KB, z: ['On Saturday I walked three dogs and cleaned their boxes.', 'It was hard work, but the dogs were really friendly.', 'The smallest one, Rocky, wanted to play all the time!']},
+    {n: 'Co śmiesznego się wydarzyło', k: KC, z: ['Something funny happened when we were leaving.', 'Rocky jumped into my cousin’s car and didn’t want to get out.', 'We laughed so much that people started looking at us.']}];
+  var KON = 'Have you ever helped animals? Write and tell me about it!';
+  function ile(t) { var m = t.replace(/[–—]/g, ' ').match(/[^\s.,!?;:()"„”]+/g); return m ? m.length : 0; }
+  KLOCKI.def('ang-email', {
+    opis: 'E-mail egzaminacyjny składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="ae-s"></div><div class="ae-m" lang="en" style="' + RAMKA + ';font-size:16px"></div><div class="ae-w" aria-live="polite" style="' + RAMKA + '"></div><label style="display:block;margin-top:14px;font-weight:700">Twój tekst: wpisz lub wklej, licznik policzy wyrazy<textarea class="ae-t" rows="6" lang="en" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text);font:16px/1.5 system-ui,sans-serif"></textarea></label><div class="ae-l" aria-live="polite" style="margin-top:6px;font-size:15px"></div>';
+      var q = function (z) { return host.querySelector('.ae-' + z); }, st = [1, 0, 0], ok = false;
+      function ocena(n) { return n < 50 ? 'za krótko: minimum to 50' : n > 120 ? 'za długo: maksimum to 120' : 'mieści się w granicach 50–120'; }
+      EM.forEach(function (e, i) { q('s').appendChild(KLOCKI.ui.suwak('Podpunkt ' + (i + 1), 0, 3, 1, st[i], function (v, el) { st[i] = v; el.textContent = v + (v === 1 ? ' zdanie' : v ? ' zdania' : ' zdań'); if (ok) rys(); })); });
+      function rys() {
+        var t = EM.map(function (e, i) { return e.z.slice(0, st[i]).join(' '); }), n = ile(t.join(' ') + ' ' + KON);
+        q('m').innerHTML = '<div style="color:' + TS + '">Hi Tom,<br>I had an unusual weekend! <span lang="pl" style="font-size:13px">(początek podany w zadaniu, nie liczy się)</span></div>' + t.map(function (x, i) { return x ? '<p style="margin:6px 0;padding-left:9px;border-left:4px solid ' + EM[i].k + '">' + x + '</p>' : ''; }).join('') + '<p style="margin:6px 0">' + KON + '</p><div>Bye,<br>XYZ</div>';
+        q('w').innerHTML = EM.map(function (e, i) { return '<div><b style="color:' + e.k + '">' + (i + 1) + '. ' + e.n + ':</b> ' + (st[i] === 0 ? '<b style="color:var(--c-error,#b83a45)">pominięte ✗</b>' : st[i] === 1 ? 'tylko wspomniane, dodaj szczegół' : '<b style="color:var(--c-basic,#2e7d4f)">rozwinięte ✓</b>') + '</div>'; }).join('') + '<div style="margin-top:6px"><b>' + n + ' wyrazów</b>, ' + ocena(n) + '.</div>';
+      }
+      q('t').addEventListener('input', function () { var n = ile(this.value); q('l').innerHTML = n ? '<b>' + n + ' wyrazów</b>, ' + ocena(n) + '. Tekst zostaje tylko na tym ekranie, nie jest zapisywany.' : ''; });
+      ok = true; rys();
+    }
+  });
+  KLOCKI.angE8 = {TR: TR};   // do testów
+})();

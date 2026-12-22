@@ -293,6 +293,8 @@
   "pit-dowod": "klocek",
   "pit-znajdz": "klocek",
   "pit-polowki": "klocek",
+  "ang-transformacje": "klocek",
+  "ang-email": "klocek",
   "estryfikacja": "klocek",
   "palniki": "klocek",
   "row-waga": "klocek",
@@ -302,6 +304,9 @@
   "proc-setka": "klocek",
   "proc-zmiany": "klocek",
   "proc-punkty": "klocek",
+  "pole-wzory": "klocek",
+  "bryla-siatka": "klocek",
+  "bryla-ostroslup": "klocek",
   "bilans-rownania": "klocek",
   "zbieranie-gazu": "klocek",
   "palnik-gazowy": "klocek",
@@ -886,6 +891,12 @@
   "pit-dowod": {},
   "pit-znajdz": {},
   "pit-polowki": {},
+  "ang-transformacje": {
+   "ANG.01.E01.probny_e8_2026_12": 1
+  },
+  "ang-email": {
+   "ANG.01.E01.probny_e8_2026_12": 1
+  },
   "estryfikacja": {
    "LKO_ORG06_estry": 1
   },
@@ -900,6 +911,9 @@
   "proc-setka": {},
   "proc-zmiany": {},
   "proc-punkty": {},
+  "pole-wzory": {},
+  "bryla-siatka": {},
+  "bryla-ostroslup": {},
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
    "C3": 1,
@@ -1519,6 +1533,9 @@
   "proc-setka",
   "proc-zmiany",
   "proc-punkty",
+  "pole-wzory",
+  "bryla-siatka",
+  "bryla-ostroslup",
   "naw-prostokat",
   "naw-kwadrat",
   "naw-roznica",
@@ -1593,6 +1610,8 @@
   "roztwor-prostokat",
   "przewodnik-izolator",
   "linie-pola",
+  "ang-transformacje",
+  "ang-email",
   "estryfikacja",
   "nadmiar-substratu",
   "reakcje-przewidz",

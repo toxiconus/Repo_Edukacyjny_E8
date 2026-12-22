@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 414 | 264 | 75 | 75 |
+| 419 | 267 | 77 | 75 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -95,6 +95,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 ## 3. Użyte jeden raz
 
 - `acid-rain-v01` (CHE model) → N04
+- `ang-email` (klocek) → ANG.01.E01.probny_e8_2026_12
+- `ang-transformacje` (klocek) → ANG.01.E01.probny_e8_2026_12
 - `bilans-spalania` (klocek) → LKO_ORG01_alkany
 - `bufor` (klocek) → N04
 - `cykl-miedzi` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
@@ -189,6 +191,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `baoh2H2so4` (CHE gfx/reakcje: chemia)
 - `beaker` (CHE gfx/naczynia: chemia)
 - `beaker-prediction-enhanced` (CHE model: Zlewka z predykcją — wybierz obserwację i sprawdź wynik)
+- `bryla-ostroslup` (klocek: mat_bryly.js)
+- `bryla-siatka` (klocek: mat_bryly.js)
 - `bubbles` (CHE gfx/efekty: chemia)
 - `burette` (CHE gfx/naczynia: chemia)
 - `burner` (CHE gfx/naczynia: chemia)
@@ -382,6 +386,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `pit-znajdz` (klocek: mat_pitagoras.js)
 - `plomien` (klocek: plomien.js)
 - `plume` (CHE gfx/efekty: chemia)
+- `pole-wzory` (klocek: mat_bryly.js)
 - `pop` (CHE gfx/efekty: chemia)
 - `precipitate` (CHE gfx/efekty: chemia)
 - `proc-punkty` (klocek: mat_procenty.js)
@@ -452,6 +457,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `alcl3Naoh` | CHE gfx/reakcje | 0 | — |
 | `aloh3Naoh` | CHE gfx/reakcje | 0 | — |
 | `anchor` | CHE gfx/naczynia | 0 | — |
+| `ang-email` | klocek | 1 | ANG.01.E01.probny_e8_2026_12 ×1 |
+| `ang-transformacje` | klocek | 1 | ANG.01.E01.probny_e8_2026_12 ×1 |
 | `bacl2Na2so4` | CHE gfx/reakcje | 0 | — |
 | `balance` | CHE gfx/naczynia | 0 | — |
 | `baoH2o` | CHE gfx/reakcje | 0 | — |
@@ -461,6 +468,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `beaker-prediction-enhanced` | CHE model | 0 | — |
 | `bilans-rownania` | klocek | 5 | C1c_wodorki_typy_reakcji ×1, C3 ×1, F17 ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1 |
 | `bilans-spalania` | klocek | 1 | LKO_ORG01_alkany ×1 |
+| `bryla-ostroslup` | klocek | 0 | — |
+| `bryla-siatka` | klocek | 0 | — |
 | `bubbles` | CHE gfx/efekty | 0 | — |
 | `bufor` | klocek | 1 | N04 ×1 |
 | `burette` | CHE gfx/naczynia | 0 | — |
@@ -743,6 +752,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `plytka-masa` | klocek | 1 | LKO_METALE_szereg_jonowe_otrzymywanie ×1 |
 | `podzial-komorki` | BIO | 5 | BIO.01.L009.podzial_komorki_wzrost_regeneracja_i ×1, BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.02.L014.jak_komorki_ciala_powstaja_i ×1, BIO.02.L015.mejoza ×1, BIO.05.L050.powtorka_roczna ×1 |
 | `pojemnosc` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
+| `pole-wzory` | klocek | 0 | — |
 | `pop` | CHE gfx/efekty | 0 | — |
 | `poziomy-dna` | BIO | 2 | BIO.02.L010.dna_od_zera ×1, BIO.02.L012.jak_dna_jest_upakowane_w ×1 |
 | `prawo-coulomba` | klocek | 2 | FIZ01 ×2 |
@@ -860,6 +870,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 
 | Przedmiot | Lekcja | Wizualizacje (liczba użyć) |
 |---|---|---|
+| angielski | ANG.01.E01.probny_e8_2026_12 | `ang-email` ×1, `ang-transformacje` ×1 |
 | angielski | ANG.01.L001.operatory_i_czasowniki_posilkowe | — |
 | angielski | ANG.01.L002.czasy_terazniejsze_i_przeszle | — |
 | angielski | ANG.01.L003.present_perfect | — |

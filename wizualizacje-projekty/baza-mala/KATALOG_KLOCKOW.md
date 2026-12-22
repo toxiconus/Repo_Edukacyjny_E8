@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 917 KB |
+| `klocki` | kopia folderu | 938 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -100,6 +100,8 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_nawiasy.js` | matematyka: mnożenie nawiasów i wzory skróconego mnożenia na polach — naw-prostokat, naw-kwadrat, naw-roznica, naw-dopelnij |
 | `roztwor_prostokat.js` | roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie |
 | `mat_figury.js` | matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu) |
+| `mat_bryly.js` | matematyka: skąd wzory na pola i objętości — pole-wzory, bryla-siatka, bryla-ostroslup |
+| `ang_egzamin.js` | angielski E8: ang-transformacje (wyraz-klucz), ang-email (trzy podpunkty, licznik wyrazów) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -153,6 +155,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-R01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`
 - **MAT-A01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_nawiasy.js`
 - **MAT-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`, `mat_figury.js`
+- **MAT-G02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_bryly.js`
+- **ANG-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 
