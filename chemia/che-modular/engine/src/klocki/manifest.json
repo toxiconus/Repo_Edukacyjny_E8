@@ -82,7 +82,7 @@
     "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE); ang-wersje (ten sam temat w 3 wersjach)",
     "pol_pisanie.js": "polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części",
     "mat_liczby.js": "matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki",
-    "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu"
+    "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie)"
   },
   "lekcje": {
     "P01": [
@@ -674,6 +674,18 @@
       "mat_liczby.js"
     ],
     "POL-K00": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_lektury.js"
+    ],
+    "POL-K07": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_lektury.js"
+    ],
+    "POL-K13": [
       "klocki.js",
       "pomocnicze.js",
       "ui_klocki.js",

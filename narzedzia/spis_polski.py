@@ -79,7 +79,7 @@ def pliki_lekcji():
         m = re.match(r"(?:PL_)?([A-Z]\d{2,3})[_\-]", n)
         kod = m.group(1) if m else None
         if p.endswith(".md"):
-            g = re.search(r"^kod: ([A-Z]\d{2,3})", open(p, encoding="utf-8", errors="ignore").read(600), re.M)
+            g = re.search(r"^kod: (?:POL-)?([A-Z]\d{2,3})", open(p, encoding="utf-8", errors="ignore").read(600), re.M)
             kod = g.group(1) if g else kod
         if kod:
             mapa.setdefault(kod, []).append(p)

@@ -248,6 +248,7 @@
   "trojkat-przeliczen": "klocek",
   "palenie": "klocek",
   "lek-motyw": "klocek",
+  "lek-os": "klocek",
   "przewodnictwo": "klocek",
   "zobojetnianie-jony": "klocek",
   "bilans-spalania": "klocek",
@@ -731,6 +732,10 @@
   },
   "lek-motyw": {
    "POL.05.K00.lektury_vii_viii_karty": 1
+  },
+  "lek-os": {
+   "POL.05.K07.balladyna": 1,
+   "POL.05.K13.kamienie_na_szaniec": 1
   },
   "przewodnictwo": {
    "FIZ01": 1,
@@ -1685,6 +1690,7 @@
   "izotopy",
   "krzywe-rozpuszczalnosci",
   "trojkat-przeliczen",
+  "lek-os",
   "przewodnictwo",
   "diagram-bohra",
   "uklad-okresowy-54",

@@ -1135,6 +1135,58 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       rys();
     }
   });
+
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+     Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
+  var OS = {
+    balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
+      ['Chata', 0, [], 'Książę Kirkor szuka ubogiej żony. Ma wybrać tę siostrę, która pierwsza nazbiera dzban malin.', 'Jeszcze nic się nie stało. Balladyna jest ambitna, ale niewinna.'],
+      ['Las', 1, ['Alina'], 'Alina ma pełny dzban. Balladyna zabija ją nożem i zabiera maliny. Na czole zostaje krwawa plama.', 'Tak. Nikt jej nie zmuszał, siostra jej nie zagrażała. To najważniejszy wybór w całym dramacie.'],
+      ['Zamek', 3, [], 'Jest żoną Kirkora. Ukrywa, kim jest jej matka, i każe ją trzymać w wieży. Mąż wyrusza na wojnę.', 'Tak. Mogła wyznać prawdę mężowi, ale wybrała wstyd i kłamstwo.'],
+      ['Posłaniec', 3, ['Gralon'], 'Gralon przywozi dar od Kirkora. Balladyna boi się, że wie za dużo. Zabija go z pomocą Kostryna.', 'Tak, ale jest trudniej: teraz ma wspólnika i dwie tajemnice.'],
+      ['Uczta', 3, ['Matka'], 'Matka przychodzi do gości. Balladyna mówi, że jej nie zna, i każe ją wypędzić w burzę.', 'Tak. Nikogo tu nie zabija, a mimo to zrywa ostatnią więź z dawnym życiem.'],
+      ['Noc', 4, ['Grabiec', 'Pustelnik'], 'Z Kostrynem zabija śpiącego Grabca, bo ma koronę Lecha. Każe też zgładzić Pustelnika, który zna prawdę.', 'Coraz mniej. Teraz zabija już nie tylko ze strachu, ale i dla korony.'],
+      ['Bitwa', 4, ['Kirkor'], 'Wojsko Kostryna pokonuje Kirkora. Mąż ginie.', 'Zło przerosło prywatną tajemnicę: płaci za nie cały kraj.'],
+      ['Chleb', 5, ['Kostryn'], 'Kroi chleb nożem zatrutym z jednej strony. Kostryn umiera, a ona sama zostaje królową.', 'Pozbyła się ostatniego świadka i ostatniego sojusznika. Obok niej nie ma już nikogo.'],
+      ['Sąd', 0, [], 'Jako królowa sądzi nieznanych winnych: otrucia Kostryna, zabicia Aliny i skrzywdzenia matki. Trzy razy skazuje siebie. Uderza piorun.', 'Mogła skłamać, a jednak wydała wyrok. Chciała być sprawiedliwą królową, ale prawda okazała się wyrokiem na nią.']]},
+    kamienie: {os: 'ryzyko', pyt: 'Jaką wartość tu widać?', kto: ['Alek', 'Rudy', 'Zośka'], e: [
+      ['Matura 1939', 0, [], 'Trzej koledzy z liceum Batorego i harcerskiej drużyny zdają maturę. Planują studia i wakacje.', 'Przyjaźń i praca nad sobą. Zaczęły się przed wojną, a nie pod Arsenałem.'],
+      ['Wrzesień', 1, [], 'Wybucha wojna. Chłopcy idą z drużyną na wschód, a potem wracają do zajętej Warszawy.', 'Odpowiedzialność za młodszych i niezgoda na bezczynność.'],
+      ['Praca i nauka', 1, [], 'Zarabiają na życie, np. szklą okna i dają korepetycje. Uczą się potajemnie.', 'Pracowitość. Bohaterstwo to także zwykłe, codzienne obowiązki.'],
+      ['Mały sabotaż', 2, [], 'Rudy maluje kotwicę na pomniku Lotnika. Alek zdejmuje niemiecką tablicę z pomnika Kopernika.', 'Pomysłowość i odwaga bez zabijania. Celem było podtrzymanie nadziei.'],
+      ['Dywersja', 4, [], 'Walczą z bronią. W noc sylwestrową 1942/1943 wysadzają tory pod Kraśnikiem.', 'Gotowość do walki, a razem z nią rozterki: pierwszy raz trzeba zabijać.'],
+      ['Aresztowanie', 4, [], 'W nocy z 22 na 23 marca 1943 r. gestapo zabiera Rudego i jego ojca. Rudy jest bity, ale milczy.', 'Wierność. Milczenie Rudego chroni kolegów.'],
+      ['Arsenał', 5, [], '26 marca Zośka z kolegami odbija Rudego z więźniarki. Alek zostaje ranny.', 'Braterstwo: przyjaciela nie zostawia się w potrzebie.'],
+      ['30 marca', 5, ['Rudy', 'Alek'], 'Rudy umiera wskutek tortur, Alek od ran. Tego samego dnia.', 'Godność wobec śmierci i cena, jaką płaci się za wolność.'],
+      ['Celestynów', 5, [], 'Zośka jest załamany, ale wraca do działania. W maju 1943 r. bierze udział w uwolnieniu więźniów z transportu.', 'Siła mimo żałoby. Zośka spisuje też wspomnienia o przyjaciołach.'],
+      ['Sieczychy', 5, ['Zośka'], 'W nocy z 20 na 21 sierpnia 1943 r. Zośka ginie w ataku na strażnicę graniczną.', 'Służba do końca. Zostaje pytanie: czy życie takich ludzi można było ocalić?']]}
+  };
+  KLOCKI.def('lek-os', {
+    opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',
+    domyslne: {l: 'balladyna'},
+    html: function (host, opc) {
+      var D = OS[opc.l] || OS.balladyna, n = D.e.length, i = 0, KZ = 'var(--c-error,#b91c1c)';
+      host.innerHTML = '<svg class="lo-svg" viewBox="0 0 400 138" role="img" aria-label="Linia: ' + D.os + ' w kolejnych wydarzeniach" style="width:100%;height:auto;display:block"></svg><div class="lo-k" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px"></div><div class="lo-w"></div><div class="lo-b" style="margin-top:8px"></div>';
+      var q = function (z) { return host.querySelector('.lo-' + z); }, X = function (k) { return 24 + k * 352 / (n - 1); }, Y = function (k) { return 112 - D.e[k][1] * 17; }, odkr = false;
+      var bp = KLOCKI.ui.btn(D.pyt, function () { odkr = true; rys(); }), bw = KLOCKI.ui.btn('Wstecz', function () { if (i) { i--; odkr = false; rys(); } }), bd = KLOCKI.ui.btn('Dalej', function () { i = (i + 1) % n; odkr = false; rys(); });
+      [bw, bd, bp].forEach(function (b) { q('b').appendChild(b); });
+      q('svg').addEventListener('click', function (e) { var k = e.target.getAttribute('data-k'); if (k !== null) { i = +k; odkr = false; rys(); } });
+      function rys() {
+        var o = '<text x="14" y="14" style="fill:' + KB + ';font-size:14px;font-weight:700">↑ ' + D.os + '</text><path d="M14 122H388" style="stroke:var(--text-muted,#64748b)" stroke-width="1.2"/>', d = '', k;
+        for (k = 0; k < n; k++) d += (k ? 'L' : 'M') + X(k) + ' ' + Y(k);
+        o += '<path d="' + d + '" fill="none" style="stroke:var(--text-muted,#64748b)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".6"/>'; d = '';
+        for (k = 0; k <= i; k++) d += (k ? 'L' : 'M') + X(k) + ' ' + Y(k);
+        o += '<path d="' + d + '" fill="none" style="stroke:' + KB + '" stroke-width="3.4" stroke-linejoin="round"/>';
+        for (k = 0; k < n; k++) o += '<circle cx="' + X(k) + '" cy="' + Y(k) + '" r="' + (k === i ? 9 : 6) + '" style="fill:' + (k <= i ? KB : 'var(--surface,#fff)') + ';stroke:' + KB + '" stroke-width="2"/>' + (D.e[k][2].length ? '<text x="' + X(k) + '" y="136" text-anchor="middle" style="fill:' + KZ + ';font-size:13px;font-weight:700">✕</text>' : '') + '<rect data-k="' + k + '" x="' + (X(k) - 18) + '" y="16" width="36" height="122" fill="transparent" style="cursor:pointer"/>';
+        q('svg').innerHTML = o;
+        var brak = []; for (k = 0; k <= i; k++) brak = brak.concat(D.e[k][2]);
+        q('k').innerHTML = D.kto.map(function (z) { var t = brak.indexOf(z) >= 0, now = D.e[i][2].indexOf(z) >= 0; return '<span style="padding:3px 9px;border-radius:999px;font-size:13px;font-weight:600;border:1.5px ' + (t ? 'dashed ' + (now ? KZ : 'var(--border-strong,#94a3b8)') : 'solid ' + KA) + ';color:' + (now ? KZ : t ? 'var(--text-muted,#64748b)' : KA) + ';' + (t ? 'text-decoration:line-through' : '') + '">' + z + '</span>'; }).join('');
+        q('w').innerHTML = '<div style="' + RAMKA + '"><b>' + (i + 1) + ' z ' + n + ' · ' + D.e[i][0] + '.</b> ' + D.e[i][3] + (odkr ? '<div style="margin-top:6px;color:' + KD + '"><b>' + D.pyt + '</b> ' + D.e[i][4] + '</div>' : '') + '</div>';
+        bw.style.display = i ? '' : 'none'; bd.innerHTML = i === n - 1 ? 'Od początku' : 'Dalej'; bp.style.display = odkr ? 'none' : '';
+      }
+      rys();
+    }
+  });
   KLOCKI.lekMotyw = M;   // do testów
 })();
 

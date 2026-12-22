@@ -89,13 +89,13 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje/PL_K04_adam_mickiewicz_dziady_cz_ii.md` | 1 | PUSTY | — |
 | K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje/PL_K05_adam_mickiewicz_pan_tadeusz_ksiegi_i_ii_.md` | 1 | PUSTY | — |
 | K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje/PL_K06_aleksander_fredro_zemsta.md` | 1 | PUSTY | — |
-| K07 | Juliusz Słowacki — „Balladyna" | NOWA | `polski/lekcje/PL_K07_juliusz_slowacki_balladyna.md` | 1 | PUSTY | — |
+| K07 | Juliusz Słowacki — „Balladyna" | NOWA | `polski/lekcje_md/POL.05.K07.balladyna.md` | 17 | NOWA | — |
 | K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje/PL_K08_charles_dickens_opowiesc_wigilijna.md` | 1 | PUSTY | — |
 | K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje/PL_K09_antoine_de_saint_exupery_maly_ksiaze.md` | 1 | PUSTY | — |
 | K10 | Henryk Sienkiewicz — „Latarnik", „Quo vadis" (fragmenty) | NOWA | `polski/lekcje/PL_K10_henryk_sienkiewicz_latarnik_quo_vadis_fr.md` | 1 | PUSTY | — |
 | K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje/PL_K11_stefan_zeromski_syzyfowe_prace_fragmenty.md` | 1 | PUSTY | — |
 | K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje/PL_K12_slawomir_mrozek_artysta.md` | 1 | PUSTY | — |
-| K13 | Aleksander Kamiński — „Kamienie na szaniec" | NOWA | `polski/lekcje/PL_K13_aleksander_kaminski_kamienie_na_szaniec.md` | 1 | PUSTY | — |
+| K13 | Aleksander Kamiński — „Kamienie na szaniec" | NOWA | `polski/lekcje_md/POL.05.K13.kamienie_na_szaniec.md` | 18 | NOWA | — |
 | K14 | Liryka VII–VIII — wiersze wskazane w podstawie (Baczyński, Herbert, Sz | NOWA — do priorytetu E8 (wiersz w każdym | `polski/lekcje/PL_K14_liryka_vii_viii_wiersze_wskazane_w_podst.md` | 1 | PUSTY | — |
 | K15 | Lektury wykreślone w 2024 (treny I i V, „Śmierć Pułkownika", „Żona mod | NOWA — zasób dodatkowy i przejściowy, ni | — | — | BRAK | — |
 
