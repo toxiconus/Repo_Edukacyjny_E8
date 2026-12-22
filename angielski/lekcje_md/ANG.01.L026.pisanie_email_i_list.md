@@ -1,239 +1,384 @@
 ---
 kod: L026
-przedmiot: angielski
-tytul: Pisanie — e-mail i list (nieformalny i formalny)
-lead: Egzamin ósmoklasisty · zadania pisemne — Lekcja L026 – struktura e-maila i listu, zwroty powitania i pożegnania, styl formalny i nieformalny, łączniki
-stopka: Lekcja L026 – Pisanie: e-mail i list • wersja 1.0 • 2026-10-15
-zrodlo: nowa lekcja wg braków W2 (plany/audyty/W2_ZAKRES_2026-10-15.md, pkt B4); materiał zgodny z istniejącym opisem D2 w ANGIELSKI_PODSTAWA_PLUS_v1.0.md
-stan: NOWA — do W1 FULL; liczba słów i kryteria oceny do potwierdzenia z arkuszem CKE (do sprawdzenia)
+tytul: Pisanie: e-mail i wpis na blogu (oraz list)
+lead: Jedno zadanie, 10 punktów. Po tej lekcji wiesz, za co dokładnie są punkty, i umiesz rozwinąć każdy podpunkt, zamiast tylko go wspomnieć.
+plakietki: [[basic:E8]] [[understand:ROZUMIENIE]] [[exam:10 PUNKTÓW]]
+zakres: wypowiedź pisemna na egzaminie ósmoklasisty: e-mail albo wpis na blogu, 50–120 wyrazów; dodatkowo list i e-mail formalny
+powiazania: łączniki (L018), Past Simple i Past Continuous (L004), Present Perfect (L003), próbny egzamin (ANG-E01)
+poziom: E8
+wymaga: podstawowe czasy: Present Simple, Past Simple
+opis: Jak napisać e-mail i wpis na blogu na egzaminie: punktacja CKE, rozwijanie podpunktów, zwroty, wzory, błędy, zadania
+zrodla: informator CKE o egzaminie ósmoklasisty z języka angielskiego od 2024/2025
+stan: ROZBUDOWANA 2026-12-22 (Claude Opus 5.6); W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L026 · pisanie
 ---
 
-## Spis treści {#spis-tresci}
+::: minimum | Muszę umieć — 8 punktów
+1. Na egzaminie są dwie formy: **e-mail** i **wpis na blogu**. Nie wybierasz, forma jest podana.
+2. Długość: **50–120 wyrazów**, bez podanego początku. Poniżej 40 oceniana jest tylko treść.
+3. Są trzy podpunkty. Każdy trzeba **wspomnieć i rozwinąć**.
+4. Rozwinąć to dodać drugą informację albo szczegół: powód, przykład, opis, uczucie.
+5. Słowa „very” i „a lot” **nie są** rozwinięciem.
+6. E-mail piszesz do jednej osoby, wpis na blogu do wszystkich czytelników.
+7. Łączę zdania: because, so, but, when, after that, in the end.
+8. Podpisuję się **XYZ**, nigdy własnym imieniem.
+:::
 
-1. Cel lekcji i test wstępny
-2. Wykład — e-mail i list
-3. Struktura wypowiedzi pisemnej
-4. Zwroty na początku i na końcu
-5. Styl nieformalny
-6. Styl formalny
-7. Łączniki w tekście pisemnym
-8. Przykładowy e-mail — analiza
-9. Klinika błędów
-10. Ćwiczenia
-11. Zadanie w formule E8
-12. Test końcowy — MISJA
-13. Fiszki
-14. Ciekawostki
+## Pojęcia i oznaczenia {#pojecia}
 
----
-
-## 1 | Cel lekcji i test wstępny {#cel-test}
-
-Po tej lekcji będziesz potrafić:
-
-- zbudować e-mail lub list w stylu nieformalnym i formalnym,
-- dobrać powitanie i pożegnanie do adresata,
-- zachować strukturę: wstęp, cel, szczegóły, zakończenie,
-- użyć łączników, by tekst był spójny.
-
-**Test wstępny:**
-
-1. Napisz powitanie do przyjaciółki: ______ Anna,
-2. Napisz powitanie do dyrektora szkoły: ______ Mr Smith,
-3. Jak zakończysz list do przyjaciela? ______
-4. Jak zakończysz formalny list do osoby, której nie znasz po nazwisku? ______
-5. Popraw: *Dear Mr Smith, Best wishes,* (dla formalnego listu)
-
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-
-1. Hi · 2. Dear · 3. Love / See you soon / Best wishes · 4. Yours faithfully · 5. *Dear Mr Smith, Yours sincerely,*
-
-</details>
-
----
-
-## 2 | Wykład — e-mail i list {#wyklad}
-
-**Od zera.** E-mail i list to tekst pisany do konkretnej osoby, z określonym celem. Różnią się stylem zależnie od tego, do kogo piszemy: przyjaciela (nieformalnie), szkoły lub firmy (formalnie). W obu przypadkach najpierw wita się adresata, potem pisze cel, a na końcu żegna.
-
-| Element | Przykład |
+| Słowo | Co znaczy |
 |---|---|
-| powitanie | *Hi Anna,* / *Dear Mr Smith,* |
-| wstęp | *Thanks for your message.* |
-| cel | *I’m writing to ask about the trip.* |
-| szczegóły | *The trip starts on Monday at 8 a.m.* |
-| zakończenie | *Let me know what you think.* |
-| pożegnanie | *Best wishes,* / *Yours sincerely,* |
+| **e-mail nieformalny** | wiadomość do kolegi lub koleżanki, z formami skróconymi: I'm, don't |
+| **wpis na blogu** (blog post) | krótki tekst dla wszystkich, którzy czytają blog |
+| **podpunkt** | jedno z trzech poleceń, które trzeba zrealizować |
+| **odnieść się** | choć jednym zdaniem odpowiedzieć na podpunkt |
+| **rozwinąć** | dodać do tego drugą informację lub szczegół |
+| **łącznik** (linking word) | wyraz spajający zdania, np. because, however |
+| **formalny** | oficjalny, do osoby, której nie znasz prywatnie |
 
-<details>
-<summary><strong>Mini-wykład — dlaczego pożegnanie zależy od powitania?</strong></summary>
+## Test wstępny {#cel-test}
 
-Zasada jest prosta: *Dear + imię i nazwisko* kończymy *Yours sincerely*, a *Dear Sir/Madam* (osoba bez nazwiska) kończymy *Yours faithfully*. Hi, Hello kończymy potocznie. Nie mieszaj tych par: ❌ *Dear Mr Smith, Love,*.
+1) Do kogo piszesz wpis na blogu? 2) Popraw: I am not agree. 3) Połącz jednym słowem: I was tired. I went to bed early.
 
-</details>
+::: odp | Sprawdź
+1) Do wszystkich czytelników. 2) I don't agree. 3) I was tired, **so** I went to bed early. Albo: I went to bed early **because** I was tired.
+:::
 
----
+## 1 | Wykład — za co są punkty {#punkty}
 
-## 3 | Struktura wypowiedzi pisemnej {#struktura}
+Za tekst można dostać 10 punktów: **treść 4**, spójność i logika 2, zakres języka 2, poprawność 2. Treść jest najważniejsza z dwóch powodów. Po pierwsze, waży najwięcej. Po drugie, **ciągnie za sobą resztę**: gdy dostaniesz za nią tylko 1 punkt, w każdym innym kryterium możesz dostać najwyżej 1. Zero za treść oznacza zero za wszystko.
 
-1. **Powitanie** — dopasowane do adresata.
-2. **Wstęp** — krótkie odniesienie do poprzedniej wiadomości lub powód pisania.
-3. **Treść** — co chcemy przekazać, najlepiej w kolejnych akapitach.
-4. **Zakończenie** — prośba, podziękowanie lub zaproszenie do kontaktu.
-5. **Pożegnanie i podpis.**
+Egzaminator nie ocenia, czy historia jest ciekawa. Sprawdza po kolei trzy podpunkty i przy każdym zadaje dwa pytania. Czy uczeń się do niego **odniósł**? Czy go **rozwinął**? Dopiero z tej listy wychodzą punkty.
 
-**Ważne:** w egzaminie trzymaj się wszystkich elementów z polecenia. Jeśli polecenie mówi „napisz o trzech rzeczach”, każda rzecz powinna mieć swoje zdanie lub akapit.
+| Ile podpunktów w tekście | Ile z nich rozwiniętych | Punkty za treść |
+|---|---|---|
+| **3** | 3 | **4** |
+| **3** | 2 | **3** |
+| **3** | 1 | **2** |
+| **3** | 0 | **1** |
+| **2** | 2 | **2** |
+| **2** | 1 albo 0 | **1** |
+| **1** | 1 | **1** |
+| **1** | 0 | **0** |
 
----
+@klocek ang-punkty | Sprawdź, ile kosztuje pominięty podpunkt
+@opis Trzy suwaki ustawiają każdy podpunkt na: pominięty, wspomniany albo rozwinięty, a czwarty zmienia liczbę wyrazów od 20 do 140. Kwadraciki pokazują punkty: do 4 za treść i do 2 za spójność, zakres języka i poprawność. Na starcie jeden podpunkt jest rozwinięty, jeden wspomniany, jeden pominięty: za treść wychodzi tylko 1 punkt z 4, a pozostałe kryteria są ograniczone do 1, razem najwyżej 4 z 10. Trzy rozwinięte podpunkty i 80 wyrazów dają możliwość zdobycia 10. Przy mniej niż 40 wyrazach zostają same punkty za treść. Wniosek: lepiej napisać prosto o wszystkich trzech podpunktach niż pięknie o dwóch.
 
-## 4 | Zwroty na początku i na końcu {#zwroty}
+::: karta understand | W skrócie — najtańsza strategia
+Najpierw napisz po jednym zdaniu na każdy podpunkt. Masz już zabezpieczone odniesienie do wszystkich trzech. Potem wróć i do każdego dopisz szczegół.
+:::
+
+## 2 | Wykład — jak rozwinąć podpunkt {#rozwijanie}
+
+„I went to the mountains. It was very nice.” Drugie zdanie niczego nie dodaje, bo nadal nie wiadomo, co było miłe. Według zasad CKE podpunkt jest rozwinięty, gdy podasz **dwie informacje** albo jedną, ale **opisaną dokładniej**. Same słowa very, much, a lot się nie liczą.
+
+Pomaga pięć pytań. Zadaj sobie choć jedno po każdym zdaniu:
+
+| Pytanie | Zdanie | Rozwinięcie |
+|---|---|---|
+| Why? Dlaczego? | I joined a chess club | because I wanted to meet new people. |
+| Who with? Z kim? | I went to the lake | with my cousins, who live nearby. |
+| What exactly? Co dokładnie? | We cooked dinner: | tomato soup and pancakes with cheese. |
+| How did I feel? Co czułem? | I had to sing on stage. | I was so nervous that my hands were shaking. |
+| What happened next? Co dalej? | I lost my ticket, | so I had to walk home in the rain. |
+
+::: karta basic | Ćwiczenie: rozwiń w dwóch słowach „bo” i „więc”
+Dokończ: 1) I was late for school because… 2) My sister was ill, so… 3) The film was boring, but…
+
+::: odp | Przykłady
+1) … I missed the bus. 2) … I made her some tea and read her a story. 3) … the popcorn was great and we laughed a lot after it.
+:::
+:::
+
+::: karta warning | Pułapka: podwójny podpunkt
+„Napisz, **co** kupiłeś **i komu** to podarowałeś” to dwie informacje w jednym podpunkcie. Podkreśl w poleceniu każde pytanie, zanim zaczniesz pisać.
+:::
+
+## 3 | Wykład — e-mail a wpis na blogu {#formy}
+
+Wyobraź sobie, że opowiadasz tę samą historię. Raz jednej koleżance przez telefon, a raz całej klasie na forum. Fakty są takie same, ale zwracasz się inaczej. Koleżance powiesz „a co u ciebie?”, klasie „a wy co o tym myślicie?”. To jest cała różnica między e-mailem a wpisem na blogu.
+
+| | E-mail | Wpis na blogu |
+|---|---|---|
+| Czytelnik | jedna osoba, z imienia | wszyscy, którzy czytają |
+| Początek | Hi Emma, | Hi everyone! / Hello everybody! |
+| W środku | Do you remember…? You know I love… | Have you ever…? If you like… |
+| Koniec | Write back soon! Bye, XYZ | Tell me in the comments! What do you think? |
+| Podpis | XYZ | tylko jeśli wymaga tego polecenie |
+| Styl | swobodny | swobodny |
+
+Początek jest zwykle **podany w poleceniu**. Nie przepisuj go i nie dodawaj drugiego powitania, tylko pisz dalej.
+
+@klocek ang-email {f="blog"} | Ta sama metoda, dwie formy: dokładaj zdania i patrz na licznik
+@opis Przełącznik wybiera formę: e-mail do Toma o weekendzie w schronisku dla zwierząt albo wpis na blogu o szkolnym ogrodzie. Trzy suwaki dodają od zera do trzech zdań do każdego podpunktu, zaznaczonego własnym kolorem. Pod tekstem widać ocenę podpunktów (pominięty, tylko wspomniany, rozwinięty), liczbę wyrazów i przypomnienie, do kogo się pisze: w e-mailu jest powitanie z imieniem, pożegnanie i podpis XYZ, na blogu ich nie ma, a na końcu stoi pytanie do czytelników. Na dole pole na własny tekst z licznikiem. Wniosek: po dwa lub trzy zdania na podpunkt dają właściwą długość w obu formach.
+
+## 4 | Zwroty, które warto mieć w głowie {#zwroty}
+
+| Potrzebujesz | Napisz |
+|---|---|
+| zacząć opowieść | You won't believe what happened! · Guess what! · I've got great news. |
+| podać powód | because… · That's why… · I decided to… because… |
+| ułożyć kolejność | First… · Then… · After that… · In the end… |
+| zaskoczyć | Suddenly… · Unfortunately… · Luckily… |
+| opisać uczucie | I was really excited / surprised / disappointed. |
+| wyrazić opinię | I think it was worth it. · The best part was… |
+| zakończyć e-mail | Hope to hear from you soon. · Write back soon! · Take care, |
+| zakończyć wpis | Have you ever tried it? · What do you think? · Let me know in the comments! |
+
+::: karta understand | W skrócie — zakres języka
+Dwa punkty za zakres dostaje się za słowa i konstrukcje dokładniejsze niż good, nice, big. Zamień: good food na **delicious** food, big problem na **serious** problem, I was happy na I was **proud of** my team. Wystarczy kilka takich miejsc.
+:::
+
+## 5 | Wzór 1 — e-mail {#wzor-mail}
+
+**Polecenie.** W Twojej szkole odbył się dzień bez telefonów. Napisz e-mail do Emmy z Anglii. Wyjaśnij, dlaczego zorganizowano taki dzień. Opisz, jak go spędziłeś. Napisz, co Cię najbardziej zaskoczyło. Podany początek: Hi Emma, You won't believe what we did at school last week!
+
+::: karta basic | Przykładowa praca
+We had a day without phones. Our teacher organised it **because** we were always looking at our screens during breaks. At first nobody was happy about it.
+
+In the morning we put our phones in a big box. During the breaks we played board games and talked a lot. A boy from another class taught me how to play chess!
+
+What surprised me most was the lunch break. It was really loud **because** everyone was laughing. **In the end**, some students didn't even want to take their phones back.
+
+Would you like to have a day like that at your school? Write back soon!
+
+Bye, XYZ
+:::
+
+**Dlaczego to działa?** Pierwszy akapit: powód i reakcja uczniów. Drugi: pudełko, gry, szachy, czyli trzy szczegóły. Trzeci: zaskoczenie i dowód na nie. Wszystkie trzy podpunkty są rozwinięte.
+
+## 6 | Wzór 2 — wpis na blogu {#wzor-blog}
+
+**Polecenie.** Od niedawna uczysz się gotować. Napisz wpis na blogu. Wyjaśnij, dlaczego zacząłeś gotować. Opisz potrawę, którą ostatnio przygotowałeś. Napisz, co się nie udało i jak rozwiązałeś problem. Podany początek: Hello everybody! I've got a new hobby. It's cooking!
+
+::: karta basic | Przykładowa praca
+I started cooking two months ago when my mum broke her arm. Somebody had to make dinner, and my dad can only make sandwiches! Now I cook every Sunday.
+
+Last weekend I made vegetable soup with carrots, potatoes and fresh herbs from our garden. It took me almost two hours, but my family loved it.
+
+**Unfortunately**, there was one problem. I added too much salt, **so** the soup was impossible to eat. I called my grandma and she told me to add more potatoes and water. It worked!
+
+Have you ever saved a meal like that? Tell me about it in the comments!
+:::
+
+**Porównaj z e-mailem.** Nie ma „Hi Emma”, nie ma „Bye”, a ostatnie pytanie jest skierowane do wszystkich.
+
+## 7 | Od polecenia do tekstu: pięć kroków {#kroki}
+
+1. **Podkreśl** w poleceniu formę, adresata i każde pytanie.
+2. **Zanotuj** przy każdym podpunkcie dwa pomysły, po angielsku i tylko takimi słowami, które znasz.
+3. **Napisz** trzy krótkie akapity, po jednym na podpunkt.
+4. **Połącz** zdania dwoma lub trzema łącznikami i dopisz zakończenie.
+5. **Sprawdź** po kolei: trzy podpunkty, liczba wyrazów, czasowniki (czas i końcówka -s), przedimki.
+
+::: karta warning | Nie ucz się całej pracy na pamięć
+Fragment wyuczony albo niezwiązany z poleceniem nie liczy się do długości ani do oceny języka. Ucz się pojedynczych zwrotów, nie gotowych tekstów.
+:::
+
+## 8 | Styl formalny: poza egzaminem E8 {#formalny}
+
+Egzamin wymaga stylu swobodnego. List lub e-mail formalny przyda się, gdy piszesz do szkoły, firmy lub urzędu, a także później w liceum.
 
 | Styl | Powitanie | Pożegnanie |
 |---|---|---|
 | nieformalny | Hi Anna, / Hello Tom, | Love, / See you soon, / Best wishes, |
-| formalny (z nazwiskiem) | Dear Mr Smith, / Dear Ms Jones, | Yours sincerely, |
-| formalny (bez nazwiska) | Dear Sir or Madam, | Yours faithfully, |
+| formalny, znasz nazwisko | Dear Mr Smith, / Dear Ms Jones, | Yours sincerely, |
+| formalny, nie znasz nazwiska | Dear Sir or Madam, | Yours faithfully, |
 
----
+| Nieformalnie | Formalnie |
+|---|---|
+| Can you send me the info? | I would be grateful if you could send me more information. |
+| I want to join the club. | I would like to join the club. |
+| I'm writing to ask… | I am writing to enquire about… |
+| Write back soon! | I look forward to hearing from you. |
+| Here are the papers. | Please find attached the documents. |
 
-## 5 | Styl nieformalny {#nieformalny}
+W stylu formalnym nie używaj form skróconych (I am zamiast I'm) i nie mieszaj par: Dear Mr Smith kończysz Yours sincerely, a nie Love.
 
-W liście do przyjaciela piszemy swobodnie, używamy skrótów i form skróconych.
-
-| Przykład |
-|---|
-| *Thanks for your letter! I’m really glad to hear from you.* |
-| *How’s it going? I can’t wait to see you!* |
-| *Hope you’re well. Let me know when you’re free.* |
-
-**Uwaga:** w stylu nieformalnym używamy form skróconych (*I’m, don’t, can’t*). W formalnym piszemy pełne formy (*I am, do not, cannot*).
-
----
-
-## 6 | Styl formalny {#formalny}
-
-W piśmie do szkoły, firmy lub urzędu piszemy uprzejmie i konkretnie.
-
-| Przykład |
-|---|
-| *I am writing to enquire about the course.* |
-| *I would be grateful if you could send me more information.* |
-| *Please find attached the documents.* |
-| *I look forward to hearing from you.* |
-
----
-
-## 7 | Łączniki w tekście pisemnym {#laczniki}
-
-Łączniki (*however, moreover, therefore, in addition, because*) zapewniają spójność. Szczegóły w lekcji L018.
-
-| Przykład |
-|---|
-| *I’d like to come, however I have a test on Monday.* |
-| *In addition, I would like to ask about the price.* |
-| *Therefore, I would be grateful for a quick reply.* |
-
----
-
-## 8 | Przykładowy e-mail — analiza {#przyklad}
-
-> Hi Anna,
->
-> Thanks for your message! I’d love to come to your party on Saturday. However, I can only arrive after 6 p.m. because I have a piano lesson.
->
-> Could you let me know what I should bring?
->
-> See you soon,
-> Kate
-
-**Analiza:** powitanie nieformalne (*Hi Anna*), wstęp (*Thanks for your message*), cel i szczegóły (*I’d love to come… after 6 p.m.*), prośba (*Could you let me know…*), pożegnanie nieformalne (*See you soon*).
-
----
+::: odp | Ćwiczenie: dobierz pożegnanie do: Dear Sir or Madam · Hi Tom · Dear Mr Jones
+Yours faithfully · See you soon albo Best wishes · Yours sincerely.
+:::
 
 ## 9 | Klinika błędów {#klinika}
 
-| Błąd | Poprawnie | Dlaczego? |
-|---|---|---|
-| ❌ *Dear Mr Smith, Love,* | ✅ *Dear Mr Smith, Yours sincerely,* | formalne powitanie → formalne pożegnanie |
-| ❌ *Hi Sir,* | ✅ *Dear Sir,* | formalne |
-| ❌ *I am not agree.* | ✅ *I don’t agree.* | czasownik *agree* bez *am* |
-| ❌ *I wait for your answer.* | ✅ *I look forward to hearing from you.* | zwrot formalny |
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| I am not agree. | I don't agree. | Agree to czasownik, nie potrzebuje am. |
+| I wait for your answer. | I'm waiting for your answer. / Hope to hear from you soon. | Czynność trwa teraz; w liście lepszy gotowy zwrot. |
+| It was very nice. (jako całe rozwinięcie) | It was nice because we could swim every day. | Very nie dodaje informacji. |
+| I go there last summer. | I went there last summer. | Last summer: Past Simple. |
+| My friends was happy. | My friends were happy. | Liczba mnoga: were. |
+| I very like dogs. | I like dogs very much. | Very much stoi na końcu. |
+| Dear everyone, … Bye, XYZ (na blogu) | Hi everyone! … Tell me in the comments! | Blog to nie list. |
+| Podpis własnym imieniem | XYZ | Praca ma być anonimowa. |
+| We made photos. | We took photos. | Robić zdjęcia to take photos. |
+:::
 
----
+::: mity | Mity
+Im dłuższy tekst, tym więcej punktów. || Limit to 120 wyrazów. Dłuższy tekst nie daje dodatkowych punktów, a zwiększa liczbę błędów.
+Trzeba napisać prawdę. || Możesz wszystko zmyślić. Liczy się, czy odpowiadasz na polecenie.
+Trudne słowa zawsze podnoszą ocenę. || Tylko użyte poprawnie. Jedno źle użyte trudne słowo jest gorsze niż proste i trafne.
+:::
 
-## 10 | Ćwiczenia {#cwiczenia}
+::: karta basic | Jak zapamiętać
+**3 – 2 – 1:** trzy podpunkty, do każdego po dwie informacje, na końcu jedno pytanie do czytelnika.
+:::
 
-**Ćwiczenie 1 — dobierz pożegnanie:**
+## 10 | Mapa pojęć {#mapa}
 
-1. Dear Sir or Madam, → ______
-2. Hi Tom, → ______
-3. Dear Mr Jones, → ______
+::: drzewo
+- Wypowiedź pisemna: 10 punktów
+  - treść: 4
+    - trzy podpunkty
+    - wspomniany czy rozwinięty
+  - spójność: 2
+    - łączniki i akapity
+  - zakres: 2
+    - dokładne słowa
+  - poprawność: 2
+    - czas, końcówki, pisownia
+- Forma
+  - e-mail: jedna osoba, pożegnanie, XYZ
+  - blog: wszyscy, pytanie do czytelników
+- Długość: 50–120, nigdy poniżej 40
+:::
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+## 11 | Zadania w stylu egzaminu {#zadania}
 
-1. Yours faithfully · 2. See you soon / Love · 3. Yours sincerely
+Zadania są autorskie. Do każdego napisz 50–120 wyrazów i policz je w liczniku z §3.
 
-</details>
+::: karta exam | Zadanie 1 (0–10), e-mail
+Znalazłeś na ulicy portfel. Napisz e-mail do Bena z Anglii: gdzie i kiedy go znalazłeś, co zrobiłeś, żeby odszukać właściciela, i jak zareagował właściciel. Początek: Hi Ben, Something incredible happened to me yesterday!
+:::
+::: odp | Przykładowa praca
+I was walking home from school when I saw a black wallet under a bench in the park. There was a lot of money in it, so I got a bit nervous.
 
-**Ćwiczenie 2 — przepisz w stylu formalnym:**
+First I looked for a name inside and I found a library card. I went to the library and the librarian phoned the owner. We waited for him together.
 
-1. Hi! Can you send me the info?
-2. I want to join the club.
+He came after ten minutes and he was so happy that he hugged me! His name was Mr Nowak and he had lost the wallet two days before. He gave me two cinema tickets to say thank you.
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+What would you do in my place? Write soon!
 
-1. Dear Sir or Madam, I would be grateful if you could send me more information. Yours faithfully, … · 2. Dear Sir or Madam, I would like to join the club. Yours faithfully, …
+Bye, XYZ
+:::
 
-</details>
+::: karta exam | Zadanie 2 (0–10), wpis na blogu
+Twoja klasa posadziła drzewa w pobliżu szkoły. Napisz wpis na blogu: skąd wziął się ten pomysł, jak przebiegała praca i dlaczego zachęcasz innych do podobnych akcji. Początek: Hi everyone! We've done something really useful this week.
+:::
+::: odp | Przykładowa praca
+My class has planted twenty trees near our school. It was our biology teacher's idea. She showed us old photos of our street and we noticed that there used to be a small forest there.
 
----
+We started on Monday morning. The boys dug the holes and I carried water with my friends. It was cold and my boots were full of mud, but we sang songs and had a great time.
 
-## 11 | Zadanie w formule E8 {#e8}
+You should try it too! Trees give us shade in summer and they are home to many birds. Besides, you will feel proud every time you walk past them.
 
-Napisz krótki e-mail (4–5 zdań) do kolegi, zapraszając go na imprezę w sobotę. Użyj powitania, celu, szczegółów i pożegnania nieformalnego.
+Have you ever planted a tree? Tell me in the comments!
+:::
 
-<details><summary><strong>Przykładowa odpowiedź</strong></summary>
+::: karta exam | Zadanie 3 (0–4), oceń treść
+Polecenie: napisz, dokąd pojechałeś, co tam robiłeś i co Ci się nie podobało. Praca: „I went to Gdańsk with my aunt because she wanted to see the sea. I walked on the beach. The weather was very, very bad.” Ile punktów za treść?
+:::
+::: odp | Rozwiązanie
+Podpunkt 1 rozwinięty (z kim i dlaczego). Podpunkt 2 tylko wspomniany. Podpunkt 3 też tylko wspomniany, bo „very, very” to nie rozwinięcie. Trzy odniesione, jeden rozwinięty: **2 punkty z 4**. Tekst ma do tego mniej niż 40 wyrazów, więc inne kryteria nie byłyby oceniane.
+:::
 
-Hi Max,
-How are you? I’m having a party on Saturday at 7 p.m. at my house. Would you like to come? Let me know if you can make it, because I need to know how much food to buy.
-See you soon,
-Olek
+::: karta exam | Zadanie 4 (0–3), popraw pracę z zadania 3
+Dopisz po jednym zdaniu do podpunktów 2 i 3, tak żeby były rozwinięte.
+:::
+::: odp | Przykład
+I walked on the beach **and collected shells for my little sister. We also visited an old ship.** The weather was very bad: **it rained for three days, so we couldn't swim at all.** Teraz za treść są 4 punkty.
+:::
 
-</details>
+## 12 | Test {#test}
 
----
+::: test
+? Które zdanie rozwija podpunkt „napisz, jak spędziłeś wieczór”: „We watched a film.”?
++ It was about a boy who lives with wolves.
+- It was very, very good.
+- It was good.
+- I liked it a lot.
+! Tylko pierwsza możliwość dodaje nową informację. Very i a lot się nie liczą.
+? Najlepsze zakończenie wpisu na blogu to
++ What about you? Tell me in the comments!
+- Yours faithfully, XYZ
+- See you soon, Emma!
+- Dear readers,
+! Wpis czytają wszyscy, więc pytasz wszystkich.
+? Praca ma 37 wyrazów, a wszystkie podpunkty są rozwinięte. Najwyższy możliwy wynik to
++ 4 punkty
+- 10 punktów
+- 0 punktów
+- 7 punktów
+! Poniżej 40 wyrazów ocenia się tylko treść.
+? Uczeń świetnie opisał dwa podpunkty, a trzeci pominął. Za treść dostanie
++ 2 punkty
+- 3 punkty
+- 4 punkty
+- 0 punktów
+! Dwa odniesione i dwa rozwinięte dają 2 punkty.
+? „I missed the bus, ___ I walked to school.”
++ so
+- because
+- although
+- when
+! So wprowadza skutek. Because wprowadziłoby przyczynę.
+:::
 
-## 12 | Test końcowy — MISJA {#misja}
+## 13 | Słownik {#slownik}
 
-1. Napisz nieformalne powitanie: ______ Anna,
-2. Napisz formalne powitanie (z nazwiskiem): ______ Mr Smith,
-3. Napisz formalne pożegnanie (bez nazwiska): ______
-4. Napisz nieformalne pożegnanie: ______
-5. Zwrot formalny: *I look forward to ______.*
+::: slownik
+Wpis na blogu (blog post) :: tekst opublikowany na blogu, skierowany do wszystkich czytelników
+Odniesienie do podpunktu :: choćby minimalna, zrozumiała informacja na temat podany w podpunkcie
+Rozwinięcie podpunktu :: dwie informacje albo jedna opisana dokładniej; słowa very, much, a lot nie wystarczą
+Spójność (coherence) :: logiczne powiązanie zdań i akapitów
+Zakres środków językowych (range) :: różnorodność i precyzja słów oraz konstrukcji
+Łącznik (linking word) :: wyraz łączący zdania, np. because, so, however
+Formy skrócone (contractions) :: I'm, don't, can't; używane w stylu nieformalnym
+:::
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+## 14 | Fiszki {#fiszki}
 
-1. Hi · 2. Dear · 3. Yours faithfully · 4. See you soon / Love · 5. hearing from you
+::: fiszki
+Nie uwierzysz, co się stało! | You won't believe what happened! | basic:zwroty
+Mam świetne wieści. | I've got great news. | basic:zwroty
+Na szczęście… | Luckily, … | basic:łączniki
+Niestety… | Unfortunately, … | basic:łączniki
+W końcu… | In the end, … | basic:łączniki
+Dlatego… | That's why… | basic:łączniki
+Najlepsze było… | The best part was… | exam:rozwijanie
+Byłem zaskoczony, że… | I was surprised that… | exam:rozwijanie
+Odpisz szybko! | Write back soon! | exam:e-mail
+Napiszcie w komentarzach! | Tell me in the comments! | exam:blog
+Zdecydowałem się pomóc, bo… | I decided to help because… | exam:rozwijanie
+Robić zdjęcia | take photos | basic:słówka
+Dear Mr Smith, … | Yours sincerely, | extra:formalny
+Dear Sir or Madam, … | Yours faithfully, | extra:formalny
+Czekam na odpowiedź (formalnie) | I look forward to hearing from you. | extra:formalny
+:::
 
-</details>
+## 15 | Ciekawostki {#ciekawostki}
 
----
+::: karta extra | Skąd słowo blog
+Blog to skrót od **weblog**, czyli dziennika (log) w sieci (web). Słowo log oznaczało najpierw dziennik okrętowy.
+:::
 
-## 13 | Fiszki {#fiszki}
+::: karta extra | Dlaczego XYZ
+Prace na egzaminie są kodowane, a egzaminator nie może wiedzieć, kto pisał. Dlatego w poleceniu prosi się o podpis XYZ.
+:::
 
-| Przód | Tył |
-|---|---|
-| *Dear Sir or Madam* | Yours faithfully |
-| *Dear Mr Smith* | Yours sincerely |
-| *Hi Anna* | Love / See you soon |
-| *I look forward to…* | hearing from you |
-| *I am writing to…* | cel pisania |
+::: karta extra | Yours faithfully czy sincerely
+Pomaga szkolna reguła: **S i S się nie lubią**, czyli Sir i sincerely nie stoją w jednym liście. Po Dear Sir piszesz faithfully.
+:::
 
----
+## 16 | Źródła {#zrodla}
 
-## 14 | Ciekawostki {#ciekawostki}
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (bip.cke.gov.pl/attachments/download/9818, pobrany 2026-12-22): formy wypowiedzi, długość, kryteria, tabela punktów za treść, definicje „odniósł się” i „rozwinął”, zasada 40 wyrazów.
+- jaksieuczyc.pl, „Wpis na blog na egzaminie ósmoklasisty z angielskiego”: porównanie e-maila i wpisu (pobrane 2026-12-22).
+- Wszystkie przykładowe prace i polecenia są autorskie.
 
-- W brytyjskim angielskim po *Dear* zwykle stawia się przecinek, w amerykańskim też — to kwestia konwencji, nie błąd.
-- *Yours faithfully* i *Yours sincerely* to dwa różne pożegnania, których nie wolno mieszać.
-- Zwrot *Looking forward to hearing from you* bez *I* jest poprawny w mailach, ale w egzaminie lepiej pełne zdanie.
+## LOG ZMIAN — 2026-12-22
+
+**Dodano:** wpis na blogu, oficjalną punktację CKE, rozwijanie podpunktów, dwa pełne wzory, cztery zadania egzaminacyjne, klocki `ang-punkty` i `ang-email` (tryb blog), mity, mapę, źródła.
+
+**Zachowano z poprzedniej wersji:** pary powitanie i pożegnanie, zwroty formalne, łączniki, ćwiczenia (przeniesione do §8), błędy z kliniki.
+
+**Zmieniono:** poprzednia wersja uczyła głównie listu formalnego, którego nie ma na egzaminie E8. Liczba wyrazów i kryteria były oznaczone „do sprawdzenia”, teraz są z informatora. Poprzednia wersja: `angielski/plany/niewykorzystane/ANG-L026_materialy_robocze_v1.md`.

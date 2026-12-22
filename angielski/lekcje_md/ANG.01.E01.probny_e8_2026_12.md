@@ -181,7 +181,7 @@ W arkuszu były: **such an interesting book**, **have never been** i **looking f
 
 W arkuszu trzeba było napisać do kolegi z Anglii o przyjęciu urodzinowym: **dlaczego** w restauracji, **jakie dania** zamówiono i co sądzili goście, **jaką niespodziankę** przygotowali przyjaciele. Długość: od 50 do 120 wyrazów, bez podanego początku.
 
-Punktacja: treść 4, spójność 2, zakres środków językowych 2, poprawność 2. Najwięcej jest za treść, więc nie pomijaj żadnego podpunktu. Zwróć uwagę na **podwójne** podpunkty: „jakie dania **i** jaka opinia” to dwie informacje.
+Punktacja: treść 4, spójność 2, zakres środków językowych 2, poprawność 2. Najwięcej jest za treść, więc nie pomijaj żadnego podpunktu. Trzy rozwinięte podpunkty dają 4 punkty, a trzy tylko wspomniane zaledwie 1. Dokładne zasady i wpis na blogu są w lekcji L026. Zwróć uwagę na **podwójne** podpunkty: „jakie dania **i** jaka opinia” to dwie informacje.
 
 ### Przepis na jeden podpunkt
 

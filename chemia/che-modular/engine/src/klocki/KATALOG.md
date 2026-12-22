@@ -15,12 +15,13 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (97)
+## Wszystkie klocki (99)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
 | `acid-rain-v01` | acid_rain.js | Kwaśne deszcze — obieg SO₂/NOₓ → opad → skutki · v0.01 | (port; opcje z widoku) | N04×1 |
-| `ang-email` | ang_egzamin.js | E-mail egzaminacyjny składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {} | — |
+| `ang-email` | ang_egzamin.js | E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {f: 'mail'} | — |
+| `ang-punkty` | ang_egzamin.js | Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów. | {} | — |
 | `ang-transformacje` | ang_egzamin.js | Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów. | {} | — |
 | `bilans-rownania` | bilans_rownania.js | Dobieranie współczynników w równaniu reakcji z tabelą bilansu atomów. | {rownanie: 'H2 + O2 -> H2O', przyklady: 'H2 + O2 -> H2O; Mg + O2 -> Mg | C1c×1, C3×1, F17×1, LKO×2 |
 | `bilans-spalania` | bilans_spalania.js | Bilans spalania całkowitego alkanu: współczynniki z n i liczba atomów C, H, O po obu stronach równania. | {n: 3, szer: 560, wys: 330} | LKO×1 |
@@ -76,6 +77,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `pit-znajdz` | mat_pitagoras.js | Sześć sytuacji zadaniowych (drabina, ekran, trójkąt równoramienny, romb, punkty w układzie, ostrosłup): znajdź trójkąt prostokątny, odsłoń go, potem odsłoń rachunek. | {scena: 'drabina'} | — |
 | `plomien` | plomien.js | Płomień palnika: barwa powoli zmienia się z pomarańczowej w barwę metalu. | {metal: 'Na', barwa: '#f59e0b', nazwa: 'Na — żółty', szer: 480, wys: 3 | — |
 | `plytka-masa` | szereg_metali.js | Masa płytki metalu w roztworze soli: atomy płytki przechodzą do roztworu, atomy z soli osiadają; suwak liczy ubytek, przyrost i zmianę masy. | {para: 'Fe-Cu'} | LKO×1 |
+| `pol-budowa` | pol_pisanie.js | Akapit, ogłoszenie, odpowiedź lub plan opowiadania z części: wyłączasz element i widzisz, czego zabrakło. | {t: 'argument'} | — |
 | `pole-wzory` | mat_bryly.js | Skąd wzory na pola: suwak przekłada trójkąt w równoległoboku albo dokłada obróconą kopię trójkąta lub trapezu. | {w: 'rownoleglobok'} | — |
 | `prawo-coulomba` | fizyka_elektrostatyka.js | Siła Coulomba F = k·q₁·q₂/(εr·r²): suwaki zmieniają ładunki, odległość i ośrodek; wykres F(r) z zaznaczonym punktem. | {q1: 2, q2: 3, r: 10} | FIZ01×2 |
 | `probowki` | probowki.js |  | {metale: 'Li,K,Ca', wskaznik: 1} | N04×1, P01×1 |

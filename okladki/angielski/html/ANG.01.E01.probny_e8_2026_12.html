@@ -920,7 +920,7 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 <section id="email">
 <div class="part-heading"><span class="part-num">8</span> E-mail (zad. 14)</div>
 <p>W arkuszu trzeba było napisać do kolegi z Anglii o przyjęciu urodzinowym: <strong>dlaczego</strong> w restauracji, <strong>jakie dania</strong> zamówiono i co sądzili goście, <strong>jaką niespodziankę</strong> przygotowali przyjaciele. Długość: od 50 do 120 wyrazów, bez podanego początku.</p>
-<p>Punktacja: treść 4, spójność 2, zakres środków językowych 2, poprawność 2. Najwięcej jest za treść, więc nie pomijaj żadnego podpunktu. Zwróć uwagę na <strong>podwójne</strong> podpunkty: „jakie dania <strong>i</strong> jaka opinia” to dwie informacje.</p>
+<p>Punktacja: treść 4, spójność 2, zakres środków językowych 2, poprawność 2. Najwięcej jest za treść, więc nie pomijaj żadnego podpunktu. Trzy rozwinięte podpunkty dają 4 punkty, a trzy tylko wspomniane zaledwie 1. Dokładne zasady i wpis na blogu są w lekcji L026. Zwróć uwagę na <strong>podwójne</strong> podpunkty: „jakie dania <strong>i</strong> jaka opinia” to dwie informacje.</p>
 <h3>Przepis na jeden podpunkt</h3>
 <p>Napisz zdanie, które odpowiada na polecenie, a potem dodaj szczegół: <strong>powód</strong> (because…), <strong>przykład</strong> albo <strong>uczucie</strong> (I was really surprised).</p>
 <figure class="lk-fig" data-klocek="ang-email" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Złóż e-mail i sprawdź liczbę wyrazów</figcaption></figure>
@@ -1122,7 +1122,8 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 
 /* KLOCKI angielskiego — zadania otwarte egzaminu E8.
    ang-transformacje   zdanie, wyraz-klucz, limit 4 wyrazów: znaczenie → wzór → złożenie → liczenie wyrazów
-   ang-email           e-mail z trzech podpunktów: dokładasz rozwinięcia, widzisz tekst i liczbę wyrazów; pod spodem licznik własnego tekstu */
+   ang-punkty          kalkulator punktów za treść według tabeli CKE (wspomniany / rozwinięty) i limity w pozostałych kryteriach
+   ang-email {f="mail"} e-mail albo wpis na blogu (f="blog") z trzech podpunktów: dokładasz rozwinięcia, widzisz tekst i liczbę wyrazów; pod spodem licznik własnego tekstu */
 (function () {
   var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', TS = 'var(--text-soft,#4a5568)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
   function glowny(b) { b.style.cssText += ';background:var(--accent,#0b6394);color:var(--bg,#fff);border-color:var(--accent,#0b6394);font-weight:700;padding:9px 16px'; return b; }
@@ -1157,25 +1158,48 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     {n: 'Co tam robiłeś', k: KB, z: ['On Saturday I walked three dogs and cleaned their boxes.', 'It was hard work, but the dogs were really friendly.', 'The smallest one, Rocky, wanted to play all the time!']},
     {n: 'Co śmiesznego się wydarzyło', k: KC, z: ['Something funny happened when we were leaving.', 'Rocky jumped into my cousin’s car and didn’t want to get out.', 'We laughed so much that people started looking at us.']}];
   var KON = 'Have you ever helped animals? Write and tell me about it!';
+  var FO = {mail: {n: 'E-mail', p: 'Hi Tom,<br>I had an unusual weekend!', e: EM, k: KON, z: 'Bye,<br>XYZ', w: 'Piszesz do <b>jednej osoby</b>: powitanie z imieniem, pytanie do niej na końcu, pożegnanie i podpis XYZ.'},
+    blog: {n: 'Wpis na blogu', p: 'Hi everyone! I’ve got a new hobby.', k: 'Is there a garden at your school? Tell me in the comments!', z: '', w: 'Piszesz do <b>wszystkich czytelników</b>: bez „Dear Tom” i bez pożegnania jak w liście. Na końcu możesz zapytać czytelników o zdanie.', e: [
+    {n: 'Dlaczego zająłeś się szkolnym ogrodem', k: KA, z: ['I started looking after our school garden last month.', 'My friend Ola asked me for help because the plants were dying.', 'At first I thought it would be boring, but now I love it!']},
+    {n: 'Co tam robisz', k: KB, z: ['We meet twice a week after lessons.', 'I water the plants and take photos of them, and Ola plants new vegetables.', 'We have already grown some delicious tomatoes.']},
+    {n: 'Co ciekawego się wydarzyło', k: KC, z: ['Last Thursday something unusual happened.', 'When I was watering the flowers, I noticed a small hedgehog under the bench.', 'It was sleeping in my hat, so I went home without it!']}]}};
   function ile(t) { var m = t.replace(/[–—]/g, ' ').match(/[^\s.,!?;:()"„”]+/g); return m ? m.length : 0; }
   KLOCKI.def('ang-email', {
-    opis: 'E-mail egzaminacyjny składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu.',
-    domyslne: {},
-    html: function (host) {
-      host.innerHTML = '<div class="ae-s"></div><div class="ae-m" lang="en" style="' + RAMKA + ';font-size:16px"></div><div class="ae-w" aria-live="polite" style="' + RAMKA + '"></div><label style="display:block;margin-top:14px;font-weight:700">Twój tekst: wpisz lub wklej, licznik policzy wyrazy<textarea class="ae-t" rows="6" lang="en" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text);font:16px/1.5 system-ui,sans-serif"></textarea></label><div class="ae-l" aria-live="polite" style="margin-top:6px;font-size:15px"></div>';
-      var q = function (z) { return host.querySelector('.ae-' + z); }, st = [1, 0, 0], ok = false;
+    opis: 'E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu.',
+    domyslne: {f: 'mail'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="ae-f" style="margin-bottom:6px"></div><div class="ae-s"></div><div class="ae-m" lang="en" style="' + RAMKA + ';font-size:16px"></div><div class="ae-w" aria-live="polite" style="' + RAMKA + '"></div><label style="display:block;margin-top:14px;font-weight:700">Twój tekst: wpisz lub wklej, licznik policzy wyrazy<textarea class="ae-t" rows="6" lang="en" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text);font:16px/1.5 system-ui,sans-serif"></textarea></label><div class="ae-l" aria-live="polite" style="margin-top:6px;font-size:15px"></div>';
+      var q = function (z) { return host.querySelector('.ae-' + z); }, st = [1, 0, 0], ok = false, f = FO[opc.f] ? opc.f : 'mail', cs = [];
+      Object.keys(FO).forEach(function (z) { var c = KLOCKI.ui.chip(FO[z].n, z === f, function () { f = z; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === f); }); rys(); }); cs.push([c, z]); q('f').appendChild(c); });
       function ocena(n) { return n < 50 ? 'za krótko: minimum to 50' : n > 120 ? 'za długo: maksimum to 120' : 'mieści się w granicach 50–120'; }
       EM.forEach(function (e, i) { q('s').appendChild(KLOCKI.ui.suwak('Podpunkt ' + (i + 1), 0, 3, 1, st[i], function (v, el) { st[i] = v; el.textContent = v + (v === 1 ? ' zdanie' : v ? ' zdania' : ' zdań'); if (ok) rys(); })); });
       function rys() {
-        var t = EM.map(function (e, i) { return e.z.slice(0, st[i]).join(' '); }), n = ile(t.join(' ') + ' ' + KON);
-        q('m').innerHTML = '<div style="color:' + TS + '">Hi Tom,<br>I had an unusual weekend! <span lang="pl" style="font-size:13px">(początek podany w zadaniu, nie liczy się)</span></div>' + t.map(function (x, i) { return x ? '<p style="margin:6px 0;padding-left:9px;border-left:4px solid ' + EM[i].k + '">' + x + '</p>' : ''; }).join('') + '<p style="margin:6px 0">' + KON + '</p><div>Bye,<br>XYZ</div>';
-        q('w').innerHTML = EM.map(function (e, i) { return '<div><b style="color:' + e.k + '">' + (i + 1) + '. ' + e.n + ':</b> ' + (st[i] === 0 ? '<b style="color:var(--c-error,#b83a45)">pominięte ✗</b>' : st[i] === 1 ? 'tylko wspomniane, dodaj szczegół' : '<b style="color:var(--c-basic,#2e7d4f)">rozwinięte ✓</b>') + '</div>'; }).join('') + '<div style="margin-top:6px"><b>' + n + ' wyrazów</b>, ' + ocena(n) + '.</div>';
+        var B = FO[f], EM = B.e, KON = B.k, t = EM.map(function (e, i) { return e.z.slice(0, st[i]).join(' '); }), n = ile(t.join(' ') + ' ' + KON);
+        q('m').innerHTML = '<div style="color:' + TS + '">' + B.p + ' <span lang="pl" style="font-size:13px">(początek podany w zadaniu, nie liczy się)</span></div>' + t.map(function (x, i) { return x ? '<p style="margin:6px 0;padding-left:9px;border-left:4px solid ' + EM[i].k + '">' + x + '</p>' : ''; }).join('') + '<p style="margin:6px 0">' + KON + '</p>' + (B.z ? '<div>' + B.z + '</div>' : '');
+        q('w').innerHTML = EM.map(function (e, i) { return '<div><b style="color:' + e.k + '">' + (i + 1) + '. ' + e.n + ':</b> ' + (st[i] === 0 ? '<b style="color:var(--c-error,#b83a45)">pominięte ✗</b>' : st[i] === 1 ? 'tylko wspomniane, dodaj szczegół' : '<b style="color:var(--c-basic,#2e7d4f)">rozwinięte ✓</b>') + '</div>'; }).join('') + '<div style="margin-top:6px"><b>' + n + ' wyrazów</b>, ' + ocena(n) + '.</div><div style="margin-top:6px;font-size:14.5px">' + B.w + '</div>';
       }
       q('t').addEventListener('input', function () { var n = ile(this.value); q('l').innerHTML = n ? '<b>' + n + ' wyrazów</b>, ' + ocena(n) + '. Tekst zostaje tylko na tym ekranie, nie jest zapisywany.' : ''; });
       ok = true; rys();
     }
   });
-  KLOCKI.angE8 = {TR: TR};   // do testów
+  function tresc(o, z) { return o === 3 ? z + 1 : o === 2 ? (z === 2 ? 2 : 1) : o === 1 ? z : 0; }   // odniesione, rozwinięte → punkty (informator CKE)
+  KLOCKI.def('ang-punkty', {
+    opis: 'Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="ap-s"></div><div class="ap-g"></div><div class="ap-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.ap-' + z); }, st = [2, 1, 0], n = 80, ok = false, NA = ['pominięty', 'wspomniany', 'rozwinięty'];
+      st.forEach(function (w, i) { q('s').appendChild(KLOCKI.ui.suwak('Podpunkt ' + (i + 1), 0, 2, 1, w, function (v, e) { st[i] = v; e.textContent = NA[v]; if (ok) rys(); })); });
+      q('s').appendChild(KLOCKI.ui.suwak('Wyrazy', 20, 140, 5, n, function (v, e) { n = v; e.textContent = String(v); if (ok) rys(); }));
+      function rys() {
+        var o = st.filter(function (v) { return v > 0; }).length, z = st.filter(function (v) { return v > 1; }).length, t = tresc(o, z), mx = t === 0 || n < 40 ? 0 : t === 1 ? 1 : 2, K = [['Treść', t, 4, KA], ['Spójność', mx, 2, KB], ['Zakres języka', mx, 2, KB], ['Poprawność', mx, 2, KB]];
+        q('g').innerHTML = K.map(function (k) { var c = ''; for (var i = 0; i < k[2]; i++) c += '<span style="display:inline-block;width:26px;height:22px;margin-right:4px;border-radius:5px;border:2px solid ' + k[3] + ';background:' + (i < k[1] ? k[3] : 'transparent') + '"></span>'; return '<div style="display:flex;align-items:center;gap:10px;margin:7px 0"><span style="width:118px;font-size:15px">' + k[0] + '</span><span>' + c + '</span><b>' + (k[0] === 'Treść' ? k[1] : 'do ' + k[1]) + '</b></div>'; }).join('');
+        q('w').innerHTML = '<div>Odniesione podpunkty: <b>' + o + '</b>, w tym rozwinięte: <b>' + z + '</b>. Za treść <b>' + t + ' z 4</b>.</div><div>Razem można dostać najwyżej <b>' + (t + 3 * mx) + ' z 10</b> punktów.</div>' + (t === 0 ? '<div style="color:var(--c-error,#b83a45)">Zero za treść oznacza zero za całą pracę.</div>' : n < 40 ? '<div style="color:var(--c-error,#b83a45)">Mniej niż 40 wyrazów: oceniana jest tylko treść.</div>' : t === 1 ? '<div style="color:var(--c-error,#b83a45)">Przy 1 punkcie za treść pozostałe kryteria też dają najwyżej po 1.</div>' : n < 50 ? '<div>Za krótko: polecenie wymaga co najmniej 50 wyrazów.</div>' : n > 120 ? '<div>Za długo: polecenie mówi o 120 wyrazach. Dłuższy tekst to też więcej okazji do błędów.</div>' : '');
+      }
+      ok = true; rys();
+    }
+  });
+  KLOCKI.angE8 = {TR: TR, tresc: tresc};   // do testów
 })();
 
 (function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L026 · Pisanie — e-mail i list (nieformalny i formalny)</title>
+<title>L026 · Pisanie: e-mail i wpis na blogu (oraz list)</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -655,240 +655,597 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Język angielski</span><span class="lk-title">L026 Pisanie — e-mail i list (nieformalny i formalny)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Język angielski</span><span class="lk-title">L026 Pisanie: e-mail i wpis na blogu (oraz list)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L026</div><h1>Pisanie — e-mail i list (nieformalny i formalny)</h1><p class="lead">Egzamin ósmoklasisty · zadania pisemne — Lekcja L026 – struktura e-maila i listu, zwroty powitania i pożegnania, styl formalny i nieformalny, łączniki</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#spis-tresci">Spis treści</a><a class="toc-link" href="#cel-test">1. Cel lekcji i test wstępny</a><a class="toc-link" href="#wyklad">2. Wykład — e-mail i list</a><a class="toc-link" href="#struktura">3. Struktura wypowiedzi pisemnej</a><a class="toc-link" href="#zwroty">4. Zwroty na początku i na końcu</a><a class="toc-link" href="#nieformalny">5. Styl nieformalny</a><a class="toc-link" href="#formalny">6. Styl formalny</a><a class="toc-link" href="#laczniki">7. Łączniki w tekście pisemnym</a><a class="toc-link" href="#przyklad">8. Przykładowy e-mail — analiza</a><a class="toc-link" href="#klinika">9. Klinika błędów</a><a class="toc-link" href="#cwiczenia">10. Ćwiczenia</a><a class="toc-link" href="#e8">11. Zadanie w formule E8</a><a class="toc-link" href="#misja">12. Test końcowy — MISJA</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Ciekawostki</a></nav></details>
-<section id="spis-tresci">
-<div class="part-heading">Spis treści</div>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L026</div><h1>Pisanie: e-mail i wpis na blogu (oraz list)</h1><p class="lead">Jedno zadanie, 10 punktów. Po tej lekcji wiesz, za co dokładnie są punkty, i umiesz rozwinąć każdy podpunkt, zamiast tylko go wspomnieć.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-exam">10 PUNKTÓW</span></div><div class="lk-meta"><span><b>Zakres:</b> wypowiedź pisemna na egzaminie ósmoklasisty: e-mail albo wpis na blogu, 50–120 wyrazów; dodatkowo list i e-mail formalny</span><span><b>Powiązania:</b> łączniki (L018), Past Simple i Past Continuous (L004), Present Perfect (L003), próbny egzamin (ANG-E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#cel-test">Test wstępny</a><a class="toc-link" href="#punkty">1. Wykład — za co są punkty</a><a class="toc-link" href="#rozwijanie">2. Wykład — jak rozwinąć podpunkt</a><a class="toc-link" href="#formy">3. Wykład — e-mail a wpis na blogu</a><a class="toc-link" href="#zwroty">4. Zwroty, które warto mieć w głowie</a><a class="toc-link" href="#wzor-mail">5. Wzór 1 — e-mail</a><a class="toc-link" href="#wzor-blog">6. Wzór 2 — wpis na blogu</a><a class="toc-link" href="#kroki">7. Od polecenia do tekstu: pięć kroków</a><a class="toc-link" href="#formalny">8. Styl formalny: poza egzaminem E8</a><a class="toc-link" href="#klinika">9. Klinika błędów</a><a class="toc-link" href="#mapa">10. Mapa pojęć</a><a class="toc-link" href="#zadania">11. Zadania w stylu egzaminu</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
 <ol>
-<li>Cel lekcji i test wstępny</li>
-<li>Wykład — e-mail i list</li>
-<li>Struktura wypowiedzi pisemnej</li>
-<li>Zwroty na początku i na końcu</li>
-<li>Styl nieformalny</li>
-<li>Styl formalny</li>
-<li>Łączniki w tekście pisemnym</li>
-<li>Przykładowy e-mail — analiza</li>
-<li>Klinika błędów</li>
-<li>Ćwiczenia</li>
-<li>Zadanie w formule E8</li>
-<li>Test końcowy — MISJA</li>
-<li>Fiszki</li>
-<li>Ciekawostki</li>
+<li>Na egzaminie są dwie formy: <strong>e-mail</strong> i <strong>wpis na blogu</strong>. Nie wybierasz, forma jest podana.</li>
+<li>Długość: <strong>50–120 wyrazów</strong>, bez podanego początku. Poniżej 40 oceniana jest tylko treść.</li>
+<li>Są trzy podpunkty. Każdy trzeba <strong>wspomnieć i rozwinąć</strong>.</li>
+<li>Rozwinąć to dodać drugą informację albo szczegół: powód, przykład, opis, uczucie.</li>
+<li>Słowa „very” i „a lot” <strong>nie są</strong> rozwinięciem.</li>
+<li>E-mail piszesz do jednej osoby, wpis na blogu do wszystkich czytelników.</li>
+<li>Łączę zdania: because, so, but, when, after that, in the end.</li>
+<li>Podpisuję się <strong>XYZ</strong>, nigdy własnym imieniem.</li>
 </ol>
-<hr class="lk-hr"/>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th></tr></thead>
+<tbody>
+<tr><td><strong>e-mail nieformalny</strong></td><td>wiadomość do kolegi lub koleżanki, z formami skróconymi: I'm, don't</td></tr>
+<tr><td><strong>wpis na blogu</strong> (blog post)</td><td>krótki tekst dla wszystkich, którzy czytają blog</td></tr>
+<tr><td><strong>podpunkt</strong></td><td>jedno z trzech poleceń, które trzeba zrealizować</td></tr>
+<tr><td><strong>odnieść się</strong></td><td>choć jednym zdaniem odpowiedzieć na podpunkt</td></tr>
+<tr><td><strong>rozwinąć</strong></td><td>dodać do tego drugą informację lub szczegół</td></tr>
+<tr><td><strong>łącznik</strong> (linking word)</td><td>wyraz spajający zdania, np. because, however</td></tr>
+<tr><td><strong>formalny</strong></td><td>oficjalny, do osoby, której nie znasz prywatnie</td></tr>
+</tbody></table></div>
 </section>
 <section id="cel-test">
-<div class="part-heading"><span class="part-num">1</span> Cel lekcji i test wstępny</div>
-<p>Po tej lekcji będziesz potrafić:</p>
-<ul>
-<li>zbudować e-mail lub list w stylu nieformalnym i formalnym,</li>
-<li>dobrać powitanie i pożegnanie do adresata,</li>
-<li>zachować strukturę: wstęp, cel, szczegóły, zakończenie,</li>
-<li>użyć łączników, by tekst był spójny.</li>
-</ul>
-<p><strong>Test wstępny:</strong></p>
-<ol>
-<li>Napisz powitanie do przyjaciółki: ______ Anna,</li>
-<li>Napisz powitanie do dyrektora szkoły: ______ Mr Smith,</li>
-<li>Jak zakończysz list do przyjaciela? ______</li>
-<li>Jak zakończysz formalny list do osoby, której nie znasz po nazwisku? ______</li>
-<li>Popraw: <em>Dear Mr Smith, Best wishes,</em> (dla formalnego listu)</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>Hi · 2. Dear · 3. Love / See you soon / Best wishes · 4. Yours faithfully · 5. <em>Dear Mr Smith, Yours sincerely,</em></li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<div class="part-heading">Test wstępny</div>
+<p>1) Do kogo piszesz wpis na blogu? 2) Popraw: I am not agree. 3) Połącz jednym słowem: I was tired. I went to bed early.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>1) Do wszystkich czytelników. 2) I don't agree. 3) I was tired, <strong>so</strong> I went to bed early. Albo: I went to bed early <strong>because</strong> I was tired.</p>
+</details>
 </section>
-<section id="wyklad">
-<div class="part-heading"><span class="part-num">2</span> Wykład — e-mail i list</div>
-<p><strong>Od zera.</strong> E-mail i list to tekst pisany do konkretnej osoby, z określonym celem. Różnią się stylem zależnie od tego, do kogo piszemy: przyjaciela (nieformalnie), szkoły lub firmy (formalnie). W obu przypadkach najpierw wita się adresata, potem pisze cel, a na końcu żegna.</p>
+<section id="punkty">
+<div class="part-heading"><span class="part-num">1</span> Wykład — za co są punkty</div>
+<p>Za tekst można dostać 10 punktów: <strong>treść 4</strong>, spójność i logika 2, zakres języka 2, poprawność 2. Treść jest najważniejsza z dwóch powodów. Po pierwsze, waży najwięcej. Po drugie, <strong>ciągnie za sobą resztę</strong>: gdy dostaniesz za nią tylko 1 punkt, w każdym innym kryterium możesz dostać najwyżej 1. Zero za treść oznacza zero za wszystko.</p>
+<p>Egzaminator nie ocenia, czy historia jest ciekawa. Sprawdza po kolei trzy podpunkty i przy każdym zadaje dwa pytania. Czy uczeń się do niego <strong>odniósł</strong>? Czy go <strong>rozwinął</strong>? Dopiero z tej listy wychodzą punkty.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Element</th><th>Przykład</th></tr></thead>
+<thead><tr><th>Ile podpunktów w tekście</th><th>Ile z nich rozwiniętych</th><th>Punkty za treść</th></tr></thead>
 <tbody>
-<tr><td>powitanie</td><td><em>Hi Anna,</em> / <em>Dear Mr Smith,</em></td></tr>
-<tr><td>wstęp</td><td><em>Thanks for your message.</em></td></tr>
-<tr><td>cel</td><td><em>I’m writing to ask about the trip.</em></td></tr>
-<tr><td>szczegóły</td><td><em>The trip starts on Monday at 8 a.m.</em></td></tr>
-<tr><td>zakończenie</td><td><em>Let me know what you think.</em></td></tr>
-<tr><td>pożegnanie</td><td><em>Best wishes,</em> / <em>Yours sincerely,</em></td></tr>
+<tr><td><strong>3</strong></td><td>3</td><td><strong>4</strong></td></tr>
+<tr><td><strong>3</strong></td><td>2</td><td><strong>3</strong></td></tr>
+<tr><td><strong>3</strong></td><td>1</td><td><strong>2</strong></td></tr>
+<tr><td><strong>3</strong></td><td>0</td><td><strong>1</strong></td></tr>
+<tr><td><strong>2</strong></td><td>2</td><td><strong>2</strong></td></tr>
+<tr><td><strong>2</strong></td><td>1 albo 0</td><td><strong>1</strong></td></tr>
+<tr><td><strong>1</strong></td><td>1</td><td><strong>1</strong></td></tr>
+<tr><td><strong>1</strong></td><td>0</td><td><strong>0</strong></td></tr>
 </tbody></table></div>
-<details>
-<summary><strong>Mini-wykład — dlaczego pożegnanie zależy od powitania?</strong></summary>
-<p>Zasada jest prosta: <em>Dear + imię i nazwisko</em> kończymy <em>Yours sincerely</em>, a <em>Dear Sir/Madam</em> (osoba bez nazwiska) kończymy <em>Yours faithfully</em>. Hi, Hello kończymy potocznie. Nie mieszaj tych par: ❌ <em>Dear Mr Smith, Love,</em>.</p>
-<p></details></p>
-<hr class="lk-hr"/>
+<figure class="lk-fig" data-klocek="ang-punkty" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Sprawdź, ile kosztuje pominięty podpunkt</figcaption></figure>
+<!-- OPIS: Trzy suwaki ustawiają każdy podpunkt na: pominięty, wspomniany albo rozwinięty, a czwarty zmienia liczbę wyrazów od 20 do 140. Kwadraciki pokazują punkty: do 4 za treść i do 2 za spójność, zakres języka i poprawność. Na starcie jeden podpunkt jest rozwinięty, jeden wspomniany, jeden pominięty: za treść wychodzi tylko 1 punkt z 4, a pozostałe kryteria są ograniczone do 1, razem najwyżej 4 z 10. Trzy rozwinięte podpunkty i 80 wyrazów dają możliwość zdobycia 10. Przy mniej niż 40 wyrazach zostają same punkty za treść. Wniosek: lepiej napisać prosto o wszystkich trzech podpunktach niż pięknie o dwóch. -->
+<div class="card card-understand">
+<span class="card-label">W skrócie — najtańsza strategia</span>
+<p>Najpierw napisz po jednym zdaniu na każdy podpunkt. Masz już zabezpieczone odniesienie do wszystkich trzech. Potem wróć i do każdego dopisz szczegół.</p>
+</div>
 </section>
-<section id="struktura">
-<div class="part-heading"><span class="part-num">3</span> Struktura wypowiedzi pisemnej</div>
-<ol>
-<li><strong>Powitanie</strong> — dopasowane do adresata.</li>
-<li><strong>Wstęp</strong> — krótkie odniesienie do poprzedniej wiadomości lub powód pisania.</li>
-<li><strong>Treść</strong> — co chcemy przekazać, najlepiej w kolejnych akapitach.</li>
-<li><strong>Zakończenie</strong> — prośba, podziękowanie lub zaproszenie do kontaktu.</li>
-<li><strong>Pożegnanie i podpis.</strong></li>
-</ol>
-<p><strong>Ważne:</strong> w egzaminie trzymaj się wszystkich elementów z polecenia. Jeśli polecenie mówi „napisz o trzech rzeczach”, każda rzecz powinna mieć swoje zdanie lub akapit.</p>
-<hr class="lk-hr"/>
+<section id="rozwijanie">
+<div class="part-heading"><span class="part-num">2</span> Wykład — jak rozwinąć podpunkt</div>
+<p>„I went to the mountains. It was very nice.” Drugie zdanie niczego nie dodaje, bo nadal nie wiadomo, co było miłe. Według zasad CKE podpunkt jest rozwinięty, gdy podasz <strong>dwie informacje</strong> albo jedną, ale <strong>opisaną dokładniej</strong>. Same słowa very, much, a lot się nie liczą.</p>
+<p>Pomaga pięć pytań. Zadaj sobie choć jedno po każdym zdaniu:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Pytanie</th><th>Zdanie</th><th>Rozwinięcie</th></tr></thead>
+<tbody>
+<tr><td>Why? Dlaczego?</td><td>I joined a chess club</td><td>because I wanted to meet new people.</td></tr>
+<tr><td>Who with? Z kim?</td><td>I went to the lake</td><td>with my cousins, who live nearby.</td></tr>
+<tr><td>What exactly? Co dokładnie?</td><td>We cooked dinner:</td><td>tomato soup and pancakes with cheese.</td></tr>
+<tr><td>How did I feel? Co czułem?</td><td>I had to sing on stage.</td><td>I was so nervous that my hands were shaking.</td></tr>
+<tr><td>What happened next? Co dalej?</td><td>I lost my ticket,</td><td>so I had to walk home in the rain.</td></tr>
+</tbody></table></div>
+<div class="card card-basic">
+<span class="card-label">Ćwiczenie: rozwiń w dwóch słowach „bo” i „więc”</span>
+<p>Dokończ: 1) I was late for school because… 2) My sister was ill, so… 3) The film was boring, but…</p>
+<details class="answer"><summary>Przykłady</summary>
+<p>1) … I missed the bus. 2) … I made her some tea and read her a story. 3) … the popcorn was great and we laughed a lot after it.</p>
+</details>
+</div>
+<div class="card card-warning">
+<span class="card-label">Pułapka: podwójny podpunkt</span>
+<p>„Napisz, <strong>co</strong> kupiłeś <strong>i komu</strong> to podarowałeś” to dwie informacje w jednym podpunkcie. Podkreśl w poleceniu każde pytanie, zanim zaczniesz pisać.</p>
+</div>
+</section>
+<section id="formy">
+<div class="part-heading"><span class="part-num">3</span> Wykład — e-mail a wpis na blogu</div>
+<p>Wyobraź sobie, że opowiadasz tę samą historię. Raz jednej koleżance przez telefon, a raz całej klasie na forum. Fakty są takie same, ale zwracasz się inaczej. Koleżance powiesz „a co u ciebie?”, klasie „a wy co o tym myślicie?”. To jest cała różnica między e-mailem a wpisem na blogu.</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>E-mail</th><th>Wpis na blogu</th></tr></thead>
+<tbody>
+<tr><td>Czytelnik</td><td>jedna osoba, z imienia</td><td>wszyscy, którzy czytają</td></tr>
+<tr><td>Początek</td><td>Hi Emma,</td><td>Hi everyone! / Hello everybody!</td></tr>
+<tr><td>W środku</td><td>Do you remember…? You know I love…</td><td>Have you ever…? If you like…</td></tr>
+<tr><td>Koniec</td><td>Write back soon! Bye, XYZ</td><td>Tell me in the comments! What do you think?</td></tr>
+<tr><td>Podpis</td><td>XYZ</td><td>tylko jeśli wymaga tego polecenie</td></tr>
+<tr><td>Styl</td><td>swobodny</td><td>swobodny</td></tr>
+</tbody></table></div>
+<p>Początek jest zwykle <strong>podany w poleceniu</strong>. Nie przepisuj go i nie dodawaj drugiego powitania, tylko pisz dalej.</p>
+<figure class="lk-fig" data-klocek="ang-email" data-opt="{&quot;f&quot;: &quot;blog&quot;}"><div class="lk-fig-body"></div><figcaption>Ta sama metoda, dwie formy: dokładaj zdania i patrz na licznik</figcaption></figure>
+<!-- OPIS: Przełącznik wybiera formę: e-mail do Toma o weekendzie w schronisku dla zwierząt albo wpis na blogu o szkolnym ogrodzie. Trzy suwaki dodają od zera do trzech zdań do każdego podpunktu, zaznaczonego własnym kolorem. Pod tekstem widać ocenę podpunktów (pominięty, tylko wspomniany, rozwinięty), liczbę wyrazów i przypomnienie, do kogo się pisze: w e-mailu jest powitanie z imieniem, pożegnanie i podpis XYZ, na blogu ich nie ma, a na końcu stoi pytanie do czytelników. Na dole pole na własny tekst z licznikiem. Wniosek: po dwa lub trzy zdania na podpunkt dają właściwą długość w obu formach. -->
 </section>
 <section id="zwroty">
-<div class="part-heading"><span class="part-num">4</span> Zwroty na początku i na końcu</div>
+<div class="part-heading"><span class="part-num">4</span> Zwroty, które warto mieć w głowie</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Potrzebujesz</th><th>Napisz</th></tr></thead>
+<tbody>
+<tr><td>zacząć opowieść</td><td>You won't believe what happened! · Guess what! · I've got great news.</td></tr>
+<tr><td>podać powód</td><td>because… · That's why… · I decided to… because…</td></tr>
+<tr><td>ułożyć kolejność</td><td>First… · Then… · After that… · In the end…</td></tr>
+<tr><td>zaskoczyć</td><td>Suddenly… · Unfortunately… · Luckily…</td></tr>
+<tr><td>opisać uczucie</td><td>I was really excited / surprised / disappointed.</td></tr>
+<tr><td>wyrazić opinię</td><td>I think it was worth it. · The best part was…</td></tr>
+<tr><td>zakończyć e-mail</td><td>Hope to hear from you soon. · Write back soon! · Take care,</td></tr>
+<tr><td>zakończyć wpis</td><td>Have you ever tried it? · What do you think? · Let me know in the comments!</td></tr>
+</tbody></table></div>
+<div class="card card-understand">
+<span class="card-label">W skrócie — zakres języka</span>
+<p>Dwa punkty za zakres dostaje się za słowa i konstrukcje dokładniejsze niż good, nice, big. Zamień: good food na <strong>delicious</strong> food, big problem na <strong>serious</strong> problem, I was happy na I was <strong>proud of</strong> my team. Wystarczy kilka takich miejsc.</p>
+</div>
+</section>
+<section id="wzor-mail">
+<div class="part-heading"><span class="part-num">5</span> Wzór 1 — e-mail</div>
+<p><strong>Polecenie.</strong> W Twojej szkole odbył się dzień bez telefonów. Napisz e-mail do Emmy z Anglii. Wyjaśnij, dlaczego zorganizowano taki dzień. Opisz, jak go spędziłeś. Napisz, co Cię najbardziej zaskoczyło. Podany początek: Hi Emma, You won't believe what we did at school last week!</p>
+<div class="card card-basic">
+<span class="card-label">Przykładowa praca</span>
+<p>We had a day without phones. Our teacher organised it <strong>because</strong> we were always looking at our screens during breaks. At first nobody was happy about it.</p>
+<p>In the morning we put our phones in a big box. During the breaks we played board games and talked a lot. A boy from another class taught me how to play chess!</p>
+<p>What surprised me most was the lunch break. It was really loud <strong>because</strong> everyone was laughing. <strong>In the end</strong>, some students didn't even want to take their phones back.</p>
+<p>Would you like to have a day like that at your school? Write back soon!</p>
+<p>Bye, XYZ</p>
+</div>
+<p><strong>Dlaczego to działa?</strong> Pierwszy akapit: powód i reakcja uczniów. Drugi: pudełko, gry, szachy, czyli trzy szczegóły. Trzeci: zaskoczenie i dowód na nie. Wszystkie trzy podpunkty są rozwinięte.</p>
+</section>
+<section id="wzor-blog">
+<div class="part-heading"><span class="part-num">6</span> Wzór 2 — wpis na blogu</div>
+<p><strong>Polecenie.</strong> Od niedawna uczysz się gotować. Napisz wpis na blogu. Wyjaśnij, dlaczego zacząłeś gotować. Opisz potrawę, którą ostatnio przygotowałeś. Napisz, co się nie udało i jak rozwiązałeś problem. Podany początek: Hello everybody! I've got a new hobby. It's cooking!</p>
+<div class="card card-basic">
+<span class="card-label">Przykładowa praca</span>
+<p>I started cooking two months ago when my mum broke her arm. Somebody had to make dinner, and my dad can only make sandwiches! Now I cook every Sunday.</p>
+<p>Last weekend I made vegetable soup with carrots, potatoes and fresh herbs from our garden. It took me almost two hours, but my family loved it.</p>
+<p><strong>Unfortunately</strong>, there was one problem. I added too much salt, <strong>so</strong> the soup was impossible to eat. I called my grandma and she told me to add more potatoes and water. It worked!</p>
+<p>Have you ever saved a meal like that? Tell me about it in the comments!</p>
+</div>
+<p><strong>Porównaj z e-mailem.</strong> Nie ma „Hi Emma”, nie ma „Bye”, a ostatnie pytanie jest skierowane do wszystkich.</p>
+</section>
+<section id="kroki">
+<div class="part-heading"><span class="part-num">7</span> Od polecenia do tekstu: pięć kroków</div>
+<ol>
+<li><strong>Podkreśl</strong> w poleceniu formę, adresata i każde pytanie.</li>
+<li><strong>Zanotuj</strong> przy każdym podpunkcie dwa pomysły, po angielsku i tylko takimi słowami, które znasz.</li>
+<li><strong>Napisz</strong> trzy krótkie akapity, po jednym na podpunkt.</li>
+<li><strong>Połącz</strong> zdania dwoma lub trzema łącznikami i dopisz zakończenie.</li>
+<li><strong>Sprawdź</strong> po kolei: trzy podpunkty, liczba wyrazów, czasowniki (czas i końcówka -s), przedimki.</li>
+</ol>
+<div class="card card-warning">
+<span class="card-label">Nie ucz się całej pracy na pamięć</span>
+<p>Fragment wyuczony albo niezwiązany z poleceniem nie liczy się do długości ani do oceny języka. Ucz się pojedynczych zwrotów, nie gotowych tekstów.</p>
+</div>
+</section>
+<section id="formalny">
+<div class="part-heading"><span class="part-num">8</span> Styl formalny: poza egzaminem E8</div>
+<p>Egzamin wymaga stylu swobodnego. List lub e-mail formalny przyda się, gdy piszesz do szkoły, firmy lub urzędu, a także później w liceum.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Styl</th><th>Powitanie</th><th>Pożegnanie</th></tr></thead>
 <tbody>
 <tr><td>nieformalny</td><td>Hi Anna, / Hello Tom,</td><td>Love, / See you soon, / Best wishes,</td></tr>
-<tr><td>formalny (z nazwiskiem)</td><td>Dear Mr Smith, / Dear Ms Jones,</td><td>Yours sincerely,</td></tr>
-<tr><td>formalny (bez nazwiska)</td><td>Dear Sir or Madam,</td><td>Yours faithfully,</td></tr>
+<tr><td>formalny, znasz nazwisko</td><td>Dear Mr Smith, / Dear Ms Jones,</td><td>Yours sincerely,</td></tr>
+<tr><td>formalny, nie znasz nazwiska</td><td>Dear Sir or Madam,</td><td>Yours faithfully,</td></tr>
 </tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="nieformalny">
-<div class="part-heading"><span class="part-num">5</span> Styl nieformalny</div>
-<p>W liście do przyjaciela piszemy swobodnie, używamy skrótów i form skróconych.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Przykład</th></tr></thead>
+<thead><tr><th>Nieformalnie</th><th>Formalnie</th></tr></thead>
 <tbody>
-<tr><td><em>Thanks for your letter! I’m really glad to hear from you.</em></td></tr>
-<tr><td><em>How’s it going? I can’t wait to see you!</em></td></tr>
-<tr><td><em>Hope you’re well. Let me know when you’re free.</em></td></tr>
+<tr><td>Can you send me the info?</td><td>I would be grateful if you could send me more information.</td></tr>
+<tr><td>I want to join the club.</td><td>I would like to join the club.</td></tr>
+<tr><td>I'm writing to ask…</td><td>I am writing to enquire about…</td></tr>
+<tr><td>Write back soon!</td><td>I look forward to hearing from you.</td></tr>
+<tr><td>Here are the papers.</td><td>Please find attached the documents.</td></tr>
 </tbody></table></div>
-<p><strong>Uwaga:</strong> w stylu nieformalnym używamy form skróconych (<em>I’m, don’t, can’t</em>). W formalnym piszemy pełne formy (<em>I am, do not, cannot</em>).</p>
-<hr class="lk-hr"/>
-</section>
-<section id="formalny">
-<div class="part-heading"><span class="part-num">6</span> Styl formalny</div>
-<p>W piśmie do szkoły, firmy lub urzędu piszemy uprzejmie i konkretnie.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><em>I am writing to enquire about the course.</em></td></tr>
-<tr><td><em>I would be grateful if you could send me more information.</em></td></tr>
-<tr><td><em>Please find attached the documents.</em></td></tr>
-<tr><td><em>I look forward to hearing from you.</em></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="laczniki">
-<div class="part-heading"><span class="part-num">7</span> Łączniki w tekście pisemnym</div>
-<p>Łączniki (<em>however, moreover, therefore, in addition, because</em>) zapewniają spójność. Szczegóły w lekcji L018.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><em>I’d like to come, however I have a test on Monday.</em></td></tr>
-<tr><td><em>In addition, I would like to ask about the price.</em></td></tr>
-<tr><td><em>Therefore, I would be grateful for a quick reply.</em></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="przyklad">
-<div class="part-heading"><span class="part-num">8</span> Przykładowy e-mail — analiza</div>
-<p class="mini-note">Hi Anna,
->
-Thanks for your message! I’d love to come to your party on Saturday. However, I can only arrive after 6 p.m. because I have a piano lesson.
->
-Could you let me know what I should bring?
->
-See you soon,
-Kate</p>
-<p><strong>Analiza:</strong> powitanie nieformalne (<em>Hi Anna</em>), wstęp (<em>Thanks for your message</em>), cel i szczegóły (<em>I’d love to come… after 6 p.m.</em>), prośba (<em>Could you let me know…</em>), pożegnanie nieformalne (<em>See you soon</em>).</p>
-<hr class="lk-hr"/>
+<p>W stylu formalnym nie używaj form skróconych (I am zamiast I'm) i nie mieszaj par: Dear Mr Smith kończysz Yours sincerely, a nie Love.</p>
+<details class="answer"><summary>Ćwiczenie: dobierz pożegnanie do: Dear Sir or Madam · Hi Tom · Dear Mr Jones</summary>
+<p>Yours faithfully · See you soon albo Best wishes · Yours sincerely.</p>
+</details>
 </section>
 <section id="klinika">
 <div class="part-heading"><span class="part-num">9</span> Klinika błędów</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>❌ <em>Dear Mr Smith, Love,</em></td><td>✅ <em>Dear Mr Smith, Yours sincerely,</em></td><td>formalne powitanie → formalne pożegnanie</td></tr>
-<tr><td>❌ <em>Hi Sir,</em></td><td>✅ <em>Dear Sir,</em></td><td>formalne</td></tr>
-<tr><td>❌ <em>I am not agree.</em></td><td>✅ <em>I don’t agree.</em></td><td>czasownik <em>agree</em> bez <em>am</em></td></tr>
-<tr><td>❌ <em>I wait for your answer.</em></td><td>✅ <em>I look forward to hearing from you.</em></td><td>zwrot formalny</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">I am not agree.</td><td class="col-ok" data-label="Poprawa">I don't agree.</td><td data-label="Dlaczego">Agree to czasownik, nie potrzebuje am.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">I wait for your answer.</td><td class="col-ok" data-label="Poprawa">I'm waiting for your answer. / Hope to hear from you soon.</td><td data-label="Dlaczego">Czynność trwa teraz; w liście lepszy gotowy zwrot.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">It was very nice. (jako całe rozwinięcie)</td><td class="col-ok" data-label="Poprawa">It was nice because we could swim every day.</td><td data-label="Dlaczego">Very nie dodaje informacji.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">I go there last summer.</td><td class="col-ok" data-label="Poprawa">I went there last summer.</td><td data-label="Dlaczego">Last summer: Past Simple.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">My friends was happy.</td><td class="col-ok" data-label="Poprawa">My friends were happy.</td><td data-label="Dlaczego">Liczba mnoga: were.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">I very like dogs.</td><td class="col-ok" data-label="Poprawa">I like dogs very much.</td><td data-label="Dlaczego">Very much stoi na końcu.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Dear everyone, … Bye, XYZ (na blogu)</td><td class="col-ok" data-label="Poprawa">Hi everyone! … Tell me in the comments!</td><td data-label="Dlaczego">Blog to nie list.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Podpis własnym imieniem</td><td class="col-ok" data-label="Poprawa">XYZ</td><td data-label="Dlaczego">Praca ma być anonimowa.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">We made photos.</td><td class="col-ok" data-label="Poprawa">We took photos.</td><td data-label="Dlaczego">Robić zdjęcia to take photos.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth-head">Mity</div><div class="myth"><p class="myth-x"><span>Mit</span>Im dłuższy tekst, tym więcej punktów.</p><p class="myth-ok"><span>Poprawnie</span>Limit to 120 wyrazów. Dłuższy tekst nie daje dodatkowych punktów, a zwiększa liczbę błędów.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba napisać prawdę.</p><p class="myth-ok"><span>Poprawnie</span>Możesz wszystko zmyślić. Liczy się, czy odpowiadasz na polecenie.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Trudne słowa zawsze podnoszą ocenę.</p><p class="myth-ok"><span>Poprawnie</span>Tylko użyte poprawnie. Jedno źle użyte trudne słowo jest gorsze niż proste i trafne.</p></div></div>
+<div class="card card-basic">
+<span class="card-label">Jak zapamiętać</span>
+<p><strong>3 – 2 – 1:</strong> trzy podpunkty, do każdego po dwie informacje, na końcu jedno pytanie do czytelnika.</p>
+</div>
 </section>
-<section id="cwiczenia">
-<div class="part-heading"><span class="part-num">10</span> Ćwiczenia</div>
-<p><strong>Ćwiczenie 1 — dobierz pożegnanie:</strong></p>
-<ol>
-<li>Dear Sir or Madam, → ______</li>
-<li>Hi Tom, → ______</li>
-<li>Dear Mr Jones, → ______</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>Yours faithfully · 2. See you soon / Love · 3. Yours sincerely</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 2 — przepisz w stylu formalnym:</strong></p>
-<ol>
-<li>Hi! Can you send me the info?</li>
-<li>I want to join the club.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>Dear Sir or Madam, I would be grateful if you could send me more information. Yours faithfully, … · 2. Dear Sir or Madam, I would like to join the club. Yours faithfully, …</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">10</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Wypowiedź pisemna: 10 punktów</span><ul><li><span>treść: 4</span><ul><li><span>trzy podpunkty</span></li><li><span>wspomniany czy rozwinięty</span></li></ul></li><li><span>spójność: 2</span><ul><li><span>łączniki i akapity</span></li></ul></li><li><span>zakres: 2</span><ul><li><span>dokładne słowa</span></li></ul></li><li><span>poprawność: 2</span><ul><li><span>czas, końcówki, pisownia</span></li></ul></li></ul></li><li><span>Forma</span><ul><li><span>e-mail: jedna osoba, pożegnanie, XYZ</span></li><li><span>blog: wszyscy, pytanie do czytelników</span></li></ul></li><li><span>Długość: 50–120, nigdy poniżej 40</span></li></ul></div>
 </section>
-<section id="e8">
-<div class="part-heading"><span class="part-num">11</span> Zadanie w formule E8</div>
-<p>Napisz krótki e-mail (4–5 zdań) do kolegi, zapraszając go na imprezę w sobotę. Użyj powitania, celu, szczegółów i pożegnania nieformalnego.</p>
-<details><summary><strong>Przykładowa odpowiedź</strong></summary>
-<p>Hi Max,
-How are you? I’m having a party on Saturday at 7 p.m. at my house. Would you like to come? Let me know if you can make it, because I need to know how much food to buy.
-See you soon,
-Olek</p>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">11</span> Zadania w stylu egzaminu</div>
+<p>Zadania są autorskie. Do każdego napisz 50–120 wyrazów i policz je w liczniku z §3.</p>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–10), e-mail</span>
+<p>Znalazłeś na ulicy portfel. Napisz e-mail do Bena z Anglii: gdzie i kiedy go znalazłeś, co zrobiłeś, żeby odszukać właściciela, i jak zareagował właściciel. Początek: Hi Ben, Something incredible happened to me yesterday!</p>
+</div>
+<details class="answer"><summary>Przykładowa praca</summary>
+<p>I was walking home from school when I saw a black wallet under a bench in the park. There was a lot of money in it, so I got a bit nervous.</p>
+<p>First I looked for a name inside and I found a library card. I went to the library and the librarian phoned the owner. We waited for him together.</p>
+<p>He came after ten minutes and he was so happy that he hugged me! His name was Mr Nowak and he had lost the wallet two days before. He gave me two cinema tickets to say thank you.</p>
+<p>What would you do in my place? Write soon!</p>
+<p>Bye, XYZ</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–10), wpis na blogu</span>
+<p>Twoja klasa posadziła drzewa w pobliżu szkoły. Napisz wpis na blogu: skąd wziął się ten pomysł, jak przebiegała praca i dlaczego zachęcasz innych do podobnych akcji. Początek: Hi everyone! We've done something really useful this week.</p>
+</div>
+<details class="answer"><summary>Przykładowa praca</summary>
+<p>My class has planted twenty trees near our school. It was our biology teacher's idea. She showed us old photos of our street and we noticed that there used to be a small forest there.</p>
+<p>We started on Monday morning. The boys dug the holes and I carried water with my friends. It was cold and my boots were full of mud, but we sang songs and had a great time.</p>
+<p>You should try it too! Trees give us shade in summer and they are home to many birds. Besides, you will feel proud every time you walk past them.</p>
+<p>Have you ever planted a tree? Tell me in the comments!</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–4), oceń treść</span>
+<p>Polecenie: napisz, dokąd pojechałeś, co tam robiłeś i co Ci się nie podobało. Praca: „I went to Gdańsk with my aunt because she wanted to see the sea. I walked on the beach. The weather was very, very bad.” Ile punktów za treść?</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Podpunkt 1 rozwinięty (z kim i dlaczego). Podpunkt 2 tylko wspomniany. Podpunkt 3 też tylko wspomniany, bo „very, very” to nie rozwinięcie. Trzy odniesione, jeden rozwinięty: <strong>2 punkty z 4</strong>. Tekst ma do tego mniej niż 40 wyrazów, więc inne kryteria nie byłyby oceniane.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3), popraw pracę z zadania 3</span>
+<p>Dopisz po jednym zdaniu do podpunktów 2 i 3, tak żeby były rozwinięte.</p>
+</div>
+<details class="answer"><summary>Przykład</summary>
+<p>I walked on the beach <strong>and collected shells for my little sister. We also visited an old ship.</strong> The weather was very bad: <strong>it rained for three days, so we couldn't swim at all.</strong> Teraz za treść są 4 punkty.</p>
+</details>
 </section>
-<section id="misja">
-<div class="part-heading"><span class="part-num">12</span> Test końcowy — MISJA</div>
-<ol>
-<li>Napisz nieformalne powitanie: ______ Anna,</li>
-<li>Napisz formalne powitanie (z nazwiskiem): ______ Mr Smith,</li>
-<li>Napisz formalne pożegnanie (bez nazwiska): ______</li>
-<li>Napisz nieformalne pożegnanie: ______</li>
-<li>Zwrot formalny: <em>I look forward to ______.</em></li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>Hi · 2. Dear · 3. Yours faithfully · 4. See you soon / Love · 5. hearing from you</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Tylko pierwsza możliwość dodaje nową informację. Very i a lot się nie liczą."><h5>1. Które zdanie rozwija podpunkt „napisz, jak spędziłeś wieczór”: „We watched a film.”?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">It was good.</button><button type="button" class="quiz-opt" data-a="1">It was very, very good.</button><button type="button" class="quiz-opt" data-a="0">It was about a boy who lives with wolves.</button><button type="button" class="quiz-opt" data-a="3">I liked it a lot.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Wpis czytają wszyscy, więc pytasz wszystkich."><h5>2. Najlepsze zakończenie wpisu na blogu to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">What about you? Tell me in the comments!</button><button type="button" class="quiz-opt" data-a="3">Dear readers,</button><button type="button" class="quiz-opt" data-a="2">See you soon, Emma!</button><button type="button" class="quiz-opt" data-a="1">Yours faithfully, XYZ</button></div></div><div class="quiz-q" data-ok="0" data-fb="Poniżej 40 wyrazów ocenia się tylko treść."><h5>3. Praca ma 37 wyrazów, a wszystkie podpunkty są rozwinięte. Najwyższy możliwy wynik to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">10 punktów</button><button type="button" class="quiz-opt" data-a="3">7 punktów</button><button type="button" class="quiz-opt" data-a="0">4 punkty</button><button type="button" class="quiz-opt" data-a="2">0 punktów</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dwa odniesione i dwa rozwinięte dają 2 punkty."><h5>4. Uczeń świetnie opisał dwa podpunkty, a trzeci pominął. Za treść dostanie</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">2 punkty</button><button type="button" class="quiz-opt" data-a="2">4 punkty</button><button type="button" class="quiz-opt" data-a="1">3 punkty</button><button type="button" class="quiz-opt" data-a="3">0 punktów</button></div></div><div class="quiz-q" data-ok="0" data-fb="So wprowadza skutek. Because wprowadziłoby przyczynę."><h5>5. „I missed the bus, ___ I walked to school.”</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">although</button><button type="button" class="quiz-opt" data-a="3">when</button><button type="button" class="quiz-opt" data-a="0">so</button><button type="button" class="quiz-opt" data-a="1">because</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>Wpis na blogu (blog post)</dt><dd>tekst opublikowany na blogu, skierowany do wszystkich czytelników</dd></div><div class="def-item"><dt>Odniesienie do podpunktu</dt><dd>choćby minimalna, zrozumiała informacja na temat podany w podpunkcie</dd></div><div class="def-item"><dt>Rozwinięcie podpunktu</dt><dd>dwie informacje albo jedna opisana dokładniej; słowa very, much, a lot nie wystarczą</dd></div><div class="def-item"><dt>Spójność (coherence)</dt><dd>logiczne powiązanie zdań i akapitów</dd></div><div class="def-item"><dt>Zakres środków językowych (range)</dt><dd>różnorodność i precyzja słów oraz konstrukcji</dd></div><div class="def-item"><dt>Łącznik (linking word)</dt><dd>wyraz łączący zdania, np. because, so, however</dd></div><div class="def-item"><dt>Formy skrócone (contractions)</dt><dd>I'm, don't, can't; używane w stylu nieformalnym</dd></div></dl>
 </section>
 <section id="fiszki">
-<div class="part-heading"><span class="part-num">13</span> Fiszki</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th></tr></thead>
-<tbody>
-<tr><td><em>Dear Sir or Madam</em></td><td>Yours faithfully</td></tr>
-<tr><td><em>Dear Mr Smith</em></td><td>Yours sincerely</td></tr>
-<tr><td><em>Hi Anna</em></td><td>Love / See you soon</td></tr>
-<tr><td><em>I look forward to…</em></td><td>hearing from you</td></tr>
-<tr><td><em>I am writing to…</em></td><td>cel pisania</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Nie uwierzysz, co się stało!</span><span class="back">You won't believe what happened!</span><span class="card-tag tag-basic">zwroty</span></button><button class="flashcard" type="button"><span class="front">Mam świetne wieści.</span><span class="back">I've got great news.</span><span class="card-tag tag-basic">zwroty</span></button><button class="flashcard" type="button"><span class="front">Na szczęście…</span><span class="back">Luckily, …</span><span class="card-tag tag-basic">łączniki</span></button><button class="flashcard" type="button"><span class="front">Niestety…</span><span class="back">Unfortunately, …</span><span class="card-tag tag-basic">łączniki</span></button><button class="flashcard" type="button"><span class="front">W końcu…</span><span class="back">In the end, …</span><span class="card-tag tag-basic">łączniki</span></button><button class="flashcard" type="button"><span class="front">Dlatego…</span><span class="back">That's why…</span><span class="card-tag tag-basic">łączniki</span></button><button class="flashcard" type="button"><span class="front">Najlepsze było…</span><span class="back">The best part was…</span><span class="card-tag tag-exam">rozwijanie</span></button><button class="flashcard" type="button"><span class="front">Byłem zaskoczony, że…</span><span class="back">I was surprised that…</span><span class="card-tag tag-exam">rozwijanie</span></button><button class="flashcard" type="button"><span class="front">Odpisz szybko!</span><span class="back">Write back soon!</span><span class="card-tag tag-exam">e-mail</span></button><button class="flashcard" type="button"><span class="front">Napiszcie w komentarzach!</span><span class="back">Tell me in the comments!</span><span class="card-tag tag-exam">blog</span></button><button class="flashcard" type="button"><span class="front">Zdecydowałem się pomóc, bo…</span><span class="back">I decided to help because…</span><span class="card-tag tag-exam">rozwijanie</span></button><button class="flashcard" type="button"><span class="front">Robić zdjęcia</span><span class="back">take photos</span><span class="card-tag tag-basic">słówka</span></button><button class="flashcard" type="button"><span class="front">Dear Mr Smith, …</span><span class="back">Yours sincerely,</span><span class="card-tag tag-extra">formalny</span></button><button class="flashcard" type="button"><span class="front">Dear Sir or Madam, …</span><span class="back">Yours faithfully,</span><span class="card-tag tag-extra">formalny</span></button><button class="flashcard" type="button"><span class="front">Czekam na odpowiedź (formalnie)</span><span class="back">I look forward to hearing from you.</span><span class="card-tag tag-extra">formalny</span></button></div>
 </section>
 <section id="ciekawostki">
-<div class="part-heading"><span class="part-num">14</span> Ciekawostki</div>
-<ul>
-<li>W brytyjskim angielskim po <em>Dear</em> zwykle stawia się przecinek, w amerykańskim też — to kwestia konwencji, nie błąd.</li>
-<li><em>Yours faithfully</em> i <em>Yours sincerely</em> to dwa różne pożegnania, których nie wolno mieszać.</li>
-<li>Zwrot <em>Looking forward to hearing from you</em> bez <em>I</em> jest poprawny w mailach, ale w egzaminie lepiej pełne zdanie.</li>
-</ul>
+<div class="part-heading"><span class="part-num">15</span> Ciekawostki</div>
+<div class="card card-extra">
+<span class="card-label">Skąd słowo blog</span>
+<p>Blog to skrót od <strong>weblog</strong>, czyli dziennika (log) w sieci (web). Słowo log oznaczało najpierw dziennik okrętowy.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Dlaczego XYZ</span>
+<p>Prace na egzaminie są kodowane, a egzaminator nie może wiedzieć, kto pisał. Dlatego w poleceniu prosi się o podpis XYZ.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Yours faithfully czy sincerely</span>
+<p>Pomaga szkolna reguła: <strong>S i S się nie lubią</strong>, czyli Sir i sincerely nie stoją w jednym liście. Po Dear Sir piszesz faithfully.</p>
+</div>
 </section>
-<footer class="footer"><p>Lekcja L026 – Pisanie: e-mail i list • wersja 1.0 • 2026-10-15</p></footer>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
+<ul>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (bip.cke.gov.pl/attachments/download/9818, pobrany 2026-12-22): formy wypowiedzi, długość, kryteria, tabela punktów za treść, definicje „odniósł się” i „rozwinął”, zasada 40 wyrazów.</li>
+<li>jaksieuczyc.pl, „Wpis na blog na egzaminie ósmoklasisty z angielskiego”: porównanie e-maila i wpisu (pobrane 2026-12-22).</li>
+<li>Wszystkie przykładowe prace i polecenia są autorskie.</li>
+</ul>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<h3>LOG ZMIAN — 2026-12-22</h3>
+<p><strong>Dodano:</strong> wpis na blogu, oficjalną punktację CKE, rozwijanie podpunktów, dwa pełne wzory, cztery zadania egzaminacyjne, klocki <code>ang-punkty</code> i <code>ang-email</code> (tryb blog), mity, mapę, źródła.</p>
+<p><strong>Zachowano z poprzedniej wersji:</strong> pary powitanie i pożegnanie, zwroty formalne, łączniki, ćwiczenia (przeniesione do §8), błędy z kliniki.</p>
+<p><strong>Zmieniono:</strong> poprzednia wersja uczyła głównie listu formalnego, którego nie ma na egzaminie E8. Liczba wyrazów i kryteria były oznaczone „do sprawdzenia”, teraz są z informatora. Poprzednia wersja: <code>angielski/plany/niewykorzystane/ANG-L026_materialy_robocze_v1.md</code>.</p>
+</details>
+</section>
+<footer class="footer"><p>Język angielski · lekcja L026 · pisanie</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCKI angielskiego — zadania otwarte egzaminu E8.
+   ang-transformacje   zdanie, wyraz-klucz, limit 4 wyrazów: znaczenie → wzór → złożenie → liczenie wyrazów
+   ang-punkty          kalkulator punktów za treść według tabeli CKE (wspomniany / rozwinięty) i limity w pozostałych kryteriach
+   ang-email {f="mail"} e-mail albo wpis na blogu (f="blog") z trzech podpunktów: dokładasz rozwinięcia, widzisz tekst i liczbę wyrazów; pod spodem licznik własnego tekstu */
+(function () {
+  var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', TS = 'var(--text-soft,#4a5568)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  function glowny(b) { b.style.cssText += ';background:var(--accent,#0b6394);color:var(--bg,#fff);border-color:var(--accent,#0b6394);font-weight:700;padding:9px 16px'; return b; }
+  function klc(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:5px 10px;border-radius:8px;font-weight:700;color:var(--surface,#fff);background:' + (k || KA) + '">' + w + '</span>'; }
+  var TR = [
+    {k: 'SUCH', a: 'The film was so funny that we laughed all evening.', b: ['It was', 'that we laughed all evening.'], o: ['such', 'a', 'funny', 'film'], w: 'such + a/an + przymiotnik + rzeczownik', z: 'Film był tak śmieszny, że się śmialiśmy.', u: 'So stoi przed samym przymiotnikiem (so funny). Such potrzebuje rzeczownika (such a funny film).'},
+    {k: 'NEVER', a: 'This is my first trip to Spain.', b: ['I', 'to Spain before.'], o: ['have', 'never', 'been'], w: 'have/has + never + III forma', z: 'Jestem tam pierwszy raz, czyli nigdy wcześniej nie byłem.', u: '„Before” na końcu i brak daty podpowiadają Present Perfect.'},
+    {k: 'ENOUGH', a: 'Tim is too young to drive a car.', b: ['Tim isn’t', 'drive a car.'], o: ['old', 'enough', 'to'], w: 'not + przymiotnik + enough + to', z: 'Za młody, czyli nie dość stary.', u: 'Przymiotnik zmienia się na przeciwny, a enough stoi po nim.'},
+    {k: 'AS', a: 'Ben is taller than Adam.', b: ['Adam isn’t', 'Ben.'], o: ['as', 'tall', 'as'], w: 'not + as + przymiotnik + as', z: 'Ben jest wyższy, więc Adam nie jest tak wysoki jak Ben.', u: 'Między as i as stoi forma podstawowa: tall, nie taller.'},
+    {k: 'STOLEN', a: 'Somebody stole my bike yesterday.', b: ['My bike', 'yesterday.'], o: ['was', 'stolen'], w: 'was/were + III forma', z: 'Nie wiadomo kto, ważne co się stało: strona bierna.', u: 'Yesterday oznacza przeszłość, dlatego was, a nie is.'},
+    {k: 'FOR', a: 'Anna moved to this street three years ago.', b: ['Anna has', 'three years.'], o: ['lived', 'here', 'for'], w: 'has + III forma + for + okres', z: 'Przeprowadziła się trzy lata temu i nadal tu mieszka.', u: 'For łączy się z długością czasu (for three years), a since z początkiem (since 2023).'}
+  ];
+  KLOCKI.def('ang-transformacje', {
+    opis: 'Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="at-t" style="margin-bottom:6px"></div><div class="at-z" style="font-size:16.5px;line-height:1.7"></div><div class="at-b" style="margin-top:8px"></div><div class="at-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.at-' + z); }, i = 0, s = 0, cs = TR.map(function (t, n) { var c = KLOCKI.ui.chip(t.k, n === 0, function () { i = n; s = 0; cs.forEach(function (d, m) { KLOCKI.ui.zaznacz(d, m === n); }); rys(); }); q('t').appendChild(c); return c; });
+      var b1 = glowny(KLOCKI.ui.btn('', function () { s = (s + 1) % 4; rys(); })), b2 = KLOCKI.ui.btn('Wstecz', function () { if (s) { s--; rys(); } }); q('b').appendChild(b1); q('b').appendChild(b2);
+      function rys() {
+        var T = TR[i], lu = '<span style="display:inline-block;min-width:110px;border-bottom:2px dotted ' + KB + '">&nbsp;</span>';
+        q('z').innerHTML = '<div lang="en">' + T.a + '</div><div style="margin:4px 0">' + klc(T.k, KB) + '</div><div lang="en">' + T.b[0] + ' ' + (s === 3 ? T.o.map(function (w) { return klc(w, w.toUpperCase() === T.k ? KB : KA); }).join('') : lu) + ' ' + T.b[1] + '</div>';
+        b1.textContent = ['Co znaczy zdanie?', 'Jaki wzór?', 'Pokaż odpowiedź', 'Jeszcze raz'][s]; b2.style.visibility = s ? 'visible' : 'hidden';
+        q('w').innerHTML = s === 0 ? 'Uzupełnij lukę tak, żeby znaczenie zostało takie samo. Najwyżej 4 wyrazy, wyrazu-klucza nie wolno zmienić. Najpierw spróbuj sam.' : '<div><b>1. Znaczenie:</b> ' + T.z + '</div>' + (s > 1 ? '<div><b>2. Wzór:</b> ' + T.w + '</div>' : '') + (s > 2 ? '<div><b>3. Odpowiedź:</b> <span lang="en"><b>' + T.o.join(' ') + '</b></span>, wyrazów: ' + T.o.length + ' (limit 4).</div><div>' + T.u + '</div>' : '');
+      }
+      rys();
+    }
+  });
+
+  var EM = [
+    {n: 'Dlaczego zdecydowałeś się pomóc w schronisku', k: KA, z: ['I decided to help at an animal shelter last weekend.', 'I love dogs, but we can’t have one at home because our flat is too small.', 'My cousin works there, so she showed me everything.']},
+    {n: 'Co tam robiłeś', k: KB, z: ['On Saturday I walked three dogs and cleaned their boxes.', 'It was hard work, but the dogs were really friendly.', 'The smallest one, Rocky, wanted to play all the time!']},
+    {n: 'Co śmiesznego się wydarzyło', k: KC, z: ['Something funny happened when we were leaving.', 'Rocky jumped into my cousin’s car and didn’t want to get out.', 'We laughed so much that people started looking at us.']}];
+  var KON = 'Have you ever helped animals? Write and tell me about it!';
+  var FO = {mail: {n: 'E-mail', p: 'Hi Tom,<br>I had an unusual weekend!', e: EM, k: KON, z: 'Bye,<br>XYZ', w: 'Piszesz do <b>jednej osoby</b>: powitanie z imieniem, pytanie do niej na końcu, pożegnanie i podpis XYZ.'},
+    blog: {n: 'Wpis na blogu', p: 'Hi everyone! I’ve got a new hobby.', k: 'Is there a garden at your school? Tell me in the comments!', z: '', w: 'Piszesz do <b>wszystkich czytelników</b>: bez „Dear Tom” i bez pożegnania jak w liście. Na końcu możesz zapytać czytelników o zdanie.', e: [
+    {n: 'Dlaczego zająłeś się szkolnym ogrodem', k: KA, z: ['I started looking after our school garden last month.', 'My friend Ola asked me for help because the plants were dying.', 'At first I thought it would be boring, but now I love it!']},
+    {n: 'Co tam robisz', k: KB, z: ['We meet twice a week after lessons.', 'I water the plants and take photos of them, and Ola plants new vegetables.', 'We have already grown some delicious tomatoes.']},
+    {n: 'Co ciekawego się wydarzyło', k: KC, z: ['Last Thursday something unusual happened.', 'When I was watering the flowers, I noticed a small hedgehog under the bench.', 'It was sleeping in my hat, so I went home without it!']}]}};
+  function ile(t) { var m = t.replace(/[–—]/g, ' ').match(/[^\s.,!?;:()"„”]+/g); return m ? m.length : 0; }
+  KLOCKI.def('ang-email', {
+    opis: 'E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu.',
+    domyslne: {f: 'mail'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="ae-f" style="margin-bottom:6px"></div><div class="ae-s"></div><div class="ae-m" lang="en" style="' + RAMKA + ';font-size:16px"></div><div class="ae-w" aria-live="polite" style="' + RAMKA + '"></div><label style="display:block;margin-top:14px;font-weight:700">Twój tekst: wpisz lub wklej, licznik policzy wyrazy<textarea class="ae-t" rows="6" lang="en" spellcheck="false" style="display:block;box-sizing:border-box;width:100%;margin-top:6px;padding:10px;border-radius:10px;border:1px solid var(--border,#cbd5e1);background:var(--surface,#fff);color:var(--text);font:16px/1.5 system-ui,sans-serif"></textarea></label><div class="ae-l" aria-live="polite" style="margin-top:6px;font-size:15px"></div>';
+      var q = function (z) { return host.querySelector('.ae-' + z); }, st = [1, 0, 0], ok = false, f = FO[opc.f] ? opc.f : 'mail', cs = [];
+      Object.keys(FO).forEach(function (z) { var c = KLOCKI.ui.chip(FO[z].n, z === f, function () { f = z; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === f); }); rys(); }); cs.push([c, z]); q('f').appendChild(c); });
+      function ocena(n) { return n < 50 ? 'za krótko: minimum to 50' : n > 120 ? 'za długo: maksimum to 120' : 'mieści się w granicach 50–120'; }
+      EM.forEach(function (e, i) { q('s').appendChild(KLOCKI.ui.suwak('Podpunkt ' + (i + 1), 0, 3, 1, st[i], function (v, el) { st[i] = v; el.textContent = v + (v === 1 ? ' zdanie' : v ? ' zdania' : ' zdań'); if (ok) rys(); })); });
+      function rys() {
+        var B = FO[f], EM = B.e, KON = B.k, t = EM.map(function (e, i) { return e.z.slice(0, st[i]).join(' '); }), n = ile(t.join(' ') + ' ' + KON);
+        q('m').innerHTML = '<div style="color:' + TS + '">' + B.p + ' <span lang="pl" style="font-size:13px">(początek podany w zadaniu, nie liczy się)</span></div>' + t.map(function (x, i) { return x ? '<p style="margin:6px 0;padding-left:9px;border-left:4px solid ' + EM[i].k + '">' + x + '</p>' : ''; }).join('') + '<p style="margin:6px 0">' + KON + '</p>' + (B.z ? '<div>' + B.z + '</div>' : '');
+        q('w').innerHTML = EM.map(function (e, i) { return '<div><b style="color:' + e.k + '">' + (i + 1) + '. ' + e.n + ':</b> ' + (st[i] === 0 ? '<b style="color:var(--c-error,#b83a45)">pominięte ✗</b>' : st[i] === 1 ? 'tylko wspomniane, dodaj szczegół' : '<b style="color:var(--c-basic,#2e7d4f)">rozwinięte ✓</b>') + '</div>'; }).join('') + '<div style="margin-top:6px"><b>' + n + ' wyrazów</b>, ' + ocena(n) + '.</div><div style="margin-top:6px;font-size:14.5px">' + B.w + '</div>';
+      }
+      q('t').addEventListener('input', function () { var n = ile(this.value); q('l').innerHTML = n ? '<b>' + n + ' wyrazów</b>, ' + ocena(n) + '. Tekst zostaje tylko na tym ekranie, nie jest zapisywany.' : ''; });
+      ok = true; rys();
+    }
+  });
+  function tresc(o, z) { return o === 3 ? z + 1 : o === 2 ? (z === 2 ? 2 : 1) : o === 1 ? z : 0; }   // odniesione, rozwinięte → punkty (informator CKE)
+  KLOCKI.def('ang-punkty', {
+    opis: 'Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="ap-s"></div><div class="ap-g"></div><div class="ap-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.ap-' + z); }, st = [2, 1, 0], n = 80, ok = false, NA = ['pominięty', 'wspomniany', 'rozwinięty'];
+      st.forEach(function (w, i) { q('s').appendChild(KLOCKI.ui.suwak('Podpunkt ' + (i + 1), 0, 2, 1, w, function (v, e) { st[i] = v; e.textContent = NA[v]; if (ok) rys(); })); });
+      q('s').appendChild(KLOCKI.ui.suwak('Wyrazy', 20, 140, 5, n, function (v, e) { n = v; e.textContent = String(v); if (ok) rys(); }));
+      function rys() {
+        var o = st.filter(function (v) { return v > 0; }).length, z = st.filter(function (v) { return v > 1; }).length, t = tresc(o, z), mx = t === 0 || n < 40 ? 0 : t === 1 ? 1 : 2, K = [['Treść', t, 4, KA], ['Spójność', mx, 2, KB], ['Zakres języka', mx, 2, KB], ['Poprawność', mx, 2, KB]];
+        q('g').innerHTML = K.map(function (k) { var c = ''; for (var i = 0; i < k[2]; i++) c += '<span style="display:inline-block;width:26px;height:22px;margin-right:4px;border-radius:5px;border:2px solid ' + k[3] + ';background:' + (i < k[1] ? k[3] : 'transparent') + '"></span>'; return '<div style="display:flex;align-items:center;gap:10px;margin:7px 0"><span style="width:118px;font-size:15px">' + k[0] + '</span><span>' + c + '</span><b>' + (k[0] === 'Treść' ? k[1] : 'do ' + k[1]) + '</b></div>'; }).join('');
+        q('w').innerHTML = '<div>Odniesione podpunkty: <b>' + o + '</b>, w tym rozwinięte: <b>' + z + '</b>. Za treść <b>' + t + ' z 4</b>.</div><div>Razem można dostać najwyżej <b>' + (t + 3 * mx) + ' z 10</b> punktów.</div>' + (t === 0 ? '<div style="color:var(--c-error,#b83a45)">Zero za treść oznacza zero za całą pracę.</div>' : n < 40 ? '<div style="color:var(--c-error,#b83a45)">Mniej niż 40 wyrazów: oceniana jest tylko treść.</div>' : t === 1 ? '<div style="color:var(--c-error,#b83a45)">Przy 1 punkcie za treść pozostałe kryteria też dają najwyżej po 1.</div>' : n < 50 ? '<div>Za krótko: polecenie wymaga co najmniej 50 wyrazów.</div>' : n > 120 ? '<div>Za długo: polecenie mówi o 120 wyrazach. Dłuższy tekst to też więcej okazji do błędów.</div>' : '');
+      }
+      ok = true; rys();
+    }
+  });
+  KLOCKI.angE8 = {TR: TR, tresc: tresc};   // do testów
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

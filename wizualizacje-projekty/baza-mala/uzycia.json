@@ -260,6 +260,7 @@
   "lancuch-przemian": "klocek",
   "karta-bhp": "klocek",
   "uklad-okresowy": "klocek",
+  "pol-budowa": "klocek",
   "petla-regulacji": "klocek",
   "profil-energii": "klocek",
   "gra-klasyfikacja": "klocek",
@@ -295,6 +296,7 @@
   "pit-polowki": "klocek",
   "ang-transformacje": "klocek",
   "ang-email": "klocek",
+  "ang-punkty": "klocek",
   "estryfikacja": "klocek",
   "palniki": "klocek",
   "row-waga": "klocek",
@@ -784,6 +786,9 @@
   "uklad-okresowy": {
    "P01": 1
   },
+  "pol-budowa": {
+   "POL.08.E01.probny_e8_2026_12": 2
+  },
   "petla-regulacji": {
    "BIO.02.B2c.oddychanie_wydalanie": 1,
    "BIO.02.B2e.uklad_dokrewny": 1,
@@ -895,7 +900,11 @@
    "ANG.01.E01.probny_e8_2026_12": 1
   },
   "ang-email": {
-   "ANG.01.E01.probny_e8_2026_12": 1
+   "ANG.01.E01.probny_e8_2026_12": 1,
+   "ANG.01.L026.pisanie_email_i_list": 1
+  },
+  "ang-punkty": {
+   "ANG.01.L026.pisanie_email_i_list": 1
   },
   "estryfikacja": {
    "LKO_ORG06_estry": 1
@@ -1611,7 +1620,7 @@
   "przewodnik-izolator",
   "linie-pola",
   "ang-transformacje",
-  "ang-email",
+  "ang-punkty",
   "estryfikacja",
   "nadmiar-substratu",
   "reakcje-przewidz",
@@ -1656,6 +1665,7 @@
   "uklad-okresowy-54",
   "lancuch-przemian",
   "karta-bhp",
+  "pol-budowa",
   "petla-regulacji",
   "gra-klasyfikacja",
   "krzyzowka-mendla",
@@ -1668,6 +1678,7 @@
   "kule-ladunek",
   "elektroskop",
   "prawo-coulomba",
+  "ang-email",
   "palniki",
   "bilans-rownania",
   "zbieranie-gazu",

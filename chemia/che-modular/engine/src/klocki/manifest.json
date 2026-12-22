@@ -79,7 +79,8 @@
     "roztwor_prostokat.js": "roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie",
     "mat_figury.js": "matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu)",
     "mat_bryly.js": "matematyka: skąd wzory na pola i objętości — pole-wzory, bryla-siatka, bryla-ostroslup",
-    "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (trzy podpunkty, licznik wyrazów)"
+    "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE)",
+    "pol_pisanie.js": "polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części"
   },
   "lekcje": {
     "P01": [
@@ -627,6 +628,18 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "ang_egzamin.js"
+    ],
+    "L026": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_egzamin.js"
+    ],
+    "POL-E01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_pisanie.js"
     ]
   },
   "css": [
