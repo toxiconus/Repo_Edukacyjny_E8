@@ -245,6 +245,8 @@
   "czasteczki-3d": "klocek",
   "destylacja": "klocek",
   "izotopy": "klocek",
+  "tluszcz-budowa": "klocek",
+  "peptyd": "klocek",
   "nwd-plytki": "klocek",
   "ulam-pole": "klocek",
   "krzywe-rozpuszczalnosci": "klocek",
@@ -733,6 +735,12 @@
    "C1c_masy_sklad_procentowy": 1,
    "F05": 1
   },
+  "tluszcz-budowa": {
+   "LKO_ORG09_tluszcze": 1
+  },
+  "peptyd": {
+   "LKO_ORG10_bialka": 1
+  },
   "nwd-plytki": {},
   "ulam-pole": {},
   "krzywe-rozpuszczalnosci": {
@@ -913,6 +921,8 @@
   "probowki-wybor": {
    "C1c_kwasy_zasady_sole": 1,
    "J03": 1,
+   "LKO_ORG09_tluszcze": 1,
+   "LKO_ORG10_bialka": 2,
    "N01": 1,
    "N02": 1,
    "N04": 2,
@@ -1040,6 +1050,7 @@
    "LKO_ORG05_kwasy": 1,
    "LKO_ORG06_estry": 2,
    "LKO_ORG07_cukry": 1,
+   "LKO_ORG10_bialka": 1,
    "N04": 6
   },
   "zlewka-rx": {
@@ -1668,6 +1679,8 @@
   "zlewka-predykcja",
   "mapa-mysli",
   "destylacja",
+  "tluszcz-budowa",
+  "peptyd",
   "palenie",
   "lek-motyw",
   "zobojetnianie-jony",

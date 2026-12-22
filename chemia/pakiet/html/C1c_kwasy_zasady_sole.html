@@ -1346,7 +1346,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 /* KLOCEK: probowki-odczyn — probówki przed i po dodaniu odczynnika (barwa, osad, pęcherzyki gazu).
    Opcja tuby: lista probówek oddzielona przecinkami; w każdej: etykieta:kolor_przed:kolor_po:efekt
      kolory: czerwony, malinowy, zolty, brazowy, jasnozielony, blekitny, bezbarwny, pomaranczowy, mleczny, niebieski, szafirowy, bialy, fioletowy, zielony
-     efekt:  osad (cząstki opadają), gaz (pęcherzyki unoszą się), brak
+     efekt:  osad (cząstki opadają), gaz (pęcherzyki unoszą się), sciecie (ciecz mętnieje, kłaczki w całej objętości), brak
    Przykład: tuby="Kontrola:pomaranczowy:pomaranczowy:brak,Eten:pomaranczowy:bezbarwny:brak"
    Opcja kat: pochylenie probówek w stopniach (np. 45 przy ogrzewaniu); poziom cieczy zostaje poziomy.
    Animacja w cyklu 7 s: przed → przejście → po. Klik zatrzymuje/wznawia (montuj). */
@@ -1438,6 +1438,17 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
           x.restore();
         }
 
+        // ścięcie białka: mętna ciecz i kłaczki w całej objętości
+        if (tb.efekt === 'sciecie' && p > 0.05) {
+          x.save(); korpus(); x.clip(); x.lineWidth = 1; x.strokeStyle = 'rgba(71,85,105,.75)';
+          for (var q = 0; q < 16; q++) {
+            var qx = X + 9 + ((q * 41 + i * 13) % Math.max(1, tw - 18)), qy = lvl + 10 + ((q * 29 + i * 17) % Math.max(1, bot - lvl - 18)) + Math.sin(t + q) * 1.5;
+            x.globalAlpha = p; x.fillStyle = tb.po === 'mleczny' ? '#ffffff' : mieszaj(kol(tb.po), '#ffffff', 0.45);
+            x.beginPath(); x.ellipse(qx, qy, 6 + q % 3, 4 + q % 2, q, 0, 2 * Math.PI); x.fill(); x.stroke();
+          }
+          x.restore();
+        }
+
         // pęcherzyki gazu unoszące się po reakcji
         if (tb.efekt === 'gaz' && p > 0.1) {
           x.fillStyle = 'rgba(255,255,255,.9)';
@@ -1461,7 +1472,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 })();
 
 /* KLOCEK: probowki-wybor — kilka probówek naraz, uczeń wybiera odczynniki/metale (chipy).
-   Opcje: zestaw = metale-hcl | stracanie | kwas-weglan ; wybrane = lista kluczy po przecinku (domyślnie 3 pierwsze);
+   Opcje: zestaw = metale-hcl | stracanie | kwas-weglan | bialko | bialko-wykrywanie | tluszcze ; wybrane = lista kluczy po przecinku (domyślnie 3 pierwsze);
           kat = pochylenie probówek (np. 45 przy ogrzewaniu). Animacja rusza sama (probowki-odczyn), wybór restartuje cykl.
    Zależy od: klocki.js, pomocnicze.js, probowki_odczyn.js */
 (function () {
@@ -1490,6 +1501,34 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       pozycje: {
         Na2CO3: {et: 'Na2CO3 + HCl', przed: 'bezbarwny', po: 'bezbarwny', ef: 'gaz', rown: 'CO₃²⁻ + 2 H⁺ → H₂O + CO₂↑'},
         CaCO3: {et: 'CaCO3 + HCl', przed: 'mleczny', po: 'bezbarwny', ef: 'gaz', rown: 'CaCO₃ + 2 H⁺ → Ca²⁺ + H₂O + CO₂↑ (CaCO₃ nie jest jonem: nierozpuszczalny)'}
+      }
+    },
+    'bialko': {
+      tytul: 'Roztwór białka jaja + czynnik',
+      pozycje: {
+        T: {et: 'ogrzanie', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Ogrzanie: białko ścina się (denaturacja). Po dodaniu wody osad zostaje.'},
+        E: {et: 'etanol', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Etanol: biały osad (denaturacja). Po dodaniu wody osad zostaje.'},
+        Cu: {et: 'CuSO4', przed: 'bezbarwny', po: 'blekitny', ef: 'sciecie', rown: 'CuSO₄ (sól metalu ciężkiego): kłaczkowaty niebieskawy osad (denaturacja). Woda go nie rozpuszcza.'},
+        H: {et: 'HCl', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Kwas solny: biały osad (denaturacja). Po dodaniu wody osad zostaje.'},
+        Na: {et: 'NaCl nasyc.', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Nasycony roztwór NaCl: biały osad, ale to wysalanie, proces odwracalny.'},
+        NaW: {et: 'NaCl + woda', przed: 'mleczny', po: 'bezbarwny', ef: 'brak', rown: 'Osad po NaCl + dużo wody: osad się rozpuszcza. Białko nie było zniszczone.'}
+      }
+    },
+    'bialko-wykrywanie': {
+      tytul: 'Wykrywanie białka',
+      pozycje: {
+        N: {et: 'białko + HNO3', przed: 'bezbarwny', po: 'zolty', ef: 'sciecie', rown: 'Białko + stężony HNO₃: żółte zabarwienie (reakcja ksantoproteinowa).'},
+        B: {et: 'białko + Cu(OH)2', przed: 'niebieski', po: 'fioletowy', ef: 'brak', rown: 'Białko + świeży Cu(OH)₂ (CuSO₄ + NaOH): fioletowy roztwór (reakcja biuretowa).'},
+        S: {et: 'skrobia + HNO3', przed: 'bezbarwny', po: 'bezbarwny', ef: 'brak', rown: 'Skrobia + stężony HNO₃: brak żółtego zabarwienia. To próba kontrolna.'}
+      }
+    },
+    'tluszcze': {
+      tytul: 'Woda bromowa + kwas albo tłuszcz',
+      pozycje: {
+        O: {et: 'kwas oleinowy', przed: 'pomaranczowy', po: 'bezbarwny', ef: 'brak', rown: 'C₁₇H₃₃COOH + Br₂ → C₁₇H₃₃Br₂COOH: odbarwienie, jest wiązanie C=C.'},
+        S: {et: 'k. stearynowy', przed: 'pomaranczowy', po: 'pomaranczowy', ef: 'brak', rown: 'C₁₇H₃₅COOH + Br₂: brak odbarwienia, kwas nasycony.'},
+        P: {et: 'k. palmitynowy', przed: 'pomaranczowy', po: 'pomaranczowy', ef: 'brak', rown: 'C₁₅H₃₁COOH + Br₂: brak odbarwienia, kwas nasycony.'},
+        Ol: {et: 'olej roślinny', przed: 'pomaranczowy', po: 'bezbarwny', ef: 'brak', rown: 'Olej roślinny: odbarwienie, bo zawiera reszty kwasów nienasyconych.'}
       }
     }
   };

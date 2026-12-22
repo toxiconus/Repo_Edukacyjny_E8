@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 439 | 279 | 81 | 79 |
+| 441 | 279 | 83 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -17,12 +17,12 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | # | Identyfikator | Biblioteka | Użycia | Lekcje (liczba użyć) |
 |---|---|---|---|---|
 | 1 | `zlewka-rx` | klocek | **41** | N05 ×12, N03 ×7, F01 ×6, N02 ×4, N04 ×4, F02 ×3, F03 ×2, C2w_wzor_elementarny_rzeczywisty ×1, F17 ×1, N01 ×1 |
-| 2 | `wzor-2d` | klocek | **22** | N04 ×6, C1c_wodorki_typy_reakcji ×3, C1c_kwasy_zasady_sole ×2, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG04_glicerol ×2, LKO_ORG06_estry ×2, LKO_ORG03_alkohole ×1, LKO_ORG05_kwasy ×1, LKO_ORG07_cukry ×1 |
+| 2 | `wzor-2d` | klocek | **23** | N04 ×6, C1c_wodorki_typy_reakcji ×3, C1c_kwasy_zasady_sole ×2, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG04_glicerol ×2, LKO_ORG06_estry ×2, LKO_ORG03_alkohole ×1, LKO_ORG05_kwasy ×1, LKO_ORG07_cukry ×1, LKO_ORG10_bialka ×1 |
 | 3 | `zlewki-rx` | klocek | **20** | N04 ×18, F06 ×2 |
 | 4 | `karta-bhp` | klocek | **19** | C1c_kwasy_zasady_sole ×1, C2w_wzor_elementarny_rzeczywisty ×1, C4 ×1, F01 ×1, F02 ×1, F03 ×1, F06 ×1, J03 ×1, LKO_ORG01_alkany ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1, LKO_ORG07_cukry ×1, LKO_ORG08_mol_gazy ×1, N01 ×1, N04 ×1, X04 ×1 |
 | 5 | `lek-os` | klocek | **12** | POL.05.K03.switezianka_reduta_ordona ×2, POL.05.K10.latarnik_quo_vadis ×2, POL.05.K04.dziady_cz_ii ×1, POL.05.K05.pan_tadeusz ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K11.syzyfowe_prace ×1, POL.05.K13.kamienie_na_szaniec ×1 |
-| 6 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
-| 7 | `probowki-wybor` | klocek | **8** | N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
+| 6 | `probowki-wybor` | klocek | **11** | LKO_ORG10_bialka ×2, N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, LKO_ORG09_tluszcze ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
+| 7 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
 | 8 | `rownania-jonowe` | klocek | **7** | J03 ×2, C1c_kwasy_zasady_sole ×1, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
 | 9 | `stechiometria` | klocek | **6** | C2m_mol_masa_molowa ×1, C3 ×1, F17 ×1, N02 ×1, N05 ×1, R07 ×1 |
 | 10 | `tabela-rozpuszczalnosci` | klocek | **6** | J03 ×2, C1c_kwasy_zasady_sole ×1, N03 ×1, N04 ×1, N05 ×1 |
@@ -148,6 +148,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `oko-akomodacja` (BIO) → BIO.07.U08.uklad_nerwowy_i_zmysly
 - `osady-dwie-sole` (klocek) → J03
 - `palenie` (klocek) → N02
+- `peptyd` (klocek) → LKO_ORG10_bialka
 - `plytka-masa` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `pojemnosc` (BIO) → BIO.02.L010.dna_od_zera
 - `proba-kontrolna` (BIO) → BIO.00.REV01.organizacja_i_chemizm_zycia
@@ -169,6 +170,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `szereg-metali` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `szuflady-cech` (BIO) → BIO.02.L010.dna_od_zera
 - `titration-merged` (CHE model) → N04
+- `tluszcz-budowa` (klocek) → LKO_ORG09_tluszcze
 - `trend-tlenkow` (klocek) → N02
 - `ucho-droga` (BIO) → BIO.07.U08.uklad_nerwowy_i_zmysly
 - `uklad-okresowy` (klocek) → P01
@@ -768,6 +770,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `pary-zasad` | BIO | 2 | BIO.02.L010.dna_od_zera ×1, BIO.02.L011.jak_dna_przechowuje_informacje ×1 |
 | `pbno32Naoh` | CHE gfx/reakcje | 0 | — |
 | `pendulum` | CHE gfx/naczynia | 0 | — |
+| `peptyd` | klocek | 1 | LKO_ORG10_bialka ×1 |
 | `periodic-54` | CHE model | 0 | — |
 | `petla-regulacji` | klocek | 3 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.02.B2e.uklad_dokrewny ×1, BIO.02.B2g.homeostaza ×1 |
 | `petri` | CHE gfx/naczynia | 0 | — |
@@ -794,7 +797,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `proba-kontrolna` | BIO | 1 | BIO.00.REV01.organizacja_i_chemizm_zycia ×1 |
 | `probowki` | klocek | 2 | N04 ×1, P01 ×1 |
 | `probowki-odczyn` | klocek | 10 | C2w_wzor_elementarny_rzeczywisty ×1, C4 ×3, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, N04 ×2 |
-| `probowki-wybor` | klocek | 8 | C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N04 ×2, N05 ×1, X04 ×1 |
+| `probowki-wybor` | klocek | 11 | C1c_kwasy_zasady_sole ×1, J03 ×1, LKO_ORG09_tluszcze ×1, LKO_ORG10_bialka ×2, N01 ×1, N02 ×1, N04 ×2, N05 ×1, X04 ×1 |
 | `proc-punkty` | klocek | 0 | — |
 | `proc-setka` | klocek | 0 | — |
 | `proc-zmiany` | klocek | 0 | — |
@@ -868,6 +871,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `timeline` | CHE model | 0 | — |
 | `titration` | CHE gfx/sceny | 0 | — |
 | `titration-merged` | CHE model | 1 | N04 ×1 |
+| `tluszcz-budowa` | klocek | 1 | LKO_ORG09_tluszcze ×1 |
 | `transfuzja` | BIO | 2 | BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja ×1, BIO.07.U04.krazenie_krew_odpornosc ×1 |
 | `transport-blona` | BIO | 3 | BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.01.L005.blona_komorkowa_i_transport_substancji ×1 |
 | `trend-tlenkow` | klocek | 1 | N02 ×1 |
@@ -890,7 +894,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `wykres-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
 | `wykres-zlozonego` | POL | 1 | POL.02.G15.zdania_wspolrzedne ×1 |
 | `wymiana-gazowa` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |
-| `wzor-2d` | klocek | 22 | C1c_kwasy_zasady_sole ×2, C1c_wodorki_typy_reakcji ×3, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×2, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×2, LKO_ORG07_cukry ×1, N04 ×6 |
+| `wzor-2d` | klocek | 23 | C1c_kwasy_zasady_sole ×2, C1c_wodorki_typy_reakcji ×3, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×2, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×2, LKO_ORG07_cukry ×1, LKO_ORG10_bialka ×1, N04 ×6 |
 | `wzor-z-procentow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `zad-tlumacz` | klocek | 0 | — |
 | `zbieranie-gazu` | klocek | 4 | LKO_ORG08_mol_gazy ×1, N01 ×2, N04 ×1 |
@@ -1082,6 +1086,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | chemia | LKO_ORG06_estry | `bilans-rownania` ×1, `estryfikacja` ×1, `karta-bhp` ×1, `wzor-2d` ×2 |
 | chemia | LKO_ORG07_cukry | `haworth` ×1, `karta-bhp` ×1, `wzor-2d` ×1 |
 | chemia | LKO_ORG08_mol_gazy | `kalkulator-mola` ×1, `karta-bhp` ×1, `mol-gazu` ×1, `objetosci-gazow` ×1, `trojkat-przeliczen` ×2, `wzor-z-procentow` ×1, `zbieranie-gazu` ×1 |
+| chemia | LKO_ORG09_tluszcze | `probowki-wybor` ×1, `tluszcz-budowa` ×1 |
+| chemia | LKO_ORG10_bialka | `peptyd` ×1, `probowki-wybor` ×2, `wzor-2d` ×1 |
 | chemia | LKO_STECH_masy_stechiometria | — |
 | chemia | LKO_SYM-A2_symulacja_etap_II | — |
 | chemia | LKO_Z36_konfiguracje_do_z36 | — |

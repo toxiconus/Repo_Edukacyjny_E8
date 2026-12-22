@@ -3,11 +3,12 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 572 KB)
+## .  (20 pl., 802 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 53 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 113 KB
+- ⚠`index.html` 230 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
 ## angielski  (11 pl., 2.3 MB)
@@ -174,7 +175,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `BIO.011w.v01.00.html` 27 KB
 
 ## chemia  (2 pl., 18 KB)
-- `INDEKS.html` 17 KB
+- `INDEKS.html` 18 KB
 - `PLAN_LEKCJI.md` 0 KB
 
 ## chemia/archiwum  (1 pl., 1 KB)
@@ -210,7 +211,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che  (1 pl., 1 KB)
 - `README.md` 1 KB
 
-## chemia/che-modular  (17 pl., 219 KB)
+## chemia/che-modular  (17 pl., 220 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
 - ⚠`PROGRESS.md` 82 KB
 
@@ -363,7 +364,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (92 pl., 1024 KB)
+## chemia/che-modular/engine/src/klocki  (92 pl., 1.0 MB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -572,16 +573,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/wizualizacje_r4  (1 pl., 35 KB)
 - `Wizualizacje_do_lekcji_R4.html` 35 KB
 
-## chemia/html  (128 pl., 19.0 MB)
+## chemia/html  (128 pl., 19.1 MB)
 - (zwinięte; `ls chemia/html`) — duże:
-- ⚠`C1c_konfiguracje_elektronowe.html` 281 KB
-- ⚠`C1c_kwasy_zasady_sole.html` 284 KB
-- ⚠`C1c_masy_sklad_procentowy.html` 274 KB
-- ⚠`C1c_wodorki_typy_reakcji.html` 280 KB
+- ⚠`C1c_konfiguracje_elektronowe.html` 284 KB
+- ⚠`C1c_kwasy_zasady_sole.html` 287 KB
+- ⚠`C1c_masy_sklad_procentowy.html` 277 KB
+- ⚠`C1c_wodorki_typy_reakcji.html` 283 KB
 - ⚠`C2m_mol_masa_molowa.html` 133 KB
-- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 193 KB
+- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 194 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 130 KB
-- ⚠`C4_doswiadczenia_zbiorczo.html` 145 KB
+- ⚠`C4_doswiadczenia_zbiorczo.html` 148 KB
 
 ## chemia/lekcje_md/00  (6 pl., 275 KB)
 - ⚠`CHE.00.LAB.doswiadczenia.md` 66 KB
@@ -665,19 +666,19 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/notatki  (1 pl., 5 KB)
 - `H3O_jon_hydroniowy_woda.md` 5 KB
 
-## chemia/pakiet  (1 pl., 23 KB)
-- `okladka.html` 23 KB
+## chemia/pakiet  (1 pl., 24 KB)
+- `okladka.html` 24 KB
 
-## chemia/pakiet/html  (72 pl., 13.2 MB)
+## chemia/pakiet/html  (72 pl., 13.3 MB)
 - (zwinięte; `ls chemia/pakiet/html`) — duże:
-- ⚠`C1c_konfiguracje_elektronowe.html` 300 KB
-- ⚠`C1c_kwasy_zasady_sole.html` 304 KB
-- ⚠`C1c_masy_sklad_procentowy.html` 293 KB
-- ⚠`C1c_wodorki_typy_reakcji.html` 300 KB
+- ⚠`C1c_konfiguracje_elektronowe.html` 303 KB
+- ⚠`C1c_kwasy_zasady_sole.html` 307 KB
+- ⚠`C1c_masy_sklad_procentowy.html` 296 KB
+- ⚠`C1c_wodorki_typy_reakcji.html` 303 KB
 - ⚠`C2m_mol_masa_molowa.html` 153 KB
-- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 212 KB
+- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 213 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 150 KB
-- ⚠`C4_doswiadczenia_zbiorczo.html` 165 KB
+- ⚠`C4_doswiadczenia_zbiorczo.html` 168 KB
 
 ## chemia/pakiet/md  (72 pl., 2.5 MB)
 - (zwinięte; `ls chemia/pakiet/md`) — duże:
@@ -695,7 +696,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PILNE_F20_klinika_bledow_fundamentow.md` 21 KB
 - `PILNE_F21_zadania_transferowe_i_diagnostyka.md` 23 KB
 
-## chemia/plany  (34 pl., 941 KB)
+## chemia/plany  (34 pl., 943 KB)
 - (zwinięte; `ls chemia/plany`) — duże:
 - ⚠`BANK_PYTAN_CHE.md` 89 KB
 - ⚠`CHE_SPIS_TRESCI.md` 59 KB
@@ -771,7 +772,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PROMPT_ulepszenia_F.md` 6 KB
 - `PROMPT_ulepszenia_F_v15.md` 12 KB
 
-## eksport  (23 pl., 131 KB)
+## eksport  (24 pl., 134 KB)
 - (zwinięte; `ls eksport`)
 
 ## eksport/grafiki  (1 pl., 7 KB)
@@ -800,7 +801,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## matematyka/slowniki  (13 pl., 9 KB)
 - (zwinięte; `ls matematyka/slowniki`)
 
-## narzedzia  (41 pl., 238 KB)
+## narzedzia  (42 pl., 250 KB)
 - (zwinięte; `ls narzedzia`)
 
 ## narzedzia/jednorazowe  (5 pl., 14 KB)
@@ -810,11 +811,11 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 219 KB)
-- ⚠`index.html` 107 KB
+## okladki  (8 pl., 220 KB)
+- ⚠`index.html` 108 KB
 - `okladka_angielski.html` 13 KB
 - `okladka_biologia.html` 24 KB
-- `okladka_chemia.html` 28 KB
+- `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
 - `okladka_matematyka.html` 6 KB
 - `okladka_olimpiada.html` 5 KB
@@ -939,7 +940,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 200 KB
 - ⚠`LKO_METALE_szereg_jonowe_otrzymywanie.html` 196 KB
 - ⚠`LKO_ORG01_alkany.html` 236 KB
-- ⚠`LKO_ORG02_alkeny.html` 226 KB
+- ⚠`LKO_ORG02_alkeny.html` 227 KB
 
 ## olimpiada/LKO_pakiet/md  (19 pl., 673 KB)
 - (zwinięte; `ls olimpiada/LKO_pakiet/md`)
@@ -1241,9 +1242,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 178 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 179 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
-- `KATALOG_KLOCKOW.md` 41 KB
+- `KATALOG_KLOCKOW.md` 42 KB
 - `README.md` 3 KB
 - ⚠`UZYCIA_WIZUALIZACJI.md` 76 KB
 - `uzycia.json` 41 KB
@@ -1353,7 +1354,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (92 pl., 1024 KB)
+## wizualizacje-projekty/baza-mala/klocki  (92 pl., 1.0 MB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

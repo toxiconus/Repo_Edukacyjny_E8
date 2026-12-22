@@ -1,7 +1,7 @@
 /* KLOCEK: probowki-odczyn — probówki przed i po dodaniu odczynnika (barwa, osad, pęcherzyki gazu).
    Opcja tuby: lista probówek oddzielona przecinkami; w każdej: etykieta:kolor_przed:kolor_po:efekt
      kolory: czerwony, malinowy, zolty, brazowy, jasnozielony, blekitny, bezbarwny, pomaranczowy, mleczny, niebieski, szafirowy, bialy, fioletowy, zielony
-     efekt:  osad (cząstki opadają), gaz (pęcherzyki unoszą się), brak
+     efekt:  osad (cząstki opadają), gaz (pęcherzyki unoszą się), sciecie (ciecz mętnieje, kłaczki w całej objętości), brak
    Przykład: tuby="Kontrola:pomaranczowy:pomaranczowy:brak,Eten:pomaranczowy:bezbarwny:brak"
    Opcja kat: pochylenie probówek w stopniach (np. 45 przy ogrzewaniu); poziom cieczy zostaje poziomy.
    Animacja w cyklu 7 s: przed → przejście → po. Klik zatrzymuje/wznawia (montuj). */
@@ -90,6 +90,17 @@
           x.globalAlpha = 0.9 * Math.min(1, (p - 0.5) * 2); x.fillStyle = kol(tb.po);
           x.fillRect(X - 2, bot - 10 * Math.min(1, (p - 0.5) * 2), tw + 4, 14);
           x.strokeStyle = 'rgba(100,116,139,.55)'; x.lineWidth = 1; x.beginPath(); x.moveTo(X, bot - 10 * Math.min(1, (p - 0.5) * 2)); x.lineTo(X + tw, bot - 10 * Math.min(1, (p - 0.5) * 2)); x.stroke();
+          x.restore();
+        }
+
+        // ścięcie białka: mętna ciecz i kłaczki w całej objętości
+        if (tb.efekt === 'sciecie' && p > 0.05) {
+          x.save(); korpus(); x.clip(); x.lineWidth = 1; x.strokeStyle = 'rgba(71,85,105,.75)';
+          for (var q = 0; q < 16; q++) {
+            var qx = X + 9 + ((q * 41 + i * 13) % Math.max(1, tw - 18)), qy = lvl + 10 + ((q * 29 + i * 17) % Math.max(1, bot - lvl - 18)) + Math.sin(t + q) * 1.5;
+            x.globalAlpha = p; x.fillStyle = tb.po === 'mleczny' ? '#ffffff' : mieszaj(kol(tb.po), '#ffffff', 0.45);
+            x.beginPath(); x.ellipse(qx, qy, 6 + q % 3, 4 + q % 2, q, 0, 2 * Math.PI); x.fill(); x.stroke();
+          }
           x.restore();
         }
 

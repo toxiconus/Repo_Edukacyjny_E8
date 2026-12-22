@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (117)
+## Wszystkie klocki (119)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -79,6 +79,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `palenie` | palenie.js | Palenie metalu: płomień i iskry w barwie zależnej od metalu. | {metal: 'Mg', szer: 480, wys: 300} | N02×1 |
 | `palnik-gazowy` | palnik_gazowy.js | Palnik gazowy (metan): płomień pod zlewką odwróconą z kroplami H₂O, zlewka kontrolna i woda wapienna mętniejąca od CO₂. | {etap: 2, szer: 560, wys: 340, anim: 1} | LKO×1, N01×1, N02×1 |
 | `palniki` | palniki.js |  | {seria: 'plomien'} | F07×1, P01×1 |
+| `peptyd` | zwiazki_zycia.js | Łączenie aminokwasów wiązaniem peptydowym: za każdym razem odchodzi woda; hydroliza cofa proces. | {start: 'G', ala: 1} | LKO×1 |
 | `petla-regulacji` | petla_regulacji.js | Pętla regulacji z pięciu elementów (bodziec, receptor, ośrodek, efektor, efekt) z krążącym impulsem. | {zestaw: 'temperatura', szer: 560, wys: 340} | — |
 | `ph-indicators-v03` | ph_panel.js | Panel pH — wskaźniki, roztwory, drabinka · v0.05 | (port; opcje z widoku) | N03×1, N04×1 |
 | `pier-kwadrat` | mat_liczby.js | Pierwiastek kwadratowy jako bok kwadratu o danym polu: między jakimi liczbami całkowitymi leży i jak wyłączyć czynnik. | {n: 40} | — |
@@ -94,7 +95,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `prawo-coulomba` | fizyka_elektrostatyka.js | Siła Coulomba F = k·q₁·q₂/(εr·r²): suwaki zmieniają ładunki, odległość i ośrodek; wykres F(r) z zaznaczonym punktem. | {q1: 2, q2: 3, r: 10} | FIZ01×2 |
 | `probowki` | probowki.js |  | {metale: 'Li,K,Ca', wskaznik: 1} | N04×1, P01×1 |
 | `probowki-odczyn` | probowki_odczyn.js | Probówki przed i po dodaniu odczynnika: zmiana barwy, opadający osad lub pęcherzyki gazu. | {tuby: 'Kontrola:bezbarwny:bezbarwny:brak,Woda wapienna + CO₂:bezbarwn | C2w×1, C4×3, LKO×4, N04×2 |
-| `probowki-wybor` | probowki_wybor.js | Kilka probówek naraz; uczeń wybiera metale lub odczynniki, a pod spodem widzi równanie jonowe skrócone. | {zestaw: 'metale-hcl', wybrane: '', kat: 0, max: 4, szer: 480, wys: 30 | C1c×1, J03×1, N01×1, N02×1, N04×2, N05×1, X04×1 |
+| `probowki-wybor` | probowki_wybor.js | Kilka probówek naraz; uczeń wybiera metale lub odczynniki, a pod spodem widzi równanie jonowe skrócone. | {zestaw: 'metale-hcl', wybrane: '', kat: 0, max: 4, szer: 480, wys: 30 | C1c×1, J03×1, LKO×3, N01×1, N02×1, N04×2, N05×1, X04×1 |
 | `proc-punkty` | mat_procenty.js | Punkty procentowe a procenty: dwa słupki z udziałami przed i po; różnica w punktach i zmiana względna. | {a: 20, b: 25} | — |
 | `proc-setka` | mat_procenty.js | Sto kratek jako całość i podwójny pasek liczby–procenty; trzy tryby: procent z liczby, jaki to procent, szukam całości. | {tryb: 'czesc', w: 240, p: 15} | — |
 | `proc-zmiany` | mat_procenty.js | Cena po dwóch zmianach procentowych: trzy słupki, mnożniki i wynik końcowy w procentach ceny początkowej. | {start: 200, z1: 20, z2: -20} | — |
@@ -121,6 +122,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `szybkosc-reakcji` | szybkosc_reakcji.js | Szybkość reakcji metalu z kwasem solnym: wybierasz metal, postać, stężenie HCl, temperaturę, masę i katalizator, klikasz „zmierz” — w kolbie wydzielają się bąbelki H₂, ga | {metal: 'Zn'} | K06×1, K07×1 |
 | `tabela-rozpuszczalnosci` | tabela_rozpuszczalnosci.js | Tabela rozpuszczalności soli i wodorotlenków w 20 °C; kliknięcie komórki pokazuje wzór, nazwę i rozpuszczalność. | {} | C1c×1, J03×2, N03×1, N04×1, N05×1 |
 | `titration-merged` | miareczkowanie_tm.js | Titracja — scalony model: typ + wskaźnik + krzywa + kolba | (port; opcje z widoku) | N04×1 |
+| `tluszcz-budowa` | zwiazki_zycia.js | Cząsteczka tłuszczu: glicerol i trzy reszty kwasów do wyboru, liczba wiązań C=C, masa molowa, uwodornienie. | {kwasy: 'S,O,P'} | LKO×1 |
 | `trend-tlenkow` | okresowy_tlenki.js | Trend charakteru tlenków: w 3. okresie od zasadowych przez amfoteryczny do kwasowych oraz dla Cr i Mn — rosnący stopień utlenienia zwiększa charakter kwasowy. | {seria: 'okres 3'} | N02×1 |
 | `trojkat-przeliczen` | trojkat_przeliczen.js | Droga przeliczeń: masa, liczba moli i cząstki (lub objętość gazu); wybierasz „mam” i „szukam”, a rysunek podświetla działania. | {wzor: 'mol'} | C2m×2, LKO×2, REV03×1 |
 | `uklad-okresowy` | uklad_okresowy.js | Tablica Mendelejewa: kafelki litowców i berylowców z opisem i przyciskami prób; pełny układ z przełącznikiem grup. | {grupa: 'oba', wybrany: 'Na'} | P01×1 |
@@ -128,7 +130,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `ulam-pole` | mat_ulamki.js | Mnożenie ułamków jako część prostokąta: ułamek z ułamka. | {a: '2', b: '3', c: '3', d: '4'} | — |
 | `wskazniki-statyw` | kwasy_modele.js | Statyw siedmiu probówek (HCl, ocet, woda, NaCl, soda oczyszczona, woda amoniakalna, NaOH) i wybór wskaźnika (uniwersalny, fenoloftaleina, oranż metylowy); najpierw przewi | {wskaznik: 'uni'} | N03×1, N04×1 |
 | `wsp-odcinek` | mat_plaszczyzna.js | Dwa punkty w układzie współrzędnych: przesunięcie, długość z Pitagorasa i środek odcinka. | {} | — |
-| `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×11, N04×6 |
+| `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×12, N04×6 |
 | `wzor-z-procentow` | mol_gazy.js | Od procentów masowych do wzoru: masa w 100 g, mole atomów, stosunek liczb, wzór elementarny i wzór rzeczywisty z masy molowej; kroki na przycisk. | {z: 'CH2O'} | LKO×1 |
 | `zad-tlumacz` | mat_tekstowe.js | Tłumacz zadań tekstowych: pytanie, dane, model paskowy, rachunek i sprawdzenie odsłaniane po kolei. | {z: 'ceny'} | — |
 | `zbieranie-gazu` | zbieranie_gazu.js | Zbieranie gazu: kolba z reakcją, rurka i naczynie ustawione wylotem do góry, do dołu albo nad wodą; werdykt zależy od gęstości i rozpuszczalności gazu. | {gaz: 'H2', metoda: 'auto', gazy: 'H2,O2,CO2,NH3,HCl'} | LKO×1, N01×2, N04×1 |

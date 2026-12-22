@@ -1,5 +1,5 @@
 /* KLOCEK: probowki-wybor — kilka probówek naraz, uczeń wybiera odczynniki/metale (chipy).
-   Opcje: zestaw = metale-hcl | stracanie | kwas-weglan ; wybrane = lista kluczy po przecinku (domyślnie 3 pierwsze);
+   Opcje: zestaw = metale-hcl | stracanie | kwas-weglan | bialko | bialko-wykrywanie | tluszcze ; wybrane = lista kluczy po przecinku (domyślnie 3 pierwsze);
           kat = pochylenie probówek (np. 45 przy ogrzewaniu). Animacja rusza sama (probowki-odczyn), wybór restartuje cykl.
    Zależy od: klocki.js, pomocnicze.js, probowki_odczyn.js */
 (function () {
@@ -28,6 +28,34 @@
       pozycje: {
         Na2CO3: {et: 'Na2CO3 + HCl', przed: 'bezbarwny', po: 'bezbarwny', ef: 'gaz', rown: 'CO₃²⁻ + 2 H⁺ → H₂O + CO₂↑'},
         CaCO3: {et: 'CaCO3 + HCl', przed: 'mleczny', po: 'bezbarwny', ef: 'gaz', rown: 'CaCO₃ + 2 H⁺ → Ca²⁺ + H₂O + CO₂↑ (CaCO₃ nie jest jonem: nierozpuszczalny)'}
+      }
+    },
+    'bialko': {
+      tytul: 'Roztwór białka jaja + czynnik',
+      pozycje: {
+        T: {et: 'ogrzanie', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Ogrzanie: białko ścina się (denaturacja). Po dodaniu wody osad zostaje.'},
+        E: {et: 'etanol', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Etanol: biały osad (denaturacja). Po dodaniu wody osad zostaje.'},
+        Cu: {et: 'CuSO4', przed: 'bezbarwny', po: 'blekitny', ef: 'sciecie', rown: 'CuSO₄ (sól metalu ciężkiego): kłaczkowaty niebieskawy osad (denaturacja). Woda go nie rozpuszcza.'},
+        H: {et: 'HCl', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Kwas solny: biały osad (denaturacja). Po dodaniu wody osad zostaje.'},
+        Na: {et: 'NaCl nasyc.', przed: 'bezbarwny', po: 'mleczny', ef: 'sciecie', rown: 'Nasycony roztwór NaCl: biały osad, ale to wysalanie, proces odwracalny.'},
+        NaW: {et: 'NaCl + woda', przed: 'mleczny', po: 'bezbarwny', ef: 'brak', rown: 'Osad po NaCl + dużo wody: osad się rozpuszcza. Białko nie było zniszczone.'}
+      }
+    },
+    'bialko-wykrywanie': {
+      tytul: 'Wykrywanie białka',
+      pozycje: {
+        N: {et: 'białko + HNO3', przed: 'bezbarwny', po: 'zolty', ef: 'sciecie', rown: 'Białko + stężony HNO₃: żółte zabarwienie (reakcja ksantoproteinowa).'},
+        B: {et: 'białko + Cu(OH)2', przed: 'niebieski', po: 'fioletowy', ef: 'brak', rown: 'Białko + świeży Cu(OH)₂ (CuSO₄ + NaOH): fioletowy roztwór (reakcja biuretowa).'},
+        S: {et: 'skrobia + HNO3', przed: 'bezbarwny', po: 'bezbarwny', ef: 'brak', rown: 'Skrobia + stężony HNO₃: brak żółtego zabarwienia. To próba kontrolna.'}
+      }
+    },
+    'tluszcze': {
+      tytul: 'Woda bromowa + kwas albo tłuszcz',
+      pozycje: {
+        O: {et: 'kwas oleinowy', przed: 'pomaranczowy', po: 'bezbarwny', ef: 'brak', rown: 'C₁₇H₃₃COOH + Br₂ → C₁₇H₃₃Br₂COOH: odbarwienie, jest wiązanie C=C.'},
+        S: {et: 'k. stearynowy', przed: 'pomaranczowy', po: 'pomaranczowy', ef: 'brak', rown: 'C₁₇H₃₅COOH + Br₂: brak odbarwienia, kwas nasycony.'},
+        P: {et: 'k. palmitynowy', przed: 'pomaranczowy', po: 'pomaranczowy', ef: 'brak', rown: 'C₁₅H₃₁COOH + Br₂: brak odbarwienia, kwas nasycony.'},
+        Ol: {et: 'olej roślinny', przed: 'pomaranczowy', po: 'bezbarwny', ef: 'brak', rown: 'Olej roślinny: odbarwienie, bo zawiera reszty kwasów nienasyconych.'}
       }
     }
   };

@@ -52,3 +52,7 @@ Format: lekcja źródłowa → lekcja docelowa — co z czego wynika.
 - LKO-KRZYWE → LKO-SYM-A2 — zadania 1 i 10: krzywe i S/(100+S) (APPLY-test)
 - LKO-Z36 → LKO-SYM-A2 — zadanie 2: konfiguracje do Z=36 (APPLY-test)
 - F17 → LKO-SYM-A2 — zadanie 3: typy reakcji i dobór współczynników (APPLY-test)
+- LKO-ORG02 → LKO-ORG09 — addycja bromu i wodoru: woda bromowa, utwardzanie tłuszczów
+- LKO-ORG04, LKO-ORG06 → LKO-ORG09 — glicerol i ester, zmydlanie
+- LKO-ORG06 → LKO-ORG10 — kondensacja z odejściem wody: ester a wiązanie peptydowe
+- LKO-ORG07 → LKO-ORG10 — Cu(OH)₂: glukoza po ogrzaniu, białko na zimno (tabela prób)

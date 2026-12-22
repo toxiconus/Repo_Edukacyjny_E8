@@ -36,7 +36,8 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `lancuch-przemian` | lancuch_przemian.js | Schemat przemian: wzory połączone strzałkami z literami reakcji | `wezly` (Ca,CaO,Ca(OH)2,CaCO3), `etyk` (A,B,C), `zamkniety` (0) |
 | `trojkat-przeliczen` | trojkat_przeliczen.js | Trójkąt konwersji m–n–N / m–n–V ze strzałkami ÷/× | `wzor` (mol) |
 | `probowki-odczyn` | probowki_odczyn.js | Probówki przed/po odczynniku (barwa, osad, gaz) | `tuby` (format: `nazwa:kolor_przed:kolor_po:efekt`, po przecinku), `kat` (pochylenie, np. 45 przy ogrzewaniu) |
-| `probowki-wybor` | probowki_wybor.js | Kilka probówek naraz + chipy wyboru metalu/odczynnika, równania pod spodem (autostart) | `zestaw` (metale-hcl, stracanie, kwas-weglan), `wybrane` (lista kluczy), `kat`, `max` (4) |
+| `probowki-wybor` | probowki_wybor.js | Kilka probówek naraz + chipy wyboru metalu/odczynnika, równania pod spodem (autostart) | `zestaw` (metale-hcl, stracanie, kwas-weglan, bialko, bialko-wykrywanie, tluszcze), `wybrane` (lista kluczy), `kat`, `max` (4) |
+| `tluszcz-budowa`, `peptyd` | zwiazki_zycia.js | budowa tłuszczu z trzech kwasów (C=C, M, uwodornienie); łączenie aminokwasów z odejściem wody i hydroliza | `kwasy` (np. O,O,P), `start` (np. G,G), `ala` |
 | `konfiguracje` | konfiguracje.js | Konfiguracja elektronowa Z ≤ 36: suwak, pudełka orbitali, powłoki K–N, zapis pełny/skrócony | `z` (19), `max` (36) |
 | `diagram-bohra` | diagram_bohra.js | Model Bohra atomu i jonu: jądro z p, powłoki K–N, kation/anion z animacją elektronu, „do konfiguracji gazu szlachetnego” | `z` (11), `ladunek` (0), `max` (36) |
 | `schemat-przemian` | schemat_przemian.js | Kilka dróg do tego samego typu produktu: substraty → strzałka z nazwą drogi → produkty; produkt docelowy wyróżniony, uwaga po kliknięciu, wyróżnienie wędruje po drogach | `tytul`, `drogi` = "etykieta:równanie:uwaga; …" (równanie ASCII, `*` przy produkcie docelowym) |

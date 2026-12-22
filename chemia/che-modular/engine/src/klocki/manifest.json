@@ -22,7 +22,7 @@
     "palnik_gazowy.js": "palnik gazowy (metan): płomień, zlewka odwrócona z kroplami H₂O, kontrolna, woda wapienna (LKO-ORG01 §5)",
     "bilans_spalania.js": "bilans spalania całkowitego alkanu CₙH₂ₙ₊₂: współczynniki i bilans atomów C, H, O (LKO-ORG01 §2)",
     "c2d_prosta.js": "prosty renderer wzorów 2D (z molekula_prosta): wszystkie atomy, zygzak, ramki grup; domyślny dla wzor-2d",
-    "probowki_wybor.js": "Wybór metali/odczynników: kilka probówek naraz z równaniami (zestawy: metale-hcl, stracanie, kwas-weglan)",
+    "probowki_wybor.js": "Wybór metali/odczynników: kilka probówek naraz z równaniami (zestawy: metale-hcl, stracanie, kwas-weglan, bialko, bialko-wykrywanie, tluszcze)",
     "konfiguracje.js": "Konfiguracje elektronowe Z ≤ 36: suwak, pudełka orbitali, powłoki K–N, zapis pełny i skrócony",
     "kalkulator_mola.js": "Kalkulator mola: m, n, M, N, V gazu dla dowolnej substancji",
     "krzyzowka_mendla.js": "Szachownica Punnetta: jedna cecha i dihybryda 4×4, stosunek genotypów i fenotypów",
@@ -86,7 +86,8 @@
     "mat_plaszczyzna.js": "matematyka: kat-rownolegle, kat-trojkat, kat-wielokat, wsp-odcinek",
     "mat_ulamki.js": "matematyka: nwd-plytki, ulam-pole",
     "mat_tekstowe.js": "matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach",
-    "bio_potomstwo.js": "biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1"
+    "bio_potomstwo.js": "biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1",
+    "zwiazki_zycia.js": "tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza)"
   },
   "lekcje": {
     "P01": [
@@ -787,6 +788,34 @@
       "ui_klocki.js",
       "krzyzowka_mendla.js",
       "bio_potomstwo.js"
+    ],
+    "LKO-ORG09": [
+      "klocki.js",
+      "pomocnicze.js",
+      "c2d_core.js",
+      "c2d_grupy.js",
+      "c2d_wzor.js",
+      "c2d_prosta.js",
+      "c2d_klocek.js",
+      "naczynia.js",
+      "probowki_odczyn.js",
+      "probowki_wybor.js",
+      "zwiazki_zycia.js",
+      "karta_bhp.js"
+    ],
+    "LKO-ORG10": [
+      "klocki.js",
+      "pomocnicze.js",
+      "c2d_core.js",
+      "c2d_grupy.js",
+      "c2d_wzor.js",
+      "c2d_prosta.js",
+      "c2d_klocek.js",
+      "naczynia.js",
+      "probowki_odczyn.js",
+      "probowki_wybor.js",
+      "zwiazki_zycia.js",
+      "karta_bhp.js"
     ]
   },
   "css": [

@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1073 KB |
+| `klocki` | kopia folderu | 1086 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -44,7 +44,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `palnik_gazowy.js` | palnik gazowy (metan): płomień, zlewka odwrócona z kroplami H₂O, kontrolna, woda wapienna (LKO-ORG01 §5) |
 | `bilans_spalania.js` | bilans spalania całkowitego alkanu CₙH₂ₙ₊₂: współczynniki i bilans atomów C, H, O (LKO-ORG01 §2) |
 | `c2d_prosta.js` | prosty renderer wzorów 2D (z molekula_prosta): wszystkie atomy, zygzak, ramki grup; domyślny dla wzor-2d |
-| `probowki_wybor.js` | Wybór metali/odczynników: kilka probówek naraz z równaniami (zestawy: metale-hcl, stracanie, kwas-weglan) |
+| `probowki_wybor.js` | Wybór metali/odczynników: kilka probówek naraz z równaniami (zestawy: metale-hcl, stracanie, kwas-weglan, bialko, bialko-wykrywanie, tluszcze) |
 | `konfiguracje.js` | Konfiguracje elektronowe Z ≤ 36: suwak, pudełka orbitali, powłoki K–N, zapis pełny i skrócony |
 | `kalkulator_mola.js` | Kalkulator mola: m, n, M, N, V gazu dla dowolnej substancji |
 | `krzyzowka_mendla.js` | Szachownica Punnetta: jedna cecha i dihybryda 4×4, stosunek genotypów i fenotypów |
@@ -109,6 +109,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_ulamki.js` | matematyka: nwd-plytki, ulam-pole |
 | `mat_tekstowe.js` | matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach |
 | `bio_potomstwo.js` | biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1 |
+| `zwiazki_zycia.js` | tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -188,6 +189,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-R02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_rownania.js`, `mat_tekstowe.js`
 - **REV03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `diagram_bohra.js`, `trojkat_przeliczen.js`, `krzywe_rozpuszczalnosci.js`, `skala_ph.js`, `elektroliza_wody.js`
 - **L017**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzyzowka_mendla.js`, `bio_potomstwo.js`
+- **LKO-ORG09**: `klocki.js`, `pomocnicze.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zwiazki_zycia.js`, `karta_bhp.js`
+- **LKO-ORG10**: `klocki.js`, `pomocnicze.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zwiazki_zycia.js`, `karta_bhp.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

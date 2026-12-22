@@ -50,3 +50,15 @@ Szkielet konfiguracji :: zapis liczb na powłokach z x na końcu; cztery szkiele
 Elektrony walencyjne :: zewnętrzna powłoka; grupy 1–2 → numer grupy, grupy 13–18 → numer grupy − 10
 Izoelektronowość :: atomy lub jony o tej samej liczbie elektronów i konfiguracji (rodziny Ne, Ar, Kr)
 Model powłokowy :: uproszczony opis atomu na powłokach; przybliżenie, nie dokładny obraz
+
+## Dopisane z LKO-ORG09 i LKO-ORG10 (2026-12-22)
+Kwas tłuszczowy :: kwas karboksylowy o długim łańcuchu, składnik tłuszczów (palmitynowy, stearynowy, oleinowy)
+Tłuszcz :: ester glicerolu i wyższych kwasów karboksylowych
+Zmydlanie :: reakcja tłuszczu z zasadą; powstają glicerol i mydło
+Utwardzanie tłuszczu :: przyłączanie wodoru do wiązań C=C, katalizator Ni
+Aminokwas :: związek z grupą –NH₂ i –COOH; najprostszy: glicyna H₂N–CH₂–COOH
+Wiązanie peptydowe :: –CO–NH– między resztami aminokwasów
+Denaturacja :: nieodwracalne zniszczenie kształtu białka (ogrzewanie, etanol, kwasy, zasady, sole metali ciężkich)
+Wysalanie :: odwracalne wytrącenie białka solą metalu lekkiego (NaCl)
+Reakcja ksantoproteinowa :: stężony HNO₃ + białko, żółte zabarwienie
+Reakcja biuretowa :: świeży Cu(OH)₂ + białko, fioletowe zabarwienie
