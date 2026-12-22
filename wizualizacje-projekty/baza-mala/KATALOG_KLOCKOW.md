@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1069 KB |
+| `klocki` | kopia folderu | 1073 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -108,6 +108,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_plaszczyzna.js` | matematyka: kat-rownolegle, kat-trojkat, kat-wielokat, wsp-odcinek |
 | `mat_ulamki.js` | matematyka: nwd-plytki, ulam-pole |
 | `mat_tekstowe.js` | matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach |
+| `bio_potomstwo.js` | biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1 |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -186,6 +187,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-L02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_ulamki.js`
 - **MAT-R02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_rownania.js`, `mat_tekstowe.js`
 - **REV03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `diagram_bohra.js`, `trojkat_przeliczen.js`, `krzywe_rozpuszczalnosci.js`, `skala_ph.js`, `elektroliza_wody.js`
+- **L017**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzyzowka_mendla.js`, `bio_potomstwo.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

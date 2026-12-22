@@ -2,7 +2,7 @@
 kod: B1b
 uid: BIO.01.B1b.krzyzowki_mendel
 tytul: Krzyżówki jednogenowe i prawa Mendla
-opis: gen, allel, genotyp, fenotyp · dominacja i recesywność · pokolenia P, F1, F2 · pierwsze i drugie prawo Mendla · szachownica Punnetta · krzyżówka dihybrydowa 9 : 3 : 3 : 1 · krzyżówka testowa · drzewo genealogiczne
+opis: gen, allel, genotyp, fenotyp · dominacja i recesywność · pokolenia P, F1, F2 · I prawo Mendla (czystości gamet) i II (niezależnej segregacji) · szachownica Punnetta · krzyżówka dihybrydowa 9 : 3 : 3 : 1 · krzyżówka testowa · drzewo genealogiczne
 kicker: B1b · BIOLOGIA · GENETYKA · OCENY KL. 8 · ETAP WOJEWÓDZKI
 lead: Dlaczego dzieci są podobne do rodziców, a jednocześnie każde jest inne? Odpowiedź daje genetyka klasyczna: geny występują w parach, jeden allel dziedziczysz od matki, a drugi od ojca, i to właśnie krzyżówki Mendla pozwalają przewidywać wyniki.
 plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[exam:OLIMPIADA WOJEWÓDZKA]]
@@ -15,8 +15,8 @@ stopka: **BIOLOGIA B1b v1.0** · Krzyżówki jednogenowe i prawa Mendla · 2026
 2. Rozróżnić homozygotę (AA, aa) i heterozygotę (Aa).
 3. Rozróżnić dominację (wielka litera) i recesywność (mała litera).
 4. Wymienić pokolenia P, F1 i F2 oraz wskazać, która krzyżówka je tworzy.
-5. Sformułować pierwsze prawo Mendla: krzyżówka czystych linii daje jednorodne F1.
-6. Sformułować drugie prawo Mendla: krzyżówka F1 × F1 daje rozszczepienie 3 : 1 fenotypów i 1 : 2 : 1 genotypów.
+5. Sformułować **I prawo Mendla (czystości gamet)**: każda gameta ma jeden allel z danej pary.
+6. Sformułować **II prawo Mendla (niezależnej segregacji)**: allele różnych genów trafiają do gamet niezależnie od siebie. Wiedzieć, że F1 × F1 dla jednej cechy daje 3 : 1 i 1 : 2 : 1.
 7. Narysować szachownicę Punnetta 2×2 dla krzyżówki monohybrydowej.
 8. Narysować szachownicę 4×4 dla krzyżówki dihybrydowej i podać stosunek 9 : 3 : 3 : 1.
 9. Zastosować krzyżówkę testową (badany × homozygota recesywna) do ustalenia genotypu.
@@ -83,7 +83,9 @@ Klasyczne doświadczenie Mendla z grochem:
 **Gregor Mendel** (1822–1884) był zakonnikiem i botanikiem w klasztorze w Brnie. Hodował groch w latach 1856–1863, krzyżując blisko 30 000 roślin; wyniki przedstawił w 1865 r. Wyniki opublikował w 1866 r., ale przez kolejne ok. 35 lat nie zostały docenione. Dopiero w 1900 r. kilku botaników niezależnie je potwierdziło.
 :::
 
-### 4. Pierwsze prawo Mendla — jednorodność F1 (prawo czystości gamet)
+### 4. Pierwsze prawo Mendla — prawo czystości gamet
+
+**I prawo Mendla:** każda gameta zawiera tylko jeden allel z danej pary alleli genu. Dlatego krzyżówkę zaczynamy od wypisania pojedynczych liter.
 
 Krzyżówka dwóch czystych linii (AA × aa) daje F1, w której wszystkie potomki są heterozygotami Aa i mają fenotyp dominujący.
 
@@ -94,7 +96,9 @@ Krzyżówka dwóch czystych linii (AA × aa) daje F1, w której wszystkie potomk
 
 Gameta to komórka rozrodcza (jajo lub plemnik), która niesie jeden allel danego genu. Każdy rodzic przekazuje dziecku jedną gametę. Podczas tworzenia gamet allele jednej pary rozdzielają się, więc każda gameta otrzymuje tylko jeden z nich — stąd nazwa prawo czystości gamet.
 
-### 5. Drugie prawo Mendla — rozszczepienie 3 : 1
+### 5. Pokolenie F2 — rozszczepienie 3 : 1
+
+To wciąż skutek I prawa: allele rozdzielone w gametach F1 spotykają się na nowo.
 
 Krzyżówka F1 × F1 (Aa × Aa) daje F2 w stosunku fenotypów **3 : 1** i w stosunku genotypów **1 : 2 : 1**. Stosunek 3 : 1 dotyczy krzyżówki jednogenowej przy pełnej dominacji.
 
@@ -121,7 +125,9 @@ Opis szachownicy: tabelka 2×2 z nagłówkami. Kolumny to gamety jednego rodzica
 @viz punnett {tryb="A"} | Szachownica Punnetta | wybierz genotypy rodziców
 @opis Szachownica 2×2: gamety jednego rodzica w wierszach, drugiego w kolumnach, w polach genotypy potomstwa (AA, Aa, aa), pod spodem udział genotypów i fenotypów w procentach. Wniosek: przy krzyżówce Aa × Aa stosunek fenotypów wynosi 3 : 1, a genotypów 1 : 2 : 1.
 
-### 7. Krzyżówka dihybrydowa — 9 : 3 : 3 : 1 (poza zakresem LKO 2026/27)
+### 7. Drugie prawo Mendla — krzyżówka dwugenowa 9 : 3 : 3 : 1 (poza zakresem LKO 2026/27)
+
+**II prawo Mendla (niezależnej segregacji):** allele jednego genu rozchodzą się do gamet niezależnie od alleli drugiego genu. Działa dla genów leżących na różnych chromosomach.
 
 Dwie cechy naraz: kolor nasion (A — żółte, a — zielone) i kształt nasion (B — gładkie, b — pomarszczone).
 
@@ -230,7 +236,7 @@ Wyniki są zbliżone do stosunku 3 : 1, ale same dane nie „potwierdzają” au
 :::
 
 ::: mnemonik
-**Pierwsze prawo: P czyste → F1 jednorodne.** Drugie prawo: F1 × F1 → F2 w stosunku 3 : 1.
+**I prawo: jedna gameta, jeden allel.** II prawo: różne geny losują osobno.
 :::
 
 ::: mnemonik
@@ -251,16 +257,16 @@ Zdefiniuj: gen, allel, genotyp, fenotyp, homozygotę.
 4. Fenotyp — widoczna cecha (np. żółte nasiona).
 5. Homozygota — osobnik z dwoma takimi samymi allelami.
 
-### Ćwiczenie 2 (5 pkt) — pierwsze prawo Mendla
+### Ćwiczenie 2 (5 pkt) — pokolenie F1
 Skrzyżowano homozygotę dominującą AA (żółte nasiona) z homozygotą recesywną aa (zielone nasiona). Jakie będzie F1?
 
 **Rozwiązanie:**
 - P: AA × aa (1 pkt),
 - gamety: A i a (1 pkt),
 - F1: Aa — 100% żółte (2 pkt),
-- wniosek: pierwsze prawo Mendla, F1 jednorodne (1 pkt).
+- wniosek: każda gameta niesie jeden allel (I prawo Mendla), więc całe F1 jest jednakowe (1 pkt).
 
-### Ćwiczenie 3 (6 pkt) — drugie prawo Mendla
+### Ćwiczenie 3 (6 pkt) — pokolenie F2
 Z krzyżówki F1 × F1 (Aa × Aa) otrzymano F2. Narysuj szachownicę i podaj stosunki genotypów i fenotypów.
 
 **Rozwiązanie:**
@@ -308,7 +314,7 @@ W doświadczeniu otrzymano 6022 nasiona żółte i 2001 zielonych. Sprawdź, czy
 - oczekiwane: 8023 · 3/4 ≈ 6017 żółtych i 8023 · 1/4 ≈ 2006 zielonych (2 pkt),
 - obserwowane: 6022 żółte i 2001 zielone (2 pkt),
 - stosunek 6022 : 2001 ≈ 3,01 : 1 (1 pkt),
-- wniosek: wynik potwierdza drugie prawo Mendla (1 pkt).
+- wniosek: wynik jest zgodny z rozszczepieniem 3 : 1, którego spodziewamy się dla Aa × Aa (1 pkt).
 
 ### Ćwiczenie 9 (5 pkt) — prawdopodobieństwo
 Dwoje heterozygot (Aa × Aa) ma czworo dzieci. Jakie jest prawdopodobieństwo, że wszystkie będą miały cechę dominującą?
@@ -361,7 +367,7 @@ Odpowiedź: **b)**.
 **2. W F2 z Aa × Aa stosunek genotypów wynosi:** a) 1 : 1 : 1; b) 1 : 2 : 1; c) 3 : 1; d) 9 : 3 : 3 : 1.
 Odpowiedź: **b)**.
 
-**3. Pierwsze prawo Mendla dotyczy:** a) jednorodności F1 z krzyżówki AA × aa; b) rozszczepienia 3 : 1; c) niezależnego dziedziczenia dwóch cech; d) kodominacji.
+**3. Pierwsze prawo Mendla dotyczy:** a) obecności w gamecie jednego allelu z pary; b) dziedziczenia płci; c) niezależnego dziedziczenia dwóch cech; d) kodominacji.
 Odpowiedź: **a)**.
 
 **4. (poza zakresem LKO 2026/27) Stosunek fenotypów w krzyżówce dihybrydowej AaBb × AaBb to:** a) 1 : 1 : 1 : 1; b) 3 : 1; c) 9 : 3 : 3 : 1; d) 1 : 2 : 1.
@@ -417,3 +423,7 @@ Przed sprawdzianem lub zawodami sprawdź, czy umiesz:
 3. Czy na etapie wojewódzkim wymagane są cechy sprzężone z płcią, czy tylko wzmianka?
 4. Czy dominacja niepełna i kodominacja są w zakresie? Lekcja podaje je jako ciekawostkę.
 5. Numeracja lekcji (B1b / L011) — do uzgodnienia z BIO_KATALOG.
+
+## LOG ZMIAN — 2026-12-22
+
+Poprawione nazwy praw Mendla zgodnie z ZPE (https://zpe.gov.pl/a/przeczytaj/DX7T03RFh, https://zpe.gov.pl/pdf/PLpHINWyc): I = czystość gamet, II = niezależna segregacja. Wcześniej I prawem nazwano jednorodność F1, a II rozszczepienie 3 : 1 (tak bywa w podręcznikach zagranicznych). Zmienione: minimum, §4, §5, §7, ćwiczenia 2, 3 i 8, test 3.

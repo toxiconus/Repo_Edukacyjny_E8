@@ -85,7 +85,8 @@
     "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis, syzyfowe, switezianka, reduta)",
     "mat_plaszczyzna.js": "matematyka: kat-rownolegle, kat-trojkat, kat-wielokat, wsp-odcinek",
     "mat_ulamki.js": "matematyka: nwd-plytki, ulam-pole",
-    "mat_tekstowe.js": "matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach"
+    "mat_tekstowe.js": "matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach",
+    "bio_potomstwo.js": "biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1"
   },
   "lekcje": {
     "P01": [
@@ -779,6 +780,13 @@
       "krzywe_rozpuszczalnosci.js",
       "skala_ph.js",
       "elektroliza_wody.js"
+    ],
+    "L017": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "krzyzowka_mendla.js",
+      "bio_potomstwo.js"
     ]
   },
   "css": [

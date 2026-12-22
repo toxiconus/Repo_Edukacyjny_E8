@@ -103,6 +103,7 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `fig-reszta`, `fig-graniastoslup` | mat_figury.js | Matematyka: część zacieniowana jako całość bez reszty; graniastosłup z podstawą z boku |
 | `pole-wzory`, `bryla-siatka`, `bryla-ostroslup` | mat_bryly.js | Matematyka: skąd wzory na pola, siatka graniastosłupa, ostrosłup |
 | `kat-rownolegle`, `kat-trojkat`, `kat-wielokat`, `wsp-odcinek` | mat_plaszczyzna.js | Matematyka: kąty przy prostych równoległych, suma kątów, odcinek w układzie współrzędnych |
+| `losuj-potomstwo` | bio_potomstwo.js | Biologia: losowanie potomstwa Aa × Aa i Aa × aa, mała rodzina a duża liczba |
 | `zad-tlumacz` | mat_tekstowe.js | Matematyka: zadanie tekstowe w pięciu krokach z modelem paskowym (nowe zadanie = wpis w `Z`) |
 | `nwd-plytki`, `ulam-pole` | mat_ulamki.js | Matematyka: NWD jako płytka, mnożenie ułamków jako pole |
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |

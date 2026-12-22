@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L017 · Jak przewidywać dziedziczenie jednej cechy?</title>
+<title>L017 · Krzyżówki genetyczne: jak przewidzieć cechy potomstwa</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -100,7 +100,7 @@ h1,h2,h3,h4,h5{font-weight:800;color:var(--text);letter-spacing:-0.3px;line-heig
 h2{font-size:24px;margin-top:44px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
 h3{font-size:17px;margin-top:32px;margin-bottom:12px;font-weight:800;}
 h4{font-size:15px;margin-top:24px;margin-bottom:10px;font-weight:800;}
-h5{font-size:13px;margin-top:16px;margin-bottom:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-soft);}
+h5{font-size:13px;margin-top:16px;margin-bottom:8px;font-weight:800;color:var(--text-soft);}
 p{margin-bottom:12px;}
 ul,ol{padding-left:24px;margin-bottom:14px;}
 li{margin-bottom:6px;padding-left:4px;}
@@ -120,7 +120,7 @@ pre{background:var(--surface-soft);color:var(--text);padding:16px 18px;border-ra
 .card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r-md);padding:14px 16px;margin:12px 0;transition:box-shadow 0.2s var(--ease),transform 0.2s var(--ease);}
 @media(min-width:768px){.card{padding:18px 22px;margin:16px 0;}}
 .card:hover{box-shadow:var(--sh-md);transform:translateY(-1px);}
-.card-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px;padding:3px 9px;background:var(--accent-soft);border-radius:4px;}
+.card-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--accent);margin-bottom:10px;padding:3px 9px;background:var(--accent-soft);border-radius:4px;}
 .card-core{background:var(--accent-soft);border-color:var(--accent-line);border-left-color:var(--accent);}
 .card-basic{background:var(--c-basic-bg);border-color:var(--c-basic-line);border-left-color:var(--c-basic);}
 .card-basic .card-label{background:rgba(46,125,79,0.12);color:var(--c-basic);}
@@ -154,7 +154,7 @@ details.answer > *:not(summary){margin-top:10px;font-size:13.5px;line-height:1.6
 .table-wrap table{width:100%;border-collapse:collapse;font-size:13.5px;}
 .table-wrap th,.table-wrap td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px;}
 @media(min-width:600px){.table-wrap th,.table-wrap td{padding:10px 12px;font-size:13.5px;}}
-.table-wrap th{background:var(--surface-soft);font-weight:800;color:var(--text-soft);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+.table-wrap th{background:var(--surface-soft);font-weight:800;color:var(--text-soft);font-size:12.5px;}
 @media(min-width:600px){.table-wrap th{font-size:11px;letter-spacing:0.7px;white-space:nowrap;}}
 .table-wrap.table-compact td,.table-wrap.table-compact th{padding:7px 6px;font-size:12.5px;}
 .table-wrap tr:last-child td{border-bottom:none;}
@@ -830,856 +830,608 @@ animation:bio-drift 60s linear infinite}
 /* wskazówka przewijania poziomego (cień na krawędzi, gdy tabela jest szersza niż ekran) */
 .bw-tbl{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L017 Jak przewidywać dziedziczenie jednej cechy?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L017 Krzyżówki genetyczne: jak przewidzieć cechy potomstwa</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Biologia, lekcja L017</div><h1>Jak przewidywać dziedziczenie jednej cechy?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Wprowadzenie — o co tu właściwie chodzi?</a><a class="toc-link" href="#s2">1. Pytanie przewodnie</a><a class="toc-link" href="#s3">2. Cele lekcji</a><a class="toc-link" href="#s4">3. Co trzeba wiedzieć wcześniej (kompas)</a><a class="toc-link" href="#s5">4. Zacznij od problemu</a><a class="toc-link" href="#s6">5. Ściąga — poziom podstawowy</a><a class="toc-link" href="#s7">6. Wyjaśnienie od podstaw</a><a class="toc-link" href="#s8">7. Krzyżówka testowa — pełne wyjaśnienie</a><a class="toc-link" href="#s9">8. Poziom ambitny</a><a class="toc-link" href="#s10">9. Poziom zaawansowany</a><a class="toc-link" href="#s11">10. Klinika błędów</a><a class="toc-link" href="#s12">11. Obserwacja / model</a><a class="toc-link" href="#s13">12. Ćwiczenia</a><a class="toc-link" href="#s14">13. Odpowiedzi i sposób oceniania</a><a class="toc-link" href="#s15">14. Fiszki</a><a class="toc-link" href="#s16">15. Test końcowy (3+2+2+1)</a><a class="toc-link" href="#s17">16. Checklista</a><a class="toc-link" href="#s18">17. Mapa pojęć</a><a class="toc-link" href="#s19">18. Co dalej? Jak się uczyć?</a><a class="toc-link" href="#s20">19. Słownik</a><a class="toc-link" href="#s21">20. Dodatek zaawansowany</a><a class="toc-link" href="#s22">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s23">22. Zadania z życia codziennego</a><a class="toc-link" href="#s24">Uzupełnienie — najczęstsze wątpliwości</a><a class="toc-link" href="#s25">23. Doprecyzowanie — prawdopodobieństwo a rzeczywisty wynik</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">0</span> Wprowadzenie — o co tu właściwie chodzi?</div>
-<p>Wyobraź sobie, że masz dwa psy tej samej rasy. Jeden ma uszy sterczące, drugi opadające. Chcesz wiedzieć: <strong>czy ich szczenięta będą miały uszy sterczące czy opadające?</strong> A może jedne i drugie? W jakich proporcjach?</p>
-<p>Albo inaczej: rodzice mają brązowe oczy, a dziecko niebieskie. <strong>Czy to w ogóle możliwe?</strong> Skąd wiadomo, że to nie pomyłka?</p>
-<p>Jeszcze inaczej: w rodzinie pojawia się choroba, która „przeskakuje pokolenia". Dziadek chorował, ojciec nie, a syn tak. <strong>Jak to możliwe?</strong></p>
-<p>Wszystkie te pytania sprowadzają się do jednego: <strong>jak przewidzieć, jakie cechy będzie miało potomstwo, jeśli znamy cechy rodziców?</strong></p>
-<p>Właśnie tym zajmuje się <strong>genetyka klasyczna</strong> — a konkretnie <strong>dziedziczenie jednogenowe</strong> (dziedziczenie jednej cechy). Na tej lekcji nauczysz się:</p>
+<section class="hero card"><div class="hero-kicker">L017 · BIOLOGIA · Genetyka</div><h1>Krzyżówki genetyczne: jak przewidzieć cechy potomstwa</h1><p class="lead">Dwoje brązowookich rodziców i niebieskookie dziecko? To możliwe. Mała tabelka z czterema polami pokazuje, skąd się to bierze i jak duża jest na to szansa.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span></div><div class="lk-meta"><span><b>Powiązania:</b> mejoza (L015), zmienność (L016A), cechy sprzężone z X (L018), grupy krwi (L019), wersja konkursowa (B1b)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — ukryta karta</a><a class="toc-link" href="#prawo">2. I prawo Mendla: jedna gameta, jeden allel</a><a class="toc-link" href="#szachownica">3. Wykład — szachownica w pięciu krokach</a><a class="toc-link" href="#szansa">4. Wykład — co naprawdę znaczy 25%</a><a class="toc-link" href="#testowa">5. Jak wykryć ukryty allel: krzyżówka testowa</a><a class="toc-link" href="#od-tylu">6. Krzyżówka od tyłu i rodowód</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#mapa">8. Mapa pojęć</a><a class="toc-link" href="#zadania">9. Zadania w stylu sprawdzianu</a><a class="toc-link" href="#konkurs">10. Poziom konkursowy</a><a class="toc-link" href="#test">11. Test</a><a class="toc-link" href="#slownik">12. Słownik</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">15. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
 <ol>
-<li><strong>Co to znaczy „cecha dziedziczna"</strong> i jak jest zapisana w DNA.</li>
-<li><strong>Jak przewidzieć</strong>, jakie cechy może mieć potomstwo — za pomocą narzędzia zwanego <strong>szachownicą (kwadratem) Punnetta</strong>.</li>
-<li><strong>Jak obliczyć prawdopodobieństwo</strong> — i dlaczego „25%" nie znaczy „co czwarte dziecko".</li>
-<li><strong>Jak sprawdzić</strong>, czy osobnik o cesze dominującej jest homo- czy heterozygotą (krzyżówka testowa).</li>
-<li><strong>Kiedy to narzędzie przestaje działać</strong> (ograniczenia Punnett).</li>
+<li><strong>Allel</strong> to wersja genu. W komórce ciała są <strong>dwa</strong> allele genu, w gamecie <strong>jeden</strong>.</li>
+<li><strong>Genotyp</strong> to zestaw alleli (Aa), <strong>fenotyp</strong> to cecha, którą widać lub można zbadać.</li>
+<li><strong>Homozygota:</strong> AA lub aa. <strong>Heterozygota:</strong> Aa.</li>
+<li>Allel <strong>dominujący</strong> (A) ujawnia się już w jednej kopii, <strong>recesywny</strong> (a) tylko w dwóch.</li>
+<li>Umiem narysować <strong>szachownicę Punnetta</strong>.</li>
+<li>AA × aa daje same Aa. <strong>Aa × Aa daje fenotypy 3 : 1</strong>, a genotypy 1 : 2 : 1.</li>
+<li>Zdrowi rodzice i chore dziecko: przy cesze recesywnej <strong>oboje rodzice to Aa</strong>.</li>
+<li>25% to szansa <strong>dla każdego dziecka osobno</strong>, a nie „co czwarte”.</li>
 </ol>
-<h3>Skąd ta nazwa — Reginald Punnett</h3>
-<p><strong>Reginald Crundall Punnett</strong> (1875–1967) był angielskim genetykiem, jednym z pierwszych, którzy spopularyzowali prawa Mendla w Anglii. Około 1900 r. wymyślił prosty diagram — kwadrat — który pozwala <strong>zobaczyć wszystkie możliwe kombinacje alleli</strong> u potomstwa. Do dziś używa się go na całym świecie.</p>
-<p>Punnett był nie tylko twórcą szachownicy. Napisał także <strong>„Mendelism" (1905)</strong> — pierwszy podręcznik o prawach Mendla — i razem z Williamem Batesonem założył <strong>„Journal of Genetics"</strong>, jedno z najstarszych czasopism genetycznych. Ale najbardziej zapamiętano go właśnie za kwadrat, który nosi jego imię.</p>
-<p class="mini-note"><strong>Kluczowa myśl:</strong> Punnett to <strong>narzędzie wizualne</strong>. Nie „wróży" konkretnych dzieci — pokazuje <strong>wszystkie możliwe wyniki i ich prawdopodobieństwa</strong>. To różnica między „co czwarte dziecko będzie chore" (błąd!) a „każde dziecko ma 25% szansy" (prawda).</p>
-<h3>Dlaczego to ma znaczenie?</h3>
-<ul>
-<li><strong>W medycynie:</strong> poradnictwo genetyczne — ocena ryzyka chorób dziedzicznych.</li>
-<li><strong>W rolnictwie:</strong> hodowla odmian o pożądanych cechach.</li>
-<li><strong>W hodowli zwierząt:</strong> planowanie krzyżówek.</li>
-<li><strong>W kryminalistyce:</strong> wykluczanie ojcostwa (uproszczone).</li>
-<li><strong>W codziennym życiu:</strong> zrozumienie, dlaczego dziecko może wyglądać inaczej niż rodzice.</li>
-</ul>
-<hr class="lk-hr"/>
 </section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
-<p>Jak przewidywać dziedziczenie jednej cechy na podstawie alleli rodziców?</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">2</span> Cele lekcji</div>
-<p>Po lekcji uczeń:</p>
-<ul>
-<li><strong>definiuje</strong> podstawowe pojęcia: gen, allel, genotyp, fenotyp, homozygota, heterozygota, dominujący, recesywny — i <strong>rozumie, skąd się one biorą</strong>,</li>
-<li><strong>zapisuje i odczytuje</strong> krzyżówkę jednogenową (kwadrat Punnetta),</li>
-<li><strong>oblicza</strong> stosunki genotypów (1:2:1) i fenotypów (3:1 przy pełnej dominacji),</li>
-<li><strong>uzasadnia</strong> wynik mejozą (L015) i <strong>rozróżnia</strong> prawdopodobieństwo od „gwarancji kolejności",</li>
-<li><strong>(ambitny)</strong> zna ideę dominacji niepełnej, kodominacji i testu krzyżowego,</li>
-<li><strong>(zaawansowany)</strong> rozumie ograniczenia Punnett i potrafi je ominąć rachunkiem prawdopodobieństwa.</li>
-</ul>
-<h3>Zasada 80/20 — co naprawdę daje 80% efektu (i dlaczego)</h3>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>20% = 80% efektu</th><th>Dlaczego to jest kluczowe</th></tr></thead>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td><strong>Allel to wersja genu; homo = dwie takie same, hetero = dwie różne</strong></td><td>Bez tego nie odróżnisz AA od Aa i nie zrozumiesz, dlaczego fenotyp bywa mylący</td></tr>
-<tr><td><strong>Punnett to tabela: gamety jednego rodzica × gamety drugiego</strong></td><td>To jest <strong>cała mechanika</strong> — reszta to interpretacja</td></tr>
-<tr><td><strong>3:1 i 1:2:1</strong></td><td>Najczęstsze wyniki w zadaniach; musisz je rozpoznawać natychmiast</td></tr>
-<tr><td><strong>P = 25% ≠ „co czwarte dziecko"</strong></td><td>Najczęstszy błąd w zadaniach i w rozumieniu genetyki</td></tr>
-<tr><td><strong>Gameta ma 1 allel, bo mejoza rozdziela homologi</strong></td><td>To łączy L017 z L015 — bez tego Punnett to „magia"</td></tr>
+<tr><td><strong>gen</strong></td><td>odcinek DNA z instrukcją</td><td>gen barwy nasion</td></tr>
+<tr><td><strong>allel</strong></td><td>wersja tego genu</td><td>A: żółte, a: zielone</td></tr>
+<tr><td><strong>P, F₁, F₂</strong></td><td>rodzice, dzieci, wnuki</td><td>F₂ powstaje z F₁ × F₁</td></tr>
+<tr><td><strong>×</strong></td><td>znak krzyżowania</td><td>Aa × Aa</td></tr>
+<tr><td><strong>A_</strong></td><td>drugi allel nieznany</td><td>AA albo Aa</td></tr>
+<tr><td><strong>nosiciel</strong></td><td>heterozygota z ukrytym allelem</td><td>zdrowy, Aa</td></tr>
 </tbody></table></div>
-<p><strong>Dlaczego to wystarczy?</strong> Bo 90% zadań E8 o dziedziczeniu jednogenowym sprowadza się do: zapisz genotypy → wypisz gamety → zrób Punnett → odczytaj stosunek. Reszta to niuanse.</p>
-<hr class="lk-hr"/>
 </section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">3</span> Co trzeba wiedzieć wcześniej (kompas)</div>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>1) Ile chromosomów ma gameta człowieka? 2) Co rozchodzi się w pierwszym podziale mejozy? 3) Ile to 1/2 · 1/2?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>1) 23. 2) Chromosomy z jednej pary. 3) 1/4.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — ukryta karta</div>
+<p>Każdy gen masz w <strong>dwóch</strong> egzemplarzach: jeden od mamy, drugi od taty. Wyobraź sobie dwie karty z tym samym pytaniem, np. „jaka barwa nasion grochu?”. Na jednej może być odpowiedź „żółta”, na drugiej „zielona”. To dwa <strong>allele</strong> jednego genu.</p>
+<p>Która odpowiedź wygrywa? U grochu wystarczy jedna karta „żółta” i nasiono jest żółte. Allel żółty jest <strong>dominujący</strong>, piszemy <strong>A</strong>. Allel zielony ujawni się tylko wtedy, gdy nie ma żółtego. Jest <strong>recesywny</strong>, piszemy <strong>a</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Genotyp</th><th>Nazwa</th><th>Nasiono</th></tr></thead>
+<tbody>
+<tr><td><strong>AA</strong></td><td>homozygota dominująca</td><td>żółte</td></tr>
+<tr><td><strong>Aa</strong></td><td>heterozygota</td><td>żółte, z ukrytym a</td></tr>
+<tr><td><strong>aa</strong></td><td>homozygota recesywna</td><td>zielone</td></tr>
+</tbody></table></div>
+<p>Dwa żółte nasiona mogą więc mieć różne genotypy. Z wyglądu tego nie odczytasz. Ta <strong>ukryta karta</strong> tłumaczy, dlaczego cecha potrafi zniknąć u dzieci i wrócić u wnuków.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: dominujący nie znaczy lepszy</span>
+<p>Dominujący allel nie jest silniejszy, zdrowszy ani częstszy. Sześć palców u dłoni to cecha dominująca, a jednak bardzo rzadka. Słowo mówi tylko, <strong>co widać u heterozygoty</strong>.</p>
+</div>
+</section>
+<section id="prawo">
+<div class="part-heading"><span class="part-num">2</span> I prawo Mendla: jedna gameta, jeden allel</div>
+<p>Gdy powstają gamety, para chromosomów się rozchodzi, a z nią para alleli. <strong>Każda gameta dostaje tylko jeden allel z pary.</strong> To <strong>I prawo Mendla</strong>, prawo <strong>czystości gamet</strong>.</p>
 <ul>
-<li><strong>L011:</strong> DNA to nośnik informacji; informacja jest w kolejności zasad.</li>
-<li><strong>L012:</strong> chromosomy homologiczne — w komórce ciała masz po jednym chromosomie od każdego rodzica.</li>
-<li><strong>L015:</strong> mejoza redukuje 2n → n; <strong>gameta dostaje jeden chromosom z pary homologicznej</strong> → <strong>jeden allel z pary genów</strong>.</li>
-<li><strong>L010:</strong> fenotyp = geny + środowisko + rozwój.</li>
+<li>AA wytwarza tylko gamety z <strong>A</strong>.</li>
+<li>aa wytwarza tylko gamety z <strong>a</strong>.</li>
+<li>Aa wytwarza <strong>pół na pół</strong>: połowa ma A, połowa a.</li>
 </ul>
-<p class="mini-note"><strong>Jeśli nie pamiętasz, jak powstają gamety — wróć do L015, sekcja 6B. To fundament Punnett.</strong></p>
-<hr class="lk-hr"/>
+<p>Zapłodnienie to spotkanie dwóch gamet, więc dziecko znów ma dwa allele.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — najczęstszy błąd w szachownicy</span>
+<p>Na brzegach tabeli stoją <strong>gamety</strong>, czyli pojedyncze litery. Jeśli wpisujesz tam „Aa”, zatrzymaj się: to rodzic, a nie gameta.</p>
+</div>
 </section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">4</span> Zacznij od problemu</div>
-<p><strong>Rodzice mają cechę dominującą, dziecko — recesywną. Czy to możliwe? Jakie genotypy?</strong></p>
-<p><strong>Hipoteza ucznia:</strong> ....................................</p>
-<p><strong>Podpowiedź:</strong> Jeśli dziecko ma cechę recesywną (aa), to <strong>oboje rodzice musieli dać mu „a"</strong>. Więc oboje muszą być co najmniej heterozygotami (Aa). Ale jak to możliwe, że rodzice z cechą dominującą mają dziecko z recesywną? Bo <strong>dominująca nie znaczy „jedyna"</strong> — heterozygota Aa wygląda jak dominująca, ale nosi ukryte „a".</p>
-<p><strong>Po lekcji wróć do hipotezy i sprawdź, czy była trafna.</strong></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">5</span> Ściąga — poziom podstawowy <span class="level-badge level-basic">E8</span></div>
-<h3>5.1. Skąd się bierze cały zapis — od DNA do allelu</h3>
-<p>Zacznijmy od początku:</p>
+<section id="szachownica">
+<div class="part-heading"><span class="part-num">3</span> Wykład — szachownica w pięciu krokach</div>
+<p>Weź kartkę i zrób to razem ze mną. Krzyżujemy dwie rośliny o żółtych nasionach, obie Aa.</p>
 <ol>
-<li><strong>DNA</strong> (L011) to cząsteczka, która przechowuje informację.</li>
-<li><strong>Gen</strong> to odcinek DNA, który zawiera informację o jednym produkcie (białku/RNA), a ten produkt wpływa na cechę.</li>
-<li><strong>Allel</strong> to <strong>wersja genu</strong>. Ten sam gen może występować w różnych wersjach — np. allel „A" (dominujący) i allel „a" (recesywny).</li>
-<li>W komórce ciała (2n) masz <strong>dwa allele</strong> tego samego genu — jeden na chromosomie od matki, drugi od ojca (chromosomy homologiczne, L012).</li>
-<li>W <strong>gamecie</strong> (n) masz <strong>jeden allel</strong> — bo w mejozie I homologi się rozchodzą (L015).</li>
+<li><strong>Genotypy rodziców:</strong> Aa × Aa.</li>
+<li><strong>Gamety:</strong> A i a od jednego, A i a od drugiego.</li>
+<li><strong>Tabela:</strong> gamety jednego rodzica u góry, drugiego z boku.</li>
+<li><strong>Pola:</strong> w każde wpisuję literę z góry i z boku.</li>
+<li><strong>Odczyt:</strong> liczę genotypy, potem fenotypy.</li>
 </ol>
-<p class="mini-note"><strong>To jest cała logika:</strong> dwa allele w komórce ciała → jeden allel w gamecie → Punnett pokazuje, co się stanie, gdy dwa allele się spotkają.</p>
-<h3>5.2. Definicje — pełne wyjaśnienie (nie tylko tabela)</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>Termin</th><th>Definicja</th><th>Co to znaczy w praktyce</th><th>Przykład</th></tr></thead>
+<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
 <tbody>
-<tr><td><strong>Gen</strong></td><td>Odcinek DNA związany z cechą</td><td>„Przepis" na białko, które wpływa na cechę</td><td>Gen barwy kwiatu</td></tr>
-<tr><td><strong>Allel</strong></td><td>Wersja genu</td><td>Ten sam gen, ale inna „wersja"</td><td>A (czerwony) / a (biały)</td></tr>
-<tr><td><strong>Genotyp</strong></td><td>Zestaw alleli</td><td>To, co jest w DNA — „litery"</td><td>AA, Aa, aa</td></tr>
-<tr><td><strong>Fenotyp</strong></td><td>Ujawniona cecha</td><td>To, co widać / mierzymy</td><td>Czerwony lub biały kwiat</td></tr>
-<tr><td><strong>Homozygota</strong></td><td>Dwa takie same allele</td><td>AA lub aa</td><td>AA — dwa dominujące</td></tr>
-<tr><td><strong>Heterozygota</strong></td><td>Dwa różne allele</td><td>Aa</td><td>Aa — jeden dominujący, jeden recesywny</td></tr>
-<tr><td><strong>Dominujący</strong></td><td>Ujawnia się w heterozygocie</td><td>Wystarczy jeden allel, by cecha się pojawiła</td><td>A w Aa daje czerwony</td></tr>
-<tr><td><strong>Recesywny</strong></td><td>Tylko w homozygocie</td><td>Potrzeba dwóch, by cecha się pojawiła</td><td>aa daje biały</td></tr>
+<tr><td><strong>A</strong></td><td>AA żółte</td><td>Aa żółte</td></tr>
+<tr><td><strong>a</strong></td><td>Aa żółte</td><td><strong>aa zielone</strong></td></tr>
 </tbody></table></div>
-<p><strong>Uwaga:</strong> „Dominujący" <strong>nie</strong> znaczy: silniejszy, częstszy, lepszy, zdrowszy. To tylko opis <strong>sposobu ujawniania się</strong> w fenotypie.</p>
-<h3>5.3. Dlaczego AA i Aa mogą wyglądać tak samo?</h3>
-<p>Przy <strong>pełnej dominacji</strong> allel A „przykrywa" efekt allelu a. Więc:</p>
-<ul>
-<li>AA → fenotyp dominujący</li>
-<li>Aa → fenotyp dominujący (bo A przykrywa a)</li>
-<li>aa → fenotyp recesywny (bo nie ma A)</li>
-</ul>
-<p><strong>Skutek:</strong> z samego wyglądu <strong>nie</strong> odczytasz, czy ktoś to AA, czy Aa. To jest właśnie powód, dla którego istnieje <strong>krzyżówka testowa</strong> (sekcja 7).</p>
-<h3>5.4. Skąd gameta ma jeden allel? (most do L015)</h3>
-<p>W <strong>mejozie I</strong> chromosomy homologiczne się rozchodzą. Każda gameta dostaje <strong>jeden chromosom z pary</strong> → <strong>jeden allel z pary genów</strong>.</p>
-<ul>
-<li>AA → wszystkie gamety mają A</li>
-<li>aa → wszystkie gamety mają a</li>
-<li>Aa → połowa gamet ma A, połowa ma a (50/50)</li>
-</ul>
-<p><strong>To dlatego w Punnett na brzegach piszemy pojedyncze litery (A, a), a nie pary (Aa).</strong></p>
-<h3>5.5. Konwencja zapisu</h3>
-<ul>
-<li><strong>Wielka litera</strong> = allel dominujący (A).</li>
-<li><strong>Mała litera</strong> = allel recesywny (a).</li>
-<li><strong>Zapis heterozygoty:</strong> zwykle duża litera pierwsza (Aa, nie aA).</li>
-<li><strong>Zapis homozygoty:</strong> AA lub aa.</li>
-</ul>
-<p>To konwencja, nie prawo natury. W innych podręcznikach mogą być inne litery (np. B/b, D/d) — zasada pozostaje ta sama.</p>
-<h3>5.6. Mnemotechniki</h3>
+<p>Genotypy: <strong>1 AA : 2 Aa : 1 aa</strong>. Fenotypy: <strong>3 żółte : 1 zielone</strong>.</p>
+<p>Dlaczego Aa jest dwa razy? Bo powstaje na dwa sposoby: A od matki i a od ojca <strong>albo</strong> odwrotnie.</p>
+<figure class="lk-fig" data-klocek="krzyzowka-mendla" data-opt="{&quot;krzyzowki&quot;: &quot;Aa×Aa,AA×aa,Aa×aa,AA×Aa&quot;, &quot;start&quot;: &quot;0&quot;, &quot;cechy&quot;: &quot;żółte:zielone&quot;}"><div class="lk-fig-body"></div><figcaption>Najpierw przewidź pole, potem je odsłoń</figcaption></figure>
+<!-- OPIS: Szachownica 2 × 2 dla czterech krzyżówek do wyboru: Aa × Aa, AA × aa, Aa × aa, AA × Aa. U góry gamety jednego rodzica, z lewej drugiego, w polach znaki zapytania odsłaniane kliknięciem; wielkie i małe litery mają różne barwy. Pod tabelą stosunek genotypów i fenotypów: Aa × Aa daje 1 : 2 : 1 i 3 : 1, AA × aa same Aa, Aa × aa pół na pół, AA × Aa same dominujące. Wniosek: gamety stoją na brzegach, a potomstwo w polach. -->
+<h3>Cztery krzyżówki, które trzeba rozpoznawać</h3>
 <div class="table-wrap"><table>
-<thead><tr><th>#</th><th>Mnemotechnika</th><th>Znaczenie</th></tr></thead>
+<thead><tr><th>Rodzice</th><th>Genotypy potomstwa</th><th>Fenotypy</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><strong>Duża = dominujący, mała = recesywny</strong></td><td>konwencja zapisu (nie „lepszy")</td></tr>
-<tr><td>2</td><td><strong>Homo = te same, hetero = różne</strong></td><td>AA / Aa / aa</td></tr>
-<tr><td>3</td><td><strong>1:2:1 → „jeden AA, dwa Aa, jeden aa"</strong></td><td>genotypy</td></tr>
-<tr><td>4</td><td><strong>3:1 → „trzy dominujące, jeden recesywny"</strong></td><td>fenotypy</td></tr>
-<tr><td>5</td><td><strong>Gameta = 1 litera, nie 2</strong></td><td>most do mejozy</td></tr>
+<tr><td>AA × aa</td><td>same Aa</td><td>wszystkie dominujące</td></tr>
+<tr><td>Aa × Aa</td><td>1 : 2 : 1</td><td><strong>3 : 1</strong></td></tr>
+<tr><td>Aa × aa</td><td>1 Aa : 1 aa</td><td><strong>1 : 1</strong></td></tr>
+<tr><td>aa × aa</td><td>same aa</td><td>wszystkie recesywne</td></tr>
 </tbody></table></div>
-<h3>5.7. Tabela zbiorcza — genotyp → fenotyp</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Genotyp</th><th>Nazwa</th><th>Fenotyp (pełna dominacja)</th></tr></thead>
-<tbody>
-<tr><td>AA</td><td>homozygota dominująca</td><td>cecha dominująca</td></tr>
-<tr><td>Aa</td><td>heterozygota</td><td>cecha dominująca (ale nosi ukryte a)</td></tr>
-<tr><td>aa</td><td>homozygota recesywna</td><td>cecha recesywna</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<h3>Przykład 1 — cecha, która wraca</h3>
+<p>Mendel skrzyżował groch o nasionach żółtych (AA) z grochem o zielonych (aa). Dzieci, czyli <strong>F₁</strong>, były wszystkie żółte. Zieleń zniknęła? Nie, ukryła się w Aa. Gdy skrzyżował F₁ ze sobą, w <strong>F₂</strong> dostał 6022 nasiona żółte i 2001 zielonych, prawie dokładnie <strong>3 : 1</strong>.</p>
 </section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">6</span> Wyjaśnienie od podstaw <span class="level-badge level-basic">E8</span></div>
+<section id="szansa">
+<div class="part-heading"><span class="part-num">4</span> Wykład — co naprawdę znaczy 25%</div>
+<p>Rodzice Aa × Aa mają troje dzieci z cechą dominującą. Czy czwarte <strong>musi</strong> mieć recesywną? Nie. Dla niego szansa wciąż wynosi 1/4. Gamety nie pamiętają poprzednich zapłodnień, tak jak kostka nie pamięta rzutów.</p>
+<figure class="lk-fig" data-klocek="losuj-potomstwo" data-opt="{&quot;k&quot;: &quot;AaAa&quot;}"><div class="lk-fig-body"></div><figcaption>Wylosuj kilka rodzin, a potem tysiąc potomków</figcaption></figure>
+<!-- OPIS: Losowanie potomstwa krzyżówki Aa × Aa albo Aa × aa. Przycisk „Rodzina: 4 dzieci” pokazuje cztery wylosowane genotypy i dwa paski: udział cechy dominującej (niebieski) i recesywnej (pomarańczowy); wynik często odbiega od przewidywania 75% i 25%, np. 4 : 0 albo 2 : 2. Przyciski „Dolosuj 100” i „Dolosuj 1000” zwiększają liczbę potomków, a udział zbliża się do 75% (dla Aa × aa do 50%). Wniosek: stosunek 3 : 1 to prawdopodobieństwo, widoczne przy dużej liczbie, a nie gwarancja dla jednej rodziny. -->
+<ul>
+<li>Szansa, że <strong>dwoje</strong> kolejnych dzieci będzie aa: 1/4 · 1/4 = <strong>1/16</strong>.</li>
+<li>Szansa, że <strong>żadne</strong> z dwojga nie będzie aa: 3/4 · 3/4 = <strong>9/16</strong>.</li>
+</ul>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dlaczego Mendel liczył tysiące nasion</span>
+<p>Przy czterech nasionach mógłby dostać 4 : 0 i wyciągnąć zły wniosek. Przy ośmiu tysiącach przypadek się wyrównuje i widać regułę.</p>
+</div>
+</section>
+<section id="testowa">
+<div class="part-heading"><span class="part-num">5</span> Jak wykryć ukryty allel: krzyżówka testowa</div>
+<p>Świnka morska ma krótką sierść. To cecha dominująca, więc jest AA albo Aa. Hodowca chce wiedzieć, czy nosi allel długiej sierści. Krzyżuje ją z długowłosą, czyli <strong>aa</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Badana świnka</th><th>Potomstwo z aa</th></tr></thead>
+<tbody>
+<tr><td><strong>AA</strong></td><td>same krótkowłose</td></tr>
+<tr><td><strong>Aa</strong></td><td>około połowa długowłosych</td></tr>
+</tbody></table></div>
+<p><strong>Choć jedno</strong> długowłose młode rozstrzyga: badana to <strong>Aa</strong>. Gdy wszystkie młode są krótkowłose, to <strong>prawdopodobnie</strong> AA. Im więcej młodych, tym większa pewność.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dlaczego właśnie aa</span>
+<p>Partner aa daje tylko gamety z a, które niczego nie zasłonią. Wygląd młodych pokazuje wprost, co dała badana świnka.</p>
+</div>
+</section>
+<section id="od-tylu">
+<div class="part-heading"><span class="part-num">6</span> Krzyżówka od tyłu i rodowód</div>
+<p>Często znasz dzieci, a pytają o rodziców.</p>
+<p><strong>Zasada:</strong> osoba z cechą recesywną ma aa, więc <strong>po jednym a dostała od każdego z rodziców</strong>.</p>
+<h3>Przykład 2 — zdrowi rodzice, chore dziecko</h3>
+<p><strong>Mukowiscydoza</strong> jest recesywna. Rodzice są zdrowi, dziecko choruje.</p>
+<ul>
+<li>Dziecko: aa, po jednym a od mamy i od taty.</li>
+<li>Rodzice zdrowi, więc mają też A. Oboje: <strong>Aa</strong>, są nosicielami.</li>
+<li>Szansa choroby u <strong>kolejnego</strong> dziecka: Aa × Aa, czyli <strong>1/4</strong>.</li>
+</ul>
 <figure class="lk-fig bio-fig" data-bio-viz="rodowod" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Rodowód — jak rozpoznać typ dziedziczenia</b> <span>wybierz typ, kliknij osobę</span></figcaption></figure>
 <!-- OPIS: Trzy rodowody do wyboru. Kwadrat to mężczyzna, koło kobieta, zaczernione symbole to osoby chore. W każdym rodzicami są osoby I-1 i I-2, a dziećmi II-1 do II-3. Klik w osobę pokazuje jej genotyp. Wniosek: zdrowi rodzice z chorym dzieckiem wskazują cechę recesywną, a choroba w każdym pokoleniu cechę dominującą. -->
-<p><strong>Zadanie (rozpoznaj):</strong> w rodowodzie, w którym chore są dzieci zdrowych rodziców, jaki typ dziedziczenia jest najbardziej prawdopodobny? <strong>Odpowiedź:</strong> autosomalne recesywne (rodzice są nosicielami Aa).</p>
-<p><strong>Zadanie (wnioskuj):</strong> dlaczego choroba w każdym pokoleniu wskazuje na dominację? <strong>Odpowiedź:</strong> dominujący allel ujawnia się już przy jednej kopii, więc chory rodzic przekazuje cechę dzieciom.</p>
-<h3>6.1. Po co w ogóle Punnett? (logika narzędzia)</h3>
-<p>Wyobraź sobie, że masz dwie monety. Każda może wypaść orłem (O) lub reszką (R). Chcesz wiedzieć, <strong>jakie są możliwe wyniki rzutu dwiema monetami</strong>:</p>
 <div class="table-wrap"><table>
-<thead><tr><th></th><th>O</th><th>R</th></tr></thead>
+<thead><tr><th>Wskazówka w rodowodzie</th><th>Wniosek</th></tr></thead>
 <tbody>
-<tr><td><strong>O</strong></td><td>OO</td><td>OR</td></tr>
-<tr><td><strong>R</strong></td><td>RO</td><td>RR</td></tr>
+<tr><td>zdrowi rodzice, chore dziecko</td><td>cecha <strong>recesywna</strong></td></tr>
+<tr><td>chorzy rodzice, zdrowe dziecko</td><td>cecha <strong>dominująca</strong></td></tr>
+<tr><td>chorują prawie sami mężczyźni</td><td>sprawdź chromosom X (L018)</td></tr>
 </tbody></table></div>
-<p>To dokładnie ten sam pomysł co Punnett! Tyle że zamiast monet mamy <strong>gamety</strong>, a zamiast orła/reszki — <strong>allele</strong>.</p>
-<p><strong>Punnett to tabela, która pokazuje wszystkie możliwe połączenia gamet.</strong></p>
-<h3>6.2. Jak zrobić Punnett — krok po kroku</h3>
-<figure class="lk-fig bio-fig" data-bio-viz="punnett" data-opt="{&quot;tryb&quot;: &quot;A&quot;}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Szachownica Punnetta</b> <span>wybierz genotypy rodziców</span></figcaption></figure>
-<!-- OPIS: Szachownica 2×2: gamety jednego rodzica w wierszach, drugiego w kolumnach, w polach genotypy potomstwa (AA, Aa, aa), pod spodem udział genotypów i fenotypów w procentach. Wniosek: przy krzyżówce Aa × Aa stosunek fenotypów wynosi 3 : 1, a genotypów 1 : 2 : 1. -->
-<ol>
-<li><strong>Zapisz genotypy rodziców</strong> (np. Aa × Aa).</li>
-<li><strong>Wypisz gamety każdego rodzica</strong> (po jednym allelu z pary):
-- Aa → A i a
-- AA → A i A (wszystkie takie same)
-- aa → a i a</li>
-<li><strong>Narysuj tabelę:</strong> gamety jednego rodzica u góry, drugiego z boku.</li>
-<li><strong>Wypełnij pola:</strong> w każdą kratkę wpisz jeden allel z góry + jeden z boku.</li>
-<li><strong>Policz genotypy</strong> (ile AA, ile Aa, ile aa).</li>
-<li><strong>Zamień na fenotypy</strong> (pamiętając o dominacji).</li>
-</ol>
-<h3>6.3. Przykład prowadzony — Aa × Aa (pełny tok rozumowania)</h3>
-<p><strong>Dane:</strong> Oboje rodzice to heterozygoty Aa (np. czerwone kwiaty, ale noszą ukryty allel biały).</p>
-<p><strong>Krok 1.</strong> Gamety każdego rodzica: A i a.</p>
-<p><strong>Krok 2.</strong> Tabela:</p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>A</strong></td><td>AA</td><td>Aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-</tbody></table></div>
-<p><strong>Krok 3.</strong> Genotypy: AA (1), Aa (2), aa (1) → stosunek <strong>1:2:1</strong>.</p>
-<p><strong>Krok 4.</strong> Fenotypy (pełna dominacja): AA i Aa = czerwone, aa = białe → stosunek <strong>3:1</strong>.</p>
-<p><strong>Krok 5.</strong> Prawdopodobieństwa: P(AA) = 1/4, P(Aa) = 2/4 = 1/2, P(aa) = 1/4.</p>
-<p><strong>Wniosek:</strong> 75% potomstwa będzie miało kwiaty czerwone, 25% białe.</p>
-<h3>6.4. Dlaczego 3:1, a nie 2:2? (kluczowe pytanie)</h3>
-<p>Bo <strong>tylko jedno z czterech pól</strong> daje fenotyp recesywny (aa). Pozostałe trzy (AA, Aa, Aa) dają fenotyp dominujący. To nie „2 dominujące i 2 recesywne" — to „3 dominujące i 1 recesywny".</p>
-<h3>6.5. Dlaczego 1:2:1, a nie 1:1:2?</h3>
-<p>Bo heterozygota Aa powstaje na <strong>dwa sposoby</strong>:</p>
-<ul>
-<li>A od matki + a od ojca</li>
-<li>a od matki + A od ojca</li>
-</ul>
-<p>To dwa różne pola w tabeli, ale <strong>ten sam genotyp</strong> (Aa). Dlatego Aa występuje <strong>dwa razy</strong> częściej niż AA czy aa.</p>
-<h3>6.6. Cztery podstawowe krzyżówki — pełne tabele</h3>
-<h4>AA × AA</h4>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>A</th></tr></thead>
-<tbody>
-<tr><td><strong>A</strong></td><td>AA</td><td>AA</td></tr>
-<tr><td><strong>A</strong></td><td>AA</td><td>AA</td></tr>
-</tbody></table></div>
-<p>→ <strong>100% AA</strong> · 100% fenotyp dominujący</p>
-<h4>aa × aa</h4>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>a</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>a</strong></td><td>aa</td><td>aa</td></tr>
-<tr><td><strong>a</strong></td><td>aa</td><td>aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>100% aa</strong> · 100% fenotyp recesywny</p>
-<h4>AA × aa</h4>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>A</th></tr></thead>
-<tbody>
-<tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>100% Aa</strong> · 100% fenotyp dominujący (ale wszyscy to nosiciele)</p>
-<h4>Aa × Aa</h4>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>A</strong></td><td>AA</td><td>Aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>1 AA : 2 Aa : 1 aa</strong> (genotypy) · <strong>3:1</strong> (fenotypy)</p>
-<h4>Aa × aa (test krzyżowy)</h4>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>1 Aa : 1 aa</strong> · <strong>1:1</strong> (dominujący : recesywny)</p>
-<h3>6.7. Tabela zbiorcza — wyniki krzyżówek</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Rodzice</th><th>Potomstwo (genotypy)</th><th>Potomstwo (fenotypy)</th><th>Po co</th></tr></thead>
-<tbody>
-<tr><td>AA × AA</td><td>100% AA</td><td>100% dominujący</td><td>linia czysta dominująca</td></tr>
-<tr><td>aa × aa</td><td>100% aa</td><td>100% recesywny</td><td>linia czysta recesywna</td></tr>
-<tr><td>AA × aa</td><td>100% Aa</td><td>100% dominujący</td><td>pokolenie F1 u Mendla</td></tr>
-<tr><td>Aa × Aa</td><td>1:2:1</td><td>3:1</td><td>F2, klasyka E8</td></tr>
-<tr><td>Aa × aa</td><td>1:1</td><td>1:1</td><td>test krzyżowy</td></tr>
-</tbody></table></div>
-<h3>6.8. 6A. Dlaczego?</h3>
-<ol>
-<li><strong>Dlaczego gameta ma jeden allel?</strong> Bo w mejozie I homologi się rozchodzą (L015).</li>
-<li><strong>Dlaczego połączenie gamet jest losowe?</strong> Losowy plemnik × losowa komórka jajowa.</li>
-<li><strong>Dlaczego przy Aa × Aa jest 3:1, a nie 2:2?</strong> Cztery równoprawdopodobne pola Punnetta; tylko jedno (aa) daje fenotyp recesywny.</li>
-<li><strong>Dlaczego genotypy 1:2:1, a nie 1:1:2?</strong> Heterozygota Aa powstaje na <strong>dwa</strong> sposoby (A od matki + a od ojca <strong>oraz</strong> odwrotnie).</li>
-</ol>
-<h3>6.9. 6B. Krok po kroku — jak zrobić Punnett</h3>
-<ol>
-<li>Zapisz genotypy rodziców.</li>
-<li>Wypisz gamety każdego rodzica (po jednym allelu z pary).</li>
-<li>Zbuduj tabelę: gamety jednego rodzica u góry, drugiego z boku.</li>
-<li>Wypełnij pola (łącz po jednym allelu z każdej strony).</li>
-<li>Odczytaj genotypy i policz stosunek.</li>
-<li>Zamień na fenotypy (pamiętając o dominacji).</li>
-</ol>
-<p><strong>Gamety:</strong></p>
-<ul>
-<li>AA → wszystkie A</li>
-<li>aa → wszystkie a</li>
-<li>Aa → połowa A, połowa a</li>
-</ul>
-<h3>6.10. 6C. Przykład prowadzony — pełny</h3>
-<p><strong>Dane:</strong> Krzyżówka Aa × Aa (np. dwa czarne koty, które noszą ukryty allel na rude futro).</p>
-<p><strong>Pytanie:</strong> Jakie jest prawdopodobieństwo, że kocię będzie rude?</p>
-<p><strong>Rozumowanie:</strong></p>
-<ol>
-<li>Każdy rodzic Aa → gamety: A i a (po 50%).</li>
-<li>Punnett:</li>
-</ol>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>A</strong></td><td>AA (czarny)</td><td>Aa (czarny)</td></tr>
-<tr><td><strong>a</strong></td><td>Aa (czarny)</td><td>aa (rudy)</td></tr>
-</tbody></table></div>
-<ol start="3" style="--od:3">
-<li>Genotypy: 1 AA : 2 Aa : 1 aa.</li>
-<li>Fenotypy: 3 czarne : 1 rudy.</li>
-<li>P(rudy) = P(aa) = 1/4 = 25%.</li>
-</ol>
-<p><strong>Odpowiedź:</strong> Prawdopodobieństwo, że kocię będzie rude, wynosi 25% — ale to <strong>przy każdym kocięciu osobno</strong>, nie „co czwarte".</p>
-<h3>6.11. 6D. Powiązanie z innymi lekcjami</h3>
-<pre class="lk-pre" data-jezyk="tekst"><code>L011 (DNA) → L012 (chromosom) → L015 (mejoza → gameta z 1 allelem)&#10;  → L017 (Punnett) → L018 (płeć / X-linked) → L019 (ABO) → L020 (mutacje)</code></pre>
-<ul>
-<li><strong>L011:</strong> gen = odcinek DNA.</li>
-<li><strong>L012:</strong> chromosomy homologiczne — dwa allele w komórce ciała.</li>
-<li><strong>L015:</strong> mejoza → gameta ma jeden allel.</li>
-<li><strong>L018:</strong> płeć i cechy sprzężone z X — inna „geometria" dziedziczenia.</li>
-<li><strong>L019:</strong> ABO — wyjątek: 3 allele + kodominacja.</li>
-<li><strong>L020:</strong> mutacje → nowe allele → zmienność.</li>
-</ul>
-<hr class="lk-hr"/>
+<div class="card card-basic">
+<span class="card-label">Cechy człowieka w zadaniach</span>
+<p>Recesywne: mukowiscydoza, fenyloketonuria, albinizm. Dominująca: choroba Huntingtona. Kolor oczu i włosów to w zadaniach <strong>uproszczenie</strong>: w rzeczywistości decyduje o nich wiele genów.</p>
+</div>
+<details class="adv"><summary>Gdy heterozygota wygląda inaczej <span class="adv-tag">ponad program</span></summary><div class="adv-body">
+<p><strong>Dominacja niepełna:</strong> czerwony kwiat lwiej paszczy × biały daje <strong>różowe</strong> F₁. W F₂ jest 1 czerwony : 2 różowe : 1 biały. <strong>Kodominacja:</strong> widać oba allele naraz, jak w grupie krwi AB (L019).</p>
+</div></details>
+<details class="adv"><summary>II prawo Mendla <span class="adv-tag">ponad program</span></summary><div class="adv-body">
+<p>Allele <strong>różnych genów</strong> trafiają do gamet niezależnie od siebie, jeśli geny leżą na różnych chromosomach. To <strong>prawo niezależnej segregacji</strong>. Dla AaBb × AaBb daje fenotypy 9 : 3 : 3 : 1. Zamiast tabeli o 16 polach można mnożyć: 3/4 · 3/4 = 9/16. Pełna szachownica jest w lekcji B1b.</p>
+</div></details>
 </section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">7</span> Krzyżówka testowa — pełne wyjaśnienie</div>
-<h3>7.1. Problem: nie wiesz, czy osobnik dominujący to AA czy Aa</h3>
-<p>Masz roślinę o czerwonych kwiatach. Wiesz, że ma <strong>co najmniej jeden allel A</strong>. Ale czy jest:</p>
-<ul>
-<li><strong>AA</strong> (homozygota dominująca), czy</li>
-<li><strong>Aa</strong> (heterozygota)?</li>
-</ul>
-<p>Z <strong>fenotypu</strong> tego nie odróżnisz — oba wyglądają tak samo (sekcja 5.3).</p>
-<h3>7.2. Rozwiązanie: skrzyżuj z homozygotą recesywną (aa)</h3>
-<p>To właśnie <strong>krzyżówka testowa</strong> (inaczej: test cross, krzyżówka wsteczna).</p>
-<p><strong>Jeśli testowany osobnik to AA:</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>A</th></tr></thead>
-<tbody>
-<tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>Aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>100% Aa</strong> → <strong>wszystkie dzieci dominujące</strong> (100% czerwonych)</p>
-<p><strong>Jeśli testowany osobnik to Aa:</strong></p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>A</th><th>a</th></tr></thead>
-<tbody>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-<tr><td><strong>a</strong></td><td>Aa</td><td>aa</td></tr>
-</tbody></table></div>
-<p>→ <strong>50% Aa, 50% aa</strong> → <strong>połowa dzieci recesywnych</strong> (50% białych)</p>
-<h3>7.3. Wniosek</h3>
-<ul>
-<li>Jeśli w potomstwie <strong>pojawi się choć jedno dziecko z cechą recesywną</strong> → testowany osobnik był <strong>Aa</strong>.</li>
-<li>Jeśli <strong>wszystkie</strong> dzieci mają cechę dominującą → prawdopodobnie <strong>AA</strong> (ale przy małej liczbie potomstwa to tylko sugestia — może być Aa, które przypadkiem nie dało aa).</li>
-</ul>
-<p class="mini-note"><strong>Uwaga praktyczna:</strong> „Wszystkie dzieci dominujące" przy <strong>małej</strong> liczbie potomstwa <strong>nie dowodzi</strong> AA. Dopiero duża próba (dziesiątki, setki) daje pewność statystyczną.</p>
-<h3>7.4. Po co to komu?</h3>
-<ul>
-<li><strong>Rolnictwo:</strong> selekcja odmian homozygotycznych pod względem pożądanych cech (np. odporność na choroby).</li>
-<li><strong>Hodowla zwierząt:</strong> planowanie krzyżówek w celu uzyskania pożądanych cech.</li>
-<li><strong>Medycyna:</strong> ocena ryzyka chorób recesywnych u potomstwa.</li>
-</ul>
-<h3>7.5. Przykład praktyczny</h3>
-<p><strong>Dane:</strong> Hodowca ma byka o pożądanej cesze dominującej (np. duża masa mięśniowa). Chce wiedzieć, czy byk jest AA (homozygota) czy Aa (heterozygota) — bo tylko AA daje <strong>wszystkim</strong> potomstwu pożądaną cechę.</p>
-<p><strong>Rozwiązanie:</strong> Krzyżuje byka z krowami o cesze recesywnej (aa). Jeśli w potomstwie pojawi się choć jedno cielę bez pożądanej cechy → byk był Aa. Jeśli wszystkie cielęta mają pożądaną cechę → prawdopodobnie AA.</p>
-<hr class="lk-hr"/>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Gamety rodzica Aa: Aa i Aa</td><td class="col-ok" data-label="Poprawa">A i a</td><td data-label="Dlaczego">Gameta ma jeden allel.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">25%, więc co czwarte dziecko</td><td class="col-ok" data-label="Poprawa">25% dla każdego</td><td data-label="Dlaczego">Każde zapłodnienie to nowe losowanie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">AA i Aa to ten sam genotyp</td><td class="col-ok" data-label="Poprawa">ten sam fenotyp</td><td data-label="Dlaczego">Litery są różne, wygląd jednakowy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Aa × Aa daje 2 : 2</td><td class="col-ok" data-label="Poprawa">3 : 1</td><td data-label="Dlaczego">Tylko jedno pole to aa.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Zdrowi rodzice nie mogą mieć chorego dziecka</td><td class="col-ok" data-label="Poprawa">mogą, gdy oboje to Aa</td><td data-label="Dlaczego">Allel recesywny był ukryty.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Allel częsty musi być dominujący</td><td class="col-ok" data-label="Poprawa">nie musi</td><td data-label="Dlaczego">Dominacja nie mówi o częstości.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth-head">Mity</div><div class="myth"><p class="myth-x"><span>Mit</span>Cecha recesywna w końcu zanika.</p><p class="myth-ok"><span>Poprawnie</span>Allel recesywny bezpiecznie przechodzi dalej w heterozygotach.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Dziecko to mieszanka pół na pół wszystkich cech.</p><p class="myth-ok"><span>Poprawnie</span>Allele się nie mieszają. Przechodzą w całości i mogą się ukryć.</p></div></div>
 </section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">8</span> Poziom ambitny <span class="level-badge level-understand">AMBITNE</span></div>
-<h3>8.1. Prawdopodobieństwo ≠ przeznaczenie</h3>
-<p>P(aa) = 1/4 przy <strong>każdym</strong> dziecku osobno — niezależnie od tego, co było wcześniej.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Sytuacja</th><th>Prawda</th></tr></thead>
-<tbody>
-<tr><td>Rodzina ma już 3 dzieci z cechą dominującą</td><td>4. dziecko <strong>nadal</strong> ma P(aa) = 1/4</td></tr>
-<tr><td>„Co czwarte musi być recesywne"</td><td><strong>Fałsz</strong> — to nie kolejka, tylko P</td></tr>
-<tr><td>Dwoje kolejnych dzieci aa</td><td>P = 1/4 × 1/4 = <strong>1/16</strong> (reguła iloczynu)</td></tr>
-</tbody></table></div>
-<p><strong>Analogia:</strong> Rzut monetą 4 razy nie gwarantuje 2 orłów i 2 reszek. Tak samo 4 dzieci Aa × Aa nie gwarantuje dokładnie 3:1. Mendel mówił o <strong>dużej liczbie</strong> potomstwa, nie o czwórce dzieci w jednej rodzinie.</p>
-<h3>8.2. Reguła iloczynu i sumy</h3>
-<ul>
-<li><strong>Reguła iloczynu:</strong> P(A i B) = P(A) · P(B) — gdy zdarzenia są niezależne.</li>
-<li><strong>Reguła sumy:</strong> P(A lub B) = P(A) + P(B) — gdy zdarzenia się wykluczają.</li>
-</ul>
-<p><strong>Przykłady:</strong></p>
-<ul>
-<li>P(dwoje kolejnych dzieci aa) = 1/4 · 1/4 = <strong>1/16</strong></li>
-<li>P(dokładnie jedno z dwojga dzieci aa) = 1/4 · 3/4 + 3/4 · 1/4 = <strong>3/8</strong></li>
-<li>P(co najmniej jedno z dwojga aa) = 1 − P(żadne aa) = 1 − (3/4 · 3/4) = 1 − 9/16 = <strong>7/16</strong></li>
-</ul>
-<h3>8.3. Zadanie odwrócone</h3>
-<p>Rodzice z fenotypem dominującym + dziecko recesywne (aa) → <strong>oboje rodzice muszą być Aa × Aa</strong>.</p>
-<p><strong>Dlaczego?</strong> Bo dziecko aa potrzebuje dwóch alleli „a" — po jednym od każdego rodzica. Skoro rodzice mają fenotyp dominujący, ich genotypy to A_, ale skoro dają „a", muszą być Aa.</p>
-<h3>8.4. Ćwiczenie myślowe</h3>
-<p>Rzut monetą 4 razy nie gwarantuje 2 orłów i 2 reszek — tak samo 4 dzieci Aa × Aa nie gwarantuje dokładnie 3:1.</p>
-<p>Możliwe wyniki w rodzinie z 4 dzieci (Aa × Aa):</p>
-<ul>
-<li>4 dominujące: P = (3/4)⁴ = 81/256 ≈ 32%</li>
-<li>3 dominujące, 1 recesywne: P = 4 · (3/4)³ · (1/4) = 108/256 ≈ 42%</li>
-<li>2 dominujące, 2 recesywne: P = 6 · (3/4)² · (1/4)² = 54/256 ≈ 21%</li>
-<li>1 dominujące, 3 recesywne: P = 4 · (3/4) · (1/4)³ = 12/256 ≈ 5%</li>
-<li>4 recesywne: P = (1/4)⁴ = 1/256 ≈ 0,4%</li>
-</ul>
-<p><strong>Wniosek:</strong> W małej rodzinie stosunek 3:1 może się nie pojawić — i to jest <strong>normalne</strong>.</p>
-<hr class="lk-hr"/>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">8</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Gen</span><ul><li><span>allele: A i a</span><ul><li><span>genotyp: AA, Aa, aa</span><ul><li><span>fenotyp: to, co widać</span></li></ul></li></ul></li></ul></li><li><span>Krzyżówka</span><ul><li><span>gamety: jeden allel (I prawo Mendla)</span></li><li><span>szachownica</span><ul><li><span>Aa × Aa: 3 : 1</span></li><li><span>Aa × aa: 1 : 1, krzyżówka testowa</span></li></ul></li><li><span>od tyłu: aa wymaga a od obojga</span></li></ul></li><li><span>Prawdopodobieństwo</span><ul><li><span>osobno dla każdego dziecka</span></li><li><span>kilka dzieci: mnożenie</span></li></ul></li></ul></div>
 </section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">9</span> Poziom zaawansowany <span class="level-badge level-extra">PONAD PROGRAM</span></div>
-<h3>9.1. Typy dominacji — pełna tabela</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Pojęcie</th><th>Idea</th><th>Stosunek fenotypów (przykład)</th></tr></thead>
-<tbody>
-<tr><td><strong>Dominacja pełna</strong></td><td>Aa = AA w wyglądzie</td><td>Aa × Aa → <strong>3:1</strong></td></tr>
-<tr><td><strong>Dominacja niepełna</strong></td><td>Aa = pośredni (np. różowy kwiat)</td><td>Aa × Aa → <strong>1:2:1</strong></td></tr>
-<tr><td><strong>Kodominacja</strong></td><td>oba allele widoczne naraz (np. ABO: AB)</td><td>zależnie od alleli</td></tr>
-<tr><td><strong>Allele wielokrotne</strong></td><td>więcej niż 2 allele w populacji (Iᴬ, Iᴮ, i)</td><td>grupy krwi (L019)</td></tr>
-<tr><td><strong>Test krzyżowy</strong></td><td>krzyżówka z <strong>aa</strong> — rozróżnia AA od Aa</td><td>AA×aa → 100% Aa; Aa×aa → 1:1</td></tr>
-</tbody></table></div>
-<h3>9.2. Dominacja niepełna — przykład</h3>
-<p><strong>Czerwony kwiat (RR) × biały kwiat (rr) → wszystkie różowe (Rr)</strong></p>
-<p>W dominacji niepełnej heterozygota Rr ma fenotyp <strong>pośredni</strong> — nie czerwony, nie biały, ale różowy. Dlatego w pokoleniu F2 (Rr × Rr):</p>
-<div class="table-wrap"><table>
-<thead><tr><th></th><th>R</th><th>r</th></tr></thead>
-<tbody>
-<tr><td><strong>R</strong></td><td>RR (czerwony)</td><td>Rr (różowy)</td></tr>
-<tr><td><strong>r</strong></td><td>Rr (różowy)</td><td>rr (biały)</td></tr>
-</tbody></table></div>
-<p>→ <strong>1:2:1</strong> (czerwony : różowy : biały) — genotyp = fenotyp, bo każdy genotyp ma inny fenotyp.</p>
-<p><strong>Uwaga:</strong> To <strong>model szkolny</strong>. W rzeczywistości barwy kwiatów są często wielogenowe.</p>
-<h3>9.3. Kodominacja — przykład</h3>
-<p><strong>ABO (uproszczenie, szczegóły w L019):</strong></p>
-<ul>
-<li>Allel Iᴬ → antygen A</li>
-<li>Allel Iᴮ → antygen B</li>
-<li>Allel i → brak antygenu</li>
-</ul>
-<p><strong>Kodominacja:</strong> Iᴬ i Iᴮ <strong>oba się ujawniają</strong> w heterozygocie IᴬIᴮ → grupa AB. To nie „mieszanka", ale <strong>współwystępowanie</strong> obu antygenów.</p>
-<p><strong>Różnica kluczowa:</strong></p>
-<ul>
-<li><strong>Niepełna dominacja:</strong> Aa = pośredni (np. różowy)</li>
-<li><strong>Kodominacja:</strong> Aa = oba naraz (np. AB)</li>
-</ul>
-<h3>9.4. Ograniczenia szachownicy Punnetta [NOWE — z ZPE]</h3>
-<p>Punnett jest świetny dla <strong>1–2 cech</strong>. Ale:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba cech</th><th>Rozmiar tabeli</th><th>Praktyczność</th></tr></thead>
-<tbody>
-<tr><td>1</td><td>2×2 = 4 pola</td><td>idealna</td></tr>
-<tr><td>2</td><td>4×4 = 16 pól</td><td>dobra</td></tr>
-<tr><td>3</td><td>8×8 = 64 pola</td><td>niepraktyczna</td></tr>
-<tr><td>4</td><td>16×16 = 256 pól</td><td>koszmar</td></tr>
-<tr><td>5+</td><td>32×32+</td><td>niemożliwa</td></tr>
-</tbody></table></div>
-<p><strong>Więcej niż 2 cechy</strong> → używamy <strong>rachunku prawdopodobieństwa</strong>, nie tabeli.</p>
-<p><strong>Czego Punnett nie uwzględnia:</strong></p>
-<ul>
-<li><strong>Epistaza</strong> — jeden gen maskuje efekt innego</li>
-<li><strong>Geny sprzężone</strong> — nie segregują niezależnie (są na tym samym chromosomie)</li>
-<li><strong>Dziedziczenie poligeniczne</strong> — wiele genów na jedną cechę (np. wzrost, kolor skóry)</li>
-<li><strong>Wpływ środowiska</strong> — fenotyp = geny + środowisko (L010)</li>
-<li><strong>Mutacje de novo</strong> — nowe allele, których nie ma u rodziców</li>
-<li><strong>Niepełna penetracja</strong> — allel jest, ale się nie ujawnia</li>
-</ul>
-<h3>9.5. Alternatywa dla wielu cech — rachunek prawdopodobieństwa</h3>
-<p>Dla dwóch cech niezależnych (AaBb × AaBb):</p>
-<ul>
-<li>Zamiast tabeli 4×4, można policzyć osobno: P(A_) = 3/4, P(aa) = 1/4 itd.</li>
-<li>P(A_B_) = 3/4 · 3/4 = 9/16</li>
-<li>P(A_bb) = 3/4 · 1/4 = 3/16</li>
-<li>P(aaB_) = 1/4 · 3/4 = 3/16</li>
-<li>P(aabb) = 1/4 · 1/4 = 1/16</li>
-<li>Stosunek: <strong>9:3:3:1</strong> (II prawo Mendla)</li>
-</ul>
-<h3>9.6. Plejotropia i epistaza (poziom olimpijski)</h3>
-<ul>
-<li><strong>Plejotropia</strong> — jeden gen wpływa na wiele cech (np. gen odpowiedzialny za fenyloketonurię wpływa na układ nerwowy i pigmentację).</li>
-<li><strong>Epistaza</strong> — gen maskuje efekt innego genu (np. gen albinizmu maskuje geny koloru sierści).</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">10</span> Klinika błędów <span class="level-badge level-basic">E8</span></div>
-<h3>10.1. Tabela błędów</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawa</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>25% = co czwarte dziecko chore</td><td>P przy każdym dziecku</td><td>niezależność zdarzeń</td></tr>
-<tr><td>Heterozygota ujawnia recesywny</td><td>dominujący</td><td>definicja dominacji</td></tr>
-<tr><td>Genotyp = fenotyp</td><td>różne pojęcia</td><td>AA i Aa mogą wyglądać tak samo</td></tr>
-<tr><td>Duża litera = częstszy allel</td><td>konwencja</td><td>dominacja ≠ częstość</td></tr>
-<tr><td>Aa × Aa zawsze 3:1</td><td>tylko dom. pełna</td><td>przy niepełnej 1:2:1</td></tr>
-<tr><td>Rodzice dominujący → dziecko recesywne niemożliwe</td><td>możliwe, jeśli oboje Aa</td><td>aa wymaga dwóch a</td></tr>
-<tr><td>Krzyżówka testowa = zwykła krzyżówka</td><td>to krzyżówka z <strong>aa</strong></td><td>ma konkretny cel: rozróżnić AA od Aa</td></tr>
-<tr><td>Punnett działa dla 5 cech</td><td>nie — 32×32 pola</td><td>ograniczenia narzędzia</td></tr>
-<tr><td>„Dominujący" znaczy „lepszy/częstszy"</td><td>to tylko opis ujawniania</td><td>dominacja ≠ wartość</td></tr>
-<tr><td>aA to inny genotyp niż Aa</td><td>ten sam genotyp</td><td>konwencja zapisu</td></tr>
-</tbody></table></div>
-<h3>10.2. Klinika 2.0 — cztery pełne przykłady</h3>
-<h4>Przykład 1 — „Skoro 25%, to co czwarte dziecko chore"</h4>
-<ul>
-<li><strong>Błąd:</strong> „Skoro P(aa) = 25%, to co czwarte dziecko będzie chore."</li>
-<li><strong>Znajdź:</strong> Gwarancja kolejności.</li>
-<li><strong>Popraw:</strong> Każde dziecko osobno 25%.</li>
-<li><strong>Reguła:</strong> Niezależność zdarzeń.</li>
-<li><strong>Dlaczego:</strong> Zapłodnienie to osobne zdarzenie — poprzednie dzieci nie wpływają na następne.</li>
-<li><strong>Podobne:</strong> P(dwoje kolejnych aa) = 1/16.</li>
-<li><strong>Pułapka:</strong> Rodzina ma już troje dominujących. Czy czwarte „musi" być recesywne? <strong>Nie.</strong></li>
-</ul>
-<h4>Przykład 2 — „AA i Aa to samo"</h4>
-<ul>
-<li><strong>Błąd:</strong> „AA i Aa to to samo, bo wyglądają tak samo."</li>
-<li><strong>Znajdź:</strong> Mylenie genotypu z fenotypem.</li>
-<li><strong>Popraw:</strong> Ten sam fenotyp, różny genotyp.</li>
-<li><strong>Reguła:</strong> Genotyp ≠ fenotyp.</li>
-<li><strong>Dlaczego:</strong> Allel dominujący ujawnia się w obu, ale Aa nosi ukryte „a" i może przekazać je potomstwu.</li>
-<li><strong>Podobne:</strong> Rozróżnij AA od Aa testem krzyżowym.</li>
-<li><strong>Pułapka:</strong> Czy z fenotypu można odczytać genotyp? <strong>Nie.</strong></li>
-</ul>
-<h4>Przykład 3 — „Aa × aa daje 3:1"</h4>
-<ul>
-<li><strong>Błąd:</strong> „Aa × aa daje 3:1, tak jak Aa × Aa."</li>
-<li><strong>Znajdź:</strong> Zły stosunek.</li>
-<li><strong>Popraw:</strong> 1:1.</li>
-<li><strong>Reguła:</strong> Stosunek zależy od genotypów rodziców.</li>
-<li><strong>Dlaczego:</strong> aa daje tylko a; Aa daje A i a — więc połowa dzieci dostanie A (dominujące), połowa a (recesywne).</li>
-<li><strong>Podobne:</strong> AA × aa → 100% Aa.</li>
-<li><strong>Pułapka:</strong> Aa × Aa → 3:1, ale tylko przy pełnej dominacji. <strong>Nie każda krzyżówka daje 3:1.</strong></li>
-</ul>
-<h4>Przykład 4 — „Dominacja niepełna to to samo co kodominacja"</h4>
-<ul>
-<li><strong>Błąd:</strong> „Niepełna dominacja i kodominacja to to samo."</li>
-<li><strong>Znajdź:</strong> Mylenie dwóch pojęć.</li>
-<li><strong>Popraw:</strong> Dominacja niepełna → fenotyp <strong>pośredni</strong> (Aa = różowy); kodominacja → <strong>oba allele widoczne naraz</strong> (AB = A i B jednocześnie).</li>
-<li><strong>Reguła:</strong> Niepełna = mieszanie; kodominacja = współwystępowanie.</li>
-<li><strong>Dlaczego:</strong> W niepełnej Aa wygląda inaczej niż AA; w kodominacji Aa pokazuje oba naraz.</li>
-<li><strong>Podobne:</strong> Grupy krwi ABO (kodominacja Iᴬ Iᴮ).</li>
-<li><strong>Pułapka:</strong> „Niepełna" ≠ „kodominacja" — to dwa różne modele.</li>
-</ul>
-<h4>Przykład 5 — „Punnett dla 4 cech"</h4>
-<ul>
-<li><strong>Błąd:</strong> „Zrobię Punnett dla 4 cech."</li>
-<li><strong>Znajdź:</strong> Nieznajomość ograniczeń narzędzia.</li>
-<li><strong>Popraw:</strong> Dla 4 cech tabela ma 16×16 = 256 pól — użyj rachunku prawdopodobieństwa.</li>
-<li><strong>Reguła:</strong> Punnett dla 1–2 cech; dalej — mnożenie P.</li>
-<li><strong>Dlaczego:</strong> Rozmiar tabeli rośnie wykładniczo.</li>
-<li><strong>Podobne:</strong> 3 cechy → 8×8 = 64 pola.</li>
-<li><strong>Pułapka:</strong> Punnett to narzędzie, nie uniwersalna metoda.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">11</span> Obserwacja / model</div>
-<pre class="lk-pre" data-jezyk="tekst"><code>Problem: Jakie genotypy potomstwa z Aa × Aa?&#10;Hipoteza: 1:2:1 (genotypy), 3:1 (fenotypy przy pełnej dominacji).&#10;Materiał: kwadrat Punnetta.&#10;Obserwacja: 4 równoprawdopodobne pola.&#10;Wniosek: P(aa)=1/4; fenotyp 3:1.&#10;Ograniczenia: model dotyczy 1 genu i pełnej dominacji.&#10;BHP: brak.</code></pre>
-<p><strong>Kwadrat Punnetta nie jest doświadczeniem — to model probabilistyczny.</strong></p>
-<h3>Porównanie: model vs obserwacja</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Typ</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>Obserwacja</strong></td><td>liczenie potomstwa w hodowli, izolacja DNA, preparat mitozy</td></tr>
-<tr><td><strong>Model</strong></td><td>Punnett, schemat mejozy, rodowód</td></tr>
-</tbody></table></div>
-<p>Punnett <strong>przewiduje</strong> prawdopodobieństwa. Obserwacja <strong>sprawdza</strong>, czy przewidywania się zgadzają (przy dużej próbie).</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">12</span> Ćwiczenia <span class="level-badge level-exam">KONKURS</span></div>
-<h3>12A. Mini-check (5 pytań)</h3>
-<ol>
-<li>Co to allel?</li>
-<li>Co to heterozygota?</li>
-<li>Co ujawnia się w Aa przy pełnej dominacji?</li>
-<li>Skąd gameta ma jeden allel?</li>
-<li>Co znaczy P = 25%?</li>
-</ol>
-<h3>12B. Ćwiczenie prowadzone</h3>
-<p><strong>Dane:</strong> Aa × Aa.</p>
-<p><strong>Krok 1.</strong> Gamety: A, a (od każdego rodzica).
-<strong>Krok 2.</strong> Punnett: AA, Aa, Aa, aa.
-<strong>Krok 3.</strong> Genotypy 1:2:1; fenotypy 3:1; P(aa) = 1/4.</p>
-<p><strong>Spróbuj sam:</strong> AA × aa → ?</p>
-<h3>12C. Ćwiczenia samodzielne</h3>
-<h4>A. Podstawa</h4>
-<ol>
-<li>Zdefiniuj: allel, genotyp, fenotyp.</li>
-<li>Homozygota vs heterozygota — przykład.</li>
-<li>Aa × Aa — stosunek genotypów i fenotypów.</li>
-<li>Co to allel dominujący?</li>
-</ol>
-<h4>B. Trening</h4>
-<ol start="5" style="--od:5">
-<li>Narysuj Punnett dla AA × aa.</li>
-<li>Popraw: „25% znaczy, że co czwarte dziecko będzie chore".</li>
-<li>Rodzice mają fenotyp dominujący, dziecko recesywny. Jakie genotypy rodziców?</li>
-</ol>
-<h4>C. Ambitne</h4>
-<ol start="8" style="--od:8">
-<li>P(dwoje kolejnych dzieci aa) w Aa × Aa?</li>
-<li>Uzasadnij, dlaczego fenotypy w Aa × Aa dają 3:1, a nie 2:2.</li>
-<li>Po co wykonuje się test krzyżowy?</li>
-</ol>
-<h4>D. Zaawansowane</h4>
-<ol start="11" style="--od:11">
-<li>Rodzice dominujący, jedno dziecko recesywne — genotypy rodziców?</li>
-<li>Czy fenotyp dominujący = AA? Uzasadnij.</li>
-<li>Jak mejoza (L015) wyjaśnia, że gameta ma jeden allel?</li>
-<li>P(dokładnie jedno aa z dwojga dzieci) w Aa × Aa?</li>
-</ol>
-<h3>12D. PROBLEM / THINK</h3>
-<p>Zdrowi rodzice mają dwoje dzieci z cechą recesywną. Czy to przeczy modelowi Aa × Aa? Uzasadnij.</p>
-<h3>Drabinka trudności</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Zadanie</th></tr></thead>
-<tbody>
-<tr><td>ODTWÓRZ</td><td>Definicja allelu.</td></tr>
-<tr><td>ZASTOSUJ</td><td>Oblicz P(aa).</td></tr>
-<tr><td>WYJAŚNIJ</td><td>Dlaczego 3:1?</td></tr>
-<tr><td>ODKRYJ</td><td>Jaki genotyp rodzica?</td></tr>
-<tr><td>POŁĄCZ</td><td>Mejoza + dziedziczenie.</td></tr>
-<tr><td>ZAKWESTIONUJ</td><td>Fenotyp dominujący = AA?</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">13</span> Odpowiedzi i sposób oceniania</div>
-<h3>12A</h3>
-<ol>
-<li>Wersja genu (A lub a).</li>
-<li>Osobnik o dwóch różnych allelach (Aa).</li>
-<li>Allel dominujący (A).</li>
-<li>Bo w mejozie I homologi się rozchodzą.</li>
-<li>Prawdopodobieństwo przy każdym dziecku osobno.</li>
-</ol>
-<h3>12B</h3>
-<p>AA × aa → wszystkie Aa → 100% fenotyp dominujący.</p>
-<h3>12C</h3>
-<p><strong>A.</strong></p>
-<ol>
-<li>Allel — wersja genu; genotyp — zestaw alleli; fenotyp — ujawniona cecha.</li>
-<li>Homozygota: AA lub aa; heterozygota: Aa.</li>
-<li>Genotypy 1:2:1; fenotypy 3:1 (pełna dominacja).</li>
-<li>Allel, który ujawnia się w heterozygocie (A).</li>
-</ol>
-<p><strong>B.</strong>
-5. Wszystkie pola Aa.
-6. 25% to prawdopodobieństwo przy każdym dziecku osobno.
-7. Oboje Aa (bo tylko wtedy mogą dać „a" dziecku).</p>
-<p><strong>C.</strong>
-8. 1/4 · 1/4 = 1/16.
-9. Bo tylko jedno z czterech pól (aa) daje fenotyp recesywny.
-10. Aby odróżnić AA od Aa (krzyżujemy z aa).</p>
-<p><strong>D.</strong>
-11. Oboje Aa.
-12. Nie — fenotyp dominujący to AA <strong>lub</strong> Aa. Bez testu nie odróżnisz.
-13. W mejozie I homologi się rozchodzą; każda gameta dostaje jeden chromosom z pary → jeden allel.
-14. 1/4 · 3/4 + 3/4 · 1/4 = 3/8.</p>
-<h3>12D</h3>
-<p>Nie przeczy. Przy Aa × Aa każde dziecko ma P(aa) = 1/4. Dwoje kolejnych aa ma prawdopodobieństwo 1/16 — rzadkie, ale całkowicie możliwe. Model nie gwarantuje „3:1 w każdej rodzinie" — mówi o prawdopodobieństwie.</p>
-<h3>Sposób oceniania</h3>
-<ul>
-<li><strong>Podstawa:</strong> 1 pkt.</li>
-<li><strong>Trening:</strong> 1 pkt za wynik, 1 pkt za uzasadnienie.</li>
-<li><strong>Ambitne:</strong> 2 pkt.</li>
-<li><strong>Zaawansowane:</strong> 3 pkt.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
-<tbody>
-<tr><td>Allel</td><td>Wersja genu</td></tr>
-<tr><td>Aa × Aa genotypy</td><td>1:2:1</td></tr>
-<tr><td>Aa × Aa fenotypy</td><td>3:1</td></tr>
-<tr><td>Co znaczy 25%?</td><td>P przy każdym dziecku</td></tr>
-<tr><td>Dominujący</td><td>Ujawnia się w heterozygocie</td></tr>
-<tr><td>Homozygota</td><td>AA lub aa</td></tr>
-<tr><td>Heterozygota</td><td>Aa</td></tr>
-<tr><td>Test krzyżowy</td><td>Krzyżówka z aa</td></tr>
-<tr><td>AA × aa</td><td>100% Aa</td></tr>
-<tr><td>Aa × aa</td><td>1:1</td></tr>
-<tr><td>Dominacja niepełna</td><td>1:2:1 (fenotyp pośredni)</td></tr>
-<tr><td>Kodominacja</td><td>Oba allele widoczne naraz</td></tr>
-<tr><td>P(dwoje aa)?</td><td>1/16</td></tr>
-<tr><td>Ograniczenie Punnett</td><td>>2 cechy — niepraktyczne</td></tr>
-<tr><td>Kto wymyślił Punnett?</td><td>Reginald Punnett, ok. 1900</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">15</span> Test końcowy (3+2+2+1)</div>
-<ol>
-<li>(P) Allel / genotyp / fenotyp — definicje.</li>
-<li>(P) Homozygota vs heterozygota.</li>
-<li>(P) Aa × Aa — stosunek genotypów i fenotypów.</li>
-<li>(T) Narysuj Punnett dla AA × aa.</li>
-<li>(T) Popraw mit o „co czwartym dziecku".</li>
-<li>(A) P(dwoje dzieci aa) w Aa × Aa?</li>
-<li>(A) Rodzice dominujący, dziecko recesywne — genotypy rodziców?</li>
-<li>(Z) Czy fenotyp dominujący = AA? Uzasadnij. Jak to sprawdzić?</li>
-</ol>
-<h3>Odpowiedzi</h3>
-<ol>
-<li>Allel = wersja genu; genotyp = zestaw alleli; fenotyp = ujawniona cecha.</li>
-<li>Homo = AA lub aa; hetero = Aa.</li>
-<li>Genotypy 1:2:1; fenotypy 3:1 (pełna dominacja).</li>
-<li>Wszystkie pola Aa (100% fenotyp dominujący).</li>
-<li>25% to P przy każdym dziecku osobno — nie kolejka.</li>
-<li>1/4 · 1/4 = 1/16.</li>
-<li>Oboje Aa.</li>
-<li>Nie — fenotyp dominujący to AA lub Aa. Sprawdzić można testem krzyżowym z aa.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">16</span> Checklista</div>
-<ul>
-<li>[ ] Znam pojęcia: allel, genotyp, fenotyp, homo/hetero, dominacja.</li>
-<li>[ ] Umiem narysować i odczytać Punnetta.</li>
-<li>[ ] Rozumiem 3:1 i 1:2:1.</li>
-<li>[ ] Wiem, że 25% ≠ gwarancja kolejności.</li>
-<li>[ ] Potrafię wnioskować o genotypach rodziców.</li>
-<li>[ ] Znam ideę testu krzyżowego.</li>
-<li>[ ] Wiem, że dominacja niepełna daje 1:2:1.</li>
-<li>[ ] Rozumiem różnicę: dominacja niepełna ≠ kodominacja.</li>
-<li>[ ] Znam ograniczenia Punnett (ambitny).</li>
-<li>[ ] Wiem, kim był Reginald Punnett.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">17</span> Mapa pojęć</div>
-<pre class="lk-pre" data-jezyk="tekst"><code>DZIEDZICZENIE 1 GENU&#10;├── allele (wersje genu)&#10;├── genotyp → fenotyp&#10;├── gamety (mejoza → 1 allel)&#10;├── Punnett&#10;│   ├── Aa × Aa → 1:2:1 / 3:1&#10;│   ├── AA × aa → 100% Aa&#10;│   ├── Aa × aa → 1:1 (test krzyżowy)&#10;│   └── ograniczenia (&gt;2 cechy)&#10;├── typy dominacji&#10;│   ├── pełna (3:1)&#10;│   ├── niepełna (1:2:1)&#10;│   └── kodominacja (oba naraz)&#10;└── P (niezależne zdarzenia)</code></pre>
-<hr class="lk-hr"/>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">18</span> Co dalej? Jak się uczyć?</div>
-<p><strong>Most wstecz:</strong> L015 (mejoza → 1 allel w gamecie) + L011 (gen = odcinek DNA) → L017 (Punnett).</p>
-<h3>Plan nauki</h3>
-<ol>
-<li>Ściąga.</li>
-<li>Przerysuj Punnett dla 4 krzyżówek.</li>
-<li>Mini-check.</li>
-<li>Ćwiczenia A i B.</li>
-<li>Fiszki.</li>
-<li>Test.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">19</span> Słownik</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Termin</th><th>Definicja</th></tr></thead>
-<tbody>
-<tr><td>Allel</td><td>Wersja genu (A / a)</td></tr>
-<tr><td>Genotyp</td><td>Zestaw alleli (AA, Aa, aa)</td></tr>
-<tr><td>Fenotyp</td><td>Ujawniona cecha</td></tr>
-<tr><td>Homozygota</td><td>AA lub aa</td></tr>
-<tr><td>Heterozygota</td><td>Aa</td></tr>
-<tr><td>Krzyżówka</td><td>Zapis możliwych genotypów potomstwa</td></tr>
-<tr><td>Locus</td><td>Miejsce genu na chromosomie</td></tr>
-<tr><td>Dominacja pełna</td><td>Aa = AA w fenotypie</td></tr>
-<tr><td>Dominacja niepełna</td><td>Aa = fenotyp pośredni</td></tr>
-<tr><td>Kodominacja</td><td>Oba allele widoczne naraz</td></tr>
-<tr><td>Test krzyżowy</td><td>Krzyżówka z homozygotą recesywną (aa)</td></tr>
-<tr><td>Linia czysta</td><td>Zespół osobników homozygotycznych</td></tr>
-<tr><td>Punnett</td><td>Diagram pokazujący kombinacje alleli</td></tr>
-<tr><td>Epistaza</td><td>Gen maskuje efekt innego genu</td></tr>
-<tr><td>Plejotropia</td><td>Jeden gen wpływa na wiele cech</td></tr>
-<tr><td>Poligeniczne</td><td>Wiele genów na jedną cechę</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">20</span> Dodatek zaawansowany <span class="level-badge level-extra">PONAD PROGRAM</span></div>
-<h3>20.1. Test krzyżowy — pełny algorytm</h3>
-<p><strong>Cel:</strong> odróżnić AA od Aa u osobnika o fenotypie dominującym.</p>
-<p><strong>Krok 1.</strong> Wybierz partnera: homozygota recesywna (aa).
-<strong>Krok 2.</strong> Wykonaj krzyżówkę.
-<strong>Krok 3.</strong> Obserwuj potomstwo:</p>
-<ul>
-<li>100% dominujące → prawdopodobnie AA</li>
-<li>Jakiekolwiek recesywne → na pewno Aa</li>
-</ul>
-<p><strong>Uwaga statystyczna:</strong> przy małej liczbie potomstwa „100% dominujące" może się zdarzyć nawet przy Aa. Potrzebna duża próba.</p>
-<h3>20.2. Krzyżówka dwugenowa (zapowiedź)</h3>
-<p><strong>AaBb × AaBb</strong> (dwie cechy niezależne) → <strong>9:3:3:1</strong> (II prawo Mendla).</p>
-<p>Szczegóły — w przyszłych lekcjach lub w materiale rozszerzonym.</p>
-<h3>20.3. Plejotropia i epistaza</h3>
-<ul>
-<li><strong>Plejotropia:</strong> jeden gen → wiele cech.</li>
-<li><strong>Epistaza:</strong> gen maskuje efekt innego genu.</li>
-</ul>
-<h3>20.4. Zadanie olimpijskie</h3>
-<p><strong>Pytanie:</strong> Aa × Aa. P(dokładnie jedno z dwojga dzieci aa)?</p>
-<p><strong>Rozwiązanie:</strong> 1/4 · 3/4 + 3/4 · 1/4 = <strong>3/8</strong>.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">21</span> Połączenia międzyprzedmiotowe</div>
-<ul>
-<li><strong>Matematyka:</strong> prawdopodobieństwo, stosunki, reguła iloczynu i sumy.</li>
-<li><strong>Historia:</strong> Gregor Mendel — ojciec genetyki, groszek zwyczajny; Reginald Punnett — twórca szachownicy.</li>
-<li><strong>Etyka:</strong> poradnictwo genetyczne, choroby dziedziczne.</li>
-<li><strong>Informatyka:</strong> symulacje krzyżówek, drzewa decyzyjne.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s23">
-<div class="part-heading"><span class="part-num">22</span> Zadania z życia codziennego</div>
-<ol>
-<li>Uproszczone krzyżówki jednogenowe są do cech modelowych. Kolor oczu człowieka zależy od wielu genów — nie jest typowym przykładem A/a.</li>
-<li>Dlaczego grupy krwi dziedziczą się inaczej niż kolor oczu? (Bo ABO to 3 allele + kodominacja — L019.)</li>
-<li>Jak hodowcy wykorzystują wiedzę o dziedziczeniu? (Dobór sztuczny — L031.)</li>
-<li>Dlaczego w rodzinie z dzieckiem chorym na mukowiscydozę rodzice „nosiciele" nie są chorzy? (Bo to cecha recesywna — heterozygoty są zdrowe.)</li>
-<li>Dlaczego w małej rodzinie może nie być dziecka z cechą recesywną, mimo że oboje rodzice są Aa? (Bo P = 25% przy każdym dziecku — może się zdarzyć, że żadne nie będzie aa.)</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s24">
-<div class="part-heading">Uzupełnienie — najczęstsze wątpliwości</div>
-<ul>
-<li><strong>Niepełna vs kodominacja:</strong> niepełna = fenotyp pośredni; kodominacja = oba widać jednocześnie, nie „wymieszane w jeden kolor”.</li>
-<li>Liczba pól Punnetta przy n niezależnych genach (2 allele każdy): <strong>4ⁿ</strong>.</li>
-<li>Test krzyżowy: szkolnie z aa; w hodowli dziś częściej markery DNA.</li>
-<li>Extra poza E8: mtDNA / imprinting jako wyjątki od prostego Mendla; epistaza recesywna bywa <strong>9:3:4</strong>.</li>
-</ul>
-</section>
-<section id="s25">
-<div class="part-heading"><span class="part-num">23</span> Doprecyzowanie — prawdopodobieństwo a rzeczywisty wynik</div>
-<p>Dla krzyżówki <strong>Aa × Aa</strong>, przy pełnej dominacji i prostym dziedziczeniu jednego genu, prawdopodobieństwo genotypu <code>aa</code> wynosi 1/4 dla każdego kolejnego potomstwa. Nie oznacza to, że w każdej rodzinie z czworgiem dzieci dokładnie jedno będzie <code>aa</code>. Wyniki kolejnych poczęć nie „wyrównują” automatycznie wcześniejszych.</p>
-<p>Przed rozwiązaniem zadania zapisz założenia: genotypy rodziców, relację dominacji i recesywności oraz czy cecha jest autosomalna i jednogenowa. Dominacja nie oznacza częstszego występowania ani większej wartości biologicznej allelu.</p>
-<details class="lk-notatki"><summary>Notatki redakcyjne <span>3 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>Status L017 (2026-09-20)</summary>
-<p>MD i HTML zsynchronizowane merytorycznie. Wizualne siatki Punnetta + flip-fiszki zostają w HTML. Nic nie obcinane.</p>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">9</span> Zadania w stylu sprawdzianu</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–2)</span>
+<p>Podaj rodzaje gamet, które wytwarza osobnik: a) AA, b) Aa.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>a) tylko <strong>A</strong>. b) <strong>A i a</strong>, po połowie. Po <strong>1 pkt</strong>.</p>
 </details>
-<details class="lk-log"><summary>AUDYT W15 — kontrola merytoryczna i wizualna (2026-10-09, GPT-6)</summary>
-<p><strong>Zakres:</strong> kontrola punktowa treści podstawowej, terminologii, typowych pułapek odpowiedzi i opisu schematu. To nie jest niezależna recenzja specjalisty ani pełna walidacja wszystkich zadań.</p>
-<h4>Uściślenia do utrzymania w treści</h4>
-<ul>
-<li>Przy podawaniu 25% dla aa w krzyżówce Aa × Aa dopisać, że to prawdopodobieństwo dla każdego kolejnego potomstwa przy założeniach modelu, a nie obietnica „jedno na czworo” w każdej rodzinie.</li>
-<li>Przed użyciem krzyżówki ustalić dominację, genotypy rodziców, sposób dziedziczenia i czy zadanie rzeczywiście dotyczy jednej cechy/pojedynczego genu.</li>
-<li>Nie utożsamiać dominacji z częstszym występowaniem, większą „siłą” allelu ani korzyścią biologiczną.</li>
-</ul>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–2), prawda czy fałsz</span>
+<ol>
+<li>Osobniki o tym samym fenotypie mogą mieć różne genotypy.</li>
+<li>Z krzyżówki Aa × aa powstaje potomstwo w stosunku 3 : 1.</li>
+</ol>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<ol>
+<li><strong>Prawda</strong>, np. AA i Aa.</li>
+<li><strong>Fałsz</strong>, w stosunku 1 : 1.</li>
+</ol>
 </details>
-<details class="lk-log"><summary>AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)</summary>
-<p><strong>Zakres:</strong> kontrola celowana zadań o krzyżówkach, prawdopodobieństwie i dziedziczeniu cech.</p>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Skrzyżowano groch o nasionach żółtych (AA) z grochem o zielonych (aa). Podaj genotyp F₁. Ile nasion zielonych można się spodziewać wśród 400 nasion F₂?</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>F₁: <strong>Aa</strong>. F₂ z krzyżówki Aa × Aa: zielone to 1/4. 400 : 4 = <strong>100</strong>, w przybliżeniu.
+<strong>1 pkt</strong> za F₁, <strong>1 pkt</strong> za krzyżówkę F₂, <strong>1 pkt</strong> za wynik.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Rodzice mają prawidłową pigmentację, a ich syn jest albinosem (cecha recesywna). Podaj genotypy całej trójki i prawdopodobieństwo, że następne dziecko też będzie albinosem.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>Syn: <strong>aa</strong>. Rodzice: <strong>Aa i Aa</strong>. Prawdopodobieństwo <strong>1/4 (25%)</strong>, tak samo jak przy pierwszym dziecku.
+<strong>1 pkt</strong> za syna, <strong>1 pkt</strong> za rodziców, <strong>1 pkt</strong> za prawdopodobieństwo.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–2)</span>
+<p>Roślinę o żółtych nasionach skrzyżowano z rośliną o zielonych. Powstały 52 nasiona żółte i 48 zielonych. Ustal genotyp badanej rośliny i uzasadnij.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>Wynik to około 1 : 1, więc badana miała <strong>Aa</strong>. Gdyby była AA, nie byłoby ani jednego nasiona zielonego.
+<strong>1 pkt</strong> za genotyp, <strong>1 pkt</strong> za uzasadnienie.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">10</span> Poziom konkursowy</div>
+<details class="adv"><summary>Zadanie K1 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Rodzice to Aa i Aa. Jakie jest prawdopodobieństwo, że z dwojga dzieci dokładnie jedno będzie miało cechę recesywną?</p>
+<p><strong>Rozwiązanie.</strong> Pierwsze aa, drugie nie: 1/4 · 3/4 = 3/16. Pierwsze nie, drugie aa: też 3/16. Razem 6/16 = <strong>3/8</strong>.</p>
+<p><strong>Punktacja:</strong> 1 pkt za iloczyn, 1 pkt za dwie kolejności, 1 pkt za wynik. <strong>Pułapka:</strong> pominięcie drugiej kolejności daje 3/16.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K2 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Brat zdrowej kobiety choruje na chorobę recesywną, a rodzice są zdrowi. Jakie jest prawdopodobieństwo, że kobieta jest nosicielką?</p>
+<p><strong>Rozwiązanie.</strong> Rodzice to Aa × Aa. Kobieta jest zdrowa, więc na pewno nie jest aa. Zostają trzy pola: AA, Aa, Aa. Dwa z nich to nosicielki: <strong>2/3</strong>.</p>
+<p><strong>Punktacja:</strong> 1 pkt za rodziców, 1 pkt za odrzucenie aa, 1 pkt za wynik. <strong>Pułapka:</strong> odpowiedź 1/2 liczy także pole, które już wykluczyliśmy.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K3 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Lwia paszcza ma dominację niepełną: RR czerwona, Rr różowa, rr biała. Jakie potomstwo da krzyżówka różowej z białą? Czy z dwóch różowych można uzyskać same różowe?</p>
+<p><strong>Rozwiązanie.</strong> Rr × rr daje <strong>1 różowa : 1 biała</strong>. Z dwóch różowych powstaje 1 : 2 : 1, więc <strong>nie</strong>. Same różowe daje krzyżówka czerwonej z białą.</p>
+<p><strong>Punktacja:</strong> po 1 pkt za stosunek, odpowiedź i uzasadnienie. <strong>Pułapka:</strong> przy dominacji niepełnej nie używam stosunku 3 : 1.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Dwa różne allele."><h5>1. Genotyp Aa to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">homozygota dominująca</button><button type="button" class="quiz-opt" data-a="0">heterozygota</button><button type="button" class="quiz-opt" data-a="3">gameta</button><button type="button" class="quiz-opt" data-a="2">homozygota recesywna</button></div></div><div class="quiz-q" data-ok="0" data-fb="To I prawo Mendla."><h5>2. Ile alleli danego genu ma gameta?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">jeden</button><button type="button" class="quiz-opt" data-a="1">dwa</button><button type="button" class="quiz-opt" data-a="3">żadnego</button><button type="button" class="quiz-opt" data-a="2">cztery</button></div></div><div class="quiz-q" data-ok="0" data-fb="Tylko jedno pole z czterech to aa."><h5>3. Fenotypy w stosunku 3 : 1 daje krzyżówka</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">AA × aa</button><button type="button" class="quiz-opt" data-a="0">Aa × Aa</button><button type="button" class="quiz-opt" data-a="3">AA × AA</button><button type="button" class="quiz-opt" data-a="2">Aa × aa</button></div></div><div class="quiz-q" data-ok="0" data-fb="Partner aa nie zasłania alleli badanego."><h5>4. Aby sprawdzić, czy osobnik jest AA czy Aa, krzyżuje się go z</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">AA</button><button type="button" class="quiz-opt" data-a="3">dowolnym osobnikiem</button><button type="button" class="quiz-opt" data-a="0">aa</button><button type="button" class="quiz-opt" data-a="2">Aa</button></div></div><div class="quiz-q" data-ok="0" data-fb="Każde dziecko to osobne losowanie."><h5>5. Rodzice Aa × Aa mają dwoje chorych dzieci (aa). Szansa choroby u trzeciego wynosi</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">25%</button><button type="button" class="quiz-opt" data-a="1">0%</button><button type="button" class="quiz-opt" data-a="2">75%</button><button type="button" class="quiz-opt" data-a="3">100%</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">12</span> Słownik</div>
+<dl><div class="def-item"><dt>Allel</dt><dd>wersja genu</dd></div><div class="def-item"><dt>Genotyp</dt><dd>zestaw alleli organizmu</dd></div><div class="def-item"><dt>Fenotyp</dt><dd>cechy organizmu, które można zobaczyć lub zbadać</dd></div><div class="def-item"><dt>Homozygota</dt><dd>organizm z dwoma takimi samymi allelami genu</dd></div><div class="def-item"><dt>Heterozygota</dt><dd>organizm z dwoma różnymi allelami genu</dd></div><div class="def-item"><dt>Allel dominujący</dt><dd>ujawnia się już w jednej kopii</dd></div><div class="def-item"><dt>Allel recesywny</dt><dd>ujawnia się tylko w dwóch kopiach</dd></div><div class="def-item"><dt>I prawo Mendla</dt><dd>prawo czystości gamet: gameta ma jeden allel z danej pary</dd></div><div class="def-item"><dt>Szachownica Punnetta</dt><dd>tabela pokazująca możliwe połączenia gamet</dd></div><div class="def-item"><dt>Krzyżówka testowa</dt><dd>skrzyżowanie z homozygotą recesywną, by poznać genotyp</dd></div><div class="def-item"><dt>Nosiciel</dt><dd>osoba zdrowa z ukrytym allelem recesywnym</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">13</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">AA, Aa, aa</span><span class="back">homozygota dominująca, heterozygota, homozygota recesywna</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Genotyp a fenotyp</span><span class="back">litery a wygląd</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Gamety osobnika Aa</span><span class="back">A i a, pół na pół</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Aa × Aa</span><span class="back">3 : 1, genotypy 1 : 2 : 1</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Aa × aa</span><span class="back">1 : 1</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">AA × aa</span><span class="back">same Aa</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">I prawo Mendla</span><span class="back">czystości gamet</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Zdrowi rodzice, chore dziecko</span><span class="back">oboje Aa, cecha recesywna</span><span class="card-tag tag-exam">rodowód</span></button><button class="flashcard" type="button"><span class="front">Chorzy rodzice, zdrowe dziecko</span><span class="back">cecha dominująca, oboje Aa</span><span class="card-tag tag-exam">rodowód</span></button><button class="flashcard" type="button"><span class="front">Krzyżówka testowa</span><span class="back">z osobnikiem aa</span><span class="card-tag tag-exam">sprawdzian</span></button><button class="flashcard" type="button"><span class="front">Dwoje kolejnych dzieci aa</span><span class="back">1/16</span><span class="card-tag tag-exam">prawdopodobieństwo</span></button><button class="flashcard" type="button"><span class="front">Zdrowe rodzeństwo chorego: szansa nosicielstwa</span><span class="back">2/3</span><span class="card-tag tag-extra">konkurs</span></button><button class="flashcard" type="button"><span class="front">II prawo Mendla</span><span class="back">niezależna segregacja różnych genów</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">14</span> Mosty i ciekawostki</div>
+<p><strong>Matematyka:</strong> szachownica to tabela zdarzeń, taka sama jak przy rzucie dwiema monetami. <strong>Medycyna:</strong> poradnia genetyczna oblicza ryzyko dokładnie tą metodą.</p>
+<div class="card card-extra">
+<span class="card-label">Zakonnik, który liczył groch</span>
+<p>Gregor Mendel hodował groch w ogrodzie klasztoru w Brnie. Pracę ogłosił w 1866 roku i prawie nikt jej nie zauważył. Doceniono ją dopiero około 1900 roku, po jego śmierci.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Szczęśliwy wybór</span>
+<p>Groch sam się zapyla, szybko rośnie i ma cechy skokowe: żółty albo zielony, nic pomiędzy. Z rośliną o cechach pośrednich Mendel mógłby niczego nie odkryć.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Pięta każdego noworodka</span>
+<p>W Polsce od noworodków pobiera się kroplę krwi z pięty. Wcześnie wykryta fenyloketonuria, choroba recesywna, wymaga specjalnej diety, dzięki której dziecko rozwija się prawidłowo.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">15</span> Źródła</div>
 <ul>
-<li>W krzyżówce Punnetta wynik 1:2:1 dotyczy genotypów przy krzyżowaniu Aa × Aa; stosunek fenotypów 3:1 obowiązuje tylko przy pełnej dominacji i założeniach prostego modelu jednogenowego.</li>
-<li>Prawdopodobieństwo dla każdego poczęcia/urodzenia jest liczone od nowa w modelu szkolnym; wynik 25% nie oznacza, że dokładnie jedno na czworo dzieci w konkretnej rodzinie musi mieć dany genotyp.</li>
-<li>Zapis „cecha dominująca” nie oznacza, że jest częstsza, lepsza ani korzystniejsza. Dominacja opisuje relację alleli w określonym modelu fenotypowym.</li>
-<li>Przed oceną odpowiedzi sprawdź, czy treść podaje genotypy rodziców, rodzaj dominacji oraz czy chodzi o genotyp, fenotyp, płeć czy prawdopodobieństwo.</li>
-<li><strong>Status:</strong> dopisano kontrolę warunków modelu; pełny audyt wszystkich kluczy pozostaje otwarty.</li>
+<li>I i II prawo Mendla: ZPE, https://zpe.gov.pl/a/przeczytaj/DX7T03RFh oraz https://zpe.gov.pl/pdf/PLpHINWyc (wyniki wyszukiwania 2026-12-22).</li>
+<li>Dane Mendla (6022 i 2001): tabela 2-1 w podręczniku Griffithsa, sprawdzona wcześniej w lekcji B1b.</li>
+<li>Pozostałe ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<p>Napisana od nowa; poprzednia wersja (38 KB, 5400 słów, test bez kluczy) jest w <code>biologia/niewykorzystane/2026-12-22_porzadki/</code>. <strong>Poprawiony błąd:</strong> przykład z rudymi kotami był niepoprawny, bo barwa ruda u kota jest sprzężona z chromosomem X (patrz L018). Zachowano: tok szachownicy, krzyżówkę testową, prawdopodobieństwo, rodowód. Krzyżówka dwugenowa w całości zostaje w B1b. Nowy klocek <code>losuj-potomstwo</code>; użyte ponownie <code>krzyzowka-mendla</code> i <code>rodowod</code>; <code>@viz punnett</code> pominięty, bo pokazywał to samo.</p>
 </details>
 </details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.02.L016A.zmiennosc_dlaczego_potomstwo_nie_jest.html"><small>Poprzednia</small>Zmienność: dlaczego rodzeństwo się różni?</a><a class="lk-nast" href="BIO.02.L018.jak_dziedziczy_sie_plec_i.html"><small>Następna</small>Dziedziczenie płci i cech sprzężonych z chromosomem X</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
-
+<footer class="footer"><p><strong>BIOLOGIA L017</strong> · Krzyżówki jednogenowe · 2026</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK: krzyzowka-mendla — szachownica Punnetta: rodzice, gamety, pola do odsłonięcia, stosunek genotypów i fenotypów.
+   Opcje: krzyzowki = lista po przecinku, np. "AA×aa,Aa×Aa,Aa×aa,AA×Aa" (jedna cecha) albo "AaBb×AaBb" (dihybryda 4×4),
+          start = indeks pierwszej krzyżówki (domyślnie 1), cechy = "gładkie:pomarszczone" (dominująca:recesywna dla pierwszego genu).
+   Kliknięcie pola odsłania genotyp; „Pokaż wszystkie pola” odsłania całą szachownicę. */
+(function () {
+  function gamety(g) {
+    var par = g.match(/../g) || [], wyn = [''];
+    par.forEach(function (p) { var n = []; wyn.forEach(function (w) { n.push(w + p[0]); n.push(w + p[1]); }); wyn = n; });
+    var u = {}; return wyn.filter(function (x) { return u[x] ? false : (u[x] = 1); });
+  }
+  function polacz(a, b) {   // genotyp potomka: dla każdego genu para posortowana (wielka litera pierwsza)
+    var s = '';
+    for (var i = 0; i < a.length; i++) s += [a[i], b[i]].sort().join('');
+    return s;
+  }
+  KLOCKI.def('krzyzowka-mendla', {
+    opis: 'Szachownica Punnetta: gamety rodziców, genotypy potomstwa i stosunek fenotypów.',
+    domyslne: {krzyzowki: 'AA×aa,Aa×Aa,Aa×aa,AA×Aa', start: 1, cechy: 'gładkie:pomarszczone'},
+    html: function (host, opc) {
+      var lista = String(opc.krzyzowki).split(',').map(function (t) { return t.trim().split('×'); }).filter(function (p) { return p.length === 2; });
+      var cechy = String(opc.cechy).split(':'), ci = Math.min(Number(opc.start) || 0, lista.length - 1), pokaz = {}, wyb = null;
+      host.style.display = 'block';
+      var chipy = document.createElement('div'); chipy.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px';
+      var scena = document.createElement('div'), wynik = document.createElement('div');
+      wynik.style.cssText = 'font-size:14px;margin-top:8px;display:grid;gap:4px';
+      host.appendChild(chipy); host.appendChild(scena); host.appendChild(wynik);
+      var CH = 'border:1px solid var(--accent,#0d6868);border-radius:99px;padding:4px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:0;height:auto;width:auto;flex:none;line-height:1.3;margin:0;box-shadow:none;';
+      function stylChip(b, on) { b.style.cssText = CH + (on ? 'background:var(--accent,#0d6868);color:var(--bg,#fff)' : 'background:var(--surface,#fff);color:var(--accent,#0d6868)'); }
+      var przyciski = lista.map(function (p, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = p[0] + ' × ' + p[1];
+        b.addEventListener('click', function () { ci = i; pokaz = {}; wyb = null; rys(); });
+        chipy.appendChild(b); return b;
+      });
+      var wszystko = document.createElement('button'); wszystko.type = 'button'; wszystko.textContent = 'Pokaż wszystkie pola';
+      wszystko.addEventListener('click', function () { pokaz = {all: 1}; rys(); });
+      chipy.appendChild(wszystko); stylChip(wszystko, false);
+      function kolAl(c) { return c === c.toUpperCase() ? 'var(--accent,#0d6868)' : 'var(--c-warn,#b45309)'; }
+      function alleleHtml(g) { return g.split('').map(function (c) { return '<span style="color:' + kolAl(c) + ';font-weight:700">' + c + '</span>'; }).join(''); }
+      function rys() {
+        przyciski.forEach(function (b, i) { stylChip(b, i === ci); });
+        var p1 = lista[ci][0], p2 = lista[ci][1], g1 = gamety(p1), g2 = gamety(p2);
+        var th = 'padding:4px 8px;border:1px solid var(--border,#cbd5e1);text-align:center;font-size:14px;background:var(--surface-soft,#f1f5f9)';
+        var td = 'padding:6px 8px;border:1px solid var(--border,#cbd5e1);text-align:center;font-size:14px;cursor:pointer;min-width:40px';
+        var h = '<div style="font-size:14px;margin:0 0 6px">Rodzic 1 (' + alleleHtml(p1) + '): gamety ' + g1.map(alleleHtml).join(', ') + '<br>Rodzic 2 (' + alleleHtml(p2) + '): gamety ' + g2.map(alleleHtml).join(', ') + '</div>';
+        h += '<table style="border-collapse:collapse;margin:0 auto 6px"><tr><th style="' + th + '"></th>' + g1.map(function (g) { return '<th style="' + th + '">' + alleleHtml(g) + '</th>'; }).join('') + '</tr>';
+        var gt = {}, fen = {}, liczba = 0;
+        g2.forEach(function (b, r) {
+          h += '<tr><th style="' + th + '">' + alleleHtml(b) + '</th>';
+          g1.forEach(function (a, c) {
+            var g = polacz(a, b), k = r + '_' + c, widoczne = pokaz.all || pokaz[k], sel = wyb === k;
+            var f = g.match(/../g).map(function (x) { return /[A-Z]/.test(x) ? 'D' : 'r'; }).join('');
+            gt[g] = (gt[g] || 0) + 1; fen[f] = (fen[f] || 0) + 1; liczba++;
+            h += '<td data-k="' + k + '" style="' + td + (sel ? ';outline:2px solid var(--accent,#0d6868)' : '') + '">' + (widoczne ? alleleHtml(g) : '?') + '</td>';
+          });
+          h += '</tr>';
+        });
+        scena.innerHTML = h + '</table>';
+        [].forEach.call(scena.querySelectorAll('td'), function (t) { t.addEventListener('click', function () { pokaz[t.dataset.k] = 1; wyb = t.dataset.k; rys(); }); });
+        var gtxt = Object.keys(gt).map(function (g) { return gt[g] + ' ' + g; }).join(' : ');
+        var fk = Object.keys(fen), ftxt;
+        if (p1.length === 2) { var d = fen.D || 0; ftxt = '<b>' + d + ' : ' + (liczba - d) + '</b> (' + cechy[0] + ' : ' + cechy[1] + ')' + (d === liczba ? ' — wszystkie ' + cechy[0] : ''); }
+        else { ftxt = '<b>' + fk.sort().map(function (k) { return fen[k]; }).join(' : ') + '</b> (cecha 1 × cecha 2: dominująca/recesywna)'; }
+        wynik.innerHTML = '<div>Genotypy: <b>' + gtxt + '</b></div><div>Fenotypy: ' + ftxt + '</div>';
+      }
+      rys();
+    }
+  });
+})();
+
+/* KLOCEK losuj-potomstwo {k="AaAa"} — losowanie potomstwa krzyżówki jednogenowej: mała rodzina odbiega od 3 : 1, duża liczba się do niego zbliża.
+   k: AaAa | Aaaa. Każde kliknięcie to nowe losowanie (Math.random). */
+(function () {
+  var KR = {AaAa: {n: 'Aa × Aa', p: ['Aa', 'Aa'], o: 75}, Aaaa: {n: 'Aa × aa', p: ['Aa', 'aa'], o: 50}}, A = 'var(--ka,#1d4ed8)', B = 'var(--kb,#b45309)';
+  KLOCKI.def('losuj-potomstwo', {
+    opis: 'Losowanie potomstwa krzyżówki jednogenowej i porównanie z przewidywaniem szachownicy.', domyslne: {k: 'AaAa'},
+    html: function (host, opc) {
+      var k = KR[opc.k] ? opc.k : 'AaAa', d = 0, r = 0, ost = [], ile = 0, cs = [];
+      host.innerHTML = '<div class="lp-c"></div><div class="lp-r" style="display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin:10px 0"></div><div class="lp-p"></div><div class="lp-b" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div><div class="lp-w" aria-live="polite" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6"></div>';
+      var q = function (z) { return host.querySelector('.lp-' + z); };
+      Object.keys(KR).forEach(function (z) { var c = KLOCKI.ui.chip(KR[z].n, z === k, function () { k = z; cs.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === k); }); zeruj(); }); q('c').appendChild(c); cs.push([c, z]); });
+      [['Rodzina: 4 dzieci', 4, 1], ['Dolosuj 100', 100, 0], ['Dolosuj 1000', 1000, 0]].forEach(function (z) { q('b').appendChild(KLOCKI.ui.btn(z[0], function () { if (z[2]) { d = r = 0; } losuj(z[1]); })); });
+      function zeruj() { d = r = ile = 0; ost = []; rys(); }
+      function losuj(n) { ost = []; ile = n; for (var i = 0; i < n; i++) { var g = KR[k].p.map(function (x) { return x.charAt(Math.random() < .5 ? 0 : 1); }).sort().join(''); if (g === 'aa') r++; else d++; if (n <= 4) ost.push(g); } rys(); }
+      function pas(t, p, c, w) { return '<div style="display:grid;grid-template-columns:112px 1fr 92px;gap:8px;align-items:center;margin:5px 0;font-size:14px"><span>' + t + '</span><span style="position:relative;height:16px;border-radius:5px;background:var(--border,#e5e9ee);overflow:hidden"><span style="position:absolute;left:0;top:0;bottom:0;width:' + p + '%;background:' + c + '"></span></span><b>' + w + '</b></div>'; }
+      function rys() {
+        var s = d + r, pd = s ? d / s * 100 : 0, o = KR[k].o, f = function (x) { return (Math.round(x * 10) / 10).toString().replace('.', ',') + '%'; };
+        q('r').innerHTML = ost.map(function (g) { var c = g === 'aa' ? B : A; return '<span style="border:2px solid ' + c + ';border-radius:8px;padding:3px 10px;font-weight:700;color:' + c + '">' + g + '</span>'; }).join('');
+        q('p').innerHTML = pas('dominująca', pd, A, d + (s ? ' (' + f(pd) + ')' : '')) + pas('recesywna', s ? 100 - pd : 0, B, r + (s ? ' (' + f(100 - pd) + ')' : ''));
+        q('w').innerHTML = !s ? 'Szachownica przewiduje <b>' + o + '% i ' + (100 - o) + '%</b>. Zanim klikniesz, zgadnij: czy w rodzinie z czworgiem dzieci zawsze tak wyjdzie?' : s <= 4 ? 'Losuj kilka rodzin. Przewidywanie to ' + o + '% i ' + (100 - o) + '%, a cztery losowania często dają coś innego. <b>Każde dziecko to osobne losowanie.</b>' : 'Wylosowano <b>' + s + '</b>. Przewidywanie: ' + o + '%, wynik: <b>' + f(pd) + '</b>. ' + (s >= 1000 ? 'Przy dużej liczbie potomstwa wynik trzyma się blisko przewidywania.' : 'Dolosuj więcej i patrz, co się dzieje z różnicą.');
+      }
+      rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* bio-core.js — rdzeń biblioteki grafik BIO (v0.2): montaż, prymitywy, efekty i pomocnicze.
    Ładowany przed każdą wizualizacją z wizualizacje/<id>.js. Wspólne pomocnicze są w BIO.Lh["<grupa>.<nazwa>"]. */
 (function(){ var w=window; w.BIO=w.BIO||{}; w.BIO.Lh=w.BIO.Lh||{}; })();
@@ -1848,34 +1600,6 @@ function H(t,c,h,k){var e=BIO.H(t,c,h,k);if(c==='bv-info'){var w=BIO.H('div');e.
 function clr(e){while(e.firstChild)e.removeChild(e.firstChild)}
 function seg(box,items,cur,cb){clr(box);items.forEach(function(it){var b=btn(it[1],function(){cb(it[0])});if(it[0]===cur)b.classList.add('on');b.setAttribute('aria-pressed',String(it[0]===cur));box.appendChild(b)})}
 BIO.Lh["C.S"]=S;BIO.Lh["C.svg"]=svg;BIO.Lh["C.T"]=T;BIO.Lh["C.btn"]=btn;BIO.Lh["C.H"]=H;BIO.Lh["C.clr"]=clr;BIO.Lh["C.seg"]=seg;
-})();
-
-/* viz: punnett — grupa B · z dawnego bio-viz.js (rozbij.js) */
-(function(){
-var BIO=window.BIO;
-var H=BIO.Lh["B.H"],info=BIO.Lh["B.info"],clr=BIO.Lh["B.clr"],seg=BIO.Lh["B.seg"];
-var MODES={
- A:{n:'jedna cecha (A/a)',rank:{A:0,a:1},m:[['A','A'],['A','a'],['a','a']],f:[['A','A'],['A','a'],['a','a']],dm:1,df:1,ph:function(g){return g.indexOf('A')>=0?'kwiat purpurowy':'kwiat biały'},
-  note:'Przykład Mendla: groch, allel A — barwa purpurowa (dominujący), a — biała (recesywny). Aa × Aa daje 3 : 1 w fenotypach i 1 : 2 : 1 w genotypach.'},
- K:{n:'grupy krwi AB0',rank:{'Iᴬ':0,'Iᴮ':1,'i':2},m:[['Iᴬ','Iᴬ'],['Iᴬ','i'],['Iᴮ','Iᴮ'],['Iᴮ','i'],['Iᴬ','Iᴮ'],['i','i']],f:[['Iᴬ','Iᴬ'],['Iᴬ','i'],['Iᴮ','Iᴮ'],['Iᴮ','i'],['Iᴬ','Iᴮ'],['i','i']],dm:1,df:3,
-  ph:function(g){var a=g.indexOf('Iᴬ')>=0,b=g.indexOf('Iᴮ')>=0;return a&&b?'grupa AB':a?'grupa A':b?'grupa B':'grupa 0'},
-  note:'Allele Iᴬ i Iᴮ są kodominujące (oba się ujawniają: grupa AB), allel i jest recesywny. Rodzice z grupami A i B mogą mieć dziecko z każdą z czterech grup.'},
- X:{n:'sprzężona z płcią (hemofilia)',rank:{'Xᴴ':0,'Xʰ':1,'Y':2},m:[['Xᴴ','Xᴴ'],['Xᴴ','Xʰ'],['Xʰ','Xʰ']],f:[['Xᴴ','Y'],['Xʰ','Y']],dm:1,df:0,
-  ph:function(g){var y=g.indexOf('Y')>=0,h=g.filter(function(x){return x==='Xʰ'}).length;if(y)return h?'syn chory':'syn zdrowy';return h===2?'córka chora':h===1?'córka nosicielka':'córka zdrowa'},
-  note:'Gen leży na chromosomie X. Syn dostaje X od matki, a Y od ojca, więc chorobę dziedziczy po matce. Córka nosicielka jest zdrowa, ale może przekazać allel h.'}};
-BIO.define('punnett',{opis:'Krzyżówka genetyczna: jedna cecha A/a, grupy krwi AB0, cecha sprzężona z płcią (hemofilia); fenotypy i genotypy w %; opcja tryb="A|K|X"',
-mount:function(el,o){var mode=MODES[o.tryb]?o.tryb:'A',sg=H('div',{'class':'bw-seg bv-tools'}),tl=H('div',{'class':'bv-tools'}),sm=H('select',{'class':'bw-sel','aria-label':'Genotyp matki'}),sf=H('select',{'class':'bw-sel','aria-label':'Genotyp ojca'}),
-   tw=H('div',{'class':'bw-tbl bw-pun'}),t=H('table'),out=info(),nt=H('p',{style:'font-size:12.5px;margin:6px 0 0'});
-  tl.appendChild(H('span',{'class':'bv-score'},'matka'));tl.appendChild(sm);tl.appendChild(H('span',{'class':'bv-score'},'ojciec'));tl.appendChild(sf);tw.appendChild(t);[sg,tl,tw,out,nt].forEach(function(e){el.appendChild(e)});
-  function gs(g,r){return g.slice().sort(function(a,b){return r[a]-r[b]}).join('')}
-  function fill(s,list,def,r){clr(s);list.forEach(function(g,i){var op=H('option',{value:i});op.textContent=gs(g,r);s.appendChild(op)});s.value=def}
-  function setMode(m){mode=m;var M=MODES[m];fill(sm,M.m,M.dm,M.rank);fill(sf,M.f,M.df,M.rank);draw()}
-  function bars(ob){return '<div class="bw-bars">'+Object.keys(ob).map(function(k){var v=ob[k]/4*100;return '<div class="bw-bar"><span>'+k+'</span><span class="t"><i style="width:'+v+'%"></i></span><span class="v">'+v+'%</span></div>'}).join('')+'</div>'}
-  function draw(){var M=MODES[mode],gm=M.m[+sm.value],gf=M.f[+sf.value];clr(t);var hr=H('tr');hr.appendChild(H('th',{'class':'bw-mono'},'♀ \\ ♂'));gf.forEach(function(a){hr.appendChild(H('th',{'class':'bw-mono',text:a}))});t.appendChild(hr);var G={},F={};
-   gm.forEach(function(am){var tr=H('tr');tr.appendChild(H('th',{'class':'bw-mono',text:am}));gf.forEach(function(af){var g=[am,af],s=gs(g,M.rank),p=M.ph(g);G[s]=(G[s]||0)+1;F[p]=(F[p]||0)+1;tr.appendChild(H('td',null,s+'<small>'+p+'</small>'))});t.appendChild(tr)});
-   out.innerHTML='<b>Fenotypy potomstwa</b>'+bars(F)+'<b>Genotypy</b>'+bars(G)+'<span style="font-size:12.5px">To prawdopodobieństwo dla każdego dziecka, a nie dokładna liczba dzieci.</span>';nt.textContent=M.note;
-   seg(sg,Object.keys(MODES).map(function(k){return [k,MODES[k].n]}),mode,setMode)}
-  sm.onchange=draw;sf.onchange=draw;setMode(mode)}});
 })();
 
 /* bio-rysunki.js — rysunki z podpisami do lekcji i arkuszy LKO (v0.1, 2026-10-20).

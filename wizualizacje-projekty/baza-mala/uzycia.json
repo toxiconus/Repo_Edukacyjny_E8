@@ -236,6 +236,7 @@
   "hyd-nh4cl": "CHE gfx/reakcje",
   "hyd-cuso4": "CHE gfx/reakcje",
   "metanSpalanie": "CHE gfx/sceny",
+  "losuj-potomstwo": "klocek",
   "fig-reszta": "klocek",
   "fig-graniastoslup": "klocek",
   "lancuch-poziomow": "klocek",
@@ -707,6 +708,9 @@
   "hyd-nh4cl": {},
   "hyd-cuso4": {},
   "metanSpalanie": {},
+  "losuj-potomstwo": {
+   "BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy": 1
+  },
   "fig-reszta": {},
   "fig-graniastoslup": {},
   "lancuch-poziomow": {
@@ -842,7 +846,8 @@
    "LKO_ORG07_cukry": 1
   },
   "krzyzowka-mendla": {
-   "BIO.01.B1b.krzyzowki_mendel": 2
+   "BIO.01.B1b.krzyzowki_mendel": 2,
+   "BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy": 1
   },
   "elektroliza-wody": {
    "REV03": 1
@@ -1218,7 +1223,6 @@
   },
   "punnett": {
    "BIO.01.B1b.krzyzowki_mendel": 1,
-   "BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy": 1,
    "BIO.02.L018.jak_dziedziczy_sie_plec_i": 1,
    "BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja": 1,
    "BIO.02.L021.powtorka_genetyki": 1
@@ -1659,6 +1663,7 @@
   "titration-merged",
   "n05-wodorki-v01",
   "n05-trendy-v01",
+  "losuj-potomstwo",
   "lancuch-poziomow",
   "zlewka-predykcja",
   "mapa-mysli",
