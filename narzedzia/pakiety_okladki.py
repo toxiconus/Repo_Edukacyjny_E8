@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GOT = ROOT / "chemia/che-modular/lessons-md/gotowe"
 DIST = ROOT / "chemia/che-modular/dist/lite"
 MD2HTML = ROOT / "chemia/che-modular/tools/lite.py"  # silnik modułowy (klocki + tylko użyte modele), bez dużego che-viz.js
+KLOCKI_T = max(f.stat().st_mtime for f in (ROOT / "chemia/che-modular/engine/src/klocki").rglob("*") if f.suffix in (".js", ".css", ".json"))  # zmiana klocka = przebudowa
 INDEKS_LKO = ROOT / "olimpiada/INDEKS_CHEMIA.md"
 
 def fm(p):
@@ -46,7 +47,7 @@ def przebuduj(nazwy):
     for n in nazwy:
         md = GOT / n
         h = DIST / (md.stem + ".html")
-        if h.exists() and h.stat().st_mtime >= md.stat().st_mtime:
+        if h.exists() and h.stat().st_mtime >= max(md.stat().st_mtime, KLOCKI_T):
             continue
         r = subprocess.run([sys.executable, str(MD2HTML), f"lessons-md/gotowe/{n}"],
                            cwd=ROOT / "chemia/che-modular", capture_output=True, text=True)

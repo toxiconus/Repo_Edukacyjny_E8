@@ -551,16 +551,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/wizualizacje_r4  (1 pl., 35 KB)
 - `Wizualizacje_do_lekcji_R4.html` 35 KB
 
-## chemia/html  (128 pl., 17.0 MB)
+## chemia/html  (129 pl., 17.3 MB)
 - (zwinięte; `ls chemia/html`) — duże:
 - ⚠`C1c_konfiguracje_elektronowe.html` 265 KB
+- ⚠`C1c_wodorki_typy_reakcji.html` 271 KB
 - ⚠`C2m_mol_masa_molowa.html` 123 KB
 - ⚠`C2w_wzor_elementarny_rzeczywisty.html` 183 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 120 KB
 - ⚠`C4_doswiadczenia_zbiorczo.html` 135 KB
 - ⚠`CHE.00.LAB.doswiadczenia.html` 155 KB
 - ⚠`CHE.00.REV01.powtorka_klasy_7.html` 220 KB
-- ⚠`CHE.00.REV02.powtorka_klasy_8.html` 99 KB
 
 ## chemia/lekcje_md/00  (6 pl., 274 KB)
 - ⚠`CHE.00.LAB.doswiadczenia.md` 66 KB
@@ -649,10 +649,10 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## chemia/pakiet/html  (74 pl., 12.7 MB)
 - (zwinięte; `ls chemia/pakiet/html`) — duże:
-- ⚠`C1c_konfiguracje_elektronowe.html` 285 KB
-- ⚠`C1c_kwasy_zasady_sole.html` 287 KB
-- ⚠`C1c_masy_sklad_procentowy.html` 277 KB
-- ⚠`C1c_wodorki_typy_reakcji.html` 284 KB
+- ⚠`C1c_konfiguracje_elektronowe.html` 291 KB
+- ⚠`C1c_kwasy_zasady_sole.html` 294 KB
+- ⚠`C1c_masy_sklad_procentowy.html` 284 KB
+- ⚠`C1c_wodorki_typy_reakcji.html` 291 KB
 - ⚠`C2m_mol_masa_molowa.html` 143 KB
 - ⚠`C2w_wzor_elementarny_rzeczywisty.html` 203 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 140 KB
@@ -754,12 +754,18 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
+## matematyka  (1 pl., 2 KB)
+- `INDEKS.html` 2 KB
+
 ## matematyka/html  (2 pl., 144 KB)
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
 - `index.html` 1 KB
 
 ## matematyka/lekcje_md  (1 pl., 25 KB)
 - `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
+
+## matematyka/plany  (1 pl., 1 KB)
+- `MAPA_ZPE.md` 1 KB
 
 ## matematyka/slowniki  (1 pl., 1 KB)
 - `MAT-G01_slownik.md` 1 KB
@@ -774,12 +780,13 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (7 pl., 216 KB)
+## okladki  (8 pl., 217 KB)
 - ⚠`index.html` 106 KB
 - `okladka_angielski.html` 12 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
+- `okladka_matematyka.html` 2 KB
 - `okladka_olimpiada.html` 5 KB
 - `okladka_polski.html` 31 KB
 
@@ -822,6 +829,12 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.02.L010.dna_od_zera.md` 66 KB
 - ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 56 KB
 - ⚠`BIO.02.L014.jak_komorki_ciala_powstaja_i.md` 61 KB
+
+## okladki/matematyka/html  (1 pl., 143 KB)
+- ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
+
+## okladki/matematyka/md  (1 pl., 25 KB)
+- `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
 
 ## okladki/olimpiada/html  (9 pl., 724 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 80 KB
