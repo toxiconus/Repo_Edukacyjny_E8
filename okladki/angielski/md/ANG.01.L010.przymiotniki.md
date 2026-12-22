@@ -1,3 +1,4 @@
+---
 kod: L010
 przedmiot: angielski
 tytul: Przymiotniki
@@ -5,6 +6,7 @@ lead: Stopniowanie; porównania; so, such, how, what; przymiotniki dzierżawcze;
 stopka: Lekcja 10 – Przymiotniki • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 9 – PRZYMIOTNIKI”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 [MEMORY ANCHOR: Przymiotniki — POZYCJA I STOPNIOWANIE]
 POZYCJA: zawsze przed rzeczownikiem

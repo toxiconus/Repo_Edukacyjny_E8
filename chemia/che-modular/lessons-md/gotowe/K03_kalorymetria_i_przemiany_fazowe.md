@@ -1,4 +1,4 @@
-***
+---
 kod: K03
 tytul: Kalorymetria i przemiany fazowe
 opis: ciepło właściwe c · wzór Q = m·c·ΔT · ciepło topnienia · ciepło parowania · przemiany fazowe · wykres ogrzewania · bilans cieplny · kalorymetr · ciepło krzepnięcia · jednostki J i kJ
@@ -9,7 +9,7 @@ plakietki: [[understand:ROZUMIENIE]][[extra:LO]]
 uwaga: Lekcja należy do poziomu rozszerzonego. Wzór Q = m·c·ΔT stosuje się do ogrzewania lub ochładzania bez przemiany fazowej. Podczas topnienia, krzepnięcia, parowania i skraplania temperatura czystej substancji pozostaje stała, a ciepło oblicza się ze wzoru Q = m·q. Wartości ciepła właściwego i ciepła przemian zależą od substancji oraz warunków; w zadaniach należy korzystać z danych podanych w poleceniu.
 stopka: CHEMIA K03 · Kalorymetria i przemiany fazowe · Materiał do samodzielnej nauki · 2026
 stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia
-***
+---
 
 ::: minimum | Muszę umieć — 10 punktów
 1. Wyjaśniam, że ciepło właściwe c to ilość ciepła potrzebna do ogrzania 1 g substancji o 1 °C.

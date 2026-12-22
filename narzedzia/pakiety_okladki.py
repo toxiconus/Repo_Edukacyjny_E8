@@ -14,7 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 GOT = ROOT / "chemia/che-modular/lessons-md/gotowe"
 DIST = ROOT / "chemia/che-modular/dist/lite"
 MD2HTML = ROOT / "chemia/che-modular/tools/lite.py"  # silnik modułowy (klocki + tylko użyte modele), bez dużego che-viz.js
-KLOCKI_T = max(f.stat().st_mtime for f in (ROOT / "chemia/che-modular/engine/src/klocki").rglob("*") if f.suffix in (".js", ".css", ".json"))  # zmiana klocka = przebudowa
+_WSPOLNE = list((ROOT / "chemia/che-modular/engine/src/klocki").rglob("*")) + list((ROOT / "chemia/che-modular/engine/src/lekcja").glob("*")) + list((ROOT / "szablon").rglob("*")) + [ROOT / x for x in ("narzedzia/lekcja_html.py", "narzedzia/wzory.py", "chemia/che-modular/tools/md2html.py", "chemia/che-modular/tools/lite.py")]
+KLOCKI_T = max(f.stat().st_mtime for f in _WSPOLNE if f.suffix in (".js", ".css", ".json", ".py"))  # zmiana klocka, szablonu albo parsera = przebudowa pakietów
 INDEKS_LKO = ROOT / "olimpiada/INDEKS_CHEMIA.md"
 
 def fm(p):

@@ -270,6 +270,7 @@
   "gra-klasyfikacja": "klocek",
   "haworth": "klocek",
   "krzyzowka-mendla": "klocek",
+  "elektroliza-wody": "klocek",
   "mol-gazu": "klocek",
   "objetosci-gazow": "klocek",
   "wzor-z-procentow": "klocek",
@@ -307,6 +308,7 @@
   "prop-test": "klocek",
   "sred-poziom": "klocek",
   "losuj-kostki": "klocek",
+  "skala-ph": "klocek",
   "estryfikacja": "klocek",
   "zad-tlumacz": "klocek",
   "palniki": "klocek",
@@ -730,11 +732,13 @@
   "nwd-plytki": {},
   "ulam-pole": {},
   "krzywe-rozpuszczalnosci": {
-   "LKO_KRZYWE_krzywe_rozpuszczalnosci": 4
+   "LKO_KRZYWE_krzywe_rozpuszczalnosci": 4,
+   "REV03": 1
   },
   "trojkat-przeliczen": {
    "C2m_mol_masa_molowa": 2,
-   "LKO_ORG08_mol_gazy": 2
+   "LKO_ORG08_mol_gazy": 2,
+   "REV03": 1
   },
   "palenie": {
    "N02": 1
@@ -768,7 +772,8 @@
   "diagram-bohra": {
    "C1c_konfiguracje_elektronowe": 1,
    "F04": 1,
-   "F06": 1
+   "F06": 1,
+   "REV03": 2
   },
   "sklad-procentowy": {
    "C1c_masy_sklad_procentowy": 1
@@ -838,6 +843,9 @@
   },
   "krzyzowka-mendla": {
    "BIO.01.B1b.krzyzowki_mendel": 2
+  },
+  "elektroliza-wody": {
+   "REV03": 1
   },
   "mol-gazu": {
    "LKO_ORG08_mol_gazy": 1
@@ -947,6 +955,9 @@
   "prop-test": {},
   "sred-poziom": {},
   "losuj-kostki": {},
+  "skala-ph": {
+   "REV03": 1
+  },
   "estryfikacja": {
    "LKO_ORG06_estry": 1
   },
@@ -1664,6 +1675,7 @@
   "uklad-okresowy",
   "profil-energii",
   "haworth",
+  "elektroliza-wody",
   "mol-gazu",
   "objetosci-gazow",
   "wzor-z-procentow",
@@ -1680,6 +1692,7 @@
   "linie-pola",
   "ang-transformacje",
   "ang-punkty",
+  "skala-ph",
   "estryfikacja",
   "nadmiar-substratu",
   "reakcje-przewidz",

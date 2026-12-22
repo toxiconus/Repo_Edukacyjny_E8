@@ -103,6 +103,8 @@ Interpretacja wyniku:
 - 3–4 pkt — pracuj kolejno z lekcją, zwracając uwagę na zagadnienia, w których pojawił się błąd.
 - 0–2 pkt — zacznij od wykładu i spokojnie przećwicz każdy krok zapisu równania.
 
+## 1 | Wykład od zera — teatr chemiczny {#wyklad} [[understand:ROZUMIENIE]]
+
 @klocek rownania-jonowe | Równania jonowe: wybierz reakcję i zobacz trzy zapisy
 @opis Wybierasz reakcję (zobojętnianie, strącanie osadów, węglany, metale z kwasami); model pokazuje ten sam proces jako równanie cząsteczkowe, jonowe pełne i jonowe skrócone, a obok animację w probówce. W zapisie jonowym osad (↓), gaz (↑) i woda są zapisane cząsteczkowo, a jony widzowe występują po obu stronach i są pomijane w zapisie skróconym. Wniosek: zapis skrócony pokazuje, co faktycznie reaguje.
 

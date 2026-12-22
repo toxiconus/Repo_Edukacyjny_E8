@@ -1,6 +1,6 @@
 ---
 kod: "R03; R05"
-tytul: "LEKCJA L008 — STĘŻENIA"
+tytul: Stężenia roztworów
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.03.R03-R04.stezenia.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 stan: W23 — GPT-6, 2026-10-09; korekta wzoru Cp↔Cm i kontrola wybranych obliczeń, pełna niezależna recenzja nadal otwarta

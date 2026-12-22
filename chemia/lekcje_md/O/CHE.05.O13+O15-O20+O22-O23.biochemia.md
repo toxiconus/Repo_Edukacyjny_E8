@@ -1,6 +1,6 @@
 ---
 kod: "O13; O15–O20; O22–O23"
-tytul: "LEKCJA L007 — BIOCHEMIA"
+tytul: Biochemia: tłuszcze, białka, cukry
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.05.O11-O19.biochemia.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 stan: W23 — GPT-6, 2026-10-09; audyt celowany i poprawki punktowe, pełna niezależna recenzja nadal otwarta

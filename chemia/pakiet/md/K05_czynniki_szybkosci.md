@@ -1,4 +1,4 @@
-***
+---
 kod: K05
 tytul: Czynniki wpływające na szybkość
 opis: stężenie · temperatura · rozdrobnienie · powierzchnia kontaktu · katalizator · inhibitor · ciśnienie gazu · teoria zderzeń · energia aktywacji · projektowanie doświadczenia · cynk i kwas solny · rozkład nadtlenku wodoru
@@ -9,7 +9,7 @@ plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[extra:LO]]
 uwaga: Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. Doświadczenia z kwasami, nadtlenkiem wodoru i katalizatorami należy wykonywać wyłącznie w odpowiednio przygotowanym laboratorium, pod nadzorem osoby kompetentnej. Zwiększenie temperatury zwiększa szybkość reakcji, ale nie obniża energii aktywacji. Katalizator obniża energię aktywacji, ale nie zmienia położenia równowagi ani bilansu energetycznego reakcji.
 stopka: CHEMIA K05 · Czynniki wpływające na szybkość · Materiał do samodzielnej nauki · 2026
 stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia
-***
+---
 
 ::: minimum | Muszę umieć — 7 punktów
 1. Wymieniam główne czynniki wpływające na szybkość reakcji: stężenie lub ciśnienie gazu, temperaturę, stopień rozdrobnienia reagentów oraz katalizator.

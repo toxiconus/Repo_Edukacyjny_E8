@@ -1,4 +1,3 @@
-
 ---
 kod: G07
 przedmiot: polski

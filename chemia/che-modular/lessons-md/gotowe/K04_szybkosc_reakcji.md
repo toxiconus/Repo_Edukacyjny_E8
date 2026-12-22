@@ -1,4 +1,4 @@
-***
+---
 kod: K04
 tytul: Szybkość reakcji
 opis: szybkość reakcji · szybkość średnia · szybkość chwilowa · wykres stężenie–czas · jednostki szybkości · stechiometria szybkości · metody pomiaru · wpływ temperatury · wpływ stężenia · wpływ powierzchni kontaktu · katalizator · wstęp do równania kinetycznego
@@ -9,7 +9,7 @@ plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[extra:AMBITNE]][[extra:LO]]
 uwaga: Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. Szybkość reakcji jest wielkością dodatnią. Dla substratów stężenie maleje, dla produktów rośnie, dlatego w obliczeniach stosuje się wartość bezwzględną zmiany stężenia. Równanie kinetyczne przedstawiono jako wstęp; jego pełne zastosowanie wymaga danych doświadczalnych.
 stopka: CHEMIA K04 · Szybkość reakcji · Materiał do samodzielnej nauki · 2026
 stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia
-***
+---
 
 ::: minimum | Muszę umieć — 10 punktów
 1. Definiuję szybkość reakcji jako zmianę stężenia substratu lub produktu w jednostce czasu.

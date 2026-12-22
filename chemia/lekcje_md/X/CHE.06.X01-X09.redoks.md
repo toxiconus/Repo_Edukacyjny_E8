@@ -1,6 +1,6 @@
 ---
 kod: "X01–X09"
-tytul: "LEKCJA L010 — REDOKS"
+tytul: Reakcje redoks
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.06.X01-X10.redoks.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 stan: W22 — GPT-6, 2026-10-09; kontrola celowana równań, warunków i BHP; pełna niezależna recenzja nadal otwarta

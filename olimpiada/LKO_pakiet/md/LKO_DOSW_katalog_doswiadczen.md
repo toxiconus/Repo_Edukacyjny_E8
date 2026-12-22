@@ -315,7 +315,7 @@ Papierek nasączony octanem ołowiu(II) czernieje w obecności H₂S, bo powstaj
 
 ---
 
-## ZADANIA (formy LKO)
+## ZADANIA (formy LKO) {#zadania}
 
 *Mapowanie: W1 → A1–A4, B1–B4, C1 · W2 → C2, C3, D1, D2, E1 · W3 → D1, E2, E3 · W4 → E4, E5, F1, F2, F3 · W5 → F4.*
 

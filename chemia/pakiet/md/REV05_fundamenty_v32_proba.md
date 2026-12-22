@@ -1,15 +1,15 @@
 ---
 kod: REV05
 uid: CHE.00.REV05.fundamenty_v32_proba
-tytul: Fundamenty na start klasy 8 — atom, wartościowość, wzory, równania (próba promptu v3.2)
+tytul: Fundamenty na start klasy 8: atom, wartościowość, wzory, równania
 opis: BHP w pracowni · liczby Z, A, n · izotopy · układ okresowy jako mapa · wartościowość i krzyżowanie · wzory sumaryczne · wiązania jonowe i kowalencyjne · bilansowanie i typy reakcji · warstwy lo / olim / uni · przewidywanie, mikro-sprawdzenia, klinika, ćwiczenia A/B/C z podpowiedziami i kluczem
-kicker: REV05 · POWTÓRKA · START KLASY 8 · PRÓBA v3.2
+kicker: REV05 · POWTÓRKA · START KLASY 8
 lead: Chemia w klasie 8 stoi na czterech filarach: atom, wartościowość, wzór i równanie. Ta lekcja składa je w całość. Idziesz we własnym tempie: rdzeń wskazuje, co najpierw, reszta jest dla tych, którzy chcą głębiej.
 plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[exam:TRENING]][[lo:ROZSZERZENIE]][[olim:DLA AMBITNYCH]][[uni:ZAAWANSOWANE]]
 skala: L
 typ: przeglad
-uwaga: Próbna lekcja wg PROMPT_BUDOWANIA_LEKCJI v3.2 (zero nakazów czasowych, bez górnych limitów ilości). Legenda warstw: basic = podstawa E8; lo = rozszerzenie; olim = dla ambitnych; uni = zaawansowane (model i jego granice). Treści ponad podstawę są oznaczone i nigdy nie są wymagane na egzaminie. Lekcja może konkurować z REV04 (v3) — porównanie w W1.
-stopka: **CHEMIA REV05 v0.1 (próba v3.2)** · Fundamenty na start klasy 8 · 2026
+uwaga: Warstwy w lekcji: E8 to podstawa, „rozszerzenie” wykracza poza szkołę podstawową, „dla ambitnych” i „zaawansowane” pokazują, gdzie kończy się prosty model. Treści ponad podstawę nie są wymagane na egzaminie.
+stopka: **CHEMIA REV05 v1.0** · Fundamenty na start klasy 8 · 2026
 stan: PRÓBNA — v3.2, Claude Haiku 5.5, 2026-10-12; przebieg „uczniem” i „księgowym” zrobiony; benchmark z pamięci (tryb B) — do potwierdzenia w W1; W1 FULL do zrobienia
 ---
 

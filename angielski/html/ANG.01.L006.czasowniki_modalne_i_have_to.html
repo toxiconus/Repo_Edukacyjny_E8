@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="ang">
+<html lang="pl" data-przedmiot="ang" data-lekcja="ang/ANG.01.L006.czasowniki_modalne_i_have_to">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L006 · </title>
+<title>L006 · Czasowniki modalne i HAVE TO</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw ang (Język angielski) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#2a4d9b;--accent-dark:#1b336a;--accent-soft:#e9eef9;--accent-line:#c4d1ee;--accent-glow:rgba(42,77,155,.15);--hl-key:#2a4d9b;--hl-key-bg:#dfe7f7;--hl-formula:#1b336a;--hl-formula-bg:#e9eef9;--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 130 200%27%3E%3Cg fill=%27none%27 stroke=%27%232a4d9b%27 stroke-width=%274%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M14 14h80a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H48l-18 16V68H14A10 10 0 0 1 4 58V24a10 10 0 0 1 10-10z%27/%3E%3Cpath d=%27M40 106h76a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10h-12v16l-18-16H40a10 10 0 0 1-10-10v-30a10 10 0 0 1 10-10z%27/%3E%3C/g%3E%3Cg fill=%27%232a4d9b%27%3E%3Ccircle cx=%2736%27 cy=%2741%27 r=%275%27/%3E%3Ccircle cx=%2754%27 cy=%2741%27 r=%275%27/%3E%3Ccircle cx=%2772%27 cy=%2741%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#8fb0f0;--accent-dark:#c3d4f8;--accent-soft:#18223a;--accent-line:#33466e;--accent-glow:rgba(143,176,240,.2);--hl-key:#a9c2f4;--hl-key-bg:#1d2a46;--hl-formula:#c3d4f8;--hl-formula-bg:#18223a;}}
@@ -662,17 +719,10 @@ main li,main p{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Język angielski</span><span class="lk-title">L006 </span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Język angielski</span><span class="lk-title">L006 Czasowniki modalne i HAVE TO</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L006</div><h1></h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L006</div><h1>Czasowniki modalne i HAVE TO</h1><p class="lead">Can, could, may, must, have to, should, will/going to, would like (to), modalne w przeszłości.</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
 <details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel lekcji</a><a class="toc-link" href="#s2">1. Zanim zaczniesz – szybki test</a><a class="toc-link" href="#s3">2. Czym są czasowniki modalne?</a><a class="toc-link" href="#s4">3. Can, Could, May, Might</a><a class="toc-link" href="#s5">4. Must i Have to – różne źródła obowiązku</a><a class="toc-link" href="#s6">5. Mustn't vs Don't have to</a><a class="toc-link" href="#s7">6. Should / ought to – rada i powinność</a><a class="toc-link" href="#s8">7. Will / going to – przyszłość</a><a class="toc-link" href="#s9">8. Would like (to) – uprzejme prośby i chęci</a><a class="toc-link" href="#s10">9. Formy gramatyczne – pytania, przeczenia, krótkie odpowiedzi</a><a class="toc-link" href="#s11">10. Czasowniki modalne w przeszłości – should have, could have, must have</a><a class="toc-link" href="#s12">11. Need to i Ought to – alternatywy dla must i should</a><a class="toc-link" href="#s13">12. Funkcje językowe</a><a class="toc-link" href="#s14">13. Słownictwo – obowiązki, zdrowie, bezpieczeństwo</a><a class="toc-link" href="#s15">14. Tip tygodnia – zestaw obok siebie</a><a class="toc-link" href="#s16">15. Ćwiczenia</a><a class="toc-link" href="#s17">16. Mini-dialogi – uzupełnij luki</a><a class="toc-link" href="#s18">17. E8 Lab – pułapki z prawdziwych arkuszy</a><a class="toc-link" href="#s19">18. Ważne! – 8 kluczowych zasad</a><a class="toc-link" href="#s20">19. Najczęstsze błędy i pułapki</a><a class="toc-link" href="#s21">20. Podsumowanie</a><a class="toc-link" href="#s22">21. Test końcowy – MISJA</a><a class="toc-link" href="#s23">22. Mini-test podsumowujący (6 pytań)</a><a class="toc-link" href="#s24">23. Ćwiczenia mieszane – sprawdź wszystko naraz</a><a class="toc-link" href="#s25">24. FAQ – najczęstsze wątpliwości</a><a class="toc-link" href="#s26">25. False friends – fałszywi przyjaciele</a><a class="toc-link" href="#s27">26. Test wyjściowy – sprawdź swój postęp</a><a class="toc-link" href="#s28">27. Fiszki</a><a class="toc-link" href="#s29">28. MASTER – wyjaśnij dlaczego</a><a class="toc-link" href="#s30">29. Napisz – regulamin klasy / wiadomość</a><a class="toc-link" href="#s31">30. Odnośniki do powiązanych lekcji</a></nav></details>
-<p>kod: L006
-przedmiot: angielski
-tytul: Czasowniki modalne i HAVE TO
-lead: Can, could, may, must, have to, should, will/going to, would like (to), modalne w przeszłości.
-stopka: Lekcja 6 – Czasowniki modalne i HAVE TO • Pakiet gramatyki angielskiej • 2026-10-15
-zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 1 – CZASOWNIKI MODALNE I HAVE TO”), wydzielono 2026-10-15
-stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1</p>
 <!-- UI: PROGRESS -->
 <hr class="lk-hr"/>
 <section id="s1">
@@ -723,8 +773,9 @@ W angielskim rozróżniamy:
 - I <strong>should</strong> go. – Powinienem iść; to rada, a nie obowiązek.
 - I <strong>can</strong> go. – Mogę iść; mam możliwość, umiem albo mam nieformalne pozwolenie.
 - I <strong>may</strong> go. – Mogę iść; wyrażam możliwość albo proszę o formalne pozwolenie.</p>
-<p>[MEMORY ANCHOR: Czasowniki modalne — 5 różnych POSTAW]
-Zapamiętaj: MUST/HAVE TO/SHOULD/CAN/MAY = 5 RÓŻNYCH znaczeń i emocji
+<div class="card card-understand">
+<span class="card-label">Zapamiętaj: Czasowniki modalne — 5 różnych POSTAW</span>
+<p>Zapamiętaj: MUST/HAVE TO/SHOULD/CAN/MAY = 5 RÓŻNYCH znaczeń i emocji
 Mnemotechnika: Każdy modał to INNA POSTAWA wobec czynności
 Kluczowe pytanie: "Jaki jest MOJ STOSUNEK do tej czynności?"
 Na egzaminie E8: Zawsze zastanów się DLACZEGO wybierasz ten modal
@@ -763,6 +814,7 @@ Po <strong>większości</strong> czasowników modalnych używamy <strong>formy p
 </tbody></table></div>
 <p><strong>Schemat:</strong> <code>podmiot → czasownik modalny → forma podstawowa (bez to!)</code>
 np. <em>She can dance.</em> (nie: <em>She can to dance.</em>)</p>
+</div>
 <!-- UI: AUDIO --> *She can dance. / You mustn't run. / I have to go.*
 <hr class="lk-hr"/>
 </section>
@@ -796,7 +848,7 @@ np. <em>She can dance.</em> (nie: <em>She can to dance.</em>)</p>
 </tbody></table></div>
 <!-- UI: AUDIO --> *I can speak English. / Can you help me?*
 <hr class="lk-hr"/>
-<!-- UI: AMBITNY --> **Dla ambitnych · be able to**
+<!-- UI: AMBITNY --> <strong>Dla ambitnych · be able to</strong>
 <p><em>Can</em> nie ma tradycyjnej formy na przyszłość w tym sensie, że nie można powiedzieć <em>~~will can~~</em>. Zamiast tego używamy <strong>be able to</strong> (będę mógł coś zrobić). Jednak <em>can</em> może odnosić się do przyszłości w zdaniach o ustalonej możliwości lub planie, np. <em>I can help you tomorrow.</em></p>
 <p>W przyszłości <em>be able to</em> używa się w kilku sytuacjach:
 - w przyszłości: <em>I <strong>will be able to</strong> help you tomorrow.</em> – Jutro będę mógł ci pomóc.
@@ -888,7 +940,8 @@ PO ANGIELSKU: "I have" vs "He has" — forma zmienia się z osobą!</p>
 <li><code>have to</code> — często wskazuje na konieczność wynikającą z sytuacji, zasad lub okoliczności zewnętrznych; w wielu zdaniach obie formy są możliwe</li>
 </ul>
 <p><strong>Logika różnicy:</strong></p>
-<p>[MEMORY ANCHOR: MUST vs HAVE TO — Subtelne rozróżnienie]</p>
+<div class="card card-understand">
+<span class="card-label">Zapamiętaj: MUST vs HAVE TO — Subtelne rozróżnienie</span>
 <p>Must i have to oba mogą znaczyć "musieć", ale różnica często zależy od tego, co chcemy podkreślić, dlatego w wielu zdaniach obie formy są możliwe.</p>
 <ul>
 <li><strong>must</strong> często podkreśla silny nakaz, stanowisko mówiącego, formalną regułę lub osobiste przekonanie</li>
@@ -907,6 +960,7 @@ PO ANGIELSKU: "I have" vs "He has" — forma zmienia się z osobą!</p>
 <p><strong>Przykład od Ałicji (uczennicy):</strong>
 - <em>I must study hard. I really want to pass the exam.</em> — Muszę się dużo uczyć. Naprawdę chcę zdać. (moja chęć)
 - <em>I have to study hard because my parents said so.</em> — Muszę się dużo uczyć, bo rodzice tak powiedzieli. (wymóg z zewnątrz)</p>
+</div>
 <hr class="lk-hr"/>
 <h3>Must – obowiązek (silny nakaz, stanowisko mówiącego)</h3>
 <p><em>Must</em> wyraża silny obowiązek, nakaz lub stanowisko mówiącego.</p>
@@ -1678,27 +1732,27 @@ Po <strong>can, could, may, might, must, should, will</strong> zawsze forma pods
 <li>– Could you pass me the salt, please?
 A) No, I couldn't. B) Sure, here you are. C) Yes, you could.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>– I have a terrible headache.
 A) You should see a doctor. B) You must see a doctor yesterday. C) You don't have to rest.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>– Can I leave the room for a moment?
 A) No, you mustn't. B) Yes, you may. C) Yes, you must.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>– Do I have to wear a uniform?
 A) Yes, you have. B) No, you don't have to. C) Yes, you mustn't.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>– It's forbidden to use phones here.
 A) You don't have to use them. B) You mustn't use them. C) You can use them.</li>
 </ol>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>– I'd like to visit London one day.
 A) You should go. B) You mustn't go. C) You don't have to go.</li>
 </ol>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li>– Can I help you with that?
 A) Yes, you must. B) Yes, please. C) No, you don't have to.</li>
 </ol>
@@ -1894,32 +1948,32 @@ It __________ rain tomorrow, so take an umbrella just in case.</p>
 ✅ <em>You should rest.</em> (nie: <em>You should to rest</em>)
 ⚠️ Wyjątek: <em>ought to</em> zawiera <em>to</em>.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li><strong>Mustn't</strong> (zakaz) vs <strong>Don't have to</strong> (brak konieczności).
 <em>mustn't</em> = nie wolno | <em>don't have to</em> = nie muszę</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li><em>Have to</em> w pytaniach wymaga operatora <strong>DO/DOES/DID</strong>.
 ✅ <em>Do you have to go?</em> (nie: <em>Have you to go?</em>)</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li><strong>Can/Could/May/Might</strong> – podsumowanie.
 <em>Can</em> (nieformalne/umiejętność), <em>Could</em> (przeszłość/uprzejma prośba o pomoc/możliwość/propozycja), <em>May</em> (formalne pozwolenie/możliwość), <em>Might</em> (możliwość, często ostrożniejsza).</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li><strong>Must</strong> (obowiązek) ≠ <strong>Should</strong> (rada).
 <em>You must stop</em> = musisz przestać. <em>You should stop</em> = powinieneś przestać.</li>
 </ol>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li><em>Must</em> nie ma przeszłości dla obowiązku – używamy <strong>HAD TO</strong>.
 ✅ <em>I had to go yesterday.</em> (nie: <em>I must go yesterday</em>)
 <em>Must have + V3</em> to przypuszczenie dotyczące przeszłości, nie obowiązek.</li>
 </ol>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li><em>Can</em> ma przeszłość <em>could</em>, ale <em>be able to</em> jest potrzebne dla przyszłości i jednorazowych osiągnięć. <em>Would like</em> łączy się z rzeczownikiem (<em>a coffee</em>) LUB z <em>to</em> + bezokolicznik (<em>to visit</em>). <em>Need to</em> i <em>Ought to</em> to alternatywy dla <em>must</em> i <em>should</em>.
 <em>I will be able to help you.</em> · <em>I would like a coffee.</em> / <em>I would like to visit London.</em> · <em>I need to buy milk.</em> · <em>You ought to apologise.</em></li>
 </ol>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li><strong>Cztery kluczowe kontrasty na E8:</strong>
 - <em>must</em> = muszę (często wewnętrzne / silny nakaz)
 - <em>have to</em> = muszę (często zewnętrzne)
@@ -2060,23 +2114,23 @@ Wyjątki: <strong>would like to + czasownik</strong>, <strong>ought to + czasown
 <li>You ______ use your phone during the exam. It's forbidden.
 a) don't have to b) mustn't c) shouldn't</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>I ______ wear a uniform at school. It's a rule.
 a) must b) have to c) should</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>______ I borrow your pen, please? (formalnie – prośba o pozwolenie)
 a) Can b) May c) Do</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>I ______ go to the doctor yesterday.
 a) must b) had to c) have to</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>You ______ come to the party. It's optional.
 a) mustn't b) don't have to c) shouldn't</li>
 </ol>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>She ______ dance very well.
 a) can to b) can c) cans</li>
 </ol>
@@ -2134,55 +2188,55 @@ a) can to b) can c) cans</li>
 <li><strong>Co zrobić, gdy nie wiem, czy to must, czy have to?</strong>
 Sprawdź kontekst. Czy obowiązek wynika z twojej woli lub silnego nakazu? → <em>must</em>. Czy wynika z zasad, sytuacji lub okoliczności? → <em>have to</em>. W wielu zdaniach obie formy są możliwe.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li><strong>Czy zawsze używamy mustn't dla zakazu?</strong>
 Tak. Mustn't = zakaz. Don't have to = brak konieczności.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li><strong>Czy mogę użyć may zamiast can?</strong>
 Tak, ale may jest bardziej formalne. W nieformalnych sytuacjach używaj can.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li><strong>Czy should to to samo co must?</strong>
 Nie. Must to obowiązek, should to rada.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li><strong>Czy have to ma formę przeszłą?</strong>
 Tak, had to. Must nie ma przeszłości dla obowiązku. <em>Must have + V3</em> to przypuszczenie dotyczące przeszłości.</li>
 </ol>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li><strong>Czy mogę używać skrótów w wypowiedzi pisemnej?</strong>
 Tak, skróty są naturalne w nieformalnych wiadomościach. Zawsze przestrzegaj limitu wyrazów.</li>
 </ol>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li><strong>Jaka jest różnica między need to a have to?</strong>
 Need to podkreśla potrzebę, have to – obowiązek. Często są wymienne.</li>
 </ol>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li><strong>Czy ought to jest takie samo jak should?</strong>
 Bardzo podobne, ale ought to jest nieco bardziej formalne i <strong>rzadsze w codziennej mowie</strong>. Nie jest priorytetem na egzaminie E8. Zamiast ought to możesz zawsze użyć <em>should</em>. Warto je znać, ale skupiaj się na <em>should</em>.</li>
 </ol>
-<ol start="9">
+<ol start="9" style="--od:9">
 <li><strong>Kiedy używamy could have + V3? (ambitny)</strong>
 Gdy mówimy o możliwości, zdolności lub niewykorzystanej okazji w przeszłości. Kontekst pokazuje, czy coś faktycznie się wydarzyło.</li>
 </ol>
-<ol start="10">
+<ol start="10" style="--od:10">
 <li><strong>Kiedy używamy must have + V3? (ambitny)</strong>
 Gdy jesteśmy prawie pewni, że coś wydarzyło się w przeszłości (przypuszczenie dotyczące przeszłości).</li>
 </ol>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li><strong>Czy might i may są wymienne?</strong>
 Często tak, choć <em>might</em> bywa postrzegane jako ostrożniejsze lub mniej pewne.</li>
 </ol>
-<ol start="12">
+<ol start="12" style="--od:12">
 <li><strong>Czy need to odmienia się jak have to?</strong>
 Tak, w pytaniach i przeczeniach używa operatora do/does/did, np. <em>Do you need to go?</em> / <em>She doesn't need to stay.</em></li>
 </ol>
-<ol start="13">
+<ol start="13" style="--od:13">
 <li><strong>Jaka jest różnica między <em>would like a coffee</em> a <em>would like to drink coffee</em>?</strong>
 <em>Would like + rzeczownik</em> – chcesz rzecz (kawę). <em>Would like + to + czasownik</em> – chcesz wykonać czynność (napić się kawy).</li>
 </ol>
-<ol start="14">
+<ol start="14" style="--od:14">
 <li><strong>Czy <em>May you help me?</em> jest poprawne?</strong>
 Nie jako zwykła prośba o pomoc. <em>May I help you?</em> to oferta pomocy. Na prośbę o pomoc używamy <em>Can you…?</em> lub <em>Could you…?</em></li>
 </ol>
@@ -2329,7 +2383,8 @@ Nie jako zwykła prośba o pomoc. <em>May I help you?</em> to oferta pomocy. Na 
 <hr class="lk-hr"/>
 <p><strong>Koniec Lekcji 6 (wersja poprawiona 8.1)</strong></p>
 </section>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L005.future_simple.html"><small>Poprzednia</small>Future Simple ( will ) i be going to</a><a class="lk-nast" href="ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html"><small>Następna</small>Tryb rozkazujący, czasowniki stanów i phrasal verbs</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
+<footer class="footer"><p>Lekcja 6 – Czasowniki modalne i HAVE TO • Pakiet gramatyki angielskiej • 2026-10-15</p></footer>
 </main>
 <script>
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
@@ -2341,16 +2396,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2370,17 +2437,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2389,7 +2473,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2401,7 +2485,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

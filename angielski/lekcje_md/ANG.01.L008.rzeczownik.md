@@ -1,3 +1,4 @@
+---
 kod: L008
 przedmiot: angielski
 tytul: Rzeczownik
@@ -5,6 +6,7 @@ lead: Policzalne i niepoliczalne; liczba pojedyncza i mnoga; many, much, few, li
 stopka: Lekcja 8 – Rzeczownik • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 7 – RZECZOWNIK”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 [MEMORY ANCHOR: Rzeczownik — policzalny vs niepoliczalny]
 POLICZALNY: one cat, two cats (a/an/the/liczby)

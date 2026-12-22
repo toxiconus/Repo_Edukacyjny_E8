@@ -1,3 +1,4 @@
+---
 kod: L006
 przedmiot: angielski
 tytul: Czasowniki modalne i HAVE TO
@@ -5,6 +6,7 @@ lead: Can, could, may, must, have to, should, will/going to, would like (to), mo
 stopka: Lekcja 6 – Czasowniki modalne i HAVE TO • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 1 – CZASOWNIKI MODALNE I HAVE TO”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 <!-- UI: PROGRESS -->
 

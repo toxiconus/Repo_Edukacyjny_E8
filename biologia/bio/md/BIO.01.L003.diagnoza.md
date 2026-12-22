@@ -1178,7 +1178,7 @@ Start Etap 1 8 mikropunktów Klucz Autodiagnoza Etap 2 Wnioskowanie Klinika 46/2
 
 <p class="mini-note">To nie jest ocena — to mapa twoich luk i okno na to, co przed tobą.</p>
 
-## LOG — starszy zarys tej lekcji (materiał autora)
+## Z kanonu md — zarys do scalenia
 
 ::: adv | Zarys z dawnego pliku L003_diagnoza_startowa_genetyki.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L003 — Diagnoza startowa genetyki

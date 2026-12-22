@@ -1,4 +1,4 @@
-***
+---
 kod: K02
 tytul: Entalpia
 opis: zmiana entalpii ΔH · entalpia jako funkcja stanu · ciepło reakcji przy stałym ciśnieniu · standardowa entalpia tworzenia ΔHf · prawo Hessa · entalpia spalania · energia wiązań · reakcje egzotermiczne i endotermiczne · jednostka kJ/mol
@@ -9,7 +9,7 @@ plakietki: [[understand:ROZUMIENIE]][[extra:AMBITNE]][[extra:LO]]
 uwaga: Lekcja należy do poziomu rozszerzonego. Zmiana entalpii ΔH odnosi się do reakcji zapisanej w równaniu, z uwzględnieniem współczynników stechiometrycznych. Standardowe entalpie tworzenia odnoszą się do warunków standardowych określonych w danej tablicy. Entalpia nie jest energią aktywacji i nie przesądza o szybkości reakcji.
 stopka: CHEMIA K02 · Entalpia · Materiał do samodzielnej nauki · 2026
 stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia
-***
+---
 
 ::: minimum | Muszę umieć — 10 punktów
 1. Wyjaśniam, że entalpia H jest funkcją stanu: jej zmiana zależy od stanu początkowego i końcowego, nie od drogi przemiany.

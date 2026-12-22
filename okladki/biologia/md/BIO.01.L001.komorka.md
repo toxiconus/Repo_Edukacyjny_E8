@@ -1319,7 +1319,7 @@ Start Historia Struktury Typy komórek Hierarchia Energia Błona Teoria Klinika 
 
 <p class="mini-note">Ucz się świadomie, nie na pamięć.</p>
 
-## LOG — starszy zarys tej lekcji (materiał autora)
+## Z kanonu md — zarys do scalenia
 
 ::: adv | Zarys z dawnego pliku L001_komorka_jako_podstawowa_jednostka_zycia.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L001 — Komórka jako podstawowa jednostka życia — fundament

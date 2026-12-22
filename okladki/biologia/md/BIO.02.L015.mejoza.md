@@ -958,7 +958,7 @@ W trakcie mejozy mogą wystąpić **błędy** (nondysjunkcja, niewłaściwa reko
 
 <p class="mini-note">Ucz się świadomie, nie na pamięć.</p>
 
-## LOG — starszy zarys tej lekcji (materiał autora)
+## Z kanonu md — zarys do scalenia
 
 ::: adv | Zarys z dawnego pliku L015_jak_powstaja_gamety_i_skad.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L015 — Jak powstają gamety i skąd bierze się różnorodność?

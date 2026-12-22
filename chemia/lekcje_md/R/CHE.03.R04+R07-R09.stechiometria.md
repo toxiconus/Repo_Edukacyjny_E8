@@ -1,6 +1,6 @@
 ---
 kod: "R04; R07–R09"
-tytul: "LEKCJA L009 — STECHIOMETRIA"
+tytul: Stechiometria
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.03.R05-R08.stechiometria.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 stan: W23 — GPT-6, 2026-10-09; audyt celowany i poprawki punktowe, pełna niezależna recenzja nadal otwarta

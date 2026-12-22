@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="pl" data-przedmiot="che" data-lekcja="che/REV03_pulapki_lko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>REV03 · Pułapki chemiczne — przekrojowo pod LKO i egzamin</title>
+<style id="lekcja-css">
+/* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
+
+
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#fafbfc;--surface:#ffffff;--surface-soft:#f6f8fa;--surface-warm:#fdfaf4;--border:#e5e9ee;--border-strong:#cdd5dd;
+--text:#1a2332;--text-soft:#4a5568;--text-muted:#8892a0;--text-faint:#b4bcc6;
+--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,0.15);
+--c-basic:#2e7d4f;--c-basic-bg:#eaf6ee;--c-basic-line:#b8dcc4;
+--c-understand:#2b5e9c;--c-understand-bg:#eaf1f9;--c-understand-line:#bcd0e5;
+--c-warn:#b06f1c;--c-warn-bg:#fcf4e6;--c-warn-line:#eed8a8;
+--c-error:#b83a45;--c-error-bg:#fbeced;--c-error-line:#e8b5b9;
+--c-extra:#6b3fa0;--c-extra-bg:#f3ecfa;--c-extra-line:#d3bde8;
+--c-new:#0d7d7d;--c-new-bg:#e6f4f4;--c-new-line:#b0dcdc;
+--c-exam:#a86a00;--c-exam-bg:#fdf5e0;--c-exam-line:#eed49c;
+--sh-sm:0 1px 2px rgba(26,35,50,0.04);--sh-md:0 4px 12px rgba(26,35,50,0.06);--sh-lg:0 12px 32px rgba(26,35,50,0.10);--sh-xl:0 20px 48px rgba(26,35,50,0.14);
+--r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;
+--header-h:56px;
+--ease:cubic-bezier(0.4,0,0.2,1);--ease-out:cubic-bezier(0.16,1,0.3,1);
+--hl-key:#0d6868;--hl-key-bg:#d8ecea;--hl-warn:#b83a45;--hl-warn-bg:#fbe0e2;--hl-new:#6b3fa0;--hl-new-bg:#ede0f8;--hl-formula:#084848;--hl-formula-bg:#e0eeed;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;padding:calc(var(--header-h) + 12px) 0 88px;min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+@media(min-width:600px){body{padding:calc(var(--header-h) + 18px) 12px 96px;}}
+@media(min-width:768px){body{padding:calc(var(--header-h) + 24px) 20px 100px;}}
+@media(min-width:1100px){body{padding:calc(var(--header-h) + 28px) 32px 110px;}}
+.fab{position:fixed;top:12px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:rgba(255,255,255,0.94);color:var(--text);cursor:pointer;border-radius:var(--r-md);padding:0;transition:all 0.2s var(--ease);z-index:1200;box-shadow:var(--sh-sm);backdrop-filter:blur(8px);}
+.fab:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);box-shadow:var(--sh-md);transform:translateY(-1px);}
+.fab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.fab-left{left:6px;}.fab-right{right:6px;}
+@media(min-width:600px){.fab-left{left:10px;}.fab-right{right:10px;}}
+@media(min-width:768px){.fab-left{left:14px;}.fab-right{right:14px;}}
+.fab-left::after{content:'';width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor;border-radius:1px;transition:transform 0.25s var(--ease);}
+.fab-left.is-open{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.fab-left.is-open::after{width:16px;height:2px;background:currentColor;box-shadow:none;transform:rotate(45deg);}
+.fab-left.is-open::before{content:'';position:absolute;width:16px;height:2px;background:currentColor;transform:rotate(-45deg);border-radius:1px;}
+.fab-right::after{content:'';display:block;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:8px solid currentColor;transition:transform 0.35s var(--ease-out);}
+.fab-right.is-hidden::after{transform:rotate(0deg);}
+.fab-right:not(.is-hidden)::after{transform:rotate(180deg);}
+.header-wrapper{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transform:translateY(0);transition:transform 0.45s var(--ease-out),box-shadow 0.3s var(--ease);box-shadow:var(--sh-sm);}
+.header-wrapper.is-hidden{transform:translateY(-100%);box-shadow:none;}
+.header-bar{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 16px;height:var(--header-h);}
+@media(min-width:768px){.header-bar{padding:0 24px;}}
+.header-subject{font-size:10px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px;padding:4px 10px;background:var(--accent-soft);border-radius:4px;white-space:nowrap;flex-shrink:0;}
+.header-title{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-0.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0;}
+.header-lesson{font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.7px;padding:4px 9px;background:var(--surface-soft);border-radius:4px;white-space:nowrap;flex-shrink:0;font-family:'JetBrains Mono',monospace;}
+.header-nav{display:flex;gap:2px;flex-shrink:0;align-items:center;}
+.header-nav a,.header-nav button{width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;border-radius:var(--r-sm);font-size:16px;font-weight:500;transition:all 0.2s var(--ease);border:1px solid transparent;background:transparent;cursor:pointer;padding:0;font-family:inherit;}
+.header-nav a:hover,.header-nav button:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);}
+.header-resume-btn.is-active{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.header-resume-btn::before{content:'▮';font-size:14px;line-height:1;}
+.header-panel{display:none;border-top:1px solid var(--border);background:linear-gradient(180deg,var(--surface) 0%,var(--surface-soft) 100%);padding:20px 16px 24px;}
+@media(min-width:768px){.header-panel{padding:24px 24px 28px;}}
+.header-panel.is-open{display:block;}
+.header-panel-inner{max-width:900px;margin:0 auto;}
+.header-kicker{font-size:11px;color:var(--text-muted);text-transform:uppercase;font-weight:800;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.header-kicker::before{content:'';width:24px;height:2px;background:var(--accent);display:inline-block;border-radius:1px;}
+.header-h1{font-size:32px;font-weight:800;color:var(--text);letter-spacing:-1px;margin-bottom:10px;line-height:1.1;}
+.header-subtitle{font-size:14px;color:var(--text-soft);line-height:1.6;margin-bottom:18px;max-width:720px;}
+.header-modes{display:flex;gap:6px;flex-wrap:wrap;}
+.mode-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--border);background:var(--surface);color:var(--text-soft);border-radius:var(--r-sm);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s var(--ease);font-family:inherit;}
+.mode-btn.active{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);box-shadow:0 3px 10px var(--accent-glow);}
+.mode-btn:hover:not(.active){background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);}
+.resume-dropdown{display:none;position:fixed;top:calc(var(--header-h) + 6px);right:14px;z-index:1050;width:min(300px,calc(100vw - 30px));padding:14px;border:1px solid var(--border-strong);border-radius:12px;background:#fff;box-shadow:var(--sh-lg);}
+.resume-dropdown.is-open{display:block;}
+.resume-dropdown h4{margin:0 0 5px;color:var(--text);font-size:.85rem;}
+.resume-dropdown p{margin:0 0 12px;color:var(--text-muted);font-size:.75rem;line-height:1.5;}
+.resume-actions{display:flex;gap:6px;}
+.resume-actions button{flex:1;padding:8px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text-soft);font:650 .72rem inherit;cursor:pointer;font-family:inherit;}
+.resume-actions .resume-save{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.toc-overlay{position:fixed;inset:0;background:rgba(26,35,50,0.34);backdrop-filter:blur(3px);z-index:1100;opacity:0;visibility:hidden;transition:opacity 0.3s var(--ease),visibility 0.3s var(--ease);}
+.toc-overlay.is-visible{opacity:1;visibility:visible;}
+.toc-wrapper{position:fixed;left:0;top:0;width:320px;max-width:86vw;height:100vh;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:1150;transform:translateX(-100%);transition:transform 0.4s var(--ease-out);padding-top:64px;box-shadow:var(--sh-xl);}
+.toc-wrapper.is-open{transform:translateX(0);}
+.toc-content{padding:12px 14px 100px;}
+.toc-header{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);padding:4px 12px 12px;}
+.toc-item{margin-bottom:4px;border-radius:var(--r-md);overflow:hidden;}
+.toc-summary{padding:10px 12px;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;border-radius:var(--r-sm);transition:background 0.2s var(--ease),color 0.2s var(--ease);user-select:none;}
+.toc-summary:hover{background:var(--accent-soft);color:var(--accent);}
+.toc-summary::-webkit-details-marker{display:none;}
+.toc-summary::marker{content:'';}
+.toc-summary::before{content:'';width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid currentColor;flex-shrink:0;transition:transform 0.25s var(--ease);opacity:0.5;}
+.toc-item[open] .toc-summary::before{transform:rotate(90deg);opacity:1;}
+.toc-links{padding:4px 0 8px 28px;display:flex;flex-direction:column;gap:1px;}
+.toc-link{display:block;padding:6px 10px;font-size:12.5px;color:var(--text-soft);text-decoration:none;border-radius:4px;transition:all 0.2s var(--ease);border-left:2px solid transparent;}
+.toc-link:hover{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent);}
+.container{max-width:820px;margin:0 auto;background:var(--surface);border-radius:0;box-shadow:none;padding:18px 12px;border:none;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+@media(min-width:600px){.container{border-radius:var(--r-lg);box-shadow:var(--sh-md);border:1px solid var(--border);padding:22px 18px;}}
+@media(min-width:768px){.container{padding:36px 36px;border-radius:var(--r-xl);}}
+@media(min-width:1100px){.container{max-width:840px;padding:40px 40px;}}
+h1,h2,h3,h4,h5{font-weight:800;color:var(--text);letter-spacing:-0.3px;line-height:1.3;}
+h2{font-size:24px;margin-top:44px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+h3{font-size:17px;margin-top:32px;margin-bottom:12px;font-weight:800;}
+h4{font-size:15px;margin-top:24px;margin-bottom:10px;font-weight:800;}
+h5{font-size:13px;margin-top:16px;margin-bottom:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-soft);}
+p{margin-bottom:12px;}
+ul,ol{padding-left:24px;margin-bottom:14px;}
+li{margin-bottom:6px;padding-left:4px;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.2s var(--ease);}
+a:hover{border-bottom-color:var(--accent);}
+strong{font-weight:700;color:var(--text);}
+.hl{background:var(--hl-key-bg);color:var(--hl-key);padding:1px 6px;border-radius:4px;font-weight:700;white-space:nowrap;}
+.hl-warn{background:var(--hl-warn-bg);color:var(--hl-warn);padding:1px 6px;border-radius:4px;font-weight:700;white-space:nowrap;}
+.hl-new{background:var(--hl-new-bg);color:var(--hl-new);padding:1px 6px;border-radius:4px;font-weight:700;white-space:nowrap;}
+.formula{display:inline-block;font-family:'JetBrains Mono','Monaco','Consolas',monospace;font-size:14px;font-weight:600;color:var(--hl-formula);background:var(--hl-formula-bg);padding:4px 12px;border-radius:var(--r-sm);border:1px solid var(--accent-line);letter-spacing:0.4px;margin:3px 2px;white-space:nowrap;}
+.formula-lg{display:block;font-family:'JetBrains Mono','Monaco','Consolas',monospace;font-size:16px;font-weight:700;color:var(--hl-formula);background:var(--hl-formula-bg);padding:10px 16px;border-radius:var(--r-md);border:1px solid var(--accent-line);letter-spacing:0.4px;margin:8px 0;text-align:center;overflow-x:auto;}
+code{background:var(--surface-soft);color:var(--accent);padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono','Monaco','Consolas',monospace;font-size:13px;font-weight:600;border:1px solid var(--border);}
+pre{background:var(--surface-soft);color:var(--text);padding:16px 18px;border-radius:var(--r-md);overflow-x:auto;border:1px solid var(--border);margin:14px 0;line-height:1.7;font-size:13px;font-family:'JetBrains Mono','Monaco','Consolas',monospace;}
+.mnemonic{background:var(--c-warn-bg,#fff8e1);border:2px dashed var(--c-warn,#d69e2e);color:var(--text);border-radius:var(--r-md);padding:16px 18px 14px;margin:14px 0;font-size:14.5px;position:relative;}
+.mnemonic::before{content:'Mnemotechnika';position:absolute;top:-10px;left:16px;background:var(--surface,#fff);padding:0 8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--c-warn,#78350f);}
+.mnemonic b{color:var(--c-warn,#78350f);}
+.card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--r-md);padding:14px 16px;margin:12px 0;transition:box-shadow 0.2s var(--ease),transform 0.2s var(--ease);}
+@media(min-width:768px){.card{padding:18px 22px;margin:16px 0;}}
+.card:hover{box-shadow:var(--sh-md);transform:translateY(-1px);}
+.card-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin-bottom:10px;padding:3px 9px;background:var(--accent-soft);border-radius:4px;}
+.card-core{background:var(--accent-soft);border-color:var(--accent-line);border-left-color:var(--accent);}
+.card-basic{background:var(--c-basic-bg);border-color:var(--c-basic-line);border-left-color:var(--c-basic);}
+.card-basic .card-label{background:rgba(46,125,79,0.12);color:var(--c-basic);}
+.card-understand{background:var(--c-understand-bg);border-color:var(--c-understand-line);border-left-color:var(--c-understand);}
+.card-understand .card-label{background:rgba(43,94,156,0.12);color:var(--c-understand);}
+.card-warning{background:var(--c-warn-bg);border-color:var(--c-warn-line);border-left-color:var(--c-warn);}
+.card-warning .card-label{background:rgba(176,111,28,0.12);color:var(--c-warn);}
+.card-error{background:var(--c-error-bg);border-color:var(--c-error-line);border-left-color:var(--c-error);}
+.card-error .card-label{background:rgba(184,58,69,0.12);color:var(--c-error);}
+.card-extra{background:var(--c-extra-bg);border-color:var(--c-extra-line);border-left-color:var(--c-extra);}
+.card-extra .card-label{background:rgba(107,63,160,0.12);color:var(--c-extra);}
+.card-new{background:var(--c-new-bg);border-color:var(--c-new-line);border-left-color:var(--c-new);}
+.card-new .card-label{background:rgba(13,125,125,0.12);color:var(--c-new);}
+.card-exam{background:var(--c-exam-bg);border-color:var(--c-exam-line);border-left-color:var(--c-exam);}
+.card-exam .card-label{background:rgba(168,106,0,0.12);color:var(--c-exam);}
+.card p:last-child,.card ul:last-child,.card ol:last-child{margin-bottom:0;}
+details.answer{background:var(--surface-soft);border:1px solid var(--border);border-left:3px solid var(--accent-line);border-radius:var(--r-sm);padding:10px 14px;margin:10px 0;transition:all 0.2s var(--ease);}
+details.answer[open]{background:var(--accent-soft);border-left-color:var(--accent);}
+details.answer summary{cursor:pointer;font-weight:700;color:var(--text-soft);font-size:13px;list-style:none;user-select:none;display:flex;align-items:center;gap:10px;transition:color 0.2s var(--ease);}
+details.answer summary::-webkit-details-marker{display:none;}
+details.answer summary::marker{content:'';}
+details.answer summary::before{content:'';width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid currentColor;flex-shrink:0;transition:transform 0.25s var(--ease);}
+details.answer[open] summary::before{transform:rotate(90deg);}
+details.answer[open] summary{color:var(--accent);}
+details.answer > *:not(summary){margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--text-soft);}
+.part-heading{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:800;color:var(--text);margin-top:44px;margin-bottom:18px;letter-spacing:-0.4px;line-height:1.25;scroll-margin-top:80px;}
+@media(min-width:768px){.part-heading{font-size:22px;gap:16px;margin-top:52px;margin-bottom:22px;}}
+.part-num{flex-shrink:0;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--bg,#fff);border-radius:50%;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 3px 10px var(--accent-glow);}
+@media(min-width:768px){.part-num{width:42px;height:42px;font-size:16px;}}
+.table-wrap{overflow-x:auto;margin:14px 0;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh-sm);-webkit-overflow-scrolling:touch;}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:13.5px;}
+.table-wrap th,.table-wrap td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top;font-size:13px;}
+@media(min-width:600px){.table-wrap th,.table-wrap td{padding:10px 12px;font-size:13.5px;}}
+.table-wrap th{background:var(--surface-soft);font-weight:800;color:var(--text-soft);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+@media(min-width:600px){.table-wrap th{font-size:11px;letter-spacing:0.7px;white-space:nowrap;}}
+.table-wrap.table-compact td,.table-wrap.table-compact th{padding:7px 6px;font-size:12.5px;}
+.table-wrap tr:last-child td{border-bottom:none;}
+.table-wrap tr:hover td{background:var(--accent-soft);}
+.table-wrap .error-row{background:var(--c-error-bg);}
+.table-wrap .ok-row{background:var(--c-basic-bg);}
+.def-list{display:flex;flex-direction:column;gap:8px;margin:14px 0;}
+.def-item{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 16px;}
+.def-item dt{font-weight:800;color:var(--text);font-size:13.5px;margin-bottom:4px;display:flex;align-items:center;gap:8px;}
+.def-item dt::before{content:'';width:3px;height:14px;background:var(--accent);border-radius:2px;}
+.def-item dd{color:var(--text-soft);font-size:13.5px;line-height:1.6;margin:0;padding-left:11px;}
+.minimum-card{background:linear-gradient(135deg,var(--surface-soft) 0%,var(--accent-soft) 100%);border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:20px 22px;margin:8px 0 28px;box-shadow:var(--sh-sm);position:relative;overflow:hidden;}
+@media(min-width:768px){.minimum-card{padding:28px 34px;margin-bottom:36px;}}
+.minimum-card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:var(--accent);}
+.minimum-card h3{color:var(--accent);margin:0 0 16px;font-size:16px;letter-spacing:0.2px;display:flex;align-items:center;gap:10px;}
+.minimum-card h3::before{content:'★';font-size:16px;}
+.minimum-card ol{margin:0;padding-left:0;list-style:none;counter-reset:min-list;}
+.minimum-card li{counter-increment:min-list;padding-left:36px;position:relative;margin-bottom:12px;font-size:14px;line-height:1.6;}
+.minimum-card li::before{content:counter(min-list);position:absolute;left:0;top:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--accent);border:2px solid var(--accent-line);border-radius:50%;font-size:12px;font-weight:800;}
+.minimum-card li:last-child{margin-bottom:0;}
+.level-badge{display:inline-block;font-size:9.5px;font-weight:800;text-transform:uppercase;padding:2px 9px;border-radius:12px;vertical-align:middle;letter-spacing:0.5px;line-height:1.6;margin-left:8px;}
+.level-basic{background:var(--c-basic-bg);color:var(--c-basic);}
+.level-understand{background:var(--c-understand-bg);color:var(--c-understand);}
+.level-exam{background:var(--c-exam-bg);color:var(--c-exam);}
+.level-extra{background:var(--c-extra-bg);color:var(--c-extra);}
+.level-new{background:var(--c-new-bg);color:var(--c-new);}
+.rule-box{background:var(--c-understand-bg);border:1px solid var(--c-understand-line);border-radius:var(--r-md);padding:14px 18px;margin:14px 0;font-size:14px;line-height:1.65;}
+.rule-box b{color:var(--c-understand);}
+.step-flow{background:var(--text);color:#fff;padding:16px 18px;border-radius:var(--r-md);font-family:'JetBrains Mono','Monaco','Consolas',monospace;font-size:12.5px;line-height:1.9;margin:14px 0;overflow-x:auto;white-space:pre;}
+@media(min-width:768px){.step-flow{font-size:13.5px;padding:16px 20px;}}
+.footer{margin-top:56px;padding-top:24px;border-top:2px solid var(--border);text-align:center;font-size:12.5px;color:var(--text-muted);letter-spacing:0.2px;}
+.footer p{margin-bottom:4px;}
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:6px;border:2px solid var(--bg);}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted);}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.bottom-nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:1100;width:min(700px,calc(100vw - 24px));font-size:.78rem;}
+.bottom-nav__toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;padding:8px 14px;border:1px solid var(--border-strong);border-radius:999px;background:rgba(255,255,255,.97);color:var(--text-soft);font:700 .72rem inherit;box-shadow:0 5px 18px rgba(15,23,42,.14);cursor:pointer;backdrop-filter:blur(10px);font-family:inherit;}
+.bottom-nav__panel{display:none;margin-bottom:7px;padding:10px;border:1px solid var(--border-strong);border-radius:14px;background:rgba(255,255,255,.98);box-shadow:0 10px 28px rgba(15,23,42,.16);backdrop-filter:blur(12px);}
+.bottom-nav.is-open .bottom-nav__panel{display:block;}
+.bottom-nav__primary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.bottom-nav a,.bottom-nav button.nav-more{min-height:36px;display:flex;align-items:center;justify-content:center;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text-soft);text-decoration:none;font:650 .72rem inherit;cursor:pointer;font-family:inherit;}
+.bottom-nav a:hover,.bottom-nav button.nav-more:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);}
+@media(max-width:420px){
+  .bottom-nav{font-size:.7rem;width:calc(100vw - 12px);}
+  .bottom-nav a,.bottom-nav button.nav-more{padding:6px 4px;font-size:.65rem;}
+}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+.widget{background:var(--surface);border:2px solid var(--border);border-radius:var(--r-md);padding:14px;margin:14px 0;box-shadow:var(--sh-sm);}
+@media(min-width:768px){.widget{padding:22px 26px;margin:20px 0;border-radius:var(--r-lg);}}
+.widget h4{margin:0 0 8px;color:var(--text);font-size:15px;font-weight:800;}
+@media(min-width:768px){.widget h4{font-size:16px;}}
+.widget-hint{font-size:13px;color:var(--text-soft);margin-bottom:14px;line-height:1.6;}
+.bld-pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.bld-pool button{padding:6px 12px;border:1px solid var(--border);border-radius:20px;background:#fff;font:600 0.8rem inherit;cursor:pointer;font-family:inherit;color:var(--text);}
+.bld-pool button.active{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.bld-workspace{min-height:56px;padding:14px;border:1px dashed var(--border-strong);border-radius:10px;background:#fff;text-align:center;font-family:'JetBrains Mono',monospace;font-size:1.25rem;font-weight:700;margin-bottom:10px;}
+.bld-feedback,.re-result,.st-feedback,.ch-feedback{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:0.9rem;font-weight:600;line-height:1.5;}
+.bld-feedback.ok,.re-result.ok,.st-feedback.ok,.ch-feedback.ok{background:var(--c-basic-bg);color:var(--c-basic);border:1px solid var(--c-basic-line);}
+.bld-feedback.bad,.re-result.bad,.st-feedback.bad,.ch-feedback.bad{background:var(--c-error-bg);color:var(--c-error);border:1px solid var(--c-error-line);}
+.bld-feedback.info,.re-result.info,.st-feedback.info,.ch-feedback.info{background:var(--c-understand-bg);color:var(--c-understand);border:1px solid var(--c-understand-line);}
+.bld-feedback.warn,.re-result.warn,.st-feedback.warn,.ch-feedback.warn{background:var(--c-warn-bg);color:var(--c-warn);border:1px solid var(--c-warn-line);}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--r-sm);border:1px solid var(--border);background:#fff;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s var(--ease);color:var(--text);font-family:inherit;}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);}
+.btn-primary{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.btn-primary:hover{background:var(--accent-dark);color:var(--bg,#fff);border-color:var(--accent-dark);}
+.btn-sm{padding:6px 10px;font-size:12px;}
+.flashcard-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0;}
+@media(min-width:520px){.flashcard-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}}
+.flashcard{min-height:120px;padding:16px;border:2px solid var(--border);border-radius:var(--r-md);background:#fff;color:var(--text);font:inherit;text-align:center;cursor:pointer;box-shadow:var(--sh-sm);transition:all 0.2s var(--ease);position:relative;font-family:inherit;}
+.flashcard:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-3px);box-shadow:var(--sh-md);}
+.flashcard .front,.flashcard .back{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-height:90px;}
+.flashcard .front{font-weight:700;font-size:14.5px;line-height:1.5;}
+.flashcard .back{display:none;color:var(--text-soft);font-size:13.5px;line-height:1.6;}
+.flashcard.flipped .front{display:none;}
+.flashcard.flipped .back{display:flex;}
+.flashcard .card-tag{position:absolute;top:8px;right:8px;font-size:9px;text-transform:uppercase;background:var(--surface-soft);padding:2px 8px;border-radius:10px;color:var(--text-muted);font-weight:800;letter-spacing:0.4px;}
+.flashcard .card-tag.tag-extra{background:var(--c-extra-bg);color:var(--c-extra);}
+.flashcard .card-tag.tag-error{background:var(--c-error-bg);color:var(--c-error);}
+.flashcard .card-tag.tag-basic{background:var(--c-basic-bg);color:var(--c-basic);}
+.flashcard .card-tag.tag-exam{background:var(--c-exam-bg);color:var(--c-exam);}
+.checklist{background:#fff;border:2px solid var(--c-basic);border-radius:var(--r-lg);padding:18px 20px;margin:16px 0;}
+.checklist h4{color:var(--c-basic);margin:0 0 12px;font-size:15px;}
+.checklist ul{list-style:none;padding-left:0;margin:0;}
+.checklist li{padding:7px 0;font-size:13.5px;border-bottom:1px dashed var(--c-basic-line);display:flex;align-items:flex-start;gap:10px;line-height:1.55;}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{content:'☐';color:var(--c-basic);font-weight:700;font-size:1.15rem;flex-shrink:0;line-height:1.2;}
+.core-path{background:linear-gradient(135deg,var(--c-basic-bg) 0%,#dcefe2 100%);border:2px solid var(--c-basic);border-radius:var(--r-lg);padding:18px 20px;margin:16px 0;}
+.core-path .cp-title{font-weight:800;color:var(--c-basic);font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.core-path .cp-title::before{content:'▶';font-size:12px;}
+.core-path ol{margin:0;padding-left:22px;}
+.core-path li{margin-bottom:6px;font-size:13.5px;line-height:1.6;}
+.audit-panel{background:var(--surface-soft);border:2px solid var(--border-strong);border-radius:var(--r-lg);padding:16px 18px;margin:16px 0;}
+.audit-panel h4{margin:0 0 12px;color:var(--text);}
+.audit-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;}
+@media(min-width:600px){.audit-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;}}
+.audit-item{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:10px 12px;font-size:12.5px;line-height:1.55;}
+.mini-note{font-size:12.5px;color:var(--text-muted);font-style:italic;margin-top:8px;line-height:1.55;}
+.layer-legend{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin:12px 0;display:grid;grid-template-columns:1fr;gap:8px 18px;}
+@media(min-width:600px){.layer-legend{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 18px;}}
+.layer-legend .layer-row{display:flex;gap:10px;align-items:center;font-size:12.5px;line-height:1.5;}
+.layer-legend .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.layer-legend .dot.e8{background:var(--c-basic);}
+.layer-legend .dot.understand{background:var(--c-understand);}
+.layer-legend .dot.extra{background:var(--c-extra);}
+.layer-legend .dot.contest{background:var(--c-warn);}
+.klinika-table td.col-blad{color:var(--c-error);font-weight:700;}
+.klinika-table td.col-blad::before{content:'✕ ';font-weight:900;margin-right:4px;color:var(--c-error);}
+.klinika-table td.col-ok{color:var(--c-basic);font-weight:700;}
+.klinika-table td.col-ok::before{content:'✓ ';font-weight:900;margin-right:4px;color:var(--c-basic);}
+.map-card{position:relative;}
+.map-expand-btn{position:absolute;top:10px;right:10px;z-index:3;padding:6px 12px;border:1px solid var(--accent-line);background:rgba(255,255,255,0.95);color:var(--accent);border-radius:var(--r-sm);font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:var(--sh-sm);transition:all 0.15s var(--ease);}
+.map-expand-btn:hover{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent);}
+.map-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(26,35,50,0.85);backdrop-filter:blur(6px);}
+.map-overlay.is-open{display:block;}
+.map-overlay-inner{position:absolute;inset:12px;background:#fff;border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh-xl);}
+.map-overlay-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface-soft);gap:8px;flex-wrap:wrap;}
+.map-overlay-title{font-weight:800;font-size:14px;color:var(--text);}
+.map-overlay-actions{display:flex;gap:6px;}
+.map-overlay-actions button{padding:6px 12px;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--text-soft);transition:all 0.15s var(--ease);}
+.map-overlay-actions button:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);}
+.map-overlay-actions .map-close{background:var(--c-error);color:#fff;border-color:var(--c-error);}
+.map-overlay-canvas{flex:1;overflow:hidden;position:relative;background:#fff;cursor:grab;touch-action:none;}
+.map-overlay-canvas svg{display:block;position:absolute;top:0;left:0;transform-origin:0 0;}
+@media print{
+.fab,.toc-wrapper,.toc-overlay,.header-wrapper,.bottom-nav,.resume-dropdown,.map-overlay,.map-expand-btn{display:none !important;}
+body{padding:0;background:#fff;}
+.container{box-shadow:none;border:none;padding:0;max-width:100%;}
+details.answer{page-break-inside:avoid;}
+details.answer > *:not(summary){display:block !important;}
+details.answer summary{display:none;}
+.card{page-break-inside:avoid;}
+.widget{page-break-inside:avoid;}
+}
+@media (prefers-reduced-motion: reduce){
+*{animation-duration:0.01ms!important;transition-duration:0.01ms!important;}
+html{scroll-behavior:auto;}
+}
+html,body{max-width:100%;overflow-x:hidden;}
+.table-scroll-hint{display:none;align-items:center;justify-content:space-between;gap:8px;padding:7px 11px;margin-top:0;margin-bottom:8px;border:1px solid var(--border);border-bottom:0;border-radius:var(--r-sm) var(--r-sm) 0 0;background:var(--surface-soft);color:var(--text-muted);font-size:11px;font-weight:700;}
+.table-wrap.is-scrollable + .table-scroll-hint{display:flex;}
+.table-scroll-hint .scroll-arrow{font-size:13px;letter-spacing:2px;color:var(--accent);}
+.timeline-anim{border-color:var(--c-understand-line);}
+.ta-stage{background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--r-md);padding:18px 14px;min-height:280px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.ta-scene{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;animation:taFade 0.6s ease-out;width:100%;}
+@keyframes taFade{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.ta-scene .ta-year{font-size:1.7rem;font-weight:800;color:var(--accent);font-family:'JetBrains Mono',monospace;letter-spacing:1px;}
+.ta-scene .ta-who{font-size:1.05rem;font-weight:800;color:var(--text);}
+.ta-scene .ta-desc{font-size:13.5px;color:var(--text-soft);max-width:600px;line-height:1.65;}
+.ta-dots{display:flex;justify-content:center;gap:8px;margin:14px 0 8px;}
+.ta-dot{width:12px;height:12px;border-radius:50%;background:var(--border-strong);border:2px solid transparent;cursor:pointer;padding:0;transition:all 0.2s var(--ease);}
+.ta-dot.active{background:var(--accent);transform:scale(1.25);box-shadow:0 0 0 3px var(--accent-glow);}
+.ta-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;}
+.ta-nav{padding:8px 14px;border:1px solid var(--border-strong);border-radius:var(--r-sm);background:#fff;font-family:inherit;font-weight:700;color:var(--text-soft);cursor:pointer;font-size:12.5px;transition:all 0.15s var(--ease);}
+.ta-nav:hover{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);}
+.ta-progress{font-size:12.5px;color:var(--text-muted);font-weight:700;font-family:'JetBrains Mono',monospace;}
+.eq-player{background:linear-gradient(180deg,#f8fafc,#eef6f5);border:2px solid var(--accent-line);border-radius:var(--r-lg);padding:16px 18px;margin:14px 0;}
+.eq-stage{min-height:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.15rem;padding:12px;background:#fff;border-radius:var(--r-md);border:1px solid var(--border);}
+.eq-term{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:8px;background:var(--surface-soft);border:1px solid var(--border);opacity:0;}
+.eq-term.show{opacity:1;animation:reaction-flow 0.7s ease-out;}
+.eq-term.reactant{background:#e0f2fe;border-color:#7dd3fc;color:#0c4a6e;}
+.eq-term.product{background:#dcfce7;border-color:#86efac;color:#14532d;}
+.eq-arrow{opacity:0;color:var(--accent);font-size:1.4rem;}
+.eq-arrow.show{opacity:1;}
+.eq-balance{margin-top:10px;font-size:13px;color:var(--text-soft);display:none;}
+.eq-balance.show{display:block;}
+@keyframes reaction-flow{0%{opacity:.25;transform:scale(.92)}55%{opacity:1}100%{opacity:1;transform:scale(1)}}
+.ion-assembly{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:18px 12px;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);margin:10px 0;}
+.ion-chip{padding:12px 16px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.1rem;border:2px solid var(--border);}
+.ion-chip.cation{background:#e0f2fe;border-color:#38bdf8;color:#0c4a6e;}
+.ion-chip.anion{background:#fef3c7;border-color:#fcd34d;color:#78350f;}
+.ion-chip.product{background:#dcfce7;border-color:#4ade80;color:#14532d;}
+.ion-plus,.ion-join{font-size:1.4rem;font-weight:800;color:var(--text-muted);}
+.hero{max-width:900px;margin:0 auto 22px;padding:26px;border:1px solid var(--border);border-radius:var(--r-xl);background:linear-gradient(135deg,#fff,var(--accent-soft));box-shadow:var(--sh-md);}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:4px 0 8px;}
+.hero-kicker{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent);text-transform:uppercase;}
+.lead{font-size:16px;color:var(--text-soft);max-width:720px;}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;}
+.page{max-width:900px;margin:0 auto;}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;}
+.metric-grid>div,.result-card,.step-card{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-soft);}
+.metric-grid b{display:block;font-size:10px;text-transform:uppercase;color:var(--text-muted);}
+.metric-grid strong{display:block;margin-top:3px;}
+@media(max-width:700px){.metric-grid{grid-template-columns:1fr;}}
+.controls,.button-grid{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+.controls button,.button-grid button,.quiz-opt{padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;cursor:pointer;}
+.particle-stage{height:120px;display:flex;align-items:center;justify-content:center;gap:70px;border:1px dashed var(--border-strong);border-radius:10px;margin-top:12px;}
+.particle{font-size:30px;font-weight:800;}
+.p-h3o{color:var(--accent);}
+.p-cl{color:#b83a45;}
+.ph-scale{display:flex;justify-content:space-between;margin-top:6px;font:700 11px 'JetBrains Mono',monospace;}
+.buffer-tank{height:28px;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden;margin:14px 0;background:var(--surface-soft);}
+#bufferFill{height:100%;width:100%;background:var(--accent);transition:width .2s;}
+.quiz-wrap{margin:16px 0;}
+.quiz-q{background:#fff;border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:12px;}
+.quiz-q h5{margin:0 0 10px;font-size:14.5px;color:var(--text);text-transform:none;letter-spacing:0;line-height:1.45;}
+.quiz-q .q-tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-bottom:8px;background:var(--surface-soft);color:var(--text-muted);}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{display:block;width:100%;text-align:left;padding:10px 12px;border:2px solid var(--border);border-radius:var(--r-sm);background:#fff;font:inherit;font-size:13.5px;cursor:pointer;transition:all 0.15s var(--ease);color:var(--text);}
+.quiz-opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft);}
+.quiz-opt.correct{border-color:var(--c-basic);background:var(--c-basic-bg);color:var(--c-basic);font-weight:700;}
+.quiz-opt.wrong{border-color:var(--c-error);background:var(--c-error-bg);color:var(--c-error);}
+.quiz-opt:disabled{cursor:default;opacity:0.95;}
+.quiz-fb{margin-top:8px;font-size:13px;line-height:1.5;display:none;padding:8px 10px;border-radius:var(--r-sm);}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:var(--c-basic-bg);color:var(--c-basic);}
+.quiz-fb.bad{background:var(--c-error-bg);color:var(--c-error);}
+.quiz-score{text-align:center;padding:14px;background:var(--surface-soft);border-radius:var(--r-md);margin-top:16px;font-weight:800;color:var(--accent);display:none;}
+.quiz-score.show{display:block;}
+.lab-bridge{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 28px;padding:14px 16px;border:1px solid var(--accent-line);border-left:4px solid var(--accent);border-radius:var(--r-md);background:linear-gradient(135deg,var(--surface-soft),var(--accent-soft));}
+.lab-bridge strong{display:block;color:var(--accent-dark);}
+.lab-bridge span{display:block;margin-top:3px;color:var(--text-soft);font-size:13px;}
+.lab-bridge-btn{flex-shrink:0;padding:8px 12px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:var(--bg,#fff);text-decoration:none;font-size:12px;font-weight:800;}
+.lab-bridge-btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);}
+@media(max-width:600px){.lab-bridge{align-items:flex-start;flex-direction:column;}.lab-bridge-btn{width:100%;text-align:center;}}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--c-basic);border-radius:var(--r-md);padding:14px 16px;margin:12px 0;}
+.exp-card h5{margin:0 0 10px;color:var(--c-basic);font-size:14px;text-transform:none;letter-spacing:0;}
+.exp-grid{display:grid;grid-template-columns:1fr;gap:6px;font-size:13.5px;line-height:1.55;}
+@media(min-width:600px){.exp-grid{grid-template-columns:110px 1fr;}}
+.exp-grid b{color:var(--text-soft);font-size:11px;text-transform:uppercase;letter-spacing:0.4px;}
+
+.js-reveal .card:not(.in),.js-reveal .widget:not(.in){opacity:0;transform:translateY(14px)}
+.js-reveal .card,.js-reveal .widget{transition:opacity .55s var(--ease),transform .55s var(--ease)}
+
+
+.ion-svg{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 40%,#fff,var(--surface-soft));border:1px solid var(--border);border-radius:var(--r-md);margin-top:10px}
+.ion-svg .mv{transition:transform .9s cubic-bezier(.65,0,.35,1);transform-box:fill-box}
+.ion-svg text{font-family:'JetBrains Mono',monospace;font-weight:800;text-anchor:middle;dominant-baseline:central}
+.ion-svg .fade{opacity:0;transition:opacity .6s ease .35s}
+.ion-svg[data-s="1"] .g-hcl{transform:translateX(75px)}
+.ion-svg[data-s="1"] .g-w{transform:translateX(-55px)}
+.ion-svg[data-s="1"] .d1,.ion-svg[data-s="2"] .d1{opacity:1}
+.ion-svg[data-s="2"] .g-hcl{transform:translateX(75px)}
+.ion-svg[data-s="2"] .g-w{transform:translateX(-55px)}
+.ion-svg[data-s="2"] .proton{transform:translate(120px,-40px)}
+.ion-svg[data-s="2"] .arrow{opacity:1}
+.ion-svg[data-s="3"] .g-hcl{transform:translateX(10px)}
+.ion-svg[data-s="3"] .g-w{transform:translateX(-10px)}
+.ion-svg[data-s="3"] .proton{transform:translate(230px,-38px)}
+.ion-svg[data-s="3"] .d3{opacity:1}
+.ion-svg[data-s="3"] .glow{animation:ionGlow 1.6s ease-in-out infinite}
+@keyframes ionGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(13,104,104,.3))}50%{filter:drop-shadow(0 0 10px rgba(13,104,104,.8))}}
+
+
+.ph-bar{position:relative;height:18px;border-radius:999px;margin:10px 0 4px;border:1px solid var(--border-strong);
+background:linear-gradient(90deg,#e5262e 0%,#ef5a28 14%,#f6a21e 28%,#d7d93a 43%,#5cb85c 50%,#21a89a 57%,#2f7fc1 71%,#4a4bb5 86%,#6b2d8f 100%)}
+.ph-marker{position:absolute;top:-6px;width:0;height:0;left:0;transform:translateX(-50%);transition:left .35s var(--ease)}
+.ph-marker::before{content:'';position:absolute;left:-7px;top:0;border:7px solid transparent;border-top:10px solid var(--text)}
+.ph-marker::after{content:attr(data-v);position:absolute;left:0;top:-22px;transform:translateX(-50%);background:var(--text);color:#fff;font:800 11px 'JetBrains Mono',monospace;padding:2px 6px;border-radius:5px;white-space:nowrap}
+.ph-flask{display:inline-block;width:22px;height:22px;border-radius:0 0 8px 8px;border:2px solid var(--text-soft);vertical-align:middle;margin-right:6px;transition:background .35s}
+
+
+.titr-wrap{position:relative}
+#titrationCanvas{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:var(--r-md);background:#fff}
+.titr-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.titr-row input[type=range]{flex:1 1 200px}
+.titr-flask{width:34px;height:42px;border:2px solid var(--text-soft);border-radius:2px 2px 12px 12px;transition:background .3s;flex-shrink:0;position:relative}
+.titr-flask::after{content:'';position:absolute;left:-2px;right:-2px;top:-8px;height:6px;border:2px solid var(--text-soft);border-bottom:0;border-radius:3px 3px 0 0}
+
+
+.buffer-tank{position:relative;height:34px}
+#bufferFill{transition:width .4s var(--ease),background .4s;background-size:28px 28px;background-image:linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.22) 75%,transparent 75%)}
+.buffer-tank.pulse{animation:bufPulse .45s ease}
+.buffer-tank.dead{animation:bufDead .5s ease 2}
+@keyframes bufPulse{50%{transform:scale(1.02);box-shadow:0 0 0 4px var(--accent-glow)}}
+@keyframes bufDead{50%{box-shadow:0 0 0 4px rgba(184,58,69,.35)}}
+
+
+.rx-stage{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:12px 0;padding:14px;background:var(--surface-soft);border:1px solid var(--border);border-radius:var(--r-md)}
+.rx-beaker{position:relative;width:120px;height:150px;border:3px solid var(--text-soft);border-top:0;border-radius:0 0 18px 18px;background:rgba(255,255,255,.55);overflow:visible;flex-shrink:0}
+.rx-liquid{position:absolute;left:0;right:0;bottom:0;height:100px;border-radius:0 0 14px 14px;background:rgba(220,235,240,.65);transition:background 2.2s ease}
+.rx-solid{position:absolute;left:36px;bottom:2px;width:48px;height:24px;border-radius:40% 40% 8px 8px;opacity:0;transition:height 3.5s ease,opacity .5s,transform 3.5s ease}
+.rx-bubbles,.rx-precip,.rx-fumes{position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;overflow:hidden}
+.rx-fumes{overflow:visible;bottom:100px;height:70px}
+.rx-b{position:absolute;bottom:14px;border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(13,104,104,.45);animation:rxRise 2.2s ease-in forwards}
+@keyframes rxRise{to{transform:translate(var(--dx,0),-92px);opacity:0}}
+.rx-p{position:absolute;top:50px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #cbd5e1;animation:rxFall 2.4s ease-in forwards}
+@keyframes rxFall{to{transform:translateY(90px)}}
+.rx-cloud{position:absolute;bottom:0;left:6px;right:6px;height:0;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 0 0 1px #e2e8f0;transition:height 4s ease;opacity:.95}
+.rx-f{position:absolute;bottom:0;width:26px;height:26px;border-radius:50%;background:rgba(150,75,20,.55);filter:blur(7px);animation:rxFume 3s ease-out forwards}
+@keyframes rxFume{to{transform:translate(var(--dx,0),-70px) scale(2.2);opacity:0}}
+
+
+.controls .btn-primary,.button-grid .btn-primary{background:var(--accent);color:var(--bg,#fff);border-color:var(--accent)}
+.rx-label{flex:1 1 200px;font-size:13px;color:var(--text-soft);line-height:1.5}
+.rx-label b{color:var(--text);font-family:'JetBrains Mono',monospace}
+@media print{.js-reveal .card,.js-reveal .widget{opacity:1!important;transform:none!important}}
+
+
+/* ulepszenia.css — warstwa wspólna nad baza.css: pasek lekcji, postęp czytania, spis z podświetleniem,
+   tryb ciemny, komponenty wspólne (mity, drzewo, cytat, dialog, słówka, figura), druk, dostępność.
+   Kolejność w lekcji: baza.css → ulepszenia.css → motywy/<przedmiot>.css. Edytuj tylko tutaj. */
+
+:root{--header-h:52px;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Charter,Georgia,serif}
+
+/* ---------- pasek lekcji (zamiast nagłówka aplikacji) ---------- */
+.lk-bar{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--header-h);display:flex;align-items:center;gap:10px;padding:0 12px;
+  background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);
+  border-bottom:1px solid var(--border)}
+.lk-subj{flex:none;display:inline-flex;align-items:center;gap:7px;font:800 12.5px/1 Inter,system-ui,sans-serif;color:var(--accent);text-decoration:none;
+  padding:6px 10px 6px 8px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.lk-subj i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.lk-title{flex:1;min-width:0;font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--text-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk-btn{flex:none;min-width:36px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--surface);
+  color:var(--text);border-radius:9px;padding:0 10px;font:700 12.5px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.lk-btn:hover{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.lk-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:520px){.lk-title{display:none}.lk-bar{justify-content:space-between}}
+
+/* ---------- nagłówek lekcji ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--surface) 30%,var(--accent-soft))}
+.hero::after{content:"";position:absolute;inset:-10% -6% -10% 52%;z-index:-1;opacity:.12;pointer-events:none;background:var(--motyw-wzor,none) right center/auto 100% repeat-y}
+.hero h1{text-wrap:balance}
+.hero-kicker{color:var(--accent);text-transform:none;letter-spacing:0;font-size:13px}
+.page{padding:0 16px}
+.lk-btn svg{width:16px;height:16px;display:block}
+.lk-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--text-muted)}
+.lk-meta b{color:var(--text-soft);font-weight:700}
+
+/* ---------- spis treści: aktywna sekcja ---------- */
+@media (min-width:800px){.toc-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:12px}}
+.toc-link.on{color:var(--accent);background:var(--accent-soft);border-left-color:var(--accent);font-weight:700}
+section[id],[id].minimum-card{scroll-margin-top:calc(var(--header-h) + 14px)}
+
+/* ---------- komponenty wspólne ---------- */
+.myth-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}
+.myth-head{grid-column:1/-1;font-weight:800;font-size:14px}
+.myth{border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.myth p{margin:0;padding:9px 12px;font-size:13.5px;line-height:1.5}
+.myth p span{display:block;font:800 11px Inter,system-ui;margin-bottom:2px}
+.myth-x{background:var(--c-error-bg)}.myth-x span{color:var(--c-error)}.myth-ok span{color:var(--c-basic)}
+
+.lk-tree{margin:12px 0;font-size:14px;overflow-x:auto}
+.lk-tree ul{list-style:none;margin:0;padding-left:18px}.lk-tree>ul{padding-left:0}
+.lk-tree li{position:relative;padding:3px 0 3px 14px}
+.lk-tree ul ul li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--accent-line)}
+.lk-tree ul ul li:last-child::before{bottom:auto;height:16px}
+.lk-tree ul ul li::after{content:"";position:absolute;left:0;top:16px;width:10px;border-top:2px solid var(--accent-line)}
+.lk-tree span{display:inline-block;padding:3px 10px;border-radius:8px;background:var(--surface-soft);border:1px solid var(--border)}
+.lk-tree>ul>li>span{background:var(--accent);border-color:var(--accent);color:var(--bg,#fff);font-weight:800}
+
+/* cytat z tekstu (lektura, źródło, wypowiedź) */
+.lk-quote{margin:16px 0;padding:14px 18px 12px 20px;border-left:3px solid var(--accent);background:var(--surface-soft);border-radius:0 var(--r-md) var(--r-md) 0}
+.lk-quote blockquote{margin:0;font:400 17px/1.65 var(--serif);color:var(--text)}
+.lk-quote blockquote p{margin:0 0 6px;color:inherit}
+.lk-quote figcaption{margin-top:6px;font-size:12.5px;color:var(--text-muted)}
+
+/* dialog (role A/B, rozmowa, scenka) */
+.lk-dialog{margin:14px 0;display:flex;flex-direction:column;gap:8px}
+.lk-line{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.lk-who{min-width:30px;height:30px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:800 12px Inter,system-ui;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.lk-line.b .lk-who{background:var(--surface-soft);color:var(--text-soft);border-color:var(--border)}
+.lk-say{padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);font-size:14.5px;line-height:1.55}
+.lk-say small{display:block;color:var(--text-muted);font-size:12.5px;margin-top:2px}
+
+/* słówka: wyraz — znaczenie — przykład */
+.lk-vocab{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.lk-vocab th{text-align:left;font-size:12px;color:var(--text-muted);font-weight:700;padding:6px 10px;border-bottom:2px solid var(--border)}
+.lk-vocab td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.lk-vocab td:first-child{font-weight:800;color:var(--accent);white-space:nowrap}
+.lk-vocab td:last-child{color:var(--text-soft);font-style:italic}
+@media (max-width:560px){.lk-vocab thead{display:none}.lk-vocab tr{display:block;padding:8px 0;border-bottom:1px solid var(--border)}
+  .lk-vocab td{display:block;border:0;padding:1px 4px}}
+
+/* figura z biblioteki grafik przedmiotu */
+.lk-fig{margin:16px 0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden}
+.lk-fig figcaption{padding:9px 14px;border-top:1px solid var(--border);background:var(--surface-soft);font-size:13px;line-height:1.5;color:var(--text-soft)}
+.lk-fig figcaption b{color:var(--text);margin-right:4px}
+.lk-fig-body{padding:12px}
+.lk-fig svg{display:block;width:100%;height:auto}
+
+/* z chemii (lekcja.css): treści akademickie, plakietki */
+details.adv{border:1px dashed var(--c-warn-line,#eed8a8);border-radius:10px;background:var(--surface-soft,#f6f8fa);margin:10px 0;padding:0 12px}details.adv>summary{cursor:pointer;font-weight:700;color:var(--c-warn,#b06f1c);padding:9px 0;list-style:none}details.adv>summary::-webkit-details-marker{display:none}details.adv>summary::before{content:"▸ "}details.adv[open]>summary::before{content:"▾ "}.adv-tag{font-weight:600;font-size:11px;opacity:.75;margin-left:6px}.adv-body{padding:0 0 10px;font-size:13.5px;line-height:1.6}.adv-body table{font-size:12.5px}.adv-toggle{margin-top:10px;border:1px solid var(--c-warn-line,#eed8a8);background:var(--c-warn-bg,#fcf4e6);color:var(--c-warn,#b06f1c);border-radius:999px;padding:6px 12px;font:700 12px Inter,system-ui,sans-serif;cursor:pointer}.bio-tag{display:inline-block;font:800 10px Inter,system-ui;letter-spacing:.04em;padding:2px 7px;border-radius:99px;background:rgba(46,125,79,.12);color:#2e7d4f;margin-left:6px;vertical-align:middle}.v15{display:inline-block;font:800 9.5px Inter,system-ui;padding:1px 6px;border-radius:99px;background:rgba(13,125,125,.12);color:#0d7d7d;margin-left:6px;vertical-align:middle}@media print{details.adv{display:block}details.adv>.adv-body{display:block}}
+/* z chemii (lekcja.css): telefon, tabele */
+.exp-card{min-width:0;max-width:100%;box-sizing:border-box}.exp-grid>*{min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){.exp-grid{grid-template-columns:minmax(0,1fr)!important}.exp-grid>b{margin-top:4px}}
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+
+/* klinika błędów (::: klinika) — tabela, na telefonie karty */
+.klinika-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.klinika-table th{text-align:left;padding:9px 12px;background:var(--surface-soft);color:var(--text-soft);font-size:12px;font-weight:800;border-bottom:1px solid var(--border)}
+.klinika-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.klinika-table tr:last-child td{border-bottom:0}
+@media (max-width:600px){.klinika-table thead{display:none}.klinika-table tr{display:block;padding:8px 12px;border-bottom:1px solid var(--border)}
+  .klinika-table td{display:block;border:0;padding:2px 0}.klinika-table td:not(.col-blad):not(.col-ok){color:var(--text-soft)}}
+
+.lk-pre{margin:12px 0;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface-soft);overflow-x:auto;font:12.5px/1.55 ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;color:var(--text-soft);white-space:pre}
+.lk-pre code{font:inherit;background:none;padding:0;color:inherit}
+.lk-hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+
+/* ---------- dostępność ---------- */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:60;background:var(--surface);color:var(--accent);padding:8px 12px;border-radius:8px}
+.skip-link:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- tryb ciemny: automatycznie albo przyciskiem (data-theme) ---------- */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#11161c;--surface:#19212a;--surface-soft:#1f2832;--surface-warm:#211f1a;--border:#2c3743;--border-strong:#3c4956;
+  --text:#e6ebf0;--text-soft:#b7c1cc;--text-muted:#8b97a4;--text-faint:#5f6b78;
+  --c-basic:#6fcf97;--c-basic-bg:#16281f;--c-basic-line:#2f5b43;--c-understand:#8fb8ec;--c-understand-bg:#172333;--c-understand-line:#2e4a6b;
+  --c-warn:#e8b067;--c-warn-bg:#2a2216;--c-warn-line:#5c4824;--c-error:#f08a93;--c-error-bg:#2c1a1d;--c-error-line:#5e3036;
+  --c-extra:#c3a2ee;--c-extra-bg:#241b30;--c-extra-line:#4a3864;--c-new:#6fd1d1;--c-new-bg:#142828;--c-new-line:#2a5656;
+  --c-exam:#e9c063;--c-exam-bg:#2a2414;--c-exam-line:#5a4a20;
+  --sh-sm:none;--sh-md:0 4px 14px rgba(0,0,0,.35);--sh-lg:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#11161c;--surface:#19212a;--surface-soft:#1f2832;--surface-warm:#211f1a;--border:#2c3743;--border-strong:#3c4956;
+  --text:#e6ebf0;--text-soft:#b7c1cc;--text-muted:#8b97a4;--text-faint:#5f6b78;
+  --c-basic:#6fcf97;--c-basic-bg:#16281f;--c-basic-line:#2f5b43;--c-understand:#8fb8ec;--c-understand-bg:#172333;--c-understand-line:#2e4a6b;
+  --c-warn:#e8b067;--c-warn-bg:#2a2216;--c-warn-line:#5c4824;--c-error:#f08a93;--c-error-bg:#2c1a1d;--c-error-line:#5e3036;
+  --c-extra:#c3a2ee;--c-extra-bg:#241b30;--c-extra-line:#4a3864;--c-new:#6fd1d1;--c-new-bg:#142828;--c-new-line:#2a5656;
+  --c-exam:#e9c063;--c-exam-bg:#2a2414;--c-exam-line:#5a4a20;
+  --sh-sm:none;--sh-md:0 4px 14px rgba(0,0,0,.35);--sh-lg:0 12px 32px rgba(0,0,0,.45);color-scheme:dark}
+/* elementy bazy z białym tłem na sztywno */
+html[data-ciemny] :is(.flashcard,.checklist,.audit-item,.layer-legend,.quiz-q,.quiz-opt,.btn,.controls button,.eq-stage,.ion-assembly,.bld-workspace,.bld-pool button,.resume-dropdown,.ta-nav){background:var(--surface);color:var(--text)}
+html[data-ciemny] .hero{background:linear-gradient(135deg,var(--surface) 30%,var(--accent-soft))}
+html[data-ciemny] :is(.lk-tree>ul>li>span,.part-num,.btn-primary,.mode-btn.active,.step-flow){color:var(--bg)}
+@media (max-width:600px){.hero::after{opacity:.07}}
+
+/* ---------- druk ---------- */
+@media print{
+  .lk-bar,.adv-toggle,.toc-item,.fab,.bottom-nav{display:none!important}
+  body{padding:0;background:#fff;color:#000}
+  .hero::after{display:none}.hero{background:none;box-shadow:none}
+  details.adv,details.answer{display:block}details>*{display:block}
+  .card,.minimum-card,.lk-fig,.myth,.quiz-q{break-inside:avoid;box-shadow:none}
+  a{color:inherit;text-decoration:none}
+}
+
+/* === Dopracowanie czytelności (2026-10-11; z wersji „ulepszonej” U03 użytkownika, uogólnione na wszystkie przedmioty, zgodne z trybem ciemnym) === */
+body{line-height:1.74}
+main{isolation:isolate}
+.hero{border-color:var(--accent-line)}
+.hero::before{content:"";position:absolute;right:-42px;top:-56px;width:180px;height:180px;z-index:-1;pointer-events:none;
+ border:1px solid var(--accent-line);border-radius:50%;opacity:.45;
+ box-shadow:0 0 0 22px var(--accent-glow),0 0 0 44px var(--accent-glow)}
+.part-heading{padding:0 0 12px;border-bottom:1px solid var(--border);align-items:flex-start}
+.part-num{margin-top:1px}
+section[id]{scroll-margin-top:calc(var(--header-h,56px) + 20px)}
+section p{max-width:78ch}
+section ul,section ol{padding-left:1.35rem}
+.card,.exp-card,.widget,.table-wrap{box-shadow:0 2px 8px rgba(24,49,59,.045)}
+.table-wrap{max-width:100%}
+.table-wrap table{line-height:1.55}
+.table-wrap td strong{color:var(--text)}
+.table-wrap tbody tr:nth-child(even) td{background:var(--surface-soft)}
+.table-wrap tbody tr:hover td{background:var(--accent-soft)}
+.mini-note{max-width:80ch}
+:is(button,a,summary,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:520px){.hero{padding:20px 16px}.part-heading{font-size:19px;gap:11px}
+ .table-wrap table{font-size:12.5px}.table-wrap th,.table-wrap td{padding:8px 9px}}
+@media(hover:none){.card:hover,.flashcard:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{.hero::before{display:none}.card,.exp-card,.table-wrap{break-inside:avoid;box-shadow:none}}
+
+/* fiszki: część ukryta do rozwinięcia (lekcja.js); przy druku — wszystkie */
+.flashcard[hidden]{display:none!important}
+.fz-more{display:block;width:100%;margin:-6px 0 18px;padding:12px 16px;border:2px dashed var(--border-strong,#9aa6ad);border-radius:var(--r-md,10px);background:transparent;color:var(--text,#1d2a30);font-family:inherit;font-weight:600;font-size:15px;line-height:1.3;cursor:pointer;text-align:center}
+.fz-more:hover,.fz-more:focus-visible{background:var(--surface-2,rgba(0,0,0,.04))}
+@media print{.flashcard[hidden]{display:revert!important}.fz-more{display:none}}
+.quiz-q[hidden]{display:none!important}
+@media print{.quiz-q[hidden]{display:revert!important}.q-more{display:none}}
+/* logi analizy zmian (::: log) — zwijane, domyślnie zamknięte */
+details.lk-log{margin:28px 0 8px;padding:8px 14px;border:1px dashed var(--border-strong,#9aa6ad);border-radius:var(--r-md,10px);background:transparent}
+details.lk-log>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--text-muted,#5b6b73)}
+@media print{details.lk-log{display:none}}
+
+/* poziomy treści (lekcje z poziomy: tak) — filtr: muszę umieć / E8 / E8+rozszerzenie / wszystko */
+.poz-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:10px 12px;border:1px solid var(--border,#d0d7de);border-radius:10px;background:var(--surface-soft,#f6f8fa);position:sticky;top:0;z-index:20}
+.poz-bar-t{font-weight:700;font-size:14px}.poz-bar-i{flex-basis:100%;font-size:13px;color:var(--text-muted,#5b6b73)}
+.poz-bar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--border-strong,#9aa6ad);background:var(--surface,#fff);color:inherit;cursor:pointer}
+.poz-bar button[aria-pressed="true"]{background:var(--accent,#0b6bcb);color:var(--bg,#fff);border-color:transparent}
+body[data-poz="must"] .poz-roz,body[data-poz="must"] .poz-pon,body[data-poz="e8"] .poz-roz,body[data-poz="e8"] .poz-pon,body[data-poz="roz"] .poz-pon{display:none!important}
+body[data-poz="must"] section.poz-e8>*:not(.part-heading):not(.poz-must){display:none}
+body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
+.poz-blok{display:block}
+@media print{.poz-bar{display:none}body[data-poz] .poz-roz,body[data-poz] .poz-pon{display:revert!important}}
+
+/* długie adresy w źródłach nie rozpychają strony na telefonie */
+main li,main p{overflow-wrap:anywhere}
+
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
+/* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
+:root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
+:root[data-theme=dark]{--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}
+
+/* równanie reakcji w osobnej linii: ::: div.rownanie */
+.rownanie{margin:12px 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--border);font:600 17px/1.6 Inter,system-ui,sans-serif;text-align:center;overflow-x:auto;white-space:nowrap}
+.rownanie small{display:block;font-size:12px;font-weight:500;color:var(--text-muted);white-space:normal}
+
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">REV03 Pułapki chemiczne — przekrojowo pod LKO i egzamin</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<main class="page" id="main">
+<section class="hero card"><div class="hero-kicker">REV03 · POWTÓRKA · KONKURS ETAP SZKOLNY I REJONOWY</div><h1>Pułapki chemiczne — przekrojowo pod LKO i egzamin</h1><p class="lead">Lekcja zbiera błędy, na których najczęściej gubią się uczniowie na egzaminie i konkursie. Każda pułapka ma wyjaśnienie „dlaczego”, poprawny zapis i sposób, żeby ją rozpoznać w zadaniu.</p><p class="lead">Zakres odniesienia: podstawa programowa chemii klas 7–8, egzamin ósmoklasisty i zakres LKO 2025/2026. Zakres 2026/2027 nie jest jeszcze opublikowany — do weryfikacji przed sezonem.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span><span class="level-badge level-extra">AMBITNE</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">1. Pojęcia bazowe</a><a class="toc-link" href="#budowa">2. Budowa atomu i układ okresowy</a><a class="toc-link" href="#wiazania">3. Wiązania i jony</a><a class="toc-link" href="#rownania">4. Wzory, nazwy i równania</a><a class="toc-link" href="#mol">5. Stechiometria: mol</a><a class="toc-link" href="#roztwory">6. Roztwory</a><a class="toc-link" href="#kwasy">7. Kwasy, zasady i pH</a><a class="toc-link" href="#metale">8. Metale i niemetale</a><a class="toc-link" href="#organiczna">9. Chemia organiczna</a><a class="toc-link" href="#redoks">10. Redoks i elektroliza</a><a class="toc-link" href="#bhp">11. BHP i laboratorium</a><a class="toc-link" href="#top">12. Czytanie zadania i TOP 25 pułapek</a><a class="toc-link" href="#watki">13. Trzy wątki przewodnie przez całą chemię</a><a class="toc-link" href="#s1">Lista rzeczy do weryfikacji</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
+<ol>
+<li><strong>Mieszanina to nie związek.</strong> Skład mieszaniny można zmieniać, związek ma stały skład (prawo Prousta).</li>
+<li><strong>Zjawisko fizyczne nie zmienia substancji</strong>, przemiana chemiczna tworzy nową substancję (rozpuszczanie cukru — fizyczne, karmelizacja — chemiczna).</li>
+<li><strong>Z = liczba protonów</strong> (definiuje pierwiastek), <strong>A = protony + neutrony</strong>. Jon zmienia liczbę elektronów, nie protonów.</li>
+<li><strong>Wartościowości i ładunki jonów złożonych na pamięć:</strong> SO₄²⁻, CO₃²⁻, PO₄³⁻, NO₃⁻, OH⁻, NH₄⁺.</li>
+<li><strong>W równaniu zmieniamy tylko współczynniki</strong>, nigdy indeksy.</li>
+<li><strong>n = m/M</strong>; <strong>n = V/22,4 dm³ tylko dla gazów w warunkach normalnych</strong>.</li>
+<li><strong>Stężenie procentowe liczymy względem masy roztworu</strong>, nie wody.</li>
+<li><strong>Mieszając roztwory, sumują się masy, nie stężenia.</strong></li>
+<li><strong>Szereg aktywności:</strong> metal bardziej aktywny wypiera mniej aktywny z soli; tylko metale przed wodorem wypierają wodór z kwasów.</li>
+<li><strong>BHP:</strong> kwas do wody, nigdy odwrotnie. Magnez i sód gasimy suchym piaskiem, nie wodą ani CO₂.</li>
+</ol>
+</section>
+<hr class="lk-hr"/>
+<section id="pojecia">
+<div class="part-heading"><span class="part-num">1</span> Pojęcia bazowe <span class="level-badge level-basic">E8</span></div>
+<h3 id="pierwiastek">1.1 Pierwiastek, związek, mieszanina <span class="level-badge level-basic">E8</span></h3>
+<p>Wszystko, co nas otacza, to <strong>substancja czysta</strong> albo <strong>mieszanina</strong>. Substancja czysta ma zawsze ten sam skład. Dzieli się na <strong>pierwiastki</strong> (jeden rodzaj atomów: O₂, Fe, He) i <strong>związki</strong> (dwa lub więcej rodzajów atomów połączonych chemicznie w stałych proporcjach: H₂O, NaCl, CO₂).</p>
+<p>Mieszanina to połączenie substancji bez reakcji chemicznej. Jej skład można zmieniać dowolnie. Powietrze to około 78% azotu, 21% tlenu, około 1% argonu i śladowe ilości innych gazów.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapki</span>
+<ul>
+<li><strong>Powietrze to mieszanina</strong>, nie związek.</li>
+<li><strong>Woda H₂O to związek.</strong> Jej właściwości nie są sumą właściwości składników: wodór pali się, tlen podtrzymuje spalanie, a woda gasi ogień. To klasyczne pytanie konkursowe o właściwości emergentne.</li>
+<li><strong>Diament i grafit to ten sam pierwiastek</strong> (węgiel), różne odmiany alotropowe. Podobnie <strong>tlen O₂ i ozon O₃</strong>.</li>
+<li>Stal, mosiądz i brąz to stopy — mieszaniny, nawet gdy są jednorodne.</li>
+<li>Roztwór soli to <strong>mieszanina jednorodna</strong>. „Jednorodna” nie znaczy „czysta substancja”.</li>
+</ul>
+</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<div class="lk-tree"><ul><li><span>Materia</span><ul><li><span>Substancje czyste</span><ul><li><span>Pierwiastki: Fe, O₂, He</span></li><li><span>Związki chemiczne: H₂O, NaCl, CO₂</span></li></ul></li><li><span>Mieszaniny</span><ul><li><span>Jednorodne: powietrze, roztwór soli, stal</span></li><li><span>Niejednorodne: piasek z wodą, granit, mgła</span></li></ul></li></ul></li></ul></div>
+<h3 id="zjawiska">1.2 Zjawisko fizyczne czy przemiana chemiczna? <span class="level-badge level-basic">E8</span></h3>
+<p><strong>Kryterium:</strong> czy powstała nowa substancja o nowych właściwościach.</p>
+<ul>
+<li><strong>Rozpuszczanie cukru lub soli w wodzie — zjawisko fizyczne.</strong> Wodę można odparować i odzyskać substancję bez zmian.</li>
+<li><strong>Karmelizacja cukru (brązowienie na patelni) — przemiana chemiczna.</strong> Powstają nowe substancje o innym zapachu i kolorze.</li>
+<li><strong>Elektroliza wody — przemiana chemiczna.</strong> Woda rozkłada się na wodór i tlen, choć proces wygląda spokojnie.</li>
+<li><strong>Ścinanie się mleka i denaturacja białka jajka — przemiana chemiczna.</strong> Zmienia się trwała struktura białka.</li>
+<li><strong>Sublimacja jodu — zjawisko fizyczne.</strong> Fioletowe opary po ochłodzeniu wracają jako ten sam jod.</li>
+</ul>
+<div class="card card-understand">
+<span class="card-label">Ciekawostka</span>
+<p>Hel odkryto najpierw na Słońcu, w 1868 roku, po charakterystycznej linii widmowej. Nazwa pochodzi od greckiego <em>helios</em>. Dopiero później wykryto go na Ziemi.</p>
+</div>
+<h3 id="atom">1.3 Atom, izotopy, jony <span class="level-badge level-basic">E8</span></h3>
+<p>Zapis: ᴬZX, gdzie Z to liczba atomowa, a A to liczba masowa.</p>
+<ul>
+<li><strong>Izotopy</strong> mają tę samą liczbę protonów i różną liczbę neutronów. Mają prawie identyczne właściwości chemiczne. ³⁵Cl i Cl-35 to ten sam zapis.</li>
+<li><strong>Masa atomowa w układzie okresowym to średnia</strong> z mieszaniny izotopów. Dlatego chlor ma masę 35,5, a nie 35 ani 37.</li>
+<li><strong>Jon</strong> to atom, który oddał lub przyjął elektrony. Protony się nie zmieniają: Na⁺ ma 11 protonów i 10 elektronów.</li>
+</ul>
+<details class="answer"><summary>Przykład: udział izotopów chloru (rozszerzenie)</summary>
+<p>Chlor ma masę atomową 35,5. Izotopy to ³⁵Cl i ³⁷Cl. Niech x to udział ³⁵Cl.</p>
+<p>35x + 37(1 − x) = 35,5 → 37 − 2x = 35,5 → x = 0,75</p>
+<p>Odpowiedź: <strong>75% ³⁵Cl i 25% ³⁷Cl.</strong></p>
+</details>
+<hr class="lk-hr"/>
+</section>
+<section id="budowa">
+<div class="part-heading"><span class="part-num">2</span> Budowa atomu i układ okresowy <span class="level-badge level-basic">E8</span></div>
+<h3 id="powloki">2.1 Powłoki i elektrony walencyjne <span class="level-badge level-basic">E8</span></h3>
+<p>Elektrony zajmują powłoki K, L, M, N. Na powłoce może być maksymalnie 2n² elektronów. W szkolnym modelu do powłoki M wpisuje się zwykle 8 elektronów, a kolejne uzupełniają się po wypełnieniu wcześniejszych.</p>
+<p><strong>Powłoka walencyjna</strong> (zewnętrzna) decyduje o chemii pierwiastka. <strong>Okres to liczba powłok, a numer grupy głównej to liczba elektronów walencyjnych.</strong></p>
+<ul>
+<li>Na: 2, 8, 1 → grupa 1, oddaje 1 elektron.</li>
+<li>Cl: 2, 8, 7 → grupa 17, przyjmuje 1 elektron, tworzy Cl⁻.</li>
+</ul>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<figure class="lk-fig" data-klocek="diagram-bohra" data-opt="{&quot;z&quot;: &quot;11&quot;, &quot;ladunek&quot;: &quot;1&quot;}"><div class="lk-fig-body"></div><figcaption>Sód oddaje 1 elektron i staje się kationem Na⁺</figcaption></figure>
+<!-- OPIS: Model atomu sodu: jądro z 11 protonami i powłoki 2, 8, 1. Elektron z trzeciej powłoki odchodzi, zostaje jon Na⁺ z powłokami 2, 8. Wniosek: jon ma pełną zewnętrzną powłokę i ładunek +, bo protonów jest o jeden więcej niż elektronów. -->
+<figure class="lk-fig" data-klocek="diagram-bohra" data-opt="{&quot;z&quot;: &quot;17&quot;, &quot;ladunek&quot;: &quot;-1&quot;}"><div class="lk-fig-body"></div><figcaption>Chlor przyjmuje 1 elektron i staje się anionem Cl⁻</figcaption></figure>
+<!-- OPIS: Model atomu chloru: jądro z 17 protonami i powłoki 2, 8, 7. Na trzecią powłokę wchodzi jeden elektron, powstaje jon Cl⁻ z powłokami 2, 8, 8. Wniosek: oba jony mają pełne powłoki zewnętrzne, a przeciwne ładunki przyciągają się w wiązaniu jonowym. -->
+<h3 id="uklad">2.2 Co trzeba znać z układu okresowego <span class="level-badge level-basic">E8</span></h3>
+<ul>
+<li>Liczba atomowa Z i masa atomowa (średnia, w u).</li>
+<li><strong>Grupa główna wyznacza ładunek jonu prostego:</strong> grupa 1 → +1, grupa 2 → +2, grupa 13 → +3, grupa 16 → −2, grupa 17 → −1, grupa 18 → brak jonów.</li>
+<li>Metale leżą po lewej stronie schodków (B–Si–As–Te–At), niemetale po prawej. Przy schodkach są półmetale: B, Si, Ge, As.</li>
+</ul>
+<div class="card card-warning">
+<span class="card-label">Pułapka</span>
+<p>Glin leży przy schodkach, ale jest <strong>metalem</strong>. Krzem to <strong>półmetal</strong>, nie metal.</p>
+</div>
+<hr class="lk-hr"/>
+</section>
+<section id="wiazania">
+<div class="part-heading"><span class="part-num">3</span> Wiązania i jony <span class="level-badge level-basic">E8</span></div>
+<h3 id="typy">3.1 Trzy typy wiązań <span class="level-badge level-basic">E8</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Wiązanie</th><th>Kiedy</th><th>Przykład</th><th>Konsekwencje</th></tr></thead>
+<tbody>
+<tr><td>jonowe</td><td>metal + niemetal</td><td>NaCl</td><td>ciała stałe, kruche, przewodzą prąd w roztworze i stopie</td></tr>
+<tr><td>kowalencyjne</td><td>niemetal + niemetal</td><td>H₂O, O₂, NH₃</td><td>cząsteczki, zwykle niskie temperatury topnienia</td></tr>
+<tr><td>metaliczne</td><td>metale</td><td>Cu, Fe</td><td>przewodzenie, kowalność, połysk</td></tr>
+</tbody></table></div>
+<div class="card card-warning">
+<span class="card-label">Pułapki</span>
+<ul>
+<li><strong>Wiązania polarne nie oznaczają jonów.</strong> W NH₃ elektrony są przesunięte ku azotowi, ale cząsteczka jest obojętna elektrycznie. To wiązania kowalencyjne spolaryzowane.</li>
+<li><strong>CO₂ ma wiązania polarne, ale cząsteczka jest niepolarna.</strong> Cząsteczka jest liniowa (O=C=O), więc polaryzacje się znoszą.</li>
+<li><strong>Ładunki jonów złożonych.</strong> Błąd „SO₄⁻” zamiast SO₄²⁻ kosztuje punkty w każdym równaniu.</li>
+</ul>
+</div>
+<h3 id="tlenki">3.2 Tlenki — mapa <span class="level-badge level-basic">E8</span></h3>
+<ul>
+<li><strong>Tlenki zasadowe</strong> (metale): CaO, Na₂O. Z wodą dają zasady: CaO + H₂O → Ca(OH)₂.</li>
+<li><strong>Tlenki kwasowe</strong> (niemetale): CO₂, SO₂, SO₃, P₄O₁₀. Z wodą dają kwasy: CO₂ + H₂O → H₂CO₃.</li>
+<li><strong>Tlenki amfoteryczne:</strong> Al₂O₃, ZnO. Reagują zarówno z kwasami, jak i z zasadami.</li>
+<li><strong>Tlenki obojętne:</strong> CO, NO, N₂O. Nie reagują ani z kwasami, ani z zasadami.</li>
+</ul>
+<div class="card card-understand">
+<span class="card-label">Mnemonik</span>
+<p>Zapamiętaj dwie pary wzorcowe: <strong>CaO → Ca(OH)₂</strong> (tlenek zasadowy daje zasadę) i <strong>CO₂ → H₂CO₃</strong> (tlenek kwasowy daje kwas). Reszta wynika z tych dwóch.</p>
+</div>
+<p><strong>Przekrój:</strong> tlenki wracają w reakcjach metali (§8), w spalaniu (§9) i w tworzeniu kwasów (§7).</p>
+<hr class="lk-hr"/>
+</section>
+<section id="rownania">
+<div class="part-heading"><span class="part-num">4</span> Wzory, nazwy i równania <span class="level-badge level-basic">E8</span></div>
+<h3 id="liczby">4.1 Trzy różne „liczby nad pierwiastkiem” <span class="level-badge level-basic">E8</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Pojęcie</th><th>Co oznacza</th><th>Zapis</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>wartościowość</td><td>liczba wiązań tworzonych przez atom</td><td>cyfra rzymska</td><td>O — II</td></tr>
+<tr><td>stopień utlenienia</td><td>formalny ładunek atomu w związku</td><td>znak i cyfra arabska</td><td>Fe w FeO: +II</td></tr>
+<tr><td>ładunek jonu</td><td>rzeczywisty ładunek jonu</td><td>znak i cyfra arabska, u góry</td><td>Ca²⁺</td></tr>
+</tbody></table></div>
+<div class="card card-warning">
+<span class="card-label">Pułapka</span>
+<p>Nazwa „żelazo(II)” to informacja o stopniu utlenienia pierwiastka w związku. Jon żelaza(II) zapisujemy <strong>Fe²⁺</strong>. Mieszanie tych zapisów to najczęstszy błąd na kartkówkach.</p>
+</div>
+<h3 id="nazwy-kwasow">4.2 Nazwy kwasów <span class="level-badge level-basic">E8</span></h3>
+<ul>
+<li><strong>Beztlenowe:</strong> nazwa pierwiastka + „wodorowy”. HCl — chlorowodorowy, H₂S — siarkowodorowy.</li>
+<li><strong>Tlenowe:</strong> im wyższy stopień utlenienia, tym końcówka „-owy”. HNO₃ — azotowy (N +V), HNO₂ — azotawy (N +III). H₂SO₄ — siarkowy (S +VI), H₂SO₃ — siarkawy (S +IV).</li>
+<li><strong>Kwas węglowy H₂CO₃ jest nietrwały.</strong> Rozpada się na CO₂ i H₂O, więc istnieje tylko w roztworze.</li>
+</ul>
+<h3 id="bilans">4.3 Trzy żelazne zasady bilansowania <span class="level-badge level-basic">E8</span></h3>
+<ol>
+<li><strong>Bilans atomów:</strong> tyle samo atomów każdego pierwiastka po obu stronach (prawo zachowania masy).</li>
+<li><strong>Zmieniamy tylko współczynniki</strong>, nigdy indeksy. 2H₂O to dwie cząsteczki wody, a H₂O₂ to nadtlenek wodoru — inna substancja.</li>
+<li><strong>Oznaczenia:</strong> ↑ gaz, ↓ osad, warunki (Δ, katalizator) nad strzałką.</li>
+</ol>
+<details class="answer"><summary>Przykład: bilansowanie spalania propanu</summary>
+<p>C₃H₈ + O₂ → CO₂ + H₂O</p>
+<ul>
+<li>Węgiel: 3 po lewej → 3CO₂.</li>
+<li>Wodór: 8 po lewej → 4H₂O.</li>
+<li>Tlen: po prawej 3·2 + 4·1 = 10 → 5O₂.</li>
+</ul>
+<p>Wynik: <strong>C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</strong></p>
+<p>Strategia: najpierw pierwiastki, które występują w jednym związku po każdej stronie (C, H), tlen zostawiamy na koniec.</p>
+</details>
+<div class="card card-understand">
+<span class="card-label">Ciekawostka</span>
+<p>Prawo zachowania masy pokazano w zamkniętych naczyniach. W otwartym naczyniu gaz może uciec, wtedy waga pokazuje mniejszą masę. Jeśli w zadaniu masa maleje w otwartym naczyniu, to prawdopodobnie uciekł CO₂.</p>
+</div>
+<hr class="lk-hr"/>
+</section>
+<section id="mol">
+<div class="part-heading"><span class="part-num">5</span> Stechiometria: mol <span class="level-badge level-basic">E8</span></div>
+<h3 id="mol-od-zera">5.1 Mol od zera <span class="level-badge level-basic">E8</span></h3>
+<p>Atomy są zbyt małe, żeby je liczyć pojedynczo, więc chemicy liczą je w paczkach. <strong>Mol</strong> to 6,022·10²³ cząstek (liczba Avogadra, N_A). Masa 1 mola w gramach jest liczbowo równa masie molowej z układu okresowego:</p>
+<ul>
+<li>1 mol H₂O = 18 g,</li>
+<li>1 mol CO₂ = 44 g,</li>
+<li>1 mol NaCl ≈ 58,5 g.</li>
+</ul>
+<p><strong>Wzory podstawowe:</strong></p>
+<ul>
+<li>n = m / M (mole = masa / masa molowa),</li>
+<li>n = V / 22,4 dm³ — <strong>tylko dla gazów w warunkach normalnych</strong> (0 °C, 1013 hPa),</li>
+<li>n = N / N_A.</li>
+</ul>
+<details class="answer"><summary>Przykład: masa CO₂ ze spalania propanu</summary>
+<p>Ile gramów CO₂ powstanie ze spalania 44 g propanu C₃H₈?</p>
+<ul>
+<li>M(C₃H₈) = 44 g/mol → n = 44 / 44 = 1 mol C₃H₈.</li>
+<li>Z równania (4.3): 1 mol C₃H₈ daje 3 mol CO₂.</li>
+<li>m(CO₂) = 3 · 44 g/mol = <strong>132 g</strong>.</li>
+</ul>
+</details>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<figure class="lk-fig" data-klocek="trojkat-przeliczen" data-opt="{&quot;wzor&quot;: &quot;mol&quot;}"><div class="lk-fig-body"></div><figcaption>Przeliczanie moli: zawsze przez n</figcaption></figure>
+<!-- OPIS: Trójkąt przeliczeń mola: masa m, liczba moli n i liczba cząstek N albo objętość gazu V, a na strzałkach działania ÷ i ×. Wniosek: z jednej wielkości przechodzisz do innej zawsze przez liczbę moli n; dla roztworu dochodzi C = n / V roztworu. -->
+<h3 id="stezenie-molowe">5.2 Stężenie molowe <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<p><strong>C = n / V</strong>, jednostka mol/dm³. Przelicznik z procentowego:</p>
+<p><strong>C = 10 · ρ · w / M</strong> (ρ w g/cm³, w w %, M w g/mol)</p>
+<details class="answer"><summary>Przykład: H₂SO₄ 20%, ρ = 1,14 g/cm³</summary>
+<p>M(H₂SO₄) = 98 g/mol.</p>
+<p>W 1 dm³ roztworu jest 1140 g roztworu → 228 g kwasu → n = 228 / 98 ≈ 2,33 mol.</p>
+<p><strong>C ≈ 2,33 mol/dm³.</strong> Sprawdzenie wzorem: 10 · 1,14 · 20 / 98 ≈ 2,33.</p>
+</details>
+<hr class="lk-hr"/>
+</section>
+<section id="roztwory">
+<div class="part-heading"><span class="part-num">6</span> Roztwory <span class="level-badge level-basic">E8</span></div>
+<h3 id="procent">6.1 Stężenie procentowe <span class="level-badge level-basic">E8</span></h3>
+<p><strong>% masowy = (masa substancji / masa roztworu) · 100%.</strong> W mianowniku jest roztwór, czyli substancja i rozpuszczalnik.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapki</span>
+<ul>
+<li><strong>„10% roztwór NaCl” to 10 g soli na 100 g roztworu</strong>, czyli 90 g wody. Nie 10 g soli na 100 g wody.</li>
+<li><strong>Rozpuszczalność</strong> podaje się zawsze na 100 g wody. To inna umowa niż stężenie procentowe. Konkursy lubią mieszać je w jednym zadaniu.</li>
+<li><strong>Rozcieńczanie:</strong> masa substancji się nie zmienia, rośnie masa wody. 100 g roztworu 20% + 300 g wody → 400 g roztworu, 20 g substancji → <strong>5%</strong>.</li>
+<li><strong>Mieszanie:</strong> masy się sumują, stężenia nie. 100 g roztworu 10% + 200 g roztworu 30% → 300 g roztworu, 70 g substancji → <strong>23,3%</strong>.</li>
+</ul>
+</div>
+<h3 id="rozpuszczalnosc">6.2 Rozpuszczalność i krzywe <span class="level-badge level-basic">E8</span></h3>
+<p>Rozpuszczalność to maksymalna masa substancji, która rozpuszcza się w 100 g wody w danej temperaturze (roztwór nasycony).</p>
+<ul>
+<li><strong>Ciała stałe:</strong> rozpuszczalność zwykle rośnie z temperaturą. KNO₃ mocno, NaCl prawie płasko. Dokładne wartości odczytuj z krzywej w zadaniu.</li>
+<li><strong>Gazy:</strong> rozpuszczalność <strong>maleje</strong> z temperaturą i <strong>rośnie</strong> z ciśnieniem. Stąd bąbelki w szklance przed wrzeniem i syk przy otwieraniu napoju gazowanego.</li>
+</ul>
+<details class="answer"><summary>Przykład: krystalizacja KNO₃</summary>
+<p>Nasycony roztwór KNO₃ przygotowano w 60 °C na 100 g wody (rozpuszczalność 110 g). Schłodzono do 20 °C (rozpuszczalność 32 g).</p>
+<p>Wypadnie 110 − 32 = <strong>78 g kryształów</strong>. Woda nie ucieka, więc porównujemy rozpuszczalności, a nie masy roztworów.</p>
+<p><em>Wartości orientacyjne — do weryfikacji z krzywą w zadaniu.</em></p>
+</details>
+<div class="card card-understand">
+<span class="card-label">Ciekawostka</span>
+<p>Choroba kesonowa (u nurków) to ta sama chemia: pod wysokim ciśnieniem więcej azotu rozpuszcza się we krwi. Szybkie wynurzenie powoduje wydzielanie się pęcherzyków.</p>
+</div>
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;odczyt&quot;, &quot;subst&quot;: &quot;KNO3,NaCl&quot;, &quot;T&quot;: &quot;60&quot;, &quot;m&quot;: &quot;110&quot;}"><div class="lk-fig-body"></div><figcaption>Krzywe rozpuszczalności: przesuń temperaturę i odczytaj</figcaption></figure>
+<!-- OPIS: Wykres: oś pozioma to temperatura od 0 do 100 °C, oś pionowa to rozpuszczalność w g na 100 g wody. Krzywa KNO₃ stromo rośnie (ok. 32 g w 20 °C, ok. 110 g w 60 °C), krzywa NaCl jest prawie pozioma (ok. 36–39 g). Suwak temperatury pokazuje odczyt z krzywej. Wniosek: rozpuszczalność zawsze podajesz razem z temperaturą; dla gazów maleje ona, gdy temperatura rośnie. -->
+<h3 id="nasycony">6.3 Nasycony to nie to samo co stężony <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<ul>
+<li><strong>Roztwór nasycony:</strong> nie rozpuści już więcej substancji w danej temperaturze.</li>
+<li><strong>Roztwór stężony:</strong> dużo substancji w roztworze.</li>
+<li>Roztwór Ca(OH)₂ może być nasycony i jednocześnie bardzo rozcieńczony, bo rozpuszczalność tej substancji jest bardzo mała (rzędu 0,1–0,2 g na 100 g wody — do weryfikacji).</li>
+</ul>
+<h3 id="hydraty">6.4 Hydraty i woda krystalizacyjna <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<p>Siarczan(VI) miedzi(II) pentahydrat CuSO₄·5H₂O jest niebieski. Po ogrzaniu traci wodę i staje się biały:</p>
+<p>CuSO₄·5H₂O → CuSO₄ + 5H₂O↑</p>
+<p>M(CuSO₄·5H₂O) = 250 g/mol, woda to 90 g, czyli <strong>36% masy</strong>.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka</span>
+<p>Jeśli w zadaniu „straciło 36% masy”, to uciekła <strong>woda</strong>, nie CuSO₄.</p>
+</div>
+<p><strong>Dwie próby na wodę:</strong> bezwodny CuSO₄ zmienia barwę z białej na niebieską, a papier kobaltowy z niebieskiego na różowy.</p>
+<hr class="lk-hr"/>
+</section>
+<section id="kwasy">
+<div class="part-heading"><span class="part-num">7</span> Kwasy, zasady i pH <span class="level-badge level-basic">E8</span></div>
+<h3 id="kwas">7.1 Co znaczy „kwas” <span class="level-badge level-basic">E8</span></h3>
+<p>Kwas w roztworze wodnym oddaje jony H⁺, zasada oddaje jony OH⁻. Reakcja zobojętniania: HCl + NaOH → NaCl + H₂O.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapki</span>
+<ul>
+<li>„Sól kuchenna” to jedna konkretna sól (NaCl). Sole to cała rodzina: siarczany, azotany, węglany.</li>
+<li><strong>Skala pH 0–14 to umowa szkolna.</strong> Stężone kwasy mają pH poniżej zera, a stężone zasady powyżej 14.</li>
+<li><strong>Rozcieńczanie kwasu zbliża pH do 7, nie do 14.</strong> Kwas rozcieńczony pozostaje kwaśny.</li>
+</ul>
+</div>
+<h3 id="wskazniki">7.2 Wskaźniki <span class="level-badge level-basic">E8</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Wskaźnik</th><th>W kwasie</th><th>W obojętnym</th><th>W zasadzie</th></tr></thead>
+<tbody>
+<tr><td>lakmus</td><td>czerwony</td><td>fioletowy</td><td>niebieski</td></tr>
+<tr><td>fenoloftaleina</td><td>bezbarwna</td><td>bezbarwna</td><td>malinowa (od pH ok. 8,2)</td></tr>
+<tr><td>metylowa pomarańcz</td><td>czerwona (do pH ok. 3,1)</td><td>pomarańczowa</td><td>żółta (od pH ok. 4,4)</td></tr>
+</tbody></table></div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<figure class="lk-fig" data-klocek="skala-ph" data-opt="{&quot;ph&quot;: &quot;2&quot;}"><div class="lk-fig-body"></div><figcaption>Skala pH: przesuń suwak i porównaj wskaźniki</figcaption></figure>
+<!-- OPIS: Suwak pH od 0 do 14 nad paskiem barw od czerwieni przez zieleń (pH 7) do fioletu. Pola pokazują barwę lakmusu, fenoloftaleiny (malinowa od ok. 8,2), oranżu metylowego (czerwony poniżej ok. 3,1, żółty od ok. 4,4) i papierka uniwersalnego. Przyciski ustawiają pH przykładów, m.in. soku z cytryny, czystej wody i wody amoniakalnej. Wniosek: zmiana o 1 jednostkę pH to 10 razy więcej albo 10 razy mniej jonów H⁺. -->
+<h3 id="woda-wapniona">7.3 Woda wapienna, mleko wapienne, twardość <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<ul>
+<li><strong>Woda wapienna</strong> to przezroczysty, nasycony roztwór Ca(OH)₂. <strong>Mleko wapienne</strong> to biała zawiesina Ca(OH)₂ w wodzie. To nie jest to samo.</li>
+<li>Próba na CO₂: <strong>CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O</strong> (mętnienie).</li>
+<li><strong>Pułapka LKO:</strong> przy nadmiarze CO₂ osad znika: CaCO₃ + CO₂ + H₂O → Ca(HCO₃)₂. Znikanie osadu też jest dowodem na CO₂, ale zadanie zwykle pyta o pierwszy etap.</li>
+<li><strong>Twardość wody</strong> to jony Ca²⁺ i Mg²⁺. Gotowanie usuwa twardość węglanową: Ca(HCO₃)₂ → CaCO₃↓ + H₂O + CO₂↑ (kamień w czajniku).</li>
+</ul>
+<div class="card card-warning">
+<span class="card-label">BHP</span>
+<p><strong>Kwas do wody, nigdy woda do kwasu.</strong> Wlewanie wody do stężonego kwasu siarkowego powoduje gwałtowne wrzenie i pryskanie. Mnemonik: <strong>„K do W”</strong>.</p>
+</div>
+<hr class="lk-hr"/>
+</section>
+<section id="metale">
+<div class="part-heading"><span class="part-num">8</span> Metale i niemetale <span class="level-badge level-basic">E8</span></div>
+<h3 id="szereg">8.1 Szereg aktywności metali <span class="level-badge level-basic">E8</span></h3>
+<p><strong>K > Na > Ca > Mg > Al > Zn > Fe > Ni > Sn > Pb > (H) > Cu > Hg > Ag > Pt > Au</strong></p>
+<ul>
+<li>Metale przed wodorem wypierają wodór z kwasów: Zn + 2HCl → ZnCl₂ + H₂↑.</li>
+<li>K, Na i Ca reagują z zimną wodą: 2Na + 2H₂O → 2NaOH + H₂↑. Dlatego sód przechowuje się w nafcie.</li>
+<li>Mg reaguje z gorącą wodą, Fe z parą wodną.</li>
+<li>Cu, Hg, Ag, Pt i Au nie wypierają wodoru z rozcieńczonych HCl i H₂SO₄.</li>
+<li>Przykład wypierania: Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag. Na miedzi osadza się srebro, a roztwór sinieje.</li>
+</ul>
+<div class="card card-understand">
+<span class="card-label">Mnemonik</span>
+<p>„<strong>K</strong>asia <strong>S</strong>ama <strong>C</strong>ałkiem <strong>M</strong>ogła <strong>A</strong>lę <strong>Z</strong>naleźć <strong>F</strong>rytki, <strong>N</strong>ie <strong>S</strong>ałatkę — <strong>P</strong>rosząc, <strong>H</strong>ojnie <strong>M</strong>iedź <strong>R</strong>zuca <strong>S</strong>rebro, <strong>P</strong>latyna <strong>Z</strong>łoto.” (K Na Ca Mg Al Zn Fe Ni Sn Pb H Cu Hg Ag Pt Au)</p>
+<p><em>Mnemonik własny — dopasuj do siebie.</em></p>
+</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<h3 id="pasywacja">8.2 Pasywacja <span class="level-badge level-extra">AMBITNE</span></h3>
+<p>Glin pokrywa się cienką, szczelną warstwą Al₂O₃, która chroni metal przed dalszą reakcją. Stężony, zimny kwas azotowy pasywuje Al, Fe i Cr: tworzy się warstwa tlenku. Rozcieńczony kwas atakuje metal normalnie.</p>
+<h3 id="pozary">8.3 Magnez i CO₂ — pożary metali <span class="level-badge level-basic">E8</span></h3>
+<p><strong>2Mg + CO₂ → 2MgO + C.</strong> Magnez pali się nawet w dwutlenku węgla, zostawiając czarny osad węgla. W azocie też się pali: 3Mg + N₂ → Mg₃N₂.</p>
+<div class="card card-warning">
+<span class="card-label">Wniosek BHP</span>
+<p>Pożaru metali (Mg, Na, K) <strong>nie gasi się wodą, CO₂ ani azotem.</strong> Stosuje się suchy piasek lub proszek gaśniczy klasy D. Pytanie „czym zgasić płonący magnez i dlaczego nie CO₂?” pada regularnie.</p>
+</div>
+<h3 id="identyfikacja">8.4 Identyfikacja jonów <span class="level-badge level-basic">E8</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Szukamy</th><th>Odczynnik</th><th>Wynik</th></tr></thead>
+<tbody>
+<tr><td>Cl⁻</td><td>AgNO₃</td><td>biały osad AgCl, nierozpuszczalny w HNO₃</td></tr>
+<tr><td>SO₄²⁻</td><td>BaCl₂</td><td>biały osad BaSO₄, nierozpuszczalny w kwasach</td></tr>
+<tr><td>CO₃²⁻</td><td>kwas</td><td>bąbelki CO₂, woda wapienna mętnieje</td></tr>
+<tr><td>NH₄⁺</td><td>zasada, ogrzanie</td><td>zapach amoniaku</td></tr>
+<tr><td>płomień</td><td>—</td><td>Li czerwony, Na żółty, K fioletowy, Ca ceglastoczerwony, Ba zielony, Cu zielononiebieski</td></tr>
+</tbody></table></div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<hr class="lk-hr"/>
+</section>
+<section id="organiczna">
+<div class="part-heading"><span class="part-num">9</span> Chemia organiczna <span class="level-badge level-basic">E8</span></div>
+<h3 id="definicja-org">9.1 Definicja <span class="level-badge level-basic">E8</span></h3>
+<p>Chemia organiczna to chemia związków węgla. Do nieorganicznych zalicza się m.in. CO, CO₂, węglany i wodorowęglany. „CO₂ ma węgiel, więc jest organiczny” to najczęstszy błąd definicyjny.</p>
+<h3 id="weglowodory">9.2 Węglowodory <span class="level-badge level-basic">E8</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Rodzina</th><th>Wzór ogólny</th><th>Wiązania</th><th>Przykład</th><th>Próba</th></tr></thead>
+<tbody>
+<tr><td>alkany</td><td>CₙH₂ₙ₊₂</td><td>pojedyncze</td><td>metan CH₄, propan C₃H₈</td><td>nie odbarwiają wody bromowej</td></tr>
+<tr><td>alkeny</td><td>CₙH₂ₙ</td><td>jedno podwójne</td><td>eten C₂H₄</td><td>odbarwiają wodę bromową</td></tr>
+<tr><td>alkiny</td><td>CₙH₂ₙ₋₂</td><td>jedno potrójne</td><td>etyn C₂H₂</td><td>odbarwiają wodę bromową</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Izomery:</strong> C₄H₁₀ ma dwa izomery strukturalne: butan i 2-metylopropan. Ten sam skład, inne ułożenie atomów, inne właściwości.</li>
+<li><strong>Spalanie:</strong> całkowite daje CO₂ i H₂O, niecałkowite daje CO i sadzę.</li>
+<li><strong>Addycja i substytucja:</strong> alkeny przyłączają bromowodór lub brom (odbarwienie wody bromowej). Alkany reagują z chlorem na świetle przez podstawienie (CH₄ + Cl₂ → CH₃Cl + HCl).</li>
+<li><strong>Polimeryzacja:</strong> n CH₂=CH₂ → polietylen.</li>
+</ul>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<div class="lk-tree"><ul><li><span>Węglowodory i pochodne</span><ul><li><span>Alkany CₙH₂ₙ₊₂: wiązania pojedyncze (metan, propan)</span></li><li><span>Alkeny CₙH₂ₙ: jedno wiązanie podwójne (eten), odbarwiają wodę bromową</span></li><li><span>Alkiny CₙH₂ₙ₋₂: jedno wiązanie potrójne (etyn), odbarwiają wodę bromową</span></li><li><span>Pochodne</span><ul><li><span>Grupa –OH: alkohole</span></li><li><span>Grupa –COOH: kwasy karboksylowe</span></li><li><span>Kwas + alkohol: ester + woda</span></li></ul></li></ul></li></ul></div>
+<h3 id="pochodne">9.3 Pochodne węglowodorów <span class="level-badge level-basic">E8</span></h3>
+<ul>
+<li><strong>Alkohole</strong> (–OH): etanol C₂H₅OH (spożywczy), metanol CH₃OH (trujący, uszkadza wzrok).</li>
+<li><strong>Kwasy karboksylowe</strong> (–COOH): kwas octowy CH₃COOH (ocet spożywczy, zwykle 5–10%, do weryfikacji dla konkretnej marki).</li>
+<li><strong>Estry</strong> powstają z kwasu i alkoholu w obecności stężonego H₂SO₄ jako katalizatora. Reakcja jest odwracalna:</li>
+</ul>
+<p>CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</p>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<ul>
+<li><strong>Tłuszcze</strong> to estry glicerolu i kwasów tłuszczowych. Nienasycone odbarwiają wodę bromową.</li>
+<li><strong>Białka</strong> zbudowane są z aminokwasów. Zasolenie jest zwykle odwracalne, denaturacja zwykle nie (ugotowanego jajka nie da się „odgotować”).</li>
+<li><strong>Cukry:</strong> glukoza jest cukrem redukującym (próba Trommera daje ceglasty Cu₂O). Sacharoza nie redukuje, dopóki nie zostanie zhydrolizowana.</li>
+</ul>
+<div class="card card-understand">
+<span class="card-label">Fotosynteza i oddychanie — dwie strony tej samej reakcji</span>
+<p>6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (fotosynteza, z energią światła)</p>
+<p>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energia (oddychanie komórkowe)</p>
+</div>
+<hr class="lk-hr"/>
+</section>
+<section id="redoks">
+<div class="part-heading"><span class="part-num">10</span> Redoks i elektroliza <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<h3 id="stopnie">10.1 Stopnie utlenienia <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<p>Zasady: pierwiastek wolny ma stopień utlenienia 0. Tlen ma zwykle −II (nadtlenki −I). Wodór ma zwykle +I (w wodorkach metali −I). <strong>Suma stopni utlenienia w cząsteczce wynosi 0, w jonie równa się ładunkowi jonu.</strong></p>
+<details class="answer"><summary>Przykład: stopień utlenienia Mn w KMnO₄</summary>
+<p>K: +I; 4 atomy O: −8 → Mn + (+1) + (−8) = 0 → <strong>Mn: +VII</strong>.</p>
+</details>
+<h3 id="utleniacz">10.2 Utleniacz i reduktor <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<ul>
+<li><strong>Utleniacz</strong> przyjmuje elektrony i sam się redukuje.</li>
+<li><strong>Reduktor</strong> oddaje elektrony i sam się utlenia.</li>
+</ul>
+<div class="card card-warning">
+<span class="card-label">Pułapka</span>
+<p>Redoks nie wymaga tlenu. <strong>H₂ + Cl₂ → 2HCl</strong> to reakcja redoks: wodór oddaje elektrony, chlor je przyjmuje.</p>
+</div>
+<figure class="lk-fig" data-klocek="elektroliza-wody" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Elektroliza wody: włącz prąd i porównaj objętości</figcaption></figure>
+<!-- OPIS: Naczynie z wodą i dodatkiem kwasu siarkowego(VI). Lewa elektroda to katoda (−), nad nią zbiera się wodór; prawa to anoda (+), nad nią zbiera się tlen. Po włączeniu prądu w lewej probówce przybywa gazu dwa razy szybciej. Licznik podaje objętości 2 : 1 i masy 1 : 8. Wniosek: objętości i masy gazów mają różne stosunki, więc w zadaniu sprawdź, o co pytają. -->
+<h3 id="elektroliza">10.3 Elektroliza <span class="level-badge level-understand">ROZUMIENIE</span></h3>
+<p>Elektroliza to rozkład substancji prądem. <strong>Katoda</strong> (ujemna) przyciąga kationy i zachodzi na niej redukcja, np. Cu²⁺ + 2e⁻ → Cu. <strong>Anoda</strong> (dodatnia) przyciąga aniony i zachodzi na niej utlenianie.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka</span>
+<p>W <strong>ogniwie galwanicznym</strong> (źródle prądu) anoda jest ujemna. Najpierw sprawdź, czy zadanie dotyczy elektrolizy, czy ogniwa. Definicje redoksowe pozostają takie same: anoda to utlenianie, katoda to redukcja.</p>
+</div>
+<ul>
+<li>Elektroliza wody (z dodatkiem kwasu lub soli, bo czysta woda słabo przewodzi): 2H₂O → 2H₂↑ + O₂↑. Stosunek <strong>objętościowy 2 : 1</strong>, ale <strong>masowy 1 : 8</strong> (4 g H₂ : 32 g O₂).</li>
+</ul>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
+<hr class="lk-hr"/>
+</section>
+<section id="bhp">
+<div class="part-heading"><span class="part-num">11</span> BHP i laboratorium <span class="level-badge level-basic">E8</span></div>
+<ul>
+<li><strong>Probówkę podgrzewaj ukośnie, otworem od siebie.</strong> Nigdy nie grzej zamkniętej probówki.</li>
+<li><strong>Zapach substancji wdychaj, kierując opary dłonią.</strong> Nigdy nie pochylaj się nad naczyniem.</li>
+<li><strong>Sód i potas przechowuje się w nafcie</strong> (reagują z parą wodną z powietrza).</li>
+<li><strong>Kwas do wody</strong> (7.3).</li>
+<li><strong>Metale aktywne gasi się piaskiem</strong> (8.3).</li>
+</ul>
+<p><strong>Rozdzielanie mieszanin — dobór metody to połowa punktu:</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mieszanina</th><th>Metoda</th><th>Dlaczego</th></tr></thead>
+<tbody>
+<tr><td>sól + piasek</td><td>rozpuszczenie, sączenie, odparowanie</td><td>sól rozpuszcza się w wodzie, piasek nie</td></tr>
+<tr><td>opiłki żelaza + siarka</td><td>magnes</td><td>Fe przyciąga magnes</td></tr>
+<tr><td>atrament (barwniki)</td><td>chromatografia</td><td>różne powinowactwo do fazy ruchomej</td></tr>
+<tr><td>etanol + woda</td><td>destylacja</td><td>różne temperatury wrzenia</td></tr>
+<tr><td>olej + woda</td><td>rozdzielanie w lejku rozdzielczym</td><td>nie mieszają się, różne gęstości</td></tr>
+</tbody></table></div>
+<div class="card card-understand">
+<span class="card-label">Ciekawostka</span>
+<p>Destylacja nie daje 100% etanolu z roztworu wodnego. Przy około 96% masowych alkoholu tworzy się azeotrop (mieszanina o stałej temperaturze wrzenia). Dokładna wartość do weryfikacji.</p>
+</div>
+<hr class="lk-hr"/>
+</section>
+<section id="top">
+<div class="part-heading"><span class="part-num">12</span> Czytanie zadania i TOP 25 pułapek <span class="level-badge level-basic">E8</span></div>
+<p><strong>Siedem nawyków czytania treści zadania:</strong></p>
+<ol>
+<li>Co jest pytane: masa, objętość, procent czy liczba moli?</li>
+<li>Jednostki: g czy kg, cm³ czy dm³, g/dm³ czy mol/dm³?</li>
+<li>Roztwór czy substancja rozpuszczona? W mianowniku procentu jest roztwór.</li>
+<li>Podano warunki? 22,4 czy 24 dm³/mol.</li>
+<li>Na krzywej rozpuszczalności sprawdź osie, zanim odczytasz.</li>
+<li>Mieszanie: masy się sumują, stężenia nie.</li>
+<li>Odpowiedź: liczba, jednostka i (na konkursie) krótki wniosek zdaniem.</li>
+</ol>
+<p><strong>TOP 25 — tabela powtórkowa:</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Pułapka</th><th>Prawda</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Powietrze to związek</td><td>mieszanina</td></tr>
+<tr><td>2</td><td>Diament i grafit to różne pierwiastki</td><td>ten sam pierwiastek (alotropia)</td></tr>
+<tr><td>3</td><td>Rozpuszczanie cukru to reakcja chemiczna</td><td>zjawisko fizyczne</td></tr>
+<tr><td>4</td><td>Wodór w grupie 1 to metal alkaliczny</td><td>niemetal</td></tr>
+<tr><td>5</td><td>Hel ma 2 elektrony, więc grupa 2</td><td>pełna powłoka, grupa 18</td></tr>
+<tr><td>6</td><td>NH₃ składa się z jonów</td><td>wiązania kowalencyjne polarne</td></tr>
+<tr><td>7</td><td>SO₄⁻</td><td>SO₄²⁻</td></tr>
+<tr><td>8</td><td>Bilansowanie przez zmianę indeksów</td><td>tylko współczynniki</td></tr>
+<tr><td>9</td><td>1 mol każdej substancji zajmuje 22,4 dm³</td><td>tylko gaz w warunkach normalnych</td></tr>
+<tr><td>10</td><td>10% roztwór = 10 g soli na 100 g wody</td><td>10 g soli na 100 g roztworu</td></tr>
+<tr><td>11</td><td>Nasycony = stężony</td><td>Ca(OH)₂ jest nasycony, a rozcieńczony</td></tr>
+<tr><td>12</td><td>Gazy rozpuszczają się lepiej w cieple</td><td>gorzej</td></tr>
+<tr><td>13</td><td>Fenoloftaleina różowa = obojętny</td><td>różowa tylko w zasadzie</td></tr>
+<tr><td>14</td><td>Rozcieńczony kwas staje się zasadowy</td><td>dąży do pH 7, nie przekracza go</td></tr>
+<tr><td>15</td><td>Woda wapienna = mleko wapienne</td><td>roztwór kontra zawiesina</td></tr>
+<tr><td>16</td><td>Fe + HCl → FeCl₃</td><td>FeCl₂</td></tr>
+<tr><td>17</td><td>Magnez gasimy CO₂</td><td>Mg pali się w CO₂</td></tr>
+<tr><td>18</td><td>CO₂ jest trujący</td><td>duszący; trujący jest CO</td></tr>
+<tr><td>19</td><td>CO₂ to związek organiczny</td><td>nieorganiczny</td></tr>
+<tr><td>20</td><td>Stosunek H₂ : O₂ w elektrolizie to masowo 1 : 8</td><td>objętościowo 2 : 1; masowo 1 : 8</td></tr>
+<tr><td>21</td><td>Wodorotlenek to zawsze mocna zasada</td><td>NaOH i KOH są mocne, Mg(OH)₂ i Cu(OH)₂ słabo rozpuszczalne</td></tr>
+<tr><td>22</td><td>Kwas siarkowy to tylko kwas</td><td>stężony H₂SO₄ też odwadnia i utlenia</td></tr>
+<tr><td>23</td><td>Ozon i tlen to dwa różne gazy</td><td>to ten sam pierwiastek w dwóch postaciach</td></tr>
+<tr><td>24</td><td>H₂O₂ to to samo co H₂O</td><td>H₂O₂ to nadtlenek wodoru, inna substancja</td></tr>
+<tr><td>25</td><td>Anoda jest zawsze dodatnia</td><td>w ogniwie galwanicznym jest ujemna</td></tr>
+</tbody></table></div>
+<p><em>Pozycje 21–25 dodane w tej wersji — do weryfikacji w zakresie egzaminu i konkursu.</em></p>
+<hr class="lk-hr"/>
+</section>
+<section id="watki">
+<div class="part-heading"><span class="part-num">13</span> Trzy wątki przewodnie przez całą chemię <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<ol>
+<li><strong>Elektron rządzi.</strong> Budowa powłok (2), wiązania (3), wartościowość i wzory (4), szereg aktywności (8), redoks i elektroliza (10). Gdy zadanie zaskakuje, zapytaj: „co robią tu elektrony?”.</li>
+<li><strong>Masa się zgadza.</strong> Prawo zachowania masy (4) prowadzi do bilansowania, stechiometrii (5), stężeń (6). Każde zadanie rachunkowe to zachowanie masy w innym przebraniu.</li>
+<li><strong>Energia steruje.</strong> Spalanie i zobojętnianie oddają ciepło (egzotermiczne). Rozpuszczanie NH₄NO₃ je pobiera (endotermiczne). Rozpuszczalność gazów maleje w cieple (6.2).</li>
+</ol>
+<hr class="lk-hr"/>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0"><h5>1. Powietrze to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">związek chemiczny</button><button type="button" class="quiz-opt" data-a="2">pierwiastek</button><button type="button" class="quiz-opt" data-a="0">mieszanina</button></div></div><div class="quiz-q" data-ok="0"><h5>2. Rozpuszczanie cukru w wodzie to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">zjawisko fizyczne</button><button type="button" class="quiz-opt" data-a="1">przemiana chemiczna</button></div></div><div class="quiz-q" data-ok="1"><h5>3. Masa 1 mola wody w gramach wynosi:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">22,4</button><button type="button" class="quiz-opt" data-a="2">36</button><button type="button" class="quiz-opt" data-a="1">18</button></div></div><div class="quiz-q" data-ok="2"><h5>4. Fenoloftaleina jest malinowa w:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">zasadzie</button><button type="button" class="quiz-opt" data-a="1">roztworze obojętnym</button><button type="button" class="quiz-opt" data-a="0">kwasie</button></div></div><div class="quiz-q" data-ok="0"><h5>5. Magnez pali się w dwutlenku węgla. Dlatego:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">nie gasimy go CO₂</button><button type="button" class="quiz-opt" data-a="1">gasimy go CO₂</button></div></div><div class="quiz-q" data-ok="0"><h5>6. Stosunek objętościowy H₂ : O₂ w elektrolizie wody to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">2 : 1</button><button type="button" class="quiz-opt" data-a="1">1 : 8</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<dl><div class="def-item"><dt>Pierwiastek</dt><dd>substancja złożona z atomów o tej samej liczbie protonów</dd></div><div class="def-item"><dt>Związek chemiczny</dt><dd>substancja złożona z atomów różnych pierwiastków połączonych w stałych proporcjach</dd></div><div class="def-item"><dt>Mieszanina</dt><dd>połączenie substancji bez reakcji chemicznej, o zmiennym składzie</dd></div><div class="def-item"><dt>Mol</dt><dd>6,022·10²³ cząstek (liczba Avogadra)</dd></div><div class="def-item"><dt>Stopień utlenienia</dt><dd>formalny ładunek atomu w związku</dd></div><div class="def-item"><dt>Elektroliza</dt><dd>rozkład substancji pod wpływem prądu elektrycznego</dd></div><div class="def-item"><dt>Alotropia</dt><dd>istnienie pierwiastka w kilku postaciach o różnych strukturach</dd></div></dl>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Dlaczego woda gasi ogień, choć zawiera tlen?</span><span class="back">bo jej właściwości nie są sumą właściwości H i O — to związek</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czym różni się izotop od jonu?</span><span class="back">izotop zmienia liczbę neutronów, jon zmienia liczbę elektronów</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jak zapisać 10% roztwór?</span><span class="back">10 g substancji na 100 g roztworu</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czym gasimy magnez?</span><span class="back">suchym piaskiem, nie wodą ani CO₂</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Ile wynosi M(H₂O)?</span><span class="back">18 g/mol</span><span class="card-tag tag-basic">podstawa</span></button></div>
+<hr class="lk-hr"/>
+</section>
+<section id="s1">
+<div class="part-heading">Lista rzeczy do weryfikacji</div>
+<ul>
+<li>Dokładny zakres LKO 2026/2027 (pakiet nieopublikowany).</li>
+<li>Wartość objętości molowej przyjęta przez organizatora (22,4 czy ok. 24 dm³/mol) i konwencje zaokrągleń.</li>
+<li>Rozpuszczalność Ca(OH)₂ (rzędu 0,1–0,2 g na 100 g wody) i rozpuszczalność KNO₃ z krzywej.</li>
+<li>Stężenie kwasu octowego w occie spożywczym.</li>
+<li>Siła wiązania CO z hemoglobiną (wielokrotnie silniejsza niż O₂).</li>
+<li>Temperatura topnienia galu (ok. 29,8 °C) i temperatura płomienia etyn–tlen.</li>
+<li>Liczba azeotropu etanol–woda (ok. 96% masowych).</li>
+<li>Barwy płomieni i zapachy estrów (orientacyjne).</li>
+<li>Pozycje 21–25 w TOP 25 — weryfikacja z programem egzaminu i konkursu.</li>
+<li>Mnemonik szeregu aktywności — propozycja, wybierz własny, jeśli ten nie pasuje.</li>
+</ul>
+</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="CHE.00.LAB.doswiadczenia.html"><small>Poprzednia</small>Doświadczenia chemiczne — przegląd</a><a class="lk-nast" href="REV05_fundamenty_v32_proba.html"><small>Następna</small>Fundamenty na start klasy 8: atom, wartościowość, wzory, równania</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
+<footer class="footer"><p><strong>CHEMIA REV03 v1.0</strong> · Pułapki chemiczne przekrojowo · 2026</p></footer>
+</main>
+<script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK: diagram-bohra — model Bohra atomu i jonu: jądro (p = Z) i powłoki K–N z kropkami-elektronami.
+   Suwak Z (1…max), przyciski ładunku (kation / anion), przycisk „do konfiguracji gazu szlachetnego”.
+   Oddanie lub przyjęcie elektronu pokazuje krótka animacja (przy prefers-reduced-motion — bez animacji).
+   Opcje: z (11), ladunek (0), max (36). Grupy 3–12 (Z = 21–30) poza zakresem LKO 2026/27 — oznaczone. */
+(function () {
+  var SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+  var ORD = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2], ['3d', 10], ['4p', 6]];
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function sup(n) { return String(n).split('').map(function (c) { return SUP[+c]; }).join(''); }
+  function znak(q) { return q === 0 ? '' : (Math.abs(q) > 1 ? sup(Math.abs(q)) : '') + (q > 0 ? '⁺' : '⁻'); }
+
+  /* liczba elektronów na powłokach K, L, M, N dla atomu o Z (z wyjątkami Cr i Cu jak w klocku „konfiguracje”) */
+  function powloki(e) {
+    var r = e, o = ORD.map(function (p) { var x = Math.min(p[1], r); r -= x; return [p[0], x]; });
+    if (e === 24) { o[5][1] = 1; o[6][1] = 5; }
+    if (e === 29) { o[5][1] = 1; o[6][1] = 10; }
+    var n = [0, 0, 0, 0];
+    o.forEach(function (s) { n[+s[0][0] - 1] += s[1]; });
+    return n;
+  }
+  /* powłoki jonu: kation traci elektrony od powłoki zewnętrznej, anion — wypełnia jak atom o większej liczbie elektronów */
+  function powlokiJonu(z, q) {
+    if (q === 0) return powloki(z);
+    if (q < 0) return powloki(z - q);
+    var n = powloki(z), d = q;
+    for (var i = 3; i >= 0 && d > 0; i--) { var x = Math.min(n[i], d); n[i] -= x; d -= x; }
+    return n;
+  }
+  function ostatnia(n) { for (var i = 3; i >= 0; i--) if (n[i] > 0) return i; return 0; }
+  /* ładunek, przy którym atom osiąga konfigurację gazu szlachetnego (grupy główne); null — brak takiego prostego przypadku */
+  function doOktetu(z) {
+    if (z < 3 && z !== 1) return null;                 /* He */
+    if (z >= 21 && z <= 30) return null;               /* grupy 3–12 */
+    if (z === 1) return 1;
+    var n = powloki(z), v = n[ostatnia(n)];
+    if (z === 18 || z === 36 || z === 10) return null; /* gazy szlachetne */
+    if (v <= 3) return v;
+    if (v >= 5) return v - 8;
+    return null;                                       /* grupa 14 — zwykle wiązania kowalencyjne */
+  }
+
+  KLOCKI.def('diagram-bohra', {
+    opis: 'Model Bohra atomu i jonu: jądro z liczbą protonów i powłoki K–N z elektronami; suwak Z i ładunek jonu.',
+    domyslne: {z: 11, ladunek: 0, max: 36},
+    html: function (host, opc) {
+      var max = Math.min(36, Number(opc.max) || 36), z0 = Math.max(1, Math.min(max, Number(opc.z) || 11));
+      var q0 = Number(opc.ladunek) || 0;
+      host.style.display = 'block';
+      host.innerHTML =
+        '<label style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 8px">' +
+        '<span>Liczba atomowa Z</span><input type="range" min="1" max="' + max + '" value="' + z0 + '" aria-label="Liczba atomowa Z" style="flex:1;min-width:140px;accent-color:var(--accent,#0d6868)">' +
+        '<b class="bhz" style="min-width:150px"></b></label>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">' +
+        '<button type="button" class="bhk" style="padding:4px 10px;border:1.5px solid var(--border-strong,#94a3b8);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">− elektron (kation)</button>' +
+        '<button type="button" class="bhn" style="padding:4px 10px;border:1.5px solid var(--border-strong,#94a3b8);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">+ elektron (anion)</button>' +
+        '<button type="button" class="bho" style="padding:4px 10px;border:1.5px solid var(--accent,#0d6868);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px;color:var(--accent,#0d6868)">Do konfiguracji gazu szlachetnego</button>' +
+        '<button type="button" class="bha" style="padding:4px 10px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">Atom</button></div>' +
+        '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">' +
+        '<svg class="bhs" viewBox="0 0 220 220" width="220" height="220" style="max-width:100%" role="img"></svg>' +
+        '<div class="bhi" style="flex:1;min-width:200px;font-size:14px;display:grid;grid-template-columns:1fr;gap:4px"></div></div>';
+      var inp = host.querySelector('input'), bz = host.querySelector('.bhz'), bs = host.querySelector('.bhs'), bi = host.querySelector('.bhi');
+      var bk = host.querySelector('.bhk'), bn = host.querySelector('.bhn'), bo = host.querySelector('.bho'), ba = host.querySelector('.bha');
+      var q = q0, R = [26, 52, 78, 102], CX = 110, CY = 110, anim = null;
+
+      /* zakres ładunków jak w szkolnej chemii: metale grup 1, 2, 13 (i przejściowe) — kationy; niemetale grup 15–17 i wodór — aniony */
+      function granice(z) {
+        var n = powloki(z), v = n[ostatnia(n)];
+        if (z === 1) return [-1, 1];
+        if (z >= 21 && z <= 30) return [0, 3];
+        if (z === 2 || z === 10 || z === 18 || z === 36) return [0, 0];
+        if (v <= 3) return [0, v];
+        if (v >= 5) return [-(8 - v), 0];
+        return [0, 0];
+      }
+      function dymek(n) { return n.map(function (x, i) { return 'KLMN'[i] + ' ' + x; }).join(', '); }
+
+      function rys(ruch) {
+        var z = +inp.value, g = granice(z);
+        q = Math.max(g[0], Math.min(g[1], q));
+        var n = powlokiJonu(z, q), w = ostatnia(n), e = z - q, nazwa = SYM[z - 1] + znak(q);
+        bz.innerHTML = SYM[z - 1] + ' (Z = ' + z + ')';
+        bk.disabled = q >= g[1]; bn.disabled = q <= g[0];
+        bk.style.opacity = bk.disabled ? .4 : 1; bn.style.opacity = bn.disabled ? .4 : 1;
+        var oq = doOktetu(z); bo.style.display = oq == null ? 'none' : ''; ba.style.display = q === 0 ? 'none' : '';
+        var s = '';
+        for (var i = 0; i < 4; i++) {
+          if (n[i] === 0 && !(ruch && ruch.powloka === i)) continue;
+          s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R[i] + '" fill="none" stroke="var(--border,#cbd5e1)" stroke-dasharray="3 3"/>' +
+               '<text x="' + (CX + R[i] * 0.3827) + '" y="' + (CY - R[i] * 0.9239) + '" text-anchor="middle" style="font:600 10px system-ui;fill:var(--text-soft,#64748b);stroke:var(--surface,#fff);stroke-width:3px;paint-order:stroke">' + 'KLMN'[i] + '</text>';
+          var k = n[i];
+          for (var j = 0; j < k; j++) {
+            var a = j / k * 6.2832 - 1.5708;
+            s += '<circle cx="' + (CX + R[i] * Math.cos(a)) + '" cy="' + (CY + R[i] * Math.sin(a)) + '" r="3.6" fill="' + (i === w ? 'var(--accent,#0d6868)' : 'var(--text-soft,#64748b)') + '"/>';
+          }
+        }
+        s += '<circle cx="' + CX + '" cy="' + CY + '" r="15" fill="var(--c-error,#dc2626)"/>' +
+             '<text x="' + CX + '" y="' + (CY + 4) + '" text-anchor="middle" style="font:700 11px system-ui;fill:#fff">' + z + 'p</text>';
+        s += '<text x="8" y="18" style="font:700 16px system-ui;fill:var(--text,#0f172a)">' + nazwa + '</text>';
+        if (ruch) s += '<circle class="bhm" cx="' + CX + '" cy="' + (CY - R[ruch.powloka]) + '" r="3.6" fill="var(--c-warn,#b45309)"/>';
+        bs.innerHTML = s;
+        bs.setAttribute('aria-label', 'Model Bohra: ' + nazwa + ', p = ' + z + ', e = ' + e + ', elektrony na powłokach: ' + dymek(n));
+        var t = '<div>Protony: <b>' + z + '</b>, elektrony: <b>' + e + '</b>, ładunek: <b>' + (q === 0 ? '0 (atom)' : (q > 0 ? '+' : '−') + Math.abs(q)) + '</b></div>' +
+                '<div>Elektrony na powłokach K, L, M, N: <b>' + n.slice(0, w + 1).join(', ') + '</b></div>' +
+                '<div>Elektrony na powłoce zewnętrznej (' + 'KLMN'[w] + '): <b>' + n[w] + '</b></div>';
+        if (q > 0) t += '<div style="color:var(--c-basic,#15803d)">Kation: ' + q + ' ' + (q === 1 ? 'elektron oddany' : 'elektrony oddane') + ' z powłoki zewnętrznej; p > e.</div>';
+        if (q < 0) t += '<div style="color:var(--c-basic,#15803d)">Anion: ' + (-q) + ' ' + (q === -1 ? 'elektron przyjęty' : 'elektrony przyjęte') + '; e > p.</div>';
+        if (q === 0 && oq != null) t += '<div style="color:var(--text-soft,#64748b)">Ten atom dąży do ' + (oq > 0 ? 'oddania ' + oq : 'przyjęcia ' + (-oq)) + ' el. — kliknij „Do konfiguracji gazu szlachetnego”.</div>';
+        if (z >= 21 && z <= 30) t += '<div style="color:var(--c-warn,#b45309)">Poza zakresem LKO 2026/27 (grupy 3–12).</div>';
+        if (g[0] === 0 && g[1] === 0) t += '<div style="color:var(--text-soft,#64748b)">' + (z === 2 || z === 10 || z === 18 || z === 36 ? 'Gaz szlachetny: powłoka zewnętrzna jest zapełniona, więc nie tworzy jonów prostych.' : 'Grupa 14: zwykle tworzy wiązania kowalencyjne, a nie jony proste.') + '</div>';
+        bi.innerHTML = t;
+        if (ruch) animuj(ruch);
+      }
+
+      function animuj(r) {
+        var m = bs.querySelector('.bhm'); if (!m) return;
+        if (typeof RM !== 'undefined' && RM) { m.parentNode.removeChild(m); return; }
+        var R0 = R[r.powloka], R1 = 104, t0 = null, czas = 700;
+        function krok(ts) {
+          if (!m.parentNode) return;
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / czas), x = r.wyj ? R0 + (R1 - R0) * p : R1 + (R0 - R1) * p;
+          m.setAttribute('cy', CY - x);
+          m.setAttribute('opacity', r.wyj ? 1 - p * .6 : .4 + p * .6);
+          if (p < 1) anim = requestAnimationFrame(krok); else if (m.parentNode) m.parentNode.removeChild(m);
+        }
+        anim = requestAnimationFrame(krok);
+      }
+
+      function zmien(dq) {
+        var z = +inp.value, g = granice(z), nq = Math.max(g[0], Math.min(g[1], q + dq));
+        if (nq === q) return;
+        var stare = powlokiJonu(z, q), nowe = powlokiJonu(z, nq), wyj = dq > 0;
+        var p = wyj ? ostatnia(stare) : ostatnia(nowe);
+        q = nq; rys({powloka: p, wyj: wyj});
+      }
+      bk.addEventListener('click', function () { zmien(1); });
+      bn.addEventListener('click', function () { zmien(-1); });
+      ba.addEventListener('click', function () { q = 0; rys(); });
+      bo.addEventListener('click', function () {
+        var z = +inp.value, oq = doOktetu(z); if (oq == null) return;
+        q = 0; rys();
+        var krokow = Math.abs(oq), dq = oq > 0 ? 1 : -1, i = 0;
+        (function nast() {
+          zmien(dq); i++;
+          if (i < krokow) setTimeout(nast, (typeof RM !== 'undefined' && RM) ? 0 : 800);
+        })();
+      });
+      inp.addEventListener('input', function () { q = 0; rys(); });
+      rys();
+    }
+  });
+})();
+
+/* KLOCEK: trojkat-przeliczen (v2, SVG) — droga przeliczeń masa → mole → cząstki (albo objętość gazu). n jest zawsze pośrodku.
+   Opcje (w lekcji): wzor="mol"  m [g] — n [mol] — N [cząstki];  N = n · Nₐ
+                     wzor="gaz"  m [g] — n [mol] — V [dm³];      V = n · Vₘ (22,4 dm³/mol, warunki normalne)
+   Kliknięcie wielkości „mam” i „szukam” podświetla drogę, wypisuje działania i przykład dla H₂O albo CO₂ (przez mole — skrótu m → N nie ma). */
+(function () {
+  var Z = {
+    mol: {R: 'N', Rj: 'cząstki', k: 'Nₐ', op: 'liczba Avogadra: 6,02 · 10²³ cząstek w 1 molu', subst: 'H₂O, M = 18 g/mol',
+      w: {m: '36 g', n: '2 mol', R: '12,04 · 10²³ cząsteczek'}, d: {mn: '36 / 18 = 2 mol', nm: '2 · 18 = 36 g', nR: '2 · 6,02 · 10²³ = 12,04 · 10²³', Rn: '12,04 · 10²³ / (6,02 · 10²³) = 2 mol'}},
+    gaz: {R: 'V', Rj: 'dm³', k: 'Vₘ', op: 'objętość molowa: 22,4 dm³ w 1 molu gazu (warunki normalne)', subst: 'CO₂, M = 44 g/mol',
+      w: {m: '88 g', n: '2 mol', R: '44,8 dm³'}, d: {mn: '88 / 44 = 2 mol', nm: '2 · 44 = 88 g', nR: '2 · 22,4 = 44,8 dm³', Rn: '44,8 / 22,4 = 2 mol'}}
+  };
+  KLOCKI.def('trojkat-przeliczen', {
+    opis: 'Droga przeliczeń: masa, liczba moli i cząstki (lub objętość gazu); wybierasz „mam” i „szukam”, a rysunek podświetla działania.',
+    domyslne: {wzor: 'mol'},
+    html: function (host, opc) {
+      var z = Z[opc.wzor] || Z.mol, mam = 'm', szu = 'R', poz = {m: 0, n: 1, R: 2}, naz = {m: 'm', n: 'n', R: z.R}, jed = {m: 'g', n: 'mol', R: z.Rj}, opi = {m: 'masa', n: 'liczba moli', R: z.R === 'N' ? 'liczba cząstek' : 'objętość gazu'};
+      host.innerHTML = '<svg viewBox="0 0 400 176" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Droga m – n – ' + z.R + '"></svg><div class="tp-r"></div><div class="tp-w" aria-live="polite" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6"></div>';
+      var g = host.querySelector('svg'), r = host.querySelector('.tp-r'), w = host.querySelector('.tp-w');
+      function rzad(et, get, set) {
+        var d = document.createElement('div'); d.innerHTML = '<span style="display:inline-block;min-width:68px;font-size:14px">' + et + '</span>'; r.appendChild(d);
+        var b = ['m', 'n', 'R'].map(function (q) { var c = KLOCKI.ui.chip(opi[q], get() === q, function () { set(q); odsw(); }); d.appendChild(c); return [c, q]; });
+        return function () { b.forEach(function (c) { KLOCKI.ui.zaznacz(c[0], get() === c[1]); }); };
+      }
+      var o1 = rzad('Mam:', function () { return mam; }, function (q) { if (q === szu) szu = mam; mam = q; }), o2 = rzad('Szukam:', function () { return szu; }, function (q) { if (q === mam) mam = szu; szu = q; });
+      function luk(x1, x2, gora, tx, on) {
+        var y = gora ? 62 : 114, my = gora ? 26 : 150, k = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)', s = gora ? 1 : -1;
+        return '<path d="M' + x1 + ' ' + y + 'Q' + (x1 + x2) / 2 + ' ' + my + ' ' + x2 + ' ' + y + '" fill="none" style="stroke:' + k + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linecap="round"/><path d="M' + (x2 - s * 9) + ' ' + (y - s * 8) + 'L' + x2 + ' ' + y + 'L' + (x2 - s * 11.5) + ' ' + (y + s * 3) + '" fill="none" style="stroke:' + k + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="' + (x1 + x2) / 2 + '" y="' + (gora ? 32 : 157) + '" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui,sans-serif" style="fill:' + (on ? 'var(--accent,#0d6868)' : 'var(--text-soft,#4a5568)') + '">' + tx + '</text>';
+      }
+      function odsw() {
+        o1(); o2(); var a = poz[mam], b = poz[szu], X = [58, 200, 342], pr = a < b;
+        var on = function (i) { return pr ? (a <= i && b > i) : false; }, on2 = function (i) { return !pr ? (b <= i && a > i) : false; };
+        g.innerHTML = luk(74, 184, true, ': M', on(0)) + luk(216, 326, true, '· ' + z.k, on(1)) + luk(184, 74, false, '· M', on2(0)) + luk(326, 216, false, ': ' + z.k, on2(1)) +
+          ['m', 'n', 'R'].map(function (q, i) { var c = q === mam || q === szu; return '<rect x="' + (X[i] - 44) + '" y="66" width="88" height="44" rx="10" style="fill:' + (c ? 'var(--accent-soft,#e6f2f2)' : 'var(--surface,#fff)') + ';stroke:' + (c ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)') + '" stroke-width="' + (c ? 2.5 : 1.5) + '"/><text x="' + X[i] + '" y="94" text-anchor="middle" font-size="18" font-weight="700" font-family="system-ui,sans-serif" style="fill:var(--text)">' + naz[q] + '<tspan font-size="12.5" font-weight="400" dx="5">' + jed[q] + '</tspan></text>'; }).join('');
+        var kr = []; if (pr) { if (a === 0) kr.push(['n = m : M', z.d.mn]); if (b === 2) kr.push([z.R + ' = n · ' + z.k, z.d.nR]); } else { if (a === 2) kr.push(['n = ' + z.R + ' : ' + z.k, z.d.Rn]); if (b === 0) kr.push(['m = n · M', z.d.nm]); }
+        w.innerHTML = kr.map(function (q, i) { return '<div><b>' + (kr.length > 1 ? (i + 1) + '. ' : '') + q[0] + '</b> &nbsp; ' + q[1] + '</div>'; }).join('') + '<div style="font-size:13.5px;color:var(--text-soft)">Przykład: ' + z.subst + '. ' + (kr.length > 1 ? 'Dwa kroki, bo droga zawsze prowadzi przez mole. ' : '') + z.k + ' — ' + z.op + '.</div>';
+      }
+      odsw();
+    }
+  });
+})();
+
+/* KLOCEK: krzywe-rozpuszczalnosci (v2, SVG) — rozpuszczalność (g substancji na 100 g wody) a temperatura.
+   Dane: tabela A z LKO-KRZYWE i tabela z R03. Między punktami tabeli krzywa jest wygładzona (monotonicznie) — odczyt „ok.”.
+   Opcje (w lekcji): tryb="odczyt"       (domyślnie) wykres + zlewka: przesuwasz punkt (T, m), zlewka pokazuje osad
+                     tryb="chlodzenie"   nasycony roztwór stygnie od T1 do T2; osad i pełny zapis obliczenia
+                     tryb="oczyszczanie" KNO₃ z domieszką NaCl: ile „mieści” woda, co wypada, co zostaje
+                     tryb="stezenie"     masa roztworu = 100 g wody + S; dlaczego 110/100 to nie stężenie
+                     subst="KNO3,NaCl"   lista kluczy z DANE (pierwsza = wybrana na starcie)
+                     T="60" m="120"      punkt startowy (tryb odczyt) · T1 T2 mw — start trybu chłodzenie · strefy="0" bez podpisów stref */
+(function () {
+  var DANE = {
+    'KNO3':     {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[20, 32], [40, 62], [60, 110], [80, 167]]},
+    'NaCl':     {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[20, 36], [40, 36.5], [60, 37], [80, 38]]},
+    'NH4Cl':    {nazwa: 'NH₄Cl', kolor: '#16a34a', pkt: [[20, 37], [40, 46], [60, 55], [80, 66]]},
+    'KNO3-R03': {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[0, 13], [20, 32], [40, 64], [60, 110], [80, 169]]},
+    'NaCl-R03': {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[0, 36], [20, 36], [40, 37], [60, 37], [80, 38]]}
+  };
+  /* styczne Fritscha–Carlsona: krzywa gładka i bez fałszywych „górek” między punktami */
+  Object.keys(DANE).forEach(function (k) {
+    var p = DANE[k].pkt, n = p.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+    DANE[k].m = m;
+  });
+  function S(k, T) {
+    var d = DANE[k], p = d.pkt, i = 0;
+    T = Math.max(p[0][0], Math.min(p[p.length - 1][0], T));
+    while (i < p.length - 2 && T > p[i + 1][0]) i++;
+    var h = p[i + 1][0] - p[i][0], t = (T - p[i][0]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * p[i][1] + (t3 - 2 * t2 + t) * h * d.m[i] + (3 * t2 - 2 * t3) * p[i + 1][1] + (t3 - t2) * h * d.m[i + 1];
+  }
+  function zTabeli(k, T) { return DANE[k].pkt.some(function (q) { return q[0] === T; }); }
+  function L(v, n) { var a = Math.pow(10, n === undefined ? 1 : n); return String(Math.round(v * a) / a).replace('.', ','); }
+  function Sr(k, T) { var v = S(k, T); return zTabeli(k, T) ? v : Math.round(v); }
+
+  var uid = 0;
+  function ramka(host, cls) { host.innerHTML = '<div class="kr ' + (cls || '') + '"></div>'; return host.firstChild; }
+  function css() {
+    if (document.getElementById('kr-css')) return;
+    var s = document.createElement('style'); s.id = 'kr-css';
+    s.textContent = '.kr{font-size:15px;color:var(--text)}.kr svg{display:block;width:100%;height:auto;overflow:visible}.kr text{font-family:system-ui,sans-serif;fill:var(--text-soft,#4a5568)}' +
+      '.kr-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);grid-template-areas:"g z" "s s";gap:4px 14px;align-items:end}.kr-2>svg:first-child{grid-area:g}.kr-2>svg+svg{grid-area:z}.kr-2>.kr-su{grid-area:s}.kr-ch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}' +
+      '.kr-w{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.55}.kr-w b{color:var(--text)}.kr-w p{margin:0 0 4px}.kr-w p:last-child{margin:0}' +
+      '.kr-st{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--surface,#fff)}.kr-su{margin-top:8px}.kr-go{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:999px;background:var(--accent,#0d6868);color:var(--bg,#fff);cursor:pointer;margin:6px 6px 0 0}' +
+      '.kr-ok{color:var(--c-basic,#2e7d4f);font-weight:700}.kr-zle{color:var(--c-error,#b83a45);font-weight:700}' +
+      '@media(max-width:560px){.kr-2{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"g g" "z s";align-items:center}.kr-2 label>span{flex:1 0 100%!important}}';
+    document.head.appendChild(s);
+  }
+
+  /* wykres: zwraca {svg, px, py, naT, naM, warstwa} */
+  function wykres(keys, Mmax, W, H) {
+    var l = 46, r = 10, t = 12, b = 40, T0 = Math.min.apply(null, keys.map(function (k) { return DANE[k].pkt[0][0]; })), T1 = 80;
+    var px = function (T) { return l + (T - T0) / (T1 - T0) * (W - l - r); }, py = function (m) { return H - b - m / Mmax * (H - t - b); }, o = '', i;
+    for (i = T0; i <= T1; i += 10) o += '<line x1="' + px(i) + '" x2="' + px(i) + '" y1="' + t + '" y2="' + (H - b) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 20 ? .6 : 1) + '"/>' + (i % 20 ? '' : '<text x="' + px(i) + '" y="' + (H - b + 16) + '" text-anchor="middle" font-size="12">' + i + '</text>');
+    for (i = 0; i <= Mmax; i += 20) o += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + py(i) + '" y2="' + py(i) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 40 ? .6 : 1) + '"/>' + (i % 40 ? '' : '<text x="' + (l - 6) + '" y="' + (py(i) + 4) + '" text-anchor="end" font-size="12">' + i + '</text>');
+    o += '<path d="M' + l + ' ' + t + 'V' + (H - b) + 'H' + (W - r) + '" fill="none" style="stroke:var(--text-soft,#4a5568)" stroke-width="1.5"/>' +
+      '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12">temperatura (°C)</text>' +
+      '<text transform="translate(9 ' + ((t + H - b) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12">g na 100 g wody</text>';
+    return {o: o, px: px, py: py, T0: T0, T1: T1, W: W, H: H, l: l, t: t, b: b, r: r, Mmax: Mmax,
+      linia: function (k) { var d = '', T; for (T = DANE[k].pkt[0][0]; T <= 80; T += 1) d += (d ? 'L' : 'M') + px(T).toFixed(1) + ' ' + py(S(k, T)).toFixed(1); return d; },
+      krzywa: function (k, on) {
+        return '<path d="' + this.linia(k) + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="' + (on ? 3 : 2) + '" stroke-linecap="round" opacity="' + (on ? 1 : .38) + '"/>' +
+          DANE[k].pkt.map(function (q) { return '<circle cx="' + px(q[0]) + '" cy="' + py(q[1]) + '" r="' + (on ? 3.5 : 2.5) + '" fill="' + DANE[k].kolor + '" opacity="' + (on ? 1 : .38) + '"/>'; }).join('');
+      }};
+  }
+
+  /* zlewka: masa rozpuszczona r, osad os (g na 100 g wody), T */
+  function zlewka(r, os, T, podpis) {
+    var o = '', hh = Math.min(62, os * .52), i, id = 'krz' + (++uid);
+    var dno = 176, a = [], los = function (n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+    o += '<defs><clipPath id="' + id + '"><path d="M14 40V168q0 10 10 10H96q10 0 10-10V40Z"/></clipPath></defs>';
+    o += '<g clip-path="url(#' + id + ')"><rect x="14" y="70" width="92" height="110" fill="#bee1f5" opacity=".75"/><ellipse cx="60" cy="70" rx="46" ry="5" fill="#d9eefa"/>';
+    var n = Math.min(46, Math.round(r / 3.6));                       // drobiny rozpuszczone: rozproszone w całej cieczy
+    for (i = 0; i < n; i++) o += '<circle cx="' + (20 + los(i + 3) * 80).toFixed(1) + '" cy="' + (78 + los(i + 91) * (92 - hh)).toFixed(1) + '" r="1.7" fill="#3b7fb0" opacity=".65"/>';
+    if (os > .4) {                                                     // kryształy: wzgórek na dnie
+      var g = Math.max(4, Math.round(os * 1.15));
+      for (i = 0; i < g; i++) { var u = los(i + 7) * 2 - 1, x = 60 + u * 40, y = dno - 3 - los(i + 55) * hh * (1 - u * u * .75), s = 5 + los(i + 200) * 4; a.push([y, '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" transform="rotate(' + Math.round(los(i + 9) * 90) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#fdfefe" stroke="#8fa3b5" stroke-width=".9"/>']); }
+      a.sort(function (p, q) { return p[0] - q[0]; }).forEach(function (q) { o += q[1]; });
+    }
+    o += '</g><path d="M8 34h6V168q0 10 10 10H96q10 0 10-10V34h6" fill="none" style="stroke:var(--text-muted,#7f8da0)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 46V160" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>';
+    var tH = 12 + (T / 90) * 62;                                       // termometr
+    o += '<rect x="86" y="14" width="8" height="96" rx="4" fill="#fff" stroke="#7f8da0" stroke-width="1.2"/><rect x="88.4" y="' + (104 - tH) + '" width="3.2" height="' + tH + '" fill="#dc2626"/><circle cx="90" cy="108" r="6.5" fill="#dc2626" stroke="#7f8da0" stroke-width="1"/>';
+    o += '<text x="78" y="24" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--text)">' + Math.round(T) + ' °C</text>';
+    o += '<text x="60" y="196" text-anchor="middle" font-size="12.5">' + podpis + '</text>';
+    return o;
+  }
+  var zlSvg = function (tytul) { return '<svg viewBox="0 0 120 202" role="img" aria-label="' + tytul + '"></svg>'; };
+
+  function suw(box, et, mn, mx, st, w, f) { var l = KLOCKI.ui.suwak(et, mn, mx, st, w, f); box.appendChild(l); return l.querySelector('input'); }
+  function chipy(box, keys, akt, f) {
+    var bs = keys.map(function (k) { var b = KLOCKI.ui.chip(DANE[k].nazwa, k === akt, function () { bs.forEach(function (c, i) { KLOCKI.ui.zaznacz(c, keys[i] === k); }); f(k); }); box.appendChild(b); return b; });
+  }
+
+  /* ------------------------------------------------ tryb: odczyt */
+  function odczyt(host, opc, keys) {
+    var R = ramka(host, 'kr-odczyt'), k = keys[0], T = Number(opc.T), m = Number(opc.m);
+    if (isNaN(T)) T = 40; if (opc.m === null || isNaN(m)) m = Math.round(S(k, T) * .6);
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 300" role="img" aria-label="Wykres krzywych rozpuszczalności z ruchomym punktem"></svg>' + zlSvg('Zlewka ze 100 g wody') + '<div class="kr-su"></div></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 300);
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    var su = R.querySelector('.kr-su'), gotowe = false;
+    var iT = suw(su, 'Temperatura', A.T0, 80, 1, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    var im = suw(su, 'Wsypano soli', 0, 180, 1, m, function (v, e) { m = v; e.textContent = v + ' g'; if (gotowe) rys(); });
+    function rys() {
+      var s = Sr(k, T), os = Math.max(0, m - s), rr = Math.min(m, s), rowno = Math.abs(m - s) < .75;
+      var stan = rowno ? ['nasycony', 'var(--c-understand,#2b5e9c)'] : m > s ? ['nasycony z osadem', 'var(--c-error,#b83a45)'] : ['nienasycony', 'var(--c-basic,#2e7d4f)'];
+      var ln = A.linia(k), dol = 'L' + A.px(80) + ' ' + A.py(0) + 'L' + A.px(A.T0) + ' ' + A.py(0) + 'Z', gora = 'L' + A.px(80) + ' ' + A.t + 'L' + A.px(A.T0) + ' ' + A.t + 'Z';
+      g.innerHTML = '<path d="' + ln + gora + '" style="fill:var(--c-error,#b83a45)" opacity="' + (m > s && !rowno ? .14 : .05) + '"/><path d="' + ln + dol + '" style="fill:var(--c-basic,#2e7d4f)" opacity="' + (m < s && !rowno ? .16 : .06) + '"/>' + A.o +
+        (Number(opc.strefy) === 0 ? '' : '<text x="' + (A.l + 10) + '" y="30" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">nad krzywą: osad na dnie</text><text x="' + (400 - A.r - 8) + '" y="' + (A.py(0) - 8) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">pod krzywą: jeszcze się zmieści</text>') +
+        keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.px(T) + ' ' + A.py(0) + 'V' + A.py(s) + 'H' + A.l + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        '<line x1="' + A.px(T) + '" x2="' + A.px(T) + '" y1="' + A.py(m) + '" y2="' + A.py(s) + '" style="stroke:' + stan[1] + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="22" fill="transparent" class="kr-h" style="cursor:grab;touch-action:none"/><circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2" pointer-events="none"/>';
+      z.innerHTML = zlewka(rr, os, T, os > .75 ? 'osad: ' + L(os) + ' g' : 'bez osadu');
+      var ok = zTabeli(k, T) ? '' : 'ok. ';
+      w.innerHTML = '<p><span class="kr-st" style="background:' + stan[1] + '">roztwór ' + stan[0] + '</span></p><p>W ' + T + ' °C w 100 g wody mieści się ' + ok + '<b>' + L(s) + ' g</b> ' + DANE[k].nazwa + '. Wsypano <b>' + L(m) + ' g</b>.</p><p>' +
+        (rowno ? 'Punkt leży na krzywej: rozpuściło się wszystko i nic więcej się nie zmieści.' : m > s ? 'Nadmiar na dnie: ' + L(m) + ' − ' + L(s) + ' = <b>' + ok + L(os) + ' g</b>.' : 'Zmieści się jeszcze: ' + L(s) + ' − ' + L(m) + ' = <b>' + ok + L(s - m) + ' g</b>.') + '</p>';
+    }
+    function zPkt(e) {
+      var b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 400, y = (e.clientY - b.top) / b.height * 300;
+      iT.value = A.T0 + (x - A.l) / (400 - A.l - A.r) * (80 - A.T0); im.value = (300 - A.b - y) / (300 - A.t - A.b) * 180;
+      iT.dispatchEvent(new Event('input')); im.dispatchEvent(new Event('input'));
+    }
+    var ciag = false;
+    g.addEventListener('pointerdown', function (e) { if (e.target.classList.contains('kr-h')) { ciag = true; e.preventDefault(); } });
+    window.addEventListener('pointermove', function (e) { if (ciag) zPkt(e); }); window.addEventListener('pointerup', function () { ciag = false; }); window.addEventListener('pointercancel', function () { ciag = false; });
+    g.addEventListener('click', function (e) { if (!e.target.classList.contains('kr-h')) zPkt(e); });
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: chłodzenie */
+  function chlodzenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T1 = Number(opc.T1) || 60, T2 = Number(opc.T2) || 20, mw = Number(opc.mw) || 100, T = T1, raf = 0;
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 270" role="img" aria-label="Punkt zjeżdża po krzywej podczas chłodzenia"></svg>' + zlSvg('Zlewka: podczas chłodzenia wypadają kryształy') + '<div class="kr-su"></div></div><button type="button" class="kr-go">Ochłodź</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 270), go = R.querySelector('.kr-go'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; reset(); });
+    var su = R.querySelector('.kr-su');
+    suw(su, 'Start: T₁', 40, 80, 20, T1, function (v, e) { T1 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Koniec: T₂', 20, 60, 20, T2, function (v, e) { T2 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Masa wody', 50, 300, 50, mw, function (v, e) { mw = v; e.textContent = v + ' g'; if (gotowe) reset(); });
+    function reset() { cancelAnimationFrame(raf); T = T1; go.textContent = 'Ochłodź'; go.disabled = T2 >= T1; go.style.opacity = go.disabled ? .45 : 1; rys(); }
+    function rys() {
+      var s1 = S(k, T1), s = S(k, T), s2 = S(k, T2), kon = T === T2 && T2 < T1;
+      g.innerHTML = A.o + keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.l + ' ' + A.py(s1) + 'H' + A.px(T1) + 'M' + A.l + ' ' + A.py(s) + 'H' + A.px(T) + '" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        (s1 - s > .5 ? '<line x1="' + (A.l + 14) + '" x2="' + (A.l + 14) + '" y1="' + A.py(s1) + '" y2="' + A.py(s) + '" style="stroke:var(--c-error,#b83a45)" stroke-width="5"/>' + (A.py(s) - A.py(s1) > 16 ? '<text x="' + (A.l + 23) + '" y="' + ((A.py(s1) + A.py(s)) / 2 + 5) + '" font-size="13.5" font-weight="700" style="fill:var(--c-error,#b83a45);paint-order:stroke;stroke:var(--surface,#fff);stroke-width:4px">wypada ' + L(s1 - s, 0) + ' g</text>' : '') : '') +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(s) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2"/>';
+      z.innerHTML = zlewka(s, s1 - s, T, s1 - s > .05 ? 'osad: ' + L((s1 - s) * mw / 100, kon ? 1 : 0) + ' g' : 'nasycony');
+      if (T2 >= T1) w.innerHTML = '<p>Ustaw T₂ niższe niż T₁.</p>';
+      else w.innerHTML = '<p>1. Odczyt: w ' + T1 + ' °C <b>' + L(s1) + ' g</b>, w ' + T2 + ' °C <b>' + L(s2) + ' g</b> (na 100 g wody).</p><p>2. Różnica: ' + L(s1) + ' − ' + L(s2) + ' = <b>' + L(s1 - s2) + ' g</b> na każde 100 g wody.</p><p>3. Skalowanie: ' + L(s1 - s2) + ' · ' + mw + ' / 100 = <b' + (kon ? ' class="kr-ok"' : '') + '>' + L((s1 - s2) * mw / 100) + ' g osadu</b>.</p>';
+    }
+    go.onclick = function () {
+      if (T === T2) { reset(); return; }
+      cancelAnimationFrame(raf); var t0 = performance.now(), cz = (typeof RM !== 'undefined' && RM) ? 1 : 3200;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); T = u >= 1 ? T2 : T1 + (T2 - T1) * u; rys(); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; reset();
+  }
+
+  /* ------------------------------------------------ tryb: oczyszczanie */
+  function oczyszczanie(host, opc) {
+    var R = ramka(host), M = {KNO3: Number(opc.mK) || 110, NaCl: Number(opc.mN) || 6}, T = 60, raf = 0;
+    R.innerHTML = '<svg viewBox="0 0 400 236" role="img" aria-label="Dwa pojemniki: ile KNO₃ i NaCl mieści 100 g wody"></svg><div class="kr-su"></div><button type="button" class="kr-go">Ochłodź do 20 °C</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), go = R.querySelector('.kr-go'), gotowe = false;
+    var iT = suw(R.querySelector('.kr-su'), 'Temperatura', 20, 60, 1, 60, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var o = '', os = {}, sk = 330 / 120;
+      ['KNO3', 'NaCl'].forEach(function (k, i) {
+        var y = 34 + i * 104, s = S(k, T), roz = Math.min(M[k], s), c = os[k] = Math.max(0, M[k] - s), d = DANE[k];
+        o += '<text x="10" y="' + (y - 12) + '" font-size="14.5" font-weight="700" style="fill:var(--text)">' + d.nazwa + '</text><text x="70" y="' + (y - 12) + '" font-size="12.5">woda mieści ' + (zTabeli(k, T) ? '' : 'ok. ') + L(s, zTabeli(k, T) ? 1 : 0) + ' g</text>' +
+          '<rect x="10" y="' + y + '" width="' + s * sk + '" height="34" rx="4" fill="#bee1f5" opacity=".45"/><rect x="10" y="' + y + '" width="' + roz * sk + '" height="34" rx="4" fill="' + d.kolor + '" opacity=".72"/>' +
+          (c > .5 ? '<rect x="' + (10 + s * sk) + '" y="' + y + '" width="' + c * sk + '" height="34" rx="4" fill="#fdfefe" stroke="#8fa3b5" stroke-width="1.5" stroke-dasharray="2 2"/>' : '') +
+          '<path d="M' + (10 + s * sk) + ' ' + (y - 6) + 'v46" style="stroke:var(--text)" stroke-width="2.5"/>' +
+          '<text x="10" y="' + (y + 52) + '" font-size="12.5">w roztworze: ' + L(roz, zTabeli(k, T) ? 1 : 0) + ' g</text>' + (c > .5 ? '<text x="' + (10 + M[k] * sk) + '" y="' + (y + 52) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">kryształy: ' + L(c, zTabeli(k, T) ? 1 : 0) + ' g</text>' : '');
+      });
+      g.innerHTML = o + '<text x="10" y="230" font-size="12">pionowa kreska = granica: tyle mieści 100 g wody</text>';
+      w.innerHTML = os.KNO3 < .5 ? '<p>W 60 °C wszystko jest rozpuszczone: ' + L(M.KNO3) + ' g KNO₃ i ' + L(M.NaCl) + ' g NaCl w 100 g wody.</p>' : '<p>Granica KNO₃ przesunęła się w lewo, więc nadmiar <b>wypada jako kryształy</b>. Granica NaCl prawie stoi, a ' + L(M.NaCl) + ' g to dużo mniej, niż woda mieści, więc <b>sól kuchenna zostaje w wodzie</b>.</p>' + (T === 20 ? '<p class="kr-ok">Na sączku: ' + L(os.KNO3) + ' g KNO₃ bez NaCl.</p>' : '');
+    }
+    go.onclick = function () {
+      cancelAnimationFrame(raf); if (T <= 20) { iT.value = 60; iT.dispatchEvent(new Event('input')); go.textContent = 'Ochłodź do 20 °C'; return; }
+      var t0 = performance.now(), Tp = T, cz = (typeof RM !== 'undefined' && RM) ? 1 : 3000;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); iT.value = Tp + (20 - Tp) * u; iT.dispatchEvent(new Event('input')); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: stężenie */
+  function stezenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T = Number(opc.T) || 60;
+    R.innerHTML = '<div class="kr-ch"></div><svg viewBox="0 0 400 128" role="img" aria-label="Pasek: 100 g wody i rozpuszczona sól razem tworzą masę roztworu"></svg><div class="kr-su"></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    suw(R.querySelector('.kr-su'), 'Temperatura', 20, 80, 20, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var s = S(k, T), sk = 380 / 267, a = 10 + 100 * sk, e = a + s * sk, zl = s / 100 * 100, ok = s / (100 + s) * 100;
+      g.innerHTML = '<rect x="10" y="26" width="' + 100 * sk + '" height="40" fill="#bee1f5"/><rect x="' + a + '" y="26" width="' + s * sk + '" height="40" fill="' + DANE[k].kolor + '" opacity=".78"/><rect x="10" y="26" width="' + (e - 10) + '" height="40" rx="3" fill="none" style="stroke:var(--text-soft)" stroke-width="1.5"/>' +
+        '<text x="' + (10 + 50 * sk) + '" y="51" text-anchor="middle" font-size="14" font-weight="700" style="fill:#0f172a">woda 100 g</text><text x="' + ((a + e) / 2) + '" y="18" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--text)">' + DANE[k].nazwa + ' ' + L(s) + ' g</text>' +
+        '<path d="M10 76v8H' + e + 'v-8" fill="none" style="stroke:var(--c-basic,#2e7d4f)" stroke-width="2.5"/><text x="10" y="106" font-size="14" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">cały roztwór: 100 + ' + L(s) + ' = ' + L(100 + s) + ' g</text>';
+      w.innerHTML = '<p><span class="kr-ok">✓ ' + L(s) + ' / ' + L(100 + s) + ' · 100% ≈ ' + L(ok) + '%</span> — sól dzielisz przez cały roztwór.</p><p><span class="kr-zle">✗ ' + L(s) + ' / 100 · 100% = ' + L(zl) + '%</span> — to dzielenie przez samą wodę' + (zl > 100 ? '; wynik ponad 100% od razu zdradza błąd.' : '; wynik wygląda rozsądnie, więc łatwo go przeoczyć.') + '</p>';
+    }
+    gotowe = true; rys();
+  }
+
+  KLOCKI.def('krzywe-rozpuszczalnosci', {
+    opis: 'Krzywe rozpuszczalności z ruchomym punktem i zlewką; tryby: odczyt, chłodzenie (masa osadu), oczyszczanie KNO₃ z NaCl, stężenie roztworu nasyconego.',
+    domyslne: {tryb: 'odczyt', subst: 'KNO3,NaCl,NH4Cl', T: 60, m: null, strefy: 1},
+    html: function (host, opc) {
+      css();
+      var keys = String(opc.subst || 'KNO3').split(',').map(function (k) { return k.trim(); }).filter(function (k) { return DANE[k]; });
+      if (!keys.length) keys = ['KNO3'];
+      ({chlodzenie: chlodzenie, oczyszczanie: oczyszczanie, stezenie: stezenie}[opc.tryb] || odczyt)(host, opc, keys);
+    }
+  });
+  KLOCKI.rozpKrzywe = {S: S, DANE: DANE};   // do testów
+})();
+
+/* KLOCEK: skala-ph — suwak pH 0–14: barwy trzech wskaźników i papierka uniwersalnego, przykłady substancji, odczyn, stężenie H⁺.
+   Opcje: ph (2). Barwy wskaźników orientacyjne; przykłady to wartości przybliżone. */
+(function () {
+  var U = ['#c81e1e', '#dc3a1a', '#e8581a', '#f07d1a', '#f3a31c', '#efc62a', '#c9cf35', '#5fae3f', '#2f9e6a', '#1f8f94', '#2477b8', '#2f5bb3', '#3f45a6', '#523a9c', '#5b2f8f'];
+  var P = [[0, 'kwas akumulatorowy'], [2, 'sok z cytryny'], [3, 'ocet'], [5.6, 'woda deszczowa'], [7, 'czysta woda (25 °C)'], [7.4, 'krew'], [9.5, 'roztwór mydła'], [11, 'woda amoniakalna'], [12.5, 'wybielacz'], [14, 'NaOH 1 mol/dm³']];
+  function mix(a, b, k) { var h = function (c, i) { return parseInt(c.substr(1 + 2 * i, 2), 16); }, r = [0, 1, 2].map(function (i) { return Math.round(h(a, i) + (h(b, i) - h(a, i)) * k); }); return 'rgb(' + r + ')'; }
+  function uni(p) { var i = Math.min(13, Math.floor(p)); return mix(U[i], U[i + 1], p - i); }
+  function prog(p, a, b, x, y) { return p <= a ? x : p >= b ? y : mix(x, y, (p - a) / (b - a)); }
+  var WSK = [
+    ['lakmus', function (p) { return p < 6.5 ? prog(p, 4.5, 6.5, '#cf2f2f', '#8a5aa8') : prog(p, 6.5, 8.3, '#8a5aa8', '#2f56b8'); }, function (p) { return p < 5 ? 'czerwony' : p > 8 ? 'niebieski' : 'fioletowy'; }],
+    ['fenoloftaleina', function (p) { return prog(p, 8.2, 10, '#eef2f4', '#c2187a'); }, function (p) { return p < 8.2 ? 'bezbarwna' : p < 9 ? 'jasnoróżowa' : 'malinowa'; }],
+    ['oranż metylowy', function (p) { return prog(p, 3.1, 4.4, '#d63324', '#efc02a'); }, function (p) { return p < 3.1 ? 'czerwony' : p > 4.4 ? 'żółty' : 'pomarańczowy'; }],
+    ['papierek uniwersalny', uni, function () { return 'odczytaj ze skali'; }]];
+  KLOCKI.def('skala-ph', {
+    opis: 'Skala pH od 0 do 14 z suwakiem: barwy wskaźników, przykłady substancji i odczyn roztworu.',
+    domyslne: {ph: 2},
+    html: function (host, opc) {
+      var g = 'linear-gradient(90deg,' + U.map(function (c, i) { return c + ' ' + (i / 14 * 100).toFixed(1) + '%'; }).join(',') + ')';
+      host.innerHTML = '<div style="font-size:15px"><div class="sp-o" aria-live="polite" style="min-height:52px"></div>' +
+        '<input type="range" min="0" max="14" step="0.1" aria-label="pH" style="width:100%;margin:6px 0;accent-color:var(--accent,#0d6868);min-height:32px">' +
+        '<div style="height:18px;border-radius:5px;background:' + g + '"></div><div style="display:flex;justify-content:space-between;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text-soft,#64748b)"><span>0 kwasowy</span><span>7 obojętny</span><span>zasadowy 14</span></div>' +
+        '<div class="sp-w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0"></div><div class="sp-p" style="display:flex;flex-wrap:wrap;gap:4px"></div></div>';
+      var q = function (s) { return host.querySelector(s); }, inp = q('input'), przyc = [];
+      WSK.forEach(function (w) { var d = document.createElement('div'); d.style.cssText = 'border:1px solid var(--border,#cbd5e1);border-radius:9px;overflow:hidden;font-size:13px'; d.innerHTML = '<div style="height:30px;border-bottom:1px solid var(--border,#cbd5e1)"></div><div style="padding:6px 9px"><b>' + w[0] + '</b><br><span></span></div>'; w.el = d; q('.sp-w').appendChild(d); });
+      function rys() {
+        var p = +inp.value, od = p < 6.95 ? 'kwasowy' : p > 7.05 ? 'zasadowy' : 'obojętny', r = Math.round((7 - p) * 10) / 10, txt = p.toFixed(1).replace('.', ',');
+        var por = od === 'obojętny' ? 'Jonów H⁺ i OH⁻ jest tyle samo.' : 'Jonów H⁺ jest ' + (Math.abs(r) % 1 ? 'około ' : '') + Math.round(Math.pow(10, Math.abs(r))).toLocaleString('pl-PL') + ' razy ' + (r > 0 ? 'więcej' : 'mniej') + ' niż przy pH 7.';
+        q('.sp-o').innerHTML = '<b style="font-size:19px">pH ' + txt + ': odczyn ' + od + '</b><br>' + por;
+        WSK.forEach(function (w) { w.el.firstChild.style.background = w[1](p); w.el.querySelector('span').textContent = w[2](p); });
+        przyc.forEach(function (b, i) { KLOCKI.ui.zaznacz(b, Math.abs(P[i][0] - p) < 0.05); });
+      }
+      P.forEach(function (x) { var b = KLOCKI.ui.btn(x[1] + ' ~' + String(x[0]).replace('.', ','), function () { inp.value = x[0]; rys(); }); przyc.push(b); q('.sp-p').appendChild(b); });
+      inp.value = opc.ph; inp.addEventListener('input', rys); rys();
+    }
+  });
+})();
+
+/* KLOCEK: elektroliza-wody — woda z H₂SO₄, dwie elektrody i dwie probówki: gazy zbierają się w stosunku objętości 2 : 1; start kliknięciem.
+   Licznik: objętość i masa obu gazów (warunki normalne 22,4 dm³/mol). */
+(function () {
+  KLOCKI.def('elektroliza-wody', {
+    opis: 'Elektroliza wody: na katodzie wodór, na anodzie tlen, objętości 2 : 1, masy 1 : 8.',
+    domyslne: {},
+    html: function (host) {
+      var gl = function (x, k) { return '<path d="M' + (x - 16) + ',190 V50 a16,16 0 0 1 32,0 V190" fill="none" stroke="#7f95a5" stroke-width="2.5"/><rect class="g' + k + '" x="' + (x - 14.5) + '" width="29" y="36" height="0" fill="var(--surface,#fff)" stroke="none"/><path class="m' + k + '" d="" stroke="#3f8fc4" stroke-width="1.6" fill="none"/><rect x="' + (x - 4) + '" y="150" width="8" height="72" rx="1.5" fill="#6b7680"/><path d="M' + x + ',222 V262" stroke="#4a5560" stroke-width="2.5"/>'; };
+      host.innerHTML = '<svg viewBox="0 0 360 300" role="img" aria-label="Elektroliza wody" style="display:block;width:100%;max-width:460px;margin:0 auto;font:600 13px Inter,system-ui,sans-serif">' +
+        '<path d="M70,110 V222 Q70,234 82,234 H278 Q290,234 290,222 V110" fill="none" stroke="#7f95a5" stroke-width="3"/><path d="M72,124 H288 V222 Q288,232 278,232 H82 Q72,232 72,222Z" fill="#bfe0f2" fill-opacity=".7"/>' +
+        '<g class="wn"><rect x="117.500" y="36" width="29" height="154" fill="#bfe0f2" fill-opacity=".7"/><rect x="213.500" y="36" width="29" height="154" fill="#bfe0f2" fill-opacity=".7"/></g>' + gl(132, 'h') + gl(228, 'o') + '<g class="b"></g>' +
+        '<path d="M132,262 H162 M198,262 H228" stroke="#4a5560" stroke-width="2.5"/><rect x="162" y="250" width="36" height="24" rx="4" fill="#e9edf1" stroke="#4a5560" stroke-width="1.5"/><text x="171" y="267" text-anchor="middle" fill="#24303a">−</text><text x="189" y="267" text-anchor="middle" fill="#24303a">+</text>' +
+        '<g fill="currentColor"><text x="108" y="60" text-anchor="end">H₂</text><text x="252" y="60">O₂</text><text x="116" y="286" text-anchor="middle">katoda (−)</text><text x="244" y="286" text-anchor="middle">anoda (+)</text></g></svg>' +
+        '<div class="ew-t" aria-live="polite" style="text-align:center;font-size:15px;min-height:48px;font-variant-numeric:tabular-nums"></div><div class="ew-b" style="text-align:center"></div>';
+      var q = function (s) { return host.querySelector(s); }, v = 0, gra = false, NS = 'http://www.w3.org/2000/svg', B = [], MAX = 120;
+      for (var i = 0; i < 18; i++) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', i % 3 ? 2 : 2.8); c.setAttribute('fill', '#fff'); c.setAttribute('stroke', '#3f8fc4'); q('.b').appendChild(c); B.push({c: c, l: i < 12, f: (i * 0.37) % 1, d: (i * 7) % 13 - 6}); }
+      function poziom(k, x, h) { q('.g' + k).setAttribute('height', h); q('.g' + k).setAttribute('visibility', h > 1 ? 'visible' : 'hidden'); q('.m' + k).setAttribute('d', h > 1 ? 'M' + (x - 14) + ',' + (36 + h) + ' H' + (x + 14) : ''); }
+      function rys(t) {
+        poziom('h', 132, v * 1.0); poziom('o', 228, v * 0.5);
+        B.forEach(function (b) { var dno = 200, gora = 40 + v * (b.l ? 1 : .5), u = (b.f + t * .55) % 1; b.c.setAttribute('cx', (b.l ? 132 : 228) + b.d); b.c.setAttribute('cy', dno - (dno - gora) * u); b.c.setAttribute('visibility', gra ? 'visible' : 'hidden'); });
+        var n = v / MAX, P = function (x, d) { return x.toFixed(d).replace('.', ','); };
+        q('.ew-t').innerHTML = v ? '<b>objętość</b> H₂ ' + P(44.8 * n, 1) + ' dm³ : O₂ ' + P(22.4 * n, 1) + ' dm³ = <b>2 : 1</b><br><b>masa</b> H₂ ' + P(4 * n, 1) + ' g : O₂ ' + P(32 * n, 1) + ' g = <b>1 : 8</b>' : '2 H₂O → 2 H₂ + O₂<br>Przewidź: po której stronie będzie więcej gazu?';
+      }
+      var b = KLOCKI.ui.btn('▶ włącz prąd', function () { if (v >= MAX) v = 0; gra = !gra; lab(); rys(0); });
+      function lab() { b.textContent = gra ? '⏸ wyłącz prąd' : v >= MAX ? '↺ jeszcze raz' : '▶ włącz prąd'; }
+      q('.ew-b').appendChild(b);
+      KLOCKI.ui.anim(host, function (dt, t) { if (!gra) return; v = Math.min(MAX, v + dt * 14); if (v >= MAX) { gra = false; lab(); } rys(t); });
+      rys(0);
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
+/* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
+   postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
+(function(){
+var html=document.documentElement;
+function ciemny(){var t=html.getAttribute('data-theme');return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.removeAttribute('data-ciemny')}
+try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
+oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
+
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
+function start(){
+var root=document;
+root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
+ b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
+  d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
+var pb=root.querySelector('.poz-bar');
+if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
+ var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
+ var tocL=root.querySelectorAll('.toc-link');
+ var ust=function(m){document.body.setAttribute('data-poz',m);
+  pb.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.poz===m?'true':'false')});
+  var inf=root.querySelector('#pozInfo');if(inf)inf.textContent=INF[m]||'';
+  root.querySelectorAll('section.poz-e8').forEach(function(s){s.classList.toggle('poz-nomust',!s.querySelector('.poz-must'))});
+  tocL.forEach(function(a){var t=root.getElementById?root.getElementById(a.getAttribute('href').slice(1)):null;a.style.display=(t&&getComputedStyle(t).display==='none')?'none':''});
+  try{localStorage.setItem('lekcja-poz',m)}catch(e){}};
+ pb.querySelectorAll('button').forEach(function(x){x.onclick=function(){ust(x.dataset.poz)}});
+ var m0='e8';try{m0=localStorage.getItem('lekcja-poz')||'e8'}catch(e){}if(!INF[m0])m0='e8';ust(m0)}
+var b=root.querySelector('#advToggle');
+if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().length;
+ if(!k)b.style.display='none';
+ b.textContent='Pokaż treści akademickie ('+k+')';
+ b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
+// spis zwinięty na telefonie
+var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
+// przełącznik jasny/ciemny
+var tb=root.querySelector('#lkMotyw');
+if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
+// postęp czytania + aktywna sekcja w spisie
+var bar=root.querySelector('.lk-prog'),links={},secs=[];
+root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
+var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+ if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
+ var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
+ for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+// fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
+root.querySelectorAll('.flashcard-grid').forEach(function(g){
+ var cards=[].slice.call(g.querySelectorAll('.flashcard')),N=+(g.getAttribute('data-fz-pierwsze')||6);
+ if(!(N>0)||cards.length<=N)return;
+ var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
+ b.type='button';b.className='fz-more';
+ function lab(on){ukryte.forEach(function(c){c.hidden=!on});
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+ lab(false);
+ b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
+ g.insertAdjacentElement('afterend',b);
+});
+// testy: pokazuje pierwsze N pytań (domyślnie 5, atrybut data-q-pierwsze), reszta po wyraźnym przycisku
+root.querySelectorAll('.che-quiz').forEach(function(w){
+ var qs=[].slice.call(w.querySelectorAll('.quiz-q')),N=+(w.getAttribute('data-q-pierwsze')||5);
+ if(!(N>0)||qs.length<=N)return;
+ var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
+ b.type='button';b.className='fz-more q-more';
+ function lab(on){ukryte.forEach(function(q){q.hidden=!on});
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+ lab(false);
+ b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
+ var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);
+});
+// grafiki przedmiotu
+if(window.BIO&&BIO.mountAll)BIO.mountAll(root);
+if(window.LEKCJA_VIZ&&LEKCJA_VIZ.mountAll)LEKCJA_VIZ.mountAll(root);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+</script>
+</body>
+</html>

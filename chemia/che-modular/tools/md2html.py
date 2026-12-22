@@ -11,6 +11,7 @@ MD = os.path.join(ROOT, 'lessons-md', 'gotowe')
 # zasada stała: każda wizualizacja ma linię @opis (narzedzia/opis_wizualizacji.py)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'narzedzia'))
 import opis_wizualizacji as OPIS
+import wzory as WZORY  # LaTeX → HTML (ułamki, indeksy, strzałki)
 KLOCKI_DIR = os.path.join(ROOT, 'engine', 'src', 'klocki')
 
 def klocek_line(st):
@@ -63,11 +64,12 @@ def inline(s):
         store.append(x); return '\x00%d\x00' % (len(store) - 1)
     s = s.replace('\\*', keep('*')).replace('\\`', keep('`')).replace('\\[', keep('['))
     s = re.sub(r'`([^`]+)`', lambda m: keep('<code>' + esc_text(m.group(1)) + '</code>'), s)
+    s = WZORY.zamien(s, keep)
     s = re.sub(r'<[A-Za-z/!][^<>]*>', lambda m: keep(m.group(0)), s)
     s = esc_text(s)
     s = re.sub(r'\[\[(\w+):([^\]]+)\]\]', lambda m: keep('<span class="level-badge level-%s">' % m.group(1)) + m.group(2) + keep('</span>'), s)
     s = re.sub(r'\[([^\[\]\x00]+)\]\(([^()\s]+)\)', lambda m: keep('<a href="%s">' % m.group(2)) + m.group(1) + keep('</a>'), s)
-    s = re.sub(r'\*\*(.+?)\*\*', lambda m: keep('<strong>') + m.group(1) + keep('</strong>'), s)
+    s = re.sub(r'\*\*(.+?)\*\*', lambda m: keep('<strong>') + m.group(1) + keep('</strong>'), s, flags=re.S)
     s = re.sub(r'(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])', lambda m: keep('<em>') + m.group(1) + keep('</em>'), s)
     for _ in range(4):
         s = re.sub('\x00(\\d+)\x00', lambda m: store[int(m.group(1))], s)
@@ -99,8 +101,9 @@ def attr_html(d):
     return (' ' + ' '.join(out)) if out else ''
 
 def split_trailing_attrs(s):
-    m = re.search(r'\s\{([#.][^{}]*)\}\s*$', s)
-    if m: return s[:m.start()], parse_attrs(m.group(1))
+    # „Tytuł {#id} [[e8:E8]]” i „Tytuł [[e8:E8]] {#id}” znaczą to samo — plakietki zostają w tytule
+    m = re.search(r'\s\{([#.][^{}]*)\}((?:\s*\[\[[^\]]*\]\])*)\s*$', s)
+    if m: return s[:m.start()] + (' ' + m.group(2).strip() if m.group(2) else ''), parse_attrs(m.group(1))
     return s, {}
 
 def tag_spec(spec):
@@ -195,6 +198,8 @@ def parse_blocks(lines, ctx):
         # wzór
         if st.startswith('$$ '):
             t, at = split_trailing_attrs(st[3:]); at.setdefault('class', []).insert(0, 'formula-lg')
+            t = re.sub(r'\s*\$\$\s*$', '', t)   # „$$ wzór $$” = to samo co „$$ wzór”
+            if re.search(r'\\[A-Za-z]|[\^_][{\dA-Za-z]', t) and '$' not in t: t = '$$' + t + '$$'
             out.append('<div%s>%s</div>' % (attr_html(at), inline(t))); i += 1; continue
         # akapit / lista / tabela / surowy HTML — do pustej linii
         j = i
@@ -209,10 +214,15 @@ def parse_blocks(lines, ctx):
 def first_tag(s):
     m = re.match(r'<([a-zA-Z][\w-]*)', s.strip()); return m.group(1).lower() if m else None
 
+def grube(h):
+    """**pogrubienie** wpisane w surowy HTML też działa (poza skryptem, stylem i kodem)"""
+    if '**' not in h or re.search(r'<(script|style|pre|code|svg)\b', h): return h
+    return re.sub(r'\*\*(?=\S)([^*<>\n]+?)(?<=\S)\*\*', r'<strong>\1</strong>', h)
+
 def leaf(blk, ctx):
     s0 = blk[0].strip()
-    if s0.startswith('<') and first_tag(s0): return '\n'.join(blk)
-    if s0.startswith('<!--'): return '\n'.join(blk)
+    if s0.startswith('<') and first_tag(s0): return grube('\n'.join(blk))
+    if s0.startswith('<!--'): return grube('\n'.join(blk))
     if re.match(r'[-*] ', s0) or re.match(r'\d+\. ', s0):
         ordered = bool(re.match(r'\d+\. ', s0)); items = []
         for x in blk:
@@ -220,7 +230,7 @@ def leaf(blk, ctx):
             if m and not x.startswith('  '): items.append(m.group(1))
             else: items[-1] += '\n' + x.strip()
         tag = 'ol' if ordered else 'ul'
-        st = re.match(r'(\d+)\. ', s0); st = ' start="%s"' % st.group(1) if ordered and st.group(1) != '1' else ''
+        st = re.match(r'(\d+)\. ', s0); st = ' start="%s" style="--od:%s"' % (st.group(1), st.group(1)) if ordered and st.group(1) != '1' else ''
         return '<%s%s>\n%s\n</%s>' % (tag, st, '\n'.join('<li>%s</li>' % inline(t) for t in items), tag)
     if s0.startswith('|'):
         return table(blk)
@@ -287,7 +297,7 @@ def container(head, body, ctx):
     name, args, at, titles = parse_head(head)
     inner = lambda: parse_blocks(body, ctx)
     t0 = titles[0] if titles else ''
-    if name == 'html': return '\n'.join(body)
+    if name == 'html': return grube('\n'.join(body))
     if name == 'skrypt': return '<script>\n%s\n</script>' % '\n'.join(body)
     if name == 'styl': return ''  # zbierane osobno
     if name == 'karta':

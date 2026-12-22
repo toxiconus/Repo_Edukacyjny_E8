@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.01.F14.geometria_czasteczek_vsepr">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -866,17 +923,6 @@ poziomy: "LO-P; LO-R"
 granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <pre class="lk-pre" data-jezyk="tekst"><code>&#10;## 1. Cel i zakres&#10;&#10;VSEPR: domeny elektronowe, geometria elektronowa i cząsteczkowa, wpływ par wolnych oraz przybliżone kąty. W E8 można zostawić jako intuicję, LO wymaga pełnej procedury.&#10;&#10;---&#10;&#10;&#10;---&#10;&#10;# MATERIAŁ Z ARCHIWUM — do redakcji (akapity, których nie ma w treści głównej)&#10;&#10;## z: MASTER v15.0&#10;&#10;# CHE.01F.14-GEOMETRIA — GEOMETRIA CZĄSTECZEK: VSEPR, DOMENY I KĄTY&#10;&#10;## KARTA STARTOWA E8 — 10 rzeczy, które muszę umieć&#10;&#10;**Dominująca umiejętność:** VSEPR, geometria i kąty.&#10;**Poziomy:** E8 — rdzeń · ROZUMIENIE — wyjaśniam mechanizm · AMBITNE — łączę i uzasadniam · AKADEMICKI — znam granice modelu.&#10;&#10;1. domena elektronowa to obszar odpychania.&#10;2. wiązanie wielokrotne liczy się jako jedna domena.&#10;3. wolna para jest domeną.&#10;4. geometria elektronowa ≠ geometria cząsteczki.&#10;5. CO₂ jest liniowe.&#10;6. H₂O jest kątowe.&#10;7. NH₃ jest piramidalne.&#10;8. CH₄ ma geometrię tetraedryczną.&#10;9. wolne pary zmieniają kąty.&#10;10. VSEPR przewiduje kształt na podstawie odpychania domen.&#10;&#10;### Diagnoza wejściowa&#10;&#10;Bez zaglądania do wykładu odpowiedz: **co już potrafię w obszarze „VSEPR, geometria i kąty” i gdzie pojawia się pierwsza niepewność?** Wynik diagnozy ma wskazać fragment do powtórki, a nie być oceną końcową.&#10;&#10;## WARSTWOWANIE LEKCJI&#10;&#10;PUŁAPKI:&#10;- H₂O kątowa (nie liniowa)&#10;- CO₂ liniowa (nie kątowa)&#10;- NH₃ piramidalna (nie płaska)&#10;- wiązanie podwójne = 1 domena&#10;- hybrydyzacja ≠ geometria</code></pre>
 <hr class="lk-hr"/>
-<h3>23. STATUS LEKCJI</h3>
-<ul>
-<li><strong>Wersja 1.1</strong> (2026-09-27).</li>
-<li><strong>Nowa numeracja:</strong> .</li>
-<li><strong>Następna lekcja:</strong> Równania reakcji.</li>
-</ul>
-<hr class="lk-hr"/>
-<p><strong>Koniec MASTER v1.1</strong></p>
-<hr class="lk-hr"/>
-<!-- ŹRÓDŁO: kanon CHE.core.md, WARSTWA MASTER v5.0 dla (w. 10473–10604) -->
-<hr class="lk-hr"/>
 <h3>WARSTWA ULEPSZENIA — VSEPR OD DOMEN DO KĄTA</h3>
 <h4>Procedura</h4>
 <p><strong>Lewis → liczba domen elektronowych → geometria domen → rozmieszczenie atomów → kształt cząsteczki → kąty przybliżone.</strong></p>
@@ -904,16 +950,6 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 - wiązanie podwójne = 1 domena
 - hybrydyzacja ≠ geometria</p>
 <pre class="lk-pre" data-jezyk="tekst"><code>&#10;---&#10;&#10;## 23. STATUS LEKCJI&#10;&#10;- **Wersja 1.1** (2026-09-27).&#10;- **Nowa numeracja:** .&#10;- **Następna lekcja:** Równania reakcji.&#10;&#10;---&#10;&#10;**Koniec MASTER v1.1**&#10;&#10;---&#10;&#10;&lt;!-- ŹRÓDŁO: kanon CHE.core.md, WARSTWA MASTER v5.0 dla (w. 10473–10604) --&gt;&#10;&#10;&#10;---&#10;&#10;&#10;&#10;## WARSTWA ULEPSZENIA — VSEPR OD DOMEN DO KĄTA&#10;&#10;### Procedura&#10;**Lewis → liczba domen elektronowych → geometria domen → rozmieszczenie atomów → kształt cząsteczki → kąty przybliżone.**&#10;&#10;### Domeny&#10;Pojedyncze, podwójne i potrójne wiązanie liczą się jako jedna domena elektronowa. Wolna para również jest jedną domeną, ale odpychanie nie jest identyczne dla wszystkich typów domen. Dlatego rzeczywiste kąty mogą odbiegać od idealnych wartości.&#10;&#10;### Przykłady&#10;CO₂: 2 domeny → liniowa geometria i kąt około 180°. H₂O: 4 domeny elektronowe, 2 wiązania + 2 wolne pary → geometria elektronowa tetraedryczna, kształt kątowy i kąt około 104,5°.&#10;&#10;### Ważne rozróżnienie&#10;„Geometria domen elektronowych” i „kształt cząsteczki” nie są zawsze tym samym.&#10;&#10;&#10;&#10;## z: stary kanon F00–F09 (v4.1/v5.0)&#10;&#10;# F08 — GEOMETRIA CZĄSTECZEK (VSEPR) (Fundamenty)&#10;&#10;## DOMKNIĘCIE WYKŁADU MASTER 5.0 — Od par elektronowych do kształtu&#10;&#10;### WARSTWA INTEGRACYJNA MASTER 3.0 — F08&#10;&#10;**Wersja:** 1.2 · 2026-09-28&#10;**Poziom:** E7/E8 — intuicyjny most → LO podstawowe → LO rozszerzone → pomost akademicki&#10;**Poprzednia:** F07 · **Następna:** F09 Równania reakcji&#10;**Plik źródłowy:** CHE.all.v01.00.md (blok L013, fragment F08)&#10;&#10;## JAK PRACOWAĆ Z TĄ LEKCJĄ&#10;&#10;**Rozwiń:** F08 — liczba domen, geometria elektronowa i geometria cząsteczki.&#10;**Zajrzyj wyżej:** LO rozszerzone — hybrydyzacja, moment dipolowy i ograniczenia modelu VSEPR.&#10;&#10;## 0. WYKŁAD KANONICZNY — RDZEŃ: OD STRUKTURY DO KSZTAŁTU CZĄSTECZKI&#10;&#10;**Rozwiń:** dalsze sekcje F08. **Zajrzyj wyżej:** hybrydyzacja, rezonans i bardziej zaawansowane modele wiązania należą do wyższych warstw.&#10;&#10;## WARSTWOWANIE LEKCJI&#10;&#10;- **E7/E8 — RDZEŃ:** trzeba umieć zastosować.&#10;- **LO PODSTAWOWE:** trzeba szerzej rozumieć zależności.&#10;- **LO ROZSZERZONE:** trzeba znać mechanizm i wyjątki.&#10;- **POMOST AKADEMICKI:** można wejść w pełniejszy model.</code></pre>
-<hr class="lk-hr"/>
-<h3>POZIOMY (STAŁE)</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><strong>E7/E8 — RDZEŃ</strong></td><td>pojęcia i procedury konieczne na tym etapie</td></tr>
-<tr><td><strong>LO PODSTAWOWE</strong></td><td>pełniejsze zastosowania i zależności</td></tr>
-<tr><td><strong>LO ROZSZERZONE</strong></td><td>mechanizmy, wyjątki i formalizm</td></tr>
-<tr><td><strong>POMOST AKADEMICKI</strong></td><td>głębszy model i ograniczenia uproszczeń</td></tr>
-</tbody></table></div>
 <hr class="lk-hr"/>
 <h3>CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</h3>
 <p>Z F07:
@@ -1138,7 +1174,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Jak wolne pary wpływają na kąt?</li>
 </ol>
 <p><strong>B. Trening</strong></p>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Wyjaśnij, dlaczego H₂O jest kątowa, a CO₂ liniowa.</li>
 <li>Dlaczego NH₃ ma kąt mniejszy niż 109,5°?</li>
 <li>Zapisz typ VSEPR dla: SO₂, NH₃, CH₄, BF₃.</li>
@@ -1146,7 +1182,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Dlaczego w CO₂ węgiel nie ma wolnych par?</li>
 </ol>
 <p><strong>C. Ambitne</strong></p>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>Określ kształt: PCl₅, SF₆, XeF₄.</li>
 <li>Określ hybrydyzację dla: H₂O, NH₃, CH₄.</li>
 <li>Dlaczego CO₂ jest niepolarna, a H₂O polarna?</li>
@@ -1154,7 +1190,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Co to moment dipolowy?</li>
 </ol>
 <p><strong>D. Zaawansowane</strong></p>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Co to domena elektronowa? Czym się różni od elektronu?</li>
 <li>Dlaczego wiązanie podwójne liczy się jako 1 domena?</li>
 <li>Porównaj geometrie 5- i 6-domenowe.</li>
@@ -1188,7 +1224,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Zmniejszają kąty (wolna–wolna > wolna–wiążąca > wiążąca–wiążąca).</li>
 </ol>
 <h4>Ćwiczenia B</h4>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>H₂O: 4 domeny, 2 wolne pary → kątowa. CO₂: 2 domeny, brak wolnych par → liniowa.</li>
 <li>NH₃ ma 1 wolną parę — ściska trzy wiązania, więc kąt &lt; 109,5°.</li>
 <li>SO₂: AX₂E; NH₃: AX₃E; CH₄: AX₄; BF₃: AX₃.</li>
@@ -1196,7 +1232,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Węgiel w CO₂ tworzy wiązania podwójne z tlenem — nie ma wolnych par.</li>
 </ol>
 <h4>Ćwiczenia C</h4>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>PCl₅: bipiramidowa trygonalna; SF₆: oktaedryczna; XeF₄: kwadratowa płaska.</li>
 <li>H₂O: sp³; NH₃: sp³; CH₄: sp³.</li>
 <li>CO₂ — polaryzacje wiązań się znoszą; H₂O — nie (wiązania pod kątem, polaryzacje sumują się).</li>
@@ -1204,7 +1240,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <li>Miara polaryzacji cząsteczki.</li>
 </ol>
 <h4>Ćwiczenia D</h4>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Domena — obszar wokół atomu centralnego zajęty przez parę elektronową. Elektron to pojedyncza cząstka; domena może zawierać 2 elektrony (para wiążąca lub wolna).</li>
 <li>Liczymy obszary, nie elektrony. Wiązanie podwójne = 1 obszar (wiązania σ).</li>
 <li>5 domen: bipiramidowa trygonalna; 6 domen: oktaedryczna.</li>
@@ -1356,17 +1392,6 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <h3>22. SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</h3>
 <pre class="lk-pre" data-jezyk="tekst"><code>VSEPR&#10;DOMENY: każde wiązanie = 1, każda wolna para = 1&#10;&#10;PUŁAPKI:&#10;- H₂O kątowa (nie liniowa)&#10;- CO₂ liniowa (nie kątowa)&#10;- NH₃ piramidalna (nie płaska)&#10;- wiązanie podwójne = 1 domena&#10;- hybrydyzacja ≠ geometria</code></pre>
 <hr class="lk-hr"/>
-<h3>23. STATUS LEKCJI</h3>
-<ul>
-<li><strong>Wersja 1.1</strong> (2026-09-27).</li>
-<li><strong>Nowa numeracja:</strong> F08.</li>
-<li><strong>Następna lekcja:</strong> F09 Równania reakcji.</li>
-</ul>
-<hr class="lk-hr"/>
-<p><strong>Koniec F08 MASTER v1.1</strong></p>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<!-- ŹRÓDŁO: kanon CHE.core.md, WARSTWA MASTER v5.0 dla F08 (w. 10473–10604) -->
 </section>
 <section id="s3">
 <div class="part-heading">F08 — WARSTWA MASTER v5.0</div>
@@ -1488,7 +1513,45 @@ hybrydyzacja — jeżeli jest używana jako model
 udział w polarności
 kąty z sąsiadami</p>
 <pre class="lk-pre" data-jezyk="tekst"><code>&#10;---&#10;&#10;&#10;### ZINTEGROWANE FRAGMENTY CHE.ALL — v12.0&#10;&#10;&gt; Materiał przeniesiony z warstwy migracyjnej do kanonicznej lekcji. Treść zachowana; usunięto wyłącznie powtórzenia wykazane w audycie.&#10;&#10;#### E.4. VSEPR — geometria cząsteczek&#10;&#10;Pary elektronowe wokół atomu centralnego odpychają się i układają jak najdalej od siebie.&#10;&#10;| Pary wiążące | Wolne pary | Kształt | Przykład | Kąt |&#10;|--------------|------------|---------|----------|-----|&#10;| 2 | 0 | liniowy | CO₂ | 180° |&#10;| 3 | 0 | trygonalny płaski | BF₃ | 120° |&#10;| 4 | 0 | tetraedryczny | CH₄ | 109,5° |&#10;| 3 | 1 | piramidalny | NH₃ | ~107° |&#10;| 2 | 2 | kątowy | H₂O | ~104,5° |&#10;&#10;&lt;!-- źródłowy fragment: ### E.4. VSEPR — geometria cząsteczek; dopasowanie: F08:3, F07:1, F02:1 --&gt;&#10;&#10;#### E.6. Moment dipolowy&#10;&#10;- CO₂ — liniowy, μ = 0 (polaryzacje się znoszą)&#10;- H₂O — kątowy, μ = 1,85 D (polaryzacje się sumują)&#10;- CCl₄ — tetraedryczny, μ = 0 (symetria)&#10;- NH₃ — piramidalny, μ = 1,47 D&#10;&#10;„Spolaryzowane wiązanie” ≠ „polarna cząsteczka”.&#10;&#10;&lt;!-- źródłowy fragment: ### E.6. Moment dipolowy; dopasowanie: F08:2, J09:1, F07:1 --&gt;&#10;&#10;#### VSEPR (hasła)&#10;&#10;2 pary — liniowy 180°; 3 — trygonalny 120°; 4 — tetraedr ~109,5°. Pary wolne ściskają kąt (NH₃, H₂O).&#10;&#10;&lt;!-- źródłowy fragment: ### VSEPR (hasła); dopasowanie: F08:2, J09:1 --&gt;&#10;&#10;---&#10;&#10;## UZUPEŁNIENIE KANONICZNE — VSEPR, geometria i polarność (W1, 2026-10-09)&#10;&#10;Model VSEPR zakłada, że domeny elektronowe wokół atomu centralnego odpychają się. Geometria elektronowa uwzględnia wszystkie domeny (wiązania i wolne pary), natomiast kształt cząsteczki opisuje rozmieszczenie atomów. Wolne pary zwykle odpychają silniej niż pary wiążące, więc kąty są przybliżone i mogą odchylać się od wartości idealnych. Wiązanie podwójne lub potrójne liczy się jako jedną domenę.&#10;&#10;| Liczba domen / układ | Geometria elektronowa | Kształt cząsteczki | Przykład |&#10;|---|---|---|---|&#10;| 2 domeny | Liniowa | Liniowa | CO₂ |&#10;| 3 domeny | Trygonalna płaska | Trygonalna płaska | BF₃ |&#10;| 4 domeny, 4 wiązania | Tetraedryczna | Tetraedryczna | CH₄ |&#10;| 4 domeny, 3 wiązania + 1 wolna para | Tetraedryczna | Piramidalna trygonalna | NH₃ |&#10;| 4 domeny, 2 wiązania + 2 wolne pary | Tetraedryczna | Kątowa | H₂O |&#10;&#10;### Polarność cząsteczki&#10;&#10;- `CO₂`: geometria liniowa, a momenty dipolowe wiązań skierowane przeciwnie i o jednakowej wartości znoszą się — cząsteczka jest niepolarna.&#10;- `H₂O`: kształt kątowy sprawia, że momenty dipolowe się nie znoszą — cząsteczka jest polarna.&#10;- `NH₃`: kształt piramidalny i rozkład wiązań powodują, że cząsteczka jest polarna.&#10;&#10;Polarne wiązania nie gwarantują polarności całej cząsteczki; trzeba uwzględnić wartość i kierunek wszystkich momentów dipolowych.&#10;&#10;### Ćwiczenia kontrolne&#10;&#10;1. Określ kształt `CH₄`, `NH₃`, `H₂O` i `CO₂`.&#10;2. Wyjaśnij, dlaczego CO₂ jest niepolarny, a H₂O polarna.&#10;3. Policz domeny elektronowe wokół atomu centralnego w NH₃.&#10;4. Wyjaśnij różnicę między geometrią elektronową i kształtem cząsteczki.&#10;&#10;**Klucz:** 1. tetraedryczny, piramidalny, kątowy, liniowy; 2. w CO₂ momenty dipolowe znoszą się, a w H₂O — z powodu kształtu kątowego — nie; 3. cztery domeny: trzy wiązania i jedna wolna para; 4. geometria elektronowa uwzględnia także wolne pary, a kształt cząsteczki opisuje położenie atomów.&#10;&#10;## AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)&#10;&#10;&gt; Źródło: `chemia/plany/audyty/W1_perplexity_F07-F14₂026-10-09.md`. Weryfikacja treści wysłanego zapisu, nie zakresu.&#10;&#10;&gt; Uwaga przy scalaniu: W tabeli audytu kolumna nazywa się „geometria elektronowa”, ale wiersze NH₃ i H₂O podają kształt cząsteczki (piramidalna, kątowa) — przy budowie lekcji dać dwie kolumny: geometria elektronowa i kształt cząsteczki. Lista „Najważniejsze poprawki do F07–F14” w odpowiedzi Perplexity była ucięta (pkt 6).&#10;&#10;### Poprawki&#10;&#10;- Model VSEPR opiera się na założeniu, że pary elektronowe wokół atomu centralnego odpychają się. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Geometria elektronowa uwzględnia wszystkie domeny elektronowe. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Geometria cząsteczki uwzględnia położenie atomów, ale pomija wolne pary przy opisie kształtu. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Wolne pary zwykle odpychają silniej niż pary wiążące. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Nie utożsamiaj liczby wiązań z liczbą domen elektronowych. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Wiązanie podwójne i potrójne liczy się jako jedna domena elektronowa. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Kąt wiązania jest wartością przybliżoną, ponieważ wolne pary i różne atomy odkształcają geometrię. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Nie każda cząsteczka z polarnymi wiązaniami jest cząsteczką polarną. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Polaryzacja cząsteczki zależy od wartości i kierunku wszystkich momentów dipolowych. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;### Uzupełnienia&#10;&#10;| Liczba domen | Geometria elektronowa | Przykład |&#10;|---|---|---|&#10;| 2 | Liniowa | CO₂ |&#10;| 3 | Trygonalna płaska | BF₃ |&#10;| 4 | Tetraedryczna | CH₄ |&#10;| 4, trzy wiązania i jedna wolna para | Piramidalna trygonalna | NH₃ |&#10;| 4, dwa wiązania i dwie wolne pary | Kątowa | H₂O |&#10;&#10;#### Przykłady&#10;&#10;CO₂:&#10;&#10;- atom centralny: C; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- dwie domeny elektronowe; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- geometria liniowa; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- kąt około 180°; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- cząsteczka niepolarna, ponieważ dipole wiązań znoszą się. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;H₂O:&#10;&#10;- atom centralny: O; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- cztery domeny elektronowe; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- geometria elektronowa tetraedryczna; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- geometria cząsteczki kątowa; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- cząsteczka polarna. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;NH₃:&#10;&#10;- atom centralny: N; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- cztery domeny elektronowe; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- geometria elektronowa tetraedryczna; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- geometria cząsteczki piramidalna; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- cząsteczka polarna. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;#### Zadania&#10;&#10;1. Określ kształt CH₄, NH₃, H₂O, CO₂.&#10;2. Wyjaśnij, dlaczego CO₂ jest niepolarny, a H₂O polarna.&#10;3. Policz domeny elektronowe wokół atomu centralnego w NH₃.&#10;4. Wyjaśnij różnicę między geometrią elektronową i geometrią cząsteczki.&#10;&#10;#### Klucz&#10;&#10;1. CH₄ — tetraedryczna; NH₃ — piramidalna; H₂O — kątowa; CO₂ — liniowa.&#10;2. W CO₂ momenty dipolowe dwóch wiązań mają przeciwne kierunki i się znoszą; w H₂O kształt kątowy nie pozwala na ich zniesienie.&#10;3. Cztery domeny: trzy wiązania i jedna wolna para.&#10;4. Geometria elektronowa uwzględnia wiązania i wolne pary, a geometria cząsteczki opisuje rozmieszczenie atomów.&#10;&#10;**Status audytu:** poprawki i uzupełnienia przeniesiono do sekcji „UZUPEŁNIENIE KANONICZNE”; dodano przykłady, ćwiczenia i klucze.&#10;</code></pre>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>3 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>STATUS LEKCJI</summary>
+<ul>
+<li><strong>Wersja 1.1</strong> (2026-09-27).</li>
+<li><strong>Nowa numeracja:</strong> .</li>
+<li><strong>Następna lekcja:</strong> Równania reakcji.</li>
+</ul>
+<hr class="lk-hr"/>
+<p><strong>Koniec MASTER v1.1</strong></p>
+<hr class="lk-hr"/>
+<!-- ŹRÓDŁO: kanon CHE.core.md, WARSTWA MASTER v5.0 dla (w. 10473–10604) -->
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>POZIOMY (STAŁE)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
+<tbody>
+<tr><td><strong>E7/E8 — RDZEŃ</strong></td><td>pojęcia i procedury konieczne na tym etapie</td></tr>
+<tr><td><strong>LO PODSTAWOWE</strong></td><td>pełniejsze zastosowania i zależności</td></tr>
+<tr><td><strong>LO ROZSZERZONE</strong></td><td>mechanizmy, wyjątki i formalizm</td></tr>
+<tr><td><strong>POMOST AKADEMICKI</strong></td><td>głębszy model i ograniczenia uproszczeń</td></tr>
+</tbody></table></div>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>STATUS LEKCJI</summary>
+<ul>
+<li><strong>Wersja 1.1</strong> (2026-09-27).</li>
+<li><strong>Nowa numeracja:</strong> F08.</li>
+<li><strong>Następna lekcja:</strong> F09 Równania reakcji.</li>
+</ul>
+<hr class="lk-hr"/>
+<p><strong>Koniec F08 MASTER v1.1</strong></p>
+<hr class="lk-hr"/>
+<hr class="lk-hr"/>
+<!-- ŹRÓDŁO: kanon CHE.core.md, WARSTWA MASTER v5.0 dla F08 (w. 10473–10604) -->
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="CHE.01.F13.wzory_elektronowe_lewis.html"><small>Poprzednia</small>Wzory elektronowe (Lewis)</a><a class="lk-nast" href="CHE.01.F16.od_obserwacji_do_modelu_reakcji.html"><small>Następna</small>Od obserwacji do modelu reakcji</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -1501,16 +1564,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1530,17 +1605,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1549,7 +1641,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1561,7 +1653,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

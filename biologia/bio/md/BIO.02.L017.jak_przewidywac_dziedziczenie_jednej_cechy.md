@@ -923,7 +923,7 @@ Szczegóły — w przyszłych lekcjach lub w materiale rozszerzonym.
 - Liczba pól Punnetta przy n niezależnych genach (2 allele każdy): **4ⁿ**.
 - Test krzyżowy: szkolnie z aa; w hodowli dziś częściej markery DNA.
 - Extra poza E8: mtDNA / imprinting jako wyjątki od prostego Mendla; epistaza recesywna bywa **9:3:4**.
-- Powtórki Aa×Aa w kilku sekcjach są celowe (warstwy); w HTML wystarczy odsyłacz „patrz 6.6”.
+
 
 ### Status L017 (2026-09-20)
 

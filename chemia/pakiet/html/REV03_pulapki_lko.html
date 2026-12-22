@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/REV03_pulapki_lko">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -648,6 +705,83 @@ main li,main p{overflow-wrap:anywhere}
 /* równanie reakcji w osobnej linii: ::: div.rownanie */
 .rownanie{margin:12px 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--border);font:600 17px/1.6 Inter,system-ui,sans-serif;text-align:center;overflow-x:auto;white-space:nowrap}
 .rownanie small{display:block;font-size:12px;font-weight:500;color:var(--text-muted);white-space:normal}
+
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
 
 
 /* nawigacja.css — hamburger, zakładka, animowany nagłówek (lekcje CHE i „lite”). */
@@ -745,8 +879,7 @@ section[id],h2[id]{scroll-margin-top:72px}
 </ul>
 </div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
-<figure class="lk-fig" data-viz="rev03-klasyfikacja-materii" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Drzewo klasyfikacyjne. Na górze prostokąt „MATERIA”. Rozdziela się na dwie gałęzie: „Substancje czyste” (lewa) i „Mieszaniny” (prawa). Gałąź „Substancje czyste” dzieli się na „Pierwiastki” (przykłady: Fe, O₂, He) i „Związki” (przykłady: H₂O, NaCl, CO₂). Gałąź „Mieszaniny” dzieli się na „Jednorodne” (przykłady: powietrze, roztwór soli, stal) i „Niejednorodne” (przykłady: piasek z wodą, mgła, mleko). Wniosek: najpierw pytamy, czy skład jest stały, potem, czy substancja jest jednorodna. -->
+<div class="lk-tree"><ul><li><span>Materia</span><ul><li><span>Substancje czyste</span><ul><li><span>Pierwiastki: Fe, O₂, He</span></li><li><span>Związki chemiczne: H₂O, NaCl, CO₂</span></li></ul></li><li><span>Mieszaniny</span><ul><li><span>Jednorodne: powietrze, roztwór soli, stal</span></li><li><span>Niejednorodne: piasek z wodą, granit, mgła</span></li></ul></li></ul></li></ul></div>
 <h3 id="zjawiska">1.2 Zjawisko fizyczne czy przemiana chemiczna? <span class="level-badge level-basic">E8</span></h3>
 <p><strong>Kryterium:</strong> czy powstała nowa substancja o nowych właściwościach.</p>
 <ul>
@@ -784,8 +917,10 @@ section[id],h2[id]{scroll-margin-top:72px}
 <li>Cl: 2, 8, 7 → grupa 17, przyjmuje 1 elektron, tworzy Cl⁻.</li>
 </ul>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
-<figure class="lk-fig" data-viz="rev03-jony-na-cl" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Dwa modele atomów obok siebie. Po lewej atom sodu: jądro „+11” i powłoki 2, 8, 1 (jeden elektron na zewnątrz). Po prawej atom chloru: jądro „+17” i powłoki 2, 8, 7. Strzałka pokazuje przejście jednego elektronu od sodu do chloru. Wynik: jon Na⁺ (powłoki 2, 8, ładunek +) i jon Cl⁻ (powłoki 2, 8, 8, ładunek −). Wniosek: oba jony mają pełne powłoki zewnętrzne, a przyciąganie przeciwnych ładunków tworzy wiązanie jonowe w NaCl. -->
+<figure class="lk-fig" data-klocek="diagram-bohra" data-opt="{&quot;z&quot;: &quot;11&quot;, &quot;ladunek&quot;: &quot;1&quot;}"><div class="lk-fig-body"></div><figcaption>Sód oddaje 1 elektron i staje się kationem Na⁺</figcaption></figure>
+<!-- OPIS: Model atomu sodu: jądro z 11 protonami i powłoki 2, 8, 1. Elektron z trzeciej powłoki odchodzi, zostaje jon Na⁺ z powłokami 2, 8. Wniosek: jon ma pełną zewnętrzną powłokę i ładunek +, bo protonów jest o jeden więcej niż elektronów. -->
+<figure class="lk-fig" data-klocek="diagram-bohra" data-opt="{&quot;z&quot;: &quot;17&quot;, &quot;ladunek&quot;: &quot;-1&quot;}"><div class="lk-fig-body"></div><figcaption>Chlor przyjmuje 1 elektron i staje się anionem Cl⁻</figcaption></figure>
+<!-- OPIS: Model atomu chloru: jądro z 17 protonami i powłoki 2, 8, 7. Na trzecią powłokę wchodzi jeden elektron, powstaje jon Cl⁻ z powłokami 2, 8, 8. Wniosek: oba jony mają pełne powłoki zewnętrzne, a przeciwne ładunki przyciągają się w wiązaniu jonowym. -->
 <h3 id="uklad">2.2 Co trzeba znać z układu okresowego <span class="level-badge level-basic">E8</span></h3>
 <ul>
 <li>Liczba atomowa Z i masa atomowa (średnia, w u).</li>
@@ -896,8 +1031,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 </ul>
 </details>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
-<figure class="lk-fig" data-viz="rev03-karuzela-mola" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Diagram w kształcie koła z napisem „n (mol)” w centrum. Cztery strzałki wychodzą i wracają do centrum: w górę do pola „N (cząstki)” z wzorem N = n · N_A; w prawo do pola „m (g)” z wzorem m = n · M; w dół do pola „V (dm³, tylko gazy w warunkach normalnych)” z wzorem V = n · 22,4 dm³; w lewo do pola „C (mol/dm³)” z wzorem C = n / V roztworu. Wniosek: z jednej wielkości można przejść do pozostałych tą samą pętlą. -->
+<figure class="lk-fig" data-klocek="trojkat-przeliczen" data-opt="{&quot;wzor&quot;: &quot;mol&quot;}"><div class="lk-fig-body"></div><figcaption>Przeliczanie moli: zawsze przez n</figcaption></figure>
+<!-- OPIS: Trójkąt przeliczeń mola: masa m, liczba moli n i liczba cząstek N albo objętość gazu V, a na strzałkach działania ÷ i ×. Wniosek: z jednej wielkości przechodzisz do innej zawsze przez liczbę moli n; dla roztworu dochodzi C = n / V roztworu. -->
 <h3 id="stezenie-molowe">5.2 Stężenie molowe <span class="level-badge level-understand">ROZUMIENIE</span></h3>
 <p><strong>C = n / V</strong>, jednostka mol/dm³. Przelicznik z procentowego:</p>
 <p><strong>C = 10 · ρ · w / M</strong> (ρ w g/cm³, w w %, M w g/mol)</p>
@@ -936,8 +1071,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <span class="card-label">Ciekawostka</span>
 <p>Choroba kesonowa (u nurków) to ta sama chemia: pod wysokim ciśnieniem więcej azotu rozpuszcza się we krwi. Szybkie wynurzenie powoduje wydzielanie się pęcherzyków.</p>
 </div>
-<figure class="lk-fig" data-viz="rev03-krzywe-rozpuszczalnosci" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Wykres: oś pozioma „temperatura (°C)” od 0 do 100, oś pionowa „rozpuszczalność (g na 100 g wody)” od 0 do 250. Trzy krzywe: KNO₃ stromo rosnąca (ok. 32 g w 20 °C, ok. 110 g w 60 °C); NaCl prawie pozioma (ok. 36–39 g); Ca(OH)₂ nisko przy osi, lekko opadająca. Pionowa linia przy 60 °C przecina KNO₃ i odczytujemy 110 g. Ramka: „gazy: rozpuszczalność maleje z temperaturą”. Wniosek: odczyt z krzywej daje rozpuszczalność w danej temperaturze; wartości do weryfikacji. -->
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;odczyt&quot;, &quot;subst&quot;: &quot;KNO3,NaCl&quot;, &quot;T&quot;: &quot;60&quot;, &quot;m&quot;: &quot;110&quot;}"><div class="lk-fig-body"></div><figcaption>Krzywe rozpuszczalności: przesuń temperaturę i odczytaj</figcaption></figure>
+<!-- OPIS: Wykres: oś pozioma to temperatura od 0 do 100 °C, oś pionowa to rozpuszczalność w g na 100 g wody. Krzywa KNO₃ stromo rośnie (ok. 32 g w 20 °C, ok. 110 g w 60 °C), krzywa NaCl jest prawie pozioma (ok. 36–39 g). Suwak temperatury pokazuje odczyt z krzywej. Wniosek: rozpuszczalność zawsze podajesz razem z temperaturą; dla gazów maleje ona, gdy temperatura rośnie. -->
 <h3 id="nasycony">6.3 Nasycony to nie to samo co stężony <span class="level-badge level-understand">ROZUMIENIE</span></h3>
 <ul>
 <li><strong>Roztwór nasycony:</strong> nie rozpuści już więcej substancji w danej temperaturze.</li>
@@ -976,8 +1111,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <tr><td>metylowa pomarańcz</td><td>czerwona (do pH ok. 3,1)</td><td>pomarańczowa</td><td>żółta (od pH ok. 4,4)</td></tr>
 </tbody></table></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
-<figure class="lk-fig" data-viz="rev03-skala-ph" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Pasek gradientowy od czerwieni (pH 0) przez pomarańcz, żółć, zieleń (pH 7, obojętnie) do fioletu (pH 14). Pod paskiem przykłady: kwas akumulatorowy (ok. 0), sok z cytryny (ok. 2), ocet (ok. 3), czysta woda (7), krew (7,4), mydło (9–10), amoniak (11), wybielacz (12–13). Nad paskiem trzy mini-paski barw wskaźników: lakmus, fenoloftaleina (malinowa od ok. 8,2), metylowa pomarańcz (żółta od ok. 4,4). Ramka: skala 0–14 to umowa szkolna. Wniosek: barwę wskaźnika odczytujemy z przedziału pH. -->
+<figure class="lk-fig" data-klocek="skala-ph" data-opt="{&quot;ph&quot;: &quot;2&quot;}"><div class="lk-fig-body"></div><figcaption>Skala pH: przesuń suwak i porównaj wskaźniki</figcaption></figure>
+<!-- OPIS: Suwak pH od 0 do 14 nad paskiem barw od czerwieni przez zieleń (pH 7) do fioletu. Pola pokazują barwę lakmusu, fenoloftaleiny (malinowa od ok. 8,2), oranżu metylowego (czerwony poniżej ok. 3,1, żółty od ok. 4,4) i papierka uniwersalnego. Przyciski ustawiają pH przykładów, m.in. soku z cytryny, czystej wody i wody amoniakalnej. Wniosek: zmiana o 1 jednostkę pH to 10 razy więcej albo 10 razy mniej jonów H⁺. -->
 <h3 id="woda-wapniona">7.3 Woda wapienna, mleko wapienne, twardość <span class="level-badge level-understand">ROZUMIENIE</span></h3>
 <ul>
 <li><strong>Woda wapienna</strong> to przezroczysty, nasycony roztwór Ca(OH)₂. <strong>Mleko wapienne</strong> to biała zawiesina Ca(OH)₂ w wodzie. To nie jest to samo.</li>
@@ -1048,8 +1183,7 @@ section[id],h2[id]{scroll-margin-top:72px}
 <li><strong>Polimeryzacja:</strong> n CH₂=CH₂ → polietylen.</li>
 </ul>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody></tbody></table>
-<figure class="lk-fig" data-viz="rev03-rodziny-weglowodorow" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Drzewo: u góry „WĘGLOWODORY” z trzema gałęziami: „alkany CₙH₂ₙ₊₂ (pojedyncze wiązania) — metan, propan”, „alkeny CₙH₂ₙ (podwójne) — eten”, „alkiny CₙH₂ₙ₋₂ (potrójne) — etyn”. Metka przy alkenach i alkinach: „odbarwiają wodę bromową”. Z węglowodorów strzałki do pochodnych: „–OH → alkohole”, „–COOH → kwasy karboksylowe”, „kwas + alkohol → estry”. Wniosek: rodzina wyznacza wzór ogólny i próbę chemiczną. -->
+<div class="lk-tree"><ul><li><span>Węglowodory i pochodne</span><ul><li><span>Alkany CₙH₂ₙ₊₂: wiązania pojedyncze (metan, propan)</span></li><li><span>Alkeny CₙH₂ₙ: jedno wiązanie podwójne (eten), odbarwiają wodę bromową</span></li><li><span>Alkiny CₙH₂ₙ₋₂: jedno wiązanie potrójne (etyn), odbarwiają wodę bromową</span></li><li><span>Pochodne</span><ul><li><span>Grupa –OH: alkohole</span></li><li><span>Grupa –COOH: kwasy karboksylowe</span></li><li><span>Kwas + alkohol: ester + woda</span></li></ul></li></ul></li></ul></div>
 <h3 id="pochodne">9.3 Pochodne węglowodorów <span class="level-badge level-basic">E8</span></h3>
 <ul>
 <li><strong>Alkohole</strong> (–OH): etanol C₂H₅OH (spożywczy), metanol CH₃OH (trujący, uszkadza wzrok).</li>
@@ -1086,8 +1220,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <span class="card-label">Pułapka</span>
 <p>Redoks nie wymaga tlenu. <strong>H₂ + Cl₂ → 2HCl</strong> to reakcja redoks: wodór oddaje elektrony, chlor je przyjmuje.</p>
 </div>
-<figure class="lk-fig" data-viz="rev03-elektroliza-wody" data-opt="{}"><div class="lk-fig-body"></div></figure>
-<!-- OPIS: Naczynie z wodą i kwasem siarkowym jako elektrolitem. Dwie elektrody: lewa podłączona do bieguna ujemnego (katoda: kationy, redukcja), prawa do dodatniego (anoda: aniony, utlenianie). Nad katodą probówka z H₂, objętość 2 jednostki; nad anodą probówka z O₂, objętość 1 jednostka. Ramka: stosunek objętościowy 2 : 1, masowy 1 : 8. Wniosek: objętości gazów i masy różnią się, więc trzeba wiedzieć, co liczymy. -->
+<figure class="lk-fig" data-klocek="elektroliza-wody" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Elektroliza wody: włącz prąd i porównaj objętości</figcaption></figure>
+<!-- OPIS: Naczynie z wodą i dodatkiem kwasu siarkowego(VI). Lewa elektroda to katoda (−), nad nią zbiera się wodór; prawa to anoda (+), nad nią zbiera się tlen. Po włączeniu prądu w lewej probówce przybywa gazu dwa razy szybciej. Licznik podaje objętości 2 : 1 i masy 1 : 8. Wniosek: objętości i masy gazów mają różne stosunki, więc w zadaniu sprawdź, o co pytają. -->
 <h3 id="elektroliza">10.3 Elektroliza <span class="level-badge level-understand">ROZUMIENIE</span></h3>
 <p>Elektroliza to rozkład substancji prądem. <strong>Katoda</strong> (ujemna) przyciąga kationy i zachodzi na niej redukcja, np. Cu²⁺ + 2e⁻ → Cu. <strong>Anoda</strong> (dodatnia) przyciąga aniony i zachodzi na niej utlenianie.</p>
 <div class="card card-warning">
@@ -1198,9 +1332,638 @@ section[id],h2[id]{scroll-margin-top:72px}
 <li>Mnemonik szeregu aktywności — propozycja, wybierz własny, jeśli ten nie pasuje.</li>
 </ul>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><!--LK-NAV--></nav>
 <footer class="footer"><p><strong>CHEMIA REV03 v1.0</strong> · Pułapki chemiczne przekrojowo · 2026</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK: diagram-bohra — model Bohra atomu i jonu: jądro (p = Z) i powłoki K–N z kropkami-elektronami.
+   Suwak Z (1…max), przyciski ładunku (kation / anion), przycisk „do konfiguracji gazu szlachetnego”.
+   Oddanie lub przyjęcie elektronu pokazuje krótka animacja (przy prefers-reduced-motion — bez animacji).
+   Opcje: z (11), ladunek (0), max (36). Grupy 3–12 (Z = 21–30) poza zakresem LKO 2026/27 — oznaczone. */
+(function () {
+  var SYM = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr'.split(' ');
+  var ORD = [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6], ['4s', 2], ['3d', 10], ['4p', 6]];
+  var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function sup(n) { return String(n).split('').map(function (c) { return SUP[+c]; }).join(''); }
+  function znak(q) { return q === 0 ? '' : (Math.abs(q) > 1 ? sup(Math.abs(q)) : '') + (q > 0 ? '⁺' : '⁻'); }
+
+  /* liczba elektronów na powłokach K, L, M, N dla atomu o Z (z wyjątkami Cr i Cu jak w klocku „konfiguracje”) */
+  function powloki(e) {
+    var r = e, o = ORD.map(function (p) { var x = Math.min(p[1], r); r -= x; return [p[0], x]; });
+    if (e === 24) { o[5][1] = 1; o[6][1] = 5; }
+    if (e === 29) { o[5][1] = 1; o[6][1] = 10; }
+    var n = [0, 0, 0, 0];
+    o.forEach(function (s) { n[+s[0][0] - 1] += s[1]; });
+    return n;
+  }
+  /* powłoki jonu: kation traci elektrony od powłoki zewnętrznej, anion — wypełnia jak atom o większej liczbie elektronów */
+  function powlokiJonu(z, q) {
+    if (q === 0) return powloki(z);
+    if (q < 0) return powloki(z - q);
+    var n = powloki(z), d = q;
+    for (var i = 3; i >= 0 && d > 0; i--) { var x = Math.min(n[i], d); n[i] -= x; d -= x; }
+    return n;
+  }
+  function ostatnia(n) { for (var i = 3; i >= 0; i--) if (n[i] > 0) return i; return 0; }
+  /* ładunek, przy którym atom osiąga konfigurację gazu szlachetnego (grupy główne); null — brak takiego prostego przypadku */
+  function doOktetu(z) {
+    if (z < 3 && z !== 1) return null;                 /* He */
+    if (z >= 21 && z <= 30) return null;               /* grupy 3–12 */
+    if (z === 1) return 1;
+    var n = powloki(z), v = n[ostatnia(n)];
+    if (z === 18 || z === 36 || z === 10) return null; /* gazy szlachetne */
+    if (v <= 3) return v;
+    if (v >= 5) return v - 8;
+    return null;                                       /* grupa 14 — zwykle wiązania kowalencyjne */
+  }
+
+  KLOCKI.def('diagram-bohra', {
+    opis: 'Model Bohra atomu i jonu: jądro z liczbą protonów i powłoki K–N z elektronami; suwak Z i ładunek jonu.',
+    domyslne: {z: 11, ladunek: 0, max: 36},
+    html: function (host, opc) {
+      var max = Math.min(36, Number(opc.max) || 36), z0 = Math.max(1, Math.min(max, Number(opc.z) || 11));
+      var q0 = Number(opc.ladunek) || 0;
+      host.style.display = 'block';
+      host.innerHTML =
+        '<label style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:0 0 8px">' +
+        '<span>Liczba atomowa Z</span><input type="range" min="1" max="' + max + '" value="' + z0 + '" aria-label="Liczba atomowa Z" style="flex:1;min-width:140px;accent-color:var(--accent,#0d6868)">' +
+        '<b class="bhz" style="min-width:150px"></b></label>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px">' +
+        '<button type="button" class="bhk" style="padding:4px 10px;border:1.5px solid var(--border-strong,#94a3b8);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">− elektron (kation)</button>' +
+        '<button type="button" class="bhn" style="padding:4px 10px;border:1.5px solid var(--border-strong,#94a3b8);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">+ elektron (anion)</button>' +
+        '<button type="button" class="bho" style="padding:4px 10px;border:1.5px solid var(--accent,#0d6868);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px;color:var(--accent,#0d6868)">Do konfiguracji gazu szlachetnego</button>' +
+        '<button type="button" class="bha" style="padding:4px 10px;border:1.5px solid var(--border,#cbd5e1);border-radius:8px;background:var(--surface,#fff);cursor:pointer;font:inherit;font-size:13px">Atom</button></div>' +
+        '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">' +
+        '<svg class="bhs" viewBox="0 0 220 220" width="220" height="220" style="max-width:100%" role="img"></svg>' +
+        '<div class="bhi" style="flex:1;min-width:200px;font-size:14px;display:grid;grid-template-columns:1fr;gap:4px"></div></div>';
+      var inp = host.querySelector('input'), bz = host.querySelector('.bhz'), bs = host.querySelector('.bhs'), bi = host.querySelector('.bhi');
+      var bk = host.querySelector('.bhk'), bn = host.querySelector('.bhn'), bo = host.querySelector('.bho'), ba = host.querySelector('.bha');
+      var q = q0, R = [26, 52, 78, 102], CX = 110, CY = 110, anim = null;
+
+      /* zakres ładunków jak w szkolnej chemii: metale grup 1, 2, 13 (i przejściowe) — kationy; niemetale grup 15–17 i wodór — aniony */
+      function granice(z) {
+        var n = powloki(z), v = n[ostatnia(n)];
+        if (z === 1) return [-1, 1];
+        if (z >= 21 && z <= 30) return [0, 3];
+        if (z === 2 || z === 10 || z === 18 || z === 36) return [0, 0];
+        if (v <= 3) return [0, v];
+        if (v >= 5) return [-(8 - v), 0];
+        return [0, 0];
+      }
+      function dymek(n) { return n.map(function (x, i) { return 'KLMN'[i] + ' ' + x; }).join(', '); }
+
+      function rys(ruch) {
+        var z = +inp.value, g = granice(z);
+        q = Math.max(g[0], Math.min(g[1], q));
+        var n = powlokiJonu(z, q), w = ostatnia(n), e = z - q, nazwa = SYM[z - 1] + znak(q);
+        bz.innerHTML = SYM[z - 1] + ' (Z = ' + z + ')';
+        bk.disabled = q >= g[1]; bn.disabled = q <= g[0];
+        bk.style.opacity = bk.disabled ? .4 : 1; bn.style.opacity = bn.disabled ? .4 : 1;
+        var oq = doOktetu(z); bo.style.display = oq == null ? 'none' : ''; ba.style.display = q === 0 ? 'none' : '';
+        var s = '';
+        for (var i = 0; i < 4; i++) {
+          if (n[i] === 0 && !(ruch && ruch.powloka === i)) continue;
+          s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R[i] + '" fill="none" stroke="var(--border,#cbd5e1)" stroke-dasharray="3 3"/>' +
+               '<text x="' + (CX + R[i] * 0.3827) + '" y="' + (CY - R[i] * 0.9239) + '" text-anchor="middle" style="font:600 10px system-ui;fill:var(--text-soft,#64748b);stroke:var(--surface,#fff);stroke-width:3px;paint-order:stroke">' + 'KLMN'[i] + '</text>';
+          var k = n[i];
+          for (var j = 0; j < k; j++) {
+            var a = j / k * 6.2832 - 1.5708;
+            s += '<circle cx="' + (CX + R[i] * Math.cos(a)) + '" cy="' + (CY + R[i] * Math.sin(a)) + '" r="3.6" fill="' + (i === w ? 'var(--accent,#0d6868)' : 'var(--text-soft,#64748b)') + '"/>';
+          }
+        }
+        s += '<circle cx="' + CX + '" cy="' + CY + '" r="15" fill="var(--c-error,#dc2626)"/>' +
+             '<text x="' + CX + '" y="' + (CY + 4) + '" text-anchor="middle" style="font:700 11px system-ui;fill:#fff">' + z + 'p</text>';
+        s += '<text x="8" y="18" style="font:700 16px system-ui;fill:var(--text,#0f172a)">' + nazwa + '</text>';
+        if (ruch) s += '<circle class="bhm" cx="' + CX + '" cy="' + (CY - R[ruch.powloka]) + '" r="3.6" fill="var(--c-warn,#b45309)"/>';
+        bs.innerHTML = s;
+        bs.setAttribute('aria-label', 'Model Bohra: ' + nazwa + ', p = ' + z + ', e = ' + e + ', elektrony na powłokach: ' + dymek(n));
+        var t = '<div>Protony: <b>' + z + '</b>, elektrony: <b>' + e + '</b>, ładunek: <b>' + (q === 0 ? '0 (atom)' : (q > 0 ? '+' : '−') + Math.abs(q)) + '</b></div>' +
+                '<div>Elektrony na powłokach K, L, M, N: <b>' + n.slice(0, w + 1).join(', ') + '</b></div>' +
+                '<div>Elektrony na powłoce zewnętrznej (' + 'KLMN'[w] + '): <b>' + n[w] + '</b></div>';
+        if (q > 0) t += '<div style="color:var(--c-basic,#15803d)">Kation: ' + q + ' ' + (q === 1 ? 'elektron oddany' : 'elektrony oddane') + ' z powłoki zewnętrznej; p > e.</div>';
+        if (q < 0) t += '<div style="color:var(--c-basic,#15803d)">Anion: ' + (-q) + ' ' + (q === -1 ? 'elektron przyjęty' : 'elektrony przyjęte') + '; e > p.</div>';
+        if (q === 0 && oq != null) t += '<div style="color:var(--text-soft,#64748b)">Ten atom dąży do ' + (oq > 0 ? 'oddania ' + oq : 'przyjęcia ' + (-oq)) + ' el. — kliknij „Do konfiguracji gazu szlachetnego”.</div>';
+        if (z >= 21 && z <= 30) t += '<div style="color:var(--c-warn,#b45309)">Poza zakresem LKO 2026/27 (grupy 3–12).</div>';
+        if (g[0] === 0 && g[1] === 0) t += '<div style="color:var(--text-soft,#64748b)">' + (z === 2 || z === 10 || z === 18 || z === 36 ? 'Gaz szlachetny: powłoka zewnętrzna jest zapełniona, więc nie tworzy jonów prostych.' : 'Grupa 14: zwykle tworzy wiązania kowalencyjne, a nie jony proste.') + '</div>';
+        bi.innerHTML = t;
+        if (ruch) animuj(ruch);
+      }
+
+      function animuj(r) {
+        var m = bs.querySelector('.bhm'); if (!m) return;
+        if (typeof RM !== 'undefined' && RM) { m.parentNode.removeChild(m); return; }
+        var R0 = R[r.powloka], R1 = 104, t0 = null, czas = 700;
+        function krok(ts) {
+          if (!m.parentNode) return;
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / czas), x = r.wyj ? R0 + (R1 - R0) * p : R1 + (R0 - R1) * p;
+          m.setAttribute('cy', CY - x);
+          m.setAttribute('opacity', r.wyj ? 1 - p * .6 : .4 + p * .6);
+          if (p < 1) anim = requestAnimationFrame(krok); else if (m.parentNode) m.parentNode.removeChild(m);
+        }
+        anim = requestAnimationFrame(krok);
+      }
+
+      function zmien(dq) {
+        var z = +inp.value, g = granice(z), nq = Math.max(g[0], Math.min(g[1], q + dq));
+        if (nq === q) return;
+        var stare = powlokiJonu(z, q), nowe = powlokiJonu(z, nq), wyj = dq > 0;
+        var p = wyj ? ostatnia(stare) : ostatnia(nowe);
+        q = nq; rys({powloka: p, wyj: wyj});
+      }
+      bk.addEventListener('click', function () { zmien(1); });
+      bn.addEventListener('click', function () { zmien(-1); });
+      ba.addEventListener('click', function () { q = 0; rys(); });
+      bo.addEventListener('click', function () {
+        var z = +inp.value, oq = doOktetu(z); if (oq == null) return;
+        q = 0; rys();
+        var krokow = Math.abs(oq), dq = oq > 0 ? 1 : -1, i = 0;
+        (function nast() {
+          zmien(dq); i++;
+          if (i < krokow) setTimeout(nast, (typeof RM !== 'undefined' && RM) ? 0 : 800);
+        })();
+      });
+      inp.addEventListener('input', function () { q = 0; rys(); });
+      rys();
+    }
+  });
+})();
+
+/* KLOCEK: trojkat-przeliczen (v2, SVG) — droga przeliczeń masa → mole → cząstki (albo objętość gazu). n jest zawsze pośrodku.
+   Opcje (w lekcji): wzor="mol"  m [g] — n [mol] — N [cząstki];  N = n · Nₐ
+                     wzor="gaz"  m [g] — n [mol] — V [dm³];      V = n · Vₘ (22,4 dm³/mol, warunki normalne)
+   Kliknięcie wielkości „mam” i „szukam” podświetla drogę, wypisuje działania i przykład dla H₂O albo CO₂ (przez mole — skrótu m → N nie ma). */
+(function () {
+  var Z = {
+    mol: {R: 'N', Rj: 'cząstki', k: 'Nₐ', op: 'liczba Avogadra: 6,02 · 10²³ cząstek w 1 molu', subst: 'H₂O, M = 18 g/mol',
+      w: {m: '36 g', n: '2 mol', R: '12,04 · 10²³ cząsteczek'}, d: {mn: '36 / 18 = 2 mol', nm: '2 · 18 = 36 g', nR: '2 · 6,02 · 10²³ = 12,04 · 10²³', Rn: '12,04 · 10²³ / (6,02 · 10²³) = 2 mol'}},
+    gaz: {R: 'V', Rj: 'dm³', k: 'Vₘ', op: 'objętość molowa: 22,4 dm³ w 1 molu gazu (warunki normalne)', subst: 'CO₂, M = 44 g/mol',
+      w: {m: '88 g', n: '2 mol', R: '44,8 dm³'}, d: {mn: '88 / 44 = 2 mol', nm: '2 · 44 = 88 g', nR: '2 · 22,4 = 44,8 dm³', Rn: '44,8 / 22,4 = 2 mol'}}
+  };
+  KLOCKI.def('trojkat-przeliczen', {
+    opis: 'Droga przeliczeń: masa, liczba moli i cząstki (lub objętość gazu); wybierasz „mam” i „szukam”, a rysunek podświetla działania.',
+    domyslne: {wzor: 'mol'},
+    html: function (host, opc) {
+      var z = Z[opc.wzor] || Z.mol, mam = 'm', szu = 'R', poz = {m: 0, n: 1, R: 2}, naz = {m: 'm', n: 'n', R: z.R}, jed = {m: 'g', n: 'mol', R: z.Rj}, opi = {m: 'masa', n: 'liczba moli', R: z.R === 'N' ? 'liczba cząstek' : 'objętość gazu'};
+      host.innerHTML = '<svg viewBox="0 0 400 176" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Droga m – n – ' + z.R + '"></svg><div class="tp-r"></div><div class="tp-w" aria-live="polite" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6"></div>';
+      var g = host.querySelector('svg'), r = host.querySelector('.tp-r'), w = host.querySelector('.tp-w');
+      function rzad(et, get, set) {
+        var d = document.createElement('div'); d.innerHTML = '<span style="display:inline-block;min-width:68px;font-size:14px">' + et + '</span>'; r.appendChild(d);
+        var b = ['m', 'n', 'R'].map(function (q) { var c = KLOCKI.ui.chip(opi[q], get() === q, function () { set(q); odsw(); }); d.appendChild(c); return [c, q]; });
+        return function () { b.forEach(function (c) { KLOCKI.ui.zaznacz(c[0], get() === c[1]); }); };
+      }
+      var o1 = rzad('Mam:', function () { return mam; }, function (q) { if (q === szu) szu = mam; mam = q; }), o2 = rzad('Szukam:', function () { return szu; }, function (q) { if (q === mam) mam = szu; szu = q; });
+      function luk(x1, x2, gora, tx, on) {
+        var y = gora ? 62 : 114, my = gora ? 26 : 150, k = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)', s = gora ? 1 : -1;
+        return '<path d="M' + x1 + ' ' + y + 'Q' + (x1 + x2) / 2 + ' ' + my + ' ' + x2 + ' ' + y + '" fill="none" style="stroke:' + k + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linecap="round"/><path d="M' + (x2 - s * 9) + ' ' + (y - s * 8) + 'L' + x2 + ' ' + y + 'L' + (x2 - s * 11.5) + ' ' + (y + s * 3) + '" fill="none" style="stroke:' + k + '" stroke-width="' + (on ? 3.5 : 2) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<text x="' + (x1 + x2) / 2 + '" y="' + (gora ? 32 : 157) + '" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui,sans-serif" style="fill:' + (on ? 'var(--accent,#0d6868)' : 'var(--text-soft,#4a5568)') + '">' + tx + '</text>';
+      }
+      function odsw() {
+        o1(); o2(); var a = poz[mam], b = poz[szu], X = [58, 200, 342], pr = a < b;
+        var on = function (i) { return pr ? (a <= i && b > i) : false; }, on2 = function (i) { return !pr ? (b <= i && a > i) : false; };
+        g.innerHTML = luk(74, 184, true, ': M', on(0)) + luk(216, 326, true, '· ' + z.k, on(1)) + luk(184, 74, false, '· M', on2(0)) + luk(326, 216, false, ': ' + z.k, on2(1)) +
+          ['m', 'n', 'R'].map(function (q, i) { var c = q === mam || q === szu; return '<rect x="' + (X[i] - 44) + '" y="66" width="88" height="44" rx="10" style="fill:' + (c ? 'var(--accent-soft,#e6f2f2)' : 'var(--surface,#fff)') + ';stroke:' + (c ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)') + '" stroke-width="' + (c ? 2.5 : 1.5) + '"/><text x="' + X[i] + '" y="94" text-anchor="middle" font-size="18" font-weight="700" font-family="system-ui,sans-serif" style="fill:var(--text)">' + naz[q] + '<tspan font-size="12.5" font-weight="400" dx="5">' + jed[q] + '</tspan></text>'; }).join('');
+        var kr = []; if (pr) { if (a === 0) kr.push(['n = m : M', z.d.mn]); if (b === 2) kr.push([z.R + ' = n · ' + z.k, z.d.nR]); } else { if (a === 2) kr.push(['n = ' + z.R + ' : ' + z.k, z.d.Rn]); if (b === 0) kr.push(['m = n · M', z.d.nm]); }
+        w.innerHTML = kr.map(function (q, i) { return '<div><b>' + (kr.length > 1 ? (i + 1) + '. ' : '') + q[0] + '</b> &nbsp; ' + q[1] + '</div>'; }).join('') + '<div style="font-size:13.5px;color:var(--text-soft)">Przykład: ' + z.subst + '. ' + (kr.length > 1 ? 'Dwa kroki, bo droga zawsze prowadzi przez mole. ' : '') + z.k + ' — ' + z.op + '.</div>';
+      }
+      odsw();
+    }
+  });
+})();
+
+/* KLOCEK: krzywe-rozpuszczalnosci (v2, SVG) — rozpuszczalność (g substancji na 100 g wody) a temperatura.
+   Dane: tabela A z LKO-KRZYWE i tabela z R03. Między punktami tabeli krzywa jest wygładzona (monotonicznie) — odczyt „ok.”.
+   Opcje (w lekcji): tryb="odczyt"       (domyślnie) wykres + zlewka: przesuwasz punkt (T, m), zlewka pokazuje osad
+                     tryb="chlodzenie"   nasycony roztwór stygnie od T1 do T2; osad i pełny zapis obliczenia
+                     tryb="oczyszczanie" KNO₃ z domieszką NaCl: ile „mieści” woda, co wypada, co zostaje
+                     tryb="stezenie"     masa roztworu = 100 g wody + S; dlaczego 110/100 to nie stężenie
+                     subst="KNO3,NaCl"   lista kluczy z DANE (pierwsza = wybrana na starcie)
+                     T="60" m="120"      punkt startowy (tryb odczyt) · T1 T2 mw — start trybu chłodzenie · strefy="0" bez podpisów stref */
+(function () {
+  var DANE = {
+    'KNO3':     {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[20, 32], [40, 62], [60, 110], [80, 167]]},
+    'NaCl':     {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[20, 36], [40, 36.5], [60, 37], [80, 38]]},
+    'NH4Cl':    {nazwa: 'NH₄Cl', kolor: '#16a34a', pkt: [[20, 37], [40, 46], [60, 55], [80, 66]]},
+    'KNO3-R03': {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[0, 13], [20, 32], [40, 64], [60, 110], [80, 169]]},
+    'NaCl-R03': {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[0, 36], [20, 36], [40, 37], [60, 37], [80, 38]]}
+  };
+  /* styczne Fritscha–Carlsona: krzywa gładka i bez fałszywych „górek” między punktami */
+  Object.keys(DANE).forEach(function (k) {
+    var p = DANE[k].pkt, n = p.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+    DANE[k].m = m;
+  });
+  function S(k, T) {
+    var d = DANE[k], p = d.pkt, i = 0;
+    T = Math.max(p[0][0], Math.min(p[p.length - 1][0], T));
+    while (i < p.length - 2 && T > p[i + 1][0]) i++;
+    var h = p[i + 1][0] - p[i][0], t = (T - p[i][0]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * p[i][1] + (t3 - 2 * t2 + t) * h * d.m[i] + (3 * t2 - 2 * t3) * p[i + 1][1] + (t3 - t2) * h * d.m[i + 1];
+  }
+  function zTabeli(k, T) { return DANE[k].pkt.some(function (q) { return q[0] === T; }); }
+  function L(v, n) { var a = Math.pow(10, n === undefined ? 1 : n); return String(Math.round(v * a) / a).replace('.', ','); }
+  function Sr(k, T) { var v = S(k, T); return zTabeli(k, T) ? v : Math.round(v); }
+
+  var uid = 0;
+  function ramka(host, cls) { host.innerHTML = '<div class="kr ' + (cls || '') + '"></div>'; return host.firstChild; }
+  function css() {
+    if (document.getElementById('kr-css')) return;
+    var s = document.createElement('style'); s.id = 'kr-css';
+    s.textContent = '.kr{font-size:15px;color:var(--text)}.kr svg{display:block;width:100%;height:auto;overflow:visible}.kr text{font-family:system-ui,sans-serif;fill:var(--text-soft,#4a5568)}' +
+      '.kr-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);grid-template-areas:"g z" "s s";gap:4px 14px;align-items:end}.kr-2>svg:first-child{grid-area:g}.kr-2>svg+svg{grid-area:z}.kr-2>.kr-su{grid-area:s}.kr-ch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}' +
+      '.kr-w{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.55}.kr-w b{color:var(--text)}.kr-w p{margin:0 0 4px}.kr-w p:last-child{margin:0}' +
+      '.kr-st{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--surface,#fff)}.kr-su{margin-top:8px}.kr-go{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:999px;background:var(--accent,#0d6868);color:var(--bg,#fff);cursor:pointer;margin:6px 6px 0 0}' +
+      '.kr-ok{color:var(--c-basic,#2e7d4f);font-weight:700}.kr-zle{color:var(--c-error,#b83a45);font-weight:700}' +
+      '@media(max-width:560px){.kr-2{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"g g" "z s";align-items:center}.kr-2 label>span{flex:1 0 100%!important}}';
+    document.head.appendChild(s);
+  }
+
+  /* wykres: zwraca {svg, px, py, naT, naM, warstwa} */
+  function wykres(keys, Mmax, W, H) {
+    var l = 46, r = 10, t = 12, b = 40, T0 = Math.min.apply(null, keys.map(function (k) { return DANE[k].pkt[0][0]; })), T1 = 80;
+    var px = function (T) { return l + (T - T0) / (T1 - T0) * (W - l - r); }, py = function (m) { return H - b - m / Mmax * (H - t - b); }, o = '', i;
+    for (i = T0; i <= T1; i += 10) o += '<line x1="' + px(i) + '" x2="' + px(i) + '" y1="' + t + '" y2="' + (H - b) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 20 ? .6 : 1) + '"/>' + (i % 20 ? '' : '<text x="' + px(i) + '" y="' + (H - b + 16) + '" text-anchor="middle" font-size="12">' + i + '</text>');
+    for (i = 0; i <= Mmax; i += 20) o += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + py(i) + '" y2="' + py(i) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 40 ? .6 : 1) + '"/>' + (i % 40 ? '' : '<text x="' + (l - 6) + '" y="' + (py(i) + 4) + '" text-anchor="end" font-size="12">' + i + '</text>');
+    o += '<path d="M' + l + ' ' + t + 'V' + (H - b) + 'H' + (W - r) + '" fill="none" style="stroke:var(--text-soft,#4a5568)" stroke-width="1.5"/>' +
+      '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12">temperatura (°C)</text>' +
+      '<text transform="translate(9 ' + ((t + H - b) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12">g na 100 g wody</text>';
+    return {o: o, px: px, py: py, T0: T0, T1: T1, W: W, H: H, l: l, t: t, b: b, r: r, Mmax: Mmax,
+      linia: function (k) { var d = '', T; for (T = DANE[k].pkt[0][0]; T <= 80; T += 1) d += (d ? 'L' : 'M') + px(T).toFixed(1) + ' ' + py(S(k, T)).toFixed(1); return d; },
+      krzywa: function (k, on) {
+        return '<path d="' + this.linia(k) + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="' + (on ? 3 : 2) + '" stroke-linecap="round" opacity="' + (on ? 1 : .38) + '"/>' +
+          DANE[k].pkt.map(function (q) { return '<circle cx="' + px(q[0]) + '" cy="' + py(q[1]) + '" r="' + (on ? 3.5 : 2.5) + '" fill="' + DANE[k].kolor + '" opacity="' + (on ? 1 : .38) + '"/>'; }).join('');
+      }};
+  }
+
+  /* zlewka: masa rozpuszczona r, osad os (g na 100 g wody), T */
+  function zlewka(r, os, T, podpis) {
+    var o = '', hh = Math.min(62, os * .52), i, id = 'krz' + (++uid);
+    var dno = 176, a = [], los = function (n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+    o += '<defs><clipPath id="' + id + '"><path d="M14 40V168q0 10 10 10H96q10 0 10-10V40Z"/></clipPath></defs>';
+    o += '<g clip-path="url(#' + id + ')"><rect x="14" y="70" width="92" height="110" fill="#bee1f5" opacity=".75"/><ellipse cx="60" cy="70" rx="46" ry="5" fill="#d9eefa"/>';
+    var n = Math.min(46, Math.round(r / 3.6));                       // drobiny rozpuszczone: rozproszone w całej cieczy
+    for (i = 0; i < n; i++) o += '<circle cx="' + (20 + los(i + 3) * 80).toFixed(1) + '" cy="' + (78 + los(i + 91) * (92 - hh)).toFixed(1) + '" r="1.7" fill="#3b7fb0" opacity=".65"/>';
+    if (os > .4) {                                                     // kryształy: wzgórek na dnie
+      var g = Math.max(4, Math.round(os * 1.15));
+      for (i = 0; i < g; i++) { var u = los(i + 7) * 2 - 1, x = 60 + u * 40, y = dno - 3 - los(i + 55) * hh * (1 - u * u * .75), s = 5 + los(i + 200) * 4; a.push([y, '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" transform="rotate(' + Math.round(los(i + 9) * 90) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#fdfefe" stroke="#8fa3b5" stroke-width=".9"/>']); }
+      a.sort(function (p, q) { return p[0] - q[0]; }).forEach(function (q) { o += q[1]; });
+    }
+    o += '</g><path d="M8 34h6V168q0 10 10 10H96q10 0 10-10V34h6" fill="none" style="stroke:var(--text-muted,#7f8da0)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 46V160" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>';
+    var tH = 12 + (T / 90) * 62;                                       // termometr
+    o += '<rect x="86" y="14" width="8" height="96" rx="4" fill="#fff" stroke="#7f8da0" stroke-width="1.2"/><rect x="88.4" y="' + (104 - tH) + '" width="3.2" height="' + tH + '" fill="#dc2626"/><circle cx="90" cy="108" r="6.5" fill="#dc2626" stroke="#7f8da0" stroke-width="1"/>';
+    o += '<text x="78" y="24" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--text)">' + Math.round(T) + ' °C</text>';
+    o += '<text x="60" y="196" text-anchor="middle" font-size="12.5">' + podpis + '</text>';
+    return o;
+  }
+  var zlSvg = function (tytul) { return '<svg viewBox="0 0 120 202" role="img" aria-label="' + tytul + '"></svg>'; };
+
+  function suw(box, et, mn, mx, st, w, f) { var l = KLOCKI.ui.suwak(et, mn, mx, st, w, f); box.appendChild(l); return l.querySelector('input'); }
+  function chipy(box, keys, akt, f) {
+    var bs = keys.map(function (k) { var b = KLOCKI.ui.chip(DANE[k].nazwa, k === akt, function () { bs.forEach(function (c, i) { KLOCKI.ui.zaznacz(c, keys[i] === k); }); f(k); }); box.appendChild(b); return b; });
+  }
+
+  /* ------------------------------------------------ tryb: odczyt */
+  function odczyt(host, opc, keys) {
+    var R = ramka(host, 'kr-odczyt'), k = keys[0], T = Number(opc.T), m = Number(opc.m);
+    if (isNaN(T)) T = 40; if (opc.m === null || isNaN(m)) m = Math.round(S(k, T) * .6);
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 300" role="img" aria-label="Wykres krzywych rozpuszczalności z ruchomym punktem"></svg>' + zlSvg('Zlewka ze 100 g wody') + '<div class="kr-su"></div></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 300);
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    var su = R.querySelector('.kr-su'), gotowe = false;
+    var iT = suw(su, 'Temperatura', A.T0, 80, 1, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    var im = suw(su, 'Wsypano soli', 0, 180, 1, m, function (v, e) { m = v; e.textContent = v + ' g'; if (gotowe) rys(); });
+    function rys() {
+      var s = Sr(k, T), os = Math.max(0, m - s), rr = Math.min(m, s), rowno = Math.abs(m - s) < .75;
+      var stan = rowno ? ['nasycony', 'var(--c-understand,#2b5e9c)'] : m > s ? ['nasycony z osadem', 'var(--c-error,#b83a45)'] : ['nienasycony', 'var(--c-basic,#2e7d4f)'];
+      var ln = A.linia(k), dol = 'L' + A.px(80) + ' ' + A.py(0) + 'L' + A.px(A.T0) + ' ' + A.py(0) + 'Z', gora = 'L' + A.px(80) + ' ' + A.t + 'L' + A.px(A.T0) + ' ' + A.t + 'Z';
+      g.innerHTML = '<path d="' + ln + gora + '" style="fill:var(--c-error,#b83a45)" opacity="' + (m > s && !rowno ? .14 : .05) + '"/><path d="' + ln + dol + '" style="fill:var(--c-basic,#2e7d4f)" opacity="' + (m < s && !rowno ? .16 : .06) + '"/>' + A.o +
+        (Number(opc.strefy) === 0 ? '' : '<text x="' + (A.l + 10) + '" y="30" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">nad krzywą: osad na dnie</text><text x="' + (400 - A.r - 8) + '" y="' + (A.py(0) - 8) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">pod krzywą: jeszcze się zmieści</text>') +
+        keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.px(T) + ' ' + A.py(0) + 'V' + A.py(s) + 'H' + A.l + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        '<line x1="' + A.px(T) + '" x2="' + A.px(T) + '" y1="' + A.py(m) + '" y2="' + A.py(s) + '" style="stroke:' + stan[1] + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="22" fill="transparent" class="kr-h" style="cursor:grab;touch-action:none"/><circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2" pointer-events="none"/>';
+      z.innerHTML = zlewka(rr, os, T, os > .75 ? 'osad: ' + L(os) + ' g' : 'bez osadu');
+      var ok = zTabeli(k, T) ? '' : 'ok. ';
+      w.innerHTML = '<p><span class="kr-st" style="background:' + stan[1] + '">roztwór ' + stan[0] + '</span></p><p>W ' + T + ' °C w 100 g wody mieści się ' + ok + '<b>' + L(s) + ' g</b> ' + DANE[k].nazwa + '. Wsypano <b>' + L(m) + ' g</b>.</p><p>' +
+        (rowno ? 'Punkt leży na krzywej: rozpuściło się wszystko i nic więcej się nie zmieści.' : m > s ? 'Nadmiar na dnie: ' + L(m) + ' − ' + L(s) + ' = <b>' + ok + L(os) + ' g</b>.' : 'Zmieści się jeszcze: ' + L(s) + ' − ' + L(m) + ' = <b>' + ok + L(s - m) + ' g</b>.') + '</p>';
+    }
+    function zPkt(e) {
+      var b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 400, y = (e.clientY - b.top) / b.height * 300;
+      iT.value = A.T0 + (x - A.l) / (400 - A.l - A.r) * (80 - A.T0); im.value = (300 - A.b - y) / (300 - A.t - A.b) * 180;
+      iT.dispatchEvent(new Event('input')); im.dispatchEvent(new Event('input'));
+    }
+    var ciag = false;
+    g.addEventListener('pointerdown', function (e) { if (e.target.classList.contains('kr-h')) { ciag = true; e.preventDefault(); } });
+    window.addEventListener('pointermove', function (e) { if (ciag) zPkt(e); }); window.addEventListener('pointerup', function () { ciag = false; }); window.addEventListener('pointercancel', function () { ciag = false; });
+    g.addEventListener('click', function (e) { if (!e.target.classList.contains('kr-h')) zPkt(e); });
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: chłodzenie */
+  function chlodzenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T1 = Number(opc.T1) || 60, T2 = Number(opc.T2) || 20, mw = Number(opc.mw) || 100, T = T1, raf = 0;
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 270" role="img" aria-label="Punkt zjeżdża po krzywej podczas chłodzenia"></svg>' + zlSvg('Zlewka: podczas chłodzenia wypadają kryształy') + '<div class="kr-su"></div></div><button type="button" class="kr-go">Ochłodź</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 270), go = R.querySelector('.kr-go'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; reset(); });
+    var su = R.querySelector('.kr-su');
+    suw(su, 'Start: T₁', 40, 80, 20, T1, function (v, e) { T1 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Koniec: T₂', 20, 60, 20, T2, function (v, e) { T2 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Masa wody', 50, 300, 50, mw, function (v, e) { mw = v; e.textContent = v + ' g'; if (gotowe) reset(); });
+    function reset() { cancelAnimationFrame(raf); T = T1; go.textContent = 'Ochłodź'; go.disabled = T2 >= T1; go.style.opacity = go.disabled ? .45 : 1; rys(); }
+    function rys() {
+      var s1 = S(k, T1), s = S(k, T), s2 = S(k, T2), kon = T === T2 && T2 < T1;
+      g.innerHTML = A.o + keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.l + ' ' + A.py(s1) + 'H' + A.px(T1) + 'M' + A.l + ' ' + A.py(s) + 'H' + A.px(T) + '" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        (s1 - s > .5 ? '<line x1="' + (A.l + 14) + '" x2="' + (A.l + 14) + '" y1="' + A.py(s1) + '" y2="' + A.py(s) + '" style="stroke:var(--c-error,#b83a45)" stroke-width="5"/>' + (A.py(s) - A.py(s1) > 16 ? '<text x="' + (A.l + 23) + '" y="' + ((A.py(s1) + A.py(s)) / 2 + 5) + '" font-size="13.5" font-weight="700" style="fill:var(--c-error,#b83a45);paint-order:stroke;stroke:var(--surface,#fff);stroke-width:4px">wypada ' + L(s1 - s, 0) + ' g</text>' : '') : '') +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(s) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2"/>';
+      z.innerHTML = zlewka(s, s1 - s, T, s1 - s > .05 ? 'osad: ' + L((s1 - s) * mw / 100, kon ? 1 : 0) + ' g' : 'nasycony');
+      if (T2 >= T1) w.innerHTML = '<p>Ustaw T₂ niższe niż T₁.</p>';
+      else w.innerHTML = '<p>1. Odczyt: w ' + T1 + ' °C <b>' + L(s1) + ' g</b>, w ' + T2 + ' °C <b>' + L(s2) + ' g</b> (na 100 g wody).</p><p>2. Różnica: ' + L(s1) + ' − ' + L(s2) + ' = <b>' + L(s1 - s2) + ' g</b> na każde 100 g wody.</p><p>3. Skalowanie: ' + L(s1 - s2) + ' · ' + mw + ' / 100 = <b' + (kon ? ' class="kr-ok"' : '') + '>' + L((s1 - s2) * mw / 100) + ' g osadu</b>.</p>';
+    }
+    go.onclick = function () {
+      if (T === T2) { reset(); return; }
+      cancelAnimationFrame(raf); var t0 = performance.now(), cz = (typeof RM !== 'undefined' && RM) ? 1 : 3200;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); T = u >= 1 ? T2 : T1 + (T2 - T1) * u; rys(); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; reset();
+  }
+
+  /* ------------------------------------------------ tryb: oczyszczanie */
+  function oczyszczanie(host, opc) {
+    var R = ramka(host), M = {KNO3: Number(opc.mK) || 110, NaCl: Number(opc.mN) || 6}, T = 60, raf = 0;
+    R.innerHTML = '<svg viewBox="0 0 400 236" role="img" aria-label="Dwa pojemniki: ile KNO₃ i NaCl mieści 100 g wody"></svg><div class="kr-su"></div><button type="button" class="kr-go">Ochłodź do 20 °C</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), go = R.querySelector('.kr-go'), gotowe = false;
+    var iT = suw(R.querySelector('.kr-su'), 'Temperatura', 20, 60, 1, 60, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var o = '', os = {}, sk = 330 / 120;
+      ['KNO3', 'NaCl'].forEach(function (k, i) {
+        var y = 34 + i * 104, s = S(k, T), roz = Math.min(M[k], s), c = os[k] = Math.max(0, M[k] - s), d = DANE[k];
+        o += '<text x="10" y="' + (y - 12) + '" font-size="14.5" font-weight="700" style="fill:var(--text)">' + d.nazwa + '</text><text x="70" y="' + (y - 12) + '" font-size="12.5">woda mieści ' + (zTabeli(k, T) ? '' : 'ok. ') + L(s, zTabeli(k, T) ? 1 : 0) + ' g</text>' +
+          '<rect x="10" y="' + y + '" width="' + s * sk + '" height="34" rx="4" fill="#bee1f5" opacity=".45"/><rect x="10" y="' + y + '" width="' + roz * sk + '" height="34" rx="4" fill="' + d.kolor + '" opacity=".72"/>' +
+          (c > .5 ? '<rect x="' + (10 + s * sk) + '" y="' + y + '" width="' + c * sk + '" height="34" rx="4" fill="#fdfefe" stroke="#8fa3b5" stroke-width="1.5" stroke-dasharray="2 2"/>' : '') +
+          '<path d="M' + (10 + s * sk) + ' ' + (y - 6) + 'v46" style="stroke:var(--text)" stroke-width="2.5"/>' +
+          '<text x="10" y="' + (y + 52) + '" font-size="12.5">w roztworze: ' + L(roz, zTabeli(k, T) ? 1 : 0) + ' g</text>' + (c > .5 ? '<text x="' + (10 + M[k] * sk) + '" y="' + (y + 52) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">kryształy: ' + L(c, zTabeli(k, T) ? 1 : 0) + ' g</text>' : '');
+      });
+      g.innerHTML = o + '<text x="10" y="230" font-size="12">pionowa kreska = granica: tyle mieści 100 g wody</text>';
+      w.innerHTML = os.KNO3 < .5 ? '<p>W 60 °C wszystko jest rozpuszczone: ' + L(M.KNO3) + ' g KNO₃ i ' + L(M.NaCl) + ' g NaCl w 100 g wody.</p>' : '<p>Granica KNO₃ przesunęła się w lewo, więc nadmiar <b>wypada jako kryształy</b>. Granica NaCl prawie stoi, a ' + L(M.NaCl) + ' g to dużo mniej, niż woda mieści, więc <b>sól kuchenna zostaje w wodzie</b>.</p>' + (T === 20 ? '<p class="kr-ok">Na sączku: ' + L(os.KNO3) + ' g KNO₃ bez NaCl.</p>' : '');
+    }
+    go.onclick = function () {
+      cancelAnimationFrame(raf); if (T <= 20) { iT.value = 60; iT.dispatchEvent(new Event('input')); go.textContent = 'Ochłodź do 20 °C'; return; }
+      var t0 = performance.now(), Tp = T, cz = (typeof RM !== 'undefined' && RM) ? 1 : 3000;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); iT.value = Tp + (20 - Tp) * u; iT.dispatchEvent(new Event('input')); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: stężenie */
+  function stezenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T = Number(opc.T) || 60;
+    R.innerHTML = '<div class="kr-ch"></div><svg viewBox="0 0 400 128" role="img" aria-label="Pasek: 100 g wody i rozpuszczona sól razem tworzą masę roztworu"></svg><div class="kr-su"></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    suw(R.querySelector('.kr-su'), 'Temperatura', 20, 80, 20, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var s = S(k, T), sk = 380 / 267, a = 10 + 100 * sk, e = a + s * sk, zl = s / 100 * 100, ok = s / (100 + s) * 100;
+      g.innerHTML = '<rect x="10" y="26" width="' + 100 * sk + '" height="40" fill="#bee1f5"/><rect x="' + a + '" y="26" width="' + s * sk + '" height="40" fill="' + DANE[k].kolor + '" opacity=".78"/><rect x="10" y="26" width="' + (e - 10) + '" height="40" rx="3" fill="none" style="stroke:var(--text-soft)" stroke-width="1.5"/>' +
+        '<text x="' + (10 + 50 * sk) + '" y="51" text-anchor="middle" font-size="14" font-weight="700" style="fill:#0f172a">woda 100 g</text><text x="' + ((a + e) / 2) + '" y="18" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--text)">' + DANE[k].nazwa + ' ' + L(s) + ' g</text>' +
+        '<path d="M10 76v8H' + e + 'v-8" fill="none" style="stroke:var(--c-basic,#2e7d4f)" stroke-width="2.5"/><text x="10" y="106" font-size="14" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">cały roztwór: 100 + ' + L(s) + ' = ' + L(100 + s) + ' g</text>';
+      w.innerHTML = '<p><span class="kr-ok">✓ ' + L(s) + ' / ' + L(100 + s) + ' · 100% ≈ ' + L(ok) + '%</span> — sól dzielisz przez cały roztwór.</p><p><span class="kr-zle">✗ ' + L(s) + ' / 100 · 100% = ' + L(zl) + '%</span> — to dzielenie przez samą wodę' + (zl > 100 ? '; wynik ponad 100% od razu zdradza błąd.' : '; wynik wygląda rozsądnie, więc łatwo go przeoczyć.') + '</p>';
+    }
+    gotowe = true; rys();
+  }
+
+  KLOCKI.def('krzywe-rozpuszczalnosci', {
+    opis: 'Krzywe rozpuszczalności z ruchomym punktem i zlewką; tryby: odczyt, chłodzenie (masa osadu), oczyszczanie KNO₃ z NaCl, stężenie roztworu nasyconego.',
+    domyslne: {tryb: 'odczyt', subst: 'KNO3,NaCl,NH4Cl', T: 60, m: null, strefy: 1},
+    html: function (host, opc) {
+      css();
+      var keys = String(opc.subst || 'KNO3').split(',').map(function (k) { return k.trim(); }).filter(function (k) { return DANE[k]; });
+      if (!keys.length) keys = ['KNO3'];
+      ({chlodzenie: chlodzenie, oczyszczanie: oczyszczanie, stezenie: stezenie}[opc.tryb] || odczyt)(host, opc, keys);
+    }
+  });
+  KLOCKI.rozpKrzywe = {S: S, DANE: DANE};   // do testów
+})();
+
+/* KLOCEK: skala-ph — suwak pH 0–14: barwy trzech wskaźników i papierka uniwersalnego, przykłady substancji, odczyn, stężenie H⁺.
+   Opcje: ph (2). Barwy wskaźników orientacyjne; przykłady to wartości przybliżone. */
+(function () {
+  var U = ['#c81e1e', '#dc3a1a', '#e8581a', '#f07d1a', '#f3a31c', '#efc62a', '#c9cf35', '#5fae3f', '#2f9e6a', '#1f8f94', '#2477b8', '#2f5bb3', '#3f45a6', '#523a9c', '#5b2f8f'];
+  var P = [[0, 'kwas akumulatorowy'], [2, 'sok z cytryny'], [3, 'ocet'], [5.6, 'woda deszczowa'], [7, 'czysta woda (25 °C)'], [7.4, 'krew'], [9.5, 'roztwór mydła'], [11, 'woda amoniakalna'], [12.5, 'wybielacz'], [14, 'NaOH 1 mol/dm³']];
+  function mix(a, b, k) { var h = function (c, i) { return parseInt(c.substr(1 + 2 * i, 2), 16); }, r = [0, 1, 2].map(function (i) { return Math.round(h(a, i) + (h(b, i) - h(a, i)) * k); }); return 'rgb(' + r + ')'; }
+  function uni(p) { var i = Math.min(13, Math.floor(p)); return mix(U[i], U[i + 1], p - i); }
+  function prog(p, a, b, x, y) { return p <= a ? x : p >= b ? y : mix(x, y, (p - a) / (b - a)); }
+  var WSK = [
+    ['lakmus', function (p) { return p < 6.5 ? prog(p, 4.5, 6.5, '#cf2f2f', '#8a5aa8') : prog(p, 6.5, 8.3, '#8a5aa8', '#2f56b8'); }, function (p) { return p < 5 ? 'czerwony' : p > 8 ? 'niebieski' : 'fioletowy'; }],
+    ['fenoloftaleina', function (p) { return prog(p, 8.2, 10, '#eef2f4', '#c2187a'); }, function (p) { return p < 8.2 ? 'bezbarwna' : p < 9 ? 'jasnoróżowa' : 'malinowa'; }],
+    ['oranż metylowy', function (p) { return prog(p, 3.1, 4.4, '#d63324', '#efc02a'); }, function (p) { return p < 3.1 ? 'czerwony' : p > 4.4 ? 'żółty' : 'pomarańczowy'; }],
+    ['papierek uniwersalny', uni, function () { return 'odczytaj ze skali'; }]];
+  KLOCKI.def('skala-ph', {
+    opis: 'Skala pH od 0 do 14 z suwakiem: barwy wskaźników, przykłady substancji i odczyn roztworu.',
+    domyslne: {ph: 2},
+    html: function (host, opc) {
+      var g = 'linear-gradient(90deg,' + U.map(function (c, i) { return c + ' ' + (i / 14 * 100).toFixed(1) + '%'; }).join(',') + ')';
+      host.innerHTML = '<div style="font-size:15px"><div class="sp-o" aria-live="polite" style="min-height:52px"></div>' +
+        '<input type="range" min="0" max="14" step="0.1" aria-label="pH" style="width:100%;margin:6px 0;accent-color:var(--accent,#0d6868);min-height:32px">' +
+        '<div style="height:18px;border-radius:5px;background:' + g + '"></div><div style="display:flex;justify-content:space-between;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--text-soft,#64748b)"><span>0 kwasowy</span><span>7 obojętny</span><span>zasadowy 14</span></div>' +
+        '<div class="sp-w" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0"></div><div class="sp-p" style="display:flex;flex-wrap:wrap;gap:4px"></div></div>';
+      var q = function (s) { return host.querySelector(s); }, inp = q('input'), przyc = [];
+      WSK.forEach(function (w) { var d = document.createElement('div'); d.style.cssText = 'border:1px solid var(--border,#cbd5e1);border-radius:9px;overflow:hidden;font-size:13px'; d.innerHTML = '<div style="height:30px;border-bottom:1px solid var(--border,#cbd5e1)"></div><div style="padding:6px 9px"><b>' + w[0] + '</b><br><span></span></div>'; w.el = d; q('.sp-w').appendChild(d); });
+      function rys() {
+        var p = +inp.value, od = p < 6.95 ? 'kwasowy' : p > 7.05 ? 'zasadowy' : 'obojętny', r = Math.round((7 - p) * 10) / 10, txt = p.toFixed(1).replace('.', ',');
+        var por = od === 'obojętny' ? 'Jonów H⁺ i OH⁻ jest tyle samo.' : 'Jonów H⁺ jest ' + (Math.abs(r) % 1 ? 'około ' : '') + Math.round(Math.pow(10, Math.abs(r))).toLocaleString('pl-PL') + ' razy ' + (r > 0 ? 'więcej' : 'mniej') + ' niż przy pH 7.';
+        q('.sp-o').innerHTML = '<b style="font-size:19px">pH ' + txt + ': odczyn ' + od + '</b><br>' + por;
+        WSK.forEach(function (w) { w.el.firstChild.style.background = w[1](p); w.el.querySelector('span').textContent = w[2](p); });
+        przyc.forEach(function (b, i) { KLOCKI.ui.zaznacz(b, Math.abs(P[i][0] - p) < 0.05); });
+      }
+      P.forEach(function (x) { var b = KLOCKI.ui.btn(x[1] + ' ~' + String(x[0]).replace('.', ','), function () { inp.value = x[0]; rys(); }); przyc.push(b); q('.sp-p').appendChild(b); });
+      inp.value = opc.ph; inp.addEventListener('input', rys); rys();
+    }
+  });
+})();
+
+/* KLOCEK: elektroliza-wody — woda z H₂SO₄, dwie elektrody i dwie probówki: gazy zbierają się w stosunku objętości 2 : 1; start kliknięciem.
+   Licznik: objętość i masa obu gazów (warunki normalne 22,4 dm³/mol). */
+(function () {
+  KLOCKI.def('elektroliza-wody', {
+    opis: 'Elektroliza wody: na katodzie wodór, na anodzie tlen, objętości 2 : 1, masy 1 : 8.',
+    domyslne: {},
+    html: function (host) {
+      var gl = function (x, k) { return '<path d="M' + (x - 16) + ',190 V50 a16,16 0 0 1 32,0 V190" fill="none" stroke="#7f95a5" stroke-width="2.5"/><rect class="g' + k + '" x="' + (x - 14.5) + '" width="29" y="36" height="0" fill="var(--surface,#fff)" stroke="none"/><path class="m' + k + '" d="" stroke="#3f8fc4" stroke-width="1.6" fill="none"/><rect x="' + (x - 4) + '" y="150" width="8" height="72" rx="1.5" fill="#6b7680"/><path d="M' + x + ',222 V262" stroke="#4a5560" stroke-width="2.5"/>'; };
+      host.innerHTML = '<svg viewBox="0 0 360 300" role="img" aria-label="Elektroliza wody" style="display:block;width:100%;max-width:460px;margin:0 auto;font:600 13px Inter,system-ui,sans-serif">' +
+        '<path d="M70,110 V222 Q70,234 82,234 H278 Q290,234 290,222 V110" fill="none" stroke="#7f95a5" stroke-width="3"/><path d="M72,124 H288 V222 Q288,232 278,232 H82 Q72,232 72,222Z" fill="#bfe0f2" fill-opacity=".7"/>' +
+        '<g class="wn"><rect x="117.500" y="36" width="29" height="154" fill="#bfe0f2" fill-opacity=".7"/><rect x="213.500" y="36" width="29" height="154" fill="#bfe0f2" fill-opacity=".7"/></g>' + gl(132, 'h') + gl(228, 'o') + '<g class="b"></g>' +
+        '<path d="M132,262 H162 M198,262 H228" stroke="#4a5560" stroke-width="2.5"/><rect x="162" y="250" width="36" height="24" rx="4" fill="#e9edf1" stroke="#4a5560" stroke-width="1.5"/><text x="171" y="267" text-anchor="middle" fill="#24303a">−</text><text x="189" y="267" text-anchor="middle" fill="#24303a">+</text>' +
+        '<g fill="currentColor"><text x="108" y="60" text-anchor="end">H₂</text><text x="252" y="60">O₂</text><text x="116" y="286" text-anchor="middle">katoda (−)</text><text x="244" y="286" text-anchor="middle">anoda (+)</text></g></svg>' +
+        '<div class="ew-t" aria-live="polite" style="text-align:center;font-size:15px;min-height:48px;font-variant-numeric:tabular-nums"></div><div class="ew-b" style="text-align:center"></div>';
+      var q = function (s) { return host.querySelector(s); }, v = 0, gra = false, NS = 'http://www.w3.org/2000/svg', B = [], MAX = 120;
+      for (var i = 0; i < 18; i++) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', i % 3 ? 2 : 2.8); c.setAttribute('fill', '#fff'); c.setAttribute('stroke', '#3f8fc4'); q('.b').appendChild(c); B.push({c: c, l: i < 12, f: (i * 0.37) % 1, d: (i * 7) % 13 - 6}); }
+      function poziom(k, x, h) { q('.g' + k).setAttribute('height', h); q('.g' + k).setAttribute('visibility', h > 1 ? 'visible' : 'hidden'); q('.m' + k).setAttribute('d', h > 1 ? 'M' + (x - 14) + ',' + (36 + h) + ' H' + (x + 14) : ''); }
+      function rys(t) {
+        poziom('h', 132, v * 1.0); poziom('o', 228, v * 0.5);
+        B.forEach(function (b) { var dno = 200, gora = 40 + v * (b.l ? 1 : .5), u = (b.f + t * .55) % 1; b.c.setAttribute('cx', (b.l ? 132 : 228) + b.d); b.c.setAttribute('cy', dno - (dno - gora) * u); b.c.setAttribute('visibility', gra ? 'visible' : 'hidden'); });
+        var n = v / MAX, P = function (x, d) { return x.toFixed(d).replace('.', ','); };
+        q('.ew-t').innerHTML = v ? '<b>objętość</b> H₂ ' + P(44.8 * n, 1) + ' dm³ : O₂ ' + P(22.4 * n, 1) + ' dm³ = <b>2 : 1</b><br><b>masa</b> H₂ ' + P(4 * n, 1) + ' g : O₂ ' + P(32 * n, 1) + ' g = <b>1 : 8</b>' : '2 H₂O → 2 H₂ + O₂<br>Przewidź: po której stronie będzie więcej gazu?';
+      }
+      var b = KLOCKI.ui.btn('▶ włącz prąd', function () { if (v >= MAX) v = 0; gra = !gra; lab(); rys(0); });
+      function lab() { b.textContent = gra ? '⏸ wyłącz prąd' : v >= MAX ? '↺ jeszcze raz' : '▶ włącz prąd'; }
+      q('.ew-b').appendChild(b);
+      KLOCKI.ui.anim(host, function (dt, t) { if (!gra) return; v = Math.min(MAX, v + dt * 14); if (v >= MAX) { gra = false; lab(); } rys(t); });
+      rys(0);
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){
@@ -1210,16 +1973,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1239,17 +2014,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1258,7 +2050,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1270,7 +2062,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);
@@ -1302,7 +2094,7 @@ CHE.LITE_MOUNT();
 /* nawigacja.js — hamburger ze spisem treści + zakładka czytania (wspólne: lekcje CHE z silnikiem i lekcje „lite”). */
 /* pływający hamburger (lewy górny róg): wysuwany spis treści z linków .toc-links lekcji, podświetla bieżącą sekcję (2026-10-11) */
 (function(){
-function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab'))return;
+function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab')||document.querySelector('.lk-bar'))return;   /* wspólny szablon ma „Spis” w pasku */
  var fab=document.createElement('button');fab.id='che-toc-fab';fab.type='button';fab.className='che-toc-fab';fab.setAttribute('aria-label','Spis treści');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','che-toc-drawer');fab.innerHTML='<span></span><span></span><span></span>';
  var ov=document.createElement('div');ov.className='che-toc-ov';
  var dr=document.createElement('aside');dr.id='che-toc-drawer';dr.className='che-toc-drawer';dr.setAttribute('aria-label','Spis treści');dr.setAttribute('aria-hidden','true');

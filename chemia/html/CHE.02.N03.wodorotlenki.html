@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.02.N03.wodorotlenki">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -797,7 +854,7 @@ h3.sub-h{margin-top:18px}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">N03 Wodorotlenki i zasady</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">N02 · CHEMIA · MASTER LAB v9.0</div><h1>Wodorotlenki i zasady</h1><p class="lead">Kation metalu + OH⁻ → wzór M(OH)ₙ, nawias i nazwy; rozpuszczalność, wodorotlenek a zasada, dysocjacja i odczyn; trzy metody otrzymywania, strącanie, zobojętnianie, wskaźniki, amfoteryczność. Modele, liczby i równania z silnika CHE.HYDROXIDES.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">AMBITNE</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#wprowadzenie">1. Wprowadzenie</a><a class="toc-link" href="#cele">2. Cele lekcji</a><a class="toc-link" href="#kompas">3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#pytanie">4. Pytanie przewodnie i problem startowy</a><a class="toc-link" href="#wyklad">Wykład — wodorotlenek od zera</a><a class="toc-link" href="#budowa">5. Definicja, budowa i nazewnictwo</a><a class="toc-link" href="#wlasciwosci">6. Właściwości: rozpuszczalność, zasada, dysocjacja i odczyn</a><a class="toc-link" href="#otrzymywanie">7. Otrzymywanie wodorotlenków</a><a class="toc-link" href="#reakcje">8. Reakcje wodorotlenków</a><a class="toc-link" href="#zastosowania">9. Zastosowania, BHP i życie codzienne</a><a class="toc-link" href="#model">10. Model bez skrótów — cztery pytania o wodorotlenek</a><a class="toc-link" href="#modele-budowy">11. Modele budowy — rysunek szkolny a sieć jonowa</a><a class="toc-link" href="#ion-lab">12. Strącanie od środka — laboratorium jonowe</a><a class="toc-link" href="#rownania-jonowe">13. Równania jonowe</a><a class="toc-link" href="#amfoterycznosc">14. Amfoteryczność</a><a class="toc-link" href="#doswiadczenia">15. Doświadczenia modelowe</a><a class="toc-link" href="#klinika">16. Klinika błędów</a><a class="toc-link" href="#cwiczenia">17. Ćwiczenia</a><a class="toc-link" href="#test">18. Test końcowy</a><a class="toc-link" href="#karta">19. Karta szybkiego powtórzenia (do druku)</a><a class="toc-link" href="#fiszki">20. Fiszki</a><a class="toc-link" href="#test">Sprawdź się: test</a><a class="toc-link" href="#mapa">21. Mapa pojęć</a><a class="toc-link" href="#slownik">22. Słownik</a><a class="toc-link" href="#checklista">23. Checklista</a><a class="toc-link" href="#wskazowki">24. Wskazówki do nauki</a><a class="toc-link" href="#historia">A. Dodatek A — Historia odkrycia</a><a class="toc-link" href="#ambitny">B. Dodatek B — teorie kwasów i zasad, hydraty</a><a class="toc-link" href="#modele-silnika">Modele silnika w tej lekcji</a><a class="toc-link" href="#audyt">Audyt jakości</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#wprowadzenie">1. Wprowadzenie</a><a class="toc-link" href="#cele">2. Cele lekcji</a><a class="toc-link" href="#kompas">3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#pytanie">4. Pytanie przewodnie i problem startowy</a><a class="toc-link" href="#wyklad">Wykład — wodorotlenek od zera</a><a class="toc-link" href="#budowa">5. Definicja, budowa i nazewnictwo</a><a class="toc-link" href="#wlasciwosci">6. Właściwości: rozpuszczalność, zasada, dysocjacja i odczyn</a><a class="toc-link" href="#otrzymywanie">7. Otrzymywanie wodorotlenków</a><a class="toc-link" href="#reakcje">8. Reakcje wodorotlenków</a><a class="toc-link" href="#zastosowania">9. Zastosowania, BHP i życie codzienne</a><a class="toc-link" href="#model">10. Model bez skrótów — cztery pytania o wodorotlenek</a><a class="toc-link" href="#modele-budowy">11. Modele budowy — rysunek szkolny a sieć jonowa</a><a class="toc-link" href="#ion-lab">12. Strącanie od środka — laboratorium jonowe</a><a class="toc-link" href="#rownania-jonowe">13. Równania jonowe</a><a class="toc-link" href="#amfoterycznosc">14. Amfoteryczność</a><a class="toc-link" href="#doswiadczenia">15. Doświadczenia modelowe</a><a class="toc-link" href="#klinika">16. Klinika błędów</a><a class="toc-link" href="#cwiczenia">17. Ćwiczenia</a><a class="toc-link" href="#test">18. Test końcowy</a><a class="toc-link" href="#karta">19. Karta szybkiego powtórzenia (do druku)</a><a class="toc-link" href="#fiszki">20. Fiszki</a><a class="toc-link" href="#test">Sprawdź się: test</a><a class="toc-link" href="#mapa">21. Mapa pojęć</a><a class="toc-link" href="#slownik">22. Słownik</a><a class="toc-link" href="#checklista">23. Checklista</a><a class="toc-link" href="#wskazowki">24. Wskazówki do nauki</a><a class="toc-link" href="#historia">A. Dodatek A — Historia odkrycia</a><a class="toc-link" href="#ambitny">B. Dodatek B — teorie kwasów i zasad, hydraty</a><a class="toc-link" href="#modele-silnika">Modele silnika w tej lekcji</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć na E8 — 8 kluczowych faktów</h3>
 <ol>
 <li><strong>Wodorotlenek</strong> to związek zbudowany z kationu metalu i anionu wodorotlenkowego <span class="hl">OH⁻</span>.</li>
@@ -1314,7 +1371,7 @@ h3.sub-h{margin-top:18px}
 <div class="card">
 <p><strong>5. Dlaczego wapno palone gaśnie po zalaniu wodą?</strong></p>
 <details class="answer"><summary>Model odpowiedzi</summary>
-<span class="formula">CaO + H₂O → Ca(OH)₂ + ciepło</span>. Reakcja egzotermiczna. **BHP:** nie dotykać mokrymi rękami.
+<span class="formula">CaO + H₂O → Ca(OH)₂ + ciepło</span>. Reakcja egzotermiczna. <strong>BHP:</strong> nie dotykać mokrymi rękami.
 </details>
 </div>
 <p class="mini-note">Czy woda amoniakalna to wodorotlenek? — <a href="#zasada-oh">§10.2</a>.</p>
@@ -1623,7 +1680,7 @@ h3.sub-h{margin-top:18px}
 <tr class="error-row"><td class="col-blad">MgO nie reaguje z wodą</td><td class="col-ok">MgO reaguje bardzo wolno; powstaje trudno rozpuszczalny Mg(OH)₂</td><td>Mg(OH)₂ otrzymuje się wygodniej przez strącanie, ale reakcja zachodzi.</td><td>W praktyce szkolnej Mg(OH)₂ robi się z MgCl₂ + NaOH, bo reakcja MgO z wodą jest zbyt wolna.</td></tr>
 <tr class="error-row"><td class="col-blad">Każdy tlenek metalu reaguje z wodą</td><td class="col-ok">Tylko niektóre tlenki zasadowe (metali aktywnych)</td><td>CuO, Fe₂O₃ i Al₂O₃ praktycznie nie reagują z wodą.</td><td>Wsypanie CuO do wody nie da niebieskiego roztworu — to nie zadziała.</td></tr>
 <tr class="error-row"><td class="col-blad">Zasada = wodorotlenek</td><td class="col-ok">Wodorotlenek = substancja; zasada = jej wodny roztwór</td><td>Stały NaOH to wodorotlenek; jego wodny roztwór jest zasadą (ługiem sodowym).</td><td>Butelka z NaOH to wodorotlenek; zlewka z roztworem NaOH to zasada — wodny roztwór wodorotlenku.</td></tr>
-<tr class="error-row"><td class="col-blad" data-label="Błąd">„Sprawdzę zasadowość na języku albo palcem.”</td><td class="col-ok" data-label="Poprawnie">Odczyn bada się **wskaźnikiem** (fenoloftaleina, uniwersalny papierek); odczynników nie dotykamy i nie smakujemy.</td><td data-label="Dlaczego">BHP — zasady są żrące dla skóry i oczu.</td><td>—</td><td>—</td></tr>
+<tr class="error-row"><td class="col-blad" data-label="Błąd">„Sprawdzę zasadowość na języku albo palcem.”</td><td class="col-ok" data-label="Poprawnie">Odczyn bada się <strong>wskaźnikiem</strong> (fenoloftaleina, uniwersalny papierek); odczynników nie dotykamy i nie smakujemy.</td><td data-label="Dlaczego">BHP — zasady są żrące dla skóry i oczu.</td><td>—</td><td>—</td></tr>
 <tr class="error-row"><td class="col-blad" data-label="Błąd">„Odczyn zasadowy = żrący.”</td><td class="col-ok" data-label="Poprawnie">Roztwór może mieć odczyn zasadowy i nie być żrący (np. woda z mydłem, rozcieńczony roztwór amoniaku); żrące są stężone roztwory mocnych zasad.</td><td data-label="Dlaczego">Zasadowość i żrącość to różne cechy.</td><td>—</td><td>—</td></tr>
 </tbody>
 </table>
@@ -1894,9 +1951,9 @@ AlCl₃ + ___ NaOH → Al(OH)₃↓ + ___ NaCl</pre>
 <div class="part-heading"><span class="part-num">20</span> Fiszki</div>
 <div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Co to wodorotlenek?</span><span class="back"><strong>Związek z kationu metalu i anionu OH⁻.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Wzór ogólny</span><span class="back"><strong>M(OH)ₙ, n = liczba grup OH⁻. W typowych wodorotlenkach kl. 8 równa wartości bezwzględnej ładunku kationu.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Kiedy nawias?</span><span class="back"><strong>Gdy OH⁻ powtarza się więcej niż raz.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Wiązania w modelu OH⁻</span><span class="back"><strong>O–H ciągłe (kowalencyjne spolaryzowane); M···O przerywane (oddziaływanie jonowe). Model szkolny, nie sieć kryształu.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego nie CaOH₂?</span><span class="back"><strong>Indeks 2 dotyczyłby tylko H. Poprawnie: Ca(OH)₂ — dwie całe grupy OH⁻ (= Ca₁O₂H₂).</strong></span><span class="card-tag tag-error">błąd E8</span></button><button class="flashcard" type="button"><span class="front">Elektrolit a zasada</span><span class="back"><strong>Roztwór NaOH ma jony Na⁺ i OH⁻ → przewodzi prąd (elektrolit) i ma odczyn zasadowy.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Higroskopijność</span><span class="back"><strong>NaOH i KOH pochłaniają wilgoć z powietrza i „rozpływają się”. Szczelne naczynia!</strong></span><span class="card-tag tag-exam">E8</span></button><button class="flashcard" type="button"><span class="front">Woda wapienna vs mleko</span><span class="back"><strong>Woda wapienna = klarowny nasycony roztwór Ca(OH)₂. Mleko = mętna zawiesina.</strong></span><span class="card-tag tag-exam">E8</span></button><button class="flashcard" type="button"><span class="front">Zobojętnianie — produkty</span><span class="back"><strong>sól + woda</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">NaOH + HCl → ?</span><span class="back"><strong>NaCl + H₂O</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Ca(OH)₂ + 2HCl → ?</span><span class="back"><strong>CaCl₂ + 2H₂O</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Fenoloftaleina w zasadzie</span><span class="back"><strong>Malinowa</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dobrze rozpuszczalne wodorotlenki</span><span class="back"><strong>NaOH, KOH, LiOH, Ba(OH)₂; Ca(OH)₂ trudno, ale tworzy wodę wapienną</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dysocjacja NaOH</span><span class="back"><strong>NaOH → Na⁺ + OH⁻</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Barwa Fe(OH)₃</span><span class="back"><strong>Brunatna (rdzawa)</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Amfoteryczne wodorotlenki</span><span class="back"><strong>Al(OH)₃, Zn(OH)₂</strong></span><span class="card-tag tag-extra">ambitny</span></button><button class="flashcard" type="button"><span class="front">Wodorotlenek vs zasada</span><span class="back"><strong>Wodorotlenek = substancja. Zasada = wodny roztwór wodorotlenku dostarczający OH⁻.</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Równanie jonowe skrócone zobojętniania</span><span class="back"><strong>H⁺ + OH⁻ → H₂O</strong></span><span class="card-tag tag-extra">ambitny</span></button><button class="flashcard" type="button"><span class="front">Woda wapienna + CO₂ → ?</span><span class="back"><strong>CaCO₃↓ + H₂O — roztwór mętnieje (wykrywanie CO₂)</strong></span><span class="card-tag tag-exam">E8</span></button><button class="flashcard" type="button"><span class="front">Barwa Cu(OH)₂</span><span class="back"><strong>Niebieska (galaretowaty osad)</strong></span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Wapno palone, gaszone</span><span class="back"><strong>Palone = CaO; gaszone = Ca(OH)₂</strong></span><span class="card-tag tag-exam">E8</span></button></div>
 </section>
-<section id="test" class="section">
+<section id="test-2" class="section">
 <div class="part-heading"><span class="part-num">20a</span> Sprawdź się: test</div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0"><h5>1. Wzór wodorotlenku potasu to…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">K₂OH</button><button type="button" class="quiz-opt" data-a="2">KH₂O</button><button type="button" class="quiz-opt" data-a="1">K(OH)₂</button><button type="button" class="quiz-opt" data-a="0">KOH</button></div></div><div class="quiz-q" data-ok="0"><h5>2. Który wodorotlenek dobrze rozpuszcza się w wodzie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Al(OH)₃</button><button type="button" class="quiz-opt" data-a="2">Fe(OH)₃</button><button type="button" class="quiz-opt" data-a="0">NaOH</button><button type="button" class="quiz-opt" data-a="1">Cu(OH)₂</button></div></div><div class="quiz-q" data-ok="0"><h5>3. Fenoloftaleina w roztworze NaOH przyjmuje barwę…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">malinową</button><button type="button" class="quiz-opt" data-a="2">bezbarwną</button><button type="button" class="quiz-opt" data-a="3">żółtą</button><button type="button" class="quiz-opt" data-a="1">niebieską</button></div></div><div class="quiz-q" data-ok="0"><h5>4. Dysocjacja elektrolityczna NaOH przebiega zgodnie z równaniem…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">NaOH → Na⁺ + O²⁻ + H⁺</button><button type="button" class="quiz-opt" data-a="0">NaOH → Na⁺ + OH⁻</button><button type="button" class="quiz-opt" data-a="2">NaOH → Na⁺OH⁻⁻</button><button type="button" class="quiz-opt" data-a="3">NaOH → Na + OH</button></div></div><div class="quiz-q" data-ok="0"><h5>5. W wyniku reakcji tlenku wapnia z wodą powstaje…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">węglan wapnia</button><button type="button" class="quiz-opt" data-a="3">kwas węglowy</button><button type="button" class="quiz-opt" data-a="0">wodorotlenek wapnia (wapno gaszone)</button><button type="button" class="quiz-opt" data-a="2">metaliczny wapń i wodór</button></div></div><div class="quiz-q" data-ok="0"><h5>6. Sód reaguje z wodą, dając…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">NaOH i H₂</button><button type="button" class="quiz-opt" data-a="1">NaOH i O₂</button><button type="button" class="quiz-opt" data-a="3">NaH i H₂O₂</button><button type="button" class="quiz-opt" data-a="2">Na₂O i H₂</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="0"><h5>1. Wzór wodorotlenku potasu to…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">K₂OH</button><button type="button" class="quiz-opt" data-a="2">KH₂O</button><button type="button" class="quiz-opt" data-a="1">K(OH)₂</button><button type="button" class="quiz-opt" data-a="0">KOH</button></div></div><div class="quiz-q" data-ok="0"><h5>2. Który wodorotlenek dobrze rozpuszcza się w wodzie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Al(OH)₃</button><button type="button" class="quiz-opt" data-a="2">Fe(OH)₃</button><button type="button" class="quiz-opt" data-a="0">NaOH</button><button type="button" class="quiz-opt" data-a="1">Cu(OH)₂</button></div></div><div class="quiz-q" data-ok="0"><h5>3. Fenoloftaleina w roztworze NaOH przyjmuje barwę…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">malinową</button><button type="button" class="quiz-opt" data-a="2">bezbarwną</button><button type="button" class="quiz-opt" data-a="3">żółtą</button><button type="button" class="quiz-opt" data-a="1">niebieską</button></div></div><div class="quiz-q" data-ok="0"><h5>4. Dysocjacja elektrolityczna NaOH przebiega zgodnie z równaniem…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">NaOH → Na⁺ + O²⁻ + H⁺</button><button type="button" class="quiz-opt" data-a="0">NaOH → Na⁺ + OH⁻</button><button type="button" class="quiz-opt" data-a="2">NaOH → Na⁺OH⁻⁻</button><button type="button" class="quiz-opt" data-a="3">NaOH → Na + OH</button></div></div><div class="quiz-q" data-ok="0"><h5>5. W wyniku reakcji tlenku wapnia z wodą powstaje…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">węglan wapnia</button><button type="button" class="quiz-opt" data-a="3">kwas węglowy</button><button type="button" class="quiz-opt" data-a="0">wodorotlenek wapnia (wapno gaszone)</button><button type="button" class="quiz-opt" data-a="2">metaliczny wapń i wodór</button></div></div><div class="quiz-q" data-ok="0"><h5>6. Sód reaguje z wodą, dając…</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">NaOH i H₂</button><button type="button" class="quiz-opt" data-a="1">NaOH i O₂</button><button type="button" class="quiz-opt" data-a="3">NaH i H₂O₂</button><button type="button" class="quiz-opt" data-a="2">Na₂O i H₂</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
 <section id="mapa" class="section">
 <div class="part-heading"><span class="part-num">21</span> Mapa pojęć</div>
@@ -2095,9 +2152,8 @@ AlCl₃ + ___ NaOH → Al(OH)₃↓ + ___ NaCl</pre>
 </tbody></table>
 </div>
 <p class="mini-note">Każdy model ma w lekcji jeden przycisk. Zobojętnianie w trzech poziomach zapisu pokazuje model „Równania jonowe” (reakcja HCl + NaOH).</p>
-</section>
-<section id="audyt" class="section">
-<div class="part-heading"><span class="part-num">✓</span> Audyt jakości</div>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>Audyt jakości</summary>
 <div class="card card-new">
 <span class="card-label">AUDYT W1 — Claude Haiku 5.5, 2026-10-12 (przegląd wewnętrzny, pełny tekst lekcji)</span>
 <p><strong>Poprawki:</strong> dodano wykład „od zera” (§4a) i mini-wykład „W skrócie” (§8.1); dodano karty ciekawostek (przed Dodatkiem B); naprawiono ucieczki znaczników <code>\<span></code> / <code>\<b></code> (widoczne jako surowy tekst w kilku kartach); w schemacie modelu Ca(OH)₂ zmieniono podpis „H–O–Ca–O–H” na „dwie grupy OH⁻ przy Ca²⁺”, bo wzór ten sugerował wiązania Ca–O; w §8.3 doprecyzowano, które wodorotlenki (NaOH, KOH) topią się bez rozkładu; usunięto zdanie o „5 minutach dziennie” (zasada kursu: bez planów dnia i czasu); uzupełniono <code>opis:</code> i <code>stan:</code> we frontmatterze; ujednolicono plakietkę <code>extra:AMBITNE</code>.</p>
@@ -2264,7 +2320,10 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
   render();
 })();
 </script>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="N02_tlenki.html"><small>Poprzednia</small>Tlenki</a><a class="lk-nast" href="CHE.02.N04.kwasy.html"><small>Następna</small>Kwasy</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 <footer class="footer"><p><strong>CHEMIA N02 v9.0</strong> · Wodorotlenki · 2026</p></footer>
 </main>
 <script>
@@ -4105,6 +4164,64 @@ defineView('ph-indicators-v03',{
   });
 })();
 
+/* czastki_sim.js — CHE.sim.ParticleSim: ruch cieplny jonów, łączenie w skupiska i opadanie osadu (przeniesione z silnika che-lab-engine). Używa: n02-stracanie-v01. */
+
+
+(function(){
+var C=window.CHE=window.CHE||{};if(C.sim&&C.sim.ParticleSim)return;
+C.sim=C.sim||{};
+const PH=()=>C.PHYS&&C.PHYS.speedScale&&C.PHYS.ppt?C.PHYS:null,TAU=Math.PI*2;
+const hexRgb=h=>{if(Array.isArray(h))return h;h=String(h||'#888').replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+const css=(c,a)=>'rgba('+c.map(v=>v|0).join(',')+','+(a==null?1:a)+')';
+class ParticleSim{
+ constructor(o){this.o=o||{};this.canvas=o.canvas;this.ctx=this.canvas.getContext('2d');this.cfg=o.config||{particles:[]};this.T=o.T==null?25:o.T;
+  this.particles=[];this.groups=[];this.solid=[];this.clusters=0;this.running=false;this._raf=0;this._last=0;this._seed=1;this._quiet=true;this._resize();this.reset();this._quiet=false }
+ _rnd(){this._seed=(this._seed*16807)%2147483647;return(this._seed-1)/2147483646}
+ _resize(){const c=this.canvas,dpr=Math.min(2,(window.devicePixelRatio||1)),r=c.getBoundingClientRect(),w=Math.max(200,r.width||c.clientWidth||+c.getAttribute('width')||600),h=Math.max(140,r.height||c.clientHeight||+c.dataset.h||+c.getAttribute('height')||300);
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}this.ctx.setTransform(dpr,0,0,dpr,0,0);
+  const sx=this.w?w/this.w:1,sy=this.h?h/this.h:1;this.w=w;this.h=h;if(sx!==1||sy!==1)this.particles.forEach(p=>{p.x*=sx;p.y*=sy})}
+ setT(T){this.T=T}
+ reset(){this._seed=7;this.particles=[];this.groups=[];this.solid=[];this.clusters=0;const W=this.w,H=this.h*.86;
+  (this.cfg.particles||[]).forEach(s=>{for(let i=0;i<(s.count||0);i++){const r=s.r||12,a=this._rnd()*TAU,v=40*(s.speed||1);
+   this.particles.push({type:s.type,label:s.label||s.type,color:hexRgb(s.color),r,x:r+this._rnd()*(W-2*r),y:r+this._rnd()*(H-2*r),vx:Math.cos(a)*v,vy:Math.sin(a)*v,speed:s.speed||1,bound:null,phase:this._rnd()*TAU})}});
+  this._count();this.draw()}
+ start(){if(this.running)return;this.running=true;this._last=0;const loop=t=>{if(!this.running)return;if(!this.canvas.isConnected){this.stop();return}const dt=this._last?Math.min(.05,(t-this._last)/1000):0;this._last=t;this.step(dt);this.draw();this._raf=requestAnimationFrame(loop)};this._raf=requestAnimationFrame(loop)}
+ stop(){this.running=false;if(this._raf)cancelAnimationFrame(this._raf);this._raf=0}
+ step(dt){if(!dt)return;const rx=this.cfg.reaction||{},W=this.w,H=this.h,floor=H-this._solidH(),k=PH()?PH().speedScale(this.T):Math.sqrt((273+this.T)/298),ps=this.particles;
+  for(const p of ps){if(p.bound)continue;
+    
+   const vT=55*k*p.speed*(12/p.r);p.vx+=(this._rnd()-.5)*vT*3*dt*4;p.vy+=(this._rnd()-.5)*vT*3*dt*4;const v=Math.hypot(p.vx,p.vy)||1,f=1+(vT/v-1)*Math.min(1,dt*2);p.vx*=f;p.vy*=f;
+   p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.x<p.r){p.x=p.r;p.vx=Math.abs(p.vx)}if(p.x>W-p.r){p.x=W-p.r;p.vx=-Math.abs(p.vx)}if(p.y<p.r){p.y=p.r;p.vy=Math.abs(p.vy)}if(p.y>floor-p.r){p.y=floor-p.r;p.vy=-Math.abs(p.vy)}}
+   
+  for(let i=0;i<ps.length;i++){const a=ps[i];if(a.bound)continue;for(let j=i+1;j<ps.length;j++){const b=ps[j];if(b.bound)continue;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),m=a.r+b.r;if(d>=m||d<1e-6)continue;
+   const cat=a.type===rx.cation?a:b.type===rx.cation?b:null,an=a.type===rx.anion?a:b.type===rx.anion?b:null;
+   if(cat&&an&&cat!==an&&this._bind(cat,an))continue;
+   const nx=dx/d,ny=dy/d,ov=(m-d)/2;a.x-=nx*ov;a.y-=ny*ov;b.x+=nx*ov;b.y+=ny*ov;const p=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;if(p>0){a.vx-=p*nx;a.vy-=p*ny;b.vx+=p*nx;b.vy+=p*ny}}}
+   
+  for(let gi=this.groups.length-1;gi>=0;gi--){const g=this.groups[gi],c=g.cat;g.t+=dt;g.members.forEach((m,i)=>{const ang=g.t*1.2+i*TAU/Math.max(1,rx.ratio||1),R=c.r+m.r*.85;m.x+=(c.x+Math.cos(ang)*R-m.x)*Math.min(1,dt*8);m.y+=(c.y+Math.sin(ang)*R-m.y)*Math.min(1,dt*8)});
+   if(g.members.length>=(rx.ratio||1)){g.full=(g.full||0)+dt;if(g.full>.35){this._precip(g);this.groups.splice(gi,1)}}}
+  this.solid.forEach(s=>{if(s.landed)return;s.vy=Math.min(s.vy+120*dt,s.vmax);s.y+=s.vy*dt;s.x+=Math.sin(s.y*.05+s.ph)*.3;const top=this.h-this._solidH(s);if(s.y>=top-s.r){s.y=top-s.r;s.landed=true}});
+  this._count()}
+ _bind(cat,an){const rx=this.cfg.reaction||{};let g=this.groups.find(q=>q.cat===cat);if(!g){if(cat.bound)return false;g={cat,members:[],t:0};this.groups.push(g)}if(g.members.length>=(rx.ratio||1))return false;an.bound=cat;g.members.push(an);cat.bound=null;cat.vx*=.6;cat.vy*=.6;if(this.o.onBind)this.o.onBind({cat,an});return true}
+ _precip(g){const rx=this.cfg.reaction||{},col=hexRgb(rx.color||'#94a3b8');const ids=new Set([g.cat,...g.members]);this.particles=this.particles.filter(p=>!ids.has(p));
+  const pp=PH()&&rx.pptId?PH().ppt(rx.pptId):null,vmax=pp?Math.max(30,Math.min(160,20+pp.v*12)):70;
+  this.solid.push({x:g.cat.x,y:g.cat.y,r:g.cat.r*.9,vy:0,vmax,col,ph:this._rnd()*TAU,landed:false,label:rx.product||''});this.clusters++;if(this.o.onCluster)this.o.onCluster({product:rx.product,clusters:this.clusters})}
+ _solidH(ex){const n=this.solid.filter(s=>s.landed&&s!==ex).length,per=Math.max(1,Math.floor(this.w/22));return Math.ceil(n/per)*9}
+ _count(){if(!this._quiet&&this.o.onCounters)this.o.onCounters({particles:this.particles.filter(p=>!p.bound).length,clusters:this.clusters})}
+ draw(){const c=this.ctx,W=this.w,H=this.h;c.clearRect(0,0,W,H);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(205,228,238,.35)');g.addColorStop(1,'rgba(160,200,220,.45)');c.fillStyle=g;c.fillRect(0,0,W,H);
+   
+  this.solid.forEach(s=>{c.fillStyle=css(s.col,.95);c.beginPath();for(let a=0;a<7;a++){const an=a/7*TAU+s.ph,rr=s.r*(.75+.25*Math.sin(a*2.3+s.ph));c.lineTo(s.x+Math.cos(an)*rr,s.y+Math.sin(an)*rr*.8)}c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;c.stroke()});
+   
+  c.strokeStyle='rgba(30,41,59,.35)';c.lineWidth=1.5;this.groups.forEach(gq=>gq.members.forEach(m=>{c.beginPath();c.moveTo(gq.cat.x,gq.cat.y);c.lineTo(m.x,m.y);c.stroke()}));
+  c.textAlign='center';c.textBaseline='middle';
+  this.particles.forEach(p=>{const gr=c.createRadialGradient(p.x-p.r*.35,p.y-p.r*.35,1,p.x,p.y,p.r);gr.addColorStop(0,css(p.color.map(v=>Math.min(255,v+70))));gr.addColorStop(1,css(p.color));c.fillStyle=gr;c.beginPath();c.arc(p.x,p.y,p.r,0,TAU);c.fill();c.strokeStyle='rgba(0,0,0,.25)';c.lineWidth=1;c.stroke();
+   c.fillStyle='#fff';c.font='700 '+Math.max(8,Math.round(p.r*.72))+'px system-ui,sans-serif';c.fillText(p.label,p.x,p.y+.5)});
+  c.textAlign='left';c.textBaseline='alphabetic';c.fillStyle='rgba(30,41,59,.75)';c.font='600 11px system-ui,sans-serif';c.fillText('T = '+Math.round(this.T)+' °C · ruch cieplny ∝ √T',8,14)}
+}
+ParticleSim.v=1;
+C.sim.ParticleSim=ParticleSim;
+})();
+
 /* KLOCKI: rodzina n02-* (N03 wodorotlenki) — n02-wzory-v01, n02-przeglad-v01, n02-otrzymywanie-v01, n02-stracanie-v01, n02-zobojetnianie-v01, n02-dysocjacja-v01, n02-reaktor-v01.
    Przeniesione z dużego silnika (2026-11-04) razem z modułami CHE.HYDROXIDES i CHE.IONIC. Wymaga model_widok.js i ph_panel.js przed sobą. Animacje zlewek (GFX.rx) są pomijane — widok pokazuje wtedy równanie i opis. */
 
@@ -4814,16 +4931,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -4843,17 +4972,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -4862,7 +5008,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -4874,7 +5020,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

@@ -1,6 +1,6 @@
 ---
 kod: REV02
-tytul: "LEKCJA L012 — POWTÓRKA KLASY 8"
+tytul: Powtórka klasy 8
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.00.REV02.powtorka_klasy_8.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 ---

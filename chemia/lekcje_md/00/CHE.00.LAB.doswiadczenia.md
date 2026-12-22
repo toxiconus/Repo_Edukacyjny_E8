@@ -1,6 +1,6 @@
 ---
 kod: LAB
-tytul: "LEKCJA L011 — DOŚWIADCZENIA"
+tytul: Doświadczenia chemiczne — przegląd
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.00.LAB.doswiadczenia.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 ---
