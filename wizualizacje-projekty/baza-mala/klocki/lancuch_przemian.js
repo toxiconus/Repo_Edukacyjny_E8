@@ -1,96 +1,44 @@
-/* KLOCEK: lancuch-przemian — schemat przemian: wzory substancji połączone strzałkami z literami reakcji.
+/* KLOCEK: lancuch-przemian (v2, HTML/SVG) — schemat przemian: wzory substancji połączone strzałkami z literami reakcji.
    Opcje (w lekcji): wezly="Ca,CaO,Ca(OH)2,CaCO3"  kolejne substancje; cyfry po literach zamieniane na indeksy dolne
-                     etyk="A,B,C"                  litery (lub krótkie etykiety) nad strzałkami, w kolejności
-                     zamkniety="1"                 obieg: ostatnia substancja wraca do pierwszej (układ kołowy)
-   Bez zamknięcia: układ liniowy. Strzałki i etykiety nie zawierają odpowiedzi — uczeń zapisuje równania sam. */
+                     etyk="A,B,C"                  litery (lub krótkie etykiety) przy strzałkach, w kolejności
+                     zamkniety="1"                 obieg: ostatnia substancja wraca do pierwszej
+   Każda substancja ma barwę swojej klasy (metal, niemetal, tlenek, wodorotlenek, kwas, sól). Strzałki nie zdradzają równań — uczeń zapisuje je sam.
+   Na wąskim ekranie łańcuch układa się pionowo, więc wzory zostają czytelne. */
 (function () {
-  var IND = {'0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉'};
-  function indeksy(s) {
-    return String(s).replace(/([A-Za-z\)])(\d+)/g, function (_, a, d) {
-      return a + d.split('').map(function (c) { return IND[c]; }).join('');
-    });
+  var IND = '₀₁₂₃₄₅₆₇₈₉', METALE = ' Li Na K Rb Cs Be Mg Ca Sr Ba Al Zn Fe Cu Ag Pb Sn Mn Cr Ni Co Hg ';
+  function indeksy(s) { return String(s).replace(/([A-Za-z\)])(\d+)/g, function (_, a, d) { return a + d.split('').map(function (c) { return IND[+c]; }).join(''); }); }
+  var KL = {metal: ['metal', '#64748b'], niemetal: ['niemetal', '#b7791f'], tlenek: ['tlenek', '#c2410c'], zasada: ['wodorotlenek', '#2563eb'], kwas: ['kwas', '#dc2626'], sol: ['sól', '#15803d'], woda: ['woda', '#0284c7'], inna: ['', '#64748b']};
+  function klasa(f) {
+    if (/^[A-Z][a-z]?\d*$/.test(f)) return METALE.indexOf(' ' + f + ' ') >= 0 ? 'metal' : 'niemetal';
+    if (f === 'H2O') return 'woda';
+    if (/^[A-Z][a-z]?\d*O\d*$/.test(f) && !/^H/.test(f)) return 'tlenek';
+    if (/^[A-Z][a-z]?(OH|\(OH\)\d)$/.test(f)) return 'zasada';
+    if (/^H\d?[A-Z]/.test(f)) return 'kwas';
+    if (/^NH4/.test(f)) return 'sol';
+    var m = /^([A-Z][a-z]?)\d*(\(|[A-Z])/.exec(f);
+    return m && METALE.indexOf(' ' + m[1] + ' ') >= 0 ? 'sol' : 'inna';
   }
-  function przytnij(v) { return Math.max(0, Math.min(1, v)); }
-
-  // strzałka z grotem od (x1,y1) do (x2,y2); skrócona o zadany odstęp przy obu końcach
-  function strzalka(x, x1, y1, x2, y2, skr1, skr2) {
-    var dx = x2 - x1, dy = y2 - y1, d = Math.sqrt(dx * dx + dy * dy) || 1;
-    var ux = dx / d, uy = dy / d;
-    var ax = x1 + ux * skr1, ay = y1 + uy * skr1, bx = x2 - ux * skr2, by = y2 - uy * skr2;
-    x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke();
-    var ang = Math.atan2(by - ay, bx - ax), g = 9;
-    x.beginPath(); x.moveTo(bx, by);
-    x.lineTo(bx - g * Math.cos(ang - 0.4), by - g * Math.sin(ang - 0.4));
-    x.lineTo(bx - g * Math.cos(ang + 0.4), by - g * Math.sin(ang + 0.4));
-    x.closePath(); x.fill();
+  function css() {
+    if (document.getElementById('lp-css')) return;
+    var s = document.createElement('style'); s.id = 'lp-css';
+    s.textContent = '.lp{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 0}.lp-w{flex:0 1 auto;min-width:84px;text-align:center;padding:9px 10px 7px;border-radius:12px;border:2px solid var(--k);background:color-mix(in srgb,var(--k) 9%,var(--surface,#fff))}.lp-w b{display:block;font-size:20px;line-height:1.25;color:var(--text);white-space:nowrap}.lp-w span{font-size:13px;color:var(--text-soft)}' +
+      '.lp-s{flex:0 0 58px;position:relative;height:40px;display:flex;align-items:center;justify-content:center}.lp-s svg{position:absolute;inset:0;width:100%;height:100%}.lp-s b{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;background:var(--accent,#0d6868);color:var(--bg,#fff);font-size:14px;display:grid;place-items:center;margin-right:8px}' +
+      '.lp-ob{text-align:center;font-size:14px;color:var(--text-soft);margin-top:4px}@media(max-width:620px){.lp{flex-direction:column;gap:2px}.lp-w{min-width:170px}.lp-w b{display:inline;margin-right:8px}.lp-s{flex:0 0 40px;width:60px}.lp-s svg{transform:rotate(90deg)}.lp-s b{margin:0 0 8px}}';
+    document.head.appendChild(s);
   }
-  // odstęp od środka prostokąta (bw × bh) do jego krawędzi w kierunku (ux, uy)
-  function wyjscie(ux, uy, bw, bh) {
-    var sx = Math.abs(ux) > 1e-6 ? (bw / 2) / Math.abs(ux) : Infinity;
-    var sy = Math.abs(uy) > 1e-6 ? (bh / 2) / Math.abs(uy) : Infinity;
-    return Math.min(sx, sy) + 5;
-  }
-
   KLOCKI.def('lancuch-przemian', {
-    opis: 'Schemat przemian: wzory substancji połączone strzałkami z literami reakcji; układ liniowy albo obieg zamknięty.',
-    domyslne: {wezly: 'Ca,CaO,Ca(OH)2,CaCO3', etyk: 'A,B,C', zamkniety: 0, szer: 480, wys: 190},
-    stan0: function () { return {}; },
-    rysuj: function (x, w, h, s, t, opc) {
-      var wezly = String(opc.wezly || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean).slice(0, 8);
-      var etyk = String(opc.etyk || '').split(',').map(function (v) { return v.trim(); });
-      var n = wezly.length;
-      x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h);
-      if (n < 2) return;
-      var BH = 36, cierne = Number(opc.zamkniety) === 1;
-      x.font = '16px system-ui, sans-serif'; x.textBaseline = 'middle'; x.textAlign = 'center';
-      var pos = [], bw;
-
-      if (cierne) {
-        // obieg: węzły na okręgu, pierwszy na górze
-        var cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.34;
-        bw = Math.min(118, w * 0.22);
-        for (var i = 0; i < n; i++) {
-          var a = -Math.PI / 2 + 2 * Math.PI * i / n;
-          pos.push({x: cx + R * Math.cos(a) * (w / h > 1.4 ? 1.25 : 1), y: cy + R * Math.sin(a)});
-        }
-      } else {
-        // łańcuch w jednym rzędzie
-        var gap = 34, maxBw = 120;
-        bw = Math.min(maxBw, (w - 30 - (n - 1) * gap) / n);
-        var total = n * bw + (n - 1) * gap, x0 = (w - total) / 2;
-        for (var j = 0; j < n; j++) pos.push({x: x0 + bw / 2 + j * (bw + gap), y: h * 0.45});
-      }
-
-      // strzałki i etykiety
-      var pary = cierne ? n : n - 1;
-      x.strokeStyle = '#334155'; x.fillStyle = '#334155'; x.lineWidth = 2;
-      for (var k = 0; k < pary; k++) {
-        var p1 = pos[k], p2 = pos[(k + 1) % n];
-        var dx = p2.x - p1.x, dy = p2.y - p1.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-        var ux = dx / d, uy = dy / d;
-        var s1 = wyjscie(ux, uy, bw, BH), s2 = wyjscie(-ux, -uy, bw, BH);
-        strzalka(x, p1.x, p1.y, p2.x, p2.y, s1, s2);
-        var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-        var nx = cierne ? (mx - w / 2) : 0, ny = cierne ? (my - h / 2) : -22;
-        var nl = Math.sqrt(nx * nx + ny * ny) || 1;
-        var off = cierne ? 18 : 0;
-        var lx = mx + (nx / nl) * off, ly = my + (ny / nl) * off + (cierne ? 0 : 0);
-        if (!cierne) { lx = mx; ly = my - 22; }
-        x.fillStyle = '#b45309'; x.font = 'bold 15px system-ui, sans-serif';
-        x.fillText(etyk[k] || '', lx, ly);
-        x.fillStyle = '#334155'; x.font = '16px system-ui, sans-serif';
-      }
-
-      // węzły: prostokąty z wzorem
-      for (var q = 0; q < n; q++) {
-        var P = pos[q];
-        x.fillStyle = '#eef6ff'; x.strokeStyle = '#1e40af'; x.lineWidth = 1.5;
-        var bx = P.x - bw / 2, by = P.y - BH / 2;
-        x.beginPath();
-        if (x.roundRect) x.roundRect(bx, by, bw, BH, 8); else x.rect(bx, by, bw, BH);
-        x.fill(); x.stroke();
-        x.fillStyle = '#0f172a'; x.fillText(indeksy(wezly[q]), P.x, P.y);
-      }
+    opis: 'Schemat przemian: wzory substancji z podpisaną klasą (metal, tlenek, wodorotlenek, kwas, sól) połączone strzałkami z literami reakcji; układ liniowy albo obieg.',
+    domyslne: {wezly: 'Ca,CaO,Ca(OH)2,CaCO3', etyk: 'A,B,C', zamkniety: 0},
+    html: function (host, opc) {
+      css();
+      var w = String(opc.wezly || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean).slice(0, 8), e = String(opc.etyk || '').split(',').map(function (v) { return v.trim(); }), o = '';
+      w.forEach(function (f, i) {
+        var k = KL[klasa(f)];
+        o += '<div class="lp-w" style="--k:' + k[1] + '"><b>' + indeksy(f) + '</b><span>' + k[0] + '</span></div>';
+        if (i < w.length - 1) o += '<div class="lp-s"><svg viewBox="0 0 58 40" aria-hidden="true"><path d="M3 20H53M45 13l8 7-8 7" fill="none" style="stroke:var(--text-soft,#4a5568)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>' + (e[i] || '') + '</b></div>';
+      });
+      host.innerHTML = '<div class="lp" role="img" aria-label="' + w.map(function (f, i) { return indeksy(f) + (i < w.length - 1 ? ' —' + (e[i] || '') + '→ ' : ''); }).join('') + '">' + o + '</div>' + (Number(opc.zamkniety) === 1 ? '<div class="lp-ob">↺ obieg zamknięty: ' + indeksy(w[w.length - 1]) + ' —' + (e[w.length - 1] || '') + '→ ' + indeksy(w[0]) + '</div>' : '');
     }
   });
+  KLOCKI.klasaZwiazku = klasa;   // do testów
 })();

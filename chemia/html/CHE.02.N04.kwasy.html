@@ -1538,6 +1538,8 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 <p>H₃PO₄ (3 H) + 3 NaOH (3 OH) → Na₃PO₄ + 3 H₂O. ✓</p>
 </div>
 <h3>9.3.1 Równania jonowe zobojętniania</h3>
+<figure class="lk-fig" data-klocek="zobojetnianie-jony" data-opt="{&quot;n&quot;: &quot;5&quot;}"><div class="lk-fig-body"></div><figcaption>Zobojętnianie w skali jonów: dodawaj kwas i obserwuj, co znika, a co zostaje</figcaption></figure>
+<!-- OPIS: Zlewka z roztworem NaOH i fenoloftaleiną: osobno pływają jony Na⁺ (czerwona obwódka) i OH⁻ (niebieska), tło jest malinowe. Każde naciśnięcie przycisku dodaje jeden jon H₃O⁺ i jeden Cl⁻. H₃O⁺ łączy się z OH⁻ i powstają dwie cząsteczki wody, a Na⁺ i Cl⁻ pływają dalej bez zmian. Po pięciu porcjach nie ma już OH⁻ i barwa znika (odczyn obojętny), a kolejne porcje zostawiają nadmiar H₃O⁺ (odczyn kwasowy). Wody z roztworu nie narysowano. Wniosek: istotą zobojętniania jest H₃O⁺ + OH⁻ → 2 H₂O (w skrócie H⁺ + OH⁻ → H₂O), a jony soli tylko się przyglądają. -->
 <figure class="lk-fig" data-klocek="rownania-jonowe" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Równania jonowe: wybierz reakcję i zobacz trzy zapisy</figcaption></figure>
 <!-- OPIS: Lista 12 reakcji; po wyborze widać zapis cząsteczkowy, jonowy pełny i jonowy skrócony. Wniosek: w zapisie skróconym zostają tylko jony, które naprawdę reagują. -->
 <div class="card card-extra poz-pon">
@@ -2691,15 +2693,18 @@ ___ Al(OH)₃ + ___ HCl → ___ AlCl₃ + ___ H₂O</pre>
     opc = Object.assign({}, k.domyslne || {}, opc || {});
     if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
     var c = document.createElement('canvas');
-    c.width = opc.szer || 480; c.height = opc.wys || 300;
-    c.style.width = '100%'; c.style.maxWidth = c.width + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
     c.setAttribute('role', 'img');
     c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
     host.innerHTML = ''; host.appendChild(c);
     var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
-    var ctx = c.getContext('2d'), t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
     function klatka(now) {
-      try { k.rysuj(ctx, c.width, c.height, stan, (now - t0) / 1000, opc); } catch (e) { }
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
     }
     function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
     function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
@@ -2708,7 +2713,7 @@ ___ Al(OH)₃ + ___ HCl → ___ AlCl₃ + ___ H₂O</pre>
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
       io.observe(c);
     } else if (!RM_) { start(); }
-    k.rysuj(ctx, c.width, c.height, stan, 0, opc);
+    k.rysuj(ctx, W, H, stan, 0, opc);
     return {stop: stop, start: start, stan: stan, canvas: c};
   }
   g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
@@ -2785,7 +2790,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
     suwak: function (et, mn, mx, st, w, f) {
       var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
-      l.innerHTML = '<span style="min-width:120px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1;min-width:140px;accent-color:var(--accent,#0d6868)"><b class="sv" style="min-width:64px"></b>';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
       var i = l.querySelector('input'), v = l.querySelector('.sv');
       i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
     },
@@ -6141,6 +6146,53 @@ C.RXL.pracownia("n01-doswiadczenia-v01");
 C.RXL.data({"specs":{"f01SolWoda":{"n":"Sól + woda (rozpuszczanie)","solid":{"col":[248,248,246],"eq":4,"end":0,"t":"powder","shape":"powder"},"out":["nic"],"qualitative":1,"eq":"NaCl(s) → Na⁺(aq) + Cl⁻(aq)","why":"Kryształy przestają być widoczne, roztwór jest przezroczysty i bezbarwny. Sól nie zniknęła — jej jony rozproszyły się w wodzie."},"f01WodaWapienna":{"n":"CO₂ + woda wapienna","rxKey":"caoh2Co2","ppt":"ppt-caco3","out":["osad"],"gas":"CO2","bubN":0.8,"eq":"Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O","why":"Gaz przepuszczany przez klarowną wodę wapienną powoduje zmętnienie — powstaje biały osad węglanu wapnia. To test na CO₂."},"f03KredaWoda":{"n":"Kreda + woda (zawiesina)","solid":{"col":[246,246,242],"eq":4,"end":1,"t":"powder","shape":"powder"},"turb":0.7,"out":["nic"],"qualitative":1,"eq":"CaCO₃(s) + H₂O(c) — brak reakcji","why":"Drobna kreda tworzy mleczną zawiesinę, która opada wolno. Sączek zatrzymuje cząstki kredy, a przesącz jest klarowny."},"f03PiasekWoda":{"n":"Piasek + woda (zawiesina)","solid":{"col":[214,190,140],"eq":4,"end":1,"t":"powder","shape":"powder"},"turb":0.25,"out":["nic"],"qualitative":1,"eq":"piasek(s) + H₂O(c) — brak reakcji","why":"Piasek nie rozpuszcza się: po zamieszaniu woda mętnieje, po chwili ziarna opadają na dno (sedymentacja), a nad osadem zostaje prawie klarowna woda. Dwie fazy — mieszanina niejednorodna."},"f01SodaOcet":{"n":"NaHCO₃ + ocet","solid":{"col":[246,246,240],"eq":4,"end":0,"t":"powder","shape":"powder"},"out":["gaz"],"gas":"CO2","bubN":2.4,"foam":0.8,"eq":"NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑","why":"Burzliwe pienienie, wydzielają się pęcherzyki bezbarwnego gazu, proszek znika. Powstał nowy gaz — CO₂ (test: woda wapienna mętnieje)."},"f01Odparowanie":{"n":"Roztwór soli — odparowanie","level":0.3,"ppt":"ppt-caco3","habit":"crystal","out":["osad"],"qualitative":1,"heat":1,"T":100,"eq":"NaCl(aq) → NaCl(s) + H₂O(g)↑","why":"Woda paruje, a na dnie parownicy pojawia się i narasta biały osad — kryształy soli. Odzyskaliśmy substancję wyjściową."},"f01Mg":{"n":"Spalanie magnezu (pokaz)","rxKey":"mgO2","vessel":"crucible","level":0.02,"solid":{"col":[196,200,206],"col2":[250,250,248],"eq":3,"end":0.15,"t":"chips","shape":"chips"},"ppt":"ppt-caco3","habit":"crystal","out":["osad"],"heat":1.6,"T":800,"teacher":1,"eq":"2 Mg + O₂ → 2 MgO","why":"Wstążka spala się oślepiająco jasnym, białym płomieniem; zostaje biały, kruchy proszek bez metalicznego połysku — tlenek magnezu."},"f01FeS":{"n":"Fe + S (ogrzewanie, pokaz)","vessel":"testTube","solid":{"col":[150,146,96],"col2":[38,36,34],"eq":4,"end":0.9,"t":"powder","shape":"powder"},"level":0.02,"out":["nic"],"heat":1.4,"T":600,"teacher":1,"eq":"Fe + S → FeS","why":"Szarożółta mieszanina rozżarza się (także po odsunięciu palnika) i zmienia się w czarną, kruchą masę. Magnes nie przyciąga produktu — powstał siarczek żelaza(II)."}},"pracownie":{"f01-doswiadczenia-v01":{"title":"Pracownia: co naprawdę się zmieniło?","hint":"Zjawisko fizyczne czy reakcja chemiczna? Topnienie, rozpuszczanie i odparowanie kontra reakcje z nową substancją — zlewka, obserwacja, wniosek i BHP.","groups":[["Zjawiska fizyczne",["f01SolWoda","f01Odparowanie"]],["Reakcje chemiczne",["f01SodaOcet","f01Mg","f01FeS"]],["Dowód produktu",["f01WodaWapienna"]]],"notes":{"f01SolWoda":{"war":"łyżeczka soli kuchennej w wodzie, mieszanie bagietką","wn":"Zjawisko fizyczne (rozpuszczanie). Dowód: po odparowaniu wody sól wraca.","bhp":"Nie smakujemy substancji w pracowni."},"f01Odparowanie":{"war":"część roztworu soli w parownicy, ogrzewanie palnikiem lub płytą","wn":"Odzyskanie substancji wyjściowej potwierdza, że rozpuszczanie nie było reakcją.","bhp":"Gorąca parownica — chwytać szczypcami; okulary (pryskanie przy końcu odparowania)."},"f01SodaOcet":{"war":"łyżeczka sody oczyszczonej, dolewamy ocet","wn":"Reakcja chemiczna: powstaje nowa substancja (gaz CO₂). Nazwa gazu to wniosek — potwierdza go woda wapienna.","bhp":"Okulary; ocet nie do oczu."},"f01Mg":{"war":"wstążka magnezu w szczypcach, w płomieniu palnika (pokaz)","wn":"Reakcja chemiczna: biały, kruchy MgO ma inne właściwości niż metaliczny magnez.","bhp":"Nie patrzeć w płomień; płonącego magnezu nie gasić wodą."},"f01FeS":{"war":"mieszanina opiłek żelaza i siarki w probówce, ogrzewanie (pokaz)","wn":"Przed ogrzaniem — mieszanina (magnes wyciąga żelazo); po — związek FeS (magnes nie przyciąga). Rozstrzyga test właściwości.","bhp":"Pokaz pod wyciągiem; możliwy trujący SO₂; gorąca probówka może pęknąć."},"f01WodaWapienna":{"war":"gaz przepuszczony przez wodę wapienną","wn":"Zmętnienie wody wapiennej to dowód, że gazem był CO₂.","bhp":"Woda wapienna drażni oczy i skórę; okulary."}}},"f03-rozdzielanie-v01":{"title":"Pracownia: rozdzielanie mieszanin","hint":"Najpierw nazwij różnicę właściwości, potem wybierz metodę: zawiesiny (sedymentacja, dekantacja, sączenie), roztwór (odparowanie, krystalizacja).","groups":[["Zawiesiny — ciało stałe nierozpuszczalne",["f03PiasekWoda","f03KredaWoda"]],["Roztwór — substancja rozpuszczona",["f01SolWoda","f01Odparowanie"]]],"notes":{"f03PiasekWoda":{"war":"piasek w zlewce z wodą, zamieszanie bagietką, odstawienie","wn":"Różnica: piasek nie rozpuszcza się i ma większą gęstość niż woda → sedymentacja, potem dekantacja albo sączenie.","bhp":"Szkło — ostrożnie; okulary."},"f03KredaWoda":{"war":"sproszkowana kreda w wodzie, mieszanie","wn":"Drobne cząstki opadają wolno — szybciej rozdzieli je sączenie przez bibułę; przesącz jest klarowny.","bhp":"Okulary; sączek nie może być przedziurawiony bagietką."},"f01SolWoda":{"war":"sól kuchenna w wodzie, mieszanie","wn":"Sól rozpuszcza się — przechodzi przez sączek razem z wodą. Sączenie nie zadziała; trzeba wykorzystać lotność wody (odparowanie, krystalizacja lub destylacja).","bhp":"Nie smakujemy substancji w pracowni."},"f01Odparowanie":{"war":"roztwór soli w parownicy, ogrzewanie","wn":"Woda odparowuje, sól krystalizuje na dnie — odzyskujemy substancję rozpuszczoną (wodę tracimy; chcąc ją odzyskać — destylacja).","bhp":"Gorąca parownica — szczypce; okulary (pryskanie pod koniec)."}}}}});
 C.RXL.pracownia("f01-doswiadczenia-v01");
 C.RXL.pracownia("f03-rozdzielanie-v01");
+})();
+
+/* KLOCEK: zobojetnianie-jony — co naprawdę dzieje się z jonami, gdy do zasady dodajemy kwasu.
+   W zlewce roztwór NaOH z fenoloftaleiną: jony Na⁺ i OH⁻ (osobno, bez „cząsteczek NaOH”). Każda porcja kwasu solnego wnosi jeden jon H₃O⁺ i jeden Cl⁻.
+   H₃O⁺ + OH⁻ → 2 H₂O; jony Na⁺ i Cl⁻ zostają bez zmian. Opcje: n="5" (tyle par Na⁺/OH⁻ na starcie). Doświadczenie startuje przyciskiem. */
+(function () {
+  KLOCKI.def('zobojetnianie-jony', {
+    opis: 'Zobojętnianie w skali jonów: do roztworu NaOH dodajesz porcje kwasu solnego; H₃O⁺ łączy się z OH⁻ w wodę, a Na⁺ i Cl⁻ zostają w roztworze.',
+    domyslne: {n: 5},
+    html: function (host, opc) {
+      var N = Math.max(2, Math.min(6, Number(opc.n) || 5)), W = 400, H = 236, J = [], por = 0, wody = 0, last = 0, stop = null, los = function (a, b) { return a + Math.random() * (b - a); };
+      var OP = {Na: ['Na⁺', 13, '+'], OH: ['OH⁻', 14, '-'], Cl: ['Cl⁻', 14, '-'], H3O: ['H₃O⁺', 17, '+']};
+      host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="display:block;width:100%;max-width:600px;margin:0 auto" role="img" aria-label="Zlewka z jonami"></svg><div class="zj-b"></div><div class="zj-w" aria-live="polite" style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6"></div>';
+      var g = host.querySelector('svg'), w = host.querySelector('.zj-w'), bx = host.querySelector('.zj-b');
+      function nowy(t, x, y) { J.push({t: t, x: x, y: y, vx: los(-14, 14), vy: los(-14, 14), wiek: 0}); }
+      function start() { J = []; por = 0; wody = 0; for (var i = 0; i < N; i++) { nowy('Na', los(50, 350), los(80, 205)); nowy('OH', los(50, 350), los(80, 205)); } opis(); rys(); }
+      function ile(t) { return J.filter(function (j) { return j.t === t && !j.znika; }).length; }
+      var b1 = KLOCKI.ui.btn('Dodaj porcję kwasu', function () { if (por >= N + 2) return; por++; nowy('H3O', 178, 58); nowy('Cl', 222, 58); J[J.length - 2].vy = J[J.length - 1].vy = 45; opis(); if (typeof RM !== 'undefined' && RM) for (var i = 0; i < 240; i++) krok(.05); });
+      b1.style.background = 'var(--accent,#0d6868)'; b1.style.color = 'var(--bg,#fff)'; b1.style.fontWeight = '700'; b1.style.padding = '9px 16px'; bx.appendChild(b1); bx.appendChild(KLOCKI.ui.btn('Od początku', start));
+      function opis() {
+        var oh = N - por, et = oh > 0 ? ['zasadowy', 'Jonów OH⁻ jest nadmiar, fenoloftaleina jest malinowa.'] : oh === 0 ? ['obojętny', 'Każdy jon H₃O⁺ znalazł swój OH⁻. Barwa znika. W roztworze zostały jony Na⁺ i Cl⁻: to roztwór soli NaCl.'] : ['kwasowy', 'Nie ma już jonów OH⁻, więc dodawane jony H₃O⁺ zostają. Fenoloftaleina w kwasie jest bezbarwna.'];
+        w.innerHTML = '<div><b>Odczyn ' + et[0] + '.</b> ' + et[1] + '</div><div style="font-size:14px">Bilans: Na⁺ ' + N + ' · Cl⁻ ' + por + ' · OH⁻ ' + Math.max(0, oh) + ' · H₃O⁺ ' + Math.max(0, -oh) + ' · nowe cząsteczki H₂O ' + 2 * Math.min(N, por) + '</div>';
+        b1.disabled = por >= N + 2; b1.style.opacity = b1.disabled ? .45 : 1;
+      }
+      function krok(dt) {
+        J.forEach(function (j) {
+          j.wiek += dt; if (j.t === 'H3O' && !j.znika) { var c = null, d0 = 1e9; J.forEach(function (o) { if (o.t === 'OH' && !o.znika) { var d = Math.hypot(o.x - j.x, o.y - j.y); if (d < d0) { d0 = d; c = o; } } }); if (c) { j.vx += (c.x - j.x) / d0 * 130 * dt; j.vy += (c.y - j.y) / d0 * 130 * dt; if (d0 < 30) { j.znika = c.znika = 1; wody += 2; j.t = c.t = 'W'; j.wiek = c.wiek = 0; } } }
+          var v = Math.hypot(j.vx, j.vy), mx = j.t === 'H3O' ? 80 : 18; if (v > mx) { j.vx *= mx / v; j.vy *= mx / v; }
+          j.x += j.vx * dt; j.y += j.vy * dt; var r = 18; if (j.x < 34 + r) { j.x = 34 + r; j.vx = Math.abs(j.vx); } if (j.x > 366 - r) { j.x = 366 - r; j.vx = -Math.abs(j.vx); } if (j.y < 62 + r && j.wiek > .8) { j.y = 62 + r; j.vy = Math.abs(j.vy); } if (j.y > 222 - r) { j.y = 222 - r; j.vy = -Math.abs(j.vy); }
+        });
+        for (var a = 0; a < J.length; a++) for (var b = a + 1; b < J.length; b++) { var p = J[a], q = J[b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1; if (d < 33) { var f = (33 - d) * .5 * Math.min(1, dt * 6); p.x -= dx / d * f; p.y -= dy / d * f; q.x += dx / d * f; q.y += dy / d * f; } }
+      }
+      function rys() {
+        var roz = ile('OH') / N, o = '<rect x="32" y="60" width="336" height="164" rx="10" fill="#bee1f5" opacity=".5"/><rect x="32" y="60" width="336" height="164" rx="10" fill="#e0218a" opacity="' + (roz > 0 ? .12 + .3 * roz : 0) + '"/>';
+        o += '<path d="M24 34h8V212q0 12 12 12H356q12 0 12-12V34h8" fill="none" style="stroke:var(--text-muted,#7f8da0)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
+        o += '<text x="200" y="22" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" style="fill:var(--text-soft)">kwas solny: H₃O⁺ i Cl⁻</text><path d="M200 28v14M195 37l5 6 5-6" fill="none" style="stroke:var(--text-soft)" stroke-width="2" stroke-linecap="round"/>';
+        J.forEach(function (j) {
+          var X = j.x.toFixed(1), Y = j.y.toFixed(1);
+          if (j.t === 'W') { var bl = Math.max(0, 1 - j.wiek / .7); o += (bl ? '<circle cx="' + X + '" cy="' + Y + '" r="' + (14 + 16 * (1 - bl)) + '" fill="none" stroke="#fbbf24" stroke-width="3" opacity="' + bl + '"/>' : '') + '<circle cx="' + (j.x - 8).toFixed(1) + '" cy="' + (j.y + 6).toFixed(1) + '" r="5" fill="#fff" stroke="#64748b"/><circle cx="' + (j.x + 8).toFixed(1) + '" cy="' + (j.y + 6).toFixed(1) + '" r="5" fill="#fff" stroke="#64748b"/><circle cx="' + X + '" cy="' + Y + '" r="8" fill="#ef4444" stroke="#991b1b"/>'; return; }
+          var q = OP[j.t], pl = q[2] === '+'; o += '<circle cx="' + X + '" cy="' + Y + '" r="' + q[1] + '" fill="' + (pl ? '#fee2e2' : '#dbeafe') + '" stroke="' + (pl ? '#dc2626' : '#2563eb') + '" stroke-width="' + (j.t === 'H3O' || j.t === 'OH' ? 2.8 : 1.4) + '"/><text x="' + X + '" y="' + (j.y + 4).toFixed(1) + '" text-anchor="middle" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif" fill="#0f172a">' + q[0] + '</text>';
+        });
+        g.innerHTML = o;
+      }
+      start(); for (var i = 0; i < 60; i++) krok(.05); rys();
+      KLOCKI.ui.anim(host, function (dt) { krok(dt); rys(); });
+    }
+  });
 })();
 
 (function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();

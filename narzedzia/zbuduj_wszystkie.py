@@ -13,6 +13,7 @@ ZRODLA = {
     'bio': ('biologia/html', ['biologia/bio/md/*.md']),
     'che': ('chemia/html', ['chemia/lekcje_md/*/*.md']),
     'ang': ('angielski/html', ['angielski/lekcje_md/*.md']),
+    'mat': ('matematyka/html', ['matematyka/lekcje_md/*.md']),
     'oli': ('olimpiada/html', ['olimpiada/do_uzupelnienia/OLI.*.md']),
 }
 

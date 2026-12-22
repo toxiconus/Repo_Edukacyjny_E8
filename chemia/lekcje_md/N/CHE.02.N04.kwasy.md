@@ -1049,6 +1049,9 @@ H₃PO₄ (3 H) + 3 NaOH (3 OH) → Na₃PO₄ + 3 H₂O. ✓
 
 ### 9.3.1 Równania jonowe zobojętniania
 
+@klocek zobojetnianie-jony {n="5"} | Zobojętnianie w skali jonów: dodawaj kwas i obserwuj, co znika, a co zostaje
+@opis Zlewka z roztworem NaOH i fenoloftaleiną: osobno pływają jony Na⁺ (czerwona obwódka) i OH⁻ (niebieska), tło jest malinowe. Każde naciśnięcie przycisku dodaje jeden jon H₃O⁺ i jeden Cl⁻. H₃O⁺ łączy się z OH⁻ i powstają dwie cząsteczki wody, a Na⁺ i Cl⁻ pływają dalej bez zmian. Po pięciu porcjach nie ma już OH⁻ i barwa znika (odczyn obojętny), a kolejne porcje zostawiają nadmiar H₃O⁺ (odczyn kwasowy). Wody z roztworu nie narysowano. Wniosek: istotą zobojętniania jest H₃O⁺ + OH⁻ → 2 H₂O (w skrócie H⁺ + OH⁻ → H₂O), a jony soli tylko się przyglądają.
+
 @klocek rownania-jonowe {} | Równania jonowe: wybierz reakcję i zobacz trzy zapisy
 @opis Lista 12 reakcji; po wyborze widać zapis cząsteczkowy, jonowy pełny i jonowy skrócony. Wniosek: w zapisie skróconym zostają tylko jony, które naprawdę reagują.
 

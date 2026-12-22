@@ -1,6 +1,6 @@
 # Katalog klocków — baza mała E8
 
-Wygenerowano: 2026-11-04 przez `wizualizacje-projekty/narzedzia/zbuduj_baze_mala.py`. **Nie edytować ręcznie** — źródłem jest duża baza (`chemia/che-modular/engine`, `biologia/bio`, `polski/szablon`).
+Wygenerowano: 2026-12-22 przez `wizualizacje-projekty/narzedzia/zbuduj_baze_mala.py`. **Nie edytować ręcznie** — źródłem jest duża baza (`chemia/che-modular/engine`, `biologia/bio`, `polski/szablon`).
 
 Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model może z niej wziąć gotowy element zamiast budować go od zera. Spis braków: `BRAKI_WIZUALIZACJI.md`.
 
@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 764 KB |
+| `klocki` | kopia folderu | 808 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -33,7 +33,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `znaki.js` | znaki promieniowania i zakazu |
 | `palniki.js` | palniki obok siebie (1–4 pierwiastki) |
 | `EFEKTY.md` | dokumentacja efektów i danych |
-| `krzywe_rozpuszczalnosci.js` | krzywe rozpuszczalności (g/100 g wody od T): trzy strefy, punkt (T, m); dane tabel A i B LKO-KRZYWE |
+| `krzywe_rozpuszczalnosci.js` | krzywe rozpuszczalności (v2): punkt i zlewka; tryby odczyt, chlodzenie, oczyszczanie, stezenie; dane tabel LKO-KRZYWE i R03 |
 | `lancuch_przemian.js` | łańcuch lub obieg przemian: wzory + strzałki z literami reakcji (bez odpowiedzi) |
 | `trojkat_przeliczen.js` | trójkąt konwersji m–n–N (wzor=mol) lub m–n–V (wzor=gaz) z operacjami ÷/× M, N_A, Vₘ |
 | `probowki_odczyn.js` | probówki przed/po odczynniku: zmiana barwy, osad, pęcherzyki gazu; opcja tuby |
@@ -91,6 +91,8 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `pracownie_rx.js` | pracownie rx-lite: n02-doswiadczenia-v01 (wodorotlenki), sole-doswiadczenia-v01 (sole) |
 | `pracownie_f.js` | pracownie rx-lite F01/F03 |
 | `szybkosc_reakcji.js` | Szybkość reakcji: metal + HCl, pomiar V(H₂) w czasie, wykres porównawczy (szybkosc-reakcji) |
+| `zobojetnianie_jony.js` | zobojętnianie w skali jonów: H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk |
+| `mat_pitagoras.js` | matematyka: twierdzenie Pitagorasa — pit-kwadraty, pit-dowod, pit-znajdz, pit-polowki |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -98,11 +100,11 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **F06**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`, `karta_bhp.js`, `diagram_bohra.js`, `okresowy_tlenki.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **F07**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`
 - **N03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `model_widok.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`, `karta_bhp.js`, `schemat_przemian.js`, `ruch_che.js`, `ph_panel.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `kwasy_modele.js`, `wodorotlenki_n02.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
-- **LKO-KRZYWE**: `klocki.js`, `pomocnicze.js`, `krzywe_rozpuszczalnosci.js`
+- **LKO-KRZYWE**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzywe_rozpuszczalnosci.js`
 - **LKO-A1**: `klocki.js`, `pomocnicze.js`, `lancuch_przemian.js`
 - **LKO-METALE**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `lancuch_przemian.js`, `probowki_odczyn.js`
-- **LKO-STECH**: `klocki.js`, `pomocnicze.js`, `trojkat_przeliczen.js`
-- **LKO-ORG08**: `klocki.js`, `pomocnicze.js`, `trojkat_przeliczen.js`, `kalkulator_mola.js`, `zbieranie_gazu.js`, `karta_bhp.js`
+- **LKO-STECH**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `trojkat_przeliczen.js`
+- **LKO-ORG08**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `trojkat_przeliczen.js`, `kalkulator_mola.js`, `zbieranie_gazu.js`, `karta_bhp.js`
 - **LKO-ORG02**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `probowki_odczyn.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `karta_bhp.js`
 - **LKO-ORG04**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `probowki_odczyn.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `karta_bhp.js`
 - **LKO-PUŁAPKI-WAPNO**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `probowki_odczyn.js`
@@ -117,7 +119,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **C2m**: `klocki.js`, `pomocnicze.js`, `trojkat_przeliczen.js`, `kalkulator_mola.js`, `ui_klocki.js`, `stechiometria.js`
 - **C4**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `karta_bhp.js`, `doswiadczenie.js`
 - **B1b**: `klocki.js`, `pomocnicze.js`, `krzyzowka_mendla.js`
-- **R03**: `klocki.js`, `pomocnicze.js`, `krzywe_rozpuszczalnosci.js`, `regula_krzyzowa.js`, `karta_bhp.js`
+- **R03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzywe_rozpuszczalnosci.js`, `regula_krzyzowa.js`, `karta_bhp.js`
 - **C2w**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `probowki_odczyn.js`, `karta_bhp.js`, `ui_klocki.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **C3**: `klocki.js`, `pomocnicze.js`, `bilans_rownania.js`, `ui_klocki.js`, `stechiometria.js`
 - **R07**: `klocki.js`, `pomocnicze.js`, `nadmiar_substratu.js`, `ui_klocki.js`, `stechiometria.js`
@@ -126,7 +128,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **B2g**: `klocki.js`, `pomocnicze.js`, `petla_regulacji.js`
 - **N01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `zbieranie_gazu.js`, `karta_bhp.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `palnik_gazowy.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **N02**: `klocki.js`, `pomocnicze.js`, `karta_bhp.js`, `chemia_wstep.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `palnik_gazowy.js`, `zbieranie_gazu.js`, `lancuch_przemian.js`, `palenie.js`, `plomien.js`, `okresowy_tlenki.js`, `ui_klocki.js`, `stechiometria.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
-- **N04**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `../lite/rx-lite.js`, `naczynia.js`, `dane/pierwiastki.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zbieranie_gazu.js`, `jony_w_wodzie.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `gra_klasyfikacja.js`, `karta_bhp.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `model_widok.js`, `ph_panel.js`, `dysocjacja.js`, `ruch_che.js`, `acid_rain.js`, `miareczkowanie_tm.js`, `przewodnictwo.js`, `kwasy_modele.js`, `znaki.js`, `probowki.js`, `zlewka_rx.js`, `miareczkowanie_biureta.js`, `pracownie_rx.js`, `pracownie_f.js`
+- **N04**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `../lite/rx-lite.js`, `naczynia.js`, `dane/pierwiastki.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zbieranie_gazu.js`, `jony_w_wodzie.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `gra_klasyfikacja.js`, `karta_bhp.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `model_widok.js`, `ph_panel.js`, `dysocjacja.js`, `ruch_che.js`, `acid_rain.js`, `miareczkowanie_tm.js`, `przewodnictwo.js`, `kwasy_modele.js`, `znaki.js`, `probowki.js`, `zlewka_rx.js`, `miareczkowanie_biureta.js`, `pracownie_rx.js`, `pracownie_f.js`, `zobojetnianie_jony.js`
 - **N05**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `model_widok.js`, `naczynia.js`, `bilans_rownania.js`, `zbieranie_gazu.js`, `karta_bhp.js`, `przewodnictwo.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `kwasy_modele.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `lancuch_przemian.js`, `stechiometria.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **F02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `model_widok.js`, `z_f02_czastki.js`, `z_f02_magnes_fes.js`, `karta_bhp.js`, `chemia_wstep.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **F03**: `klocki.js`, `pomocnicze.js`, `karta_bhp.js`, `ui_klocki.js`, `chemia_wstep.js`, `model_widok.js`, `../lite/rx-lite.js`, `pracownie_f.js`, `zlewka_rx.js`, `pracownie_rx.js`
@@ -134,11 +136,12 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **REV01**: `klocki.js`, `karta_bhp.js`
 - **F04**: `klocki.js`, `model_widok.js`, `z_f04_nuklid.js`, `pomocnicze.js`, `ui_klocki.js`, `diagram_bohra.js`, `okresowy_tlenki.js`
 - **F05**: `klocki.js`, `pomocnicze.js`, `izotopy.js`
-- **R03A**: `klocki.js`, `pomocnicze.js`, `krzywe_rozpuszczalnosci.js`, `regula_krzyzowa.js`, `karta_bhp.js`
+- **R03A**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzywe_rozpuszczalnosci.js`, `regula_krzyzowa.js`, `karta_bhp.js`
 - **FIZ-01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `przewodnictwo.js`, `jony_w_wodzie.js`, `fizyka_elektrostatyka.js`
 - **F17**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `bilans_rownania.js`, `stechiometria.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **K06**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `szybkosc_reakcji.js`
 - **K07**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `szybkosc_reakcji.js`
+- **MAT-G01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_pitagoras.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

@@ -4,7 +4,7 @@
 Użycie:
   python3 narzedzia/lekcja_html.py -p pol polski/podstawy/POL.02.G03.przymiotnik.md [...]   [-o katalog]
   python3 narzedzia/lekcja_html.py -p bio biologia/bio/md/BIO.02.L010.dna_od_zera.md
-Przedmioty (-p): che, bio, pol, ang, oli — motyw w szablon/motywy/<p>.css. Domyślne wyjście: <katalog pliku>/../html/.
+Przedmioty (-p): che, bio, pol, ang, mat, oli — motyw w szablon/motywy/<p>.css. Domyślne wyjście: <katalog pliku>/../html/.
 Wynik: jeden samodzielny plik HTML (style, skrypt i grafiki przedmiotu w środku) — działa offline i na telefonie.
 
 Parser: wspólny z chemią (chemia/che-modular/tools/md2html.py — dialekt SZABLON_LEKCJI). Dodatki ponad chemię:
@@ -33,7 +33,7 @@ def _leaf_wciecie(blk, ctx):   # lista zaczynająca się od wcięcia (np. po aka
     return _leaf(blk, ctx)
 m.leaf = _leaf_wciecie
 
-PRZEDMIOTY = {'che': 'Chemia', 'bio': 'Biologia', 'pol': 'Język polski', 'ang': 'Język angielski', 'oli': 'Olimpiada'}
+PRZEDMIOTY = {'che': 'Chemia', 'bio': 'Biologia', 'pol': 'Język polski', 'ang': 'Język angielski', 'mat': 'Matematyka', 'oli': 'Olimpiada'}
 VIZ = {'pol': os.path.join(REPO, 'polski', 'szablon', 'pol-viz.js')}   # biblioteki grafik przedmiotów
 
 def rd(p): return open(p, encoding='utf-8').read()

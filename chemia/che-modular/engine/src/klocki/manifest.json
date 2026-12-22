@@ -11,7 +11,7 @@
     "znaki.js": "znaki promieniowania i zakazu",
     "palniki.js": "palniki obok siebie (1–4 pierwiastki)",
     "EFEKTY.md": "dokumentacja efektów i danych",
-    "krzywe_rozpuszczalnosci.js": "krzywe rozpuszczalności (g/100 g wody od T): trzy strefy, punkt (T, m); dane tabel A i B LKO-KRZYWE",
+    "krzywe_rozpuszczalnosci.js": "krzywe rozpuszczalności (v2): punkt i zlewka; tryby odczyt, chlodzenie, oczyszczanie, stezenie; dane tabel LKO-KRZYWE i R03",
     "lancuch_przemian.js": "łańcuch lub obieg przemian: wzory + strzałki z literami reakcji (bez odpowiedzi)",
     "trojkat_przeliczen.js": "trójkąt konwersji m–n–N (wzor=mol) lub m–n–V (wzor=gaz) z operacjami ÷/× M, N_A, Vₘ",
     "probowki_odczyn.js": "probówki przed/po odczynniku: zmiana barwy, osad, pęcherzyki gazu; opcja tuby",
@@ -68,7 +68,9 @@
     "wodorotlenki_n02.js": "rodzina n02-*: wzory, przegląd, otrzymywanie, strącanie, zobojętnianie, dysocjacja, reaktor wodorotlenków",
     "pracownie_rx.js": "pracownie rx-lite: n02-doswiadczenia-v01 (wodorotlenki), sole-doswiadczenia-v01 (sole)",
     "pracownie_f.js": "pracownie rx-lite F01/F03",
-    "szybkosc_reakcji.js": "Szybkość reakcji: metal + HCl, pomiar V(H₂) w czasie, wykres porównawczy (szybkosc-reakcji)"
+    "szybkosc_reakcji.js": "Szybkość reakcji: metal + HCl, pomiar V(H₂) w czasie, wykres porównawczy (szybkosc-reakcji)",
+    "zobojetnianie_jony.js": "zobojętnianie w skali jonów: H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk",
+    "mat_pitagoras.js": "matematyka: twierdzenie Pitagorasa — pit-kwadraty, pit-dowod, pit-znajdz, pit-polowki"
   },
   "lekcje": {
     "P01": [
@@ -137,6 +139,7 @@
     "LKO-KRZYWE": [
       "klocki.js",
       "pomocnicze.js",
+      "ui_klocki.js",
       "krzywe_rozpuszczalnosci.js"
     ],
     "LKO-A1": [
@@ -154,11 +157,13 @@
     "LKO-STECH": [
       "klocki.js",
       "pomocnicze.js",
+      "ui_klocki.js",
       "trojkat_przeliczen.js"
     ],
     "LKO-ORG08": [
       "klocki.js",
       "pomocnicze.js",
+      "ui_klocki.js",
       "trojkat_przeliczen.js",
       "kalkulator_mola.js",
       "zbieranie_gazu.js",
@@ -328,6 +333,7 @@
     "R03": [
       "klocki.js",
       "pomocnicze.js",
+      "ui_klocki.js",
       "krzywe_rozpuszczalnosci.js",
       "regula_krzyzowa.js",
       "karta_bhp.js"
@@ -445,7 +451,8 @@
       "zlewka_rx.js",
       "miareczkowanie_biureta.js",
       "pracownie_rx.js",
-      "pracownie_f.js"
+      "pracownie_f.js",
+      "zobojetnianie_jony.js"
     ],
     "N05": [
       "klocki.js",
@@ -528,6 +535,7 @@
     "R03A": [
       "klocki.js",
       "pomocnicze.js",
+      "ui_klocki.js",
       "krzywe_rozpuszczalnosci.js",
       "regula_krzyzowa.js",
       "karta_bhp.js"
@@ -563,6 +571,12 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "szybkosc_reakcji.js"
+    ],
+    "MAT-G01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_pitagoras.js"
     ]
   },
   "css": [
