@@ -70,7 +70,9 @@
     "pracownie_f.js": "pracownie rx-lite F01/F03",
     "szybkosc_reakcji.js": "Szybkość reakcji: metal + HCl, pomiar V(H₂) w czasie, wykres porównawczy (szybkosc-reakcji)",
     "zobojetnianie_jony.js": "zobojętnianie w skali jonów: H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk",
-    "mat_pitagoras.js": "matematyka: twierdzenie Pitagorasa — pit-kwadraty, pit-dowod, pit-znajdz, pit-polowki"
+    "mat_pitagoras.js": "matematyka: twierdzenie Pitagorasa — pit-kwadraty, pit-dowod, pit-znajdz, pit-polowki",
+    "szereg_metali.js": "szereg aktywności metali: szereg-metali (metal + roztwór, reguły A–C), plytka-masa, cykl-miedzi",
+    "mat_procenty.js": "matematyka: procenty — proc-setka, proc-zmiany, proc-punkty"
   },
   "lekcje": {
     "P01": [
@@ -150,9 +152,9 @@
     "LKO-METALE": [
       "klocki.js",
       "pomocnicze.js",
-      "naczynia.js",
-      "lancuch_przemian.js",
-      "probowki_odczyn.js"
+      "ui_klocki.js",
+      "szereg_metali.js",
+      "rownania_jonowe.js"
     ],
     "LKO-STECH": [
       "klocki.js",
@@ -578,6 +580,12 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_pitagoras.js"
+    ],
+    "MAT-P01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_procenty.js"
     ]
   },
   "css": [

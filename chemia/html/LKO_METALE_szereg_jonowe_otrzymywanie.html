@@ -646,6 +646,83 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 .rownanie{margin:12px 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--border);font:600 17px/1.6 Inter,system-ui,sans-serif;text-align:center;overflow-x:auto;white-space:nowrap}
 .rownanie small{display:block;font-size:12px;font-weight:500;color:var(--text-muted);white-space:normal}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
@@ -653,13 +730,13 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">LKO-METALE Szereg aktywności metali, równania jonowe i otrzymywanie związków (LKO etap II, rozszerzenia 2–5)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">LKO-METALE · II etap</div><h1>Szereg aktywności metali, równania jonowe i otrzymywanie związków (LKO etap II, rozszerzenia 2–5)</h1><p class="lead">Szereg aktywności przewiduje, czy metal zareaguje; równania jonowe pokazują, co naprawdę dzieje się w roztworze; metody otrzymywania spinają sole, kwasy i wodorotlenki w jeden cykl.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">LKO II / OLIMP</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#s1">Lustro i most</a><a class="toc-link" href="#s2">1. Wykład — Szereg aktywności metali: przewidywarka reakcji</a><a class="toc-link" href="#s3">2. Wykład — Reakcje jonowe: trzy formy i procedura skracania</a><a class="toc-link" href="#s4">3. Wykład — Otrzymywanie kwasów, wodorotlenków i soli (rozszerzenia 2, 3, 5)</a><a class="toc-link" href="#s5">4. Wykład — Cykl przemian miedzi (wzorcowy przykład „cykli")</a><a class="toc-link" href="#s6">KOMPENDIUM — ściąga wynikowa</a><a class="toc-link" href="#zadania">5. Zadania — karty exam i adv</a><a class="toc-link" href="#fiszki">6. Fiszki</a><a class="toc-link" href="#slownik">7. Słownik</a><a class="toc-link" href="#test">8. Test</a><a class="toc-link" href="#s7">Ciekawostki</a><a class="toc-link" href="#s8">BŁĘDY TYPOWE (klinika)</a><a class="toc-link" href="#s9">Notatka dla prowadzącego: granice</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#wyklad-zero">0. Wykład — kto komu oddaje elektrony</a><a class="toc-link" href="#s1">Lustro i most</a><a class="toc-link" href="#s2">1. Wykład — Szereg aktywności metali: przewidywarka reakcji</a><a class="toc-link" href="#plytka">1.3. Wykład — masa płytki: lżejsza czy cięższa?</a><a class="toc-link" href="#s3">2. Wykład — Reakcje jonowe: trzy formy i procedura skracania</a><a class="toc-link" href="#s4">3. Wykład — Otrzymywanie kwasów, wodorotlenków i soli (rozszerzenia 2, 3, 5)</a><a class="toc-link" href="#s5">4. Wykład — Cykl przemian miedzi (wzorcowy przykład „cykli")</a><a class="toc-link" href="#s6">KOMPENDIUM — ściąga wynikowa</a><a class="toc-link" href="#zadania">5. Zadania — karty exam i adv</a><a class="toc-link" href="#fiszki">6. Fiszki</a><a class="toc-link" href="#slownik">7. Słownik</a><a class="toc-link" href="#test">8. Test</a><a class="toc-link" href="#s7">Ciekawostki</a><a class="toc-link" href="#s8">BŁĘDY TYPOWE (klinika)</a><a class="toc-link" href="#zrodla">Źródła</a><a class="toc-link" href="#s9">Notatka dla prowadzącego: granice</a></nav></details>
 <div class="card card-understand">
 <span class="card-label">Zasady tego zestawu — co jest autorskie</span>
 <p>Oznaczenie „podstawa” odnosi się w tym materiale do szkolnych podstaw chemii, a nie do osobnego egzaminu ósmoklasisty z chemii. Zadania i punktacja są autorskie, chyba że jednoznacznie wskazano autentyczny arkusz. Wymagania konkretnego konkursu lub olimpiady należy sprawdzić w jego aktualnym programie.
 Podane czasy, punktacja i progi interpretacji wyniku są zasadami tego autorskiego zestawu. Nie stanowią potwierdzenia zasad rzeczywistego konkursu. Informacje o terminach, wyposażeniu i zakresie etapów wymagają sprawdzenia w dokumentach organizatora.</p>
 </div>
-<section id="minimum" class="minimum-card"><h3>Muszę umieć na LKO II — 10 punktów</h3>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć na LKO II — 5 punktów</h3>
 <ol>
 <li><strong>Szereg aktywności:</strong> metal reaguje z kwasem tylko, gdy stoi przed H; z roztworem soli — gdy jest aktywniejszy od metalu w soli.</li>
 <li><strong>Woda i sód:</strong> K, Na, Ca najpierw reagują z wodą — nie wypierają metali z roztworów soli.</li>
@@ -667,6 +744,21 @@ Podane czasy, punktacja i progi interpretacji wyniku są zasadami tego autorskie
 <li><strong>Kontrola:</strong> suma ładunków lewej strony = prawej.</li>
 <li><strong>HNO₃ zwykle nie daje H₂</strong> — kwas utleniający daje tlenki azotu; wyjątkowo bardzo rozcieńczony HNO₃ z Mg może wydzielać H₂.</li>
 </ol>
+</section>
+<section id="wyklad-zero">
+<div class="part-heading"><span class="part-num">0</span> Wykład — kto komu oddaje elektrony</div>
+<p>Wkładasz żelazny gwóźdź do niebieskiego roztworu siarczanu(VI) miedzi(II). Po chwili gwóźdź jest rudy, a roztwór blednie. Nic nie „spłynęło” z roztworu na gwóźdź jak farba. Zaszła wymiana <strong>elektronów</strong>, czyli ujemnych cząstek z zewnętrznej części atomu.</p>
+<p>Atom metalu ma na zewnątrz mało elektronów i łatwo je oddaje. Gdy odda, staje się jonem dodatnim, <strong>kationem</strong>, i przechodzi do roztworu. Kation może też elektrony odzyskać i znów być zwykłym atomem metalu, który osiada jako ciało stałe. W naszej zlewce żelazo oddało po dwa elektrony, a jony miedzi je przyjęły:</p>
+<p>Fe → Fe²⁺ + 2e⁻ (żelazo przechodzi do roztworu)</p>
+<p>Cu²⁺ + 2e⁻ → Cu (miedź osiada na gwoździu)</p>
+<p>razem: Fe + Cu²⁺ → Fe²⁺ + Cu</p>
+<p>Dlaczego nie odwrotnie? Bo metale różnią się tym, jak chętnie oddają elektrony. Gdy ustawimy je od najchętniejszego do najbardziej opornego, powstaje <strong>szereg aktywności metali</strong>. To jak zawody w przeciąganiu liny: srebro mocno trzyma elektrony, potas prawie wcale. Metal bardziej aktywny oddaje elektrony kationom metalu mniej aktywnego i <strong>wypiera</strong> go z roztworu.</p>
+<p>Wodór stoi w szeregu, choć nie jest metalem, bo kwasy zawierają jony H⁺, które też przyjmują elektrony: 2H⁺ + 2e⁻ → H₂. Metal stojący przed wodorem potrafi mu je oddać, więc z kwasem daje gaz. Miedź i srebro nie potrafią.</p>
+<p>Z jednej zasady wynikają więc trzy rodzaje reakcji: metal z wodą, z kwasem i z roztworem soli. Reszta lekcji to wyjątki i sposób zapisu.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dwa zdania, które wystarczą</span>
+<p>Aktywniejszy metal oddaje elektrony i przechodzi do roztworu. Mniej aktywny odzyskuje elektrony i osiada.</p>
+</div>
 </section>
 <section id="s1">
 <div class="part-heading">Lustro i most</div>
@@ -685,17 +777,17 @@ Podane czasy, punktacja i progi interpretacji wyniku są zasadami tego autorskie
 <div class="part-heading"><span class="part-num">1</span> Wykład — Szereg aktywności metali: przewidywarka reakcji</div>
 <h3>1.1 Szereg (rdzeń szkolny + rozszerzenia)</h3>
 <p><strong>K · Ca · Na · Mg · Al · Zn · Fe · (H) · Cu · Ag · Au</strong></p>
-<p>↖────────── rośnie aktywność ──────────↗</p>
+<p>Aktywność <strong>rośnie w lewo</strong>: K jest najaktywniejszy, Au najmniej.</p>
 <p><em>(◇ OLIMP: pełna wersja dopisuje Ni, Sn, Pb między Fe a H oraz Hg, Pt po Cu. Do etapu II wystarczy rdzeń.)</em></p>
 <p>Wodór w nawiasie: to nie metal, ale granica — metale <strong>przed</strong> nim wypierają H₂ z kwasów, <strong>za</strong> nim — nie.</p>
 <h3>1.2 Trzy reguły (wszystko, czego wymaga etap II)</h3>
 <p><strong>Reguła A — woda.</strong> K, Na, Ca reagują z zimną wodą (gwałtownie: burzenie, H₂↑, roztwór zasadowy — fenoloftaleina malinowa):</p>
-<p>2Na + 2H₂O → 2NaOH + H₂↑
-Ca + 2H₂O → Ca(OH)₂ + H₂↑</p>
+<p>2Na + 2H₂O → 2NaOH + H₂↑</p>
+<p>Ca + 2H₂O → Ca(OH)₂ + H₂↑</p>
 <p>Mg — wolno z gorącą wodą; Al, Zn, Fe — tylko z parą wodną przy silnym nagrzaniu; Cu, Ag, Au — nie.</p>
 <p><strong>Reguła B — kwasy.</strong> Metal przed H wypiera wodór z kwasów (rozcieńczone, nieutleniające):</p>
-<p>Zn + 2HCl → ZnCl₂ + H₂↑ · Fe + H₂SO₄(roz.) → FeSO₄ + H₂↑
-2Al + 6HCl → 2AlCl₃ + 3H₂↑ (po usunięciu warstwy tlenku — patrz błędy typowe 7)</p>
+<p>Zn + 2HCl → ZnCl₂ + H₂↑ · Fe + H₂SO₄(roz.) → FeSO₄ + H₂↑</p>
+<p>2Al + 6HCl → 2AlCl₃ + 3H₂↑ (po usunięciu warstwy tlenku — patrz błędy typowe 7)</p>
 <div class="card card-error">
 <span class="card-label">Pułapka: „glin nie reaguje z kwasem"</span>
 <p>Glin jest w szeregu przed wodorem, więc <strong>teoretycznie</strong> wypiera H₂ z kwasu solnego. Na pytaniu konkursowym łatwo jednak uznać, że nie reaguje — bo na jego powierzchni zawsze jest szczelna warstewka tlenku Al₂O₃. Kwas najpierw ją rozpuszcza (Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O), a dopiero potem reaguje czysty metal: 2Al + 6HCl → 2AlCl₃ + 3H₂↑. Stąd obserwacja „najpierw wolno, potem gwałtownie".</p>
@@ -703,28 +795,46 @@ Ca + 2H₂O → Ca(OH)₂ + H₂↑</p>
 </div>
 <p>Metal po H (Cu, Ag, Au) — brak reakcji. <strong>⚠ Wyjątek konkursowy:</strong> kwas azotowy(V) HNO₃ i stężony H₂SO₄ to kwasy <strong>utleniające</strong> — reagują z większością metali, ale <strong>typowo nie dają H₂</strong> (produkty to tlenki azotu / SO₂; wyjątek: bardzo rozcieńczony HNO₃ z Mg). Dla H₂ zawsze: HCl albo rozcieńczony H₂SO₄.</p>
 <p><strong>Reguła C — sole (roztwory).</strong> Metal aktywniejszy <strong>wypiera</strong> mniej aktywny z roztworu jego soli:</p>
-<p>Fe + CuSO₄ → FeSO₄ + Cu (gwóźdź pokrywa się czerwono-brązową miedzią; roztwór błękitnieje coraz słabiej)
-Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (drzewko srebra!)
-Cu + FeSO₄ → <strong>brak reakcji</strong> (miedź jest za mało aktywna)</p>
+<p>Fe + CuSO₄ → FeSO₄ + Cu (gwóźdź pokrywa się czerwonobrązową miedzią, a błękit roztworu blednie)</p>
+<p>Cu + 2AgNO₃ → Cu(NO₃)₂ + 2Ag (drzewko srebra!)</p>
+<p>Cu + FeSO₄ → <strong>brak reakcji</strong> (miedź jest za mało aktywna)</p>
 <p><strong>⚠ Pułapka nr 1 — sód (i potas, wapń) w roztworach soli:</strong> reagują najpierw z <strong>wodą</strong>, nie z kationem metalu:</p>
-<p>2Na + 2H₂O → 2NaOH + H₂↑ (gwałtowne „pływanie" kawałka sodu)
-2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄ (niebieski osad wodorotlenku)</p>
-<p><strong>Nie powstaje metaliczna miedź.</strong> Sumarycznie: 2Na + 2H₂O + CuSO₄ → Cu(OH)₂↓ + H₂↑ + Na₂SO₄. To zadanie-pułapka wraca na konkursach co roku — procedura: <strong>metal z grupy 1/2 + roztwór soli → najpierw woda, potem osad wodorotlenku</strong>.</p>
+<p>2Na + 2H₂O → 2NaOH + H₂↑ (gwałtowne „pływanie" kawałka sodu)</p>
+<p>2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄ (niebieski osad wodorotlenku)</p>
+<p><strong>Nie powstaje metaliczna miedź.</strong> Sumarycznie: 2Na + 2H₂O + CuSO₄ → Cu(OH)₂↓ + H₂↑ + Na₂SO₄. To częsta pułapka. Procedura: <strong>K, Na lub Ca + roztwór soli → najpierw woda, potem osad wodorotlenku</strong>. Magnez też leży w 2. grupie, ale z zimną wodą prawie nie reaguje, więc normalnie wypiera metale z soli: Mg + CuSO₄ → MgSO₄ + Cu.</p>
+<figure class="lk-fig" data-klocek="szereg-metali" data-opt="{&quot;metal&quot;: &quot;Fe&quot;, &quot;roztwor&quot;: &quot;CuSO4&quot;}"><div class="lk-fig-body"></div><figcaption>Wybierz metal i roztwór, przewidź wynik, potem zanurz blaszkę</figcaption></figure>
+<!-- OPIS: Na górze szereg aktywności K, Ca, Na, Mg, Al, Zn, Fe, (H), Cu, Ag, Au ze strzałką „aktywność maleje”. Wybrany metal jest wypełniony kolorem, a metal z soli (albo wodór z kwasu) ma pomarańczową ramkę. Pod szeregiem zlewka i blaszka. Po naciśnięciu „Zanurz metal” żelazo w CuSO₄ pokrywa się czerwonobrązową miedzią, a błękit blednie; w AgNO₃ wyrastają kryształki srebra; w HCl widać pęcherzyki H₂; sód biega po powierzchni i strąca osad wodorotlenku. Pod spodem równanie cząsteczkowe, jonowe i obserwacja. Wniosek: metal stojący w szeregu po lewej wypiera ten po prawej, a K, Ca i Na reagują najpierw z wodą. -->
+<p><strong>Trzy próby, które warto zrobić po kolei:</strong> Cu w FeSO₄ (nic), Fe w CuSO₄ (nalot), Na w CuSO₄ (pułapka). Potem sprawdź magnez w tych samych roztworach.</p>
 <p><strong>Tabela kontrolna (rdzeń):</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Metal</th><th>zimna woda</th><th>kwas HCl/roz. H₂SO₄ → H₂</th><th>roztwór soli (wypieranie)</th></tr></thead>
 <tbody>
 <tr><td>K, Na, Ca</td><td>tak, gwałtownie</td><td>tak (przez wodę — ostrożnie!)</td><td>reaguje z WODĄ (pułapka)</td></tr>
 <tr><td>Mg</td><td>gorąca, wolno</td><td>tak</td><td>tak</td></tr>
-<tr><td>Al</td><td>nie (parą)</td><td>tak, po zdjęciu tlenku</td><td>tak</td></tr>
-<tr><td>Zn, Fe</td><td>nie (parą)</td><td>tak</td><td>tak</td></tr>
+<tr><td>Al</td><td>nie (z parą tak)</td><td>tak, po zdjęciu tlenku</td><td>tak, po zdjęciu tlenku</td></tr>
+<tr><td>Zn, Fe</td><td>nie (z parą tak)</td><td>tak</td><td>tak</td></tr>
 <tr><td>Cu, Ag, Au</td><td>nie</td><td><strong>nie</strong></td><td><strong>tak wobec metalu mniej aktywnego</strong> (Cu + 2AgNO₃; sam fakt „za H” nie znosi wszystkich reakcji z solami)</td></tr>
 </tbody></table></div>
-<p><strong>◇ OLIMP:</strong> passywacja aluminium (cienka, szczelna warstwa Al₂O₃) opóźnia start reakcji z kwasem; zimny stężony HNO₃ pasywuje też żelazo i glin.</p>
+<p><strong>◇ OLIMP:</strong> pasywacja aluminium (cienka, szczelna warstwa Al₂O₃) opóźnia start reakcji z kwasem; zimny stężony HNO₃ pasywuje też żelazo i glin.</p>
 <hr class="lk-hr"/>
 <div class="card card-understand">
 <span class="card-label">W skrócie — kiedy metal „wypiera”</span>
 <p>Metal wypiera inny metal z soli tylko wtedy, gdy stoi wyżej w szeregu aktywności. Cu w AgNO₃ wypiera Ag, bo Cu jest aktywniejsza. Odwrotnie — Ag w CuSO₄ — nie zachodzi.</p>
+</div>
+</section>
+<section id="plytka">
+<div class="part-heading"><span class="part-num">1.3</span> Wykład — masa płytki: lżejsza czy cięższa?</div>
+<p>Gdy metal wypiera metal, atomy odchodzą z płytki, a inne na niej osiadają. Masa płytki zmienia się, bo jedne i drugie ważą inaczej. <strong>Masa molowa</strong> M to masa 1 mola, czyli 6,02 · 10²³ atomów, w gramach. W zadaniach używa się zaokrągleń: Fe 56, Cu 64, Zn 65, Ag 108, Mg 24 g/mol.</p>
+<figure class="lk-fig" data-klocek="plytka-masa" data-opt="{&quot;para&quot;: &quot;Fe-Cu&quot;}"><div class="lk-fig-body"></div><figcaption>Zmieniaj ilość przereagowanego metalu i licz bilans masy</figcaption></figure>
+<!-- OPIS: Po lewej płytka z atomów żelaza, obok osadzone atomy miedzi, po prawej jony w roztworze. Suwak od 0 do 0,5 mola: każde 0,1 mola to jeden atom, który opuszcza płytkę (pusty okrąg), staje się jonem Fe²⁺, i jeden atom Cu, który osiada. Pod rysunkiem rachunek, np. dla 0,2 mola: 11,2 g Fe ubyło, 12,8 g Cu osiadło, zmiana +1,6 g. Do wyboru też Zn i Mg w roztworze Cu²⁺ oraz Cu w roztworze Ag⁺, gdzie na 1 atom Cu osiadają 2 atomy Ag. Wniosek: zmiana masy to masa osadzona minus masa rozpuszczona, policzona ze współczynników równania. -->
+<p><strong>Procedura:</strong>
+1. Zapisz równanie jonowe i współczynniki.
+2. Policz zmianę masy na 1 mol płytki: Fe + Cu²⁺ daje 64 − 56 = +8 g.
+3. Ułóż proporcję: jeśli płytka przytyła o 1,6 g, przereagowało 1,6 : 8 = 0,2 mola.
+4. Dopiero teraz licz masy: 0,2 · 56 = 11,2 g Fe i 0,2 · 64 = 12,8 g Cu.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: przyrost to nie masa osadu</span>
+<p>Płytka cięższa o 1,6 g nie znaczy, że osiadło 1,6 g miedzi. Jednocześnie ubyło żelaza. Zakładamy też, że cały osad trzyma się płytki.</p>
 </div>
 </section>
 <section id="s3">
@@ -756,6 +866,8 @@ Cu + FeSO₄ → <strong>brak reakcji</strong> (miedź jest za mało aktywna)</p
 <li><strong>Skróć widma:</strong> jony identyczne po obu stronach (tu: 2Na⁺, SO₄²⁻) kasujemy.</li>
 <li><strong>Równanie skrócone:</strong> Cu²⁺ + 2OH⁻ → Cu(OH)₂↓. <strong>Kontrola:</strong> ładunki (2+ = 2−) ✓ · atomy ✓.</li>
 </ol>
+<figure class="lk-fig" data-klocek="rownania-jonowe" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Trzy zapisy tej samej reakcji: wybierz i porównaj</figcaption></figure>
+<!-- OPIS: Lista 12 reakcji; po wyborze widać zapis cząsteczkowy, jonowy pełny i jonowy skrócony. Wniosek: w zapisie skróconym zostają tylko te jony, które naprawdę reagują. -->
 <h3>2.4 Katalog równań skróconych (naucz się jak tabelki mnożenia)</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Równanie skrócone</th><th>Z czego się bierze</th><th>Obserwacja</th></tr></thead>
@@ -781,8 +893,8 @@ Cu + FeSO₄ → <strong>brak reakcji</strong> (miedź jest za mało aktywna)</p
 <div class="part-heading"><span class="part-num">3</span> Wykład — Otrzymywanie kwasów, wodorotlenków i soli (rozszerzenia 2, 3, 5)</div>
 <h3>3.1 Kwasy</h3>
 <p><strong>Z soli — trudnolotny kwas wypiera lotny albo słaby</strong> (N06 W2, teraz z widokiem jonowym):</p>
-<p>Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ → jonowo: <strong>CO₃²⁻ + 2H⁺ → H₂O + CO₂↑</strong>
-Na₂S + 2HCl → 2NaCl + H₂S↑ → jonowo: <strong>S²⁻ + 2H⁺ → H₂S↑</strong></p>
+<p>Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑ → jonowo: <strong>CO₃²⁻ + 2H⁺ → H₂O + CO₂↑</strong></p>
+<p>Na₂S + 2HCl → 2NaCl + H₂S↑ → jonowo: <strong>S²⁻ + 2H⁺ → H₂S↑</strong></p>
 <p><strong>⚠ Ważny niuans:</strong> NaCl(s) + H₂SO₄(stęż.) → NaHSO₄ + HCl↑ piszemy <strong>tylko cząsteczkowo</strong> — reakcja biegnie bez wody, nie ma czego rozkładać na jony. Równania jonowe opisują reakcje <strong>w roztworze</strong>.</p>
 <p><strong>Synteza tlenków z wodą</strong> (cząsteczkowo): SO₃ + H₂O → H₂SO₄ · CO₂ + H₂O → H₂CO₃.</p>
 <h3>3.2 Wodorotlenki</h3>
@@ -829,6 +941,8 @@ Na₂S + 2HCl → 2NaCl + H₂S↑ → jonowo: <strong>S²⁻ + 2H⁺ → H₂S�
 <tr><td>4. wodorotlenek → tlenek</td><td>Cu(OH)₂ →(t) CuO + H₂O</td><td>osad czernieje</td><td>analiza</td></tr>
 <tr><td>5. tlenek → metal</td><td>CuO + H₂ →(t) Cu + H₂O</td><td>czerń znika, powstaje czerwony metal, mgiełki wody</td><td>wymiana (redukcja H₂ — N06!)</td></tr>
 </tbody></table></div>
+<figure class="lk-fig" data-klocek="cykl-miedzi" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Obieg miedzi krok po kroku: najpierw zapisz równanie, potem odsłoń</figcaption></figure>
+<!-- OPIS: Cztery kółka w barwach substancji: czerwonobrązowa Cu, czarny CuO, niebieskozielony CuCl₂ i niebieski Cu(OH)₂, połączone pięcioma ponumerowanymi strzałkami: 1 Cu → CuO, 2 CuO → CuCl₂, 3 CuCl₂ → Cu(OH)₂, 4 Cu(OH)₂ → CuO, 5 CuO → Cu. Aktywny krok jest wyróżniony; po naciśnięciu przycisku widać równanie, warunki, zapis jonowy i obserwację. Wniosek: CuO jest węzłem obiegu, bo prowadzą przez niego obie pętle. -->
 <p>Cykl zamyka się w metalu — dlatego „obieg". W zadaniach konkursowych trzeba: uzupełnić brakujące strzałki, napisać równania z warunkami, podać obserwacje albo — poziom wyżej — <strong>zaplanować cykl od zera</strong>. Metoda planowania: każdy etap to pytanie „jak z A zrobić B?" i wybór drogi z katalogu 3.3.</p>
 <hr class="lk-hr"/>
 <div class="card card-understand">
@@ -856,53 +970,78 @@ Dopiero potem użyj szeregu. Szereg nie jest tabelą przewidującą każdą reak
 <p><em>Mapowanie: WYKŁAD 1 → A1–A3, B1–B4, C1–C2, E3, E5, F3 · WYKŁAD 2 → A4–A5, B5–B6, C3, E1–E2 · WYKŁAD 3 → D1, E4, F2 · WYKŁAD 4 → F1.</em></p>
 <div class="card card-exam">
 <span class="card-label">A. Zamknięte (5 pkt)</span>
-<p><strong>A1.</strong> Który metal NIE reaguje z rozcieńczonym kwasem solnym?
-a) Mg  b) Zn  c) Fe  d) Cu</p>
-<p><strong>A2.</strong> Do roztworu siarczanu(VI) miedzi(II) wprowadzono żelazo. Produkty:
-a) brak reakcji  b) FeSO₄ + Cu  c) Fe₂(SO₄)₃ + Cu  d) Fe(OH)₂↓ + Cu</p>
-<p><strong>A3.</strong> Równanie skrócone reakcji AgNO₃ + NaCl to:
-a) Ag⁺ + Na⁺ → AgNa  b) Ag⁺ + Cl⁻ → AgCl↓  c) Na⁺ + NO₃⁻ → NaNO₃  d) AgNO₃ + Cl⁻ → Ag⁺ + NO₃⁻ + Cl⁻</p>
-<p><strong>A4.</strong> Która para reaguje?
-a) Cu + ZnSO₄(aq)  b) Zn + CuSO₄(aq)  c) Cu + MgSO₄(aq)  d) Ag + CuSO₄(aq)</p>
-<p><strong>A5.</strong> Równanie skrócone zobojętniania HCl + NaOH:
-a) HCl + NaOH → NaCl + H₂O  b) H⁺ + Cl⁻ → HCl  c) H⁺ + OH⁻ → H₂O  d) Na⁺ + OH⁻ → NaOH</p>
+<p><strong>A1.</strong> Który metal NIE reaguje z rozcieńczonym kwasem solnym?</p>
+<ul>
+<li>a) Mg</li>
+<li>b) Zn</li>
+<li>c) Fe</li>
+<li>d) Cu</li>
+</ul>
+<p><strong>A2.</strong> Do roztworu siarczanu(VI) miedzi(II) wprowadzono żelazo. Produkty:</p>
+<ul>
+<li>a) brak reakcji</li>
+<li>b) FeSO₄ + Cu</li>
+<li>c) Fe₂(SO₄)₃ + Cu</li>
+<li>d) Fe(OH)₂↓ + Cu</li>
+</ul>
+<p><strong>A3.</strong> Równanie skrócone reakcji AgNO₃ + NaCl to:</p>
+<ul>
+<li>a) Ag⁺ + Na⁺ → AgNa</li>
+<li>b) Ag⁺ + Cl⁻ → AgCl↓</li>
+<li>c) Na⁺ + NO₃⁻ → NaNO₃</li>
+<li>d) AgNO₃ + Cl⁻ → Ag⁺ + NO₃⁻ + Cl⁻</li>
+</ul>
+<p><strong>A4.</strong> Która para reaguje?</p>
+<ul>
+<li>a) Cu + ZnSO₄(aq)</li>
+<li>b) Zn + CuSO₄(aq)</li>
+<li>c) Cu + MgSO₄(aq)</li>
+<li>d) Ag + CuSO₄(aq)</li>
+</ul>
+<p><strong>A5.</strong> Równanie skrócone zobojętniania HCl + NaOH:</p>
+<ul>
+<li>a) HCl + NaOH → NaCl + H₂O</li>
+<li>b) H⁺ + Cl⁻ → HCl</li>
+<li>c) H⁺ + OH⁻ → H₂O</li>
+<li>d) Na⁺ + OH⁻ → NaOH</li>
+</ul>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>A1 — <strong>d</strong> [1 pkt]
-A2 — <strong>b</strong> [1 pkt]
-A3 — <strong>b</strong> [1 pkt]
-A4 — <strong>b</strong> [1 pkt]
-A5 — <strong>c</strong> (a to forma cząsteczkowa, nie skrócona — pułapka) [1 pkt]</p>
+<p>A1 — <strong>d</strong> [1 pkt]</p>
+<p>A2 — <strong>b</strong> [1 pkt]</p>
+<p>A3 — <strong>b</strong> [1 pkt]</p>
+<p>A4 — <strong>b</strong> [1 pkt]</p>
+<p>A5 — <strong>c</strong> (a to forma cząsteczkowa, nie skrócona — pułapka) [1 pkt]</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">B. Prawda–fałsz (6 pkt)</span>
-<p><strong>B1.</strong> Miedź wypiera srebro z roztworu azotanu(V) srebra.
-<strong>B2.</strong> Sód wrzucony do roztworu CuSO₄ wydziela metaliczną miedź.
-<strong>B3.</strong> Wodę w równaniach jonowych zapisujemy w formie cząsteczkowej.
-<strong>B4.</strong> Cynk z rozcieńczonym kwasem azotowym(V) daje wodór.
-<strong>B5.</strong> Osad (↓) w równaniu jonowym pozostaje w formie cząsteczkowej (nie rozwijamy go na jony).
-<strong>B6.</strong> Aluminium reaguje z kwasem solnym z wydzieleniem wodoru.</p>
+<p><strong>B1.</strong> Miedź wypiera srebro z roztworu azotanu(V) srebra.</p>
+<p><strong>B2.</strong> Sód wrzucony do roztworu CuSO₄ wydziela metaliczną miedź.</p>
+<p><strong>B3.</strong> Wodę w równaniach jonowych zapisujemy w formie cząsteczkowej.</p>
+<p><strong>B4.</strong> Cynk z rozcieńczonym kwasem azotowym(V) daje wodór.</p>
+<p><strong>B5.</strong> Osad (↓) w równaniu jonowym pozostaje w formie cząsteczkowej (nie rozwijamy go na jony).</p>
+<p><strong>B6.</strong> Aluminium reaguje z kwasem solnym z wydzieleniem wodoru.</p>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>B1 — <strong>P</strong> [1 pkt]
-B2 — <strong>F</strong> (sód → woda; Cu(OH)₂↓) [1 pkt]
-B3 — <strong>P</strong> (elektrolit słaby) [1 pkt]
-B4 — <strong>F</strong> (kwas utleniający — bez H₂) [1 pkt]
-B5 — <strong>P</strong> [1 pkt]
-B6 — <strong>P</strong> (po pokonaniu warstwy tlenku) [1 pkt]</p>
+<p>B1 — <strong>P</strong> [1 pkt]</p>
+<p>B2 — <strong>F</strong> (sód → woda; Cu(OH)₂↓) [1 pkt]</p>
+<p>B3 — <strong>P</strong> (elektrolit słaby) [1 pkt]</p>
+<p>B4 — <strong>F</strong> (kwas utleniający — bez H₂) [1 pkt]</p>
+<p>B5 — <strong>P</strong> [1 pkt]</p>
+<p>B6 — <strong>P</strong> (po pokonaniu warstwy tlenku) [1 pkt]</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">C. Luki (4 pkt)</span>
-<p><strong>C1.</strong> Zn + ____ → Zn²⁺ + ____ (równanie skrócone z kwasem)
-<strong>C2.</strong> Fe + ____ → Fe²⁺ + ____ (wypieranie z roztworu)
-<strong>C3.</strong> Ba²⁺ + ____ → BaSO₄↓
-<strong>C4.</strong> 2Na + 2H₂O → 2____ + ____↑</p>
+<p><strong>C1.</strong> Zn + ____ → Zn²⁺ + ____ (równanie skrócone z kwasem)</p>
+<p><strong>C2.</strong> Fe + ____ → Fe²⁺ + ____ (wypieranie z roztworu)</p>
+<p><strong>C3.</strong> Ba²⁺ + ____ → BaSO₄↓</p>
+<p><strong>C4.</strong> 2Na + 2H₂O → 2____ + ____↑</p>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>C1 — 2H⁺ / H₂↑ [1 pkt]
-C2 — Cu²⁺ / Cu [1 pkt]
-C3 — SO₄²⁻ [1 pkt]
-C4 — NaOH / H₂ [1 pkt]</p>
+<p>C1 — 2H⁺ / H₂↑ [1 pkt]</p>
+<p>C2 — Cu²⁺ / Cu [1 pkt]</p>
+<p>C3 — SO₄²⁻ [1 pkt]</p>
+<p>C4 — NaOH / H₂ [1 pkt]</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">D. Dobieranie (5 pkt)</span>
@@ -922,42 +1061,71 @@ C4 — NaOH / H₂ [1 pkt]</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">E. Otwarte krótkie (12 pkt)</span>
-<p><strong>E1.</strong> Zapisz reakcję cynku z kwasem solnym w trzech formach: cząsteczkowej, jonowej pełnej i skróconej.
-<strong>E2.</strong> Zapisz równanie skrócone reakcji CuSO₄ + NaOH → Cu(OH)₂↓ + Na₂SO₄ i sprawdź bilans ładunków.
-<strong>E3.</strong> Aluminium wrzucone do kwasu solnego reaguje początkowo bardzo wolno, potem gwałtownie. Wyjaśnij.
-<strong>E4.</strong> Podaj DWA różne zestawy substratów do otrzymania BaSO₄ i zapisz oba równania. Dlaczego równanie skrócone jest w obu przypadkach identyczne?
-<strong>E5.</strong> Zapisz, co zaobserwujesz i co powstanie w reakcji magnezu z roztworem FeSO₄. Czy reakcja zajdzie? Uzasadnij szeregiem aktywności.</p>
+<p><strong>E1.</strong> Zapisz reakcję cynku z kwasem solnym w trzech formach: cząsteczkowej, jonowej pełnej i skróconej.</p>
+<p><strong>E2.</strong> Zapisz równanie skrócone reakcji CuSO₄ + NaOH → Cu(OH)₂↓ + Na₂SO₄ i sprawdź bilans ładunków.</p>
+<p><strong>E3.</strong> Aluminium wrzucone do kwasu solnego reaguje początkowo bardzo wolno, potem gwałtownie. Wyjaśnij.</p>
+<p><strong>E4.</strong> Podaj DWA różne zestawy substratów do otrzymania BaSO₄ i zapisz oba równania. Dlaczego równanie skrócone jest w obu przypadkach identyczne?</p>
+<p><strong>E5.</strong> Zapisz, co zaobserwujesz i co powstanie w reakcji magnezu z roztworem FeSO₄. Czy reakcja zajdzie? Uzasadnij szeregiem aktywności.</p>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>E1 — Zn + 2HCl → ZnCl₂ + H₂↑ · Zn + 2H⁺ + 2Cl⁻ → Zn²⁺ + 2Cl⁻ + H₂↑ · Zn + 2H⁺ → Zn²⁺ + H₂↑ [po 1 za formę]
-E2 — Cu²⁺ + 2OH⁻ → Cu(OH)₂↓; kontrola: 2+ = 2− ✓ [2 (równanie 1, kontrola ładunków 1) pkt]
-E3 — passywacja: warstwa tlenku Al₂O₃ chroni; kwas ją rozpuszcza — potem czysty Al reaguje gwałtownie [2 (nazwa/warstwa 1, wyjaśnienie 1) pkt]
-E4 — np. BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl; BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl; skrócone identyczne, bo zawsze Ba²⁺ + SO₄²⁻ → BaSO₄↓ (widma inne, istota ta sama) [po 1 za równanie, 1 za uzasadnienie]
-E5 — tak — Mg przed Fe; Fe osiada jako szary/czarny nalot, Mg znika; Mg + FeSO₄ → MgSO₄ + Fe [2 (wniosek z szeregu 1, równanie 1) pkt]</p>
+<p>E1 — Zn + 2HCl → ZnCl₂ + H₂↑ · Zn + 2H⁺ + 2Cl⁻ → Zn²⁺ + 2Cl⁻ + H₂↑ · Zn + 2H⁺ → Zn²⁺ + H₂↑ [po 1 za formę]</p>
+<p>E2 — Cu²⁺ + 2OH⁻ → Cu(OH)₂↓; kontrola: 2+ = 2− ✓ [2 (równanie 1, kontrola ładunków 1) pkt]</p>
+<p>E3 — pasywacja: warstwa tlenku Al₂O₃ chroni; kwas ją rozpuszcza — potem czysty Al reaguje gwałtownie [2 (nazwa/warstwa 1, wyjaśnienie 1) pkt]</p>
+<p>E4 — np. BaCl₂ + H₂SO₄ → BaSO₄↓ + 2HCl; BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl; skrócone identyczne, bo zawsze Ba²⁺ + SO₄²⁻ → BaSO₄↓ (widma inne, istota ta sama) [po 1 za równanie, 1 za uzasadnienie]</p>
+<p>E5 — tak — Mg przed Fe; Fe osiada jako szary/czarny nalot, Mg znika; Mg + FeSO₄ → MgSO₄ + Fe [2 (wniosek z szeregu 1, równanie 1) pkt]</p>
 </details>
 <details class="adv"><summary>F1. Cykl przemian miedzi (5 pkt) <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
 <p><strong>F1.</strong> (cykl przemian) Uzupełnij cykl miedzi z WYKŁADU 4: zapisz wszystkie pięć równań z warunkami i po jednej obserwacji dla każdego etapu; dla etapów 2 i 3 podaj dodatkowo równania jonowe skrócone.</p>
 </div></details>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>F1 — 5 równań z warunkami + 5 obserwacji + 2 równania jonowe (CuO + 2H⁺ → Cu²⁺ + H₂O; Cu²⁺ + 2OH⁻ → Cu(OH)₂↓) [5 równań po 0,4 (2 pkt) · 2 równania jonowe po 1 (2 pkt) · 5 obserwacji po 0,2 (1 pkt) — łącznie 5 pkt pkt]</p>
+<p>F1 — 5 równań z warunkami + 5 obserwacji + 2 równania jonowe (CuO + 2H⁺ → Cu²⁺ + H₂O; Cu²⁺ + 2OH⁻ → Cu(OH)₂↓) [5 równań po 0,4 (2 pkt) · 2 równania jonowe po 1 (2 pkt) · 5 obserwacji po 0,2 (1 pkt) — łącznie 5 pkt]</p>
 </details>
 <details class="adv"><summary>F2–F3. Planowanie syntezy i pułapka sodu (8 pkt) <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
-<p><strong>F2.</strong> (planowanie syntezy) Masz: Na₂CO₃, Ca(OH)₂, wodę. Zaprojektuj otrzymanie NaOH: zapisz równanie (z osadem!), równanie jonowe skrócone, wyjaśnij, jak oddzielić produkt od osadu i co jest widmem.
-<strong>F3.</strong> (pułapka) Do roztworu CuSO₄ wrzucono mały kawałek sodu. Uczeń zapisał: „2Na + CuSO₄ → Na₂SO₄ + Cu". Wyjaśnij, dlaczego to zapis błędny; zapisz, co zachodzi naprawdę (dwa równania), i podaj obserwacje. Jaki osad powstaje?</p>
+<p><strong>F2.</strong> (planowanie syntezy) Masz: Na₂CO₃, Ca(OH)₂, wodę. Zaprojektuj otrzymanie NaOH: zapisz równanie (z osadem!), równanie jonowe skrócone, wyjaśnij, jak oddzielić produkt od osadu i co jest widmem.</p>
+<p><strong>F3.</strong> (pułapka) Do roztworu CuSO₄ wrzucono mały kawałek sodu. Uczeń zapisał: „2Na + CuSO₄ → Na₂SO₄ + Cu". Wyjaśnij, dlaczego to zapis błędny; zapisz, co zachodzi naprawdę (dwa równania), i podaj obserwacje. Jaki osad powstaje?</p>
 </div></details>
 <details class="answer"><summary>Pokaż klucz</summary>
-<p>F2 — Na₂CO₃ + Ca(OH)₂ → CaCO₃↓ + 2NaOH · Ca²⁺ + CO₃²⁻ → CaCO₃↓ · oddzielenie: sączenie (filtracja); widma: Na⁺, OH⁻ [4 (równanie 1, jonowe 1, sączenie 1, widma 1) pkt]
-F3 — sód reaguje z wodą, nie z Cu²⁺: 2Na + 2H₂O → 2NaOH + H₂↑; 2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄; obserwacje: gwałtowne pływanie sodu, wydzielanie gazu, niebieski osad; osad: wodorotlenek miedzi(II) [4 (wyjaśnienie 1, równania po 1, osad/obserwacje 1) pkt]</p>
+<p>F2 — Na₂CO₃ + Ca(OH)₂ → CaCO₃↓ + 2NaOH · Ca²⁺ + CO₃²⁻ → CaCO₃↓ · oddzielenie: sączenie (filtracja); widma: Na⁺, OH⁻ [4 (równanie 1, jonowe 1, sączenie 1, widma 1) pkt]</p>
+<p>F3 — sód reaguje z wodą, nie z Cu²⁺: 2Na + 2H₂O → 2NaOH + H₂↑; 2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄; obserwacje: gwałtowne pływanie sodu, wydzielanie gazu, niebieski osad; osad: wodorotlenek miedzi(II) [4 (wyjaśnienie 1, równania po 1, osad/obserwacje 1) pkt]</p>
 </details>
+<h3 id="olimpijskie">Zadania olimpijskie</h3>
+<p>Zadania autorskie. Masy molowe: H 1, Mg 24, Fe 56, Cu 64, Zn 65, Ag 108 g/mol.</p>
+<details class="adv"><summary>Zadanie O1 (4 pkt) — płytka, która przytyła <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Płytkę żelazną o masie 50,0 g zanurzono w roztworze CuSO₄. Po pewnym czasie płytka wraz z osadzoną miedzią miała masę 51,6 g. Oblicz masę żelaza, które przeszło do roztworu, i masę wydzielonej miedzi.</p>
+<p><strong>Rozwiązanie.</strong> Fe + Cu²⁺ → Fe²⁺ + Cu. Na 1 mol żelaza płytka zyskuje 64 − 56 = 8 g. Przyrost wynosi 51,6 − 50,0 = 1,6 g, więc przereagowało 1,6 : 8 = 0,2 mola. Żelaza ubyło 0,2 · 56 = <strong>11,2 g</strong>, miedzi osiadło 0,2 · 64 = <strong>12,8 g</strong>.
+Sprawdzenie: 50,0 − 11,2 + 12,8 = 51,6 g.</p>
+<p><strong>Punktacja:</strong> 1 pkt równanie, 1 pkt przyrost na 1 mol, 1 pkt liczba moli, 1 pkt obie masy. <strong>Pułapka:</strong> uznanie 1,6 g za masę miedzi.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O2 (3 pkt) — cztery metale bez etykiet <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Metale X, Y, Z i W to w nieznanej kolejności cynk, żelazo, miedź i srebro. Wiadomo, że: (1) z kwasem solnym reagują tylko X i Y; (2) X wypiera Y z roztworu jego soli; (3) Z wypiera W z roztworu jego soli. Podaj, który metal jest który, i zapisz równanie jonowe do punktu (3).</p>
+<p><strong>Rozwiązanie.</strong> Z kwasem reagują metale stojące przed wodorem, czyli X i Y to Zn i Fe. Cynk jest aktywniejszy, więc <strong>X = Zn, Y = Fe</strong>. Zostają Cu i Ag; miedź wypiera srebro, więc <strong>Z = Cu, W = Ag</strong>. Cu + 2Ag⁺ → Cu²⁺ + 2Ag.</p>
+<p><strong>Punktacja:</strong> 1 pkt za parę X, Y, 1 pkt za parę Z, W, 1 pkt za równanie. <strong>Pułapka:</strong> zapis Cu + Ag⁺ → Cu²⁺ + Ag ma niezgodne ładunki (+1 i +2).</p>
+</div></details>
+<details class="adv"><summary>Zadanie O3 (4 pkt) — skład mieszaniny <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>10,0 g mieszaniny opiłków cynku i miedzi zalano nadmiarem kwasu solnego. Po zakończeniu reakcji zostało 3,5 g ciała stałego. Oblicz zawartość procentową cynku i masę wydzielonego wodoru.</p>
+<p><strong>Rozwiązanie.</strong> Miedź nie reaguje z HCl, więc 3,5 g to miedź. Cynku było 10,0 − 3,5 = 6,5 g, czyli <strong>65%</strong>. Zn + 2HCl → ZnCl₂ + H₂: z 65 g cynku powstają 2 g wodoru, więc z 6,5 g <strong>0,2 g H₂</strong>.</p>
+<p><strong>Punktacja:</strong> 1 pkt za rozpoznanie osadu, 1 pkt za procent, 1 pkt za równanie, 1 pkt za masę wodoru. <strong>Pułapka:</strong> liczenie wodoru z całych 10 g.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O4 (4 pkt) — kto pierwszy w kolejce <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Do roztworu zawierającego Cu(NO₃)₂ i AgNO₃ wsypano opiłki żelaza. a) Który metal wydzieli się najpierw? b) Co jest w osadzie i w roztworze, gdy żelaza użyto w nadmiarze? Zapisz równania jonowe.</p>
+<p><strong>Rozwiązanie.</strong> a) Najłatwiej elektrony przyjmują jony metalu najmniej aktywnego, więc najpierw wydziela się <strong>srebro</strong>: Fe + 2Ag⁺ → Fe²⁺ + 2Ag. Potem Fe + Cu²⁺ → Fe²⁺ + Cu.
+b) W osadzie: <strong>Ag, Cu i nadmiar Fe</strong>. W roztworze: jony <strong>Fe²⁺</strong> (i NO₃⁻), bez Ag⁺ i Cu²⁺.</p>
+<p><strong>Punktacja:</strong> 1 pkt za kolejność, po 1 pkt za równania, 1 pkt za skład osadu i roztworu. <strong>Pułapka:</strong> przy nadmiarze żelaza w roztworze nie ma już jonów miedzi ani srebra.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O5 (4 pkt) — droga okrężna <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Masz drut miedziany, palnik, kwas solny i roztwór NaOH. Zaplanuj otrzymanie wodorotlenku miedzi(II). Wyjaśnij, dlaczego nie da się zacząć od wrzucenia drutu do kwasu.</p>
+<p><strong>Rozwiązanie.</strong> Miedź stoi za wodorem, więc z kwasem solnym nie reaguje. Trzeba ją najpierw utlenić: 2Cu + O₂ → 2CuO (ogrzewanie na powietrzu), CuO + 2HCl → CuCl₂ + H₂O, CuCl₂ + 2NaOH → Cu(OH)₂↓ + 2NaCl.</p>
+<p><strong>Punktacja:</strong> 1 pkt za wyjaśnienie, po 1 pkt za równania. <strong>Pułapka:</strong> CuO + H₂O nie zachodzi, więc wodorotlenku nie da się otrzymać z tlenku i wody.</p>
+</div></details>
 <hr class="lk-hr"/>
 </section>
 <section id="fiszki">
 <div class="part-heading"><span class="part-num">6</span> Fiszki</div>
-<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Który metal reaguje z rozcieńczonym HCl: Cu czy Zn?</span><span class="back">Zn (Cu stoi za wodorem)</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co wypiera Cu z roztworu AgNO₃?</span><span class="back">Cu wypiera Ag: Cu + 2Ag⁺ → Cu²⁺ + 2Ag</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego Na w roztworze CuSO₄ nie wypiera miedzi?</span><span class="back">Na najpierw reaguje z wodą</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Jaka jest istota reakcji AgNO₃ + NaCl?</span><span class="back">Ag⁺ + Cl⁻ → AgCl↓</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co zostaje w formie cząsteczkowej w równaniu jonowym?</span><span class="back">osady (↓), gazy (↑), woda</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego Al reaguje z HCl dopiero po chwili?</span><span class="back">warstwa Al₂O₃ (passywacja)</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Jaki produkt powstaje z sodu i wody?</span><span class="back">NaOH i H₂↑</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jaki osad daje BaCl₂ z H₂SO₄?</span><span class="back">BaSO₄↓ (biały)</span><span class="card-tag tag-basic">podstawa</span></button></div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Który metal reaguje z rozcieńczonym HCl: Cu czy Zn?</span><span class="back">Zn (Cu stoi za wodorem)</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co wypiera Cu z roztworu AgNO₃?</span><span class="back">Cu wypiera Ag: Cu + 2Ag⁺ → Cu²⁺ + 2Ag</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego Na w roztworze CuSO₄ nie wypiera miedzi?</span><span class="back">Na najpierw reaguje z wodą</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Jaka jest istota reakcji AgNO₃ + NaCl?</span><span class="back">Ag⁺ + Cl⁻ → AgCl↓</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co zostaje w formie cząsteczkowej w równaniu jonowym?</span><span class="back">osady (↓), gazy (↑), woda</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego Al reaguje z HCl dopiero po chwili?</span><span class="back">warstwa Al₂O₃ (pasywacja)</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Jaki produkt powstaje z sodu i wody?</span><span class="back">NaOH i H₂↑</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jaki osad daje BaCl₂ z H₂SO₄?</span><span class="back">BaSO₄↓ (biały)</span><span class="card-tag tag-basic">podstawa</span></button></div>
 </section>
 <section id="slownik">
 <div class="part-heading"><span class="part-num">7</span> Słownik</div>
-<dl><div class="def-item"><dt>Szereg aktywności</dt><dd>uporządkowanie metali malejąco wg zdolności do oddawania elektronów; wodór jako punkt odniesienia</dd></div><div class="def-item"><dt>Równanie jonowe</dt><dd>zapis reakcji z uwzględnieniem jonów; skrócone — bez jonów widzów</dd></div><div class="def-item"><dt>Jony widzowie</dt><dd>jony obecne po obu stronach równania, pomijane w zapisie skróconym</dd></div><div class="def-item"><dt>Passywacja</dt><dd>pokrycie metalu szczelną warstwą tlenku, która chroni go przed reakcją (np. Al)</dd></div><div class="def-item"><dt>Wypieranie</dt><dd>reakcja, w której aktywniejszy metal zastępuje mniej aktywny w związku</dd></div></dl>
+<dl><div class="def-item"><dt>Szereg aktywności</dt><dd>uporządkowanie metali malejąco wg zdolności do oddawania elektronów; wodór jako punkt odniesienia</dd></div><div class="def-item"><dt>Równanie jonowe</dt><dd>zapis reakcji z uwzględnieniem jonów; skrócone — bez jonów widzów</dd></div><div class="def-item"><dt>Jony widzowie</dt><dd>jony obecne po obu stronach równania, pomijane w zapisie skróconym</dd></div><div class="def-item"><dt>Pasywacja</dt><dd>pokrycie metalu szczelną warstwą tlenku, która chroni go przed reakcją (np. Al)</dd></div><div class="def-item"><dt>Wypieranie</dt><dd>reakcja, w której aktywniejszy metal zastępuje mniej aktywny w związku</dd></div></dl>
 </section>
 <section id="test">
 <div class="part-heading"><span class="part-num">8</span> Test</div>
@@ -971,7 +1139,7 @@ F3 — sód reaguje z wodą, nie z Cu²⁺: 2Na + 2H₂O → 2NaOH + H₂↑; 2N
 </div>
 <div class="card card-extra">
 <span class="card-label">Dlaczego aluminium nie rdzewieje</span>
-<p>Aluminium pokrywa się natychmiast warstwą tlenku Al₂O₃ — szczelną i przylegającą. Dlatego puszki aluminiowe są trwałe, choć glin jest bardzo aktywnym metalem. Kwas solny najpierw rozpuszcza tę warstwę, co widać jako opóźniony start reakcji.</p>
+<p>Aluminium pokrywa się natychmiast warstwą tlenku Al₂O₃ — szczelną i przylegającą. Widać to w doświadczeniu szkolnym: folia aluminiowa w roztworze siarczanu(VI) miedzi(II) nie reaguje, dopóki nie doda się soli kuchennej, która narusza tę warstwę. Dlatego puszki aluminiowe są trwałe, choć glin jest bardzo aktywnym metalem. Kwas solny najpierw rozpuszcza tę warstwę, co widać jako opóźniony start reakcji.</p>
 </div>
 <div class="card card-extra">
 <span class="card-label">Drzewko srebra</span>
@@ -987,17 +1155,31 @@ F3 — sód reaguje z wodą, nie z Cu²⁺: 2Na + 2H₂O → 2NaOH + H₂↑; 2N
 <li><strong>Kasowanie niejednakowych widm</strong> → skracamy jony w identycznej formie i liczbie po obu stronach; jeśli po lewej 2Cl⁻, a po prawej Cl⁻ — coś źle zbilansowane.</li>
 <li><strong>Brak kontroli ładunków</strong> → równanie skrócone musi mieć zbilansowane ładunki (E2). Szybki test: suma ładunków lewej = prawej.</li>
 <li><strong>HNO₃ jako źródło wodoru</strong> → kwas utleniający daje tlenki azotu, nie H₂; B4 to dokładnie ta pułapka.</li>
-<li><strong>„Al nie reaguje"</strong> → reaguje, ale dopiero po usunięciu warstwy tlenku (passywacja); obserwacja „najpierw wolno, potem gwałtownie" jest właściwa.</li>
+<li><strong>„Al nie reaguje"</strong> → reaguje, ale dopiero po usunięciu warstwy tlenku (pasywacja); obserwacja „najpierw wolno, potem gwałtownie" jest właściwa.</li>
 <li><strong>Sól + sól bez sprawdzania produktu</strong> → KNO₃ + NaCl to mieszanka jonów, nie reakcja; zawsze pytaj: co wypada?</li>
 <li><strong>Brak strzałek ↓/↑ w formie cząsteczkowej</strong> → na konkursie punkt za równanie ginie bez strzałek; forma cząsteczkowa musi być kompletna.</li>
 <li><strong>Mg „nie reaguje z wodą wcale"</strong> → reaguje z gorącą (wolno) i parą; to metal przed H. Nie przeceniaj uproszczeń tabeli kontrolnej — ona opisuje zimną wodę.</li>
 </ol>
 <hr class="lk-hr"/>
 </section>
+<section id="zrodla">
+<div class="part-heading">Źródła</div>
+<ul>
+<li>Royal Society of Chemistry, „Displacement reactions of metals” (notatki dla nauczyciela, edu.rsc.org) oraz doświadczenie „aluminium foil i copper(II) sulfate”: ciemnienie cynku i magnezu w CuSO₄, brak reakcji folii aluminiowej przed dodaniem NaCl (wyniki wyszukiwania 2026-12-22, nie pobrano całości).</li>
+<li>Community College of Rhode Island, „Cu Transformations” (wynik wyszukiwania): obieg miedzi przez Cu(OH)₂, CuO i CuSO₄; w lekcji wersja z CuCl₂.</li>
+<li>Zakres wymagań LKO chemia 2026/27, etap II.</li>
+</ul>
+</section>
 <section id="s9">
 <div class="part-heading">Notatka dla prowadzącego: granice</div>
 <p>Suma punktów w zestawie zadań: 45 (zestaw ćwiczeniowy, nie próbny etapu II = 40 pkt — prowadzący wybiera podzbiór).</p>
 <p>Świadomie poza etapem II: potencjały standardowe (E02 — tu pojawiają się w LO jako uzasadnienie szeregu), redoks-bilansowanie (X03 — tu tylko rozpoznanie wypierania), amfoteryczność Al/Zn z NaOH (J05 — jedna linijka jako OLIMP), kwas azotowy jako utleniacz w pełnej systematyce produktów (X02 — wystarczy reguła „HNO₃ nie daje H₂"), elektroliza soli (E04). Tabela rozpuszczalności celowo bez PbSO₄-ów niuansów poza głównym katalogiem — na etapie II decydują AgCl, BaSO₄, osady węglanów i wodorotlenków. Cykl miedzi to wzorzec: analogiczne cykle (Fe, Ca, Zn) uczeń trenuje w zestawach B — nie dopisuj ich do suplementu, żeby nie rozwadniać.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<h3>LOG ZMIAN — 2026-12-22</h3>
+<p><strong>Dodano:</strong> wykład od zera o wymianie elektronów (§0), wykład o masie płytki (§1.3), cztery interaktywne rysunki (wcześniej 0), pięć zadań olimpijskich O1–O5, źródła.</p>
+<p><strong>Poprawiono:</strong> (1) procedura „metal z grupy 1/2 + roztwór soli → najpierw woda” obejmowała też magnez, a on wypiera metale z soli; teraz: K, Na, Ca; (2) tytuł „10 punktów” przy pięciu punktach; (3) „passywacja” → „pasywacja”; (4) „roztwór błękitnieje coraz słabiej” → „błękit blednie”; (5) rysunek szeregu ze znaków → klocek; (6) glin w roztworach soli: dopisana warstwa tlenku; (7) warianty odpowiedzi i kolejne równania w osobnych wierszach (wcześniej zlewały się w jeden akapit).</p>
+<p><strong>Usunięto:</strong> nic. Poprzednia wersja: <code>chemia/plany/LKO-METALE_materialy_robocze_v1.md</code>. Zadania: 20 → 25.</p>
+</details>
 <details class="lk-log"><summary>AUDYT W1/W2 — zewnętrzny, LKO-METALE (2026-10-14)</summary>
 <h3>AUDYT W1/W2 — zewnętrzny, LKO-METALE (2026-10-14)</h3>
 <p>Zastosowano: dopisano uwagę BHP przy zagęszczaniu przesączu z NaOH (produkt reakcji Na₂CO₃ + Ca(OH)₂).</p>
@@ -1011,6 +1193,358 @@ F3 — sód reaguje z wodą, nie z Cu²⁺: 2Na + 2H₂O → 2NaOH + H₂↑; 2N
 <footer class="footer"><p><strong>LKO-METALE</strong> · Szereg aktywności i równania jonowe · 2026</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCKI: szereg aktywności metali (SVG).
+   szereg-metali {metal="Fe" roztwor="CuSO4"}  wybierz metal z szeregu i roztwór, przewidź, zanurz; wynik, równania i obserwacje liczą reguły A–C z LKO-METALE
+   plytka-masa {para="Fe-Cu"}                  co ubywa, co przybywa i jak zmienia się masa płytki (masy molowe zaokrąglone jak w zadaniach)
+   cykl-miedzi                                 obieg Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO → Cu z barwami substancji */
+(function () {
+  var F = 'font-family="system-ui,sans-serif"', TS = 'var(--text-soft,#4a5568)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  var SZ = ['K', 'Ca', 'Na', 'Mg', 'Al', 'Zn', 'Fe', 'H', 'Cu', 'Ag', 'Au'];
+  var M = {K: [1, '#b9bec6', 'potas'], Ca: [2, '#c9cdd3', 'wapń'], Na: [1, '#c4c9d0', 'sód'], Mg: [2, '#d3d7dc', 'magnez'], Al: [3, '#cfd5db', 'glin'], Zn: [2, '#a9b4c0', 'cynk'], Fe: [2, '#7d858f', 'żelazo'], Cu: [2, '#c26a3d', 'miedź'], Ag: [1, '#e3e7ea', 'srebro'], Au: [3, '#e0b23c', 'złoto']};
+  var R = {H2O: ['woda', null, '#cfe8f6', 'H₂O'], HCl: ['kwas solny', 'H', '#dcecf5', 'HCl'], MgSO4: ['siarczan(VI) magnezu', 'Mg', '#dcecf5', 'MgSO₄'], ZnSO4: ['siarczan(VI) cynku', 'Zn', '#dcecf5', 'ZnSO₄'], FeSO4: ['siarczan(VI) żelaza(II)', 'Fe', '#cfe3c4', 'FeSO₄'], CuSO4: ['siarczan(VI) miedzi(II)', 'Cu', '#5aa9e6', 'CuSO₄'], AgNO3: ['azotan(V) srebra', 'Ag', '#dcecf5', 'AgNO₃']};
+  var LAD = {1: '⁺', 2: '²⁺', 3: '³⁺'}, OS = {Mg: ['Mg(OH)₂', 'biały', '#f4f6f8'], Zn: ['Zn(OH)₂', 'biały', '#f4f6f8'], Fe: ['Fe(OH)₂', 'zielonkawy', '#a9c4a0'], Cu: ['Cu(OH)₂', 'niebieski', '#4f8fd6'], Ag: ['Ag₂O', 'brunatny', '#7a5a3c']};
+  function w(n) { return n === 1 ? '' : n + ' '; }
+  function nad(m, r) { return SZ.indexOf(m) < SZ.indexOf(r); }
+  /* wynik reakcji: {typ, tyt, row[], jon, obs, dlacz, po, nalot, osad, gaz} */
+  function reakcja(m, r) {
+    var v = M[m][0], jon = m + LAD[v], sol = R[r][1], akt = SZ.indexOf(m) <= 2;
+    if (akt) {
+      if (r === 'HCl') return {typ: 'groza', tyt: 'Zachodzi bardzo gwałtownie', row: [v === 1 ? '2 ' + m + ' + 2 HCl → 2 ' + m + 'Cl + H₂↑' : m + ' + 2 HCl → ' + m + 'Cl₂ + H₂↑'], jon: v === 1 ? '2 ' + m + ' + 2 H⁺ → 2 ' + jon + ' + H₂↑' : m + ' + 2 H⁺ → ' + jon + ' + H₂↑', obs: 'Gwałtowne burzenie, możliwy zapłon wodoru. Tego doświadczenia się nie robi.', dlacz: 'Metal stoi na początku szeregu.', gaz: 3};
+      var a = v === 1 ? '2 ' + m + ' + 2 H₂O → 2 ' + m + 'OH + H₂↑' : m + ' + 2 H₂O → ' + m + '(OH)₂ + H₂↑', ja = v === 1 ? '2 ' + m + ' + 2 H₂O → 2 ' + jon + ' + 2 OH⁻ + H₂↑' : m + ' + 2 H₂O → ' + jon + ' + 2 OH⁻ + H₂↑';
+      if (r === 'H2O') return {typ: 'tak', tyt: 'Zachodzi: metal wypiera wodór z wody', row: [a], jon: ja, obs: 'Burzenie, metal znika, roztwór ma odczyn zasadowy.', dlacz: 'K, Ca i Na reagują już z zimną wodą.', gaz: 3};
+      var o = OS[sol], jo = sol === 'Ag' ? '2 Ag⁺ + 2 OH⁻ → Ag₂O↓ + H₂O' : sol + '²⁺ + 2 OH⁻ → ' + o[0] + '↓';
+      return {typ: 'pulapka', tyt: 'Pułapka: metal reaguje z wodą, a nie z solą', row: [a], jon: jo, jonOpis: 'potem jony OH⁻ strącają osad', obs: 'Burzenie i ' + o[1] + ' osad ' + o[0] + '. Czysty metal z soli się nie wydziela.', dlacz: 'K, Ca i Na są tak aktywne, że najpierw atakują wodę.', gaz: 3, osad: o[2]};
+    }
+    if (r === 'H2O') return m === 'Mg' ? {typ: 'nie', tyt: 'W zimnej wodzie prawie nic', row: [], obs: 'Pojedyncze pęcherzyki po długim czasie. W gorącej wodzie magnez reaguje powoli.', dlacz: 'Mg + 2 H₂O → Mg(OH)₂ + H₂↑ zachodzi wyraźnie dopiero po ogrzaniu.', gaz: .3} : {typ: 'nie', tyt: 'Brak reakcji z zimną wodą', row: [], obs: 'Nic się nie dzieje.' + (nad(m, 'H') ? ' Al, Zn i Fe reagują dopiero z parą wodną w wysokiej temperaturze.' : ''), dlacz: nad(m, 'H') ? 'Metal jest za mało aktywny na zimną wodę.' : 'Metal stoi za wodorem.'};
+    if (m === sol) return {typ: 'nie', tyt: 'Ten sam metal', row: [], obs: 'Nic się nie dzieje: metal nie wypiera sam siebie.', dlacz: 'Do porównania potrzebne są dwa różne metale.'};
+    if (!nad(m, sol)) return {typ: 'nie', tyt: 'Brak reakcji', row: [], obs: 'Metal i roztwór bez zmian.', dlacz: r === 'HCl' ? m + ' stoi za wodorem, więc nie wypiera go z kwasu.' : m + ' stoi w szeregu za ' + sol + ', więc go nie wypiera.'};
+    var al = m === 'Al' ? (r === 'HCl' ? ' Glin startuje z opóźnieniem, bo chroni go warstwa Al₂O₃.' : ' Uwaga: glin z nienaruszoną warstwą Al₂O₃ może długo nie reagować; pomaga oczyszczenie lub dodatek soli kuchennej.') : '';
+    if (r === 'HCl') return {typ: 'tak', tyt: 'Zachodzi: metal wypiera wodór', row: [v === 3 ? '2 Al + 6 HCl → 2 AlCl₃ + 3 H₂↑' : m + ' + 2 HCl → ' + m + 'Cl₂ + H₂↑'], jon: v === 3 ? '2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂↑' : m + ' + 2 H⁺ → ' + jon + ' + H₂↑', obs: 'Pęcherzyki bezbarwnego gazu, metalu ubywa.' + (m === 'Fe' ? ' Roztwór robi się bladozielony.' : '') + al, dlacz: m + ' stoi przed wodorem.', gaz: {Mg: 2.4, Al: 1.2, Zn: 1.4, Fe: .7}[m], po: m === 'Fe' ? '#cfe3c4' : null};
+    var row, jr;
+    if (r === 'AgNO3') { row = m + ' + ' + w(v) + 'AgNO₃ → ' + m + '(NO₃)' + (v === 3 ? '₃' : '₂') + ' + ' + w(v) + 'Ag'; jr = m + ' + ' + w(v) + 'Ag⁺ → ' + jon + ' + ' + w(v) + 'Ag'; }
+    else if (v === 3) { row = '2 Al + 3 ' + R[r][3] + ' → Al₂(SO₄)₃ + 3 ' + sol; jr = '2 Al + 3 ' + sol + '²⁺ → 2 Al³⁺ + 3 ' + sol; }
+    else { row = m + ' + ' + R[r][3] + ' → ' + m + 'SO₄ + ' + sol; jr = m + ' + ' + sol + '²⁺ → ' + jon + ' + ' + sol; }
+    var na = {Cu: 'czerwonobrązowy nalot miedzi', Ag: 'błyszczące kryształki srebra', Fe: 'ciemnoszary nalot żelaza', Zn: 'szary nalot cynku'}[sol];
+    return {typ: 'tak', tyt: 'Zachodzi: ' + m + ' wypiera ' + sol, row: [row], jon: jr, obs: 'Na metalu pojawia się ' + na + '.' + (r === 'CuSO4' ? ' Niebieska barwa roztworu blednie.' : '') + (r === 'FeSO4' ? ' Bladozielona barwa zanika.' : '') + (m === 'Cu' ? ' Roztwór robi się niebieski od jonów Cu²⁺.' : '') + al, dlacz: m + ' stoi w szeregu przed ' + sol + '.', nalot: M[sol][1], po: m === 'Cu' ? '#8cc4ec' : m === 'Fe' ? '#cfe3c4' : '#dcecf5'};
+  }
+  function hex(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+  function mix(a, b, k) { var A = hex(a), B = hex(b); return 'rgb(' + [0, 1, 2].map(function (i) { return Math.round(A[i] + (B[i] - A[i]) * k); }).join(',') + ')'; }
+  function los(n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); }
+  function tx(x, y, t, k, s, o, wg) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (o || 'middle') + '" font-size="' + (s || 14) + '" font-weight="' + (wg || 700) + '" ' + F + ' style="fill:' + (k || 'var(--text)') + '">' + t + '</text>'; }
+
+  KLOCKI.def('szereg-metali', {
+    opis: 'Szereg aktywności z wyborem metalu i roztworu: przewidujesz, zanurzasz blaszkę i widzisz wynik, równania i obserwacje.',
+    domyslne: {metal: 'Fe', roztwor: 'CuSO4'},
+    html: function (host, opc) {
+      host.innerHTML = '<svg class="sm-g" viewBox="0 0 400 268" style="display:block;width:100%;max-width:600px;margin:0 auto" role="img" aria-label="Szereg aktywności metali i zlewka"></svg><div style="font-size:14px;margin:8px 0 2px">Roztwór:</div><div class="sm-r"></div><div class="sm-b" style="margin-top:8px"></div><div class="sm-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var g = host.querySelector('.sm-g'), wy = host.querySelector('.sm-w'), rb = host.querySelector('.sm-r'), bb = host.querySelector('.sm-b'), m = M[opc.metal] ? opc.metal : 'Fe', r = R[opc.roztwor] ? opc.roztwor : 'CuSO4', st = 0, k = 0, raf = 0, cz = [];
+      Object.keys(R).forEach(function (q) { var c = KLOCKI.ui.chip(R[q][3], q === r, function () { r = q; nowe(); }); cz.push([c, q]); rb.appendChild(c); });
+      var b = KLOCKI.ui.btn('Zanurz metal', function () { if (st) { nowe(); return; } st = 1; b.textContent = 'Od nowa'; var t0 = performance.now(), D = (typeof RM !== 'undefined' && RM) ? 1 : 3600; (function f(n) { k = Math.max(0, Math.min(1, (n - t0) / D)); rys(n / 1000); if (k < 1) raf = requestAnimationFrame(f); })(t0); tekst(); });
+      b.style.cssText += ';background:var(--accent,#0d6868);color:var(--bg,#fff);font-weight:700;padding:9px 16px'; bb.appendChild(b);
+      function nowe() { cancelAnimationFrame(raf); st = 0; k = 0; b.textContent = 'Zanurz metal'; cz.forEach(function (c) { KLOCKI.ui.zaznacz(c[0], c[1] === r); }); rys(0); tekst(); }
+      function tekst() {
+        if (!st) { wy.innerHTML = '<b>' + M[m][2].charAt(0).toUpperCase() + M[m][2].slice(1) + ' (' + m + ') i ' + R[r][0] + '.</b> Zanim klikniesz, porównaj ich miejsca w szeregu i przewidź: zajdzie czy nie? Co zobaczysz?'; return; }
+        var z = reakcja(m, r), kol = {tak: 'var(--c-basic,#2e7d4f)', nie: TS, pulapka: 'var(--c-warn,#b06f1c)', groza: 'var(--c-error,#b83a45)'}[z.typ];
+        wy.innerHTML = '<div style="font-weight:700;color:' + kol + '">' + z.tyt + '</div><div>' + z.dlacz + '</div>' + z.row.map(function (q) { return '<div style="font-size:16.5px;font-weight:700">' + q + '</div>'; }).join('') + (z.jon ? '<div>' + (z.jonOpis || 'jonowo') + ': <b>' + z.jon + '</b></div>' : '') + '<div>Obserwacja: ' + z.obs + '</div>';
+      }
+      function rys(t) {
+        var z = reakcja(m, r), o = '', i, s = 35.4, y = 42, cel = R[r][1];
+        o += '<path d="M12 14H372M364 8l9 6-9 6" fill="none" style="stroke:' + TS + '" stroke-width="1.8" stroke-linecap="round"/>' + '<rect x="128" y="5" width="142" height="18" style="fill:var(--surface,#fff)"/>' + tx(199, 18, 'aktywność maleje', TS, 13, 'middle', 400);
+        SZ.forEach(function (q, j) {
+          var x = 6 + j * s, a = q === m, c = q === cel, H = q === 'H';
+          o += '<g ' + (H ? '' : 'class="sm-m" data-m="' + q + '" style="cursor:pointer"') + '><rect x="' + x + '" y="' + y + '" width="32.5" height="36" rx="8" style="fill:' + (a ? 'var(--accent,#0d6868)' : H ? 'none' : 'var(--surface,#fff)') + ';stroke:' + (a ? 'var(--accent,#0d6868)' : c ? 'var(--c-warn,#b06f1c)' : 'var(--border-strong,#94a3b8)') + '" stroke-width="' + (a || c ? 3 : 1.4) + '"' + (H ? ' stroke-dasharray="4 3"' : '') + '/>' + tx(x + 16.2, y + 24, H ? '(H)' : q, a ? 'var(--bg,#fff)' : 'var(--text)', 15) + '</g>';
+        });
+        var xm = 22 + SZ.indexOf(m) * s; o += tx(Math.max(26, Math.min(374, xm)), 94, 'metal', 'var(--accent,#0d6868)', 12.5);
+        if (cel) { var xc = 22 + SZ.indexOf(cel) * s; if (Math.abs(xc - xm) > 45) o += tx(xc, 94, r === 'HCl' ? 'z kwasu' : 'z soli', 'var(--c-warn,#b06f1c)', 12.5); else o += tx(xc + (xc < xm ? -20 : xc === xm ? 44 : 24), 107, r === 'HCl' ? 'z kwasu' : 'z soli', 'var(--c-warn,#b06f1c)', 12.5); }
+        /* zlewka */
+        var kol = z.po ? mix(R[r][2], z.po, k) : R[r][2], id = 'smz', dy = st ? Math.min(1, k * 6) * 52 : 0, by = 92 + dy + (st ? 0 : 6), ub = z.typ === 'tak' || z.typ === 'pulapka' || z.typ === 'groza' ? k : 0, akt = SZ.indexOf(m) <= 2;
+        o += '<rect x="122" y="152" width="156" height="102" rx="9" style="fill:' + kol + '"/><ellipse cx="200" cy="152" rx="78" ry="5" fill="#fff" opacity=".45"/>';
+        if (akt && st) { var rr = Math.max(0, 11 * (1 - ub * .95)), xx = 200 + Math.sin(t * 5) * 45 * (1 - ub); if (rr > 1) o += '<circle cx="' + xx + '" cy="' + (151 - rr * .5) + '" r="' + rr + '" fill="' + M[m][1] + '" stroke="#64748b"/>'; }
+        else if (akt) o += '<circle cx="200" cy="124" r="11" fill="' + M[m][1] + '" stroke="#64748b"/>';
+        else {
+          var gr = 20 - (r === 'HCl' ? 9 * ub : 3 * ub); o += '<rect x="' + (200 - gr / 2) + '" y="' + by + '" width="' + gr + '" height="84" rx="2" fill="' + M[m][1] + '" stroke="#64748b"/>';
+          if (z.nalot && k > .15) { var gora = Math.max(by, 156), N = Math.round(64 * (k - .15) / .85), ag = r === 'AgNO3'; for (i = 0; i < N; i++) { var le = i % 2 ? 1 : -1, yy = gora + los(i + 5) * (by + 84 - gora), dl = ag ? 4 + los(i + 40) * 13 * k : 2 + los(i + 40) * 3.5; o += ag ? '<path d="M' + (200 + le * gr / 2) + ' ' + yy + 'l' + le * dl + ' ' + (los(i + 9) * 8 - 4) + '" stroke="#eef2f5" stroke-width="2.6"/><path d="M' + (200 + le * gr / 2) + ' ' + yy + 'l' + le * dl + ' ' + (los(i + 9) * 8 - 4) + '" stroke="#8b97a3" stroke-width="1"/>' : '<circle cx="' + (200 + le * gr / 2) + '" cy="' + yy + '" r="' + dl + '" fill="' + z.nalot + '"/>'; } if (!ag) o += '<rect x="' + (200 - gr / 2) + '" y="' + gora + '" width="' + gr + '" height="' + (by + 84 - gora) + '" fill="' + z.nalot + '" opacity="' + Math.min(.9, k * 1.2) + '"/>'; }
+        }
+        if (z.gaz && st && k > .08) { var nb = Math.round(z.gaz * 14); for (i = 0; i < nb; i++) { var f = (los(i) + (k * 3.6) * (.5 + los(i + 3) * .5)) % 1, bx = akt ? 200 + (los(i + 70) - .5) * 110 : 200 + (i % 2 ? 1 : -1) * (12 + los(i + 70) * 12); o += '<circle cx="' + bx + '" cy="' + ((akt ? 175 : 240) - f * (akt ? 22 : 86)) + '" r="' + (1.6 + los(i + 11) * 2) + '" fill="#fff" stroke="#8fb4cc" stroke-width=".8"/>'; } }
+        if (z.osad && k > .3) for (i = 0; i < 90 * (k - .3) / .7; i++) { var u = los(i + 21) * 2 - 1; o += '<circle cx="' + (200 + u * 70) + '" cy="' + (250 - los(i + 61) * 26 * (1 - u * u * .6)) + '" r="4.5" fill="' + z.osad + '" stroke="rgba(0,0,0,.18)" stroke-width=".6"/>'; }
+        o += '<path d="M112 122h9V246q0 11 11 11H268q11 0 11-11V122h9" fill="none" style="stroke:var(--text-muted,#7f8da0)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' + tx(334, 206, R[r][3], 'var(--text)', 16) + tx(66, 150, st ? '' : m, 'var(--text)', 16);
+        g.innerHTML = o;
+      }
+      g.addEventListener('click', function (e) { var q = e.target.closest('.sm-m'); if (q) { m = q.getAttribute('data-m'); nowe(); } });
+      nowe();
+    }
+  });
+
+  /* ---------------------------------------------------------------- masa płytki */
+  var P = {'Fe-Cu': ['Fe', 56, 'Cu', 64, 1, '#7d858f', '#c26a3d', 'Fe + Cu²⁺ → Fe²⁺ + Cu'], 'Zn-Cu': ['Zn', 65, 'Cu', 64, 1, '#a9b4c0', '#c26a3d', 'Zn + Cu²⁺ → Zn²⁺ + Cu'], 'Mg-Cu': ['Mg', 24, 'Cu', 64, 1, '#d3d7dc', '#c26a3d', 'Mg + Cu²⁺ → Mg²⁺ + Cu'], 'Cu-Ag': ['Cu', 64, 'Ag', 108, 2, '#c26a3d', '#e3e7ea', 'Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag']};
+  KLOCKI.def('plytka-masa', {
+    opis: 'Masa płytki metalu w roztworze soli: atomy płytki przechodzą do roztworu, atomy z soli osiadają; suwak liczy ubytek, przyrost i zmianę masy.',
+    domyslne: {para: 'Fe-Cu'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="pm-t" style="margin-bottom:8px"></div><svg viewBox="0 0 400 200" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Płytka i atomy"></svg><div class="pm-s"></div><div class="pm-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var t = host.querySelector('.pm-t'), g = host.querySelector('svg'), s = host.querySelector('.pm-s'), wy = host.querySelector('.pm-w'), p = P[opc.para] ? opc.para : 'Fe-Cu', n = 2, cz = [], ok = false;
+      Object.keys(P).forEach(function (q) { var c = KLOCKI.ui.chip(P[q][0] + ' w roztworze ' + P[q][2] + (P[q][4] === 2 ? '⁺' : '²⁺'), q === p, function () { p = q; cz.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === p); }); rys(); }); cz.push([c, q]); t.appendChild(c); });
+      s.appendChild(KLOCKI.ui.suwak('Przereagowało', 0, 5, 1, n, function (v, e) { n = v; e.textContent = L1(v / 10) + ' mol'; if (ok) rys(); }));
+      function L1(v) { return String(Math.round(v * 100) / 100).replace('.', ',').replace('-', '−'); }
+      function kul(x, y, r, k, tt, jon) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + k + '" stroke="' + (jon ? '#dc2626' : '#475569') + '" stroke-width="' + (jon ? 2.2 : 1.1) + '"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="' + (jon ? 10.5 : 11) + '" font-weight="700" ' + F + ' fill="#0f172a">' + tt + '</text>'; }
+      function rys() {
+        var q = P[p], o = '<rect x="6" y="8" width="388" height="170" rx="12" fill="#bee1f5" opacity=".38"/>', i, j, X0 = 40, zn = 0;
+        for (j = 0; j < 4; j++) for (i = 0; i < 5; i++) { var usun = j === 3 && i < n; if (!usun) o += kul(X0 + j * 30, 32 + i * 30, 14, q[5], q[0]); else o += '<circle cx="' + (X0 + j * 30) + '" cy="' + (32 + i * 30) + '" r="13" fill="none" stroke="#64748b" stroke-dasharray="3 3"/>'; }
+        for (i = 0; i < n; i++) { for (j = 0; j < q[4]; j++) o += kul(X0 + 120 + j * 29, 32 + i * 30, 13.5, q[6], q[2]); o += kul(300 + (i % 2) * 48, 30 + i * 30, 15, '#fee2e2', q[0] + '²⁺', 1); }
+        for (i = n; i < 5; i++) for (j = 0; j < q[4]; j++) o += kul(262 + j * 36 + (i % 2) * 72, 32 + i * 30, 15, '#fee2e2', q[2] + (q[4] === 2 ? '⁺' : '²⁺'), 1);
+        o += tx(X0 + 45, 195, 'płytka', 'var(--text)', 13) + (n ? tx(X0 + 120 + (q[4] - 1) * 14, 195, 'osad', 'var(--text)', 13) : '') + tx(320, 195, 'jony w roztworze', 'var(--text)', 13);
+        g.innerHTML = o;
+        var ub = q[1] * n / 10, pz = q[3] * q[4] * n / 10, d = pz - ub, d1 = q[3] * q[4] - q[1];
+        wy.innerHTML = '<div><b>' + q[7] + '</b></div><div>Rozpuściło się: ' + L1(n / 10) + ' mol · ' + q[1] + ' g/mol = <b>' + L1(ub) + ' g ' + q[0] + '</b></div><div>Osiadło: ' + (q[4] === 2 ? '2 · ' : '') + L1(n / 10) + ' mol · ' + q[3] + ' g/mol = <b>' + L1(pz) + ' g ' + q[2] + '</b></div><div>Zmiana masy płytki: ' + L1(pz) + ' − ' + L1(ub) + ' = <b style="color:' + (d >= 0 ? 'var(--c-basic,#2e7d4f)' : 'var(--c-error,#b83a45)') + '">' + (d > 0 ? '+' : '') + L1(d) + ' g</b></div><div style="font-size:14px">Na 1 mol ' + q[0] + ' płytka ' + (d1 > 0 ? 'zyskuje ' : 'traci ') + Math.abs(d1) + ' g.</div>';
+      }
+      ok = true; rys();
+    }
+  });
+
+  /* ---------------------------------------------------------------- cykl miedzi */
+  var KR = [
+    ['Cu', 'CuO', '2 Cu + O₂ → 2 CuO', 'ogrzewanie na powietrzu', 'Różowoczerwony metal pokrywa się czernią.', 'synteza'],
+    ['CuO', 'CuCl2', 'CuO + 2 HCl → CuCl₂ + H₂O', 'kwas solny', 'Czarny proszek znika, roztwór robi się niebieskozielony.', 'jonowo: CuO + 2 H⁺ → Cu²⁺ + H₂O'],
+    ['CuCl2', 'CuOH2', 'CuCl₂ + 2 NaOH → Cu(OH)₂↓ + 2 NaCl', 'roztwór NaOH', 'Wypada niebieski, galaretowaty osad.', 'jonowo: Cu²⁺ + 2 OH⁻ → Cu(OH)₂↓'],
+    ['CuOH2', 'CuO', 'Cu(OH)₂ → CuO + H₂O', 'ogrzewanie', 'Niebieski osad czernieje.', 'analiza'],
+    ['CuO', 'Cu', 'CuO + H₂ → Cu + H₂O', 'wodór, ogrzewanie', 'Czarny proszek czerwienieje, na ściankach pojawiają się krople wody.', 'redukcja tlenku']
+  ];
+  KLOCKI.def('cykl-miedzi', {
+    opis: 'Obieg miedzi: Cu → CuO → CuCl₂ → Cu(OH)₂ → CuO → Cu; barwy substancji, kolejne kroki na przycisk.',
+    domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<svg viewBox="0 0 400 236" style="display:block;width:100%;max-width:580px;margin:0 auto" role="img" aria-label="Obieg przemian miedzi"></svg><div class="cm-b"></div><div class="cm-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var g = host.querySelector('svg'), wy = host.querySelector('.cm-w'), bb = host.querySelector('.cm-b'), i = 0, od = false;
+      var N = {Cu: [58, 118, '#c26a3d', 'Cu', 'metal'], CuO: [190, 118, '#26292e', 'CuO', 'tlenek'], CuCl2: [330, 48, '#3fb3b0', 'CuCl₂', 'sól'], CuOH2: [330, 188, '#4f8fd6', 'Cu(OH)₂', 'wodorotlenek']};
+      var S = ['M92 104Q124 88 154 104', 'M212 88Q236 50 288 46', 'M352 86Q366 118 352 150', 'M288 192Q236 188 212 150', 'M154 134Q124 150 92 134'], G = [[154, 104, 28], [288, 46, -5], [352, 150, 113], [212, 150, 239], [92, 134, 208]], E = [[123, 84], [236, 50], [378, 122], [236, 194], [123, 164]];
+      var b1 = KLOCKI.ui.btn('Pokaż równanie', function () { if (!od) od = true; else { i = (i + 1) % 5; od = false; } rys(); }), b0 = KLOCKI.ui.btn('Poprzedni krok', function () { i = (i + 4) % 5; od = false; rys(); });
+      b1.style.cssText += ';background:var(--accent,#0d6868);color:var(--bg,#fff);font-weight:700;padding:9px 16px'; bb.appendChild(b1); bb.appendChild(b0);
+      function rys() {
+        var o = S.map(function (d, j) { var a = j === i, k = a ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; return '<path d="' + d + '" fill="none" style="stroke:' + k + '" stroke-width="' + (a ? 5 : 2.4) + '" stroke-linecap="round"/><path d="M-11 -7L0 0L-11 7" transform="translate(' + G[j][0] + ' ' + G[j][1] + ') rotate(' + G[j][2] + ')" fill="none" style="stroke:' + k + '" stroke-width="' + (a ? 5 : 2.4) + '" stroke-linecap="round" stroke-linejoin="round"/><g class="cm-k" data-k="' + j + '" style="cursor:pointer"><circle cx="' + E[j][0] + '" cy="' + E[j][1] + '" r="14" style="fill:' + (a ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)') + ';stroke:' + k + '" stroke-width="2"/>' + tx(E[j][0], E[j][1] + 5, j + 1, a ? 'var(--bg,#fff)' : 'var(--text)', 14) + '</g>'; }).join('');
+        Object.keys(N).forEach(function (q) { var n = N[q], a = KR[i][0] === q || KR[i][1] === q; o += '<circle cx="' + n[0] + '" cy="' + n[1] + '" r="32" fill="' + n[2] + '" style="stroke:' + (a ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)') + '" stroke-width="' + (a ? 5 : 2) + '"/><text x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle" font-size="' + (q === 'CuOH2' ? 13.5 : 16) + '" font-weight="700" ' + F + ' fill="' + (q === 'CuO' || q === 'Cu' ? '#fff' : '#0b1220') + '">' + n[3] + '</text>' + tx(n[0], n[1] + 48, n[4], TS, 13, 'middle', 400); });
+        g.innerHTML = o; b1.textContent = od ? 'Następny krok' : 'Pokaż równanie';
+        var k = KR[i]; wy.innerHTML = '<div><b>Krok ' + (i + 1) + ': ' + N[k[0]][3] + ' → ' + N[k[1]][3] + '</b></div>' + (od ? '<div style="font-size:17px;font-weight:700">' + k[2] + '</div><div>Warunki lub odczynnik: ' + k[3] + '. ' + k[5].charAt(0).toUpperCase() + k[5].slice(1) + '.</div><div>Obserwacja: ' + k[4] + '</div>' : '<div>Czym podziałasz i co zobaczysz? Zapisz równanie, potem sprawdź.</div>');
+      }
+      g.addEventListener('click', function (e) { var q = e.target.closest('.cm-k'); if (q) { i = +q.getAttribute('data-k'); od = false; rys(); } });
+      rys();
+    }
+  });
+  KLOCKI.szereg = {reakcja: reakcja, SZ: SZ, R: R, M: M};   // do testów
+})();
+
+/* KLOCEK: rownania-jonowe — wybór reakcji i trzy zapisy: cząsteczkowy, jonowy pełny, jonowy skrócony; jony obserwatorowe wyróżnione.
+   Opcje: reakcja (indeks startowy 0–11). Zapis jonowy liczony z listy jonów każdej substancji (osad, gaz, woda i tlenek zostają cząsteczkowo). */
+(function () {
+  var J = {
+    NaOH: [[1, 'Na⁺'], [1, 'OH⁻']], HCl: [[1, 'H⁺'], [1, 'Cl⁻']], NaCl: [[1, 'Na⁺'], [1, 'Cl⁻']], AgNO3: [[1, 'Ag⁺'], [1, 'NO₃⁻']],
+    NaNO3: [[1, 'Na⁺'], [1, 'NO₃⁻']], BaCl2: [[1, 'Ba²⁺'], [2, 'Cl⁻']], Na2SO4: [[2, 'Na⁺'], [1, 'SO₄²⁻']], CuSO4: [[1, 'Cu²⁺'], [1, 'SO₄²⁻']],
+    FeCl3: [[1, 'Fe³⁺'], [3, 'Cl⁻']], CaCl2: [[1, 'Ca²⁺'], [2, 'Cl⁻']], Na2CO3: [[2, 'Na⁺'], [1, 'CO₃²⁻']], MgCl2: [[1, 'Mg²⁺'], [2, 'Cl⁻']],
+    H2SO4: [[2, 'H⁺'], [1, 'SO₄²⁻']], ZnSO4: [[1, 'Zn²⁺'], [1, 'SO₄²⁻']], CuCl2: [[1, 'Cu²⁺'], [2, 'Cl⁻']], PbNO32: [[1, 'Pb²⁺'], [2, 'NO₃⁻']],
+    KI: [[1, 'K⁺'], [1, 'I⁻']], KNO3: [[1, 'K⁺'], [1, 'NO₃⁻']], CaOH2: [[1, 'Ca²⁺'], [2, 'OH⁻']], HNO3: [[1, 'H⁺'], [1, 'NO₃⁻']], CaNO32: [[1, 'Ca²⁺'], [2, 'NO₃⁻']]
+  };
+  var Z = {  // zapis cząsteczkowy (pretty) substancji nie-jonowych i jonowych
+    NaOH: 'NaOH', HCl: 'HCl', NaCl: 'NaCl', AgNO3: 'AgNO₃', NaNO3: 'NaNO₃', BaCl2: 'BaCl₂', Na2SO4: 'Na₂SO₄', CuSO4: 'CuSO₄', FeCl3: 'FeCl₃', CaCl2: 'CaCl₂',
+    Na2CO3: 'Na₂CO₃', MgCl2: 'MgCl₂', H2SO4: 'H₂SO₄', ZnSO4: 'ZnSO₄', CuCl2: 'CuCl₂', PbNO32: 'Pb(NO₃)₂', KI: 'KI', KNO3: 'KNO₃', CaOH2: 'Ca(OH)₂', HNO3: 'HNO₃', CaNO32: 'Ca(NO₃)₂',
+    AgCl: 'AgCl↓', BaSO4: 'BaSO₄↓', CuOH2: 'Cu(OH)₂↓', FeOH3: 'Fe(OH)₃↓', PbI2: 'PbI₂↓', CaCO3: 'CaCO₃', H2O: 'H₂O', CO2: 'CO₂↑', H2: 'H₂↑', Mg: 'Mg', Zn: 'Zn', CuO: 'CuO'
+  };
+  var R = [
+    ['Zobojętnianie: NaOH + HCl', [[1, 'NaOH'], [1, 'HCl']], [[1, 'NaCl'], [1, 'H2O']]],
+    ['Zobojętnianie: Ca(OH)₂ + HNO₃', [[1, 'CaOH2'], [2, 'HNO3']], [[1, 'CaNO32'], [2, 'H2O']]],
+    ['Strącanie AgCl: AgNO₃ + NaCl', [[1, 'AgNO3'], [1, 'NaCl']], [[1, 'AgCl'], [1, 'NaNO3']]],
+    ['Strącanie BaSO₄: BaCl₂ + Na₂SO₄', [[1, 'BaCl2'], [1, 'Na2SO4']], [[1, 'BaSO4'], [2, 'NaCl']]],
+    ['Strącanie Cu(OH)₂: CuSO₄ + NaOH', [[1, 'CuSO4'], [2, 'NaOH']], [[1, 'CuOH2'], [1, 'Na2SO4']]],
+    ['Strącanie Fe(OH)₃: FeCl₃ + NaOH', [[1, 'FeCl3'], [3, 'NaOH']], [[1, 'FeOH3'], [3, 'NaCl']]],
+    ['Strącanie PbI₂: Pb(NO₃)₂ + KI', [[1, 'PbNO32'], [2, 'KI']], [[1, 'PbI2'], [2, 'KNO3']]],
+    ['Węglan + kwas: Na₂CO₃ + HCl', [[1, 'Na2CO3'], [2, 'HCl']], [[2, 'NaCl'], [1, 'H2O'], [1, 'CO2']]],
+    ['Węglan + kwas: CaCO₃ + HCl', [[1, 'CaCO3'], [2, 'HCl']], [[1, 'CaCl2'], [1, 'H2O'], [1, 'CO2']]],
+    ['Metal + kwas: Mg + HCl', [[1, 'Mg'], [2, 'HCl']], [[1, 'MgCl2'], [1, 'H2']]],
+    ['Metal + kwas: Zn + H₂SO₄', [[1, 'Zn'], [1, 'H2SO4']], [[1, 'ZnSO4'], [1, 'H2']]],
+    ['Tlenek metalu + kwas: CuO + HCl', [[1, 'CuO'], [2, 'HCl']], [[1, 'CuCl2'], [1, 'H2O']]]
+  ];
+  function rozloz(lista) {   // → termy {c, t, jon}
+    var o = [];
+    lista.forEach(function (x) { var j = J[x[1]]; if (j) j.forEach(function (i) { o.push({c: i[0] * x[0], t: i[1], jon: true}); }); else o.push({c: x[0], t: Z[x[1]], jon: false}); });
+    return o;
+  }
+  function txt(ts, cl) { return ts.map(function (t) { return (t.c > 1 ? t.c + ' ' : '') + (cl && t.jon && cl[t.t] ? '<span style="opacity:.55;text-decoration:line-through">' + t.t + '</span>' : t.t); }).join(' + '); }
+  function czast(l) { return l.map(function (x) { return (x[0] > 1 ? x[0] + ' ' : '') + Z[x[1]]; }).join(' + '); }
+  function licz(r) {
+    var L = rozloz(r[1]), P = rozloz(r[2]), mL = {}, mP = {};
+    L.forEach(function (t) { if (t.jon) mL[t.t] = (mL[t.t] || 0) + t.c; }); P.forEach(function (t) { if (t.jon) mP[t.t] = (mP[t.t] || 0) + t.c; });
+    var obs = {}; Object.keys(mL).forEach(function (k) { if (mP[k]) obs[k] = Math.min(mL[k], mP[k]); });
+    function skroc(ts) { var left = {}; Object.keys(obs).forEach(function (k) { left[k] = obs[k]; }); var o = []; ts.forEach(function (t) { if (t.jon && left[t.t]) { var d = Math.min(left[t.t], t.c); left[t.t] -= d; if (t.c - d > 0) o.push({c: t.c - d, t: t.t, jon: true}); } else o.push({c: t.c, t: t.t, jon: t.jon}); }); return o; }
+    var sl = skroc(L), sp = skroc(P);
+    var g = sl.concat(sp).reduce(function (a, t) { var b = t.c; while (b) { var x = a % b; a = b; b = x; } return a; }, 0) || 1;
+    if (g > 1) { sl.forEach(function (t) { t.c /= g; }); sp.forEach(function (t) { t.c /= g; }); }
+    return {mol: czast(r[1]) + ' → ' + czast(r[2]), pelne: txt(L, obs) + ' → ' + txt(P, obs), skr: txt(sl) + ' → ' + txt(sp), obs: Object.keys(obs)};
+  }
+  KLOCKI.def('rownania-jonowe', {
+    opis: 'Równania jonowe: po wyborze reakcji pokazuje zapis cząsteczkowy, jonowy pełny z jonami obserwatorowymi i jonowy skrócony.',
+    domyslne: {reakcja: 0},
+    html: function (host, opc) {
+      host.style.display = 'block';
+      host.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + R.map(function (r, i) { return '<button type="button" data-i="' + i + '" style="font:inherit;font-size:13px;padding:5px 10px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer">' + r[0] + '</button>'; }).join('') + '</div><div class="rj-w" style="display:grid;gap:8px;font-size:15px"></div>';
+      var w = host.querySelector('.rj-w');
+      function poka(i) {
+        var o = licz(R[i]);
+        [].forEach.call(host.querySelectorAll('button'), function (b) { b.style.background = (+b.dataset.i === i) ? 'var(--accent-soft,#dbeafe)' : 'var(--surface,#fff)'; });
+        w.innerHTML = '<div><b>Cząsteczkowo:</b><br>' + o.mol + '</div><div><b>Jonowo (pełne):</b><br>' + o.pelne + '</div><div><b>Jonowo (skrócone):</b><br>' + o.skr + '</div>' +
+          '<div style="font-size:13px;opacity:.8">' + (o.obs.length ? 'Jony obserwatorowe (przekreślone): ' + o.obs.join(', ') + '.' : 'Brak jonów obserwatorowych — wszystkie jony biorą udział w przemianie.') + ' Osad (↓), gaz (↑), woda i tlenki zostają zapisane cząsteczkowo.</div>';
+      }
+      host.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) poka(+b.dataset.i); });
+      poka(+opc.reakcja || 0);
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

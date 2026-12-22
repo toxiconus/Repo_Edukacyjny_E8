@@ -95,3 +95,5 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 |---|---|---|
 | `zobojetnianie-jony` | zobojetnianie_jony.js | H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk (`n`) |
 | `pit-kwadraty`, `pit-dowod`, `pit-znajdz`, `pit-polowki` | mat_pitagoras.js | Matematyka: twierdzenie Pitagorasa |
+| `szereg-metali`, `plytka-masa`, `cykl-miedzi` | szereg_metali.js | Szereg aktywności: metal + roztwór, bilans masy płytki, obieg miedzi |
+| `proc-setka`, `proc-zmiany`, `proc-punkty` | mat_procenty.js | Matematyka: procenty |

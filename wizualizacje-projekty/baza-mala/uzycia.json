@@ -265,6 +265,9 @@
   "krzyzowka-mendla": "klocek",
   "kalkulator-mola": "klocek",
   "plomien": "klocek",
+  "szereg-metali": "klocek",
+  "plytka-masa": "klocek",
+  "cykl-miedzi": "klocek",
   "probowki-odczyn": "klocek",
   "bufor": "klocek",
   "wskazniki-statyw": "klocek",
@@ -286,6 +289,9 @@
   "pit-polowki": "klocek",
   "estryfikacja": "klocek",
   "palniki": "klocek",
+  "proc-setka": "klocek",
+  "proc-zmiany": "klocek",
+  "proc-punkty": "klocek",
   "bilans-rownania": "klocek",
   "zbieranie-gazu": "klocek",
   "palnik-gazowy": "klocek",
@@ -780,6 +786,15 @@
    "LKO_ORG08_mol_gazy": 1
   },
   "plomien": {},
+  "szereg-metali": {
+   "LKO_METALE_szereg_jonowe_otrzymywanie": 1
+  },
+  "plytka-masa": {
+   "LKO_METALE_szereg_jonowe_otrzymywanie": 1
+  },
+  "cykl-miedzi": {
+   "LKO_METALE_szereg_jonowe_otrzymywanie": 1
+  },
   "probowki-odczyn": {
    "C2w_wzor_elementarny_rzeczywisty": 1,
    "C4": 3,
@@ -850,6 +865,9 @@
    "F07": 1,
    "P01": 1
   },
+  "proc-setka": {},
+  "proc-zmiany": {},
+  "proc-punkty": {},
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
    "C3": 1,
@@ -886,6 +904,7 @@
   "rownania-jonowe": {
    "C1c_kwasy_zasady_sole": 1,
    "J03": 2,
+   "LKO_METALE_szereg_jonowe_otrzymywanie": 1,
    "N03": 1,
    "N04": 1,
    "N05": 1
@@ -1455,6 +1474,9 @@
   "pit-dowod",
   "pit-znajdz",
   "pit-polowki",
+  "proc-setka",
+  "proc-zmiany",
+  "proc-punkty",
   "id",
   "f06-doswiadczenia-v01",
   "cah2H2o",
@@ -1511,6 +1533,9 @@
   "uklad-okresowy",
   "profil-energii",
   "haworth",
+  "szereg-metali",
+  "plytka-masa",
+  "cykl-miedzi",
   "bufor",
   "kwasy-rozcienczanie",
   "regula-krzyzowa",

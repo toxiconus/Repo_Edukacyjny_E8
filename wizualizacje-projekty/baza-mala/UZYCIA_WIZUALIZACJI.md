@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 394 | 251 | 68 | 75 |
+| 400 | 254 | 71 | 75 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -22,8 +22,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | 4 | `karta-bhp` | klocek | **19** | C1c_kwasy_zasady_sole ×1, C2w_wzor_elementarny_rzeczywisty ×1, C4 ×1, F01 ×1, F02 ×1, F03 ×1, F06 ×1, J03 ×1, LKO_ORG01_alkany ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1, LKO_ORG07_cukry ×1, LKO_ORG08_mol_gazy ×1, N01 ×1, N04 ×1, X04 ×1 |
 | 5 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
 | 6 | `probowki-wybor` | klocek | **8** | N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
-| 7 | `lancuch` | BIO | **6** | BIO.01.L004.organizacja_budowy_organizmu_od_komorki ×2, BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.02.L010.dna_od_zera ×1, BIO.02.L015.mejoza ×1 |
-| 8 | `rownania-jonowe` | klocek | **6** | J03 ×2, C1c_kwasy_zasady_sole ×1, N03 ×1, N04 ×1, N05 ×1 |
+| 7 | `rownania-jonowe` | klocek | **7** | J03 ×2, C1c_kwasy_zasady_sole ×1, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
+| 8 | `lancuch` | BIO | **6** | BIO.01.L004.organizacja_budowy_organizmu_od_komorki ×2, BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.02.L010.dna_od_zera ×1, BIO.02.L015.mejoza ×1 |
 | 9 | `stechiometria` | klocek | **6** | C2m_mol_masa_molowa ×1, C3 ×1, F17 ×1, N02 ×1, N05 ×1, R07 ×1 |
 | 10 | `tabela-rozpuszczalnosci` | klocek | **6** | J03 ×2, C1c_kwasy_zasady_sole ×1, N03 ×1, N04 ×1, N05 ×1 |
 | 11 | `bilans-rownania` | klocek | **5** | C1c_wodorki_typy_reakcji ×1, C3 ×1, F17 ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1 |
@@ -97,6 +97,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `acid-rain-v01` (CHE model) → N04
 - `bilans-spalania` (klocek) → LKO_ORG01_alkany
 - `bufor` (klocek) → N04
+- `cykl-miedzi` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `destylacja` (klocek) → F03
 - `detektor-tlenku` (klocek) → N02
 - `endosymbioza` (BIO) → BIO.01.L001A.dodatek_ambitny_od_komorki_do
@@ -136,6 +137,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `oko-akomodacja` (BIO) → BIO.07.U08.uklad_nerwowy_i_zmysly
 - `osady-dwie-sole` (klocek) → J03
 - `palenie` (klocek) → N02
+- `plytka-masa` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `pojemnosc` (BIO) → BIO.02.L010.dna_od_zera
 - `proba-kontrolna` (BIO) → BIO.00.REV01.organizacja_i_chemizm_zycia
 - `profil-energii` (klocek) → C1c_wodorki_typy_reakcji
@@ -151,6 +153,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `sekwencje` (BIO) → BIO.02.L010.dna_od_zera
 - `sklad-procentowy` (klocek) → C1c_masy_sklad_procentowy
 - `sole-doswiadczenia-v01` (CHE model) → N05
+- `szereg-metali` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `szuflady-cech` (BIO) → BIO.02.L010.dna_od_zera
 - `titration-merged` (CHE model) → N04
 - `trend-tlenkow` (klocek) → N02
@@ -371,6 +374,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `plume` (CHE gfx/efekty: chemia)
 - `pop` (CHE gfx/efekty: chemia)
 - `precipitate` (CHE gfx/efekty: chemia)
+- `proc-punkty` (klocek: mat_procenty.js)
+- `proc-setka` (klocek: mat_procenty.js)
+- `proc-zmiany` (klocek: mat_procenty.js)
 - `r03-krzyz-v01` (CHE model: Reguła krzyżowa — mieszanie roztworów: krzyż, huśtawka mas, części → gramy, kontrola bilansem)
 - `reaction` (CHE model: Reakcja)
 - `reakcje-kwasu-v03` (CHE model: Reakcje kwasów — zlewka modułowa · CHE.LAB v1.02)
@@ -473,6 +479,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `cuoh2Hcl` | CHE gfx/reakcje | 0 | — |
 | `cuoh2Heat` | CHE gfx/reakcje | 0 | — |
 | `cuso4Hydrate` | CHE gfx/reakcje | 0 | — |
+| `cykl-miedzi` | klocek | 1 | LKO_METALE_szereg_jonowe_otrzymywanie ×1 |
 | `cykl-miesiaczkowy` | BIO | 2 | BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.07.U11.rozmnazanie_i_rozwoj ×1 |
 | `cylinder` | CHE gfx/naczynia | 0 | — |
 | `czasteczki-3d` | klocek | 2 | F02 ×1, N02 ×1 |
@@ -711,6 +718,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `pit-znajdz` | klocek | 0 | — |
 | `plomien` | klocek | 0 | — |
 | `plume` | CHE gfx/efekty | 0 | — |
+| `plytka-masa` | klocek | 1 | LKO_METALE_szereg_jonowe_otrzymywanie ×1 |
 | `podzial-komorki` | BIO | 5 | BIO.01.L009.podzial_komorki_wzrost_regeneracja_i ×1, BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.02.L014.jak_komorki_ciala_powstaja_i ×1, BIO.02.L015.mejoza ×1, BIO.05.L050.powtorka_roczna ×1 |
 | `pojemnosc` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
 | `pop` | CHE gfx/efekty | 0 | — |
@@ -721,6 +729,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `probowki` | klocek | 2 | N04 ×1, P01 ×1 |
 | `probowki-odczyn` | klocek | 10 | C2w_wzor_elementarny_rzeczywisty ×1, C4 ×3, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, N04 ×2 |
 | `probowki-wybor` | klocek | 8 | C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N04 ×2, N05 ×1, X04 ×1 |
+| `proc-punkty` | klocek | 0 | — |
+| `proc-setka` | klocek | 0 | — |
+| `proc-zmiany` | klocek | 0 | — |
 | `profil-energii` | klocek | 1 | C1c_wodorki_typy_reakcji ×1 |
 | `przeniesienie-protonu` | klocek | 1 | FIZ01 ×1 |
 | `przeobrazenie-owadow` | BIO | 1 | BIO.00.REV02.roznorodnosc_zycia ×1 |
@@ -738,7 +749,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `ringMark` | CHE gfx/efekty | 0 | — |
 | `ripples` | CHE gfx/efekty | 0 | — |
 | `roundFlask` | CHE gfx/naczynia | 0 | — |
-| `rownania-jonowe` | klocek | 6 | C1c_kwasy_zasady_sole ×1, J03 ×2, N03 ×1, N04 ×1, N05 ×1 |
+| `rownania-jonowe` | klocek | 7 | C1c_kwasy_zasady_sole ×1, J03 ×2, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
 | `rownania-jonowe-v01` | CHE model | 0 | — |
 | `rozbior-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
 | `safety` | CHE model | 0 | — |
@@ -772,6 +783,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `stopper` | CHE gfx/efekty | 0 | — |
 | `substance` | CHE model | 0 | — |
 | `synapsa` | BIO | 2 | BIO.02.B2d.uklad_nerwowy_zmysly ×1, BIO.07.U08.uklad_nerwowy_i_zmysly ×1 |
+| `szereg-metali` | klocek | 1 | LKO_METALE_szereg_jonowe_otrzymywanie ×1 |
 | `szuflady-cech` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
 | `szybkosc-reakcji` | klocek | 2 | K06 ×1, K07 ×1 |
 | `tabela-rozpuszczalnosci` | klocek | 6 | C1c_kwasy_zasady_sole ×1, J03 ×2, N03 ×1, N04 ×1, N05 ×1 |
@@ -980,7 +992,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | chemia | LKO_DIAG_diagnoza_wejsciowa | — |
 | chemia | LKO_DOSW_katalog_doswiadczen | — |
 | chemia | LKO_KRZYWE_krzywe_rozpuszczalnosci | `krzywe-rozpuszczalnosci` ×4 |
-| chemia | LKO_METALE_szereg_jonowe_otrzymywanie | — |
+| chemia | LKO_METALE_szereg_jonowe_otrzymywanie | `cykl-miedzi` ×1, `plytka-masa` ×1, `rownania-jonowe` ×1, `szereg-metali` ×1 |
 | chemia | LKO_ORG01_alkany | `bilans-spalania` ×1, `karta-bhp` ×1, `palnik-gazowy` ×1, `wzor-2d` ×2 |
 | chemia | LKO_ORG02_alkeny | `karta-bhp` ×1, `probowki-odczyn` ×1, `wzor-2d` ×2 |
 | chemia | LKO_ORG03_alkohole | `karta-bhp` ×1, `probowki-odczyn` ×1, `wzor-2d` ×1 |
