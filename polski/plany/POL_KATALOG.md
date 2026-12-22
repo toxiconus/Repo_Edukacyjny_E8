@@ -90,8 +90,8 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje/PL_K05_adam_mickiewicz_pan_tadeusz_ksiegi_i_ii_.md` | 1 | PUSTY | — |
 | K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje_md/POL.05.K06.zemsta.md` | 16 | NOWA | — |
 | K07 | Juliusz Słowacki — „Balladyna" | NOWA | `polski/lekcje_md/POL.05.K07.balladyna.md` | 17 | NOWA | — |
-| K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje/PL_K08_charles_dickens_opowiesc_wigilijna.md` | 1 | PUSTY | — |
-| K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje/PL_K09_antoine_de_saint_exupery_maly_ksiaze.md` | 1 | PUSTY | — |
+| K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje_md/POL.05.K08.opowiesc_wigilijna.md` | 16 | NOWA | — |
+| K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje_md/POL.05.K09.maly_ksiaze.md` | 16 | NOWA | — |
 | K10 | Henryk Sienkiewicz — „Latarnik", „Quo vadis" (fragmenty) | NOWA | `polski/lekcje/PL_K10_henryk_sienkiewicz_latarnik_quo_vadis_fr.md` | 1 | PUSTY | — |
 | K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje/PL_K11_stefan_zeromski_syzyfowe_prace_fragmenty.md` | 1 | PUSTY | — |
 | K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje/PL_K12_slawomir_mrozek_artysta.md` | 1 | PUSTY | — |

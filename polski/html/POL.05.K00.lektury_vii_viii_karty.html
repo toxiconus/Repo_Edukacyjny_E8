@@ -1136,7 +1136,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     }
   });
 
-  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
      Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
   var OS = {
     balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
@@ -1175,7 +1175,24 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       ['Intercyza', 5, [], 'Rejent chce ożenić syna z Podstoliną, żeby dokuczyć Cześnikowi. Za zerwanie umowy grozi 100 tysięcy.', 'Niewiele. Rejent dla zemsty poświęca szczęście syna. Komedia robi się tu poważna.'],
       ['Testament i list', 5, [], 'Papkin myśli, że wypił truciznę, i pisze testament. Cześnik dyktuje Dyndalskiemu list w imieniu Klary.', 'Komizm sytuacji i słowa: Dyndalski zapisuje wszystko dosłownie, a zakochana panna mówi jak stary szlachcic.'],
       ['Ślub', 3, [], 'Cześnik więzi Wacława i daje mu wybór: wieża albo ślub z Klarą. Wacław wybiera ślub.', 'Komizm sytuacji: Cześnik chce ukarać wroga, a spełnia marzenie jego syna.'],
-      ['Zgoda', 0, [], 'Rejent przychodzi się bić, a zastaje nowożeńców. Klara płaci umówioną sumę i sąsiedzi się godzą.', 'Odwrócenie: zemsta doprowadziła do zgody, chociaż nikt tego nie planował.']]}
+      ['Zgoda', 0, [], 'Rejent przychodzi się bić, a zastaje nowożeńców. Klara płaci umówioną sumę i sąsiedzi się godzą.', 'Odwrócenie: zemsta doprowadziła do zgody, chociaż nikt tego nie planował.']]},
+    ksiaze: {os: 'zrozumienie', pyt: 'Czego się tu uczy?', kto: [], e: [
+      ['Róża', 0, [], 'Na małej planecie wyrasta piękna i kapryśna Róża. Mały Książę dba o nią, ale jej słowa go ranią. Odlatuje.', 'Jeszcze niewiele. Ocenia Różę po słowach, a nie po tym, co dla niego robi.'],
+      ['Król i Próżny', 1, [], 'Król chce rządzić, choć nie ma poddanych. Próżny czeka na oklaski, choć nikt nie przychodzi.', 'Władza i podziw nic nie znaczą, gdy obok nie ma nikogo.'],
+      ['Pijak i Bankier', 1, [], 'Pijak pije, żeby zapomnieć, że wstydzi się picia. Bankier liczy gwiazdy i uważa je za swoje.', 'Można kręcić się w kółko albo posiadać rzeczy, którym nic się nie daje.'],
+      ['Latarnik i Geograf', 2, [], 'Latarnik bez przerwy zapala i gasi lampę. Geograf opisuje świat, którego nie widział. Mówi, że kwiaty szybko przemijają.', 'Latarnik troszczy się o coś poza sobą. A Róża jest krucha i została sama.'],
+      ['Ogród róż', 1, [], 'Na Ziemi widzi tysiące róż takich jak jego. Płacze, bo myślał, że ma jedyną na świecie.', 'Czuje rozczarowanie. Patrzy jeszcze tylko na wygląd.'],
+      ['Lis', 4, [], 'Lis prosi, żeby go oswoić. Uczy cierpliwości, stałych pór spotkań i odpowiedzialności.', 'Róża jest jedyna, bo poświęcił jej czas. Najważniejszego nie widać oczami.'],
+      ['Studnia', 4, [], 'Pilot i Mały Książę szukają wody na pustyni. Znajdują studnię i razem piją.', 'Woda smakuje inaczej, gdy kosztowała wysiłek i gdy pije się ją z przyjacielem.'],
+      ['Powrót', 5, [], 'Po roku na Ziemi prosi żmiję o pomoc i wraca do Róży. Pilot patrzy odtąd w gwiazdy i słyszy śmiech.', 'Miłość oznacza odpowiedzialność, a przyjaciel zostaje w pamięci mimo rozstania.']]},
+    wigilia: {os: 'otwarte serce', pyt: 'Co go porusza?', kto: [], e: [
+      ['Kantor', 0, [], 'Wigilia. Scrooge żałuje pracownikowi węgla, odprawia kwestujących i odrzuca zaproszenie Freda.', 'Nic. Święta uważa za stratę czasu i pieniędzy.'],
+      ['Marley', 1, [], 'Duch zmarłego wspólnika dźwiga łańcuch z kasetek i kłódek. Zapowiada trzy duchy.', 'Strach. Widzi, że sam wykuwa taki łańcuch.'],
+      ['Przeszłość', 2, [], 'Pierwszy duch pokazuje samotnego chłopca w szkole, dobrą siostrę, wesołego pana Fezziwiga i narzeczoną, która odeszła.', 'Żal. Kiedyś umiał kochać, a potem wybrał pieniądze.'],
+      ['Dom Cratchitów', 3, [], 'Drugi duch prowadzi go do biednej, ale kochającej się rodziny pracownika. Mały Tim jest ciężko chory.', 'Litość. Pierwszy raz pyta, czy ktoś inny będzie żył.'],
+      ['Przyjęcie u Freda', 3, [], 'Goście bawią się i żartują ze Scrooge\'a, ale Fred życzy mu dobrze.', 'Tęsknota. Ma ochotę zostać i bawić się z nimi.'],
+      ['Przyszłość', 4, [], 'Trzeci duch milczy. Pokazuje śmierć człowieka, po którym nikt nie płacze, żałobę po Timie i zaniedbany grób z napisem: Ebenezer Scrooge.', 'Przerażenie i nadzieja. Pyta, czy można to jeszcze zmienić.'],
+      ['Poranek', 5, [], 'Budzi się w Boże Narodzenie. Posyła Cratchitom indyka, idzie do Freda, podnosi Bobowi pensję i pomaga Timowi.', 'Radość. Zmiana widoczna jest w czynach, a nie w obietnicach.']]}
   };
   KLOCKI.def('lek-os', {
     opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',
