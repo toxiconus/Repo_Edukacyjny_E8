@@ -1,60 +1,6 @@
 # L011 — Jak DNA przechowuje informację?
 
-## KARTA LEKCJI L011
-
-- Numer: L011
-- Tytuł roboczy: Jak DNA przechowuje informację
-- Dział: Genetyka
-- Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]
-- Poprzednia: L010 · Następna: L012
-- Status treści: wersja robocza po kontroli wizualnej i redakcyjnej — wymaga niezależnej recenzji biologicznej
-- Status HTML: BIOLOGIA_L011_DNA.html + WIZUALIZACJA
-- Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać `STATUS: DO UZUPEŁNIENIA` (nie przesuwać numerów)
-- Zasada: nic nie wycinać; treść dopisywać poniżej karty
-
-
-
-## WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
-
-**Główna plansza:** DNA: od elementu do helisy.
-
-`[BIO: DIAGRAM type=FLOW]`
-`nukleotyd → nić → dwie nici → helisa`
-`[/BIO: DIAGRAM]`
-@opis Schemat strzałkowy kolejnych poziomów budowy DNA: nukleotyd (fosforan, deoksyryboza, zasada) → pojedyncza nić z nukleotydów → dwie komplementarne nici połączone parami zasad A–T i G–C → skręcona podwójna helisa. Wniosek: informacja jest zapisana w kolejności zasad, a helisa to tylko przestrzenny kształt tej samej cząsteczki.
-
-**Co uczeń ma zauważyć:** informacja tkwi w sekwencji zasad.
-
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
-
-**Dział:** Genetyka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Warstwy:** [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]  
-**Poprzednia lekcja:** L010 (cechy + DNA od zera; chemia par jest tutaj, nie wracaj do całego wstępu)  
-**Następna lekcja:** L012 (chromosom, kariotyp)
-
-**Wersja:** v5.0 (2026-09-13) — przebudowa strukturalna: dodano wprowadzenie, historię odkrycia DNA, pełne wyjaśnienia definicji, analogie, osobną sekcję o ekspresji genu i centralnym dogmacie, ograniczenia modelu, rozkład statystyczny. **Nic nie usunięto** względem v3.8/v3.9.1 — wszystko rozbudowano.
-
----
-
-## Mapa lekcji
-
-| Warstwa | Gdzie w lekcji |
-|---------|----------------|
-| **[PRZYPOMNIENIE]** | pkt 3 Kompas (L001, L010) |
-| **[PODSTAWA E8]** | pkt 5 Ściąga + pkt 6 Wyjaśnienie + pkt 10 Klinika |
-| **[TRENING]** | pkt 12–15 (ćwiczenia, test) |
-| **[MASTER]** | pkt 8 Poziom ambitny |
-| **[ZAAWANSOWANY]** | pkt 9 + pkt 20 |
-| **[KONKURS]** | pkt 12D PROBLEM / THINK |
-| **[POWTÓRKA]** | pkt 14 Fiszki |
-
-**Most obowiązkowy:** L001 (jądro = DNA) → **L011 (czym jest DNA)** → L012 (chromosom).  
-**Mosty dodatkowe:** L013 (replikacja korzysta z A–T, C–G), L014 (RNA — różnica T/U), L017 (gen = odcinek DNA), L020 (mutacje = zmiany sekwencji).
-
----
-
-## 0. Wprowadzenie — o co tu właściwie chodzi? [NOWE]
+## 0. Wprowadzenie — o co tu właściwie chodzi?
 
 Wyobraź sobie, że masz książkę kucharską. Każdy przepis mówi, jak zrobić konkretną potrawę. Jeśli chcesz zrobić rosół, potrzebujesz przepisu na rosół — nie na pierogi.
 
@@ -105,7 +51,7 @@ Jak jedna cząsteczka może przechowywać informacje potrzebne do budowy i funkc
 
 ---
 
-## 2. Cele lekcji (+ 80/20 — wyjaśnione)
+## 2. Cele lekcji
 
 Po lekcji uczeń:
 
@@ -130,7 +76,7 @@ Po lekcji uczeń:
 
 ---
 
-## 3. Co trzeba wiedzieć wcześniej (kompas) · **[PRZYPOMNIENIE]**
+## 3. Co trzeba wiedzieć wcześniej (kompas)
 
 - **L001:** jądro komórkowe zawiera materiał genetyczny.
 - **L010:** cecha = geny + środowisko; gen to odcinek DNA.
@@ -160,7 +106,7 @@ Czy za ich pomocą można zapisać bardzo dużą ilość informacji?
 
 ---
 
-## 5. Ściąga — poziom podstawowy · **[PODSTAWA E8]**
+## 5. Ściąga — poziom podstawowy [[basic:E8]]
 
 ### 5.1. Co to DNA? (definicja pełna)
 
@@ -266,9 +212,9 @@ ATGGC...   ← zupełnie inna informacja
 
 ---
 
-## 6. Wyjaśnienie od podstaw · **[PODSTAWA E8]**
+## 6. Wyjaśnienie od podstaw [[basic:E8]]
 
-### 6.1. Po co w ogóle helisa? (logika struktury) [NOWE]
+### 6.1. Po co w ogóle helisa? (logika struktury)
 
 Wyobraź sobie **zamek błyskawiczny**. Ma dwie części, które do siebie pasują — jeśli rozsuniesz zamek, każda część może posłużyć jako „wzór" do odtworzenia drugiej.
 
@@ -392,7 +338,7 @@ L011 (DNA — przechowywanie)
 
 ---
 
-## 7. Centralny dogmat i ekspresja genu — pełne wyjaśnienie [NOWA SEKCJA]
+## 7. Centralny dogmat i ekspresja genu — pełne wyjaśnienie
 
 ### 7.1. Problem: skoro DNA siedzi w jądrze, jak informacja dociera do cytoplazmy?
 
@@ -460,7 +406,7 @@ To również wyjaśnia, dlaczego **DNA jest tak stabilne**: informacja jest prze
 
 ---
 
-## 8. Poziom ambitny · **[MASTER]**
+## 8. Poziom ambitny [[understand:AMBITNE]]
 
 ### 8.1. Dlaczego A–T, C–G? (mechanizm)
 
@@ -493,7 +439,7 @@ To również wyjaśnia, dlaczego **DNA jest tak stabilne**: informacja jest prze
 
 ---
 
-## 9. Poziom zaawansowany · **[ZAAWANSOWANY]**
+## 9. Poziom zaawansowany [[extra:PONAD PROGRAM]]
 
 ### 9.1. Wiązania wodorowe — A–T vs C–G
 
@@ -540,7 +486,7 @@ Kolejność zasad jest **liniowa** (jak litery w zdaniu). Nie ma „skoków" ani
 
 ---
 
-## 10. Klinika błędów · **[PODSTAWA E8] / [TRENING]**
+## 10. Klinika błędów [[basic:E8]]
 
 ### 10.1. Tabela błędów
 
@@ -633,7 +579,7 @@ BHP: brak.
 
 ---
 
-## 12. Ćwiczenia · **[TRENING]** (12D → [KONKURS])
+## 12. Ćwiczenia [[exam:KONKURS]]
 
 ### 12A. Mini-check (5 pytań)
 
@@ -759,7 +705,7 @@ Matryca `G–A–T–C` → nić komplementarna `C–T–A–G`.
 
 ---
 
-## 14. Fiszki · **[POWTÓRKA]**
+## 14. Fiszki
 
 | Pytanie | Odpowiedź |
 |---|---|
@@ -781,7 +727,7 @@ Matryca `G–A–T–C` → nić komplementarna `C–T–A–G`.
 
 ---
 
-## 15. Test końcowy (3+2+2+1) · **[TRENING]**
+## 15. Test końcowy (3+2+2+1)
 
 1. (P) Co to DNA?
 2. (P) Z czego nukleotyd?
@@ -836,7 +782,6 @@ DNA
 
 ## 18. Co dalej? Jak się uczyć?
 
-**Następna lekcja:** L012 — chromosom, kariotyp.
 
 **Most wstecz:** L001 (jądro) + L010 (gen = odcinek DNA) → L011 (budowa DNA).
 
@@ -876,7 +821,7 @@ DNA
 
 ---
 
-## 20. Dodatek zaawansowany · **[ZAAWANSOWANY]**
+## 20. Dodatek zaawansowany [[extra:PONAD PROGRAM]]
 
 ### 20.1. Historia odkrycia — pełniej
 
@@ -952,56 +897,8 @@ DNA
 
 ---
 
-## 23. STATUS LEKCJI (wersja przebudowana)
+## Doprecyzowanie pojęć
 
-**Wersja 5.0 (2026-09-13)** — przebudowa „od podstaw do zaawansowanych".
-
-**Zachowano całą treść v3.8/v3.9.1.**
-
-**Dodano:**
-- sekcję 0 (wprowadzenie — historia odkrycia DNA, dlaczego to ważne),
-- pełne wyjaśnienie definicji z kontekstem (sekcja 5.1–5.7),
-- logikę narzędzia (dlaczego helisa — analogia zamka błyskawicznego — sekcja 6.1),
-- pełny tok rozumowania w przykładach (sekcja 6.3–6.7),
-- osobną, rozbudowaną sekcję o ekspresji genu i centralnym dogmacie (sekcja 7),
-- ograniczenia modelu (sekcja 9),
-- rozbudowaną tabelę błędów (sekcja 10.1) + 5 pełnych przykładów Kliniki 2.0,
-- tabelę zbiorczą DNA vs RNA (sekcja 5.7, 8.2),
-- historię odkrycia (sekcja 0, 20.1),
-- rozkład „ile kombinacji" (sekcja 4, 20.2),
-- zadania z życia rozszerzone o szczepionki mRNA (sekcja 22).
-
-**Zasada:** nic nie usunięto — tylko rozbudowano.
-
----
-
-**Koniec L011 MASTER v5.0 (przebudowana)**
-
----
-
-# Podsumowanie — porównanie z poprzednią wersją
-
-| Element | v3.9.1 | v5.0 |
-|---|---|---|
-| Wprowadzenie | Brak | Sekcja 0 — historia odkrycia DNA (Miescher → Watson/Crick), dlaczego ważne |
-| Definicje | Tabela bez wyjaśnień | Tabela + pełne wyjaśnienie + przykłady + „skąd się bierze" |
-| 80/20 | Suche hasła | Hasła + wyjaśnienie, dlaczego to 80% efektu |
-| Logika helisy | „Dwie nici" | Analogia zamka błyskawicznego + wyjaśnienie funkcji |
-| Ekspresja genu | Brak osobnej sekcji | Sekcja 7 — transkrypcja + translacja + kod genetyczny |
-| Historia | Brak | Miescher, Avery, Chargaff, Franklin, Watson/Crick |
-| Przykłady | Skrótowe | Pełny tok: dane → kroki → wynik → interpretacja |
-| Klinika błędów | 6 wierszy | 9 wierszy + 5 pełnych przykładów Kliniki 2.0 |
-| DNA vs RNA | Tabela | Tabela + osobna sekcja (5.7, 8.2) |
-| Rozkład 4ⁿ | Wzmianka | Sekcja 4, 20.2 — konkretne wartości |
-| Status | v3.9.1 | v5.0 — wyraźne oznaczenie przebudowy |
-
----
-
-Chcesz, żebym teraz wygenerował **pełny HTML** na podstawie tego MD (analogiczny do L017 v5.0)? Mogę też wybrać **inną lekcję** (np. L015 — mejoza, L020 — mutacje) do podobnej przebudowy.
-
-## DOPISEK v5.1 — precyzja bez ubytku treści
-
-HTML: `BIO_011_v06_jak_DNA_przechowuje_informacje.html` (bez paska postępu i checkboxów TOC).
 
 **Rdzeń E8:** DNA = nośnik; nukleotyd; A T C G; A–T / C–G; helisa; informacja = kolejność; DNA ≠ gen ≠ chromosom; krótkie DNA vs RNA.
 
@@ -1018,26 +915,6 @@ HTML: `BIO_011_v06_jak_DNA_przechowuje_informacje.html` (bez paska postępu i ch
 **Dla chętnych (zostaje w lekcji, oznaczone):** 5′–3′, 2 vs 3 wiązania, mtDNA, kod zdegenerowany, silent/missense/nonsense/frameshift, tRNA/rRNA, 2 nm / 3,4 nm, pełna historia.
 
 **Ćwiczenia extra:** DNA/gen/chromosom uzupełnianie; czy ATGCC vs ATGGC = inna cecha? (niekoniecznie); matryca 3′–TAC GGA TTT–5′ → mRNA 5′–AUG CCU AAA–3′.
-
-
-## WARSTWA HTML L011 v6.3
-
-HTML kanon wizualny: `BIO_011_v06_jak_DNA_przechowuje_informacje.html` (v6.3).
-
-**Nowe warstwy wizualne (zostają w HTML; w MD opis):**
-- karty par A–T (2 wiązania) vs C–G (3 wiązania)
-- puryna szersza / pirymidyna węższa → stała szerokość helisy
-- nukleotyd: zasada + cukier + P
-- drabina 5′/3′ + helisa w przeciwfazie
-- dwie sekwencje obok siebie, wyróżniona różnica
-- trener komplementarności DNA→DNA i DNA→RNA
-
-**FIX merytoryczny (zostaje):** para musi mieć szerokość **oraz** pasujące wiązania; A–C/G–T to też duża+mała, ale zły układ H-bond. Gen = produkt białko **albo** RNA. Zmiana sekwencji ≠ zawsze inne białko.
-
-<!-- ==================== END L011 ==================== -->
-
-
-<!-- ==================== BEGIN L012 ==================== -->
 
 
 ## AUDYT W1 — wynik (2026-10-09, GPT-6)

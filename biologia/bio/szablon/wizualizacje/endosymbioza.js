@@ -17,7 +17,7 @@ mount:function(el,o){
   function rys(){lab.textContent='krok '+(k+1)+' / 4';var s=svg(440,210,KR[k][0]);pic.innerHTML='';pic.appendChild(s);
     s.appendChild(S('ellipse',{cx:200,cy:108,rx:150,ry:90,fill:'#f4f8f1',stroke:'#7aa66a','stroke-width':2.5}));s.appendChild(S('ellipse',{cx:150,cy:100,rx:38,ry:30,fill:'#ece4f6',stroke:'#9a7fc0','stroke-width':1.6}));s.appendChild(T(150,100,'jądro',{s:11}));
     s.appendChild(T(200,12,'komórka-gospodarz',{s:12,w:800}));
-    if(k===0){bakt(s,400,70,MI,1,0,1);s.appendChild(T(400,100,'bakteria tlenowa',{s:10.5}));bakt(s,400,160,SI,1,0,1);s.appendChild(T(400,190,'sinica',{s:10.5}))}
+    if(k===0){bakt(s,400,70,MI,1,0,1);s.appendChild(T(400,99,'bakteria',{s:10.5}));s.appendChild(T(400,112,'tlenowa',{s:10.5}));bakt(s,400,160,SI,1,0,1);s.appendChild(T(400,190,'sinica',{s:10.5}))}
     if(k===1){s.appendChild(S('path',{d:'M350 108 q-10 -40 -50 -42 q-20 2 -26 30',fill:'none',stroke:'#7aa66a','stroke-width':2.5}));s.appendChild(S('path',{d:'M350 108 q-10 40 -50 42 q-20 -2 -26 -30',fill:'none',stroke:'#7aa66a','stroke-width':2.5}));bakt(s,310,108,MI,1,0,1);s.appendChild(T(395,108,'„połknięcie”',{s:11,w:700}))}
     if(k>=2){var m=bakt(s,270,72,MI,1,1,1);m.setAttribute('data-k','mito');var c=bakt(s,270,150,k===3?SI:SI,1,1,1);c.setAttribute('data-k','chloro');
       s.appendChild(T(270,104,k===3?'mitochondrium':'bakteria w pęcherzyku',{s:10.5,w:700}));s.appendChild(T(270,182,k===3?'chloroplast (u roślin)':'sinica w pęcherzyku',{s:10.5,w:700}));

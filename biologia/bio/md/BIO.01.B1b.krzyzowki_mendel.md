@@ -7,7 +7,7 @@ kicker: B1b · BIOLOGIA · GENETYKA · OCENY KL. 8 · ETAP WOJEWÓDZKI
 lead: Dlaczego dzieci są podobne do rodziców, a jednocześnie każde jest inne? Odpowiedź daje genetyka klasyczna: geny występują w parach, jeden allel dziedziczysz od matki, a drugi od ojca, i to właśnie krzyżówki Mendla pozwalają przewidywać wyniki.
 plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[exam:OLIMPIADA WOJEWÓDZKA]]
 uwaga: Kontynuacja L010 (DNA od zera). Numeracja wg BIO_KATALOG do uzgodnienia (kolejka B1b w PRIORYTETY.md). Dane Mendla (liczby z doświadczeń grochu) zgodne z tabelą Griffithsa; lata doświadczeń do weryfikacji. Zakres LKO 2026/27 (etap III, pkt V.6–11) obejmuje dziedziczenie jednogenowe, cechy sprzężone z płcią i grupy krwi ABO. Krzyżówka dihybrydowa 9 : 3 : 3 : 1, dominacja niepełna i sprzężenie są oznaczone jako poza zakresem LKO 2026/27.
-stopka: **BIOLOGIA B1b v1.0** · Krzyżówki jednogenowe i prawa Mendla · wersja robocza po audycie W1 (2026-10-18)
+stopka: **BIOLOGIA B1b v1.0** · Krzyżówki jednogenowe i prawa Mendla · 2026
 ---
 
 ::: minimum | Muszę umieć na etap szkolny i wojewódzki — 10 punktów

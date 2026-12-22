@@ -779,510 +779,225 @@ animation:bio-drift 60s linear infinite}
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L013 Jak komórka kopiuje DNA?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Biologia, lekcja L013</div><h1>Jak komórka kopiuje DNA?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">KARTA LEKCJI L013</a><a class="toc-link" href="#s2">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</a><a class="toc-link" href="#s3">1. Pytanie przewodnie</a><a class="toc-link" href="#s4">2. Cele lekcji</a><a class="toc-link" href="#s5">3. Co trzeba wiedzieć wcześniej (kompas)  · [PRZYPOMNIENIE]</a><a class="toc-link" href="#s6">4. Zacznij od problemu</a><a class="toc-link" href="#s7">5. Ściąga — poziom podstawowy  · [PODSTAWA E8]</a><a class="toc-link" href="#s8">6. Jak to działa?  · [PODSTAWA E8]</a><a class="toc-link" href="#s9">7. Poziom ambitny  · [MASTER]</a><a class="toc-link" href="#s10">8. Poziom zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s11">9. Klinika błędów  · [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s12">10. Obserwacja / model</a><a class="toc-link" href="#s13">11. Ćwiczenia  · [TRENING] (11D → [KONKURS])</a><a class="toc-link" href="#s14">12. Odpowiedzi</a><a class="toc-link" href="#s15">13. Fiszki  · [POWTÓRKA]</a><a class="toc-link" href="#s16">14. Test końcowy  · [TRENING]</a><a class="toc-link" href="#s17">15. Checklista</a><a class="toc-link" href="#s18">16. Mapa pojęć</a><a class="toc-link" href="#s19">17. Co dalej?</a><a class="toc-link" href="#s20">18. Słownik</a><a class="toc-link" href="#s21">19. Dodatek zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s22">20. Jak się uczyć?</a><a class="toc-link" href="#s23">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s24">22. Zadania z życia codziennego</a><a class="toc-link" href="#s25">23. UZUPEŁNIENIE AUDYTOWE v4.2 — jak nie pomylić mechanizmu z wynikiem</a><a class="toc-link" href="#s26">L013+ HTML v6.0 — Meselson–Stahl, widełki, klinika (KEEP; widgety w HTML)</a></nav></details>
-<section id="s1">
-<div class="part-heading">KARTA LEKCJI L013</div>
-<ul>
-<li>Numer: L013</li>
-<li>Tytuł roboczy: Jak komórka kopiuje DNA</li>
-<li>Dział: Genetyka</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L012 · Następna: L014</li>
-<li>Status treści: wersja robocza po kontroli wizualnej i redakcyjnej — wymaga niezależnej recenzji biologicznej</li>
-<li>Status HTML: BIOLOGIA_L013_REPLIKACJA.html</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
+<section class="hero card"><div class="hero-kicker">L013 · BIOLOGIA · Genetyka</div><h1>Jak komórka kopiuje DNA?</h1><p class="lead">Zanim komórka się podzieli, musi przepisać całą swoją instrukcję. Robi to sprytnie: rozpina DNA i każdą połówkę uzupełnia do całości.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span></div><div class="lk-meta"><span><b>Powiązania:</b> budowa DNA (L011), chromosomy (L012), mitoza (L014), mutacje (L020)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — jak skopiować książkę bez pomyłki</a><a class="toc-link" href="#trening">2. Trening: dobierz drugą nić</a><a class="toc-link" href="#kiedy">3. Kiedy to się dzieje i co widać w chromosomie</a><a class="toc-link" href="#bledy">4. Błędy i naprawa</a><a class="toc-link" href="#doswiadczenie">5. Doświadczenie, które to udowodniło</a><a class="toc-link" href="#klinika">6. Klinika błędów</a><a class="toc-link" href="#mapa">7. Mapa pojęć</a><a class="toc-link" href="#zadania">8. Zadania w stylu sprawdzianu</a><a class="toc-link" href="#konkurs">9. Poziom konkursowy</a><a class="toc-link" href="#test">10. Test</a><a class="toc-link" href="#slownik">11. Słownik</a><a class="toc-link" href="#fiszki">12. Fiszki</a><a class="toc-link" href="#ciekawostki">13. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">14. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
+<ol>
+<li><strong>Replikacja</strong> to kopiowanie DNA przed podziałem komórki.</li>
+<li>Dwie nici DNA się rozdzielają i <strong>każda jest wzorem</strong> dla nowej nici.</li>
+<li>Zasady łączą się w pary: <strong>A z T, C z G</strong>.</li>
+<li>Z jednej cząsteczki DNA powstają <strong>dwie takie same</strong>.</li>
+<li>Każda ma <strong>jedną nić starą i jedną nową</strong> (replikacja semikonserwatywna).</li>
+<li>Po replikacji chromosom ma <strong>dwie chromatydy</strong>, ale liczba chromosomów się nie zmienia.</li>
+<li>Replikacja to <strong>nie</strong> podział komórki. Zachodzi wcześniej.</li>
+</ol>
 </section>
-<section id="s2">
-<div class="part-heading">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</div>
-<p><strong>Główna plansza:</strong> Kopiowanie DNA.</p>
-<p><code>[BIO: DIAGRAM type=FLOW]</code>
-<code>nić rodzicielska → rozdzielenie → nici potomne</code>
-<code>[/BIO: DIAGRAM]</code></p>
-<!-- OPIS: Schemat strzałkowy replikacji: dwuniciowe DNA rodzicielskie → rozdzielenie nici → do każdej starej nici dobudowana nowa nić komplementarna → dwie cząsteczki potomne, każda z jedną starą i jedną nową nicią. Wniosek: replikacja jest semikonserwatywna, a kopie są identyczne dzięki parowaniu A–T i G–C. -->
-<p><strong>Co uczeń ma zauważyć:</strong> komplementarność umożliwia replikację.</p>
-<p><strong>Zasada projektowa:</strong> grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.</p>
-<p><strong>Dział:</strong> Genetyka
-<strong>Poziomy:</strong> podstawa · trening · ambitny · zaawansowany
-<strong>Warstwy:</strong> [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY] · ([KONKURS])
-<strong>Poprzednia lekcja:</strong> L012
-<strong>Następna lekcja:</strong> L014</p>
-<hr class="lk-hr"/>
-<h3>Mapa lekcji (etykiety warstw — treść bez zmian)</h3>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Warstwa</th><th>Gdzie w lekcji</th></tr></thead>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td><strong>[PRZYPOMNIENIE]</strong></td><td>pkt 3 Kompas</td></tr>
-<tr><td><strong>[PODSTAWA E8]</strong></td><td>pkt 5 Ściąga + pkt 6 + pkt 9 Klinika</td></tr>
-<tr><td><strong>[TRENING]</strong></td><td>pkt 11–14</td></tr>
-<tr><td><strong>[MASTER]</strong></td><td>pkt 7</td></tr>
-<tr><td><strong>[ZAAWANSOWANY]</strong></td><td>pkt 8 + pkt 19</td></tr>
-<tr><td><strong>[KONKURS]</strong></td><td>pkt 11D (gdy jest)</td></tr>
-<tr><td><strong>[POWTÓRKA]</strong></td><td>pkt 13 Fiszki</td></tr>
+<tr><td><strong>zasady A, T, C, G</strong></td><td>cztery „litery” DNA</td><td>AGTC</td></tr>
+<tr><td><strong>komplementarność</strong></td><td>dopasowanie w pary</td><td>A–T, C–G</td></tr>
+<tr><td><strong>matryca</strong></td><td>nić, według której powstaje nowa</td><td>stara nić</td></tr>
+<tr><td><strong>faza S</strong></td><td>czas kopiowania DNA w życiu komórki</td><td>przed mitozą</td></tr>
+<tr><td><strong>chromatyda</strong></td><td>jedna z dwóch kopii w chromosomie</td><td>ramię litery X</td></tr>
+<tr><td><strong>enzym</strong></td><td>białko, które przyspiesza reakcję</td><td>polimeraza DNA</td></tr>
 </tbody></table></div>
-<hr class="lk-hr"/>
 </section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
-<p>Jak komórka kopiuje DNA tak, by obie komórki potomne dostały pełną, poprawną informację?</p>
-<hr class="lk-hr"/>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>1) Z czego zbudowany jest nukleotyd? 2) Jak łączą się zasady w DNA? 3) Ile chromosomów ma komórka skóry człowieka?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>1) Z cukru (deoksyrybozy), reszty fosforanowej i zasady. 2) A z T, C z G. 3) 46.</p>
+</details>
 </section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">2</span> Cele lekcji</div>
-<p>Po lekcji uczeń:</p>
-<ul>
-<li>wyjaśnia, czym jest replikacja DNA,</li>
-<li>stosuje komplementarność (A–T, C–G),</li>
-<li>opisuje replikację jako <strong>semikonserwatywną</strong>,</li>
-<li>wskazuje, że zachodzi <strong>przed</strong> podziałem (faza S),</li>
-<li>łączy replikację z podwojeniem chromatyd (most do L012),</li>
-<li>(ambitny) uzasadnia, dlaczego semikonserwatywność pomaga wiernie kopiować DNA, ale nie eliminuje wszystkich błędów,</li>
-<li>(zaawansowany) zna rolę helikazy i polimerazy DNA oraz most do mutacji.</li>
-</ul>
-<h3>Zasada 80/20</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>20% = 80% efektu</th><th>Dlaczego</th></tr></thead>
-<tbody>
-<tr><td>replikacja = kopiowanie DNA</td><td>definicja</td></tr>
-<tr><td>A–T, C–G</td><td>stosowanie</td></tr>
-<tr><td><strong>semikonserwatywna</strong></td><td>kluczowa koncepcja wierności</td></tr>
-<tr><td>przed podziałem (faza S)</td><td>kontekst + chromatydy</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">3</span> Co trzeba wiedzieć wcześniej (kompas)  · <strong>[PRZYPOMNIENIE]</strong></div>
-<ul>
-<li>L011 (pary zasad, komplementarność, sekwencja),</li>
-<li>L012 (chromatydy, centromer, tabela 46/92).</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">4</span> Zacznij od problemu</div>
-<p>Obie komórki potomne muszą dostać <strong>tę samą</strong> informację.
-Jak skopiować DNA wiernie — tak, by błędy były jak najrzadsze?</p>
-<p><strong>Hipoteza ucznia:</strong> ....................................</p>
-<p><strong>Podpowiedź:</strong> DNA ma już dwie komplementarne nici. Każda z nich może posłużyć jako „szablon”.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">5</span> Ściąga — poziom podstawowy  · <strong>[PODSTAWA E8]</strong></div>
-<p><strong>Replikacja</strong> — kopiowanie DNA <strong>przed</strong> podziałem komórki (faza S).</p>
-<p><strong>Reguła:</strong> A → T, T → A, C → G, G → C.</p>
-<p><strong>Semikonserwatywna:</strong> każda nowa cząsteczka DNA = <strong>1 nić stara + 1 nić nowa</strong>.</p>
-<p><strong>Wynik:</strong> 2 cząsteczki DNA o tej samej sekwencji (przy prawidłowej replikacji) → to dwie chromatydy siostrzane jednego zreplikowanego chromosomu (L012); każda chromatyda zawiera jedną cząsteczkę DNA.</p>
-<p><strong>Kiedy:</strong> w fazie S cyklu komórkowego, przed podziałem. Przed mitozą i przed mejozą I DNA kopiuje się jeden raz; pomiędzy mejozą I i II nie zachodzi kolejna faza S i DNA nie jest ponownie replikowane.</p>
-<h3>Mnemotechniki</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>#</th><th>Mnemotechnika</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td>1</td><td><strong>A–T, C–G</strong></td><td>pary</td></tr>
-<tr><td>2</td><td><strong>Stara + nowa = semikonserwatywna</strong></td><td>replikacja</td></tr>
-<tr><td>3</td><td><strong>Matryca → kopia</strong></td><td>mechanizm</td></tr>
-<tr><td>4</td><td><strong>Faza S = synteza DNA</strong></td><td>kiedy</td></tr>
-<tr><td>5</td><td><strong>Replikacja ≠ mitoza</strong></td><td>kopiowanie ≠ podział</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">6</span> Jak to działa?  · <strong>[PODSTAWA E8]</strong></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — jak skopiować książkę bez pomyłki</div>
+<p>Twoje ciało wciąż wytwarza nowe komórki: skóry, krwi, jelita. Każda potrzebuje <strong>pełnej</strong> instrukcji, czyli całego DNA. Komórka nie może po prostu rozciąć swojego DNA na pół, bo każda córka dostałaby pół książki. Musi je najpierw skopiować.</p>
+<p>Pomaga w tym budowa DNA. Wyobraź sobie zamek błyskawiczny, w którym ząbek A pasuje tylko do T, a C tylko do G. Gdy rozepniesz zamek, zostają dwie połówki. Widząc jedną, <strong>wiesz dokładnie</strong>, jak wyglądała druga: naprzeciw A było T, naprzeciw G było C.</p>
+<p>Komórka robi właśnie to:</p>
+<ol>
+<li><strong>Rozpina</strong> podwójną helisę. Pary zasad się rozłączają.</li>
+<li>Do każdej starej nici <strong>dobiera pasujące</strong> wolne nukleotydy.</li>
+<li><strong>Łączy</strong> je w nową nić.</li>
+<li>Zostają <strong>dwie</strong> podwójne cząsteczki DNA, takie same jak pierwsza.</li>
+</ol>
+<p>W każdej z nich jedna nić jest stara, a druga nowa. Nikt nie dostaje „oryginału”, a drugi „kopii”. Obie są pół na pół.</p>
 <figure class="lk-fig bio-fig" data-bio-viz="replikacja-dna" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Replikacja DNA — widełki replikacyjne</b> <span>kliknij, znajdź, podpisz</span></figcaption></figure>
 <!-- OPIS: Schemat widełek: z lewej podwójna helisa, w miejscu rozplatania helikaza, od niej dwie nowe nici na matrycach. Nić wiodąca (pomarańczowa) rośnie ciągle w kierunku widełek, nić opóźniona powstaje z krótkich fragmentów Okazaki, każdy zaczyna się od startera RNA. Wniosek: każda nowa cząsteczka ma jedną nić starą i jedną nową (replikacja semikonserwatywna). -->
-<p><strong>Zadanie (podpisz):</strong> wskaż na schemacie helikazę, nić wiodącą, nić opóźnioną i starter RNA. <strong>Odpowiedź:</strong> helikaza rozplata helisę (2), nić wiodąca rośnie ciągle (4), nić opóźniona powstaje z fragmentów Okazaki (6, 7), starter RNA zaczyna każdy fragment (8).</p>
-<p><strong>Zadanie (wnioskuj):</strong> dlaczego nić opóźniona powstaje z krótkich fragmentów? <strong>Odpowiedź:</strong> polimeraza DNA syntetyzuje nić tylko w kierunku 5′→3′, a na nici opóźnionej ten kierunek jest przeciwny do ruchu widełek, więc kopia powstaje z krótkich odcinków.</p>
-<h3>6.1. Dlaczego to działa? (rdzeń)</h3>
-<ol>
-<li>DNA ma <strong>dwie komplementarne nici</strong>.</li>
-<li>Każda nić może być <strong>matrycą</strong>.</li>
-<li>Nowa nić powstaje według reguły A–T, C–G.</li>
-<li>Komplementarność = <strong>wierność</strong> kopii.</li>
-</ol>
-<h3>6.2. Kroki (uproszczone)</h3>
-<ol>
-<li>Rozplecenie helisy (rozdzielenie nici).</li>
-<li>Dobudowa nowych nukleotydów do każdej matrycy.</li>
-<li>Powstanie <strong>dwóch</strong> cząsteczek DNA — każda = stara + nowa nić.</li>
-</ol>
-<h3>6.3. Most do L012 (chromatydy)</h3>
-<pre class="lk-pre" data-jezyk="text"><code>Przed fazą S:  1 chromosom = 1 cząsteczka DNA = 1 chromatyda&#10;Po fazie S:    1 chromosom = 2 cząsteczki DNA = 2 chromatydy (połączone centromerem)</code></pre>
-<p>Replikacja <strong>podwaja</strong> DNA i chromatydy, ale <strong>nie</strong> liczbę chromosomów (L012).</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — po co aż dwie nici</span>
+<p>Druga nić nie niesie nowej informacji, bo wynika z pierwszej. Jest za to <strong>kopią zapasową i formą odlewniczą</strong>: pozwala wiernie powielić DNA i naprawić uszkodzone miejsce.</p>
+</div>
+</section>
+<section id="trening">
+<div class="part-heading"><span class="part-num">2</span> Trening: dobierz drugą nić</div>
 <figure class="lk-fig bio-fig" data-bio-viz="trener-nici" data-opt="{&quot;seq&quot;: &quot;AGTCCA&quot;}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Trener: ułóż drugą nić</b> <span>tryb DNA→DNA: A–T, C–G; tryb DNA→RNA: A–U, T–A, C–G, G–C</span></figcaption></figure>
 <!-- OPIS: Trener z sekwencją AGTCCA: uczeń wybiera litery drugiej nici pod każdą zasadą, a program od razu ocenia odpowiedź; przełącznik trybu DNA→DNA (A–T, C–G) albo DNA→RNA (A–U, T–A, C–G, G–C). Wniosek: przy przepisywaniu na RNA zamiast T pojawia się U. -->
-<h3>6A. Dlaczego?</h3>
-<ol>
-<li><strong>Dlaczego przed podziałem?</strong>
-Obie komórki potomne muszą dostać pełną, identyczną informację.</li>
-</ol>
-<ol start="2">
-<li><strong>Dlaczego semikonserwatywna?</strong>
-Stara nić służy jako matryca → nowa nić jest budowana „według szablonu” → wysoka wierność.</li>
-</ol>
-<ol start="3">
-<li><strong>Dlaczego komplementarność kluczowa?</strong>
-Tylko A–T i C–G dają jednoznaczną, wierną kopię. Zła para to błąd replikacji — zwykle zostaje naprawiony; <strong>mutacją</strong> staje się dopiero wtedy, gdy zmiana utrwali się w DNA.</li>
-</ol>
-<ol start="4">
-<li><strong>Dlaczego błędy się zdarzają?</strong>
-Polimeraza nie jest doskonała, ale ma mechanizm korekcji. Nieskorygowany błąd → mutacja (L020).</li>
-</ol>
-<h3>6B. Krok po kroku — uzupełnianie nici</h3>
-<ol>
-<li>Zapisz matrycę (np. A–T–G–C).</li>
-<li>Dopisz partnera: A→T, T→A, G→C, C→G.</li>
-<li>Wynik: T–A–C–G.</li>
-<li>Sprawdź: czy powstały dwie hybrydy (stara + nowa)?</li>
-</ol>
-<h3>6C. Przykład prowadzony</h3>
-<p><strong>Matryca:</strong> <code>5'– A T G C C A –3'</code>
-<strong>Nowa nić:</strong> <code>3'– T A C G G T –5'</code></p>
-<p><strong>Wynik:</strong> 2 cząsteczki DNA, każda = 1 nić stara + 1 nić nowa.
-Obie mają <strong>identyczną</strong> sekwencję informacyjną.</p>
-<h3>6D. Powiązanie</h3>
-<pre class="lk-pre" data-jezyk="text"><code>L011 (DNA + komplementarność) → L012 (chromosom + chromatydy)&#10;                               → L013 (replikacja = faza S)&#10;                               → L014 (mitoza) / L015 (mejoza)&#10;                               → L020 (błędy = mutacje)</code></pre>
-<hr class="lk-hr"/>
+<h3>Przykład 1 — krok po kroku</h3>
+<p>Matryca: <strong>A G T C C A</strong>. Pod każdą literą piszę jej parę: A→T, G→C, T→A, C→G, C→G, A→T. Nowa nić: <strong>T C A G G T</strong>.</p>
+<h3>Przykład 2 — ile czego jest</h3>
+<p>W pewnym DNA 30% zasad to A. Ile jest pozostałych? T tyle samo co A, czyli 30%. Na C i G zostaje 40%, po równo: <strong>C 20%, G 20%</strong>.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: „podaj wynik replikacji”</span>
+<p>Wynikiem nie jest jedna nowa nić, tylko <strong>dwie dwuniciowe cząsteczki</strong>. Jeśli proszą o nić komplementarną, podaj jedną nić. Czytaj polecenie.</p>
+</div>
 </section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">7</span> Poziom ambitny  · <strong>[MASTER]</strong></div>
-<ul>
-<li>Replikacja zapewnia <strong>tę samą</strong> informację obu komórkom potomnym.</li>
-<li><strong>Semikonserwatywność</strong> = każda cząsteczka zawiera „oryginał” jako matrycę → wysoka wierność.</li>
-<li>Błędy nieskorygowane → <strong>mutacje</strong> (most do L020).</li>
-<li>Faza S = faza syntezy DNA w cyklu komórkowym.</li>
-<li>Replikacja ≠ mitoza (kopiowanie ≠ podział komórki).</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">8</span> Poziom zaawansowany  · <strong>[ZAAWANSOWANY]</strong></div>
-<ul>
-<li><strong>Helikaza</strong> — rozplata podwójną helisę.</li>
-<li><strong>Polimeraza DNA</strong> — dobudowuje nukleotydy do nici matrycowej w kierunku 5'→3'; nie zaczyna sama — potrzebuje krótkiego <strong>startera</strong> (RNA). W ujęciu szkolnym przypisujemy jej też korektę błędów (proofreading), ale naprawa DNA obejmuje także inne mechanizmy.</li>
-<li>Nici <strong>antyrównoległe</strong>: jedna biegnie 5'→3', druga 3'→5'. Przykład: matryca 5'–A T G C C A–3' → nowa nić 3'–T A C G G T–5'.</li>
-<li>Na <strong>nici wiodącej</strong> synteza jest ciągła, na <strong>opóźnionej</strong> — odcinkami (<strong>fragmenty Okazaki</strong>), które łączy <strong>ligaza DNA</strong>.</li>
-<li>Widełki replikacyjne; replikacja zachodzi przed podziałem zarówno u eukariontów, jak i u prokariontów (u bakterii — w jednym kolistym chromosomie).</li>
-<li>Typy mutacji: <strong>substytucja</strong> (zamiana zasady), <strong>insercja</strong> (wstawienie), <strong>delecja</strong> (utrata). Mutacja nie musi zmienić fenotypu.</li>
-<li>Nawet z korekcją błędy się zdarzają → źródło zmienności i chorób.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">9</span> Klinika błędów  · <strong>[PODSTAWA E8] / [TRENING]</strong></div>
+<section id="kiedy">
+<div class="part-heading"><span class="part-num">3</span> Kiedy to się dzieje i co widać w chromosomie</div>
+<p>Komórka żyje, rośnie, w <strong>fazie S</strong> kopiuje DNA, a dopiero potem się dzieli. Przed mejozą też kopiuje je tylko <strong>raz</strong>, choć podziały są dwa.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawa</th><th>Dlaczego?</th></tr></thead>
+<thead><tr><th>Człowiek, komórka ciała</th><th>Chromosomy</th><th>Cząsteczki DNA</th></tr></thead>
 <tbody>
-<tr><td>Replikacja = podział</td><td>replikacja ≠ mitoza</td><td>różne procesy</td></tr>
-<tr><td>Jedna nowa cząsteczka</td><td>dwie cząsteczki</td><td>semikonserwatywność</td></tr>
-<tr><td>A z C</td><td>A–T, C–G</td><td>komplementarność</td></tr>
-<tr><td>Replikacja tylko w mejozie</td><td>przed mitozą oraz przed mejozą I</td><td>faza S; bez ponownej replikacji między mejozą I i II</td></tr>
-<tr><td>Po replikacji 92 chromosomy</td><td>46 chromosomów, 92 chromatydy</td><td>most do L012</td></tr>
+<tr><td>przed replikacją</td><td>46</td><td>46</td></tr>
+<tr><td>po replikacji</td><td><strong>46</strong></td><td><strong>92</strong></td></tr>
+<tr><td>każda komórka po mitozie</td><td>46</td><td>46</td></tr>
 </tbody></table></div>
-<h3>Klinika 2.0</h3>
-<p><strong>Błąd 1:</strong> „Po replikacji komórka ma jedną starą i jedną całkowicie nową cząsteczkę.”
-- <strong>Znajdź:</strong> Mylenie z modelem konserwatywnym.
-- <strong>Popraw:</strong> Dwie cząsteczki, każda = stara + nowa nić.
-- <strong>Reguła:</strong> Semikonserwatywność.
-- <strong>Dlaczego:</strong> Stara nić pozostaje w każdej nowej cząsteczce.
-- <strong>Podobne:</strong> Matryca ATGC → TACG.
-- <strong>Pułapka:</strong> Nie ma „starej” i „nowej” cząsteczki — obie są hybrydami.</p>
-<p><strong>Błąd 2:</strong> „Replikacja to to samo co mitoza.”
-- <strong>Znajdź:</strong> Mylenie procesów.
-- <strong>Popraw:</strong> Replikacja = kopiowanie DNA; mitoza = podział komórki.
-- <strong>Reguła:</strong> Replikacja poprzedza mitozę i mejozę I (faza S); między mejozą I i II nie powtarza się.
-- <strong>Dlaczego:</strong> Bez skopiowanego DNA komórki potomne nie dostałyby pełnej informacji.
-- <strong>Podobne:</strong> Faza S vs faza M.
-- <strong>Pułapka:</strong> „Komórka się dzieli, więc DNA się kopiuje w trakcie podziału” — nie, wcześniej.</p>
-<hr class="lk-hr"/>
+<p>Skopiowane cząsteczki trzymają się razem w jednym miejscu, w <strong>centromerze</strong>. Dlatego nadal liczymy je jako jeden chromosom, tylko z dwiema <strong>chromatydami</strong>.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — liczę centromery</span>
+<p>Chcesz wiedzieć, ile jest chromosomów? Policz centromery. Chcesz wiedzieć, ile cząsteczek DNA? Policz chromatydy.</p>
+</div>
 </section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">10</span> Obserwacja / model</div>
-<pre class="lk-pre" data-jezyk="text"><code>Problem: Jak z jednej cząsteczki DNA powstać mogą dwie identyczne?&#10;Hipoteza: Dzięki komplementarności każda nić jest matrycą.&#10;Materiał: sekwencja liter A/T/C/G + reguła par.&#10;Obserwacja: do każdej matrycy dobudowuje się jednoznaczna nić.&#10;Wniosek: powstają dwie cząsteczki, każda = stara + nowa.&#10;Ograniczenia: brak enzymów, kierunku 5&#x27;→3&#x27;.&#10;BHP: brak.</code></pre>
-<hr class="lk-hr"/>
+<section id="bledy">
+<div class="part-heading"><span class="part-num">4</span> Błędy i naprawa</div>
+<p>Człowiek ma w jednym zestawie około 3 miliardów par zasad. Enzym kopiujący czasem wstawi złą literę, ale zaraz cofa się i poprawia. Potem działają jeszcze inne systemy naprawy. Ostatecznie zostaje mniej niż jeden błąd na miliard liter.</p>
+<p>Błąd, który nie został naprawiony i <strong>utrwalił się</strong> w DNA, to <strong>mutacja</strong> (L020). Nie musi szkodzić. Może trafić w miejsce bez znaczenia, a czasem okazuje się korzystny.</p>
 </section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">11</span> Ćwiczenia  · <strong>[TRENING]</strong> (11D → [KONKURS])</div>
-<h3>11A. Mini-check</h3>
-<ol>
-<li>Co to replikacja?</li>
-<li>Kiedy zachodzi?</li>
-<li>Podaj regułę komplementarności.</li>
-<li>Co oznacza „semikonserwatywna”?</li>
-<li>Ile cząsteczek DNA powstaje z jednej?</li>
-</ol>
-<h3>11B. Ćwiczenie prowadzone</h3>
-<p>Matryca <code>A–G–T–C</code> → nowa nić <code>T–C–A–G</code> (komplementarna; przy zapisie z końcami: 5'–AGTC–3' → 3'–TCAG–5' — nici są antyrównoległe).
-Wynik: 2 cząsteczki, każda = stara (matrycowa) nić + nowo zsyntetyzowana nić.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Pojęcie</th><th>Co to</th></tr></thead>
-<tbody>
-<tr><td>nić matrycowa</td><td>stara nić, według której budowana jest nowa</td></tr>
-<tr><td>nić nowo zsyntetyzowana</td><td>nić dobudowana przez polimerazę, komplementarna do matrycy</td></tr>
-<tr><td>cząsteczka DNA</td><td>dwie nici razem (po replikacji: stara + nowa)</td></tr>
-<tr><td>chromatyda</td><td>jedna cząsteczka DNA z białkami — połowa zreplikowanego chromosomu</td></tr>
-</tbody></table></div>
-<p><strong>Zadanie:</strong> uzupełnij nić z zapisem kierunków: matryca 5′–G A T T C A–3′. <strong>Odpowiedź:</strong> 3′–C T A A G T–5′.</p>
-<h3>11C. Ćwiczenia samodzielne</h3>
-<p><strong>A. Podstawa</strong>
-1. Co to replikacja?
-2. Kiedy?
-3. Reguła A–T, C–G.
-4. Co to semikonserwatywna?</p>
-<p><strong>B. Trening</strong>
-5. Uzupełnij: matryca <code>A–G–T–C</code> → ?
-6. Ile cząsteczek powstaje?
-7. Popraw: „Replikacja = mitoza”.</p>
-<p><strong>C. Ambitne</strong>
-8. Dlaczego semikonserwatywność pomaga zachować informację, ale nie gwarantuje bezbłędności?
-9. Co się stanie, jeśli wstawiona zostanie zła zasada?
-10. Jak replikacja łączy się z liczbą chromatyd (L012)?</p>
-<p><strong>D. Zaawansowane</strong>
-11. Rola helikazy i polimerazy DNA.
-12. Matryca ATGC → wynik po replikacji.
-13. Dlaczego błąd replikacji nie zawsze zmienia fenotyp?</p>
-<h3>11D. PROBLEM / THINK</h3>
-<ol>
-<li>Matryca <code>A–T–G–C</code>. Po replikacji powstają dwie cząsteczki. Czy obie mają identyczną sekwencję?</li>
-<li><strong>ZAKWESTIONUJ:</strong> Czy replikacja mogłaby być w pełni konserwatywna (cała stara cząsteczka + cała nowa)? Jakie byłyby konsekwencje dla wierności?</li>
-<li>Dlaczego błędy replikacji są jednym ze źródeł mutacji?</li>
-</ol>
-<h3>Drabinka trudności</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Zadanie</th></tr></thead>
-<tbody>
-<tr><td>ODTWÓRZ</td><td>Podaj regułę A–T, C–G.</td></tr>
-<tr><td>ZASTOSUJ</td><td>Uzupełnij nową nić.</td></tr>
-<tr><td>WYJAŚNIJ</td><td>Dlaczego semikonserwatywna?</td></tr>
-<tr><td>ODKRYJ</td><td>Kiedy zachodzi replikacja?</td></tr>
-<tr><td>POŁĄCZ</td><td>Połącz replikację z chromatydami (L012).</td></tr>
-<tr><td>ZAKWESTIONUJ</td><td>Czy model konserwatywny byłby równie wierny?</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">12</span> Odpowiedzi</div>
-<ol>
-<li>Kopiowanie DNA przed podziałem.</li>
-<li>W fazie S przed mitozą i przed mejozą I; między mejozą I i II replikacja nie zachodzi.</li>
-<li>A–T, C–G.</li>
-<li>Każda nowa cząsteczka = 1 nić stara + 1 nić nowa.</li>
-<li>T–C–A–G.</li>
-<li>Dwie.</li>
-<li>Replikacja = kopiowanie DNA; mitoza = podział komórki.</li>
-<li>Stara nić = matryca → nowa nić budowana według szablonu.</li>
-<li>Może powstać mutacja (jeśli błąd nie zostanie skorygowany).</li>
-<li>Faza S → 2 chromatydy siostrzane (L012).</li>
-<li>Helikaza rozplata helisę; polimeraza dobudowuje nukleotydy (potrzebuje startera) i w ujęciu szkolnym koryguje błędy.</li>
-<li>Z ATGC → TACG (i odwrotnie); 2 hybrydy.</li>
-<li>Błąd może zostać naprawiony; mutacja może nie zmienić białka (kod zdegenerowany), wystąpić w odcinku niekodującym albo zostać zamaskowana przez prawidłowy allel.</li>
-</ol>
-<p><strong>Sposób oceniania:</strong> Podstawa 1; Trening 1+1; Ambitne 2; Zaawansowane 3.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">13</span> Fiszki  · <strong>[POWTÓRKA]</strong></div>
-<div class="table-wrap"><table>
-<thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
-<tbody>
-<tr><td>Replikacja</td><td>Kopiowanie DNA przed podziałem</td></tr>
-<tr><td>Semikonserwatywna</td><td>Każda cząsteczka = stara + nowa nić</td></tr>
-<tr><td>Reguła</td><td>A–T, C–G</td></tr>
-<tr><td>Kiedy</td><td>Faza S (przed mitozą i mejozą)</td></tr>
-<tr><td>Wynik</td><td>2 cząsteczki → 2 chromatydy</td></tr>
-<tr><td>Helikaza</td><td>Rozplata helisę</td></tr>
-<tr><td>Polimeraza DNA</td><td>Dobudowuje + koryguje</td></tr>
-<tr><td>Replikacja ≠ mitoza</td><td>Kopiowanie ≠ podział</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">14</span> Test końcowy  · <strong>[TRENING]</strong></div>
-<ol>
-<li>(P) Co to replikacja?</li>
-<li>(P) Pary zasad?</li>
-<li>(P) Co oznacza semikonserwatywna?</li>
-<li>(T) Uzupełnij: <code>G–A–T–C</code>.</li>
-<li>(T) Popraw: „Replikacja = mitoza”.</li>
-<li>(A) Dlaczego semikonserwatywność pomaga zachować informację, ale nie gwarantuje bezbłędności?</li>
-<li>(A) Jak replikacja łączy się z chromatydami?</li>
-<li>(Z) Matryca ATGC — wynik po replikacji. Czy model konserwatywny byłby równie dobry?</li>
-<li>(Z) Meselson i Stahl: ile DNA ciężkiego, pośredniego i lekkiego będzie po <strong>dwóch</strong> rundach replikacji w ¹⁴N?</li>
-</ol>
-<p><strong>Klucz:</strong> 1. Kopiowanie DNA przed podziałem komórki. 2. A–T, C–G. 3. Każda potomna cząsteczka = 1 nić stara + 1 nowa. 4. C–T–A–G. 5. Replikacja kopiuje DNA, mitoza dzieli jądro komórki. 6. Stara nić jest matrycą, a pary zasad są jednoznaczne — ale mogą zdarzyć się błędy, nie zawsze naprawione. 7. Dwie cząsteczki DNA po replikacji tworzą dwie chromatydy siostrzane. 8. Dwie cząsteczki, każda z nicią ATGC lub TACG i nicią komplementarną; model konserwatywny też dawałby kopię, ale doświadczenie Meselsona–Stahla go wykluczyło. 9. Ciężkiego — 0; pośredniego — połowa; lekkiego — połowa.</p>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">15</span> Checklista</div>
+<section id="doswiadczenie">
+<div class="part-heading"><span class="part-num">5</span> Doświadczenie, które to udowodniło</div>
+<p>W 1958 roku Matthew Meselson i Franklin Stahl sprawdzili, czy nowa cząsteczka naprawdę jest „pół na pół”.</p>
 <ul>
-<li>[ ] Wiem, czym jest replikacja i kiedy zachodzi.</li>
-<li>[ ] Stosuję A–T, C–G.</li>
-<li>[ ] Rozumiem semikonserwatywność.</li>
-<li>[ ] Łączę replikację z chromatydami (L012).</li>
-<li>[ ] Odróżniam replikację od mitozy.</li>
-<li>[ ] Potrafię uzasadnić wierność kopii.</li>
-<li>[ ] Znam most do mutacji (ambitny).</li>
+<li><strong>Problem:</strong> co dzieje się ze starymi nićmi podczas replikacji?</li>
+<li><strong>Pomysł:</strong> hodowali bakterie na „ciężkim” azocie, więc ich DNA było ciężkie. Potem przenieśli je na „lekki” azot. Każda nowa nić musiała być lekka.</li>
+<li><strong>Wynik po 1 replikacji:</strong> całe DNA miało gęstość <strong>pośrednią</strong>.</li>
+<li><strong>Wynik po 2 replikacjach:</strong> połowa pośrednia, połowa <strong>lekka</strong>.</li>
+<li><strong>Wniosek:</strong> każda cząsteczka dostaje jedną starą nić i jedną nową.</li>
 </ul>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dlaczego to wyklucza inne pomysły</span>
+<p>Gdyby stara cząsteczka zostawała w całości, po pierwszej replikacji byłyby dwie grupy: ciężka i lekka. Takiego wyniku nie było.</p>
+</div>
+<details class="adv"><summary>Enzymy przy pracy <span class="adv-tag">ponad program</span></summary><div class="adv-body">
+<p><strong>Helikaza</strong> rozplata helisę. <strong>Polimeraza DNA</strong> dobudowuje nukleotydy, ale tylko w jednym kierunku (5′ → 3′) i potrzebuje krótkiego startera. Dwie nici biegną przeciwnie, więc jedna nowa nić (<strong>wiodąca</strong>) powstaje ciągle, a druga (<strong>opóźniona</strong>) kawałkami, zwanymi fragmentami Okazaki. Skleja je <strong>ligaza</strong>.</p>
+</div></details>
 </section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">16</span> Mapa pojęć</div>
-<pre class="lk-pre" data-jezyk="text"><code>REPLIKACJA&#10;├── matryca (stara nić)&#10;├── A–T, C–G&#10;├── nowa nić&#10;├── wynik: 2 × (stara + nowa)&#10;├── faza S&#10;└── most → chromatydy (L012) / mutacje (L020)</code></pre>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">6</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Replikacja to podział komórki</td><td class="col-ok" data-label="Poprawa">to kopiowanie DNA</td><td data-label="Dlaczego">Podział następuje później.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Powstaje jedna stara i jedna nowa cząsteczka</td><td class="col-ok" data-label="Poprawa">dwie mieszane</td><td data-label="Dlaczego">Każda ma nić starą i nową.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Po replikacji są 92 chromosomy</td><td class="col-ok" data-label="Poprawa">46 chromosomów, 92 chromatydy</td><td data-label="Dlaczego">Liczę centromery.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">A łączy się z C</td><td class="col-ok" data-label="Poprawa">A–T, C–G</td><td data-label="Dlaczego">Tylko te pary do siebie pasują.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Przed drugim podziałem mejozy DNA znów się kopiuje</td><td class="col-ok" data-label="Poprawa">nie</td><td data-label="Dlaczego">Kopiowanie jest jedno, podziały dwa.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Kopia jest zawsze idealna</td><td class="col-ok" data-label="Poprawa">prawie zawsze</td><td data-label="Dlaczego">Rzadkie błędy to źródło mutacji.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth-head">Mity</div><div class="myth"><p class="myth-x"><span>Mit</span>Każdy błąd kopiowania to choroba.</p><p class="myth-ok"><span>Poprawnie</span>Większość błędów komórka naprawia, a wiele pozostałych nic nie zmienia.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>DNA kopiuje się tylko u dzieci, gdy rosną.</p><p class="myth-ok"><span>Poprawnie</span>Kopiuje się całe życie, bo stale odnawiają się skóra, krew i jelito.</p></div></div>
 </section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">17</span> Co dalej?</div>
-<p>L014 — mitoza (podział z zachowaniem liczby zestawów).</p>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">7</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Replikacja</span><ul><li><span>po co: każda komórka potrzebuje całego DNA</span></li><li><span>kiedy: faza S, przed podziałem</span></li><li><span>jak</span><ul><li><span>rozdzielenie nici</span></li><li><span>dobór par A–T, C–G</span></li><li><span>dwie cząsteczki: stara nić i nowa nić</span></li></ul></li><li><span>skutek: chromosom z dwiema chromatydami</span></li><li><span>pomyłka</span><ul><li><span>naprawiona: nic się nie dzieje</span></li><li><span>utrwalona: mutacja</span></li></ul></li></ul></li></ul></div>
 </section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">18</span> Słownik</div>
-<p>Replikacja · Matryca · Semikonserwatywna · Faza S · Helikaza · Polimeraza DNA · Korekcja.</p>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">19</span> Dodatek zaawansowany  · <strong>[ZAAWANSOWANY]</strong></div>
-<p>Helikaza, polimeraza, proofreading · kierunek 5'→3' · widełki replikacyjne · most do mutacji.</p>
-</section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">20</span> Jak się uczyć?</div>
-<ol>
-<li>Ściąga + semikonserwatywność.</li>
-<li>Przykład prowadzony + uzupełnianie nici.</li>
-<li>Most do L012 (chromatydy) — 3 min.</li>
-<li>Mini-check + ćwiczenia A–B.</li>
-<li>Fiszki.</li>
-<li>Test.</li>
-<li>Przy błędach — Klinika 2.0.</li>
-</ol>
-</section>
-<section id="s23">
-<div class="part-heading"><span class="part-num">21</span> Połączenia międzyprzedmiotowe</div>
-<ul>
-<li><strong>Chemia:</strong> wiązania wodorowe, komplementarność.</li>
-<li><strong>Matematyka:</strong> symetria, kopiowanie 1→2.</li>
-<li><strong>Informatyka:</strong> kopiowanie danych, sumy kontrolne (korekcja).</li>
-</ul>
-</section>
-<section id="s24">
-<div class="part-heading"><span class="part-num">22</span> Zadania z życia codziennego</div>
-<ol>
-<li>Dlaczego komórki nowotworowe dzielą się szybciej (i co ma z tym wspólnego replikacja)?</li>
-<li>Dlaczego błędy replikacji mogą prowadzić do chorób genetycznych lub nowotworów?</li>
-<li>Dlaczego DNA jest stosunkowo stabilne mimo ciągłego kopiowania?</li>
-<li>Jak komórka „wie”, że ma skopiować DNA przed podziałem?</li>
-</ol>
-</section>
-<section id="s25">
-<div class="part-heading"><span class="part-num">23</span> UZUPEŁNIENIE AUDYTOWE v4.2 — jak nie pomylić mechanizmu z wynikiem</div>
-<h3>23.1. Semikonserwatywność nie oznacza „bezbłędności”</h3>
-<p><strong>Semikonserwatywna replikacja</strong> mówi, <strong>jak zbudowane są dwie potomne cząsteczki DNA</strong>:
-- każda zawiera jedną nić wyjściową i jedną nowo zsyntetyzowaną,
-- komplementarność pomaga wiernie odtworzyć sekwencję,
-- ale replikacja <strong>nie gwarantuje absolutnego braku błędów</strong>.</p>
-<p>Dlatego zdanie:
-> „Semikonserwatywność gwarantuje, że DNA zawsze będzie identyczne"</p>
-<p>należy poprawić na:
-> „Semikonserwatywność i komplementarność umożliwiają bardzo wierne kopiowanie DNA, ale błędy mogą się zdarzać."</p>
-<h3>23.2. Przykład prowadzony — od nici do dwóch cząsteczek</h3>
-<p><strong>Dane:</strong> jedna cząsteczka:
-<code>5'–A T G C–3'</code>
-<code>3'–T A C G–5'</code></p>
-<p>Po rozdzieleniu nici każda z nich staje się matrycą.</p>
-<p><strong>Krok 1:</strong> do pierwszej matrycy dobudowuje się nić komplementarna.
-<strong>Krok 2:</strong> do drugiej matrycy dobudowuje się druga nić komplementarna.
-<strong>Krok 3:</strong> otrzymujemy dwie cząsteczki DNA.
-<strong>Krok 4:</strong> każda z nich zawiera jedną nić starą i jedną nową.</p>
-<h3>23.3. Najważniejsze rozróżnienie</h3>
-<ul>
-<li><strong>Replikacja</strong> = kopiowanie DNA.</li>
-<li><strong>Mitoza</strong> = rozdzielenie skopiowanego materiału między komórki potomne.</li>
-<li><strong>Faza S</strong> = etap cyklu komórkowego, w którym zachodzi replikacja DNA.</li>
-</ul>
-<h3>23.4. Mini-zadania kontrolne</h3>
-<ol>
-<li>Czy po replikacji liczba chromosomów musi się podwoić? <strong>Nie.</strong></li>
-<li>Co podwaja się w typowym szkolnym modelu przed mitozą? <strong>Liczba cząsteczek DNA i chromatyd.</strong></li>
-<li>Czy każdy błąd replikacji od razu zmienia cechę organizmu? <strong>Nie.</strong></li>
-<li>Dlaczego? <strong>Błąd może zostać naprawiony albo nie zmienić produktu genu/fenotypu.</strong></li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s26">
-<div class="part-heading">L013+ HTML v6.0 — Meselson–Stahl, widełki, klinika (KEEP; widgety w HTML)</div>
-<p><strong>HTML:</strong> <code>BIOLOGIA_L013_REPLIKACJA.html</code> (v6.0) — trener komplementarności, animacja widełek, quiz semikonserwatywności.</p>
-<h3>Doświadczenie Meselsona i Stahla (1958) — [ZAAWANSOWANY / konkurs]</h3>
-<p>Matthew Meselson i Franklin Stahl hodowali bakterie na izotopach azotu: <sup>15</sup>N („ciężki”) i <sup>14</sup>N („lekki”). DNA wirowało w ultrawirówce według gęstości.</p>
-<p>Bakterie hodowane długo na ¹⁵N przeniesiono na ¹⁴N. Po <strong>jednej</strong> rundzie replikacji <strong>całe DNA w populacji miało gęstość pośrednią</strong> — każda cząsteczka: jedna nić ciężka + jedna lekka. To wyklucza model <strong>konserwatywny</strong> (byłby pasek ciężki i pasek lekki).
-Po <strong>dwóch</strong> rundach: połowa DNA pośrednia, połowa lekka (ciężkiego brak). To wyklucza model <strong>rozproszony</strong> (wtedy całe DNA byłoby jednym pasmem, coraz lżejszym).</p>
-<p>Zostaje model <strong>semikonserwatywny</strong>: każda cząsteczka = 1 nić stara + 1 nić nowa.
-Na E8 nie trzeba procedury; warto wiedzieć, że semikonserwatywność jest <strong>faktem doświadczalnym</strong>.</p>
-<h3>Widełki — szkic etapów (HTML ma animację)</h3>
-<ol start="0">
-<li>Dwie nici razem.</li>
-<li>Helikaza rozrywa wiązania H → widełki.</li>
-<li>Polimeraza DNA dobudowuje nukleotydy (A–T, C–G) do każdej starej nici.</li>
-<li>Widełki jadą wzdłuż cząsteczki.</li>
-<li>Dwie cząsteczki, każda semikonserwatywna → w chromosomie: dwie <strong>chromatydy siostrzane</strong> (most L012).</li>
-</ol>
-<h3>Fragmenty Okazaki — [ZAAWANSOWANY]</h3>
-<p>Jedna nić syntetyzowana w sposób ciągły (wiodąca), druga <strong>porcjami</strong> (opóźniona), bo polimeraza pracuje tylko 5′→3′, a nici są antyrównoległe. Na E8 wystarczy wiedzieć, że synteza nie jest „lustrzana i jednoczesna w tym samym kierunku chemicznym”.</p>
-<h3>Klinika (z HTML, skrót)</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Mit</th><th>Poprawka</th></tr></thead>
-<tbody>
-<tr><td>„Replikacja = mitoza”</td><td>Replikacja = kopiowanie DNA (faza S); mitoza = podział jądra/komórki (faza M).</td></tr>
-<tr><td>„Replikacja w trakcie podziału”</td><td><strong>Przed</strong> podziałem.</td></tr>
-<tr><td>„Powstaje jedna nowa cząsteczka”</td><td>Powstają <strong>dwie</strong>; każda = stara + nowa.</td></tr>
-<tr><td>„Po replikacji 92 chromosomy”</td><td>46 chromosomów (centromery), 92 chromatydy / 92 cząsteczki DNA (L012).</td></tr>
-<tr><td>„A łączy się z C”</td><td>A–T, C–G (L011).</td></tr>
-</tbody></table></div>
-<h3>Status L013 (2026-09-20)</h3>
-<p>Wykład v3.8 + audyt v4.2 <strong>zostaje</strong>. Doklejono Meselsona–Stahla, widełki, Okazaki (extra) i klinikę z HTML v6.0. Nic nie wycięte.</p>
-<!-- ==================== END L013 ==================== -->
-<!-- ==================== BEGIN L014 ==================== -->
-<details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W1 — wynik (2026-10-09, GPT-6)</h3>
-<ul>
-<li>Przeprowadzono kontrolę redakcyjną i kontrolę oznaczeń wizualizacji; dopisano <code>@opis</code> bezpośrednio pod blokami <code>[BIO: DIAGRAM]</code> tam, gdzie go brakowało.</li>
-<li>Zachowano dotychczasową treść i kody lekcji; nie usuwano wcześniejszych wersji ani banków zadań.</li>
-<li>Zwrócono uwagę na rozróżnienie modelu od rzeczywistości oraz na to, że schematy przepływu pokazują uproszczone relacje.</li>
-<li><strong>Ograniczenie:</strong> nie jest to pełna niezależna walidacja wszystkich danych i kluczy zadań; przed publikacją wymagane jest sprawdzenie merytoryczne przez nauczyciela biologii.</li>
-</ul>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">8</span> Zadania w stylu sprawdzianu</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–1)</span>
+<p>Dopisz nić komplementarną do odcinka: T A C G G A.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p><strong>A T G C C T</strong></p>
 </details>
-<details class="lk-log"><summary>AUDYT GENETYKI — doprecyzowanie pojęć i typowych pułapek (2026-10-09)</summary>
-<h3>AUDYT GENETYKI — doprecyzowanie pojęć i typowych pułapek (2026-10-09)</h3>
-<h3>Co naprawdę oznacza semikonserwatywność?</h3>
-<p>Semikonserwatywność opisuje <strong>sposób rozmieszczenia nici</strong> po replikacji: każda potomna cząsteczka DNA zawiera jedną nić pochodzącą z cząsteczki wyjściowej i jedną nić nowo zsyntetyzowaną. Nie oznacza to, że każda kopia jest automatycznie idealna. Wierność zależy także od komplementarnego dobierania nukleotydów, korekty części pomyłek przez polimerazę DNA oraz systemów naprawy DNA. Błąd, który nie zostanie naprawiony, może utrwalić się jako mutacja.</p>
-<h3>Rozwiązywanie zadań z sekwencją — algorytm</h3>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–2), prawda czy fałsz</span>
 <ol>
-<li>Ustal, czy podano nić DNA, czy RNA. W DNA używamy A, T, C, G; w RNA zamiast T występuje U.</li>
-<li>Dobierz pary: A–T i C–G.</li>
-<li>Jeśli zadanie podaje kierunki 5′ i 3′, pamiętaj, że nici są antyrównoległe. Sam zapis liter bez kierunków wystarcza tylko w prostych zadaniach szkolnych.</li>
-<li>Odróżnij <strong>nić komplementarną</strong> od całego wyniku replikacji. Wynikiem są dwie dwuniciowe cząsteczki DNA, a nie tylko jedna dopisana sekwencja.</li>
-<li>Przy odpowiedzi wyjaśnij, skąd bierze się nowa nić: jest syntetyzowana na podstawie starej nici matrycowej.</li>
+<li>Replikacja zachodzi przed podziałem komórki.</li>
+<li>Po replikacji komórka skóry człowieka ma 92 chromosomy.</li>
 </ol>
-<h3>Przykład z pełnym rozumowaniem</h3>
-<p>Dana nić: 5′–A G T C–3′. Nić komplementarna, zapisana antyrównolegle, to 3′–T C A G–5′. W szkolnym zapisie bez kierunków można podać sekwencję komplementarną <code>TCAG</code>, ale zapis z końcami pokazuje poprawną orientację. Po replikacji powstają dwie dwuniciowe cząsteczki; każda zawiera jedną nić starą i jedną nową.</p>
-<h3>Zadania kontrolne z kluczem</h3>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
 <ol>
-<li><strong>Czy semikonserwatywność wyklucza mutacje?</strong> Nie. Opisuje sposób kopiowania nici; pomyłki mogą się zdarzyć i nie zawsze zostaną naprawione.</li>
-<li><strong>Czy DNA kopiuje się ponownie między mejozą I a II?</strong> Nie. DNA replikuje się przed mejozą I, a następnie zachodzą dwa podziały mejotyczne.</li>
-<li><strong>Dlaczego po replikacji liczba chromosomów zwykle się nie podwaja?</strong> Liczbę chromosomów liczy się według liczby centromerów. Każdy chromosom składa się wtedy z dwóch chromatyd siostrzanych.</li>
-<li><strong>Czym różni się replikacja od transkrypcji?</strong> Replikacja kopiuje DNA do DNA; transkrypcja przepisuje informację z DNA na RNA.</li>
+<li><strong>Prawda.</strong></li>
+<li><strong>Fałsz.</strong> Ma 46 chromosomów, każdy z dwiema chromatydami.</li>
 </ol>
-<h3>Audyt końcowy L013</h3>
-<ul>
-<li>Poprawiono nadmiernie kategoryczne sformułowanie, jakoby sama semikonserwatywność gwarantowała idealną kopię.</li>
-<li>Doprecyzowano moment replikacji przed mejozą: nie zachodzi ona ponownie między mejozą I i II.</li>
-<li>Dodano algorytm pracy z sekwencją i przykład z kierunkami 5′/3′.</li>
-<li>Zachowano wcześniejszą treść; dopisek nie zastępuje niezależnej recenzji biologicznej ani testu renderowania HTML.</li>
-</ul>
 </details>
-<details class="lk-log"><summary>AUDYT W1 — Perplexity (2026-10-10, odpowiedź urwana w §10)</summary>
-<h3>AUDYT W1 — Perplexity (2026-10-10, odpowiedź urwana w §10)</h3>
-<ul>
-<li>Wprowadzone: chromatydy a cząsteczki DNA, faza S przed mitozą i mejozą I, błąd replikacji a mutacja, starter, nici antyrównoległe z przykładem 5'/3', nić wiodąca i opóźniona, ligaza, typy mutacji, replikacja u prokariontów, klucz 2/11/13, klucz testu końcowego i zadanie Meselsona–Stahla po dwóch rundach; poprawiono też opis modelu rozproszonego (wykluczony dopiero po drugiej rundzie).</li>
-<li>Uzupełnienie zaległych uwag W1 (2026-10-10): tabela: nić matrycowa / nowa / cząsteczka DNA / chromatyda, zadanie z kierunkami 5′/3′. Część lekcji po §10 nie została jeszcze oceniona (odpowiedź urwana) — do ponownego W1.</li>
-</ul>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2)</span>
+<p>W cząsteczce DNA jest 22% guaniny. Oblicz zawartość pozostałych zasad.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>C = 22%. Zostaje 100% − 44% = 56%, więc A = T = <strong>28%</strong>.
+<strong>1 pkt</strong> za C, <strong>1 pkt</strong> za A i T.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–2)</span>
+<p>Wyjaśnij, dlaczego komórki potomne po mitozie mają takie same informacje genetyczne. Użyj słów: replikacja, komplementarność.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>Przed podziałem zachodzi <strong>replikacja</strong>. Dzięki <strong>komplementarności</strong> zasad przy każdej starej nici powstaje dokładnie dopasowana nowa. Powstają dwie takie same cząsteczki i każda komórka dostaje jedną z nich.
+<strong>1 pkt</strong> za rolę komplementarności, <strong>1 pkt</strong> za rozdzielenie kopii do dwóch komórek.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–2)</span>
+<p>Uczeń napisał: „DNA kopiuje się w trakcie rozchodzenia się chromosomów”. Popraw zdanie i podaj powód.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>DNA kopiuje się <strong>przed</strong> podziałem, w fazie S. Chromosomy, które się rozchodzą, muszą być już skopiowane, bo inaczej nie byłoby czego rozdzielić.
+<strong>1 pkt</strong> za poprawę, <strong>1 pkt</strong> za powód.</p>
 </details>
 </section>
-
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">9</span> Poziom konkursowy</div>
+<details class="adv"><summary>Zadanie K1 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Bakterie z „ciężkim” DNA przeniesiono na „lekki” azot. Jaka część cząsteczek DNA ma gęstość pośrednią po trzech replikacjach?</p>
+<p><strong>Rozwiązanie.</strong> Z 1 cząsteczki powstaje 8. Dwie stare nici wciąż istnieją i leżą w dwóch różnych cząsteczkach. 2/8 = <strong>1/4</strong>, reszta jest lekka.</p>
+<p><strong>Punktacja:</strong> 1 pkt za 8 cząsteczek, 1 pkt za 2 stare nici, 1 pkt za wynik. <strong>Pułapka:</strong> stare nici nie znikają, tylko „rozcieńczają się” wśród nowych.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K2 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Odcinek DNA ma 600 par zasad, w tym 200 par A–T. Ile nukleotydów z cytozyną trzeba zużyć na jedną replikację?</p>
+<p><strong>Rozwiązanie.</strong> Par C–G jest 400. W całym odcinku jest więc 400 cytozyn. Replikacja buduje drugi taki sam odcinek, więc potrzeba <strong>400</strong> nukleotydów z cytozyną.</p>
+<p><strong>Punktacja:</strong> 1 pkt za pary C–G, 1 pkt za liczbę cytozyn, 1 pkt za wniosek. <strong>Pułapka:</strong> 800 to liczba C i G razem.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K3 (2 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Komórka przed fazą S ma 8 chromosomów. Podaj liczbę chromosomów i cząsteczek DNA po fazie S.</p>
+<p><strong>Rozwiązanie.</strong> <strong>8 chromosomów i 16 cząsteczek DNA.</strong></p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> podwaja się DNA, a nie liczba chromosomów.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">10</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Każda stara nić jest matrycą."><h5>1. Co jest wzorem przy budowie nowej nici DNA?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">błona jądrowa</button><button type="button" class="quiz-opt" data-a="1">białko rybosomu</button><button type="button" class="quiz-opt" data-a="0">stara nić DNA</button><button type="button" class="quiz-opt" data-a="2">chromosom siostrzany</button></div></div><div class="quiz-q" data-ok="0" data-fb="C→G, C→G, A→T, T→A, G→C."><h5>2. Nić komplementarna do C C A T G to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">T T G C A</button><button type="button" class="quiz-opt" data-a="0">G G T A C</button><button type="button" class="quiz-opt" data-a="1">C C A T G</button><button type="button" class="quiz-opt" data-a="2">G G A T C</button></div></div><div class="quiz-q" data-ok="0" data-fb="To znaczy słowo „semikonserwatywna”."><h5>3. Każda cząsteczka DNA po replikacji zawiera</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">dwie nici stare</button><button type="button" class="quiz-opt" data-a="2">dwie nici nowe</button><button type="button" class="quiz-opt" data-a="0">jedną nić starą i jedną nową</button><button type="button" class="quiz-opt" data-a="3">wyłącznie krótkie fragmenty</button></div></div><div class="quiz-q" data-ok="0" data-fb="W fazie S."><h5>4. Kiedy zachodzi replikacja?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">przed podziałem komórki</button><button type="button" class="quiz-opt" data-a="1">podczas rozchodzenia się chromosomów</button><button type="button" class="quiz-opt" data-a="3">między pierwszym a drugim podziałem mejozy</button><button type="button" class="quiz-opt" data-a="2">po rozdzieleniu komórek</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jedna chromatyda to jedna cząsteczka DNA."><h5>5. Chromosom z dwiema chromatydami zawiera</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">jedną cząsteczkę DNA</button><button type="button" class="quiz-opt" data-a="2">cztery cząsteczki DNA</button><button type="button" class="quiz-opt" data-a="0">dwie cząsteczki DNA</button><button type="button" class="quiz-opt" data-a="3">dwa różne geny</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">11</span> Słownik</div>
+<dl><div class="def-item"><dt>Replikacja</dt><dd>kopiowanie DNA przed podziałem komórki</dd></div><div class="def-item"><dt>Komplementarność</dt><dd>dopasowanie zasad w pary A–T i C–G</dd></div><div class="def-item"><dt>Matryca</dt><dd>nić DNA, według której powstaje nowa nić</dd></div><div class="def-item"><dt>Replikacja semikonserwatywna</dt><dd>taka, po której każda cząsteczka ma nić starą i nową</dd></div><div class="def-item"><dt>Faza S</dt><dd>część życia komórki, w której kopiowane jest DNA</dd></div><div class="def-item"><dt>Chromatyda</dt><dd>jedna z dwóch połączonych kopii w skopiowanym chromosomie</dd></div><div class="def-item"><dt>Centromer</dt><dd>miejsce połączenia chromatyd</dd></div><div class="def-item"><dt>Polimeraza DNA</dt><dd>enzym budujący nową nić DNA</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">12</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Replikacja</span><span class="back">kopiowanie DNA przed podziałem</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Pary zasad</span><span class="back">A–T, C–G</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Ile cząsteczek powstaje z jednej?</span><span class="back">dwie</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Semikonserwatywna, czyli</span><span class="back">stara nić i nowa nić w każdej cząsteczce</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Kiedy?</span><span class="back">w fazie S</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">46 chromosomów po replikacji ma chromatyd</span><span class="back">92</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Jak liczyć chromosomy?</span><span class="back">po centromerach</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Zawartość A wynosi 30%, ile C?</span><span class="back">20%</span><span class="card-tag tag-exam">zadania</span></button><button class="flashcard" type="button"><span class="front">Nienaprawiony błąd kopiowania</span><span class="back">mutacja</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Kto udowodnił model?</span><span class="back">Meselson i Stahl, 1958</span><span class="card-tag tag-extra">konkurs</span></button><button class="flashcard" type="button"><span class="front">Co robi helikaza?</span><span class="back">rozplata helisę</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">13</span> Mosty i ciekawostki</div>
+<p><strong>Chemia:</strong> zasady łączą wiązania wodorowe, słabsze niż wiązania w nici, dlatego DNA można „rozpiąć”. <strong>Informatyka:</strong> kopia zapasowa i kontrola błędów działają na tej samej zasadzie.</p>
+<div class="card card-extra">
+<span class="card-label">Dwa lata czy osiem godzin</span>
+<p>Ludzki enzym dokłada około 50 liter na sekundę. Gdyby zaczynał tylko w jednym miejscu, przepisywałby 3 miliardy liter prawie dwa lata. Komórka zaczyna w tysiącach miejsc naraz i kończy w około 8 godzin.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Szybsze bakterie</span>
+<p>Bakteria jelitowa kopiuje DNA mniej więcej 10 razy szybciej niż komórka człowieka i ma go znacznie mniej.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">DNA w probówce</span>
+<p>Metoda PCR naśladuje replikację. Po 30 cyklach z jednej cząsteczki powstaje teoretycznie ponad miliard kopii. Tak bada się ślady na miejscu przestępstwa.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">14</span> Źródła</div>
+<ul>
+<li>Tempo i dokładność kopiowania: NYU, https://education.med.nyu.edu/mbm/DNAreplicationBasics/; https://www.popsci.com/science/dna-copy/; Wikipedia „DNA replication” (wyniki wyszukiwania 2026-12-22).</li>
+<li>ZPE: adresy w <code>biologia/plany/MAPA_ZPE.md</code>.</li>
+<li>Poprzednia wersja lekcji (kanon v5.2 z audytami): <code>biologia/niewykorzystane/2026-12-22_porzadki/</code>.</li>
+</ul>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<h3>LOG ZMIAN — 2026-12-22</h3>
+<p>Napisana od nowa: poprzednia wersja miała 27 sekcji, powtórki i uwagi robocze, test bez klikania. Zachowano: algorytm doboru nici, tabelę chromosomów i chromatyd, Meselsona i Stahla, enzymy (ponad program), klinikę. Grafiki te same: <code>replikacja-dna</code>, <code>trener-nici</code>.</p>
+</details>
+</section>
+<footer class="footer"><p><strong>BIOLOGIA L013</strong> · Replikacja DNA · 2026</p></footer>
 </main>
 <script>
 /* bio-core.js — rdzeń biblioteki grafik BIO (v0.2): montaż, prymitywy, efekty i pomocnicze.
@@ -2289,15 +2004,15 @@ mount:function(el){
     {n:'ssaki',fix:1,m:[200,194],d:'Gruczoły mlekowe, sierść, stałocieplność; wspólny przodek z gadami i ptakami to owodniowiec.',draw:function(g){br(g,Y.ss,110,'ssaki')}}
   ]}}})}});
 BIO.define('rodowod',{opis:'Rodowód rodziny: kwadrat to mężczyzna, koło to kobieta, zaczernione symbole to osoby chore; trzy przypadki — dziedziczenie autosomalne recesywne, autosomalne dominujące i recesywne sprzężone z X; klik w osobę pokazuje genotyp; wskazówki, jak rozpoznać typ dziedziczenia',
-mount:function(el){
-  var cur='ar';
+mount:function(el,opt){
+  var cur=(opt&&opt.tryb)||'ar';if(!/^(ar|ad|x)$/.test(cur))cur='ar';
   var M={
     ar:{n:'autosomalne recesywne',tip:'Zdrowi rodzice mają chore dziecko → cecha jest recesywna (rodzice są nosicielami Aa). Chorują zwykle osoby w różnych pokoleniach, równie często chłopcy i dziewczynki.',
       P:[['I-1','m',0,0,'Aa (nosiciel)'],['I-2','f',0,1,'Aa (nosicielka)'],['II-1','f',1,0,'aa (chora)'],['II-2','m',1,1,'AA lub Aa'],['II-3','f',1,2,'AA lub Aa']]},
     ad:{n:'autosomalne dominujące',tip:'Chore dziecko ma zawsze chorego rodzica → cecha jest dominująca. Chora osoba zwykle ma chorego rodzica w każdym pokoleniu; chorują obie płcie.',
       P:[['I-1','m',0,1,'Aa (chory)'],['I-2','f',0,0,'aa (zdrowa)'],['II-1','f',1,1,'Aa (chora)'],['II-2','m',1,0,'aa (zdrowy)'],['II-3','f',1,1,'Aa (chora)']]},
-    x:{n:'recesywne sprzężone z X',tip:'Zdrowa matka-nosicielka (X^A X^a) i zdrowy ojciec mogą mieć chorego syna (X^a Y). Chorują głównie mężczyźni, bo mają jeden chromosom X; chory ojciec przekazuje allel córkom, nie synom.',
-      P:[['I-1','m',0,0,'X^A Y (zdrowy)'],['I-2','f',0,0,'X^A X^a (nosicielka)'],['II-1','m',1,1,'X^a Y (chory)'],['II-2','f',1,0,'X^A X^A lub X^A X^a'],['II-3','m',1,0,'X^A Y (zdrowy)']]}
+    x:{n:'recesywne sprzężone z X',tip:'Zdrowa matka-nosicielka (Xᴬ Xᵃ) i zdrowy ojciec mogą mieć chorego syna (Xᵃ Y). Chorują głównie mężczyźni, bo mają jeden chromosom X; chory ojciec przekazuje allel córkom, nie synom.',
+      P:[['I-1','m',0,0,'Xᴬ Y (zdrowy)'],['I-2','f',0,0,'Xᴬ Xᵃ (nosicielka)'],['II-1','m',1,1,'Xᵃ Y (chory)'],['II-2','f',1,0,'Xᴬ Xᴬ lub Xᴬ Xᵃ'],['II-3','m',1,0,'Xᴬ Y (zdrowy)']]}
   };
   var bar=H('div','bw-seg bv-tools'),svgh=H('div'),out=H('div','bv-info bw-out');out.setAttribute('aria-live','polite');[bar,svgh,out].forEach(function(e){el.appendChild(e)});
   var sel=-1;

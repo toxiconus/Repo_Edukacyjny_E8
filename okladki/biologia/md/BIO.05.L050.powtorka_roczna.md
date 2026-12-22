@@ -1,39 +1,5 @@
 # L050 — Powtórka roczna
 
-## KARTA LEKCJI L050
-
-- Numer: L050
-- Tytuł roboczy: Powtórka roczna
-- Dział: Synteza
-- Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]
-- Poprzednia: L001–L044 · Następna: L090
-- Status treści: audyt W1 punktowy 2026-10-09; pełna walidacja wszystkich kluczy nadal wymagana
-- Status HTML: brak HTML
-- Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać `STATUS: DO UZUPEŁNIENIA` (nie przesuwać numerów)
-- Zasada: nic nie wycinać; treść dopisywać poniżej karty
-
-
-
-## WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
-
-**Główna plansza:** Mapa całego roku.
-
-`[BIO: DIAGRAM type=FLOW]`
-`pojęcie → proces → zastosowanie`
-`[/BIO: DIAGRAM]`
-@opis Powtórka roczna: łącz genetykę, ewolucję i ekologię bez mieszania poziomów wyjaśniania. Schemat 1 w lekcji L050 pokazuje relację opisaną w jego etykietach; strzałki należy czytać zgodnie z kierunkiem zapisu. Jest modelem dydaktycznym, nie pełnym obrazem wszystkich wyjątków.
-
-**Co uczeń ma zauważyć:** łączenie działów.
-
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
-
-**Dział:** Powtórka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Poprzednia lekcja:** L044  
-**Następna lekcja:** L090
-
----
-
 ## 1. Pytanie przewodnie
 
 Jak połączyć wszystkie bloki roku — genetykę, ewolucję, ekologię — w jeden spójny obraz?
@@ -334,18 +300,7 @@ ROK
 
 ---
 
-## 15. STATUS LEKCJI
-
-- Wersja 4.0 (2026-09-12) — pełny MASTER.
-- Zachowano całą treść v3.7.
-- Dodano: interleaving (4 zestawy), test przekrojowy (A/B/C/D), Klinika 2.0 (4 przykłady), Drabinka, „Jak się uczyć", „Zadania z życia codziennego", Słownik przekrojowy, Checklista bloku.
-
----
-
-**Koniec L050 MASTER v4.0**
-
-
-## 16. UZUPEŁNIENIE AUDYTOWE v4.2 — powtórka ma sprawdzać transfer, nie tylko pamięć
+## 16. Uzupełnienie — powtórka ma sprawdzać transfer, nie tylko pamięć
 
 ### 16.1. Test „jedna informacja, trzy zastosowania”
 Uczeń powinien umieć wykorzystać tę samą wiedzę w trzech formach:
@@ -368,12 +323,8 @@ Uczeń powinien umieć wykorzystać tę samą wiedzę w trzech formach:
 - Transfer: przewidź skutek usunięcia producentów.
 
 ### 16.4. Zasada jakości powtórki
-Jeżeli uczeń potrafi tylko odtworzyć definicję, ale nie potrafi zastosować jej do nowego przykładu, temat nie jest jeszcze opanowany na poziomie MASTER.
+Jeżeli uczeń potrafi tylko odtworzyć definicję, ale nie potrafi zastosować jej do nowego przykładu, temat nie jest jeszcze opanowany na poziomie ambitnym.
 
-<!-- ==================== END L050 ==================== -->
-
-
-<!-- ==================== BEGIN L090 ==================== -->
 
 ---
 

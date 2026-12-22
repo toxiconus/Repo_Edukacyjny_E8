@@ -1,247 +1,299 @@
-# L016A — Zmienność: dlaczego potomstwo nie jest kopią rodziców?
-
-## KARTA LEKCJI L016A
-
-- Numer: L016A
-- Tytuł roboczy: Zmienność (szkic)
-- Dział: Genetyka
-- Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]
-- Poprzednia: L015 / L016 · Następna: L017
-- Status treści: rozwinięta wersja robocza — wymaga niezależnej recenzji merytorycznej
-- Status HTML: brak HTML
-- Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać `STATUS: DO UZUPEŁNIENIA` (nie przesuwać numerów)
-- Zasada: nic nie wycinać; treść dopisywać poniżej karty
-
-
-**Typ:** GENETYKA / MOST
-
-## WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
-
-`[BIO: DIAGRAM type=FLOW]`
-`rodzice → mejoza → różne gamety → zapłodnienie → różne genotypy potomstwa`
-`genotyp + środowisko → fenotyp`
-`[/BIO: DIAGRAM]`
-
-**Co uczeń ma zauważyć:** zmienność nie ma jednego źródła. Część różnic wynika z kombinacji alleli, część ze zmian DNA, a fenotyp może zależeć również od środowiska.
-
-## MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze
-Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.
-
-## 1. Pytanie przewodnie
-Dlaczego rodzeństwo może mieć tych samych rodziców, a mimo to różnić się wieloma cechami?
-
-## 2. Podstawa
-**Zmienność** to różnice między osobnikami. W szkolnym ujęciu warto odróżnić:
-
-- **zmienność środowiskową** — różnice wynikające z wpływu środowiska na organizm;
-- **zmienność genetyczną** — różnice związane z materiałem genetycznym;
-- **zmienność rekombinacyjną** — nowe kombinacje istniejących alleli, związane m.in. z mejozą, crossing-over i losowym łączeniem gamet;
-- **zmienność mutacyjną** — wynikającą ze zmian w DNA.
-
-### Ważne rozróżnienie
-**Rekombinacja nie tworzy nowego allelu przez zmianę DNA.** Tworzy nowe kombinacje alleli. Nowe warianty sekwencji mogą powstawać wskutek mutacji.
-
-## 3. Genotyp, środowisko i fenotyp
-Uproszczony model szkolny:
-
-`genotyp + środowisko + rozwój → fenotyp`
-
-Nie oznacza to prostego dodawania. Czynniki mogą na siebie wzajemnie wpływać.
-
-## 4. Przykład
-Dwoje rodzeństwa otrzymuje od rodziców różne kombinacje alleli. Dodatkowo może mieć inny poziom aktywności, odżywianie, warunki życia lub przebieg rozwoju. Dlatego obserwowana cecha może się różnić nawet wtedy, gdy część materiału genetycznego jest wspólna.
-
-## 5. Klinika błędów
-| Błędne zdanie | Poprawa |
-|---|---|
-| „Każda różnica między ludźmi jest genetyczna.” | Nie. Na fenotyp wpływa także środowisko i rozwój. |
-| „Crossing-over tworzy mutacje.” | Nie. Crossing-over prowadzi do rekombinacji. |
-| „Mutacja zawsze jest szkodliwa.” | Nie. Skutek zależy od rodzaju i miejsca zmiany oraz kontekstu. |
-| „Gen decyduje o cesze w 100%.” | To często zbyt proste. Wiele cech zależy od wielu genów i środowiska. |
-
-## 6. Ćwiczenia
-1. Podaj dwa źródła zmienności genetycznej.
-2. Wyjaśnij różnicę między mutacją a rekombinacją.
-3. Wyjaśnij, dlaczego bliźnięta jednojajowe mogą z czasem różnić się niektórymi cechami.
-4. Uzasadnij zdanie: „Podobieństwo do rodziców nie oznacza identyczności”.
-
-## 7. Odpowiedzi
-1. Mutacje i rekombinacja.
-2. Mutacja zmienia materiał genetyczny; rekombinacja tworzy nowe kombinacje już istniejących wariantów.
-3. Wpływ środowiska, stylu życia i przebiegu rozwoju może prowadzić do różnic fenotypowych.
-4. Potomek otrzymuje kombinację alleli, a nie kopię całego genotypu jednego z rodziców.
-
-## 8. Most do kolejnych lekcji
-- L015 pokazuje, **jak mejoza tworzy różnorodne gamety**.
-- L017 pokazuje, **jak zapisać i przewidywać dziedziczenie**.
-- L020 pokazuje, **jak zmiany DNA mogą prowadzić do mutacji i ich skutków**.
-
-## 9. Słownik
-**Zmienność, rekombinacja, crossing-over, mutacja, genotyp, fenotyp, środowisko.**
-
-<!-- ==================== END L016A ==================== -->
-
-
-<!-- ==================== BEGIN L017 ==================== -->
-
+---
+kod: L016A
+uid: BIO.02.L016A.zmiennosc_dlaczego_potomstwo_nie_jest
+tytul: Zmienność: dlaczego rodzeństwo się różni?
+opis: zmienność genetyczna i środowiskowa · mejoza, crossing-over, zapłodnienie · mutacje · cechy ciągłe i nieciągłe · bliźnięta · zadania z kluczem
+kicker: L016A · BIOLOGIA · Genetyka
+lead: Ci sami rodzice, a każde dziecko inne. Sprawdzisz, ile różnych dzieci mogłaby mieć jedna para i co z tego jest zasługą genów, a co środowiska.
+plakietki: [[basic:E8]][[understand:ROZUMIENIE]][[exam:KONKURS]]
+powiazania: mejoza (L015), dziedziczenie (L017), mutacje (L020), dobór naturalny (L031)
+stopka: **BIOLOGIA L016A** · Zmienność organizmów · 2026
+stan: NAPISANA OD NOWA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
 ---
 
-# LEKCJA KANONICZNA — Zmienność: dlaczego potomstwo nie jest kopią rodziców?
+::: minimum | Muszę umieć — 7 punktów
+1. **Zmienność** to różnice między osobnikami tego samego gatunku.
+2. **Środowiskowa** wynika z warunków życia i **nie jest dziedziczona**.
+3. **Genetyczna** wynika z różnic w DNA i **może być dziedziczona**.
+4. Zmienność **rekombinacyjna** to nowe **zestawy** alleli: mejoza i losowe zapłodnienie.
+5. Zmienność **mutacyjna** to nowe **allele**, czyli zmiany w DNA.
+6. Wiele cech zależy **i od genów, i od środowiska**, np. wzrost.
+7. Zmienność jest potrzebna: bez niej nie działa dobór naturalny.
+:::
 
-## 1. Pytanie przewodnie
-Dlaczego rodzeństwo może różnić się wyglądem i cechami, mimo że ma tych samych rodziców?
+## Pojęcia i oznaczenia {#pojecia}
 
-## 2. Cele lekcji (+ 80/20)
-Po lekcji uczeń potrafi:
-- odróżnisz zmienność genetyczną od środowiskowej;
-- opiszesz rolę mejozy i losowego łączenia gamet;
-- wyjaśnisz, czym jest mutacja;
-- unikniesz wnioskowania o genotypie wyłącznie z wyglądu.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **allel** | wersja genu | allel piegów i allel braku piegów |
+| **genotyp** | zestaw alleli | Aa |
+| **fenotyp** | widoczne lub mierzalne cechy | wzrost, grupa krwi |
+| **crossing-over** | wymiana odcinków między chromosomami pary | podczas mejozy |
+| **rekombinacja** | tworzenie nowych zestawów alleli | przetasowane karty |
+| **klon** | organizm o takim samym DNA | sadzonka truskawki |
 
-**Zasada 80/20:** najpierw opanuj definicje, kierunki zależności i umiejętność wyjaśnienia procesu własnymi słowami; dopiero potem szczegóły rozszerzone.
+## Przypomnienie {#przypomnienie}
 
-## 3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]
-Przypomnij sobie budowę komórki, rolę DNA i białek oraz zasadę, że struktura biologiczna jest związana z funkcją. Jeśli pojęcie nie jest znane, wróć do odpowiedniej lekcji bazowej zamiast zgadywać.
+1) Ile chromosomów ma plemnik człowieka? 2) Który podział tworzy gamety? 3) Skąd dziecko ma swoje dwa zestawy chromosomów?
 
-## 4. Zacznij od problemu (hipoteza ucznia)
-**Problem:** Dlaczego rodzeństwo może różnić się wyglądem i cechami, mimo że ma tych samych rodziców?
+::: odp | Sprawdź
+1) 23. 2) Mejoza. 3) Jeden od matki, drugi od ojca.
+:::
 
-Zapisz hipotezę w jednym lub dwóch zdaniach. Po lekcji sprawdź, które jej elementy potwierdza materiał, a które trzeba poprawić.
+## 1 | Wykład — trzy tasowania kart {#wyklad}
 
-## 5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]
-Zmienność to różnice między osobnikami. Może wynikać z różnic genetycznych, wpływu środowiska lub współdziałania obu czynników. W rozmnażaniu płciowym nowe kombinacje alleli powstają m.in. dzięki crossing-over, niezależnemu rozchodzeniu się chromosomów homologicznych i losowemu połączeniu gamet.
+Masz dwie talie: jedną od mamy, drugą od taty. Każda osoba nosi w komórkach po 23 **pary** chromosomów. W każdej parze jeden chromosom pochodzi od jej matki, drugi od ojca. Gdy powstaje gameta, trafia do niej tylko jeden z każdej pary. Który? **Los decyduje.**
 
-## 6. Wyjaśnienie od podstaw — [PODSTAWA E8]
-Geny są odcinkami DNA, a różne wersje tego samego genu nazywa się allelami. Mejoza i zapłodnienie tworzą różne kombinacje alleli u potomstwa. Mutacja to zmiana materiału genetycznego; może nie mieć zauważalnego skutku, wpływać na cechę lub — rzadziej — być korzystna w określonym środowisku. Cechy ilościowe, takie jak wzrost, często zależą od wielu genów i środowiska. Przykładowo odżywianie, sen i stan zdrowia mogą wpływać na rozwój, ale nie zmieniają automatycznie sekwencji DNA w każdej komórce.
+**Tasowanie pierwsze: rozdanie chromosomów.** Dla jednej pary są 2 możliwości. Dla dwóch par 2 · 2 = 4, dla trzech 8. Dla 23 par wychodzi 2²³, czyli **ponad 8 milionów** różnych gamet od jednej osoby.
 
-## 7. Poziom ambitny — [MASTER]
-Zmienność dziedziczna może być przekazywana potomstwu, jeśli dotyczy materiału genetycznego komórek, z których powstają gamety. Zmiana nabyta w komórce skóry zwykle nie zostanie przekazana potomstwu. Nie należy jednak upraszczać, że wszystkie mutacje są szkodliwe: ich skutki zależą od miejsca, rodzaju zmiany i warunków.
+**Tasowanie drugie: crossing-over.** Zanim chromosomy z pary się rozejdą, wymieniają się odcinkami. Powstają chromosomy, jakich nie miał żaden z dziadków. Możliwości przestają się dać policzyć w milionach.
 
-## 8. Poziom zaawansowany — [ZAAWANSOWANY]
-[[exam:KONKURS]] Rekombinacja nie tworzy nowych alleli sama z siebie, lecz tworzy nowe kombinacje już istniejących alleli; mutacja może wytworzyć nowy wariant sekwencji. Zmienność jest materiałem, na który może działać dobór naturalny, ale dobór nie przewiduje potrzeb organizmu i nie kieruje mutacjami.
+**Tasowanie trzecie: zapłodnienie.** Jedna z milionów gamet matki spotyka jedną z milionów gamet ojca. Bez crossing-over to już około 70 bilionów różnych dzieci jednej pary.
 
-## 9. Klinika błędów — [PODSTAWA E8] / [TRENING]
-| Błąd | Korekta |
-|---|---|
-| Wszystkie mutacje są szkodliwe. | Skutki mutacji mogą być szkodliwe, obojętne lub korzystne w określonych warunkach. |
-| Rodzeństwo ma identyczny genotyp. | Rodzeństwo zwykle otrzymuje różne kombinacje alleli; wyjątkiem są m.in. bliźnięta jednojajowe na początku rozwoju. |
-| Każda cecha zależy wyłącznie od genów. | Wiele cech zależy od genów i środowiska. |
-
-## 10. Obserwacja / model
-`mejoza + rekombinacja + losowe zapłodnienie → nowe kombinacje alleli`
-`genotyp + środowisko + rozwój → obserwowana cecha`
-
-@opis Diagram pokazuje, że cecha powstaje w wyniku współdziałania informacji genetycznej i warunków środowiska; strzałki oznaczają wpływ, a nie prostą relację jeden gen–jedna cecha.
+Dlatego nikt taki jak Ty jeszcze się nie urodził i prawie na pewno się nie urodzi. Wyjątkiem są bliźnięta jednojajowe.
 
 @viz zrodla-zmiennosci | Skąd się bierze różnorodność rodzeństwa? | losuj dzieci, potem włącz crossing-over
 @opis U góry komórki matki i ojca, każda z trzema parami chromosomów różnej długości (u matki ciemno- i jasnoczerwone, u ojca ciemno- i jasnoniebieskie — od dziadków). Przycisk „losuj dziecko” losuje gametę matki i gametę ojca (z każdej pary jeden chromosom, 2³ = 8 rodzajów gamet) i łączy je w zygotę na dole (para: chromosom czerwony + niebieski). Licznik pokazuje, ile różnych dzieci już wylosowano z 64 możliwych. Po włączeniu crossing-over chromosomy w gametach mają odcinki w drugim odcieniu (wymiana fragmentów), a liczba możliwych kombinacji rośnie praktycznie bez ograniczeń. Kliknięcie gamety lub zygoty pokazuje opis; dla człowieka: 2²³ ≈ 8,4 mln rodzajów gamet jednego rodzica i ok. 70 bilionów kombinacji dla pary. Wniosek: rodzeństwo różni się dzięki niezależnej segregacji chromosomów w mejozie, crossing-over i losowemu połączeniu gamet; mutacje dokładają nowe allele, a środowisko — zmienność niedziedziczną.
 
-**Zasada pracy z modelem:** model upraszcza rzeczywistość. Należy sprawdzić, co pokazuje, co pomija i jakiego wniosku nie wolno z niego wyciągać.
+::: karta understand | W skrócie — te same karty, nowe układy
+Trzy tasowania nie tworzą nowych kart, czyli alleli. Tworzą nowe **układy**. Nową kartę może dorysować tylko **mutacja**.
+:::
 
-## 11. Ćwiczenia (11A–11D) — [TRENING]
-A. Podaj przykład zmienności środowiskowej.
-B. Wymień dwa źródła nowych kombinacji alleli w rozmnażaniu płciowym.
-C. Czy każda mutacja jest dziedziczona? Uzasadnij.
-D. [[exam:KONKURS]] Wyjaśnij różnicę między mutacją a rekombinacją.
+## 2 | Rodzaje zmienności {#rodzaje}
 
-## 12. Odpowiedzi i sposób oceniania
-A. Np. różnice w opaleniźnie, masie ciała zależnej od diety lub rozwoju mięśni pod wpływem treningu.
-B. Crossing-over i niezależna segregacja chromosomów; także losowe łączenie gamet.
-C. Nie; mutacja w komórce somatycznej zwykle nie jest przekazywana potomstwu.
-D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje istniejących wariantów.
-
-**Ocenianie:** przyznaj punkt za poprawną zależność biologiczną i osobny punkt za uzasadnienie, jeżeli polecenie wymaga wyjaśnienia. W zadaniu doświadczeniowym uwzględnij zmienną badaną, próbę kontrolną i warunki stałe.
-
-## 13. Fiszki — [POWTÓRKA]
-- **Zmienność:** różnice między osobnikami.
-- **Allel:** wersja genu.
-- **Mutacja:** zmiana materiału genetycznego.
-- **Rekombinacja:** powstawanie nowych kombinacji alleli.
-
-## 14. Test końcowy (3+2+2+1) — [TRENING]
-1. Co to jest allel? 2. Podaj dwa źródła zmienności genetycznej. 3. Czy środowisko może wpływać na cechy? 4. Czym różni się mutacja od rekombinacji? 5. Czy dobór naturalny wywołuje mutacje zgodnie z potrzebami organizmu?
-**Klucz:** 1. Wersja genu. 2. Mutacje, rekombinacja/mejoza, losowe zapłodnienie. 3. Tak. 4. Mutacja zmienia DNA; rekombinacja miesza warianty. 5. Nie.
-
-## 15. Checklista
-- [ ] Potrafię wyjaśnić temat bez przepisywania definicji.
-- [ ] Rozróżniam pojęcia, które łatwo pomylić.
-- [ ] Potrafię odczytać i skomentować schemat.
-- [ ] Umiem uzasadnić odpowiedź przyczyną biologiczną.
-- [ ] Wiem, które zagadnienia są rozszerzeniem ponad E8.
-
-## 16. Mapa pojęć
-**Pojęcie centralne:** Zmienność: dlaczego potomstwo nie jest kopią rodziców?.
-
-Połącz je z: strukturą → funkcją → procesem → skutkiem dla komórki lub organizmu. Przy każdej strzałce dopisz czasownik opisujący zależność (np. umożliwia, reguluje, dostarcza, przekształca).
-
-## 17. Co dalej?
-Następna lekcja rozwija ten temat o kolejny poziom organizacji lub proces. Wróć do tej lekcji, gdy w kolejnych zadaniach pojawi się błąd wynikający z nieodróżniania pojęć podstawowych.
-
-## 18. Słownik
-- **Zmienność:** różnice między osobnikami.
-- **Allel:** wersja genu.
-- **Mutacja:** zmiana materiału genetycznego.
-- **Rekombinacja:** powstawanie nowych kombinacji alleli.
-
-## 19. Dodatek zaawansowany — [ZAAWANSOWANY]
-[[exam:KONKURS]] Rekombinacja nie tworzy nowych alleli sama z siebie, lecz tworzy nowe kombinacje już istniejących alleli; mutacja może wytworzyć nowy wariant sekwencji. Zmienność jest materiałem, na który może działać dobór naturalny, ale dobór nie przewiduje potrzeb organizmu i nie kieruje mutacjami.
-
-Jeśli zadanie wymaga danych liczbowych lub warunków doświadczenia, podaj je jawnie. Nie traktuj schematu dydaktycznego jako pełnego opisu mechanizmu molekularnego.
-
-## 20. Jak się uczyć tej lekcji?
-1. Przeczytaj sekcję 5 i zamknij materiał.
-2. Odtwórz z pamięci najważniejszy schemat.
-3. Rozwiąż zadania A–C bez zaglądania do klucza.
-4. Sprawdź uzasadnienia, nie tylko wynik.
-5. Wróć do fiszek po 1, 3 i 7 dniach.
-
-## 21. Połączenia międzyprzedmiotowe
-- **Chemia:** cząsteczki, wiązania, stężenia i reakcje są podstawą procesów komórkowych.
-- **Fizyka:** energia, światło, dyfuzja lub optyka — zależnie od tematu.
-- **Matematyka:** proporcje, odczyt danych i obliczenia — jeśli wymaga ich zadanie.
-- **Język polski:** precyzyjne wyjaśnienie, odróżnianie obserwacji od wniosku.
-
-## 22. Zadania z życia codziennego
-Różnice między osobnikami mają znaczenie w medycynie, hodowli i ochronie przyrody. Nie należy jednak wyciągać wniosków o zdrowiu ani możliwościach konkretnej osoby wyłącznie z pojedynczej cechy lub informacji rodzinnej.
-
-## AUDYT W1 — wynik (2026-10-09, GPT-6)
-- Szkic zachowano w pliku jako materiał archiwalny; dopisano pełną strukturę lekcji 1–22.
-- Treść sprawdzono roboczo pod kątem spójności pojęć, odpowiedzi do zadań i oznaczeń poziomu.
-- Każdy schemat tekstowy ma linię `@opis` opisującą zawartość i główny wniosek.
-- **Ograniczenie:** to redakcyjno-merytoryczna kontrola robocza, nie niezależna recenzja nauczyciela biologii. Dane liczbowe lub mechanizmy wykraczające poza E8 należy weryfikować osobno przed publikacją.
-
-## AUDYT GENETYKI — pogłębienie: skąd bierze się różnorodność? (2026-10-09)
-
-### Trzy mechanizmy, których nie należy ze sobą mylić
-**Mutacja** zmienia sekwencję DNA i może wytworzyć nowy allel. **Rekombinacja** przestawia istniejące warianty w nowe kombinacje, m.in. podczas crossing-over i niezależnego rozchodzenia się chromosomów w mejozie. **Losowe zapłodnienie** łączy jedną z wielu możliwych gamet jednego rodzica z jedną z wielu możliwych gamet drugiego. Te procesy są powiązane, ale nie są synonimami.
-
-### Zmienność genetyczna a środowiskowa
-Fenotyp, czyli obserwowalne cechy organizmu, często zależy jednocześnie od genotypu i środowiska. Wzrost człowieka zależy m.in. od wielu genów, odżywiania, stanu zdrowia i warunków rozwoju. Nie da się więc na podstawie jednej obserwowanej cechy automatycznie ustalić genotypu. Z kolei zmiana wyglądu pod wpływem środowiska nie musi oznaczać zmiany sekwencji DNA.
-
-### Które mutacje mogą zostać przekazane potomstwu?
-U organizmów rozmnażających się płciowo mutacje w komórkach, z których powstają gamety, mogą zostać przekazane potomstwu. Mutacje powstałe w zwykłych komórkach ciała zazwyczaj nie są dziedziczone przez dzieci, choć mogą mieć znaczenie dla funkcjonowania danego organizmu. To rozróżnienie jest ważniejsze niż proste stwierdzenie, że „każda mutacja jest dziedziczna”.
-
-### Przykład krok po kroku
-Dwoje rodziców ma po dwa allele danego genu. W mejozie allele trafiają do gamet, a rekombinacja i niezależne rozchodzenie się chromosomów tworzą różne zestawy. Przy zapłodnieniu spotykają się konkretne dwie gamety. Potomstwo otrzymuje kombinację alleli, której nie musi mieć żadne z rodziców jako całość. Nie oznacza to, że każdy potomek musi różnić się od rodzeństwa pod każdą cechą ani że każda różnica jest genetyczna.
-
-### Zadania transferowe z odpowiedziami
-1. **Czy crossing-over samo w sobie tworzy nowy allel?** Zwykle nie; wymienia fragmenty między chromosomami homologicznymi i tworzy nowe kombinacje wariantów. Nowy wariant sekwencji może powstać wskutek mutacji.
-2. **Czy dwa organizmy o podobnym fenotypie muszą mieć identyczny genotyp?** Nie. Różne genotypy mogą prowadzić do podobnej cechy, a środowisko także wpływa na fenotyp.
-3. **Czy mutacja zawsze jest szkodliwa?** Nie. Jej skutek może być szkodliwy, obojętny albo w określonym środowisku korzystny; zależy od zmiany i kontekstu.
-4. **Czy zmiana opalenizny jest przykładem mutacji?** Nie. To odpowiedź organizmu na środowisko, a nie sama w sobie dziedziczna zmiana sekwencji DNA.
-5. **Dlaczego rodzeństwo zwykle nie jest genetycznie identyczne?** Otrzymuje różne kombinacje alleli wskutek mejozy i losowego łączenia gamet. Wyjątkiem o szczególnym znaczeniu są bliźnięta jednojajowe, które powstają z jednego zarodka i mają bardzo podobny genom, choć mogą z czasem różnić się wskutek zmian rozwojowych i środowiskowych.
-
-### Klinika błędów — wersja rozszerzona
-| Twierdzenie | Ocena | Poprawne rozumowanie |
+| Rodzaj | Skąd się bierze | Dziedziczna? |
 |---|---|---|
-| „Rekombinacja i mutacja to to samo” | Błędne | Mutacja zmienia DNA; rekombinacja tworzy nowe kombinacje alleli. |
-| „Każda różnica między rodzeństwem jest genetyczna” | Błędne | Różnice mogą wynikać z genów, środowiska lub ich współdziałania. |
-| „Mutacja zawsze powoduje chorobę” | Błędne | Skutki mutacji są różne i zależą od kontekstu. |
-| „Jeśli cecha jest dziedziczna, środowisko nie ma znaczenia” | Błędne | Wiele cech zależy od genów i warunków rozwoju. |
+| **środowiskowa** | dieta, światło, trening, choroby | **nie** |
+| **rekombinacyjna** | mejoza i zapłodnienie | tak |
+| **mutacyjna** | zmiany w DNA | tak, jeśli zaszły w komórkach, z których powstają gamety |
 
-### Audyt końcowy L016A
-- Rozdzielono pojęcia mutacji, rekombinacji i losowego zapłodnienia.
-- Dodano rozróżnienie mutacji w komórkach ciała i w linii prowadzącej do gamet.
-- Rozwinięto związek genotypu, fenotypu i środowiska bez deterministycznych uproszczeń.
-- Dodano zadania transferowe z kluczem i tabelę typowych błędów.
+::: karta warning | Pułapka: mięśnie taty
+Tata przez lata ćwiczył na siłowni. Dziecko nie odziedziczy jego wytrenowanych mięśni, bo trening nie zmienił DNA w plemnikach. Może odziedziczyć **skłonność** do szybkiego budowania mięśni, jeśli tata miał ją w genach.
+:::
 
+## 3 | Geny czy środowisko? {#geny-srodowisko}
+
+Najczęściej oba naraz. Geny wyznaczają **zakres możliwości**, a środowisko decyduje, co z niego wyjdzie.
+
+- **Grupa krwi:** tylko geny. Dieta jej nie zmieni.
+- **Wzrost:** wiele genów, ale także odżywianie i choroby w dzieciństwie.
+- **Opalenizna:** słońce, lecz to, czy opalasz się na brąz, czy na czerwono, zależy od genów.
+- **Blizna:** tylko środowisko.
+
+### Doświadczenie z rośliną
+
+- **Problem:** czy światło wpływa na wygląd roślin o takim samym DNA?
+- **Materiał:** sadzonki z **jednej** rośliny, czyli klony.
+- **Próba badawcza:** sadzonki w ciemnej szafie. **Próba kontrolna:** sadzonki na parapecie.
+- **Warunki stałe:** woda, gleba, temperatura.
+- **Obserwacja po dwóch tygodniach:** w ciemności pędy są długie, cienkie i żółte.
+- **Wniosek:** ten sam genotyp daje różny fenotyp. To zmienność środowiskowa.
+
+::: karta understand | W skrócie — po co klony
+Gdyby sadzonki pochodziły z różnych roślin, nie byłoby wiadomo, czy różnicę zrobiło światło, czy geny. Klony usuwają ten kłopot. Tak samo naukowcy badają **bliźnięta jednojajowe**.
+:::
+
+## 4 | Cechy skokowe i ciągłe {#cechy}
+
+| | Nieciągła (skokowa) | Ciągła |
+|---|---|---|
+| **jak wygląda** | wyraźne grupy, nic pomiędzy | wszystkie wartości pośrednie |
+| **przykład** | grupa krwi: A, B, AB, 0 | wzrost, masa ciała |
+| **zależy od** | jednego lub kilku genów | wielu genów i środowiska |
+| **wykres** | osobne słupki | „dzwon”: najwięcej średnich |
+
+## 5 | Po co przyrodzie zmienność {#po-co}
+
+W populacji motyli jedne są jaśniejsze, inne ciemniejsze. Gdy zmieni się kolor pni, część z nich przeżyje. Gdyby wszystkie były identyczne, zginęłyby razem. Zmienność to **ubezpieczenie** gatunku i surowiec dla doboru naturalnego (L031).
+
+Dlatego uprawa jednej odmiany na wielkim obszarze jest ryzykowna: jedna choroba może zniszczyć wszystko.
+
+## 6 | Klinika błędów {#klinika}
+
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| Crossing-over tworzy nowe allele | tworzy nowe zestawy | Nowe allele to skutek mutacji. |
+| Opalenizna jest dziedziczna | nie jest | Zmiana w skórze nie trafia do gamet. |
+| Mutacje są zawsze szkodliwe | bywają obojętne, czasem korzystne | Zależy od miejsca i środowiska. |
+| Rodzeństwo ma to samo DNA | podobne w około połowie | Każde dostało inny zestaw. |
+| Wszystko mamy zapisane w genach | wiele cech zależy też od środowiska | Np. wzrost. |
+| Organizm mutuje, bo tego potrzebuje | mutacje są przypadkowe | Środowisko tylko wybiera. |
+:::
+
+::: mity | Mity
+Bliźnięta jednojajowe są identyczne pod każdym względem. || Mają prawie takie samo DNA, ale różnią się odciskami palców, bliznami, a z wiekiem także zdrowiem.
+Wady przechodzą co drugie pokolenie. || Allel recesywny może się ukryć, ale nie ma żadnego stałego rytmu.
+:::
+
+## 7 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Zmienność
+  - środowiskowa: niedziedziczna
+  - genetyczna: dziedziczna
+    - rekombinacyjna: nowe zestawy
+      - losowe rozejście chromosomów
+      - crossing-over
+      - losowe zapłodnienie
+    - mutacyjna: nowe allele
+- Cecha
+  - skokowa: grupa krwi
+  - ciągła: wzrost
+- Znaczenie: dobór naturalny
+:::
+
+## 8 | Zadania w stylu sprawdzianu {#zadania}
+
+::: karta exam | Zadanie 1 (0–2)
+Przyporządkuj: środowiskowa (S) czy genetyczna (G)? a) blizna po operacji, b) grupa krwi, c) opalenizna, d) dołek w brodzie.
+:::
+::: odp | Rozwiązanie i punktacja
+a) **S**, b) **G**, c) **S**, d) **G**.
+**2 pkt** za cztery poprawne, **1 pkt** za trzy.
+:::
+
+::: karta exam | Zadanie 2 (0–2), prawda czy fałsz
+1. Nowe allele powstają dzięki mutacjom.
+2. Kolczyk w uchu matki może odziedziczyć córka.
+:::
+::: odp | Rozwiązanie
+1. **Prawda.**
+2. **Fałsz.** To zmiana środowiskowa, bez wpływu na DNA gamet.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Wymień dwa etapy, dzięki którym rodzeństwo dostaje różne zestawy alleli.
+:::
+::: odp | Rozwiązanie i punktacja
+Dwa z trzech: losowe rozchodzenie się chromosomów w mejozie, crossing-over, losowe zapłodnienie. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+Bliźnięta jednojajowe wychowały się w różnych krajach. Jedno ma 178 cm, drugie 172 cm. Jaki to rodzaj zmienności? Podaj możliwą przyczynę i wyjaśnij, dlaczego nie wskazuje się na geny.
+:::
+::: odp | Rozwiązanie i punktacja
+Zmienność **środowiskowa**. Przyczyną może być odżywianie albo choroby w dzieciństwie. Bliźnięta jednojajowe mają prawie takie samo DNA, więc różnicy nie tłumaczą geny.
+Po **1 pkt** za rodzaj, przyczynę i wyjaśnienie.
+:::
+
+::: karta exam | Zadanie 5 (0–2)
+Truskawki rozmnażane z rozłogów są do siebie bardzo podobne, a wyhodowane z nasion różnią się. Wyjaśnij.
+:::
+::: odp | Rozwiązanie i punktacja
+Z rozłogów powstają **klony**, bo to rozmnażanie bezpłciowe. Nasiona powstają po **zapłodnieniu**, więc każde ma inny zestaw alleli. Po **1 pkt**.
+:::
+
+## 9 | Poziom konkursowy {#konkurs}
+
+::: adv | Zadanie K1 (3 pkt) | konkurs
+Muszka owocowa ma 4 pary chromosomów. Ile różnych gamet powstanie z samego losowego rozejścia? Ile różnych zygot może dać para muszek?
+
+**Rozwiązanie.** Gamety: 2⁴ = **16**. Zygoty: 16 · 16 = **256**.
+
+**Punktacja:** 1 pkt za zasadę 2ⁿ, 1 pkt za gamety, 1 pkt za zygoty. **Pułapka:** n to liczba par, a nie chromosomów.
+:::
+
+::: adv | Zadanie K2 (3 pkt) | konkurs
+Pole ziemniaków jednej odmiany zniszczyła zaraza, a na polu z wieloma odmianami część roślin przetrwała. Wyjaśnij różnicę.
+
+**Rozwiązanie.** Ziemniaki jednej odmiany sadzi się z bulw, więc są klonami. Jeśli jedna roślina jest podatna, podatne są wszystkie. Wśród wielu odmian są różne allele i niektóre dają odporność.
+
+**Punktacja:** 1 pkt za klony, 1 pkt za tę samą podatność, 1 pkt za zmienność i odporność. **Pułapka:** rośliny nie „uodporniły się” z potrzeby. Odporne były wcześniej.
+:::
+
+::: adv | Zadanie K3 (2 pkt) | konkurs
+Mutacja zaszła w komórce płatka róży i jedna gałąź ma inne kwiaty. Jak ogrodnik może zachować tę cechę?
+
+**Rozwiązanie.** Rozmnażając **bezpłciowo**: przez sadzonkę lub szczepienie tej gałęzi. Jeśli zmiana nie objęła komórek tworzących gamety, nasiona jej nie przekażą.
+
+**Punktacja:** 1 pkt za sposób, 1 pkt za powód. **Pułapka:** mutacja somatyczna nie przejdzie przez nasiona.
+:::
+
+## 10 | Test {#test}
+
+::: test
+? Która zmienność nie jest dziedziczna?
++ środowiskowa
+- mutacyjna w gametach
+- rekombinacyjna
+- żadna z podanych
+! Nie zmienia DNA w gametach.
+? Nowe allele powstają dzięki
++ mutacjom
+- zapłodnieniu
+- crossing-over
+- mitozie
+! Pozostałe procesy tworzą nowe zestawy albo kopie.
+? Ile rodzajów gamet daje losowe rozejście 3 par chromosomów?
++ 8
+- 6
+- 3
+- 9
+! 2 · 2 · 2.
+? Cechą ciągłą jest
++ wzrost
+- grupa krwi AB0
+- czynnik Rh
+- płeć chromosomalna
+! Są wszystkie wartości pośrednie.
+? Dlaczego w doświadczeniu użyto sadzonek z jednej rośliny?
++ by wykluczyć wpływ różnic genetycznych
+- bo szybciej rosną
+- bo nie potrzebują światła
+- by uzyskać mutacje
+! Klony mają takie samo DNA.
+:::
+
+## 11 | Słownik {#slownik}
+
+::: slownik
+Zmienność :: różnice między osobnikami tego samego gatunku
+Zmienność środowiskowa :: różnice wywołane warunkami życia, niedziedziczne
+Zmienność rekombinacyjna :: nowe zestawy istniejących alleli
+Zmienność mutacyjna :: różnice wynikające ze zmian w DNA
+Crossing-over :: wymiana odcinków między chromosomami z jednej pary podczas mejozy
+Fenotyp :: zespół cech organizmu
+Klon :: organizm o takim samym DNA jak inny
+Cecha ciągła :: cecha mająca wszystkie wartości pośrednie
+:::
+
+## 12 | Fiszki {#fiszki}
+
+::: fiszki
+Zmienność środowiskowa | niedziedziczna, z warunków życia | basic:podstawa
+Zmienność rekombinacyjna | nowe zestawy alleli | basic:podstawa
+Zmienność mutacyjna | nowe allele | basic:podstawa
+Trzy tasowania | rozejście chromosomów, crossing-over, zapłodnienie | basic:podstawa
+Gamety człowieka z samego rozejścia | 2²³, ponad 8 milionów | understand:rozumienie
+Opalenizna | środowiskowa | exam:sprawdzian
+Grupa krwi | genetyczna, skokowa | exam:sprawdzian
+Wzrost | geny i środowisko, cecha ciągła | exam:sprawdzian
+Bliźnięta jednojajowe | prawie takie samo DNA | basic:podstawa
+Rozmnażanie bezpłciowe daje | klony | basic:podstawa
+Po co zmienność? | materiał dla doboru naturalnego | understand:rozumienie
+Mutacje są | przypadkowe, nie „na zamówienie” | exam:pułapka
+:::
+
+## 13 | Mosty i ciekawostki {#ciekawostki}
+
+**Matematyka:** liczba gamet to 2ⁿ, a wzrost klasy układa się w wykres w kształcie dzwonu. **Historia:** głód w Irlandii w połowie XIX wieku nasiliła zaraza na polach obsadzonych prawie jedną odmianą ziemniaka.
+
+::: karta extra | Banany to klony
+Prawie wszystkie banany w sklepach to jedna odmiana, Cavendish, rozmnażana bezpłciowo. Dlatego groźny grzyb może zagrozić plantacjom na całym świecie. Poprzednią popularną odmianę już kiedyś w ten sposób utracono.
+:::
+
+::: karta extra | Hortensja jak papierek lakmusowy
+Ta sama hortensja ogrodowa kwitnie na niebiesko w kwaśnej glebie, a na różowo w zasadowej. Genotyp jeden, fenotypy dwa.
+:::
+
+::: karta extra | Kot kopia, a inny
+Pierwszy sklonowany kot, urodzony w 2001 roku, miał inne umaszczenie niż dawczyni DNA. Układ łat zależy też od przypadkowych zdarzeń w rozwoju zarodka.
+:::
+
+## 14 | Źródła {#zrodla}
+
+- ZPE: adresy w `biologia/plany/MAPA_ZPE.md`. Obliczenia: 2²³ = 8 388 608; kwadrat tej liczby to około 7 · 10¹³.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1. Poprzednia wersja: `biologia/niewykorzystane/2026-12-22_porzadki/`.
+
+## LOG ZMIAN — 2026-12-22
+
+Napisana od nowa: poprzedni plik zawierał szkic i drugą, ogólnikową wersję tej samej lekcji. Zachowano: podział zmienności, rozróżnienie mutacji i rekombinacji, przykład bliźniąt. Dodano: liczbę możliwych gamet, doświadczenie z próbą kontrolną, cechy ciągłe i skokowe. Grafika ta sama: `zrodla-zmiennosci`.

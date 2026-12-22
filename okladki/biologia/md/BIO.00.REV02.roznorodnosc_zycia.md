@@ -1389,7 +1389,7 @@ Próba kontrolna :: próba do porównania — różni się od badawczej tylko ba
 - Odpowiedź urwana po punkcie 9 minimum; wprowadzone poprawki pkt 1–7 (model szkolny rang, zapis nazwy gatunkowej, wymiana genów u bakterii, HIV/AIDS, sacharoza w łyku, woda do zapłodnienia, zalążki nagonasiennych i okrytonasiennych). Reszta lekcji — ponowne W1.
 - Uzupełnienie zaległych uwag W1 (2026-10-10): pytanie diagnostyczne 2 i pytanie testowe o wirusy (ostrożniejsze ujęcie), rangi dodatkowe (klasa, podtyp, odmiana), owoc właściwy a inne części kwiatu, nasiona z tej samej partii.
 
-## Ulepszenie — Claude, 2026-10-11
+## Na szybko: najważniejsze fakty
 
 - Dodano: §0.3 wykład „od zera”, 2 mini-wykłady „W skrócie”, §9.5 ciekawostki (3), §9.6 warstwa olimpijska (Dla olimpijczyka + O1–O4 z kluczami). Nic nie usunięto.
 

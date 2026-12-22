@@ -417,7 +417,7 @@ Zwykle mają **niemal identyczny genom jądrowy** (pochodzą z jednej zygoty), l
 
 :::
 
-## 8. Poziom ambitny | [[extra:MASTER]]
+## 8. Poziom ambitny | [[understand:AMBITNE]]
 
 ### 8.1. Mejoza I vs II
 
@@ -806,7 +806,6 @@ Mapa pojęć L015 — od mejozy przez 3 źródła zmienności do unikalności ge
 :::
 
 ::: karta understand
-**Następna lekcja:** L016 — gdy podziały wymykają się kontroli (nowotwory).
 
 **Most wstecz:** L014 (mitoza) vs L015 (mejoza) — tabela w sekcji 5.2.
 
@@ -959,11 +958,10 @@ W trakcie mejozy mogą wystąpić **błędy** (nondysjunkcja, niewłaściwa reko
 
 <p class="mini-note">Ucz się świadomie, nie na pamięć.</p>
 
-## Z kanonu md — zarys do scalenia
+## LOG — starszy zarys tej lekcji (materiał autora)
 
 ::: adv | Zarys z dawnego pliku L015_jak_powstaja_gamety_i_skad.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L015 — Jak powstają gamety i skąd bierze się różnorodność?
-
 
 
 #### WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
@@ -976,13 +974,6 @@ W trakcie mejozy mogą wystąpić **błędy** (nondysjunkcja, niewłaściwa reko
 
 **Co uczeń ma zauważyć:** redukcja liczby chromosomów + rekombinacja.
 
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
-
-**Dział:** Genetyka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Warstwy:** [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY] · ([KONKURS])  
-**Poprzednia lekcja:** L014  
-**Następna lekcja:** L016
 
 ---
 
@@ -1027,7 +1018,7 @@ Po lekcji uczeń:
 
 ---
 
-#### 3. Kompas  · **[PRZYPOMNIENIE]**
+#### 3. Kompas
 L012 (chromosomy, homologi), L013 (replikacja), L014 (mitoza).
 
 ---
@@ -1039,7 +1030,7 @@ Gdyby gamety miały 46 chromosomów, zygota miałaby 92. Jak organizm utrzymuje 
 
 ---
 
-#### 5. Ściąga — poziom podstawowy  · **[PODSTAWA E8]**
+#### 5. Ściąga — poziom podstawowy [[basic:E8]]
 
 **Mejoza** — podział redukcyjny: 2n → n.
 
@@ -1066,7 +1057,7 @@ Gdyby gamety miały 46 chromosomów, zygota miałaby 92. Jak organizm utrzymuje 
 
 ---
 
-#### 6. Wyjaśnienie od podstaw  · **[PODSTAWA E8]**
+#### 6. Wyjaśnienie od podstaw [[basic:E8]]
 
 **Mejoza** to podział redukcyjny, w którym z komórki diploidalnej (2n) powstają gamety haploidalne (n).  
 U człowieka: **46 → 23**. Po zapłodnieniu: 23 + 23 = **46** (zygota 2n).
@@ -1121,7 +1112,7 @@ L012 (chromosom, homologi, centromer)
 
 ---
 
-#### 7. Poziom ambitny  · **[MASTER]**
+#### 7. Poziom ambitny [[understand:AMBITNE]]
 
 **Mejoza I vs II (pełna tabela):**
 
@@ -1146,7 +1137,7 @@ L012 (chromosom, homologi, centromer)
 
 ---
 
-#### 8. Poziom zaawansowany  · **[ZAAWANSOWANY]**
+#### 8. Poziom zaawansowany [[extra:PONAD PROGRAM]]
 
 **Nondysjunkcja** — błąd rozchodzenia chromosomów w mejozie:
 
@@ -1168,7 +1159,7 @@ Przykład: **trisomia 21** (zespół Downa). Ryzyko rośnie z wiekiem matki (dł
 
 ---
 
-#### 9. Klinika błędów  · **[PODSTAWA E8] / [TRENING]**
+#### 9. Klinika błędów [[basic:E8]]
 
 | Błąd | Poprawa | Dlaczego? |
 |------|---------|-----------|
@@ -1208,7 +1199,7 @@ BHP: brak.
 
 ---
 
-#### 11. Ćwiczenia  · **[TRENING]** (11D → [KONKURS])
+#### 11. Ćwiczenia [[exam:KONKURS]]
 
 #### 11A. Mini-check
 1. Mejoza (2n → ?)? 2. Ile chromosomów w gamecie? 3. Co rozchodzi się w mejozie I? 4. 2 źródła zmienności? 5. Dlaczego „4 gamety” to uproszczenie?
@@ -1246,7 +1237,7 @@ Dlaczego rodzeństwo (poza bliźniakami) nie jest identyczne? Podaj 3 mechanizmy
 
 ---
 
-#### 13. Fiszki  · **[POWTÓRKA]**
+#### 13. Fiszki
 
 | Pytanie | Odpowiedź |
 |---------|-----------|
@@ -1260,7 +1251,7 @@ Dlaczego rodzeństwo (poza bliźniakami) nie jest identyczne? Podaj 3 mechanizmy
 
 ---
 
-#### 14. Test końcowy  · **[TRENING]**
+#### 14. Test końcowy
 1. (P) Co to mejoza (2n → ?)? 2. (P) Ile chromosomów w plemniku? 3. (P) Podaj 3 źródła różnorodności. 4. (T) Popraw: „Mejoza daje 2n”. 5. (T) Co po zapłodnieniu dwóch gamet 23+23? 6. (A) Mejoza I vs II — co się rozchodzi? 7. (A) Dlaczego rodzeństwo (poza bliźniakami) nie jest identyczne? 8. (Z) Nondysjunkcja → jaka zygota?
 
 #### 15. Checklista
@@ -1289,7 +1280,7 @@ L016 — gdy podziały wymykają się kontroli (nowotwory).
 #### 18. Słownik
 Mejoza · Gameta · Crossing-over · Nondysjunkcja · Aneuploidia · Oogeneza · Spermatogeneza.
 
-#### 19. Dodatek zaawansowany  · **[ZAAWANSOWANY]**
+#### 19. Dodatek zaawansowany [[extra:PONAD PROGRAM]]
 Oogeneza vs spermatogeneza · nondysjunkcja I vs II · mapowanie genów.
 
 #### 20. Jak się uczyć?
@@ -1304,7 +1295,6 @@ Matematyka (2²³ kombinacji) · Biologia (rozmnażanie) · Etyka (dziedziczenie
 
 #### L015 — warstwa v5.1/v5.2 (HTML + korekta; nic z v3.8 nie skreślono)
 
-HTML: `lekcje_html/BIOLOGIA_L015_MEJOZA.html` (v5.1; dopisek v5.2 w pliku). Bez paska postępu i checkboxów TOC.
 
 **Tytuł precyzyjny:** komórki haploidalne i różnorodność — u zwierząt z nich gamety, u roślin spory.
 
@@ -1338,14 +1328,11 @@ MD = HTML na plus (wykład v3.8 + warstwa v5.1/v5.2). Brak luk merytorycznych do
 
 </details>
 
-<!-- ==================== END L015 ==================== -->
 
-
-<!-- ==================== BEGIN L016 ==================== -->
 :::
 
 
-## Doprecyzowanie — wynik mejozy zależy od organizmu (W15)
+## Doprecyzowanie — wynik mejozy zależy od organizmu
 
 - U człowieka spermatogeneza prowadzi zwykle do czterech funkcjonalnych plemników, natomiast oogeneza — do jednej dużej komórki jajowej i małych ciałek kierunkowych. Nie opisuj obu procesów jako „czterech równych gamet”.
 - U roślin mejoza prowadzi do **zarodników**, a gamety powstają później w gametoficie, zwykle przez mitozę.
@@ -1359,10 +1346,6 @@ MD = HTML na plus (wykład v3.8 + warstwa v5.1/v5.2). Brak luk merytorycznych do
 - Potwierdzenie kluczowego rozróżnienia: po mejozie I liczba zestawów chromosomów jest zredukowana, ale każdy chromosom zwykle nadal składa się z dwóch chromatyd.
 - Opis „cztery komórki” nie jest uniwersalnym opisem oogenezy człowieka: wynik obejmuje jedną dużą komórkę jajową i małe ciałka kierunkowe; cytokineza jest nierówna.
 - Źródła różnorodności rozdzielić: crossing-over zachodzi w profazie I, niezależna orientacja par homologów w metafazie I, a losowe łączenie gamet podczas zapłodnienia.
-
-### Status
-- Schemat główny otrzymał opis `@opis` z informacją, co przedstawia i jaki wniosek ma wyciągnąć uczeń.
-- ✔ Sprawdzone w treści głównej (2026-10-09, Claude): punkty obecne w lekcji lub dopisane do ściągi/kliniki błędów.
 
 ## AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)
 

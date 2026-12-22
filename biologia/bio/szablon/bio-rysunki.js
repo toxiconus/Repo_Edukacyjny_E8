@@ -808,15 +808,15 @@ mount:function(el){
     {n:'ssaki',fix:1,m:[200,194],d:'Gruczoły mlekowe, sierść, stałocieplność; wspólny przodek z gadami i ptakami to owodniowiec.',draw:function(g){br(g,Y.ss,110,'ssaki')}}
   ]}}})}});
 BIO.define('rodowod',{opis:'Rodowód rodziny: kwadrat to mężczyzna, koło to kobieta, zaczernione symbole to osoby chore; trzy przypadki — dziedziczenie autosomalne recesywne, autosomalne dominujące i recesywne sprzężone z X; klik w osobę pokazuje genotyp; wskazówki, jak rozpoznać typ dziedziczenia',
-mount:function(el){
-  var cur='ar';
+mount:function(el,opt){
+  var cur=(opt&&opt.tryb)||'ar';if(!/^(ar|ad|x)$/.test(cur))cur='ar';
   var M={
     ar:{n:'autosomalne recesywne',tip:'Zdrowi rodzice mają chore dziecko → cecha jest recesywna (rodzice są nosicielami Aa). Chorują zwykle osoby w różnych pokoleniach, równie często chłopcy i dziewczynki.',
       P:[['I-1','m',0,0,'Aa (nosiciel)'],['I-2','f',0,1,'Aa (nosicielka)'],['II-1','f',1,0,'aa (chora)'],['II-2','m',1,1,'AA lub Aa'],['II-3','f',1,2,'AA lub Aa']]},
     ad:{n:'autosomalne dominujące',tip:'Chore dziecko ma zawsze chorego rodzica → cecha jest dominująca. Chora osoba zwykle ma chorego rodzica w każdym pokoleniu; chorują obie płcie.',
       P:[['I-1','m',0,1,'Aa (chory)'],['I-2','f',0,0,'aa (zdrowa)'],['II-1','f',1,1,'Aa (chora)'],['II-2','m',1,0,'aa (zdrowy)'],['II-3','f',1,1,'Aa (chora)']]},
-    x:{n:'recesywne sprzężone z X',tip:'Zdrowa matka-nosicielka (X^A X^a) i zdrowy ojciec mogą mieć chorego syna (X^a Y). Chorują głównie mężczyźni, bo mają jeden chromosom X; chory ojciec przekazuje allel córkom, nie synom.',
-      P:[['I-1','m',0,0,'X^A Y (zdrowy)'],['I-2','f',0,0,'X^A X^a (nosicielka)'],['II-1','m',1,1,'X^a Y (chory)'],['II-2','f',1,0,'X^A X^A lub X^A X^a'],['II-3','m',1,0,'X^A Y (zdrowy)']]}
+    x:{n:'recesywne sprzężone z X',tip:'Zdrowa matka-nosicielka (Xᴬ Xᵃ) i zdrowy ojciec mogą mieć chorego syna (Xᵃ Y). Chorują głównie mężczyźni, bo mają jeden chromosom X; chory ojciec przekazuje allel córkom, nie synom.',
+      P:[['I-1','m',0,0,'Xᴬ Y (zdrowy)'],['I-2','f',0,0,'Xᴬ Xᵃ (nosicielka)'],['II-1','m',1,1,'Xᵃ Y (chory)'],['II-2','f',1,0,'Xᴬ Xᴬ lub Xᴬ Xᵃ'],['II-3','m',1,0,'Xᴬ Y (zdrowy)']]}
   };
   var bar=H('div','bw-seg bv-tools'),svgh=H('div'),out=H('div','bv-info bw-out');out.setAttribute('aria-live','polite');[bar,svgh,out].forEach(function(e){el.appendChild(e)});
   var sel=-1;

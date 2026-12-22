@@ -827,7 +827,6 @@ L010 cechy i zmienność
    └── L020 mutacje
 
 ::: karta basic | Co dalej?
-**Następna lekcja:** L010 — czym jest genetyka (cechy dziedziczne vs nabyte).
 
 Potem: **L011 (DNA), L012 (chromosom), L013 (replikacja)**.
 
@@ -1179,7 +1178,7 @@ Start Etap 1 8 mikropunktów Klucz Autodiagnoza Etap 2 Wnioskowanie Klinika 46/2
 
 <p class="mini-note">To nie jest ocena — to mapa twoich luk i okno na to, co przed tobą.</p>
 
-## Z kanonu md — zarys do scalenia
+## LOG — starszy zarys tej lekcji (materiał autora)
 
 ::: adv | Zarys z dawnego pliku L003_diagnoza_startowa_genetyki.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L003 — Diagnoza startowa genetyki
@@ -1247,12 +1246,10 @@ Poniżej zachowany zostaje wcześniejszy, rozbudowany materiał L003. Nie jest o
 
 **Co uczeń ma zauważyć:** diagnoza nie jest wykładem.
 
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
 
 > Uzupełnienie MASTER jest **na końcu bloku** (sekcje 16–23). Treść v3.7 bez skreśleń.
 
 **Typ:** START / [PRZYPOMNIENIE] → brama do genetyki  
-**Warstwy:** diagnoza (nie pełna lekcja podręcznikowa)  
 **Poprzednia:** L002 · **Następna:** L010  
 
 #### Rola w roku
@@ -1457,7 +1454,7 @@ Potem L011 (DNA), L012 (chromosom), L013 (replikacja).
 
 ---
 
-#### UZUPEŁNIENIE MASTER v3.8 (2026-09-12) — NIC Z v3.7 NIE USUNIĘTO
+#### UZUPEŁNIENIE MASTER v3.8 (2026-09-12) — NIC Z v3.7 NIE USUNIĘTO [[understand:AMBITNE]]
 
 Poniżej **doklejona** warstwa MASTER. Sekcje 1–15 powyżej zostają w mocy.
 Diagnoza nadal nie zastępuje L010–L021 — tylko mapuje luki.
@@ -1650,8 +1647,5 @@ L010 definicje dziedziczenia i zmienności → L011 budowa DNA.
 
 </details>
 
-<!-- ==================== END L003 ==================== -->
 
-
-<!-- ==================== BEGIN L004 ==================== -->
 :::

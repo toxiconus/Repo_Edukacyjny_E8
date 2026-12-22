@@ -6,7 +6,7 @@ BIO.define('kontrola-podzialow',{opis:'Model tkanki (70 komórek): dawki UV uszk
 mount:function(el,o){
   var C=10,Rw=7,cel=[],nap=true,apo=true,dawki=0,cykle=0;
   var tools=H('div','bv-tools'),t2=H('div','bv-tools'),pic=H('div'),out=H('div','bv-info');[tools,t2,pic,out].forEach(function(x){el.appendChild(x)});
-  var bUV=btn('☀ dawka UV',function(){uv()}),bT=btn('⏱ cykl podziałów',function(){cykl(1)}),b5=btn('+5 cykli',function(){cykl(5)}),bR=btn('od nowa',function(){start()});
+  var bUV=btn('dawka UV',function(){uv()}),bT=btn('cykl podziałów',function(){cykl(1)}),b5=btn('+5 cykli',function(){cykl(5)}),bR=btn('od nowa',function(){start()});
   var bN=btn('naprawa DNA: wł.',function(){nap=!nap;bN.textContent='naprawa DNA: '+(nap?'wł.':'wył.');bN.classList.toggle('on',nap);opis()}),
       bA=btn('apoptoza: wł.',function(){apo=!apo;bA.textContent='apoptoza: '+(apo?'wł.':'wył.');bA.classList.toggle('on',apo);opis()});
   bN.classList.add('on');bA.classList.add('on');[bUV,bT,b5,bR].forEach(function(x){tools.appendChild(x)});[bN,bA].forEach(function(x){t2.appendChild(x)});

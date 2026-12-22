@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L001A · Dodatek ambitny: od komórki do teorii endosymbiozy</title>
+<title>L001A · Endosymbioza: jak bakteria stała się częścią komórki</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -777,1142 +777,145 @@ animation:bio-drift 60s linear infinite}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L001A Dodatek ambitny: od komórki do teorii endosymbiozy</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L001A Endosymbioza: jak bakteria stała się częścią komórki</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Biologia, lekcja L001A</div><h1>Dodatek ambitny: od komórki do teorii endosymbiozy</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">KARTA LEKCJI L001A</a><a class="toc-link" href="#s2">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</a><a class="toc-link" href="#s3">Zakres</a><a class="toc-link" href="#s4">MOST DO GENETYKI</a><a class="toc-link" href="#s5">KARTA LEKCJI L002</a><a class="toc-link" href="#s6">WYKŁAD Z HTML L002 v5.0</a></nav></details>
-<section id="s1">
-<div class="part-heading">KARTA LEKCJI L001A</div>
-<ul>
-<li>Numer: L001A</li>
-<li>Tytuł roboczy: Endosymbioza (extra)</li>
-<li>Dział: Komórka</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L001 · Następna: L002</li>
-<li>Status treści: wersja robocza po kontroli wizualnej i redakcyjnej — wymaga niezależnej recenzji biologicznej</li>
-<li>Status HTML: brak HTML</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
+<section class="hero card"><div class="hero-kicker">L001A · BIOLOGIA · Komórka, dodatek dla chętnych</div><h1>Endosymbioza: jak bakteria stała się częścią komórki</h1><p class="lead">Mitochondria i chloroplasty były kiedyś samodzielnymi bakteriami. Zostawiły po sobie ślady, które możesz sprawdzić jak detektyw.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span></div><div class="lk-meta"><span><b>Powiązania:</b> komórka (L001), fotosynteza (L006), oddychanie (L007), ewolucja (L030)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#wyklad">1. Wykład — obiad, który nie został strawiony</a><a class="toc-link" href="#dowody">2. Dowody, czyli odciski palców bakterii</a><a class="toc-link" href="#polautonomiczne">3. Dlaczego „półautonomiczne”</a><a class="toc-link" href="#klinika">4. Klinika błędów</a><a class="toc-link" href="#zadania">5. Zadania</a><a class="toc-link" href="#test">6. Test</a><a class="toc-link" href="#slownik">7. Słownik</a><a class="toc-link" href="#fiszki">8. Fiszki</a><a class="toc-link" href="#ciekawostki">9. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">10. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Najważniejsze — 5 punktów</h3>
+<ol>
+<li><strong>Endosymbioza</strong> to życie jednego organizmu wewnątrz drugiego, z korzyścią dla obu.</li>
+<li><strong>Mitochondria</strong> pochodzą od bakterii, które oddychały tlenowo.</li>
+<li><strong>Chloroplasty</strong> pochodzą od sinic, które prowadziły fotosyntezę.</li>
+<li>Dowody: <strong>własne, koliste DNA</strong>, <strong>własne rybosomy</strong>, <strong>dwie błony</strong>, <strong>podział</strong> podobny do bakteryjnego.</li>
+<li>Mitochondria pojawiły się <strong>wcześniej</strong>: ma je prawie każda komórka z jądrem, a chloroplasty tylko niektóre.</li>
+</ol>
 </section>
-<section id="s2">
-<div class="part-heading">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</div>
-<p><strong>Nie włączać do głównego toku podstawowego.</strong>
-<strong>Grafika:</strong> bakteria → organizm gospodarza → mitochondrium/chloroplast jako wynik dawnej endosymbiozy.
-<strong>Warstwy:</strong> cecha → obserwacja → argument → wniosek, bez przedstawiania hipotezy jako „dowodu absolutnego”.</p>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>prokariont</strong></td><td>komórka bez jądra</td><td>bakteria</td></tr>
+<tr><td><strong>eukariont</strong></td><td>komórka z jądrem</td><td>komórka roślinna</td></tr>
+<tr><td><strong>symbioza</strong></td><td>współżycie z korzyścią dla obu stron</td><td>glon i grzyb w poroście</td></tr>
+<tr><td><strong>fagocytoza</strong></td><td>„połknięcie” cząstki przez komórkę</td><td>biała krwinka i bakteria</td></tr>
+<tr><td><strong>organellum</strong></td><td>część komórki z własnym zadaniem</td><td>mitochondrium</td></tr>
+</tbody></table></div>
 </section>
-<section id="s3">
-<div class="part-heading">Zakres</div>
-<p>Do tego dodatku przenosimy trudniejsze treści obecne już w materiale: mtDNA, cpDNA, podwójne błony, własne rybosomy, podobieństwa do bakterii i argumenty za teorią endosymbiozy.</p>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — obiad, który nie został strawiony</div>
+<p>Około 2 miliardy lat temu większa komórka wchłonęła mniejszą bakterię. Zwykle kończy się to strawieniem. Tym razem bakteria <strong>przeżyła</strong> w środku.</p>
+<p>Okazało się, że obie na tym zyskują. Bakteria umiała wykorzystać tlen i wytwarzała dużo energii. W zamian miała schronienie i pokarm. Z pokolenia na pokolenie coraz bardziej się od siebie uzależniały. Bakteria oddała większość swoich genów do jądra gospodarza i nie umie już żyć sama. Dziś nazywamy ją <strong>mitochondrium</strong>.</p>
+<p>Później jedna z takich komórek wchłonęła jeszcze <strong>sinicę</strong>, bakterię prowadzącą fotosyntezę. Tak powstał <strong>chloroplast</strong>, a z nim linia prowadząca do glonów i roślin.</p>
 <figure class="lk-fig bio-fig" data-bio-viz="endosymbioza" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Teoria endosymbiozy: skąd w komórce mitochondria i chloroplasty</b> <span>przyciski wstecz / dalej; pod grafiką karty argumentów</span></figcaption></figure>
 <!-- OPIS: Cztery kroki na jednej komórce-gospodarzu z fioletowym jądrem. 1 — obok komórki pomarańczowa bakteria tlenowa i zielona sinica (każda z czerwonym kolistym DNA i kropkami rybosomów). 2 — błona gospodarza otacza bakterię („połknięcie”). 3 — bakteria i sinica wewnątrz, każda otoczona drugą, przerywaną błoną z pęcherzyka (podpisy „2 błony”, „DNA”). 4 — stają się mitochondrium i chloroplastem, przerywana strzałka „część genów → jądro”. Pod grafiką pięć kart w układzie obserwacja → wniosek: dwie błony, własne koliste DNA, rybosomy podobne do bakteryjnych, podział jak u bakterii, rozmiar bakterii; uwaga, że to wnioskowanie z wielu obserwacji (zdarzenie sprzed ok. 1,5–2 mld lat, orientacyjnie). Wniosek: mitochondria i chloroplasty pochodzą od dawnych bakterii żyjących wewnątrz komórki gospodarza. -->
-<h3>Zasada</h3>
-<p>To jest <strong>poziom ambitny/MASTER</strong>, a nie wiedza konieczna do pierwszego opanowania budowy komórki.</p>
-<hr class="lk-hr"/>
+<div class="card card-understand">
+<span class="card-label">W skrócie — kolejność zdradza liczba posiadaczy</span>
+<p>Mitochondria mają i rośliny, i zwierzęta, i grzyby. Chloroplasty tylko rośliny i glony. Więc mitochondrium było pierwsze, zanim te linie się rozeszły.</p>
+</div>
 </section>
-<section id="s4">
-<div class="part-heading">MOST DO GENETYKI</div>
-<p>Po opanowaniu komórki uczeń powinien umieć odpowiedzieć: gdzie znajduje się materiał genetyczny, czym różni się DNA od chromosomu i dlaczego podział komórki wymaga wcześniejszego skopiowania DNA. Te pytania otwierają L010–L021.</p>
-<!-- ==================== END L001A ==================== -->
-<!-- ==================== BEGIN L002 ==================== -->
-</section>
-<section id="s5">
-<div class="part-heading">KARTA LEKCJI L002</div>
-<ul>
-<li>Numer: L002</li>
-<li>Tytuł roboczy: Człowiek: krew, gamety, płeć</li>
-<li>Dział: Człowiek</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L001 · Następna: L003 / L010</li>
-<li>Status treści: jest wykład MD; audyt przy edycji</li>
-<li>Status HTML: BIOLOGIA_L002_CZLOWIEK.html</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
-</section>
-<section id="s6">
-<div class="part-heading">WYKŁAD Z HTML L002 v5.0</div>
-<p>HTML: <code>BIO_002_v07_czlowiek_krew_gamety_plec_cechy_organizmu.html</code></p>
-<p>Biologia L002 — Powtórka: człowiek (wybrane) — v5.0</p>
-<p>DNA z krwi — praktyka</p>
-<p>Do badania DNA z krwi bierze się komórki <strong>z jądrem</strong> (głównie leukocyty). Dojrzały erytrocyt ssaka jądra nie ma. HLA, mtDNA, epigenetyka — warstwa ambitna, nie rdzeń E8 tej powtórki.</p>
-<p>L002 — Powtórka: człowiek (wybrane) — most pod genetykę
-Krew i grupy ABO · gamety i zygota · płeć · cechy organizmu</p>
-<p>Poprzednia: L001 (komórka) · Następna: L003 (diagnoza startowa)</p>
-<p>Warstwy: [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</p>
-<p><strong>Wersja 5.0</strong> — przebudowa „od podstaw do zaawansowanych"</p>
-<h3>Spis treści</h3>
-<ol start="0">
-<li>Wprowadzenie — o co tu chodzi?
-Wprowadzenie</li>
-</ol>
-<p>1–4. Pytanie, cele, kompas, problem</p>
-<p>Pytanie przewodnie
-Cele + 80/20
-Kompas
-Zacznij od problemu</p>
-<ol start="5">
-<li>Ściąga — człowiek a genetyka
-Ściąga</li>
-</ol>
-<ol start="6">
-<li>Wyjaśnienie od podstaw (6A–6D)
-Wyjaśnienie</li>
-</ol>
-<ol start="7">
-<li>Krew — anatomia i antygeny
-Krew</li>
-</ol>
-<ol start="8">
-<li>Gamety, zygota i płeć
-Gamety i płeć</li>
-</ol>
-<ol start="9">
-<li>Teoria komórkowa w organizmie
-Ciało a komórki</li>
-</ol>
-<p>10–11. Poziom ambitny i zaawansowany</p>
-<p>MASTER
-ZAAWANSOWANY</p>
-<ol start="12">
-<li>Klinika błędów
-Klinika</li>
-</ol>
-<p>13–18. Obserwacja, ćwiczenia, egzamin, fiszki, test, checklista</p>
-<p>Obserwacja
-Ćwiczenia
-Zadania egzaminacyjne
-Fiszki
-Test
-Checklista</p>
-<p>19–24. Mapa, co dalej, słownik, dodatek, życie, status</p>
-<p>Mapa
-Słownik
-Dodatek
-Z życia</p>
-<p>Słowa kluczowe: krew · erytrocyty · grupy ABO · Rh · HLA · gameta · zygota · 2n = 46 · n = 23 · XX/XY · mitoza vs mejoza</p>
-<ol start="0">
-<li>Wprowadzenie</li>
-</ol>
-<p>O co tu właściwie chodzi?</p>
-<p>W lekcji L001 poznałeś komórkę — podstawowy „klocek" życia. Teraz czas na <strong>organizm złożony z komórek</strong> — i to jest właśnie <strong>człowiek</strong>.</p>
-<p>Ale to nie jest lekcja całej anatomii. To lekcja <strong>mostów</strong> — punktów, w których wiedza o ciele człowieka łączy się z genetyką, którą będziemy zgłębiać od L010:</p>
-<ul>
-<li><strong>Krew i grupy krwi</strong> — antygeny są dziedziczone. To pomost do L019 (grupy ABO i Rh).</li>
-</ul>
-<ul>
-<li><strong>Gamety i zygota</strong> — komórki rozrodcze mają n = 23 chromosomy, zygota 2n = 46. To pomost do L015 (mejoza).</li>
-</ul>
-<ul>
-<li><strong>Płeć XX/XY</strong> — chromosomy płci. To pomost do L018 (cechy sprzężone z X).</li>
-</ul>
-<ul>
-<li><strong>Każda cecha organizmu</strong> bierze się z komórek i genów. To pomost do L010 (dziedziczenie i zmienność).</li>
-</ul>
-<p>Nie musisz pamiętać wszystkich układów człowieka — wystarczy wiedzieć, <strong>gdzie genetyka styka się z ciałem człowieka</strong>.</p>
-<h4>Dlaczego to jest ważne dla genetyki?</h4>
-<p>Bo w genetyce trzeba non stop pamiętać:</p>
-<ul>
-<li><strong>Ciało człowieka ma 46 chromosomów (2n)</strong> — w niemal każdej komórce z jądrem.</li>
-</ul>
-<ul>
-<li><strong>Gamety mają 23 chromosomy (n)</strong> — po mejozie.</li>
-</ul>
-<ul>
-<li><strong>Zygota ma znów 46 (2n)</strong> — po zapłodnieniu.</li>
-</ul>
-<ul>
-<li><strong>Krew to nasz „bank danych"</strong> — z krwi można zbadać DNA, grupę krwi, obecność przeciwciał.</li>
-</ul>
-<p>Te liczby i fakty wrócą w L011, L012, L015, L017, L019.</p>
-<p>Kluczowa myśl</p>
-<p>Ta lekcja nie uczy anatomii — <strong>ustawia pomost</strong> między ciałem człowieka a genetyką.</p>
-<h4>Dlaczego to ma znaczenie?</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
+<section id="dowody">
+<div class="part-heading"><span class="part-num">2</span> Dowody, czyli odciski palców bakterii</div>
+<p>Nikt tego nie widział. Skąd więc wiadomo? Szukamy cech, które pasują do bakterii, a nie do reszty komórki.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Dziedzina</th><th>Zastosowanie</th></tr></thead>
+<thead><tr><th>Ślad</th><th>U bakterii</th><th>W mitochondrium i chloroplaście</th></tr></thead>
 <tbody>
-<tr><td>Medycyna</td><td>transfuzje krwi, przeszczepy, konflikt Rh</td></tr>
-<tr><td>Genetyka</td><td>grupy krwi jako cechy dziedziczna, „krew jako źródło DNA"</td></tr>
-<tr><td>Kryminalistyka</td><td>identyfikacja na podstawie śladów krwi</td></tr>
-<tr><td>Rozrodczość</td><td>gdzie powstają gamety, jak dziedziczy się płeć</td></tr>
-<tr><td>Poradnictwo genetyczne</td><td>ryzyko chorób w rodzinie</td></tr>
+<tr><td><strong>DNA</strong></td><td>koliste, bez jądra</td><td>zwykle koliste, własne</td></tr>
+<tr><td><strong>rybosomy</strong></td><td>mniejsze</td><td>też mniejsze, inne niż w cytoplazmie</td></tr>
+<tr><td><strong>powstawanie</strong></td><td>przez podział</td><td>tylko przez podział istniejących</td></tr>
+<tr><td><strong>błony</strong></td><td>jedna błona</td><td><strong>dwie</strong>: własna i zewnętrzna</td></tr>
 </tbody></table></div>
+<p>Dodatkowo kolejność liter w ich DNA jest podobna do DNA dzisiejszych bakterii, a nie do DNA w jądrze.</p>
+<h3>Doświadczenie myślowe</h3>
+<p>Niektóre antybiotyki blokują rybosomy bakterii. Gdy podamy je komórkom w laboratorium, cierpią także mitochondria. <strong>Wniosek:</strong> ich rybosomy przypominają bakteryjne.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: teoria to nie domysł</span>
+<p>W nauce <strong>teoria</strong> to wyjaśnienie poparte wieloma niezależnymi dowodami. Na co dzień mówimy „to tylko teoria” o zwykłym przypuszczeniu. To dwa różne znaczenia.</p>
+</div>
+</section>
+<section id="polautonomiczne">
+<div class="part-heading"><span class="part-num">3</span> Dlaczego „półautonomiczne”</div>
+<p>Mitochondrium ma własne DNA i wytwarza część białek. Większość instrukcji leży jednak w jądrze komórki. Dlatego samo nie przeżyje. Mówimy, że jest <strong>półautonomiczne</strong>, czyli częściowo samodzielne.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">4</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Rośliny mają tylko chloroplasty</td><td class="col-ok" data-label="Poprawa">mają też mitochondria</td><td data-label="Dlaczego">Oddychają cały czas, także nocą.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Mitochondrium to bakteria</td><td class="col-ok" data-label="Poprawa">pochodzi od bakterii</td><td data-label="Dlaczego">Samodzielnie już nie przeżyje.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Jądro też jest dawną bakterią</td><td class="col-ok" data-label="Poprawa">nie ma na to takich dowodów</td><td data-label="Dlaczego">Teoria dotyczy mitochondriów i chloroplastów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Druga błona jest zbędna</td><td class="col-ok" data-label="Poprawa">to ślad wchłonięcia</td><td data-label="Dlaczego">Dlatego jest ważnym dowodem.</td></tr></tbody></table>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">5</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–2)</span>
+<p>Podaj dwa podobieństwa mitochondriów do bakterii.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>Dwa z: koliste DNA, małe rybosomy, powstawanie przez podział. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–2)</span>
+<p>Wyjaśnij, dlaczego uważa się, że mitochondria pojawiły się przed chloroplastami.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>Mitochondria mają prawie wszystkie eukarionty, a chloroplasty tylko rośliny i glony. Pierwsze zdarzenie musiało zajść u wspólnego przodka. <strong>1 pkt</strong> za występowanie, <strong>1 pkt</strong> za wniosek.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2), prawda czy fałsz</span>
 <ol>
-<li>Pytanie przewodnie</li>
+<li>Komórka zwierzęca może wytworzyć nowe mitochondrium bez istniejącego.</li>
+<li>Chloroplasty mają własny materiał genetyczny.</li>
 </ol>
-<p>Jak z komórek i genów wynikają cechy organizmu człowieka — i które układy są mostem do genetyki?</p>
-<ol start="2">
-<li>Cele lekcji PODSTAWA E8</li>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<ol>
+<li><strong>Fałsz.</strong> Powstają tylko z podziału istniejących.</li>
+<li><strong>Prawda.</strong></li>
 </ol>
-<p>Po tej lekcji umiesz:</p>
-<ul>
-<li><strong>wyjaśnić</strong>, że cechy organizmu wynikają z komórek i genów (most do L010–L019),</li>
-</ul>
-<ul>
-<li><strong>wskazać</strong> układy człowieka istotne dla genetyki: krwionośny (grupy krwi), rozrodczy (mejoza),</li>
-</ul>
-<ul>
-<li><strong>rozróżnić</strong> komórki ciała (2n = 46) od gamet (n = 23),</li>
-</ul>
-<ul>
-<li><strong>wyjaśnić</strong>, kto decyduje o płci dziecka,</li>
-</ul>
-<ul>
-<li>(ambitny) rozumieć, że krew to tkanka z wieloma układami antygenów (ABO, Rh, HLA),</li>
-</ul>
-<ul>
-<li>(zaawansowany) znać ideę dziedziczenia wielogenowego i wpływ środowiska.</li>
-</ul>
-<p>Zasada 80/20 — co naprawdę daje 80% efektu</p>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>20% = 80% efektu</th><th>Dlaczego to jest kluczowe</th></tr></thead>
-<tbody>
-<tr><td>2n = 46 (ciało), n = 23 (gameta)</td><td>fundament liczb w całej genetyce</td></tr>
-<tr><td>Krew + grupy ABO</td><td>most do L019 (kodominacja, 3 allele)</td></tr>
-<tr><td>Układ rozrodczy → gamety → mejoza</td><td>most do L015</td></tr>
-<tr><td>Płeć: XX/XY; plemnik decyduje</td><td>most do L018</td></tr>
-<tr><td>Krew jako źródło DNA</td><td>praktyczne zastosowanie genetyki</td></tr>
-</tbody></table></div>
-<p><strong>Dlaczego to wystarczy?</strong> Bo ta lekcja ma jeden cel: pokazać <strong>pomost</strong> między ciałem a genetyką. Nie uczysz się anatomii — uczysz się łączyć fakty.</p>
-<ol start="3">
-<li>Kompas PRZYPOMNIENIE</li>
-</ol>
-<p>Co trzeba wiedzieć wcześniej</p>
-<ul>
-<li><strong>L001 (komórka):</strong> jądro zawiera większość DNA; komórki mają błonę i cytoplazmę.</li>
-</ul>
-<ul>
-<li><strong>Z klas 4–7:</strong> podstawowa anatomia człowieka — krew, serce, układy.</li>
-</ul>
-<ul>
-<li><strong>Z życia:</strong> każdy zna swoją grupę krwi lub słyszał o transfuzji.</li>
-</ul>
-<p>Jeśli nie pamiętasz, co to jądro komórkowe — wróć do L001, sekcja 5.</p>
-<ol start="4">
-<li>Zacznij od problemu</li>
-</ol>
-<p><strong>Skąd organizm wie, jak zbudować krew, mięśnie, nerwy? Dlaczego krew jednych ludzi jest „zgodna", a innych nie?</strong></p>
-<p>Zapisz hipotezę: ....................................</p>
-<p><strong>Podpowiedź:</strong> Pomyśl o dwóch rzeczach:</p>
-<ul>
-<li><strong>Instrukcje:</strong> komórki mają „przepisy" zapisane w DNA (L001). Z tych przepisów wynika, jakie białka i jakie cechy ma organizm.</li>
-</ul>
-<ul>
-<li><strong>Oznaczenia na powierzchni:</strong> na komórkach (np. erytrocytach) są <strong>antygeny</strong> — swoiste „znaczki". Jeśli układ odpornościowy nie rozpozna „znaczka" jako swojego, zaatakuje obcą krew.</li>
-</ul>
-<p>💡 Po lekcji wróć do hipotezy i sprawdź, czy była trafna.</p>
-<ol start="5">
-<li>Ściąga PODSTAWA E8</li>
-</ol>
-<h4>5.1. Czym jest ta lekcja? (definicja mostu)</h4>
-<p>Definicja</p>
-<p>Ta lekcja to <strong>nie pełny podręcznik anatomii człowieka</strong>, tylko <strong>most</strong> — zestaw faktów o ciele człowieka, które są potrzebne w genetyce klasy 8.</p>
-<p>Zapamiętaj cztery kluczowe myśli:</p>
-<ul>
-<li><strong>Cechy organizmu</strong> wynikają z komórek i genów — a nie „z niczego".</li>
-</ul>
-<ul>
-<li><strong>Komórki ciała</strong> (somatyczne) człowieka mają <strong>2n = 46</strong> chromosomów.</li>
-</ul>
-<ul>
-<li><strong>Gamety</strong> (plemnik, komórka jajowa) mają <strong>n = 23</strong> chromosomy.</li>
-</ul>
-<ul>
-<li><strong>Zygota</strong> (po zapłodnieniu) znów ma <strong>2n = 46</strong>.</li>
-</ul>
-<h4>5.2. Cztery układy istotne dla genetyki</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Układ</th><th>Funkcja w skrócie</th><th>Most do genetyki</th></tr></thead>
-<tbody>
-<tr><td>Krwionośny</td><td>transportuje krew, tlen, substancje odżywcze, komórki odpornościowe</td><td>grupy krwi ABO i Rh (L019); krew jako źródło DNA</td></tr>
-<tr><td>Rozrodczy</td><td>wytwarza gamety (plemniki, komórki jajowe)</td><td>mejoza — L015; redukcja 2n → n</td></tr>
-<tr><td>Nerwowy i hormonalny</td><td>regulacja pracy organizmu</td><td>działanie białek → ekspresja genów (L011, L020)</td></tr>
-<tr><td>Odpornościowy</td><td>rozpoznaje „swoje" i „obce"; zwalcza patogeny</td><td>antygeny, zgodność tkanek (HLA), konflikt Rh (L019)</td></tr>
-</tbody></table></div>
-<h4>5.3. Trzy kluczowe liczby</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Struktura</th><th>Liczba chromosomów</th><th>Oznaczenie</th></tr></thead>
-<tbody>
-<tr><td>Komórka ciała (np. skóry, mięśnia, nerwu)</td><td>46</td><td>2n</td></tr>
-<tr><td>Gameta (plemnik, komórka jajowa)</td><td>23</td><td>n</td></tr>
-<tr><td>Zygota (po zapłodnieniu)</td><td>46</td><td>2n</td></tr>
-</tbody></table></div>
-<p>Uwaga</p>
-<p><strong>Dojrzały erytrocyt ssaka nie ma jądra</strong> — nie ma więc pełnego zestawu DNA. To wyjątek (L001).</p>
-<h4>5.4. Krew — co trzeba zapamiętać przed L019</h4>
-<p><strong>Krew to tkanka płynna</strong> — nie narząd. Składa się z:</p>
-<ul>
-<li><strong>osocza</strong> (~90% wody + białka + substancje rozpuszczone),</li>
-</ul>
-<ul>
-<li><strong>elementów morfotycznych</strong>: erytrocyty (czerwone krwinki), leukocyty (białe krwinki), płytki krwi.</li>
-</ul>
-<p><strong>Antygeny krwi</strong> to „znaczki" — białka lub cukry na powierzchni erytrocytów. Najważniejsze układy:</p>
-<ul>
-<li><strong>ABO</strong> — antygeny A i B (albo brak A i B → grupa 0).</li>
-</ul>
-<ul>
-<li><strong>Rh</strong> — antygen D (Rh+ = jest D; Rh− = brak D).</li>
-</ul>
-<ul>
-<li><strong>HLA</strong> — zgodność tkankowa (wiele genów, istotne przy przeszczepach).</li>
-</ul>
-<h4>5.5. Płeć — jak się dziedziczy</h4>
-<p><strong>XX = kobieta</strong> (dwa chromosomy X).</p>
-<p><strong>XY = mężczyzna</strong> (jeden X i jeden Y).</p>
-<p><strong>Komórka jajowa zawsze ma X</strong> (od matki). <strong>Plemnik ma X albo Y</strong> (od ojca).</p>
-<p><strong>Wniosek:</strong> o płci dziecka decyduje <strong>plemnik</strong> — jeśli wniesie X, będzie dziewczynka (XX); jeśli Y, będzie chłopiec (XY).</p>
-<h4>5.6. Mnemotechniki</h4>
-<ul>
-<li><strong>46 = 2n (ciało), 23 = n (gameta)</strong></li>
-</ul>
-<ul>
-<li><strong>23 + 23 = 46</strong> — gamety + zygota</li>
-</ul>
-<ul>
-<li><strong>XX kobieta, XY mężczyzna</strong></li>
-</ul>
-<ul>
-<li><strong>Plemnik decyduje o płci</strong> — jajo zawsze X</li>
-</ul>
-<ul>
-<li><strong>Krew = transport + antygeny</strong></li>
-</ul>
-<ul>
-<li><strong>Krew to tkanka, nie narząd</strong></li>
-</ul>
-<ol start="6">
-<li>Wyjaśnienie od podstaw</li>
-</ol>
-<h4>6.1. Ciało człowieka jako „miasto komórek" (analogia)</h4>
-<p>Analogia</p>
-<p>Organizm człowieka to <strong>miasto komórek</strong>:</p>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Element organizmu</th><th>Odpowiednik w mieście</th><th>Rola</th></tr></thead>
-<tbody>
-<tr><td>Komórki ciała</td><td>mieszkańcy i pracownicy</td><td>wykonują różne zadania</td></tr>
-<tr><td>DNA w jądrze</td><td>księgozbiór instrukcji</td><td>te same instrukcje w każdej komórce (prawie)</td></tr>
-<tr><td>Geny</td><td>poszczególne przepisy</td><td>każdy gen → produkt (białko/RNA)</td></tr>
-<tr><td>Krew</td><td>sieć transportowa</td><td>dostarcza tlen, substancje, komórki odpornościowe</td></tr>
-<tr><td>Erytrocyty</td><td>kurierzy z „identyfikatorami"</td><td>transportują tlen; mają antygeny A/B/D</td></tr>
-<tr><td>Układ odpornościowy</td><td>straż miejska</td><td>rozpoznaje „swoje" i „obce"</td></tr>
-<tr><td>Gamety</td><td>„karty do gry" z połową informacji</td><td>przekazują połowę DNA następnemu pokoleniu</td></tr>
-</tbody></table></div>
-<p><strong>Analogia pomaga zapamiętać funkcje</strong> — ale pamiętaj, że żadna analogia nie jest idealna.</p>
-<h4>6.2. Łańcuch: od genu do cechy organizmu</h4>
-<p>DNA (gen) → RNA → BIAŁKO → funkcja w komórce → cecha komórki → cecha tkanki → cecha organizmu
-(+ środowisko + rozwój)</p>
-<p>Ten łańcuch wyjaśnia, dlaczego <strong>grupa krwi jest cechą dziedziczną</strong> — allele ABO decydują o tym, jakie antygeny pojawią się na erytrocytach.</p>
-<h4>6.3. 6A. Dlaczego?</h4>
-<ul>
-<li><strong>Dlaczego krew jest ważna dla genetyki?</strong> Bo erytrocyty mają antygeny A, B, D — a te są dziedziczone. Krew to także wygodne źródło DNA do badań.</li>
-</ul>
-<ul>
-<li><strong>Dlaczego gamety mają tylko n chromosomów?</strong> Bo po zapłodnieniu n + n = 2n — liczba chromosomów musi się zgadzać w każdym pokoleniu (L015).</li>
-</ul>
-<ul>
-<li><strong>Dlaczego ojciec decyduje o płci?</strong> Bo komórka jajowa zawsze ma X. Tylko plemnik może wnieść X albo Y.</li>
-</ul>
-<ul>
-<li><strong>Dlaczego jedna cecha może zależeć od wielu genów?</strong> Bo np. wzrost, kolor skóry zależą od wielu genów jednocześnie (+ środowisko) — to <strong>dziedziczenie wielogenowe</strong>.</li>
-</ul>
-<h4>6.4. 6B. Krok po kroku — jak połączyć układy z genetyką</h4>
-<ul>
-<li><strong>Krew → antygeny → allele ABO.</strong> Na erytrocytach są antygeny A/B/brak A i B. Decydują o tym allele Iᴬ, Iᴮ, i (L019).</li>
-</ul>
-<ul>
-<li><strong>Krew → Rh → antygen D.</strong> Rh+ (jest D) vs Rh− (brak D). Ma znaczenie w ciąży (konflikt Rh).</li>
-</ul>
-<ul>
-<li><strong>Rozrodczy → gamety → mejoza.</strong> W gonadach (jądra, jajniki) zachodzi mejoza — redukcja 2n → n (L015).</li>
-</ul>
-<ul>
-<li><strong>Nerwowy/hormonalny → białka → geny.</strong> Hormony i neuroprzekaźniki to białka — więc ich budowa zależy od genów.</li>
-</ul>
-<ul>
-<li><strong>Odpornościowy → HLA.</strong> Układ zgodności tkankowej — kluczowy przy przeszczepach.</li>
-</ul>
-<h4>6.5. 6C. Przykład prowadzony</h4>
-<p><strong>Dane:</strong> Matka ma grupę krwi 0 (genotyp ii), ojciec ma grupę A (genotyp IᴬIᴬ lub Iᴬi).</p>
-<p><strong>Pytanie:</strong> Jakie grupy krwi może mieć ich dziecko?</p>
-<p><strong>Rozumowanie:</strong></p>
-<ul>
-<li>Matka ii → wszystkie jej gamety mają allel <code>i</code>.</li>
-</ul>
-<ul>
-<li>Ojciec A → jeśli IᴬIᴬ, wszystkie gamety mają <code>Iᴬ</code>. Jeśli Iᴬi, połowa gamet ma <code>Iᴬ</code>, połowa <code>i</code>.</li>
-</ul>
-<ul>
-<li>Dziecko może mieć:</li>
-</ul>
-<ul>
-<li>grupę A (genotyp Iᴬi) — jeśli ojciec daje Iᴬ;</li>
-</ul>
-<ul>
-<li>grupę 0 (genotyp ii) — jeśli ojciec daje i (a to możliwe tylko, gdy ojciec jest Iᴬi).</li>
-</ul>
-<ul>
-<li><strong>Grupa B ani AB jest niemożliwa</strong> — matka ii nie może dać Iᴮ, a ojciec A nie ma Iᴮ.</li>
-</ul>
-<p><strong>Odpowiedź:</strong> Dziecko może mieć grupę A lub 0.</p>
-<h4>6.6. 6D. Powiązanie z innymi lekcjami</h4>
-<p>L001 (komórka: jądro = większość DNA)
-→ L002 (człowiek: krew → L019, gamety → L015, płeć → L018)
-→ L003 (diagnoza startowa)
-→ L010 (cechy i zmienność)
-→ L011 (budowa DNA) ← najważniejszy most</p>
-<p><strong>Most:</strong> jeśli umiesz powiedzieć, ile chromosomów ma gameta, a ile zygota → jesteś gotowy na L003 (diagnoza) i L010 (cechy).</p>
-<ol start="7">
-<li>Krew — anatomia i antygeny MASTER</li>
-</ol>
-<h4>7.1. Skład krwi</h4>
-<p>Krew to <strong>tkanka płynna</strong> — nie narząd. Składa się z:</p>
-<ul>
-<li><strong>osocza</strong> (~55% objętości, ~90% wody + białka + substancje rozpuszczone),</li>
-</ul>
-<ul>
-<li><strong>elementów morfotycznych</strong> (~45%):</li>
-</ul>
-<ul>
-<li><strong>erytrocyty</strong> — czerwone krwinki (transport tlenu przez hemoglobinę),</li>
-</ul>
-<ul>
-<li><strong>leukocyty</strong> — białe krwinki (obrona organizmu),</li>
-</ul>
-<ul>
-<li><strong>trombocyty</strong> — płytki krwi (krzepnięcie).</li>
-</ul>
-<p><strong>Ciekawostka:</strong> dojrzały erytrocyt ssaka traci jądro i organelle — ma więcej miejsca na hemoglobinę, ale nie może się dzielić.</p>
-<h4>7.2. Antygeny krwi — „znaczki" na erytrocytach</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Układ</th><th>Antygeny / cecha</th><th>Znaczenie praktyczne</th></tr></thead>
-<tbody>
-<tr><td>ABO</td><td>A, B, brak A i B (grupa 0)</td><td>podstawowy układ przy transfuzjach</td></tr>
-<tr><td>Rh</td><td>antygen D: Rh+ (jest D) / Rh− (brak D)</td><td>konflikt Rh w ciąży</td></tr>
-<tr><td>HLA</td><td>wiele antygenów (kodowane przez wiele genów)</td><td>zgodność tkanek przy przeszczepach</td></tr>
-</tbody></table></div>
-<p>Pełne omówienie ABO + Rh → L019. Tu tylko zapoznajemy się z ideą.</p>
-<h4>7.3. Transfuzja — idea zgodności</h4>
-<p>Przy transfuzji najważniejsze jest, żeby <strong>antygeny krwinek dawcy nie zostały rozpoznane przez przeciwciała biorcy jako obce</strong>.</p>
-<ul>
-<li>Osoba z grupą <strong>0</strong> ma na erytrocytach brak antygenów A i B — ale ma w osoczu przeciwciała anty-A i anty-B.</li>
-</ul>
-<ul>
-<li>Osoba z grupą <strong>AB</strong> ma antygeny A i B, ale nie ma przeciwciał anty-A ani anty-B.</li>
-</ul>
-<p><strong>Uproszczenie szkolne:</strong> grupa 0 bywa nazywana „dawcą uniwersalnym krwinek", a grupa AB — „biorcą uniwersalnym krwinek". <strong>W praktyce medycznej zasady są bardziej złożone</strong> i uwzględnia się więcej czynników.</p>
-<h4>7.4. Konflikt Rh (idea)</h4>
-<p><strong>Sytuacja:</strong> matka Rh−, płód Rh+ (po ojcu Rh+).</p>
-<p>Jeżeli krew płodu przedostanie się do krwiobiegu matki, jej układ odpornościowy może wytworzyć <strong>przeciwciała anty-D</strong>. Kolejne ciąże z płodem Rh+ mogą być zagrożone.</p>
-<p><strong>Profilaktyka:</strong> podanie immunoglobulin anty-D. <em>To szczegół medyczny — w szkole wystarczy idea.</em></p>
-<ol start="8">
-<li>Gamety, zygota i płeć MASTER</li>
-</ol>
-<h4>8.1. Trzy kluczowe liczby — pełne wyjaśnienie</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Struktura</th><th>Liczba chromosomów</th><th>Oznaczenie</th><th>Jak powstaje</th></tr></thead>
-<tbody>
-<tr><td>Komórka ciała</td><td>46 (23 pary)</td><td>2n (diploidalna)</td><td>powstaje w mitozie (L014)</td></tr>
-<tr><td>Gameta</td><td>23</td><td>n (haploidalna)</td><td>powstaje w mejozie (L015)</td></tr>
-<tr><td>Zygota</td><td>46 (23 + 23)</td><td>2n</td><td>po zapłodnieniu (n + n = 2n)</td></tr>
-</tbody></table></div>
-<h4>8.2. Gamety — gdzie i jak powstają</h4>
-<ul>
-<li><strong>Plemniki</strong> — powstają w <strong>jądrach</strong> (mężczyzna). W wyniku mejozy powstają 4 funkcjonalne plemniki z każdej komórki wyjściowej.</li>
-</ul>
-<ul>
-<li><strong>Komórki jajowe</strong> — powstają w <strong>jajnikach</strong> (kobieta). W wyniku mejozy powstaje <strong>1 funkcjonalna komórka jajowa</strong> + ciałka kierunkowe (cytoplazma dzielona nierówno — jajo musi wyżywić zarodek).</li>
-</ul>
-<p><strong>Wniosek:</strong> „mejoza daje 4 gamety" to <strong>uproszczenie</strong>. U kobiety funkcjonalna jest tylko jedna (L015).</p>
-<h4>8.3. Płeć — XX/XY</h4>
-<ul>
-<li><strong>Kobieta: XX</strong> — dwa chromosomy X. Każda komórka jajowa ma jeden X.</li>
-</ul>
-<ul>
-<li><strong>Mężczyzna: XY</strong> — jeden X i jeden Y. Plemniki: połowa ma X, połowa Y.</li>
-</ul>
-<p><strong>Kto decyduje o płci?</strong> Plemnik. Komórka jajowa zawsze wnosi X.
-jajo X + plemnik X → XX (dziewczynka)
-jajo X + plemnik Y → XY (chłopiec)</p>
-<p><strong>Wniosek:</strong> płeć nie zależy od „widzimisię" matki — decyduje chromosom płciowy plemnika (L018).</p>
-<h4>8.4. Dlaczego te liczby mają sens?</h4>
-<p>Gdyby gamety miały po 46 chromosomów, a zygota 46, po zapłodnieniu byłoby 92 → i tak dalej (92 → 184 → 368…). <strong>Liczba chromosomów musiałaby rosnąć z pokolenia na pokolenie.</strong></p>
-<p><strong>Mejoza rozwiązuje ten problem:</strong> redukuje 2n → n. Dzięki temu po zapłodnieniu zygota znów ma 2n = 46 (L015).</p>
-<ol start="9">
-<li>Ciało a komórki — uzupełnienie</li>
-</ol>
-<p>Kluczowa myśl</p>
-<p><strong>Cechy organizmu wynikają z komórek i genów.</strong> Komórki ciała niemal wszystkie mają <strong>ten sam zestaw DNA</strong> (ten sam genotyp), ale różnią się funkcją — bo różnie <strong>odczytują</strong> swoje geny (ekspresja genów).</p>
-<p><strong>Przykład:</strong> neuron i komórka mięśniowa mają ten sam DNA, ale różnią się tym, które geny są w nich aktywne. Dlatego neuron przewodzi impulsy, a komórka mięśniowa się kurczy.</p>
-<p>Uwaga</p>
-<p><strong>Cecha = geny + środowisko + rozwój</strong> (L010). Nie wszystko jest „zapisane w genach". Np. wzrost, masa ciała — zależą też od odżywiania, snu, aktywności.</p>
-<p>Most do genetyki</p>
-<ul>
-<li><strong>L010</strong> — cechy dziedziczne vs nabyte vs wieloczynnikowe.</li>
-</ul>
-<ul>
-<li><strong>L011</strong> — jak DNA przechowuje informację, z której powstają białka.</li>
-</ul>
-<ul>
-<li><strong>L017</strong> — jak przewidywać dziedziczenie jednej cechy (Punnett).</li>
-</ul>
-<ul>
-<li><strong>L019</strong> — grupy krwi ABO + Rh.</li>
-</ul>
-<ol start="10">
-<li>Poziom ambitny MASTER</li>
-</ol>
-<h4>10.1. Komórki somatyczne vs gamety</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Cecha</th><th>Komórki somatyczne (ciała)</th><th>Gamety</th></tr></thead>
-<tbody>
-<tr><td>Przykład</td><td>skóra, mięsień, neuron</td><td>plemnik, komórka jajowa</td></tr>
-<tr><td>Liczba chromosomów (człowiek)</td><td>46 = 2n</td><td>23 = n</td></tr>
-<tr><td>Powstają przez</td><td>mitozę</td><td>mejozę</td></tr>
-<tr><td>Zestaw DNA</td><td>pełny (46)</td><td>połowa (23)</td></tr>
-<tr><td>Mogą się dzielić?</td><td>zwykle tak (mitoza)</td><td>nie — są już końcowym produktem mejozy</td></tr>
-</tbody></table></div>
-<h4>10.2. Krew to nie tylko ABO — wiele układów antygenów</h4>
-<p>Poza ABO i Rh istnieje jeszcze <strong>kilkadziesiąt innych układów grupowych</strong> (np. Kell, Duffy, Kidd). Dlatego w medycynie nie wystarczy znać tylko „grupy krwi ABO i Rh" — bada się więcej.</p>
-<p><strong>W szkole</strong> wystarczy: ABO + Rh. Ale warto wiedzieć, że krew ma więcej „oznaczeń".</p>
-<h4>10.3. HLA — zgodność tkankowa</h4>
-<p><strong>HLA</strong> (Human Leukocyte Antigen) to układ <strong>wielu genów</strong>, kodujących białka na powierzchni komórek. Układ odpornościowy rozpoznaje po nich „swoje" i „obce".</p>
-<p><strong>Znaczenie:</strong> przy przeszczepach (nerka, serce, szpik) im większa zgodność HLA dawcy i biorcy, tym mniejsze ryzyko odrzucenia.</p>
-<h4>10.4. Wiele cech jest wielogenowych</h4>
-<p>Wzrost, masa ciała, kolor skóry, ciśnienie krwi — te cechy zależą od <strong>wielu genów jednocześnie</strong> i od środowiska.</p>
-<p><strong>Wniosek:</strong> nie da się ich opisać prostą krzyżówką Aa × Aa jak kolor kwiatu u grochu (L017, L019).</p>
-<ol start="11">
-<li>Poziom zaawansowany ZAAWANSOWANY</li>
-</ol>
-<h4>11.1. mtDNA — dziedziczenie mitochondrialne</h4>
-<p><strong>mtDNA</strong> (DNA mitochondrialny) u człowieka dziedziczy się <strong>prawie zawsze po matce</strong>, bo mitochondria zygoty pochodzą głównie z komórki jajowej. Istnieją bardzo rzadkie wyjątki.</p>
-<p><strong>Znaczenie:</strong> mtDNA jest wykorzystywany w badaniach genealogicznych (śledzenie linii żeńskiej) oraz w diagnostyce chorób mitochondrialnych.</p>
-<p><strong>Most:</strong> L001 (endosymbioza — mitochondria mają własny DNA).</p>
-<h4>11.2. Epigenetyka — środowisko wpływa na ekspresję genów</h4>
-<p><strong>Epigenetyka</strong> zajmuje się zmianami w <strong>ekspresji</strong> genów, które nie polegają na zmianie sekwencji DNA (np. dodanie grup metylowych do DNA). To dodatkowy mechanizm, przez który środowisko wpływa na fenotyp.</p>
-<p><em>To pojęcie zaawansowane — na egzaminie ósmoklasisty nieobowiązkowe.</em></p>
-<h4>11.3. Konflikt Rh — pełniejsze wyjaśnienie</h4>
-<p><strong>Sytuacja:</strong> matka Rh−, ojciec Rh+. Dziecko może być Rh+ (jeśli odziedziczy antygen D od ojca).</p>
-<p><strong>Problem:</strong> podczas porodu (lub wcześniej) krew płodu może wejść w kontakt z krwią matki. Układ odpornościowy matki rozpoznaje antygen D jako obcy i wytwarza przeciwciała anty-D.</p>
-<p><strong>Skutek:</strong> przy kolejnej ciąży z płodem Rh+ przeciwciała matki mogą zaatakować erytrocyty płodu.</p>
-<p><strong>Profilaktyka:</strong> podanie immunoglobulin anty-D.</p>
-<ol start="12">
-<li>Klinika błędów PUŁAPKI</li>
-</ol>
-<h4>12.1. Tabela błędów</h4>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<hr class="lk-hr"/>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawa</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>„Krew to narząd"</td><td>Krew to tkanka płynna</td><td>narząd to np. serce, wątroba</td></tr>
-<tr><td>„Grupa 0 = brak genów"</td><td>Grupa 0 = genotyp ii (dwa recesywne allele)</td><td>każdy ma dwa allele ABO</td></tr>
-<tr><td>„Wszystkie komórki człowieka mają 46 chromosomów"</td><td>gamety 23; erytrocyt dojrzały bez jądra</td><td>wyjątki istnieją</td></tr>
-<tr><td>„Płeć zależy od komórki jajowej"</td><td>jajo zawsze X; plemnik X lub Y</td><td>tylko plemnik wnosi Y</td></tr>
-<tr><td>„Gameta ma 46 chromosomów"</td><td>gameta ma 23 (n)</td><td>mejoza redukuje 2n → n</td></tr>
-<tr><td>„Krew jednej grupy = jedna grupa"</td><td>ABO + Rh + inne układy (HLA itd.)</td><td>wiele antygenów</td></tr>
-<tr><td>„Osoba z grupą 0 nie ma nic na erytrocytach"</td><td>brak antygenów A i B; ma przeciwciała anty-A i anty-B w osoczu</td><td>0 = brak antygenów A/B, ale są przeciwciała</td></tr>
-<tr><td>„Dojrzały erytrocyt ssaka ma DNA, skoro jest komórką"</td><td>Dojrzały erytrocyt ssaka nie ma jądra</td><td>nie ma pełnego DNA</td></tr>
-</tbody></table></div>
-<h4>12.2. Klinika 2.0 — pięć pełnych przykładów</h4>
-<p>Przykład 1 — „Gameta ma tyle samo chromosomów co komórka ciała"</p>
-<ul>
-<li><strong>Błąd:</strong> „Gameta ma 46 chromosomów, jak każda komórka."</li>
-</ul>
-<ul>
-<li><strong>Znajdź:</strong> Mylenie n z 2n.</li>
-</ul>
-<ul>
-<li><strong>Popraw:</strong> Gameta ma <strong>23 chromosomy (n)</strong>.</li>
-</ul>
-<ul>
-<li><strong>Reguła:</strong> Mejoza redukuje 2n → n.</li>
-</ul>
-<ul>
-<li><strong>Dlaczego:</strong> Po zapłodnieniu 23 + 23 = 46 (zygota 2n).</li>
-</ul>
-<ul>
-<li><strong>Pułapka:</strong> „Gameta = komórka ciała" — <strong>nie</strong>.</li>
-</ul>
-<p>Przykład 2 — „Płeć zależy od komórki jajowej"</p>
-<ul>
-<li><strong>Błąd:</strong> „Matka decyduje o płci, bo daje X albo Y."</li>
-</ul>
-<ul>
-<li><strong>Znajdź:</strong> Brak rozróżnienia X od Y.</li>
-</ul>
-<ul>
-<li><strong>Popraw:</strong> Komórka jajowa zawsze ma X. <strong>Plemnik</strong> wnosi X lub Y.</li>
-</ul>
-<ul>
-<li><strong>Reguła:</strong> Płeć zależy od plemnika.</li>
-</ul>
-<ul>
-<li><strong>Dlaczego:</strong> jajo X + plemnik X → XX; jajo X + plemnik Y → XY.</li>
-</ul>
-<ul>
-<li><strong>Pułapka:</strong> „Wina matki, że syn" — <strong>błędne</strong> i krzywdzące.</li>
-</ul>
-<p>Przykład 3 — „Grupa 0 to brak genów"</p>
-<ul>
-<li><strong>Błąd:</strong> „Grupa 0 oznacza brak genu grupy krwi."</li>
-</ul>
-<ul>
-<li><strong>Popraw:</strong> Grupa 0 to genotyp <strong>ii</strong> — dwa recesywne allele.</li>
-</ul>
-<ul>
-<li><strong>Reguła:</strong> Każdy ma dwa allele ABO: Iᴬ, Iᴮ lub i.</li>
-</ul>
-<ul>
-<li><strong>Dlaczego:</strong> Allel i nie koduje antygenu A ani B — dlatego brak antygenów na erytrocytach.</li>
-</ul>
-<ul>
-<li><strong>Pułapka:</strong> „0 = nic" — nie. To <strong>konkretna konfiguracja genów</strong>.</li>
-</ul>
-<p>Przykład 4 — „Krew = narząd"</p>
-<ul>
-<li><strong>Błąd:</strong> „Krew to narząd, jak serce."</li>
-</ul>
-<ul>
-<li><strong>Popraw:</strong> Krew to <strong>tkanka płynna</strong>.</li>
-</ul>
-<ul>
-<li><strong>Reguła:</strong> Narząd = zbiór tkanek o określonej funkcji (np. serce).</li>
-</ul>
-<ul>
-<li><strong>Dlaczego:</strong> Krew nie ma stałego kształtu, krąży w naczyniach.</li>
-</ul>
-<ul>
-<li><strong>Pułapka:</strong> Potoczne „krew to narząd" — <strong>nie</strong>.</li>
-</ul>
-<p>Przykład 5 — „Wszystkie komórki ciała mają 46 chromosomów"</p>
-<ul>
-<li><strong>Błąd:</strong> „Każda komórka człowieka ma 46 chromosomów."</li>
-</ul>
-<ul>
-<li><strong>Popraw:</strong> Większość ma 46 — ale:</li>
-</ul>
-<ul>
-<li>gamety mają 23;</li>
-</ul>
-<ul>
-<li>dojrzały erytrocyt ssaka nie ma jądra (i nie ma 46 chromosomów).</li>
-</ul>
-<ul>
-<li><strong>Reguła:</strong> „46 = typowa liczba w komórce somatycznej".</li>
-</ul>
-<ul>
-<li><strong>Pułapka:</strong> absolutne „każda" — <strong>nie</strong>.</li>
-</ul>
-<ol start="13">
-<li>Obserwacja / model</li>
-</ol>
-<p>Problem: Jakie grupy krwi mają członkowie mojej rodziny?
-Hipoteza: Możliwe różne kombinacje (zgodnie z modelem ABO).
-Materiał: dane rodzinne (grupy krwi rodziców, rodzeństwa, dziadków).
-Obserwacja: Spisujemy grupy krwi.
-Wniosek: Grupa krwi dziedziczy się zgodnie z modelem ABO (L019).
-Ograniczenia: mała próba, brak danych o innych układach (Rh, HLA).
-BHP: brak — dane rodzinne za zgodą.</p>
-<p>To <strong>model ankietowy</strong>, nie eksperyment laboratoryjny. Wnioski z małej próby są ograniczone.</p>
-<ol start="14">
-<li>Ćwiczenia TRENING</li>
-</ol>
-<h4>14A. Mini-check (5 pytań)</h4>
-<ul>
-<li>Jakie układy człowieka są istotne dla genetyki?</li>
-</ul>
-<ul>
-<li>Ile chromosomów ma gameta?</li>
-</ul>
-<ul>
-<li>Ile chromosomów ma zygota?</li>
-</ul>
-<ul>
-<li>Kto decyduje o płci — plemnik czy komórka jajowa?</li>
-</ul>
-<ul>
-<li>Co to antygen?</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>Krwionośny, rozrodczy, nerwowy/hormonalny, odpornościowy.</li>
-</ul>
-<ul>
-<li>23 (n).</li>
-</ul>
-<ul>
-<li>46 (2n) — po połączeniu dwóch gamet.</li>
-</ul>
-<ul>
-<li>Plemnik — wnosi X lub Y; jajo zawsze X.</li>
-</ul>
-<ul>
-<li>Cząsteczka (białko/cukier) na powierzchni komórki, rozpoznawana przez układ odpornościowy.</li>
-</ul>
-<h4>14B. Ćwiczenie prowadzone</h4>
-<p><strong>Dane:</strong> Matka 0 (ii), ojciec AB (IᴬIᴮ).</p>
-<p><strong>Pytanie:</strong> Jakie grupy może mieć dziecko?</p>
-<p><strong>Rozumowanie:</strong></p>
-<ul>
-<li>Gamety matki: <code>i</code>, <code>i</code>.</li>
-</ul>
-<ul>
-<li>Gamety ojca: <code>Iᴬ</code>, <code>Iᴮ</code>.</li>
-</ul>
-<ul>
-<li>Możliwe genotypy dziecka: <code>Iᴬi</code> (grupa A) lub <code>Iᴮi</code> (grupa B).</li>
-</ul>
-<p><strong>Odpowiedź:</strong> Dziecko może mieć grupę A lub B (nigdy 0, nigdy AB).</p>
-<h4>14C. Ćwiczenia samodzielne</h4>
-<h5>A. Podstawa A</h5>
-<ul>
-<li>Jakie układy człowieka znasz?</li>
-</ul>
-<ul>
-<li>Ile chromosomów ma gameta?</li>
-</ul>
-<ul>
-<li>Co to zygota?</li>
-</ul>
-<ul>
-<li>Kto decyduje o płci?</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>Np. krwionośny, rozrodczy, nerwowy, odpornościowy, pokarmowy.</li>
-</ul>
-<ul>
-<li>23 (n).</li>
-</ul>
-<ul>
-<li>Komórka powstała z połączenia plemnika i komórki jajowej — ma 2n = 46.</li>
-</ul>
-<ul>
-<li>Plemnik — wnosi X lub Y.</li>
-</ul>
-<h5>B. Trening B</h5>
-<ul>
-<li>Matka A, ojciec B — jakie grupy może mieć dziecko?</li>
-</ul>
-<ul>
-<li>Dlaczego grupy krwi są ważne przy transfuzji?</li>
-</ul>
-<ul>
-<li>Popraw: „Gameta ma 46 chromosomów".</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>Zależy od genotypów rodziców. Możliwe grupy: A, B, AB, 0 (jeśli oboje rodzice są heterozygotami).</li>
-</ul>
-<ul>
-<li>Bo niezgodna grupa może wywołać reakcję — przeciwciała biorcy mogą zaatakować krwinki dawcy.</li>
-</ul>
-<ul>
-<li>Gameta ma <strong>23</strong> chromosomy (n), nie 46.</li>
-</ul>
-<h5>C. Ambitne C</h5>
-<ul>
-<li>Matka 0, ojciec AB — jakie grupy krwi może mieć dziecko? Uzasadnij.</li>
-</ul>
-<ul>
-<li>Dlaczego krew ma wiele układów antygenów?</li>
-</ul>
-<ul>
-<li>Połącz krew z genetyką — dlaczego to cecha dziedziczna?</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>Grupa A lub B. Matka ii daje tylko <code>i</code>; ojciec AB daje <code>Iᴬ</code> lub <code>Iᴮ</code>. Dziecko: Iᴬi (A) lub Iᴮi (B).</li>
-</ul>
-<ul>
-<li>Na erytrocytach jest wiele różnych antygenów; każdy układ to odrębne geny.</li>
-</ul>
-<ul>
-<li>Bo antygeny ABO są kodowane przez konkretne allele: Iᴬ, Iᴮ, i. Dziedziczą się zgodnie z regułami Mendla (L019).</li>
-</ul>
-<h5>D. Zaawansowane D</h5>
-<ul>
-<li>Co to HLA? Do czego służy?</li>
-</ul>
-<ul>
-<li>Co to konflikt Rh (idea)?</li>
-</ul>
-<ul>
-<li>Czy dziecko może mieć grupę AB, jeśli matka ma 0?</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>HLA = układ zgodności tkankowej — wiele genów kodujących antygeny na powierzchni komórek. Istotny przy przeszczepach.</li>
-</ul>
-<ul>
-<li>Sytuacja, gdy matka Rh− a płód Rh+. Układ odpornościowy matki może wytworzyć przeciwciała anty-D, zagrażające kolejnym ciążom Rh+. Profilaktyka — immunoglobuliny anty-D.</li>
-</ul>
-<ul>
-<li><strong>Nie</strong> — matka ii nie może dać Iᴬ ani Iᴮ.</li>
-</ul>
-<h4>14D. PROBLEM / THINK KONKURS</h4>
-<p>Matka ma grupę 0, ojciec ma grupę A, a dziecko ma grupę AB. Czy to możliwe? Uzasadnij.
-Pokaż odpowiedź</p>
-<p><strong>Nie jest możliwe.</strong></p>
-<p>Matka 0 = genotyp ii. Może dać tylko allel <code>i</code>. Aby dziecko miało grupę AB, musiałoby dostać Iᴬ od jednego rodzica i Iᴮ od drugiego. Matka nie ma Iᴮ, ojciec A może dać co najwyżej Iᴬ. Zatem dziecko nie może być AB.</p>
-<h4>Drabinka trudności</h4>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Zadanie</th></tr></thead>
-<tbody>
-<tr><td>ODTWÓRZ</td><td>Ile chromosomów ma gameta? Zygota?</td></tr>
-<tr><td>ZASTOSUJ</td><td>Ustal grupy krwi dziecka na podstawie genotypów rodziców.</td></tr>
-<tr><td>WYJAŚNIJ</td><td>Dlaczego grupy krwi są ważne przy transfuzji?</td></tr>
-<tr><td>ODKRYJ</td><td>Kto decyduje o płci?</td></tr>
-<tr><td>POŁĄCZ</td><td>Połącz krew z genetyką (ABO, L019).</td></tr>
-<tr><td>ZAKWESTIONUJ</td><td>Czy dziecko może mieć grupę AB, jeśli matka ma 0?</td></tr>
-</tbody></table></div>
-<ol start="15">
-<li>Zadania egzaminacyjne E8 — z uzasadnieniem</li>
-</ol>
-<p>Zadanie 1</p>
-<p>Matka ma grupę krwi 0, ojciec ma grupę krwi B. Dziecko ma grupę krwi B. Czy to możliwe? Uzasadnij, posługując się genotypami.
-Pokaż model odpowiedzi</p>
-<p><strong>Tak, jest to możliwe.</strong></p>
-<p>Matka 0 = genotyp ii → daje tylko allel <code>i</code>.</p>
-<p>Ojciec B = genotyp IᴮIᴮ lub Iᴮi.</p>
-<p>Dziecko B = genotyp IᴮIᴮ lub Iᴮi. Skoro matka daje <code>i</code>, dziecko musi mieć genotyp <strong>Iᴮi</strong> (grupa B). Ojciec musi więc mieć co najmniej jeden allel Iᴮ — co jest zgodne z grupą B.</p>
-<p><strong>Wniosek:</strong> dziecko może mieć grupę B.</p>
-<p>Zadanie 2</p>
-<p>Uczeń napisał: „Gameta ma 46 chromosomów, bo jest komórką ciała."</p>
-<p><strong>Oceń prawdziwość zdania i wyjaśnij błąd.</strong>
-Pokaż model odpowiedzi</p>
-<p><strong>Zdanie jest fałszywe.</strong></p>
-<p><strong>Wyjaśnienie:</strong> Gameta nie jest komórką ciała. Gameta to komórka rozrodcza o liczbie chromosomów <strong>n = 23</strong>. Powstaje w procesie mejozy, która redukuje 2n → n. Dzięki temu po zapłodnieniu (23 + 23 = 46) zygota znów ma 2n = 46.</p>
-<p>Zadanie 3</p>
-<p>Kobieta z grupą krwi Rh− spodziewa się dziecka. Ojciec dziecka ma grupę Rh+. Wyjaśnij, dlaczego lekarz może zalecić profilaktykę (podanie immunoglobulin anty-D).
-Pokaż model odpowiedzi</p>
-<p>Jeżeli dziecko odziedziczy Rh+ po ojcu, jego erytrocyty będą miały antygen D. Krew płodu może wejść w kontakt z krwią matki (np. podczas porodu). Układ odpornościowy matki Rh− rozpozna antygen D jako obcy i może wytworzyć przeciwciała anty-D.</p>
-<p>W kolejnej ciąży z płodem Rh+ te przeciwciała mogą zaatakować erytrocyty płodu. Dlatego podaje się immunoglobuliny anty-D, żeby zapobiec wytworzeniu przeciwciał przez matkę.</p>
-<p>Zadanie 4</p>
-<p>Wyjaśnij jednym zdaniem, dlaczego „gameta ma 23 chromosomy" jest informacją kluczową dla zrozumienia dziedziczenia.
-Pokaż model odpowiedzi</p>
-<p>Ponieważ po połączeniu dwóch gamet (23 + 23 = 46) powstaje zygota z 2n = 46 — stała liczba chromosomów w każdym pokoleniu. Bez redukcji liczby chromosomów w mejozie liczba chromosomów podwajałaby się w każdym pokoleniu.</p>
-<ol start="16">
-<li>Fiszki POWTÓRKA</li>
-</ol>
-<p>Ile chromosomów ma gameta człowieka?
-<strong>23 chromosomy (n)</strong>
-podstawa</p>
-<p>Ile chromosomów ma zygota człowieka?
-<strong>46 chromosomów (2n)</strong>
-podstawa</p>
-<p>Kto decyduje o płci dziecka?
-<strong>Plemnik — wnosi X albo Y</strong>
-podstawa</p>
-<p>Jakie grupy krwi wyróżniamy w układzie ABO?
-<strong>0, A, B, AB</strong>
-podstawa</p>
-<p>Co to HLA?
-<strong>Układ zgodności tkankowej (wiele genów) — istotny przy przeszczepach</strong>
-ambitny</p>
-<p>Czy krew to narząd?
-<strong>Nie — to tkanka płynna</strong>
-pułapka</p>
-<p>Co to antygen?
-<strong>Cząsteczka na powierzchni komórki rozpoznawana przez układ odpornościowy</strong>
-podstawa</p>
-<p>Jaka jest różnica między n a 2n?
-<strong>n = haploidalna (gameta, 23); 2n = diploidalna (ciało, 46)</strong>
-podstawa</p>
-<p>Od kogo syn dostaje chromosom X?
-<strong>Od matki (od ojca dostaje Y)</strong>
-ambitny</p>
-<p>Co to konflikt Rh?
-<strong>Sytuacja matka Rh− / płód Rh+ — profilaktyka immunoglobuliną anty-D</strong>
-ambitny</p>
-<p>Czy wszystkie komórki człowieka mają 46 chromosomów?
-<strong>Nie — gamety mają 23; dojrzały erytrocyt ssaka nie ma jądra</strong>
-E8</p>
-<p>Jak zapisujemy genotyp grupy 0?
-<strong>ii</strong>
-podstawa</p>
-<p>Co oznacza Rh+ i Rh−?
-<strong>Rh+ = obecny antygen D; Rh− = brak antygenu D</strong>
-podstawa</p>
-<p>Gdzie powstają gamety u człowieka?
-<strong>W gonadach: jądra (plemniki) i jajniki (komórki jajowe)</strong>
-podstawa</p>
-<p>Dlaczego jedna cecha może zależeć od wielu genów?
-<strong>Bo istnieje dziedziczenie wielogenowe (np. wzrost, kolor skóry)</strong>
-ambitny</p>
-<p>Skąd się bierze DNA mitochondrialne (mtDNA) i jak się dziedziczy?
-<strong>Z mitochondriów; u człowieka prawie zawsze po matce</strong>
-ambitny</p>
-<ol start="17">
-<li>Test końcowy (3+2+2+1) TRENING</li>
-</ol>
-<p>Format 3+2+2+1: 3 zadania podstawowe, 2 treningowe, 2 ambitne, 1 zaawansowane.</p>
-<ul>
-<li>(P) Ile chromosomów ma gameta?</li>
-</ul>
-<ul>
-<li>(P) Ile chromosomów ma zygota?</li>
-</ul>
-<ul>
-<li>(P) Kto decyduje o płci?</li>
-</ul>
-<ul>
-<li>(T) Matka 0, ojciec AB — jakie grupy krwi może mieć dziecko?</li>
-</ul>
-<ul>
-<li>(T) Popraw: „Gameta ma 46 chromosomów".</li>
-</ul>
-<ul>
-<li>(A) Dlaczego grupy krwi są ważne przy transfuzji?</li>
-</ul>
-<ul>
-<li>(A) Co to HLA?</li>
-</ul>
-<ul>
-<li>(Z) Matka 0, dziecko AB — czy to możliwe? Uzasadnij.</li>
-</ul>
-<p>Pokaż odpowiedzi</p>
-<ul>
-<li>23 (n).</li>
-</ul>
-<ul>
-<li>46 (2n).</li>
-</ul>
-<ul>
-<li>Plemnik — wnosi X lub Y; jajo zawsze X.</li>
-</ul>
-<ul>
-<li>Grupa A (Iᴬi) lub grupa B (Iᴮi).</li>
-</ul>
-<ul>
-<li>Gameta ma 23 chromosomy (n), nie 46.</li>
-</ul>
-<ul>
-<li>Bo niezgodna grupa może wywołać reakcję układu odpornościowego — przeciwciała zaatakują krwinki dawcy.</li>
-</ul>
-<ul>
-<li>HLA = układ zgodności tkankowej — wiele genów; istotny przy przeszczepach.</li>
-</ul>
-<ul>
-<li><strong>Nie jest możliwe</strong> — matka ii daje tylko <code>i</code>, nie może dać Iᴬ ani Iᴮ. Grupa AB wymaga obu tych alleli.</li>
-</ul>
-<ol start="18">
-<li>Checklista</li>
-</ol>
-<ul>
-<li>☐ Wiem, że cechy organizmu wynikają z komórek i genów.</li>
-</ul>
-<ul>
-<li>☐ Wiem, które układy człowieka są istotne dla genetyki.</li>
-</ul>
-<ul>
-<li>☐ Znam różnicę: gameta (n = 23) vs zygota (2n = 46).</li>
-</ul>
-<ul>
-<li>☐ Wiem, kto decyduje o płci (plemnik).</li>
-</ul>
-<ul>
-<li>☐ Rozumiem znaczenie grup krwi (ABO, Rh).</li>
-</ul>
-<ul>
-<li>☐ Rozumiem ideę HLA (ambitny).</li>
-</ul>
-<ul>
-<li>☐ Wiem, że krew to tkanka, nie narząd.</li>
-</ul>
-<ul>
-<li>☐ Wiem, że dojrzały erytrocyt ssaka nie ma jądra.</li>
-</ul>
-<ul>
-<li>☐ Znam ideę konfliktu Rh (zaawansowany).</li>
-</ul>
-<ul>
-<li>☐ Wiem, że istnieje dziedziczenie wielogenowe (ambitny).</li>
-</ul>
-<ol start="19">
-<li>Mapa pojęć</li>
-</ol>
-<p>[schemat SVG w HTML]</p>
-<!-- OPIS: Miejsce na schemat SVG opisany w lekcji; przed publikacją HTML grafika musi pokazywać wskazane zależności, a nie służyć jako dekoracja. -->
-<p>Mapa pojęć L002 — od ciała człowieka do genetyki.</p>
-<ol start="20">
-<li>Co dalej? Jak się uczyć?</li>
-</ol>
-<p><strong>Następna lekcja:</strong> L003 — diagnoza startowa genetyki (sprawdzenie, co już wiesz przed L010–L021).</p>
-<p><strong>Most wstecz:</strong> L001 (komórka → jądro = większość DNA) → L002 (krew, gamety) → L003 (diagnoza) → L010 (cechy) → L011 (DNA).</p>
-<p><strong>Plan nauki:</strong></p>
-<ul>
-<li>Ściąga — zwłaszcza cztery liczby i układ krwionośny.</li>
-</ul>
-<ul>
-<li>Przykład prowadzony — matka 0 / ojciec A.</li>
-</ul>
-<ul>
-<li>Mini-check.</li>
-</ul>
-<ul>
-<li>Ćwiczenia A i B.</li>
-</ul>
-<ul>
-<li>Fiszki.</li>
-</ul>
-<ul>
-<li>Test końcowy.</li>
-</ul>
-<ol start="21">
-<li>Słownik</li>
-</ol>
-<div class="table-wrap"><table>
-<thead><tr><th>Termin</th><th>Definicja</th></tr></thead>
-<tbody>
-<tr><td>Krew</td><td>Tkanka płynna — osocze + elementy morfotyczne (erytrocyty, leukocyty, płytki)</td></tr>
-<tr><td>Erytrocyt</td><td>Czerwona krwinka — transportuje tlen dzięki hemoglobinie; dojrzały nie ma jądra</td></tr>
-<tr><td>Antygen</td><td>Cząsteczka na powierzchni komórki, rozpoznawana przez układ odpornościowy</td></tr>
-<tr><td>Gameta</td><td>Komórka rozrodcza (n = 23 u człowieka)</td></tr>
-<tr><td>Zygota</td><td>Komórka po połączeniu gamet (2n = 46 u człowieka)</td></tr>
-<tr><td>2n</td><td>Diploidalna liczba chromosomów (46 u człowieka)</td></tr>
-<tr><td>n</td><td>Haploidalna liczba chromosomów (23 u człowieka)</td></tr>
-<tr><td>HLA</td><td>Układ zgodności tkankowej — wiele genów; istotny przy przeszczepach</td></tr>
-<tr><td>Rh</td><td>Układ grupowy krwi — obecność/brak antygenu D</td></tr>
-<tr><td>Konflikt Rh</td><td>Sytuacja matka Rh− / płód Rh+; profilaktyka immunoglobuliną anty-D</td></tr>
-<tr><td>Mejoza</td><td>Podział redukcyjny (2n → n) — patrz L015</td></tr>
-<tr><td>Mitoza</td><td>Podział zachowawczy (2n → 2n) — patrz L014</td></tr>
-<tr><td>mtDNA</td><td>DNA mitochondrialny — u człowieka dziedziczony prawie zawsze po matce</td></tr>
-<tr><td>Dziedziczenie wielogenowe</td><td>Cecha zależy od wielu genów (np. wzrost, kolor skóry)</td></tr>
-</tbody></table></div>
-<ol start="22">
-<li>Dodatek — ciekawostki ZAAWANSOWANY</li>
-</ol>
-<h4>22.1. Krew w liczbach</h4>
-<ul>
-<li>Dorosły człowiek ma ok. <strong>4,5–6 litrów</strong> krwi.</li>
-</ul>
-<ul>
-<li>Jeden erytrocyt żyje ok. <strong>120 dni</strong>.</li>
-</ul>
-<ul>
-<li>W jednej kropli krwi jest ok. <strong>5 milionów erytrocytów</strong>.</li>
-</ul>
-<ul>
-<li>Szpik kostny produkuje ok. <strong>2 milionów erytrocytów na sekundę</strong>.</li>
-</ul>
-<h4>22.2. Ciekawostki o chromosomach</h4>
-<ul>
-<li>Największy chromosom człowieka (chromosom 1) zawiera ok. 250 milionów par zasad.</li>
-</ul>
-<ul>
-<li>Chromosom Y jest znacznie mniejszy niż X i zawiera mniej genów.</li>
-</ul>
-<ul>
-<li>U człowieka chromosomy płci oznaczamy literami X i Y — w innych organizmach mogą być inne systemy (np. u ptaków: ZZ/ZW).</li>
-</ul>
-<h4>22.3. Zadanie olimpijskie</h4>
-<p><strong>Pytanie:</strong> Matka ma grupę 0 (ii), ojciec ma grupę AB (IᴬIᴮ). Jakie grupy krwi mogą mieć ich dzieci? Uzasadnij, korzystając z gamet.</p>
-<p><strong>Rozwiązanie:</strong></p>
-<ul>
-<li>Gamety matki: wszystkie <code>i</code>.</li>
-</ul>
-<ul>
-<li>Gamety ojca: <code>Iᴬ</code> lub <code>Iᴮ</code>.</li>
-</ul>
-<ul>
-<li>Możliwe genotypy dziecka: <code>Iᴬi</code> (grupa A) lub <code>Iᴮi</code> (grupa B).</li>
-</ul>
-<p><strong>Odpowiedź:</strong> Dziecko może mieć grupę A lub B. <strong>Nigdy 0 ani AB</strong> — matka nie ma Iᴬ/Iᴮ, ojciec nie ma i.</p>
-<ol start="23">
-<li>Połączenia międzyprzedmiotowe</li>
-</ol>
-<ul>
-<li><strong>Chemia:</strong> skład krwi (białka, sole mineralne, woda, pH).</li>
-</ul>
-<ul>
-<li><strong>Matematyka:</strong> prawdopodobieństwo (grupy krwi), statystyka (dane rodzinne).</li>
-</ul>
-<ul>
-<li><strong>Medycyna:</strong> transfuzje, transplantacje, konflikt Rh.</li>
-</ul>
-<ul>
-<li><strong>Etyka:</strong> poradnictwo genetyczne, choroby dziedziczne.</li>
-</ul>
-<ul>
-<li><strong>Biologia:</strong> anatomia człowieka, rozrodczość, genetyka.</li>
-</ul>
-<ol start="24">
-<li>Zadania z życia codziennego (z modelami odpowiedzi)</li>
-</ol>
-<p><strong>1. Dlaczego grupy krwi są ważne przy transfuzji?</strong>
-Model odpowiedzi</p>
-<p>Bo przy niezgodnej grupie krwi przeciwciała biorcy mogą zaatakować erytrocyty dawcy. Antygeny A, B, D muszą być zgodne. Dlatego przed transfuzją bada się grupę krwi i Rh.</p>
-<p><strong>2. Jak dziedziczy się płeć u człowieka?</strong>
-Model odpowiedzi</p>
-<p>Komórka jajowa zawsze ma chromosom X. Plemnik ma X albo Y. Jeśli plemnik wnosi X — powstaje zygota XX (dziewczynka). Jeśli wnosi Y — powstaje zygota XY (chłopiec). O płci decyduje więc plemnik.</p>
-<p><strong>3. Dlaczego matka Rh− potrzebuje profilaktyki w ciąży z płodem Rh+?</strong>
-Model odpowiedzi</p>
-<p>Jeśli matka jest Rh−, a płód Rh+, krew płodu może wejść w kontakt z krwią matki. Układ odpornościowy matki rozpozna antygen D jako obcy i może wytworzyć przeciwciała anty-D. W kolejnych ciążach z płodem Rh+ te przeciwciała mogą zaatakować erytrocyty płodu. Dlatego podaje się immunoglobuliny anty-D — żeby zapobiec wytworzeniu przeciwciał.</p>
-<p><strong>4. Dlaczego rodzeństwo może mieć różne grupy krwi?</strong>
-Model odpowiedzi</p>
-<p>Bo każde dziecko dostaje inną kombinację alleli od rodziców. Rodzice heterozygotyczni (np. Iᴬi × Iᴮi) mogą mieć dzieci z grupą A, B, AB lub 0 — zależnie od tego, które allele trafią do danej zygoty.</p>
-<p><strong>5. Dlaczego krew jest dobrym materiałem do badania DNA?</strong>
-Model odpowiedzi</p>
-<p>Bo leukocyty w krwi mają jądra komórkowe z pełnym DNA. Można z nich wyizolować materiał genetyczny. <em>Uwaga: dojrzałe erytrocyty ssaka jądra nie mają — DNA pochodzi od leukocytów.</em></p>
-<ol start="25">
-<li>Status lekcji</li>
-</ol>
-<p>Wersja 5.0 (2026-09-13) — przebudowa „od podstaw do zaawansowanych"</p>
-<p>Lekcja L002 przebudowana z myślą o <strong>moście do genetyki</strong> (nie pełna anatomia). Uściślono definicje (krew jako tkanka, nie narząd; grupa 0 = ii; rola plemnika w dziedziczeniu płci), dodano warstwy: rozbudowaną sekcję o krwi, gametach i płci, klinikę błędów z 5 pełnymi przykładami, model odpowiedzi do zadań, sekcję z życia z 5 modelami, tabelę HLA i konfliktu Rh jako rozszerzenie dla chętnych.</p>
-<p><strong>BIOLOGIA L002 v5.0</strong> · Powtórka: człowiek (wybrane) · most pod genetykę · 2026</p>
-<p>Ucz się świadomie, nie na pamięć.</p>
-<details><summary>Wcześniejsza warstwa MD L002 (zachowana)</summary>
-<details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W1 — wynik (2026-10-09, GPT-6)</h3>
-<ul>
-<li>Przeprowadzono kontrolę redakcyjną i kontrolę oznaczeń wizualizacji; dopisano <code>@opis</code> bezpośrednio pod blokami <code>[BIO: DIAGRAM]</code> tam, gdzie go brakowało.</li>
-<li>Zachowano dotychczasową treść i kody lekcji; nie usuwano wcześniejszych wersji ani banków zadań.</li>
-<li>Zwrócono uwagę na rozróżnienie modelu od rzeczywistości oraz na to, że schematy przepływu pokazują uproszczone relacje.</li>
-<li><strong>Ograniczenie:</strong> nie jest to pełna niezależna walidacja wszystkich danych i kluczy zadań; przed publikacją wymagane jest sprawdzenie merytoryczne przez nauczyciela biologii.</li>
-</ul>
+</details>
+<details class="adv"><summary>Zadanie K1 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>U człowieka mitochondria dziedziczymy prawie wyłącznie po matce. Kobieta ma chorobę wywołaną mutacją w DNA mitochondrium, mąż jest zdrowy. Które dzieci mogą odziedziczyć mutację? Czy to dziedziczenie sprzężone z chromosomem X?</p>
+<p><strong>Rozwiązanie.</strong> <strong>Wszystkie</strong>, synowie i córki, bo mitochondria pochodzą z komórki jajowej. <strong>Nie</strong>, gen nie leży na żadnym chromosomie w jądrze. Choroba ojca nie przeszłaby na dzieci.</p>
+<p><strong>Punktacja:</strong> po 1 pkt za dzieci, za X i za uzasadnienie. <strong>Pułapka:</strong> „po matce” nie znaczy „na X”.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">6</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Sinice to bakterie prowadzące fotosyntezę."><h5>1. Od jakich organizmów pochodzą chloroplasty?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">od pierwotniaków</button><button type="button" class="quiz-opt" data-a="0">od sinic</button><button type="button" class="quiz-opt" data-a="1">od grzybów</button><button type="button" class="quiz-opt" data-a="2">od wirusów</button></div></div><div class="quiz-q" data-ok="0" data-fb="Mięśnie mają dużo mitochondriów, bo potrzebują energii. O pochodzeniu to nie mówi."><h5>2. Dowodem na endosymbiozę nie jest</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">obecność mitochondriów w mięśniach</button><button type="button" class="quiz-opt" data-a="2">dwie błony</button><button type="button" class="quiz-opt" data-a="1">koliste DNA mitochondriów</button><button type="button" class="quiz-opt" data-a="3">rybosomy podobne do bakteryjnych</button></div></div><div class="quiz-q" data-ok="0" data-fb="Fotosynteza nie zastępuje oddychania."><h5>3. Komórka liścia zawiera</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">ani jedne, ani drugie</button><button type="button" class="quiz-opt" data-a="1">tylko chloroplasty</button><button type="button" class="quiz-opt" data-a="0">mitochondria i chloroplasty</button><button type="button" class="quiz-opt" data-a="2">tylko mitochondria</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">7</span> Słownik</div>
+<dl><div class="def-item"><dt>Endosymbioza</dt><dd>życie jednego organizmu wewnątrz komórki drugiego z obopólną korzyścią</dd></div><div class="def-item"><dt>Teoria endosymbiozy</dt><dd>wyjaśnienie, że mitochondria i chloroplasty pochodzą od bakterii</dd></div><div class="def-item"><dt>Organellum półautonomiczne</dt><dd>część komórki z własnym DNA, zależna jednak od jądra</dd></div><div class="def-item"><dt>Sinice</dt><dd>bakterie prowadzące fotosyntezę z wydzielaniem tlenu</dd></div><div class="def-item"><dt>Teoria naukowa</dt><dd>wyjaśnienie poparte wieloma dowodami</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">8</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Mitochondria pochodzą od</span><span class="back">bakterii tlenowych</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Chloroplasty pochodzą od</span><span class="back">sinic</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Cztery ślady</span><span class="back">DNA, rybosomy, dwie błony, podział</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co było pierwsze?</span><span class="back">mitochondrium</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Półautonomiczne</span><span class="back">własne DNA, ale zależne od jądra</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Mitochondria dziedziczymy</span><span class="back">prawie wyłącznie po matce</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">9</span> Mosty i ciekawostki</div>
+<p><strong>Genetyka:</strong> DNA mitochondriów pomaga śledzić linie matek przez tysiące lat. <strong>Ekologia:</strong> porost i korzenie z grzybami to symbioza, którą możesz zobaczyć.</p>
+<div class="card card-extra">
+<span class="card-label">Odrzucana wiele razy</span>
+<p>Lynn Margulis opublikowała swoją pracę o endosymbiozie w 1967 roku, po kilkunastu odmowach czasopism. Dziś jest w podręcznikach.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Ślimak na słońce</span>
+<p>Morski ślimak <em>Elysia chlorotica</em> zjada glony i przechowuje ich chloroplasty w swoim ciele. Jest zielony jak liść i długo obywa się bez jedzenia.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Tysiące lokatorów</span>
+<p>Komórka jajowa człowieka ma ich ponad sto tysięcy, a dojrzała czerwona krwinka ani jednego.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">10</span> Źródła</div>
+<ul>
+<li>ZPE: „Teoria endosymbiozy”, https://zpe.gov.pl/a/teoria-endosymbiozy/D44CTS68G; „Mitochondria i chloroplasty”, https://zpe.gov.pl/a/D19VF7yYz; wiek pierwszej endosymbiozy: https://zpe.gov.pl/pdf/PLSg3Gf8i (wyniki wyszukiwania 2026-12-22).</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
+</ul>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<h3>LOG ZMIAN — 2026-12-22</h3>
+<p>Napisana od nowa. Poprzedni plik miał tylko krótki szkic, a resztę zajmował wklejony wykład lekcji L002 (zachowany w <code>biologia/niewykorzystane/2026-12-22_porzadki/BIO.01.L002_wyklad_v5.0.md</code>). Grafika ta sama: <code>endosymbioza</code>.</p>
 </details>
 </section>
-
+<footer class="footer"><p><strong>BIOLOGIA L001A</strong> · Teoria endosymbiozy · 2026</p></footer>
 </main>
 <script>
 /* bio-core.js — rdzeń biblioteki grafik BIO (v0.2): montaż, prymitywy, efekty i pomocnicze.
@@ -2104,7 +1107,7 @@ mount:function(el,o){
   function rys(){lab.textContent='krok '+(k+1)+' / 4';var s=svg(440,210,KR[k][0]);pic.innerHTML='';pic.appendChild(s);
     s.appendChild(S('ellipse',{cx:200,cy:108,rx:150,ry:90,fill:'#f4f8f1',stroke:'#7aa66a','stroke-width':2.5}));s.appendChild(S('ellipse',{cx:150,cy:100,rx:38,ry:30,fill:'#ece4f6',stroke:'#9a7fc0','stroke-width':1.6}));s.appendChild(T(150,100,'jądro',{s:11}));
     s.appendChild(T(200,12,'komórka-gospodarz',{s:12,w:800}));
-    if(k===0){bakt(s,400,70,MI,1,0,1);s.appendChild(T(400,100,'bakteria tlenowa',{s:10.5}));bakt(s,400,160,SI,1,0,1);s.appendChild(T(400,190,'sinica',{s:10.5}))}
+    if(k===0){bakt(s,400,70,MI,1,0,1);s.appendChild(T(400,99,'bakteria',{s:10.5}));s.appendChild(T(400,112,'tlenowa',{s:10.5}));bakt(s,400,160,SI,1,0,1);s.appendChild(T(400,190,'sinica',{s:10.5}))}
     if(k===1){s.appendChild(S('path',{d:'M350 108 q-10 -40 -50 -42 q-20 2 -26 30',fill:'none',stroke:'#7aa66a','stroke-width':2.5}));s.appendChild(S('path',{d:'M350 108 q-10 40 -50 42 q-20 -2 -26 -30',fill:'none',stroke:'#7aa66a','stroke-width':2.5}));bakt(s,310,108,MI,1,0,1);s.appendChild(T(395,108,'„połknięcie”',{s:11,w:700}))}
     if(k>=2){var m=bakt(s,270,72,MI,1,1,1);m.setAttribute('data-k','mito');var c=bakt(s,270,150,k===3?SI:SI,1,1,1);c.setAttribute('data-k','chloro');
       s.appendChild(T(270,104,k===3?'mitochondrium':'bakteria w pęcherzyku',{s:10.5,w:700}));s.appendChild(T(270,182,k===3?'chloroplast (u roślin)':'sinica w pęcherzyku',{s:10.5,w:700}));

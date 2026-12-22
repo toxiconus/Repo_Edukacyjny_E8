@@ -760,7 +760,7 @@ Gdy ciśnienie spada (np. przy wstawaniu), baroreceptory wykrywają mniejsze roz
 1. **Szybko:** ośrodek oddechowy w rdzeniu przedłużonym wykrywa spadek pH i przyspiesza oddech — więcej CO₂ wydychane, pH wraca do normy.
 2. **Wolno:** nerki wydalają jony wodorowe (H⁺) i zatrzymują jony wodorowęglanowe (HCO₃⁻) — to trwa godziny i dni.
 
-$$ CO_2 + H_2O \rightleftharpoons H_2CO_3 \rightleftharpoons H^+ + HCO_3^- $$
+$$ CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻
 
 ::: karta understand | W skrócie — dlaczego po biegu szybko oddychamy
 Mięśnie podczas wysiłku wytwarzają dużo CO₂. CO₂ przechodzi do krwi, gdzie obniża pH. Receptory w naczyniach i rdzeniu przedłużonym to wykrywają i wysyłają sygnał do mięśni oddechowych: „przyspiesz”. Szybszy i głębszy oddech usuwa nadmiar CO₂, pH wraca do normy — i po chwili oddech się uspokaja. To ujemne sprzężenie zwrotne w czystej postaci.

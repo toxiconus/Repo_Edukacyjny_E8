@@ -446,7 +446,7 @@ Uproszczenie: w zadaniach szkolnych terminy „struktura" i „organellum" częs
 
 :::
 
-## 7. Błona komórkowa i transport | [[extra:MASTER]]
+## 7. Błona komórkowa i transport | [[understand:AMBITNE]]
 
 ### 7.1. Funkcje błony komórkowej
 
@@ -594,7 +594,7 @@ Bo wyjaśnia, dlaczego:
 
 :::
 
-## 9. Poziom ambitny | [[extra:MASTER]]
+## 9. Poziom ambitny | [[understand:AMBITNE]]
 
 ### 9.1. Prokariota vs eukariota — pełne porównanie
 
@@ -1082,7 +1082,6 @@ Mapa pojęć L001 — od komórki przez typy do wirusa jako wyjątku.
 :::
 
 ::: karta understand
-**Następna lekcja:** L002 — człowiek (wybrane) → mosty do L015 (komórki haploidalne), L019 (grupy krwi).
 
 Potem **L003** (diagnoza) → **L010** (cechy) → **L011 (DNA)** — najważniejszy most.
 
@@ -1320,7 +1319,7 @@ Start Historia Struktury Typy komórek Hierarchia Energia Błona Teoria Klinika 
 
 <p class="mini-note">Ucz się świadomie, nie na pamięć.</p>
 
-## Z kanonu md — zarys do scalenia
+## LOG — starszy zarys tej lekcji (materiał autora)
 
 ::: adv | Zarys z dawnego pliku L001_komorka_jako_podstawowa_jednostka_zycia.md (treść, której nie było w HTML, do scalenia) | do scalenia
 ### L001 — Komórka jako podstawowa jednostka życia — fundament
@@ -1336,11 +1335,7 @@ Start Historia Struktury Typy komórek Hierarchia Energia Błona Teoria Klinika 
 
 **Co uczeń ma zauważyć:** umiejscowienie DNA bez utożsamiania jądra z DNA.
 
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
 
-**Dział:** Powtórka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Warstwy:** [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]  
 **Poprzednia:** —  
 **Następna:** L002
 
@@ -1369,7 +1364,7 @@ Co jest najmniejszą jednostką życia i gdzie w komórce znajduje się materia�
 
 ---
 
-#### 2. Cele lekcji (+ 80/20)
+#### 2. Cele lekcji
 
 Po lekcji uczeń:
 
@@ -1394,7 +1389,7 @@ Po lekcji uczeń:
 
 ---
 
-#### 3. Co trzeba wiedzieć wcześniej (kompas) · **[PRZYPOMNIENIE]**
+#### 3. Co trzeba wiedzieć wcześniej (kompas)
 
 Nic — to start hierarchii życia.
 
@@ -1415,7 +1410,7 @@ Po lekcji wróć do hipotezy.
 
 ---
 
-#### 5. Ściąga — poziom podstawowy · **[PODSTAWA E8]**
+#### 5. Ściąga — poziom podstawowy [[basic:E8]]
 
 **Komórka** — najmniejsza jednostka życia zdolna do czynności życiowych (przemiana materii, wzrost, reakcja na bodźce; u wielu także podział). **Wirusy nie są komórkami.**
 
@@ -1464,7 +1459,7 @@ Po lekcji wróć do hipotezy.
 
 ---
 
-#### 6. Wyjaśnienie od podstaw · **[PODSTAWA E8]**
+#### 6. Wyjaśnienie od podstaw [[basic:E8]]
 
 - **jądro** — DNA, kieruje pracą komórki,
 - **mitochondrium** — ATP (oddychanie komórkowe),
@@ -1511,7 +1506,7 @@ Most: umiesz wskazać DNA na schemacie? → możesz iść do L011.
 
 ---
 
-#### 7. Poziom ambitny · **[MASTER]**
+#### 7. Poziom ambitny [[understand:AMBITNE]]
 
 | Cecha | Prokariota | Eukariota |
 | ----------------- | ------------------------ | -------------------------- |
@@ -1525,7 +1520,7 @@ DNA w jądrze: transkrypcja oddzielona od translacji — łatwiejsza regulacja (
 
 ---
 
-#### 8. Poziom zaawansowany · **[ZAAWANSOWANY]**
+#### 8. Poziom zaawansowany [[extra:PONAD PROGRAM]]
 
 - **mtDNA** poza jądrem; u człowieka zwykle **po matce**.
 - Rybosomy mitochondrialne zbliżone do bakteryjnych → argument za **endosymbiozą**.
@@ -1722,8 +1717,5 @@ Zasada: nic istotnego nie wyrzucone.
 
 **Wizualizacje HTML L001:** 4 typy komórek + błona≠ściana (`BIO_001_v07_komorka_budowa_funkcje_typy_komorek_teoria_komorkowa.html`).
 
-<!-- ==================== END L001 ==================== -->
 
-
-<!-- ==================== BEGIN L001A ==================== -->
 :::

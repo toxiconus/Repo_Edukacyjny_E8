@@ -1,43 +1,5 @@
 # L012 — Jak DNA jest upakowane w chromosomach?
 
-## KARTA LEKCJI L012
-
-- Numer: L012
-- Tytuł roboczy: Jak DNA jest upakowane
-- Dział: Genetyka
-- Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]
-- Poprzednia: L011 · Następna: L013
-- Status treści: wersja robocza po kontroli wizualnej i redakcyjnej — wymaga niezależnej recenzji biologicznej
-- Status HTML: BIOLOGIA_L012_CHROMOSOMY.html
-- Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać `STATUS: DO UZUPEŁNIENIA` (nie przesuwać numerów)
-- Zasada: nic nie wycinać; treść dopisywać poniżej karty
-
-
-
-## WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
-
-**Główna plansza:** Upakowanie DNA.
-
-`[BIO: DIAGRAM type=FLOW]`
-`DNA → chromatyna → chromosom → chromatydy`
-`[/BIO: DIAGRAM]`
-@opis Schemat strzałkowy coraz silniejszego upakowania: nić DNA → chromatyna (DNA nawinięte na białka) → chromosom widoczny podczas podziału → dwie chromatydy siostrzane po replikacji. Wniosek: to ta sama cząsteczka DNA w różnym stopniu upakowania, a chromosom z dwiema chromatydami zawiera dwie identyczne kopie DNA.
-
-**Co uczeń ma zauważyć:** X nie oznacza automatycznie dwóch chromosomów.
-
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
-
-**Dział:** Genetyka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Warstwy:** [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY] · ([KONKURS])  
-**Poprzednia lekcja:** L011  
-**Następna lekcja:** L013  
-**Źródło synchronizacji:** `BIO_012_v08_jak_DNA_jest_upakowane_w_chromosomach.html` v8.1
-
-> **Zasada redakcyjna tej wersji:** treść wcześniejszego L012 zostaje zachowana, a elementy dodane lub doprecyzowane w HTML v8.1 są przeniesione do MD jako treść merytoryczna. Interaktywne widgety HTML są tutaj opisane jako modele/ćwiczenia, a nie jako kod.
-
----
-
 ## 0. Wprowadzenie + historia + minimum konieczne
 
 ### O co tu właściwie chodzi?
@@ -104,7 +66,7 @@ Jeżeli masz zapamiętać tylko najważniejszy rdzeń przed dalszą nauką:
 
 ## 2. Cele lekcji
 
-### [PODSTAWA E8]
+### [[basic:E8]]
 
 Po tej lekcji uczeń:
 
@@ -117,7 +79,7 @@ Po tej lekcji uczeń:
 - liczy chromosomy, chromatydy i cząsteczki DNA według reguły centromerów,
 - potrafi uwzględnić anafazę w zadaniu dotyczącym liczby chromosomów.
 
-### [MASTER]
+### [[understand:AMBITNE]]
 
 Uczeń:
 
@@ -126,7 +88,7 @@ Uczeń:
 - rozróżnia chromosomy homologiczne i chromatydy siostrzane,
 - rozumie, dlaczego kształt „X” nie oznacza dwóch chromosomów.
 
-### [ZAAWANSOWANY]
+### [[extra:PONAD PROGRAM]]
 
 Uczeń:
 
@@ -150,7 +112,7 @@ Uczeń:
 
 ---
 
-## 3. Co trzeba wiedzieć wcześniej (kompas) · [PRZYPOMNIENIE]
+## 3. Co trzeba wiedzieć wcześniej (kompas)
 
 ### L011 — DNA
 
@@ -186,7 +148,7 @@ A mimo to DNA nadal musi zmieścić się w jądrze o średnicy kilku mikrometró
 
 ---
 
-# 5. Ściąga — definicje precyzyjne · [PODSTAWA E8]
+# 5. Ściąga — definicje precyzyjne [[basic:E8]]
 
 ## 5.1. Co to chromosom?
 
@@ -540,7 +502,7 @@ Dlatego:
 
 ---
 
-# 6. Wyjaśnienie od podstaw — z anafazą · [PODSTAWA E8]
+# 6. Wyjaśnienie od podstaw — z anafazą [[basic:E8]]
 
 ## 6.1. Dlaczego DNA musi być upakowane?
 
@@ -591,7 +553,7 @@ po replikacji.
 
 ## 6.2a. „Centromerometr” — ćwiczenie liczenia
 
-W tym miejscu HTML wykorzystuje interaktywny model. W MD można odtworzyć jego logikę ręcznie.
+Można odtworzyć logikę ręcznie.
 
 ### Przypadek A
 
@@ -1068,7 +1030,7 @@ L020 — mutacje i aneuploidia
 
 ---
 
-# 7. Poziom ambitny · [MASTER]
+# 7. Poziom ambitny [[understand:AMBITNE]]
 
 ## 7.1. Dlaczego upakowanie jest potrzebne?
 
@@ -1146,7 +1108,7 @@ Dwa chromosomy otrzymujemy po rozdzieleniu chromatyd w anafazie.
 
 ---
 
-# 8. Poziom zaawansowany · [ZAAWANSOWANY]
+# 8. Poziom zaawansowany [[extra:PONAD PROGRAM]]
 
 ## 8.1. Nukleosom
 
@@ -1270,7 +1232,7 @@ To materiał poza rdzeniem E8.
 
 ---
 
-# 9. Klinika błędów · [PODSTAWA E8] / [TRENING]
+# 9. Klinika błędów [[basic:E8]]
 
 ## 9.1. Tabela najczęstszych błędów
 
@@ -1378,7 +1340,7 @@ W szkolnym schemacie X zwykle przedstawia jeden chromosom po replikacji.
 
 ---
 
-# 10. Obserwacja / model · [TRENING]
+# 10. Obserwacja / model
 
 ## 10.1. Model liczenia
 
@@ -1421,7 +1383,7 @@ W praktyce laboratoryjnej wykorzystuje się odpowiednie procedury i substancje b
 
 ---
 
-# 11. Ćwiczenia · [TRENING]
+# 11. Ćwiczenia
 
 ## 11A. Mini-check
 
@@ -1513,7 +1475,7 @@ Komórka somatyczna człowieka po fazie S.
 
 ---
 
-# 11D. Czytasz schemat, nie zgadujesz · [KONKURS]
+# 11D. Czytasz schemat, nie zgadujesz [[exam:KONKURS]]
 
 ### Zadanie 1
 
@@ -1723,7 +1685,7 @@ Nie 8.
 
 ---
 
-# 13. Fiszki · [POWTÓRKA]
+# 13. Fiszki
 
 | Pytanie | Odpowiedź |
 |---|---|
@@ -1748,7 +1710,7 @@ Nie 8.
 
 ---
 
-# 14. Test końcowy · [TRENING]
+# 14. Test końcowy
 
 ## Podstawa
 
@@ -1917,7 +1879,7 @@ Szczegóły faz mitozy należą do L014.
 
 ---
 
-# 20. Dodatek zaawansowany · [ZAAWANSOWANY]
+# 20. Dodatek zaawansowany [[extra:PONAD PROGRAM]]
 
 ## 20.1. Nukleosom — szczegóły
 
@@ -2143,63 +2105,7 @@ Lepsze porównanie:
 
 ---
 
-# 25. STATUS LEKCJI
-
-**L012 — synchronizacja z HTML v8.1**
-
-### Zachowane
-
-- cała dotychczasowa treść L012,
-- reguła centromerów,
-- tabela liczenia,
-- ćwiczenia,
-- klinika błędów,
-- fiszki,
-- test,
-- mapa pojęć,
-- słownik,
-- dodatek zaawansowany,
-- zadania z życia,
-- plan nauki.
-
-### Przeniesione / doprecyzowane z HTML v8.1
-
-- ekran „Muszę umieć na E8”,
-- historia odkrycia chromosomów,
-- rozróżnienie 2 m DNA w G1 i około 4 m po replikacji,
-- precyzyjniejsza definicja chromosomu,
-- precyzyjniejsze rozróżnienie chromatyd siostrzanych,
-- centromer + kinetochor,
-- ostrożniejszy opis chromatyny,
-- zastrzeżenie do modelu „30 nm / solenoidu”,
-- pary homologiczne vs chromatydy siostrzane,
-- kariotyp vs kariogram,
-- reguła „X nie znaczy dwa”,
-- anafaza jako osobny etap liczenia,
-- liczenie dla dowolnego `2n`,
-- zadanie „brak informacji”,
-- zadanie „wykrywanie fazy”,
-- zadanie diagnostyczne dotyczące 92 chromosomów,
-- dodatkowe ćwiczenia schematowe,
-- doprecyzowanie analogii informatycznej,
-- ostrzeżenie BHP dotyczące kolchicyny,
-- poprawiona terminologia „jednochromatydowy”.
-
-### Ważne
-
-**L001–L011 nie były merytorycznie przebudowywane w tej rewizji.**
-
-### Status L012 (2026-09-20)
-
-HTML kanon: `BIOLOGIA_L012_CHROMOSOMY.html` (v8.1). MD już zawiera wykład + liczenie centromerów + anafazę + 92≠chromosomy. Widgety (kalkulator 2n, nondysjunkcja SVG) zostają w HTML. Nic nie obcinane.
-
-<!-- ==================== END L012 ==================== -->
-
-
-<!-- ==================== BEGIN L013 ==================== -->
-
-
-## AUDYT W1 — wynik (2026-10-09, GPT-6)
+# AUDYT W1 — wynik (2026-10-09, GPT-6)
 - Przeprowadzono kontrolę redakcyjną i kontrolę oznaczeń wizualizacji; dopisano `@opis` bezpośrednio pod blokami `[BIO: DIAGRAM]` tam, gdzie go brakowało.
 - Zachowano dotychczasową treść i kody lekcji; nie usuwano wcześniejszych wersji ani banków zadań.
 - Zwrócono uwagę na rozróżnienie modelu od rzeczywistości oraz na to, że schematy przepływu pokazują uproszczone relacje.

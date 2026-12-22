@@ -937,7 +937,7 @@ Kolejność powtórki (we własnym tempie): Minimum E8 + 5 fiszek → fiszki blo
 - Poprawione względem propozycji: łączna długość DNA człowieka to dziesiątki miliardów km, nie „biliony km”; 6 mld par zasad to tysiące książek, nie „kilkadziesiąt tomów encyklopedii”.
 - Nieprzyjęte: mnemotechnika „DNA = Dane Nie Autostrada” i „proste litery / haczyki” (mylące).
 
-## Ulepszenie — Claude, 2026-10-11
+## Na szybko: najważniejsze fakty
 
 - Dodano: §4.5 wykład „od zera”, 2 mini-wykłady „W skrócie” (DNA → gen → białko → cecha; reguła par zasad w praktyce). Nic nie usunięto.
 - Poprawione: §22 — usunięto minuty i odstępy dni (kurs we własnym tempie); została kolejność nauki i powtórki.

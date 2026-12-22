@@ -1,60 +1,6 @@
 # L017 — Jak przewidywać dziedziczenie jednej cechy?
 
-## KARTA LEKCJI L017
-
-- Numer: L017
-- Tytuł roboczy: Dziedziczenie jednej cechy (Punnett)
-- Dział: Genetyka
-- Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]
-- Poprzednia: L015 · Następna: L018
-- Status treści: jest wykład MD; audyt przy edycji; audyt punktowy W15 — 2026-10-09
-- Status HTML: BIOLOGIA_L017_PUNNETT.html
-- Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać `STATUS: DO UZUPEŁNIENIA` (nie przesuwać numerów)
-- Zasada: nic nie wycinać; treść dopisywać poniżej karty
-
-
-
-## WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML
-
-**Główna plansza:** Krzyżówka genetyczna.
-
-`[BIO: DIAGRAM type=FLOW]`
-`rodzice → gamety → potomstwo → genotyp → fenotyp`
-`[/BIO: DIAGRAM]`
-@opis Krzyżówka genetyczna daje przewidywania dla modelu i określonych założeń; nie gwarantuje dokładnego rozkładu cech w małej rodzinie.
-
-**Co uczeń ma zauważyć:** najpierw założenia modelu, potem rachunek.
-
-**Zasada projektowa:** grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.
-
-**Dział:** Genetyka  
-**Poziomy:** podstawa · trening · ambitny · zaawansowany  
-**Warstwy:** [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]  
-**Poprzednia lekcja:** L016 (kontrola podziałów / nowotwory)  
-**Następna lekcja:** L018 (płeć i cechy sprzężone z X)
-
-**Wersja:** v5.0 (2026-09-13) — przebudowa strukturalna: dodano wprowadzenie, pełne wyjaśnienia definicji, logikę narzędzia, osobną sekcję o krzyżówce testowej, ograniczenia Punnett. **Nic nie usunięto** względem v3.8/v4.0/v4.1/v4.2 — wszystko rozbudowano.
-
----
-
-## Mapa lekcji
-
-| Warstwa | Gdzie w lekcji |
-|---------|----------------|
-| **[PRZYPOMNIENIE]** | pkt 3 Kompas (L011, L012, L015, L010) |
-| **[PODSTAWA E8]** | pkt 5 Ściąga + pkt 6 Wyjaśnienie + pkt 10 Klinika |
-| **[TRENING]** | pkt 12–15 (ćwiczenia, test) |
-| **[MASTER]** | pkt 8 Poziom ambitny |
-| **[ZAAWANSOWANY]** | pkt 9 + pkt 20 |
-| **[KONKURS]** | pkt 12D PROBLEM / THINK |
-| **[POWTÓRKA]** | pkt 14 Fiszki |
-
-**Most obowiązkowy:** L015 (mejoza → gameta ma 1 allel) → **L017 (Punnett)** → L018 (X-linked).  
-**Mosty dodatkowe:** L011 (DNA → gen), L019 (ABO — kodominacja), L020 (mutacje → allele).
-
----
-
-## 0. Wprowadzenie — o co tu właściwie chodzi? [NOWE]
+## 0. Wprowadzenie — o co tu właściwie chodzi?
 
 Wyobraź sobie, że masz dwa psy tej samej rasy. Jeden ma uszy sterczące, drugi opadające. Chcesz wiedzieć: **czy ich szczenięta będą miały uszy sterczące czy opadające?** A może jedne i drugie? W jakich proporcjach?
 
@@ -96,7 +42,7 @@ Jak przewidywać dziedziczenie jednej cechy na podstawie alleli rodziców?
 
 ---
 
-## 2. Cele lekcji (+ 80/20 — wyjaśnione)
+## 2. Cele lekcji
 
 Po lekcji uczeń:
 
@@ -121,7 +67,7 @@ Po lekcji uczeń:
 
 ---
 
-## 3. Co trzeba wiedzieć wcześniej (kompas) · **[PRZYPOMNIENIE]**
+## 3. Co trzeba wiedzieć wcześniej (kompas)
 
 - **L011:** DNA to nośnik informacji; informacja jest w kolejności zasad.
 - **L012:** chromosomy homologiczne — w komórce ciała masz po jednym chromosomie od każdego rodzica.
@@ -144,7 +90,7 @@ Po lekcji uczeń:
 
 ---
 
-## 5. Ściąga — poziom podstawowy · **[PODSTAWA E8]**
+## 5. Ściąga — poziom podstawowy [[basic:E8]]
 
 ### 5.1. Skąd się bierze cały zapis — od DNA do allelu
 
@@ -221,7 +167,7 @@ To konwencja, nie prawo natury. W innych podręcznikach mogą być inne litery (
 
 ---
 
-## 6. Wyjaśnienie od podstaw · **[PODSTAWA E8]**
+## 6. Wyjaśnienie od podstaw [[basic:E8]]
 
 @viz rodowod | Rodowód — jak rozpoznać typ dziedziczenia | wybierz typ, kliknij osobę
 @opis Trzy rodowody do wyboru. Kwadrat to mężczyzna, koło kobieta, zaczernione symbole to osoby chore. W każdym rodzicami są osoby I-1 i I-2, a dziećmi II-1 do II-3. Klik w osobę pokazuje jej genotyp. Wniosek: zdrowi rodzice z chorym dzieckiem wskazują cechę recesywną, a choroba w każdym pokoleniu cechę dominującą.
@@ -408,7 +354,7 @@ L011 (DNA) → L012 (chromosom) → L015 (mejoza → gameta z 1 allelem)
 
 ---
 
-## 7. Krzyżówka testowa — pełne wyjaśnienie [NOWA SEKCJA]
+## 7. Krzyżówka testowa — pełne wyjaśnienie
 
 ### 7.1. Problem: nie wiesz, czy osobnik dominujący to AA czy Aa
 
@@ -461,7 +407,7 @@ To właśnie **krzyżówka testowa** (inaczej: test cross, krzyżówka wsteczna)
 
 ---
 
-## 8. Poziom ambitny · **[MASTER]**
+## 8. Poziom ambitny [[understand:AMBITNE]]
 
 ### 8.1. Prawdopodobieństwo ≠ przeznaczenie
 
@@ -506,7 +452,7 @@ Możliwe wyniki w rodzinie z 4 dzieci (Aa × Aa):
 
 ---
 
-## 9. Poziom zaawansowany · **[ZAAWANSOWANY]**
+## 9. Poziom zaawansowany [[extra:PONAD PROGRAM]]
 
 ### 9.1. Typy dominacji — pełna tabela
 
@@ -585,7 +531,7 @@ Dla dwóch cech niezależnych (AaBb × AaBb):
 
 ---
 
-## 10. Klinika błędów · **[PODSTAWA E8] / [TRENING]**
+## 10. Klinika błędów [[basic:E8]]
 
 ### 10.1. Tabela błędów
 
@@ -681,7 +627,7 @@ Punnett **przewiduje** prawdopodobieństwa. Obserwacja **sprawdza**, czy przewid
 
 ---
 
-## 12. Ćwiczenia · **[TRENING]** (12D → [KONKURS])
+## 12. Ćwiczenia [[exam:KONKURS]]
 
 ### 12A. Mini-check (5 pytań)
 
@@ -797,7 +743,7 @@ Nie przeczy. Przy Aa × Aa każde dziecko ma P(aa) = 1/4. Dwoje kolejnych aa ma 
 
 ---
 
-## 14. Fiszki · **[POWTÓRKA]**
+## 14. Fiszki
 
 | Pytanie | Odpowiedź |
 |---|---|
@@ -819,7 +765,7 @@ Nie przeczy. Przy Aa × Aa każde dziecko ma P(aa) = 1/4. Dwoje kolejnych aa ma 
 
 ---
 
-## 15. Test końcowy (3+2+2+1) · **[TRENING]**
+## 15. Test końcowy (3+2+2+1)
 
 1. (P) Allel / genotyp / fenotyp — definicje.
 2. (P) Homozygota vs heterozygota.
@@ -881,7 +827,6 @@ DZIEDZICZENIE 1 GENU
 
 ## 18. Co dalej? Jak się uczyć?
 
-**Następna lekcja:** L018 — płeć i cechy sprzężone z X.
 
 **Most wstecz:** L015 (mejoza → 1 allel w gamecie) + L011 (gen = odcinek DNA) → L017 (Punnett).
 
@@ -920,7 +865,7 @@ DZIEDZICZENIE 1 GENU
 
 ---
 
-## 20. Dodatek zaawansowany · **[ZAAWANSOWANY]**
+## 20. Dodatek zaawansowany [[extra:PONAD PROGRAM]]
 
 ### 20.1. Test krzyżowy — pełny algorytm
 
@@ -972,73 +917,20 @@ Szczegóły — w przyszłych lekcjach lub w materiale rozszerzonym.
 
 ---
 
-## 23. STATUS LEKCJI (wersja przebudowana)
-
-**Wersja 5.0 (2026-09-13)** — przebudowa „od podstaw do zaawansowanych".
-
-**Zachowano całą treść v3.8/v4.0/v4.1/v4.2.**
-
-**Dodano:**
-- sekcję 0 (wprowadzenie — o co chodzi, historia Punnett, dlaczego to ważne),
-- pełne wyjaśnienie definicji z kontekstem (sekcja 5.1–5.7),
-- logikę narzędzia (dlaczego tabela 2×2 — sekcja 6.1),
-- pełny tok rozumowania w przykładach (sekcja 6.3–6.5, 6.10),
-- osobną, rozbudowaną sekcję o krzyżówce testowej (sekcja 7),
-- ograniczenia Punnett (sekcja 9.4),
-- rachunek prawdopodobieństwa jako alternatywę (sekcja 9.5),
-- rozbudowaną tabelę błędów (sekcja 10.1) + 5 pełnych przykładów Kliniki 2.0,
-- tabelę zbiorczą krzyżówek (sekcja 6.7),
-- rozkład prawdopodobieństw w rodzinie z 4 dzieci (sekcja 8.4).
-
-**Zasada:** nic nie usunięto — tylko rozbudowano.
-
----
-
-**Koniec L017 MASTER v5.0 (przebudowana)**
-
----
-
-# Podsumowanie — porównanie z poprzednią wersją
-
-| Element | v4.2 | v5.0 |
-|---|---|---|
-| Wprowadzenie | Brak | Sekcja 0 — historia, kontekst, „po co to" |
-| Definicje | Tabela bez wyjaśnień | Tabela + pełne wyjaśnienie + przykłady + „skąd się bierze" |
-| 80/20 | Suche hasła | Hasła + wyjaśnienie, dlaczego to 80% efektu |
-| Logika Punnett | „Zrób tabelę" | Analogia monet + pełny tok rozumowania |
-| Krzyżówka testowa | Wzmianka | Osobna sekcja z pełnym wyjaśnieniem i przykładami |
-| Ograniczenia Punnett | Brak | Sekcja 9.4 — kiedy narzędzie zawodzi |
-| Rachunek prawdopodobieństwa | Wzmianka | Sekcja 9.5 — alternatywa dla >2 cech |
-| Przykłady | Skrótowe | Pełny tok: dane → kroki → wynik → interpretacja |
-| Klinika błędów | 6 wierszy | 10 wierszy + 5 pełnych przykładów Kliniki 2.0 |
-| Historia | Brak | Reginald Punnett, Mendel, kontekst |
-| Rozkład P w rodzinie | Brak | Sekcja 8.4 — rozkład dwumianowy |
-| Status | v4.2 | v5.0 — wyraźne oznaczenie przebudowy |
-
----
-
-HTML lekcji: `BIOLOGIA_L017_PUNNETT.html` (v5.0).
-
-## DOPISEK v5.1 (HTML v5.0 + recenzja)
+## Uzupełnienie — najczęstsze wątpliwości
 
 - **Niepełna vs kodominacja:** niepełna = fenotyp pośredni; kodominacja = oba widać jednocześnie, nie „wymieszane w jeden kolor”.
 - Liczba pól Punnetta przy n niezależnych genach (2 allele każdy): **4ⁿ**.
 - Test krzyżowy: szkolnie z aa; w hodowli dziś częściej markery DNA.
 - Extra poza E8: mtDNA / imprinting jako wyjątki od prostego Mendla; epistaza recesywna bywa **9:3:4**.
-- Tabele Punnetta w MD i HTML trzymać jako prawdziwe siatki 2×2 (góra/lewa = gamety).
 - Powtórki Aa×Aa w kilku sekcjach są celowe (warstwy); w HTML wystarczy odsyłacz „patrz 6.6”.
 
 ### Status L017 (2026-09-20)
 
 MD i HTML zsynchronizowane merytorycznie. Wizualne siatki Punnetta + flip-fiszki zostają w HTML. Nic nie obcinane.
 
-<!-- ==================== END L017 ==================== -->
 
-
-<!-- ==================== BEGIN L018 ==================== -->
-
-
-## 23. Doprecyzowanie — prawdopodobieństwo a rzeczywisty wynik (W15)
+## 23. Doprecyzowanie — prawdopodobieństwo a rzeczywisty wynik
 
 Dla krzyżówki **Aa × Aa**, przy pełnej dominacji i prostym dziedziczeniu jednego genu, prawdopodobieństwo genotypu `aa` wynosi 1/4 dla każdego kolejnego potomstwa. Nie oznacza to, że w każdej rodzinie z czworgiem dzieci dokładnie jedno będzie `aa`. Wyniki kolejnych poczęć nie „wyrównują” automatycznie wcześniejszych.
 
@@ -1052,10 +944,6 @@ Przed rozwiązaniem zadania zapisz założenia: genotypy rodziców, relację dom
 - Przy podawaniu 25% dla aa w krzyżówce Aa × Aa dopisać, że to prawdopodobieństwo dla każdego kolejnego potomstwa przy założeniach modelu, a nie obietnica „jedno na czworo” w każdej rodzinie.
 - Przed użyciem krzyżówki ustalić dominację, genotypy rodziców, sposób dziedziczenia i czy zadanie rzeczywiście dotyczy jednej cechy/pojedynczego genu.
 - Nie utożsamiać dominacji z częstszym występowaniem, większą „siłą” allelu ani korzyścią biologiczną.
-
-### Status
-- Schemat główny otrzymał opis `@opis` z informacją, co przedstawia i jaki wniosek ma wyciągnąć uczeń.
-- ✔ Sprawdzone w treści głównej (2026-10-09, Claude): punkty obecne w lekcji lub dopisane do ściągi/kliniki błędów.
 
 ## AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)
 

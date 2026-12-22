@@ -402,7 +402,7 @@ Podstawą błony jest **dwuwarstwa fosfolipidowa**: hydrofilowe główki fosfoli
 **Fotosynteza** — proces, w którym organizm samożywny wytwarza związki organiczne (glukozę) z dwutlenku węgla i wody, wykorzystując **energię światła** pochłanianą przez **chlorofil**. U roślin zachodzi w **chloroplastach**; produktem ubocznym jest **tlen**.
 :::
 
-$$ 6CO₂ + 6H₂O —(światło, chlorofil)→ C₆H₁₂O₆ + 6O₂$$
+$$ 6CO₂ + 6H₂O —(światło, chlorofil)→ C₆H₁₂O₆ + 6O₂
 
 Słownie: dwutlenek węgla + woda → glukoza + tlen. To zapis **sumaryczny** — w rzeczywistości proces ma wiele etapów.
 
@@ -430,7 +430,7 @@ Roślina nie pobiera z gleby gotowego pokarmu w postaci cukrów. Z gleby pobiera
 **Oddychanie komórkowe** — rozkład związków organicznych (głównie glukozy) w komórkach, w którym uwalnia się energia magazynowana w **ATP**. **Oddychanie tlenowe** zachodzi z udziałem tlenu, u eukariontów głównie w **mitochondriach** (pierwszy etap — glikoliza — w cytoplazmie).
 :::
 
-$$ C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energia (ATP)$$
+$$ C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energia (ATP)
 
 **Fermentacja** — beztlenowy rozkład glukozy; uwalnia **znacznie mniej** energii niż oddychanie tlenowe.
 - **alkoholowa** (drożdże): glukoza → alkohol etylowy + dwutlenek węgla + energia — pieczenie chleba (CO₂ spulchnia ciasto), produkcja wina;
@@ -948,7 +948,7 @@ Inhibitor :: substancja hamująca działanie enzymu
 - Nieprzyjęte: zapis wzoru `$$` to składnia bloku wzoru w dialekcie lekcji (w HTML bez LaTeX-a), nie LaTeX; uwagi „bez zmian/klucz poprawny” (§10 zad. 3, §11 A zad. 5, §12 chityna, §15 równanie).
 - Uzupełnienie zaległych uwag W1 (2026-10-10): kwalifikator „sumaryczny” w ściądze.
 
-## Ulepszenie — Claude, 2026-10-11
+## Na szybko: najważniejsze fakty
 
 - Dodano: §0.3 wykład „od zera”, 2 mini-wykłady „W skrócie”, §9.5 ciekawostki (3), §9.6 warstwa olimpijska (Dla olimpijczyka + O1–O4 z kluczami). Nic nie usunięto.
 

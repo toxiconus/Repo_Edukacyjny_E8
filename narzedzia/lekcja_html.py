@@ -176,6 +176,8 @@ def preprocess(text, p):
                  'cytat': lambda: cytat(parts[0] if parts else '', body), 'dialog': lambda: dialog(body),
                  'slowka': lambda: slowka(parts, body)}[kind]()
             out += ['::: html', h, ':::']; i = j + 1; continue
+        if st.startswith('#') and re.search(r'\{#[\w-]+\}\s+\S', st):   # „{#id} [[plakietka]]” → kotwica zawsze na końcu
+            mk = re.search(r'\s*(\{#[\w-]+\})', st); st = L[i] = st[:mk.start()] + st[mk.end():] + ' ' + mk.group(1)
         if st.startswith('## ') and '{#' not in st:   # automatyczna kotwica + numer
             nsec += 1; t = st[3:].strip()
             if ' | ' not in t:
@@ -207,21 +209,21 @@ def bio_js(main):
     lib = [i for i in ids if os.path.exists(os.path.join(BIO_SZ, 'wizualizacje', i + '.js'))]
     return rd(os.path.join(BIO_SZ, 'bio-core.js')) + '\n' + ''.join(rd(os.path.join(BIO_SZ, 'wizualizacje', i + '.js')) + '\n' for i in lib) + (rys + '\n' if any(i in w_rys for i in ids) else '')
 
-AUDYT_H = re.compile(r'^##\s+((?:AUDYT|LOG)\b.*)$')
+AUDYT_H = re.compile(r'^(#{2,4})\s+(?:\d+\.\s*(?:\|\s*)?)?((?:AUDYT|LOG)\b.*|(?:Audyt końcowy|Status (?:L\d|doklejki)|Znaczniki pod przyszły|(?:[A-Z]\.\s*)?Pochodzenie i sprawdzenie treści|Ograniczenie audytu).*)$')
 
 def log_bloki(L):
     """Zasada budowy (szablon/README.md): zwijane są
     1) bloki ::: log | Tytuł ... ::: (znacznik logu analizy zmian) — domyślnie zamknięte,
-    2) sekcje „## AUDYT …” i „## LOG …” — od nagłówka do następnego „## ” (nagłówek staje się ###).
+    2) sekcje „AUDYT …”, „LOG …”, „Status L…”, „Pochodzenie i sprawdzenie treści” (## do ####, także z numerem) — do następnego nagłówka tego samego lub wyższego poziomu.
     Wszystko to trafia do <details class="lk-log">; logi_zmian.py wycina bloki ::: log."""
     out = []; i = 0
     while i < len(L):
-        ma = AUDYT_H.match(L[i].strip()) if L[i].startswith('## ') else None
+        ma = AUDYT_H.match(L[i].strip()) if L[i].startswith('##') else None
         if ma:
-            tytul = H.escape(ma.group(1).strip())
-            j = i + 1
-            while j < len(L) and not L[j].startswith('## '): j += 1
-            out += ['::: html', '<details class="lk-log"><summary>%s</summary>' % tytul, ':::', '', '### ' + ma.group(1).strip(), '']
+            czysty = re.sub(r'\s*\{#[\w-]+\}|\s*\[\[[^\]]*\]\]', '', ma.group(2)).strip(); tytul = H.escape(czysty); kot = re.search(r'\{#([\w-]+)\}', ma.group(2))
+            koniec = re.compile(r'#{1,%d} ' % len(ma.group(1))); j = i + 1   # do następnego nagłówka tego samego lub wyższego poziomu
+            while j < len(L) and not koniec.match(L[j]): j += 1
+            out += ['::: html', '<details class="lk-log"%s><summary>%s</summary>' % (' id="%s"' % kot.group(1) if kot else '', tytul), ':::', '', '### ' + czysty, '']
             out += L[i + 1:j]
             out += ['::: html', '</details>', ':::', '']
             i = j; continue
@@ -279,7 +281,7 @@ def render(path, p):
     toc = ['<a class="toc-link" href="#minimum">Minimum E8</a>'] if 'id="minimum"' in main else []
     for sid, num, t in ctx.toc:
         if sid:
-            lab = (num + '. ' if num and re.match(r'[\dA-Z.]+$', num) else '') + re.sub(r'<[^>]+>', '', m.inline(t))
+            lab = (num + '. ' if num and re.match(r'[\dA-Z.]+$', num) else '') + re.sub(r'<[^>]+>', '', m.inline(re.sub(r'\s*\[\[[^\]]*\]\]', '', t)))
             toc.append('<a class="toc-link" href="#%s">%s</a>' % (sid, lab))
     tochtml = '<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links">%s</nav></details>' % ''.join(toc)
     if '<section class="minimum-card"' in main:

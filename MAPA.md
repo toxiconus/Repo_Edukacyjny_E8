@@ -3,11 +3,11 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 576 KB)
+## .  (19 pl., 578 KB)
 - (zwinięte; `ls .`) — duże:
-- ⚠`INDEKS.html` 59 KB
+- ⚠`INDEKS.html` 60 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
-- ⚠`WERYFIKACJA.md` 111 KB
+- ⚠`WERYFIKACJA.md` 113 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
 ## angielski  (11 pl., 2.3 MB)
@@ -70,9 +70,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIOLOGIA_L015_MEJOZA.html` 85 KB
 - ⚠`BIOLOGIA_L017_PUNNETT (2).html` 88 KB
 
-## biologia/bio  (2 pl., 16 KB)
+## biologia/bio  (2 pl., 17 KB)
 - `BIO_KATALOG.md` 10 KB
-- `PRZEKAZANIE.md` 5 KB
+- `PRZEKAZANIE.md` 6 KB
 
 ## biologia/bio/ciekawostki  (1 pl., 8 KB)
 - `EWOLUCJA_pomylki_ciekawostki.md` 8 KB
@@ -82,16 +82,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `U10_krzywe_glukozy.svg` 10 KB
 - `U10_os_tarczycowa.svg` 10 KB
 
-## biologia/bio/md  (62 pl., 2.7 MB)
+## biologia/bio/md  (62 pl., 2.4 MB)
 - (zwinięte; `ls biologia/bio/md`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.md` 69 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.md` 112 KB
 - ⚠`BIO.01.L001.komorka.md` 81 KB
-- ⚠`BIO.01.L002.powtorka_czlowiek.md` 76 KB
 - ⚠`BIO.01.L003.diagnoza.md` 76 KB
 - ⚠`BIO.02.L010.dna_od_zera.md` 66 KB
-- ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 56 KB
-- ⚠`BIO.02.L014.jak_komorki_ciala_powstaja_i.md` 61 KB
+- ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 52 KB
+- ⚠`BIO.02.L015.mejoza.md` 59 KB
+- ⚠`BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja.md` 84 KB
 
 ## biologia/bio/narzedzia  (3 pl., 14 KB)
 - `katalog_wizualizacji.py` 3 KB
@@ -113,7 +113,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## biologia/bio/szablon/wizualizacje  (59 pl., 301 KB)
 - (zwinięte; `ls biologia/bio/szablon/wizualizacje`)
 
-## biologia/html  (59 pl., 15.4 MB)
+## biologia/html  (59 pl., 15.1 MB)
 - (zwinięte; `ls biologia/html`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.html` 411 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.html` 453 KB
@@ -122,7 +122,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 116 KB
 - ⚠`BIO.01.B1b.krzyzowki_mendel.html` 151 KB
 - ⚠`BIO.01.L001.komorka.html` 225 KB
-- ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 158 KB
+- ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 121 KB
 
 ## biologia/niewykorzystane/archiwum_md  (3 pl., 46 KB)
 - `L001_komorka_jako_podstawowa_jednostka_zycia.md` 13 KB
@@ -560,7 +560,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/wizualizacje_r4  (1 pl., 35 KB)
 - `Wizualizacje_do_lekcji_R4.html` 35 KB
 
-## chemia/html  (128 pl., 17.1 MB)
+## chemia/html  (128 pl., 17.2 MB)
 - (zwinięte; `ls chemia/html`) — duże:
 - ⚠`C1c_konfiguracje_elektronowe.html` 272 KB
 - ⚠`C2m_mol_masa_molowa.html` 124 KB
@@ -786,7 +786,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## matematyka/slowniki  (13 pl., 9 KB)
 - (zwinięte; `ls matematyka/slowniki`)
 
-## narzedzia  (38 pl., 211 KB)
+## narzedzia  (38 pl., 212 KB)
 - (zwinięte; `ls narzedzia`)
 
 ## narzedzia/jednorazowe  (5 pl., 14 KB)
@@ -824,7 +824,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.md` 79 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.md` 55 KB
 
-## okladki/biologia/html  (58 pl., 15.3 MB)
+## okladki/biologia/html  (58 pl., 15.1 MB)
 - (zwinięte; `ls okladki/biologia/html`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.html` 411 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.html` 453 KB
@@ -833,18 +833,18 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 116 KB
 - ⚠`BIO.01.B1b.krzyzowki_mendel.html` 151 KB
 - ⚠`BIO.01.L001.komorka.html` 225 KB
-- ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 158 KB
+- ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 121 KB
 
-## okladki/biologia/md  (58 pl., 2.4 MB)
+## okladki/biologia/md  (58 pl., 2.1 MB)
 - (zwinięte; `ls okladki/biologia/md`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.md` 69 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.md` 112 KB
 - ⚠`BIO.01.L001.komorka.md` 81 KB
-- ⚠`BIO.01.L002.powtorka_czlowiek.md` 76 KB
 - ⚠`BIO.01.L003.diagnoza.md` 76 KB
 - ⚠`BIO.02.L010.dna_od_zera.md` 66 KB
-- ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 56 KB
-- ⚠`BIO.02.L014.jak_komorki_ciala_powstaja_i.md` 61 KB
+- ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 52 KB
+- ⚠`BIO.02.L015.mejoza.md` 59 KB
+- ⚠`BIO.02.L022.biotechnologia_i_inzynieria_genetyczna.md` 90 KB
 
 ## okladki/matematyka/html  (13 pl., 1.8 MB)
 - (zwinięte; `ls okladki/matematyka/html`) — duże:
@@ -860,15 +860,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## okladki/matematyka/md  (13 pl., 235 KB)
 - (zwinięte; `ls okladki/matematyka/md`)
 
-## okladki/olimpiada/html  (9 pl., 725 KB)
+## okladki/olimpiada/html  (9 pl., 726 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 80 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 78 KB
-- ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 78 KB
+- ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 79 KB
 - ⚠`OLI.BIO.B2c.oddychanie_i_wydalanie.html` 78 KB
 - ⚠`OLI.BIO.B2d.uklad_nerwowy_i_zmysly.html` 79 KB
 - ⚠`OLI.BIO.B2e.uklad_dokrewny.html` 78 KB
 - ⚠`OLI.BIO.B2f.rozmnazanie_i_rozwoj.html` 78 KB
-- ⚠`OLI.CHE.R07.stechiometria_z_nadmiarem.html` 84 KB
+- ⚠`OLI.CHE.R07.stechiometria_z_nadmiarem.html` 85 KB
 - ⚠`OLI.CHE.X04.szereg_aktywnosci_metali.html` 93 KB
 
 ## okladki/olimpiada/md  (9 pl., 58 KB)
@@ -936,15 +936,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## olimpiada/do_uzupelnienia/przeniesione  (1 pl., 12 KB)
 - `OLI.CHE.J03.rownania_jonowe_i_straceanie.md` 12 KB
 
-## olimpiada/html  (10 pl., 727 KB)
+## olimpiada/html  (10 pl., 728 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 80 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 78 KB
-- ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 78 KB
+- ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 79 KB
 - ⚠`OLI.BIO.B2c.oddychanie_i_wydalanie.html` 78 KB
 - ⚠`OLI.BIO.B2d.uklad_nerwowy_i_zmysly.html` 79 KB
 - ⚠`OLI.BIO.B2e.uklad_dokrewny.html` 78 KB
 - ⚠`OLI.BIO.B2f.rozmnazanie_i_rozwoj.html` 78 KB
-- ⚠`OLI.CHE.R07.stechiometria_z_nadmiarem.html` 84 KB
+- ⚠`OLI.CHE.R07.stechiometria_z_nadmiarem.html` 85 KB
 - ⚠`OLI.CHE.X04.szereg_aktywnosci_metali.html` 93 KB
 - `index.html` 2 KB
 

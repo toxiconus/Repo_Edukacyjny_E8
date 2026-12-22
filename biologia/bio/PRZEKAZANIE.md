@@ -1,5 +1,12 @@
 # BIO — przekazanie (stan pracy)
 
+## Stan 2026-12-22 (przegląd całej biologii)
+- **Naprawione przesunięcie treści:** L001A zawierała wykład L002, L002 diagnozę L003, L014 całą mejozę z L015. Wycięte treści: `biologia/niewykorzystane/2026-12-22_porzadki/`.
+- **Od nowa (standard z testem, fiszkami, kluczami):** L001A endosymbioza, L013 replikacja, L016 nowotwory, L016A zmienność, L018 płeć i X. Do W1.
+- **Bez zapisków roboczych w HTML:** karty lekcji, specyfikacje grafik i archiwa wycięte z md L001–L018, L032, L044, L050, L090; sekcje AUDYT/LOG/Status/Pochodzenie zwija `narzedzia/lekcja_html.py` na każdym poziomie nagłówka. `{#id} [[plakietka]]` w nagłówku działa (naprawione spisy treści L019–L022, U11).
+- **Następne do napisania od nowa (kolejność):** L017 (krzyżówki; połączyć z B1b), L011, L012, L014, L015, potem L002 (źródło: `BIO.01.L002_wyklad_v5.0.md`), L004–L009, powtórki L032, L044, L050. Wszystkie one nie mają klikanego testu.
+- Kontrola wycieków zapisków do HTML: szukać w tekście strony słów MASTER, HTML, audyt poza `details.lk-log`.
+
 ## Stan 2026-10-21
 Szczegóły i lista otwartych zadań: sekcja „PRZEKAZANIE DLA NOWEGO WĄTKU (2026-10-21)” w `PRZEKAZANIE.md` w korzeniu repo. Gałąź `main`. Nowe: B2j (arkusz próbny rejon), przerysowane grafiki w `szablon/bio-rysunki.js`, mapa `plany/ZGODNOSC_ETAP_II.md`.
 
