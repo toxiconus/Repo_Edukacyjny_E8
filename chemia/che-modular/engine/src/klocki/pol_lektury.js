@@ -59,7 +59,7 @@
     }
   });
 
-  /* KLOCEK lek-os {l="balladyna"|"kamienie"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
      Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
   var OS = {
     balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
@@ -82,7 +82,23 @@
       ['Arsenał', 5, [], '26 marca Zośka z kolegami odbija Rudego z więźniarki. Alek zostaje ranny.', 'Braterstwo: przyjaciela nie zostawia się w potrzebie.'],
       ['30 marca', 5, ['Rudy', 'Alek'], 'Rudy umiera wskutek tortur, Alek od ran. Tego samego dnia.', 'Godność wobec śmierci i cena, jaką płaci się za wolność.'],
       ['Celestynów', 5, [], 'Zośka jest załamany, ale wraca do działania. W maju 1943 r. bierze udział w uwolnieniu więźniów z transportu.', 'Siła mimo żałoby. Zośka spisuje też wspomnienia o przyjaciołach.'],
-      ['Sieczychy', 5, ['Zośka'], 'W nocy z 20 na 21 sierpnia 1943 r. Zośka ginie w ataku na strażnicę graniczną.', 'Służba do końca. Zostaje pytanie: czy życie takich ludzi można było ocalić?']]}
+      ['Sieczychy', 5, ['Zośka'], 'W nocy z 20 na 21 sierpnia 1943 r. Zośka ginie w ataku na strażnicę graniczną.', 'Służba do końca. Zostaje pytanie: czy życie takich ludzi można było ocalić?']]},
+    dziady: {os: 'groza', pyt: 'Czego zabrakło w życiu?', kto: [], e: [
+      ['Kaplica', 1, [], 'Noc przed Zaduszkami. Guślarz każe zasłonić okna i zgasić światła. Chór pyta, co to będzie.', 'Jeszcze nikogo nie ma. Nastrój budują ciemność, cisza i powtarzane pytanie.'],
+      ['Józio i Rózia', 1, [], 'Przylatują dwa aniołki. Miały wszystko, a nie mogą wejść do nieba. Proszą o dwa ziarna gorczycy.', 'Goryczy, czyli trudu i smutku. Bez niej człowiek nie poznaje całego życia.'],
+      ['Zły Pan', 5, [], 'O północy za oknem staje widmo dziedzica. Prosi o wodę i ziarna pszenicy, ale ptaki wszystko mu wyrywają.', 'Litości. Kto nie był człowiekiem dla innych, temu ludzie nie mogą pomóc.'],
+      ['Zosia', 2, [], 'Zjawia się piękna pasterka z wiankiem i barankiem. Prosi, żeby ktoś ściągnął ją na ziemię.', 'Miłości. Lekceważyła uczucia innych i z nikim się nie związała.'],
+      ['Milczące widmo', 4, [], 'Nieproszona zjawa z raną w piersi milczy, nie słucha zaklęć i idzie za kobietą w żałobie.', 'Tego nie wiemy. Guślarz też nie. Odpowiedzi trzeba szukać w innych częściach „Dziadów”.']]},
+    zemsta: {os: 'złość', pyt: 'Co tu śmieszy?', kto: [], e: [
+      ['Plan Cześnika', 1, [], 'Cześnik chce się ożenić z Podstoliną, bo jest bogata. Boi się jednak rozmów z kobietami i wysyła Papkina.', 'Komizm postaci: groźny szlachcic jest nieśmiały, a swatem zostaje największy samochwała.'],
+      ['Bójka o mur', 4, [], 'Rejent naprawia mur graniczny. Cześnik wysyła ludzi z kijami, a sam krzyczy z okna.', 'Komizm sytuacji i słowa: dorośli biją się o dziurę w murze, a nazywają się przy tym lubymi sąsiadami.'],
+      ['Jeniec', 2, [], 'Wacław, syn Rejenta, daje się Papkinowi wziąć do niewoli. Chce być blisko Klary.', 'Komizm sytuacji: jeniec sam zabiega o niewolę, a Papkin chwali się zwycięstwem.'],
+      ['Krokodyl', 2, [], 'Papkin wyznaje Klarze miłość. Ona żąda milczenia, postu i żywego krokodyla.', 'Komizm słowa: Papkin powtarza słowo krokodyl z coraz większym przerażeniem.'],
+      ['Wyzwanie', 4, [], 'Papkin zanosi Rejentowi wyzwanie na pojedynek. Najpierw zuchwały, potem ledwie mówi.', 'Komizm postaci: im spokojniejszy jest Rejent, tym mniejszy robi się Papkin.'],
+      ['Intercyza', 5, [], 'Rejent chce ożenić syna z Podstoliną, żeby dokuczyć Cześnikowi. Za zerwanie umowy grozi 100 tysięcy.', 'Niewiele. Rejent dla zemsty poświęca szczęście syna. Komedia robi się tu poważna.'],
+      ['Testament i list', 5, [], 'Papkin myśli, że wypił truciznę, i pisze testament. Cześnik dyktuje Dyndalskiemu list w imieniu Klary.', 'Komizm sytuacji i słowa: Dyndalski zapisuje wszystko dosłownie, a zakochana panna mówi jak stary szlachcic.'],
+      ['Ślub', 3, [], 'Cześnik więzi Wacława i daje mu wybór: wieża albo ślub z Klarą. Wacław wybiera ślub.', 'Komizm sytuacji: Cześnik chce ukarać wroga, a spełnia marzenie jego syna.'],
+      ['Zgoda', 0, [], 'Rejent przychodzi się bić, a zastaje nowożeńców. Klara płaci umówioną sumę i sąsiedzi się godzą.', 'Odwrócenie: zemsta doprowadziła do zgody, chociaż nikt tego nie planował.']]}
   };
   KLOCKI.def('lek-os', {
     opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',

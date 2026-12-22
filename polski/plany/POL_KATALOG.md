@@ -86,9 +86,9 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K01 | Biblia i mitologia jako kontekst kultury | NOWA — konteksty (nieegzaminacyjne wpros | — | — | BRAK | — |
 | K02 | Jan Kochanowski — fraszki, pieśni, treny VII i VIII | NOWA | `polski/lekcje/PL_K02_jan_kochanowski_fraszki_piesni_treny_vii.md` | 1 | PUSTY | — |
 | K03 | Adam Mickiewicz — „Świtezianka", „Reduta Ordona" | NOWA (sonety krymskie — wykreślone w 202 | `polski/lekcje/PL_K03_adam_mickiewicz_switezianka_reduta_ordon.md` | 1 | PUSTY | — |
-| K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje/PL_K04_adam_mickiewicz_dziady_cz_ii.md` | 1 | PUSTY | — |
+| K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje_md/POL.05.K04.dziady_cz_ii.md` | 15 | NOWA | — |
 | K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje/PL_K05_adam_mickiewicz_pan_tadeusz_ksiegi_i_ii_.md` | 1 | PUSTY | — |
-| K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje/PL_K06_aleksander_fredro_zemsta.md` | 1 | PUSTY | — |
+| K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje_md/POL.05.K06.zemsta.md` | 16 | NOWA | — |
 | K07 | Juliusz Słowacki — „Balladyna" | NOWA | `polski/lekcje_md/POL.05.K07.balladyna.md` | 17 | NOWA | — |
 | K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje/PL_K08_charles_dickens_opowiesc_wigilijna.md` | 1 | PUSTY | — |
 | K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje/PL_K09_antoine_de_saint_exupery_maly_ksiaze.md` | 1 | PUSTY | — |
