@@ -51,7 +51,7 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `estryfikacja` | estryfikacja.js | Animacja: –OH kwasu + H alkoholu → woda; reszty → ester (pętla) | `ester` (octan-etylu, mrowczan-metylu) |
 | `petla-regulacji` | petla_regulacji.js | Pętla regulacji 5 elementów z impulsem; biologia B2c/B2e/B2g | `zestaw` (temperatura, glukoza, tarczyca, oddech) |
 | `doswiadczenie` | doswiadczenie.js | Wspólny układ doświadczenia: cel, sprzęt, karta BHP (wybrane karty), scena z innego klocka, równanie, obserwacje | `tytul`, `cel`, `sprzet`, `bhp`, `scena`, `s_*`, `rownanie` |
-| `krzywe-rozpuszczalnosci` | krzywe_rozpuszczalnosci.js | Krzywe rozpuszczalności g/100 g wody od T; strefy nasycenia | `subst` (KNO3,NaCl,NH4Cl), `T` (40), `m` (null), `strefy` (1) |
+| `krzywe-rozpuszczalnosci` | krzywe_rozpuszczalnosci.js | v2: ruchomy punkt (T, m) i zlewka z osadem | `tryb` (odczyt, chlodzenie, oczyszczanie, stezenie), `subst`, `T`, `m`, `T1`, `T2`, `mw`, `strefy` |
 | `palenie`, `palniki`, `plomien`, `probowki`, `zlewka`, `metal-woda`, `uklad-okresowy`, `znaki` | odpowiednie pliki | Chemia nieorganiczna | zob. nagłówek pliku |
 
 ## Moduły 2D (wzory cząsteczek)
@@ -88,3 +88,10 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `uklad-okresowy-54`, `konstruktor-tlenku`, `detektor-tlenku`, `reaktor-tlenku`, `trend-tlenkow` | okresowy_tlenki.js | Układ okresowy 1–54 (tryby) i tlenki |
 
 `ui_klocki.js` — wspólne przyciski, suwaki i autostart animacji (`KLOCKI.ui`); ładować w każdej lekcji używającej klocków HTML/SVG.
+
+## Klocki dodane 2026-12-22
+
+| Klocek | Plik | Do czego |
+|---|---|---|
+| `zobojetnianie-jony` | zobojetnianie_jony.js | H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk (`n`) |
+| `pit-kwadraty`, `pit-dowod`, `pit-znajdz`, `pit-polowki` | mat_pitagoras.js | Matematyka: twierdzenie Pitagorasa |

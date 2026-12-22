@@ -646,6 +646,83 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 .rownanie{margin:12px 0;padding:12px 16px;border-radius:var(--r-md);background:var(--surface-soft);border:1px solid var(--border);font:600 17px/1.6 Inter,system-ui,sans-serif;text-align:center;overflow-x:auto;white-space:nowrap}
 .rownanie small{display:block;font-size:12px;font-weight:500;color:var(--text-muted);white-space:normal}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 
 /* nawigacja.css — hamburger, zakładka, animowany nagłówek (lekcje CHE i „lite”). */
 /* pływający hamburger i wysuwany spis treści (lekcja.js) */
@@ -709,8 +786,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <a class="skip-link" href="#main">Przejdź do treści</a>
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">LKO-KRZYWE Suplement: krzywe rozpuszczalności — odczyt, trzy kształty, cztery szablony obliczeń</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Chemia, lekcja LKO-KRZYWE</div><h1>Suplement: krzywe rozpuszczalności — odczyt, trzy kształty, cztery szablony obliczeń</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#s1">0. Start</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a><a class="toc-link" href="#s2">Lustro i most</a><a class="toc-link" href="#s3">DANE WSPÓLNE — baza wszystkich zadań tej lekcji</a><a class="toc-link" href="#wyklad-osie">1. Wykład — czytać wykres: osie, trzy strefy, słownik</a><a class="toc-link" href="#s4">2. Wykład — trzy kształty krzywych i co z nich wynika</a><a class="toc-link" href="#s5">3. Wykład — cztery szablony obliczeniowe (z pełnym zapisem)</a><a class="toc-link" href="#s6">KOMPENDIUM — ściąga-wynik</a><a class="toc-link" href="#dosw">Doświadczenie — rozpuszczalność w zimnej i ciepłej wodzie</a><a class="toc-link" href="#zadania">ZADANIA (formy LKO; dane: tabele A i B)</a><a class="toc-link" href="#klucz">KLUCZ I PUNKTACJA</a><a class="toc-link" href="#s7">BŁĘDY TYPOWE (klinika)</a><a class="toc-link" href="#ciekawostki">Ciekawostki</a><a class="toc-link" href="#test">Test krótki</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#slownik">Słownik</a><a class="toc-link" href="#s8">Notatka dla prowadzącego: granice</a></nav></details>
+<section class="hero card"><div class="hero-kicker">Chemia, lekcja LKO-KRZYWE</div><h1>Suplement: krzywe rozpuszczalności — odczyt, trzy kształty, cztery szablony obliczeń</h1><p class="lead">Krzywa rozpuszczalności mówi, ile substancji zmieści się w 100 g wody. Po tej lekcji z jednego wykresu odczytasz stan roztworu, obliczysz masę kryształów po ochłodzeniu i zaplanujesz oczyszczanie soli.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-contest">OLIMPIADA</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#s1">0. Start</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a><a class="toc-link" href="#s2">Lustro i most</a><a class="toc-link" href="#s3">DANE WSPÓLNE — baza wszystkich zadań tej lekcji</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#wyklad-zero">0. Wykład — co naprawdę pokazuje krzywa</a><a class="toc-link" href="#wyklad-osie">1. Wykład — czytać wykres: osie, trzy strefy, słownik</a><a class="toc-link" href="#s4">2. Wykład — trzy kształty krzywych i co z nich wynika</a><a class="toc-link" href="#szablony">3. Wykład — cztery szablony obliczeniowe (z pełnym zapisem)</a><a class="toc-link" href="#s5">KOMPENDIUM — ściąga-wynik</a><a class="toc-link" href="#dosw">Doświadczenie — rozpuszczalność w zimnej i ciepłej wodzie</a><a class="toc-link" href="#zadania">ZADANIA (formy LKO; dane: tabele A i B)</a><a class="toc-link" href="#olimpijskie">Zadania olimpijskie — poziom rejonowy i wyżej</a><a class="toc-link" href="#klucz">KLUCZ I PUNKTACJA</a><a class="toc-link" href="#s6">BŁĘDY TYPOWE (klinika)</a><a class="toc-link" href="#ciekawostki">Ciekawostki</a><a class="toc-link" href="#test">Test krótki</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#slownik">Słownik</a><a class="toc-link" href="#zrodla">Źródła</a><a class="toc-link" href="#s7">Notatka dla prowadzącego: granice</a></nav></details>
 <div class="card card-understand">
 <span class="card-label">Zasady tego zestawu — co jest autorskie</span>
 <p>Oznaczenie „podstawa” odnosi się w tym materiale do szkolnych podstaw chemii, a nie do osobnego egzaminu ósmoklasisty z chemii. Zadania i punktacja są autorskie, chyba że jednoznacznie wskazano autentyczny arkusz. Wymagania konkretnego konkursu lub olimpiady należy sprawdzić w jego aktualnym programie.
@@ -728,29 +805,31 @@ Podane czasy, punktacja i progi interpretacji wyniku są zasadami tego autorskie
 <li>Stężenie procentowe nasyconego roztworu liczę z masy <strong>roztworu</strong> (S + 100), nie z masy wody.</li>
 <li>Wiem, że stężenie procentowe nie przekracza 100% (pułapka „110%").</li>
 <li>Rozpuszczalność gazów w wodzie maleje z temperaturą; ciał stałych — zwykle rośnie.</li>
-<li>Rozpuszczalność Ca(OH)₂ maleje z temperaturą (wodna wapienna mętnieje przy podgrzaniu).</li>
+<li>Rozpuszczalność Ca(OH)₂ maleje z temperaturą (woda wapienna mętnieje przy podgrzaniu).</li>
 <li>Każde obliczenie zapisuję z odczytem, skalowaniem i wynikiem z jednostką.</li>
 </ol>
 </section>
 <div class="layer-legend">
 <div class="layer-row"><span class="dot e8"></span><span><b>Podstawa:</b> odczyt z krzywej (KNO₃, NaCl, NH₄Cl, Ca(OH)₂), definicja rozpuszczalności, roztwór nasycony.</span></div>
 <div class="layer-row"><span class="dot understand"></span><span><b>Rozumienie:</b> dlaczego kształt krzywej decyduje o metodzie krystalizacji i dlaczego chłodzenie daje osad.</span></div>
-<div class="layer-row"><span class="dot contest"></span><span><b>Konkurs:</b> skalowanie do dowolnej masy wody, stężenie %, pułapki „110%" i wodna wapienna.</span></div>
+<div class="layer-row"><span class="dot contest"></span><span><b>Konkurs:</b> skalowanie do dowolnej masy wody, stężenie %, pułapki „110%" i woda wapienna.</span></div>
 <div class="layer-row"><span class="dot extra"></span><span><b>Ambitne:</b> przesycenie (LO), rozpuszczalność gazów w napojach i oceanach.</span></div>
 </div>
 <div class="core-path">
 <div class="cp-title">Rdzeń lekcji — najpierw to</div>
 <ul>
+<li><a href="#wyklad-zero">§0</a> — co pokazuje krzywa, z ruchomym punktem.</li>
 <li><a href="#wyklad-osie">§1</a> — czytanie wykresu: osie, strefy, słownik.</li>
-<li><a href="#wyklad">§3</a> — cztery szablony obliczeniowe z pełnym zapisem.</li>
+<li><a href="#szablony">§3</a> — cztery szablony obliczeniowe z pełnym zapisem.</li>
 <li><a href="#zadania">ZADANIA</a> — formy LKO: zamknięte, prawda–fałsz, luki, dobieranie, otwarte.</li>
 <li><a href="#klucz">KLUCZ</a> — punktacja i rubryka.</li>
+<li><a href="#olimpijskie">ZADANIA OLIMPIJSKIE</a> — pięć zadań z ukrytym krokiem.</li>
 </ul>
 </div>
 </section>
 <section id="jak-pracowac">
 <div class="part-heading"><span class="part-num">0.1</span> Jak pracować z lekcją</div>
-<p>Najpierw przeczytaj wykres (§1), potem zrób diagnozę bez zaglądania do tabel. Wykład o kształtach krzywych (§2) i szablonach (§3) przerób przy każdym zadaniu obliczeniowym. Zadania rób w kolejności: odczyt → kształt → metoda → obliczenie. Klucz zaglądaj dopiero po własnej odpowiedzi.</p>
+<p>Najpierw przeczytaj wykres (§1), potem zrób diagnozę bez zaglądania do tabel. Wykład o kształtach krzywych (§2) i szablonach (§3) przerób przy każdym zadaniu obliczeniowym. Zadania rób w kolejności: odczyt → kształt → metoda → obliczenie. Do klucza zaglądaj dopiero po własnej odpowiedzi.</p>
 </section>
 <section id="diagnoza">
 <div class="part-heading"><span class="part-num">0.2</span> Diagnoza</div>
@@ -764,7 +843,7 @@ Podane czasy, punktacja i progi interpretacji wyniku są zasadami tego autorskie
 </ol>
 <details class="answer"><summary>Klucz diagnozy</summary>
 <ol>
-<li>(1 pkt) Roztwór, w którym w danej temperaturze nie rozpuści się już więcej substancji — na dnie jest osad.</li>
+<li>(1 pkt) Roztwór, w którym w danej temperaturze nie rozpuści się już więcej tej substancji. Osad na dnie może być, ale nie musi.</li>
 <li>(1 pkt) 32 g.</li>
 <li>(1 pkt) ok. 36 g (zakres 36–37 g).</li>
 <li>(1 pkt) 110 − 32 = 78 g.</li>
@@ -781,7 +860,7 @@ Rozliczenie: 5 pkt — przejdź do zadań F; 3–4 pkt — przerób §1 i §3; 0
 <tr><td><strong>Było (R01/R02, kl. 7)</strong></td><td>roztwór, zawiesina, koloid; rozpuszczalność pojęciowo; roztwór nasycony/nienasycony</td></tr>
 <tr><td><strong>Teraz</strong></td><td>krzywa jako narzędzie: odczyt w obie strony, trzy strefy wykresu, trzy kształty krzywych (w tym malejąca!), gazy; obliczenia: masa osadu przy chłodzeniu, % roztworu nasyconego, minimum wody, oczyszczanie krystalizacją</td></tr>
 <tr><td><strong>Będzie (LO)</strong></td><td>rozpuszczalność w mol/dm³, iloczyn rozpuszczalności Ksp (J10), wpływ temperatury przez ΔH rozpuszczania</td></tr>
-<tr><td><strong>Olimpijsko</strong></td><td>oczyszczanie KNO₃ z NaCl jako klasyk zadań o „dwóch krzywych"; przesycone roztwory (przejściowo) jako ciekawostka; rozpuszczalność gazów a zimowa życie ryb — most do biologii</td></tr>
+<tr><td><strong>Olimpijsko</strong></td><td>oczyszczanie KNO₃ z NaCl jako klasyk zadań o „dwóch krzywych"; przesycone roztwory (przejściowo) jako ciekawostka; rozpuszczalność gazów a zimowe życie ryb — most do biologii</td></tr>
 </tbody></table></div>
 <p><strong>Cel ucznia.</strong> Po tym suplemencie uczeń: (1) odczytuje krzywą/tablicę w obie strony (temperatura → masa; masa → temperatura), także ze skalowaniem na inną ilość wody; (2) poprawnie nazywa stan roztworu dla punktu na/nad/pod krzywą; (3) rozpoznaje trzy kształty krzywych i wnioskuje z nich o metodzie krystalizacji; (4) wykonuje cztery szablony obliczeń z pełnym zapisem; (5) rysuje wykres rozpuszczalności z danych (osie z podpisami, podziałka, punkty, krzywe).</p>
 <hr class="lk-hr"/>
@@ -799,12 +878,39 @@ Rozliczenie: 5 pkt — przejdź do zadań F; 3–4 pkt — przerób §1 i §3; 0
 </tbody></table></div>
 <p><strong>Tabela B</strong> — wodorotlenek wapnia Ca(OH)₂ (g na 100 g wody):</p>
 <div class="table-wrap"><table>
-<thead><tr><th>T (°C)</th><th>20</th><th>80</th></tr></thead>
+<thead><tr><th>T (°C)</th><th>0</th><th>20</th><th>40</th></tr></thead>
 <tbody>
-<tr><td>rozpuszczalność</td><td>0,16</td><td>brak potwierdzonej wartości (kierunek: maleje)</td></tr>
+<tr><td>rozpuszczalność</td><td>0,19</td><td>0,17</td><td>0,14</td></tr>
 </tbody></table></div>
 <p>Na zawodach i na E8 wartości zawsze są podane (tablica/krzywa/w zadaniu). Uczymy się <strong>procedur</strong>, nie liczb.</p>
 <hr class="lk-hr"/>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo lub znak</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>rozpuszczalnik</strong></td><td>to, w czym rozpuszczamy</td><td>woda</td></tr>
+<tr><td><strong>substancja rozpuszczana</strong></td><td>to, co wsypujemy</td><td>sól, cukier, saletra</td></tr>
+<tr><td><strong>roztwór</strong></td><td>jednorodna mieszanina jednego i drugiego</td><td>100 g wody + 32 g KNO₃ = 132 g roztworu</td></tr>
+<tr><td><strong>rozpuszczalność</strong> S</td><td>ile gramów substancji rozpuści się najwyżej w 100 g wody w danej temperaturze</td><td>S(KNO₃, 20 °C) = 32 g</td></tr>
+<tr><td><strong>krystalizacja</strong></td><td>wydzielanie się kryształów z roztworu</td><td>szron soli na sznurku</td></tr>
+<tr><td>Cp</td><td>stężenie procentowe: masa substancji przez masę <strong>całego roztworu</strong>, razy 100%</td><td>32/132 · 100% ≈ 24,2%</td></tr>
+<tr><td>T₁, T₂</td><td>temperatura na początku i na końcu</td><td>60 °C, 20 °C</td></tr>
+</tbody></table></div>
+</section>
+<section id="wyklad-zero">
+<div class="part-heading"><span class="part-num">0</span> Wykład — co naprawdę pokazuje krzywa</div>
+<p>Wsypujesz cukier do herbaty. Pierwsza łyżeczka znika, druga też, a któraś z kolei zostaje na dnie, choć mieszasz. Woda się zapełniła. Tę granicę nazywamy <strong>rozpuszczalnością</strong>, a roztwór, który ją osiągnął, <strong>nasyconym</strong>. Żeby porównywać substancje uczciwie, umawiamy się na jedną miarę: gramy na 100 g wody.</p>
+<p>Granica nie jest stała. W gorącej herbacie rozpuści się więcej cukru niż w zimnej. Dla każdej temperatury można zmierzyć, ile substancji mieści 100 g wody, i zaznaczyć to punktem na wykresie. Punkty połączone linią dają <strong>krzywą rozpuszczalności</strong>. Krzywa jest więc zapisem granicy: poniżej woda ma jeszcze miejsce, na linii jest pełna, a powyżej coś musi zostać na dnie.</p>
+<p>Pomyśl o parkingu, na którym liczba miejsc zależy od temperatury. Krzywa mówi, ile jest miejsc. Gdy parking jest pełny i temperatura spada, miejsc ubywa, więc część samochodów musi wyjechać. Te „samochody” to kryształy. Dla KNO₃ parking kurczy się ze 110 miejsc w 60 °C do 32 miejsc w 20 °C, czyli wyjeżdża 78. Dla NaCl zmienia się z 37 na 36, więc prawie nikt nie wyjeżdża. (Porównanie ma granice: roztwór to ruchliwa mieszanina, a nie stałe miejsca).</p>
+<p>Z tego jednego obrazu wynika cała lekcja: odczyt stanu roztworu, masa osadu po ochłodzeniu, wybór metody krystalizacji i oczyszczanie jednej soli z drugiej.</p>
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;odczyt&quot;, &quot;subst&quot;: &quot;KNO3,NaCl,NH4Cl&quot;, &quot;T&quot;: &quot;60&quot;, &quot;m&quot;: &quot;120&quot;}"><div class="lk-fig-body"></div><figcaption>Przesuń żółty punkt: nad krzywą na dnie pojawia się osad</figcaption></figure>
+<!-- OPIS: Wykres rozpuszczalności KNO₃ (czerwona, stroma), NaCl (niebieska, prawie pozioma) i NH₄Cl (zielona, łagodna) od 20 do 80 °C oraz zlewka z termometrem. Żółty punkt oznacza temperaturę i masę wsypaną do 100 g wody. Dla startowego punktu 60 °C i 120 g KNO₃ punkt leży nad krzywą (granica 110 g), więc na dnie zlewki leży 10 g kryształów. Pod krzywą dno jest puste, a tekst podaje, ile jeszcze się zmieści. Wniosek: nad krzywą osad, na krzywej roztwór nasycony bez nadmiaru, pod krzywą nienasycony. -->
+<p><strong>Sprawdź się na wykresie:</strong> ustaw 40 °C i znajdź masę, przy której osad KNO₃ znika. Potem, bez zmiany masy, podnieś temperaturę do 60 °C. Ile jeszcze możesz dosypać?</p>
+<details class="answer"><summary>Odpowiedź</summary>
+<p>W 40 °C granica to 62 g. W 60 °C mieści się 110 g, więc można dosypać 110 − 62 = 48 g.</p>
+</details>
 </section>
 <section id="wyklad-osie">
 <div class="part-heading"><span class="part-num">1</span> Wykład — czytać wykres: osie, trzy strefy, słownik</div>
@@ -847,7 +953,7 @@ Rozliczenie: 5 pkt — przejdź do zadań F; 3–4 pkt — przerób §1 i §3; 0
 <tr><td><strong>stroma</strong> (silnie rosnąca)</td><td>KNO₃: 32 → 167 (20→80 °C, ponad 5×)</td><td>rozpuszczalność mocno zależy od temperatury</td></tr>
 <tr><td><strong>płaska</strong> (prawie pozioma)</td><td>NaCl: 36 → 38 (zmiana ok. 2 g między 20 a 80 °C)</td><td>rozpuszczalność prawie niezależna od temperatury</td></tr>
 <tr><td><strong>łagodnie rosnąca</strong></td><td>NH₄Cl: 37 → 66</td><td>pośrednio</td></tr>
-<tr><td><strong>malejąca</strong></td><td>Ca(OH)₂: 0,16 (20 °C), w wyższej temperaturze mniej</td><td>rozpuszczalność <strong>spada</strong> z temperaturą</td></tr>
+<tr><td><strong>malejąca</strong></td><td>Ca(OH)₂: 0,17 (20 °C), 0,14 (40 °C)</td><td>rozpuszczalność <strong>spada</strong> z temperaturą</td></tr>
 <tr><td><strong>gazy — zawsze malejąca</strong></td><td>CO₂, O₂ w wodzie</td><td>ogrzewanie wypędza gaz z wody</td></tr>
 </tbody></table></div>
 <h3>2.2 Wnioski praktyczne — metody krystalizacji</h3>
@@ -860,11 +966,13 @@ Rozliczenie: 5 pkt — przejdź do zadań F; 3–4 pkt — przerób §1 i §3; 0
 <p><strong>Przykład konkursowy (oczyszczanie z dwiema krzywymi):</strong> sól KNO₃ zanieczyszczona niewielką ilością NaCl. Rozpuszczamy w minimalnej ilości <strong>gorącej</strong> wody (60 °C), chłodzimy do 20 °C:
 - KNO₃ (krzywa stroma): rozpuszczalność spada 110 → 32 → <strong>wykrystalizowuje prawie cały nadmiar</strong>,
 - NaCl (krzywa płaska): rozpuszczalność prawie bez zmian (37 → 36), a i tak był daleko od nasycenia → <strong>zostaje w roztworze</strong>.
-Otrzymujemy czysty KNO₃; zanieczyszczenie zostało „zostawione" w roztworze macierzystym. Ta jedna scena powtarza się na konkursach w dziesiątkach wariantów.</p>
-<p><strong>◇ OLIMP — ryby zimą:</strong> zimna woda rozpuszcza <strong>więcej</strong> O₂ niż ciepła (malejąca zależność dla gazów). Dlatego przeróbki pod lodem nie duszą ryb — i dlatego ciepła woda gazuje mocniej: CO₂ chce się wydostać, bo jego rozpuszczalność spadła. Most do biologii (oddychanie wodne) za darmo.</p>
+Na sączku zostaje KNO₃, a domieszka w roztworze (w praktyce kryształy trzeba jeszcze przemyć zimną wodą, bo są zwilżone roztworem). Ta scena powtarza się na konkursach w wielu wariantach.</p>
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;oczyszczanie&quot;, &quot;mK&quot;: &quot;110&quot;, &quot;mN&quot;: &quot;6&quot;}"><div class="lk-fig-body"></div><figcaption>Dlaczego chłodzenie rozdziela dwie sole</figcaption></figure>
+<!-- OPIS: Dwa poziome paski dla 100 g wody: górny KNO₃ (110 g), dolny NaCl (6 g). Pionowa kreska przy każdym pasku to granica, czyli ile danej soli mieści woda. Po naciśnięciu przycisku temperatura spada z 60 do 20 °C: kreska KNO₃ przesuwa się ze 110 na 32 g i 78 g wypada jako kryształy (jasne pole), a kreska NaCl prawie stoi (37 → 36 g) i 6 g NaCl zostaje w roztworze. Założenie: sole nie wpływają na swoją rozpuszczalność. Wniosek: chłodzenie wydziela sól o stromej krzywej, a domieszka o płaskiej krzywej zostaje w wodzie. -->
+<p><strong>◇ OLIMP — ryby zimą:</strong> zimna woda rozpuszcza <strong>więcej</strong> O₂ niż ciepła (malejąca zależność dla gazów). Dlatego ryby zimują pod lodem, a latem w nagrzanym stawie może im brakować tlenu. Z tego samego powodu ciepły napój gazowany szybciej traci CO₂. To most do biologii: oddychanie w wodzie.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s5">
+<section id="szablony">
 <div class="part-heading"><span class="part-num">3</span> Wykład — cztery szablony obliczeniowe (z pełnym zapisem)</div>
 <p>Na etapie I LKO ocenia się <strong>zapis obliczenia</strong> — sam wynik traci punkty. Każdy szablon pokazuję z pełnym zapisem.</p>
 <h3>Szablon 1 — Odczyt + skalowanie</h3>
@@ -881,8 +989,10 @@ Otrzymujemy czysty KNO₃; zanieczyszczenie zostało „zostawione" w roztworze 
 <li>spadek rozpuszczalności: 110 − 32 = 78 g <strong>na każde 100 g wody</strong></li>
 <li>skalowanie: 78 × 250/100 = <strong>195 g osadu</strong></li>
 <li>zapis wzorowy: m(osadu) = (S₁ − S₂)/100 × m(wody)</li>
-<li>obserwacja towarzysząca: piękne kryształy na dnie; roztwór nad osadem pozostaje nasycony w 20 °C.</li>
+<li>obserwacja towarzysząca: kryształy na dnie; roztwór nad osadem pozostaje nasycony w 20 °C.</li>
 </ul>
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;chlodzenie&quot;, &quot;subst&quot;: &quot;KNO3,NH4Cl,NaCl&quot;, &quot;T1&quot;: &quot;60&quot;, &quot;T2&quot;: &quot;20&quot;, &quot;mw&quot;: &quot;250&quot;}"><div class="lk-fig-body"></div><figcaption>Ochłodź roztwór i porównaj z zapisem obliczenia</figcaption></figure>
+<!-- OPIS: Wykres krzywych i zlewka z nasyconym roztworem. Po naciśnięciu „Ochłodź” żółty punkt zjeżdża po krzywej od T₁ do T₂, czerwony odcinek przy osi pokazuje, ile gramów wypada ze 100 g wody, a na dnie zlewki rośnie kopczyk kryształów. Pod spodem jest zapis w trzech krokach: odczyt, różnica, skalowanie. Dla KNO₃, 60 → 20 °C i 250 g wody: 110 − 32 = 78 g, 78 · 250/100 = 195 g. Po zmianie na NaCl osadu prawie nie ma. Wniosek: masa osadu to różnica dwóch odczytów pomnożona przez masę wody podzieloną przez 100. -->
 <p><strong>⚠ Warunek poprawności szablonu:</strong> masa wody się <strong>nie zmienia</strong> (chłodzimy, nie odparowujemy). Jeśli w zadaniu jest odparowanie — inna historia (patrz szablon 4).</p>
 <h3>Szablon 3 — Stężenie % roztworu nasyconego (pułapka nr 2)</h3>
 <p><em>Stężenie % roztworu nasyconego NaCl w 20 °C?</em></p>
@@ -893,6 +1003,8 @@ Otrzymujemy czysty KNO₃; zanieczyszczenie zostało „zostawione" w roztworze 
 </ul>
 <p><strong>Wzór do zapamiętania:</strong></p>
 <p>Cp(nasyconego) = S/(100 + S) × 100%</p>
+<figure class="lk-fig" data-klocek="krzywe-rozpuszczalnosci" data-opt="{&quot;tryb&quot;: &quot;stezenie&quot;, &quot;subst&quot;: &quot;KNO3,NaCl,NH4Cl&quot;, &quot;T&quot;: &quot;60&quot;}"><div class="lk-fig-body"></div><figcaption>Przez co dzielić: przez wodę czy przez roztwór?</figcaption></figure>
+<!-- OPIS: Pasek złożony z niebieskiej części (woda 100 g) i kolorowej części (rozpuszczona sól, np. KNO₃ 110 g); zielona klamra obejmuje cały roztwór: 210 g. Pod spodem dwa rachunki: poprawny 110/210 · 100% ≈ 52,4% i błędny 110/100 · 100% = 110%. Można zmienić sól i temperaturę. Wniosek: w stężeniu procentowym dzielimy przez masę całego roztworu, nie przez masę wody. -->
 <p><strong>Test „110%":</strong> dla KNO₃ w 60 °C: 110/210 × 100% ≈ 52,4%. Gdyby ktoś policzył „110%", pokazuje to, że pomylił wodę z roztworem — stężenie % <strong>nigdy</strong> nie przekracza 100%, a nasycone roztwory chlorków lądują w okolicach 26%, saletry od ok. 24% (20 °C) do ok. 52,4% (60 °C).</p>
 <h3>Szablon 4 — Minimum wody / oczyszczanie / odparowanie</h3>
 <p><em>Ile wody trzeba minimum, by rozpuścić 88 g KNO₃ w 60 °C?</em></p>
@@ -908,15 +1020,15 @@ Otrzymujemy czysty KNO₃; zanieczyszczenie zostało „zostawione" w roztworze 
 <p>Odczytaj temperaturę, odczytaj rozpuszczalność dla tej temperatury, a potem zapytaj o kształt: stroma krzywa → oziębianie, płaska → odparowanie. Dopiero wtedy licz.</p>
 </div>
 <div class="card card-understand">
-<span class="card-label">W skrócie — dlaczego dodajemy, a nie odejmujemy</span>
-<p>Osad to ilość, która musi się wydzielić: S(gorące) − S(zimne). Odejmowanie od rozpuszczalności w wyższej temperaturze daje ilość, która nadal się rozpuszcza.</p>
+<span class="card-label">W skrócie — dlaczego odejmujemy, a nie dodajemy</span>
+<p>W gorącej wodzie było rozpuszczone S(gorące). Zimna woda utrzyma tylko S(zimne). Różnica nie ma gdzie się zmieścić, więc wypada jako osad: S(gorące) − S(zimne).</p>
 </div>
 </section>
-<section id="s6">
+<section id="s5">
 <div class="part-heading">KOMPENDIUM — ściąga-wynik</div>
 <p><strong>Osie:</strong> X — temperatura (°C); Y — <strong>g substancji / 100 g WODY</strong> (nie roztworu!).</p>
 <p><strong>Trzy strefy:</strong> nad = nasycony z osadem (przy osi „ile dodano") · na = nasycony · pod = nienasycony.</p>
-<p><strong>Trzy kształty:</strong> stroma (KNO₃) → oziębianie · płaska (NaCl) → odparowanie · malejąca (Ca(OH)₂, gazy) → ogrzewanie wypędza/wysadza.</p>
+<p><strong>Trzy kształty:</strong> stroma (KNO₃) → oziębianie · płaska (NaCl) → odparowanie · malejąca (Ca(OH)₂, gazy) → ogrzewanie wypędza gaz albo wytrąca osad.</p>
 <p><strong>Cztery szablony:</strong>
 1. odczyt → skalowanie: x = S × m(wody)/100
 2. chłodzenie: m(osadu) = (S₁ − S₂) × m(wody)/100
@@ -935,14 +1047,34 @@ Otrzymujemy czysty KNO₃; zanieczyszczenie zostało „zostawione" w roztworze 
 <div class="card card-exam">
 <span class="card-label">Zadania A — odczyt zamknięty (4 pkt)</span>
 <h3>A. Zamknięte (jedna poprawna)</h3>
-<p><strong>A1.</strong> Ile maksymalnie KNO₃ rozpuści się w <strong>50 g wody</strong> w temperaturze 40 °C?
-a) 62 g  b) 31 g  c) 16 g  d) 124 g</p>
-<p><strong>A2.</strong> Roztwór nasycony KNO₃ w 20 °C przygotowano z 100 g wody. Masa całego roztworu wynosi:
-a) 32 g  b) 100 g  c) 132 g  d) 68 g</p>
-<p><strong>A3.</strong> Która substancja z tabeli A ma rozpuszczalność <strong>najmniej</strong> zależną od temperatury?
-a) KNO₃  b) NaCl  c) NH₄Cl  d) wszystkie jednakowo</p>
-<p><strong>A4.</strong> Nasycony roztwór KNO₃ w 60 °C (100 g wody) schłodzono do 20 °C. Masa osadu:
-a) 110 g  b) 78 g  c) 32 g  d) 138 g</p>
+<p><strong>A1.</strong> Ile maksymalnie KNO₃ rozpuści się w <strong>50 g wody</strong> w temperaturze 40 °C?</p>
+<ul>
+<li>a) 62 g</li>
+<li>b) 31 g</li>
+<li>c) 16 g</li>
+<li>d) 124 g</li>
+</ul>
+<p><strong>A2.</strong> Roztwór nasycony KNO₃ w 20 °C przygotowano z 100 g wody. Masa całego roztworu wynosi:</p>
+<ul>
+<li>a) 32 g</li>
+<li>b) 100 g</li>
+<li>c) 132 g</li>
+<li>d) 68 g</li>
+</ul>
+<p><strong>A3.</strong> Która substancja z tabeli A ma rozpuszczalność <strong>najmniej</strong> zależną od temperatury?</p>
+<ul>
+<li>a) KNO₃</li>
+<li>b) NaCl</li>
+<li>c) NH₄Cl</li>
+<li>d) wszystkie jednakowo</li>
+</ul>
+<p><strong>A4.</strong> Nasycony roztwór KNO₃ w 60 °C (100 g wody) schłodzono do 20 °C. Masa osadu:</p>
+<ul>
+<li>a) 110 g</li>
+<li>b) 78 g</li>
+<li>c) 32 g</li>
+<li>d) 142 g</li>
+</ul>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
 <div class="table-wrap"><table>
@@ -951,22 +1083,22 @@ a) 110 g  b) 78 g  c) 32 g  d) 138 g</p>
 <tr><td>A1</td><td><strong>b</strong> — 31 g</td><td>1 pkt; wybór a) = 62 g, nie skalowano (odczyt traktowany jak wynik) — odnotuj</td></tr>
 <tr><td>A2</td><td><strong>c</strong> — 132 g</td><td>1 pkt; b) = pułapka „woda = roztwór"</td></tr>
 <tr><td>A3</td><td><strong>b</strong> — NaCl</td><td>1 pkt</td></tr>
-<tr><td>A4</td><td><strong>b</strong> — 78 g</td><td>1 pkt; d) = 138 g, sumowano zamiast odejmować</td></tr>
+<tr><td>A4</td><td><strong>b</strong> — 78 g</td><td>1 pkt; d) = 142 g (110 + 32), dodano zamiast odjąć</td></tr>
 </tbody></table></div>
 </details>
 <div class="card card-exam">
 <span class="card-label">Zadania B i C — prawda–fałsz i luki (9 pkt)</span>
 <h3>B. Prawda–fałsz</h3>
-<p><strong>B1.</strong> Krzywa rozpuszczalności podaje masę substancji na 100 g roztworu.
-<strong>B2.</strong> Punkt położony nad krzywą (przy osi „ile dodano") oznacza roztwór nasycony z nadmiarem substancji stałej na dnie.
-<strong>B3.</strong> Rozpuszczalność gazów w wodze rośnie wraz ze wzrostem temperatury.
-<strong>B4.</strong> Do oczyszczania substancji o stromej krzywej stosuje się krystalizację przez oziębianie.
-<strong>B5.</strong> Rozpuszczalność Ca(OH)₂ maleje ze wzrostem temperatury.
-<strong>B6.</strong> W roztworze nasyconym KNO₃ w 60 °C stężenie procentowe wynosi 110%.</p>
+<p><strong>B1.</strong> Krzywa rozpuszczalności podaje masę substancji na 100 g roztworu.</p>
+<p><strong>B2.</strong> Punkt położony nad krzywą (przy osi „ile dodano") oznacza roztwór nasycony z nadmiarem substancji stałej na dnie.</p>
+<p><strong>B3.</strong> Rozpuszczalność gazów w wodze rośnie wraz ze wzrostem temperatury.</p>
+<p><strong>B4.</strong> Do oczyszczania substancji o stromej krzywej stosuje się krystalizację przez oziębianie.</p>
+<p><strong>B5.</strong> Rozpuszczalność Ca(OH)₂ maleje ze wzrostem temperatury.</p>
+<p><strong>B6.</strong> W roztworze nasyconym KNO₃ w 60 °C stężenie procentowe wynosi 110%.</p>
 <h3>C. Luka (odczyt z tabel)</h3>
-<p><strong>C1.</strong> W 60 °C w 100 g wody rozpuści się maksymalnie ____ g NH₄Cl.
-<strong>C2.</strong> Rozpuszczalność KNO₃ wynosi 62 g na 100 g wody w temperaturze ____ °C.
-<strong>C3.</strong> Chłodząc nasycony roztwór NH₄Cl (100 g wody) od 80 °C do 20 °C, wykrystalizuje ____ g soli.</p>
+<p><strong>C1.</strong> W 60 °C w 100 g wody rozpuści się maksymalnie ____ g NH₄Cl.</p>
+<p><strong>C2.</strong> Rozpuszczalność KNO₃ wynosi 62 g na 100 g wody w temperaturze ____ °C.</p>
+<p><strong>C3.</strong> Chłodząc nasycony roztwór NH₄Cl (100 g wody) od 80 °C do 20 °C, wykrystalizuje ____ g soli.</p>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
 <div class="table-wrap"><table>
@@ -976,7 +1108,7 @@ a) 110 g  b) 78 g  c) 32 g  d) 138 g</p>
 <tr><td>B2</td><td><strong>P</strong></td><td>1 pkt</td></tr>
 <tr><td>B3</td><td><strong>F</strong> (maleje)</td><td>1 pkt</td></tr>
 <tr><td>B4</td><td><strong>P</strong></td><td>1 pkt</td></tr>
-<tr><td>B5</td><td><strong>P</strong> (0,16 w 20 °C; w wyższej temperaturze mniej)</td><td>1 pkt</td></tr>
+<tr><td>B5</td><td><strong>P</strong> (0,17 g w 20 °C, 0,14 g w 40 °C)</td><td>1 pkt</td></tr>
 <tr><td>B6</td><td><strong>F</strong> (≈52,4%; stężenie nie może przekraczać 100%)</td><td>1 pkt; pole do 30-sekundowego omówienia szablonu 3</td></tr>
 <tr><td>C1</td><td>55</td><td>1 pkt</td></tr>
 <tr><td>C2</td><td>40</td><td>1 pkt</td></tr>
@@ -986,14 +1118,23 @@ a) 110 g  b) 78 g  c) 32 g  d) 138 g</p>
 <div class="card card-exam">
 <span class="card-label">Zadania D i E — dobieranie i otwarte krótkie (10 pkt)</span>
 <h3>D. Dobieranie</h3>
-<p><strong>D1.</strong> Połącz każdą substancję z opisem jej krzywej (jedna odpowiedź jest zbędna):
-1. KNO₃ · 2. NaCl · 3. Ca(OH)₂
-a) krzywa prawie pozioma (płaska) · b) krzywa malejąca · c) krzywa stroma (silnie rosnąca) · d) krzywa z maksimum</p>
+<p><strong>D1.</strong> Połącz każdą substancję z opisem jej krzywej (jedna odpowiedź jest zbędna):</p>
+<ol>
+<li>KNO₃</li>
+<li>NaCl</li>
+<li>Ca(OH)₂</li>
+</ol>
+<ul>
+<li>a) krzywa prawie pozioma (płaska)</li>
+<li>b) krzywa malejąca</li>
+<li>c) krzywa stroma (silnie rosnąca)</li>
+<li>d) krzywa z maksimum</li>
+</ul>
 <h3>E. Otwarte krótkie</h3>
-<p><strong>E1.</strong> Ile wody potrzeba minimum, aby rozpuścić 88 g KNO₃ w temperaturze 60 °C? Pokaż obliczenie.
-<strong>E2.</strong> Oblicz stężenie procentowe roztworu nasyconego NaCl w 20 °C. Pokaż obliczenie.
-<strong>E3.</strong> Otwarta butelka napoju gazowanego „wygasa" szybciej w ciepłym pokoju niż w lodówce. Wyjaśnij, odwołując się do rozpuszczalności CO₂.
-<strong>E4.</strong> Czy 50 g KNO₃ rozpuści się całkowicie w 100 g wody w temperaturze 20 °C? Odpowiedź uzasadnij danymi z tabeli (jeśli nie — ile pozostanie nierozpuszczone?).</p>
+<p><strong>E1.</strong> Ile wody potrzeba minimum, aby rozpuścić 88 g KNO₃ w temperaturze 60 °C? Pokaż obliczenie.</p>
+<p><strong>E2.</strong> Oblicz stężenie procentowe roztworu nasyconego NaCl w 20 °C. Pokaż obliczenie.</p>
+<p><strong>E3.</strong> Otwarta butelka napoju gazowanego „wygasa" szybciej w ciepłym pokoju niż w lodówce. Wyjaśnij, odwołując się do rozpuszczalności CO₂.</p>
+<p><strong>E4.</strong> Czy 50 g KNO₃ rozpuści się całkowicie w 100 g wody w temperaturze 20 °C? Odpowiedź uzasadnij danymi z tabeli (jeśli nie — ile pozostanie nierozpuszczone?).</p>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
 <div class="table-wrap"><table>
@@ -1008,10 +1149,10 @@ a) krzywa prawie pozioma (płaska) · b) krzywa malejąca · c) krzywa stroma (s
 </details>
 <h3>F. Otwarte rozszerzone (pełny zapis!)</h3>
 <details class="adv"><summary>Zadanie F1 (4 pkt) — krystalizacja z 250 g wody <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
-<p><strong>F1.</strong> Przygotowano roztwór nasycony KNO₃ w 60 °C, używając 250 g wody. Roztwór powoli schłodzono do 20 °C.
-a) Oblicz masę wykrystalizowanej saletry (pełny zapis obliczenia).
-b) Zapisz przewidywaną obserwację.
-c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
+<p><strong>F1.</strong> Przygotowano roztwór nasycony KNO₃ w 60 °C, używając 250 g wody. Roztwór powoli schłodzono do 20 °C.</p>
+<p>a) Oblicz masę wykrystalizowanej saletry (pełny zapis obliczenia).</p>
+<p>b) Zapisz przewidywaną obserwację.</p>
+<p>c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 </div></details>
 <details class="answer"><summary>Pokaż klucz</summary>
 <div class="table-wrap"><table>
@@ -1022,7 +1163,7 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 <tr><td>F1c</td><td><strong>nasycony</strong> w 20 °C (ciecz pozostająca w równowadze z nadmiarem tej samej substancji jest nasycona; sam osad tego nie dowodzi)</td><td>1 pkt</td></tr>
 </tbody></table></div>
 </details>
-<details class="adv"><summary>Zadania F2–F3 (5 pkt) — stężenia i wodna wapienna <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
+<details class="adv"><summary>Zadania F2–F3 (5 pkt) — stężenia i woda wapienna <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
 <p><strong>F2.</strong> Oblicz stężenia procentowe: (a) roztworu nasyconego NaCl w 20 °C, (b) roztworu nasyconego KNO₃ w 60 °C. Wyjaśnij krótko, dlaczego wynik (b) <strong>nie</strong> wynosi 110%, mimo że rozpuszczalność KNO₃ to 110 g.</p>
 <p><strong>F3.</strong> Klarowną wodę wapienną podgrzano od 20 °C do 80 °C w zamkniętym naczyniu (bez dostępu powietrza). Po chwili ciecz zmętniała. Korzystając z tabeli B, wyjaśnij obserwację. (Uwaga: w tym doświadczeniu NIE było CO₂ — rozważ dokładnie, co się zmieniło.)</p>
 </div></details>
@@ -1031,7 +1172,7 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 <thead><tr><th>Zad.</th><th>Odpowiedź</th><th>Punktacja / uwagi</th></tr></thead>
 <tbody>
 <tr><td>F2</td><td>(a) 36/136 ≈ 26,5%; (b) 110/210 ≈ 52,4%; wyjaśnienie: w mianowniku masa <strong>roztworu</strong> (woda+sól), nie sama woda — 110 g to składnik roztworu o masie 210 g</td><td>2 pkt za obliczenia (po 1), 1 pkt za wyjaśnienie</td></tr>
-<tr><td>F3</td><td>rozpuszczalność Ca(OH)₂ <strong>maleje</strong> z temperaturą (0,16 g w 20 °C, w wyższej mniej); przy podgrzaniu część rozpuszczonego wodorotlenku przestaje się mieścić i <strong>wysadza się jako drobny osad</strong> → mętnienie; brak CO₂ wyklucza reakcję z węglanem — winna jest sama zależność od temperatury</td><td>2 pkt (wskazanie malejącej zależności 1; połączenie z mętnieniem jako wysadzeniem nadmiaru 1)</td></tr>
+<tr><td>F3</td><td>rozpuszczalność Ca(OH)₂ <strong>maleje</strong> z temperaturą (0,17 g w 20 °C, 0,14 g w 40 °C, dalej jeszcze mniej); przy podgrzaniu część rozpuszczonego wodorotlenku przestaje się mieścić i <strong>wydziela się jako drobny osad</strong> → mętnienie; brak CO₂ wyklucza reakcję z węglanem — winna jest sama zależność od temperatury</td><td>2 pkt (wskazanie malejącej zależności 1; połączenie z mętnieniem jako wydzieleniem nadmiaru 1)</td></tr>
 </tbody></table></div>
 </details>
 <div class="card card-exam">
@@ -1045,22 +1186,70 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 <tr><td>F4</td><td>rubryka: osie podpisane z jednostkami (1), podziałka + poprawnie naniesione punkty (1), krzywe + legenda, KNO₃ wyraźnie stroma, NaCl płaska (1)</td><td>3 pkt łącznie</td></tr>
 </tbody></table></div>
 </details>
+</section>
+<section id="olimpijskie">
+<div class="part-heading">Zadania olimpijskie — poziom rejonowy i wyżej</div>
+<p>Zadania autorskie, dane z tabeli A. Przyjmij, że sole nie wpływają na swoją rozpuszczalność, a podczas chłodzenia woda nie paruje. Każde ma jeden ukryty krok, którego nie ma w szablonach 1–4.</p>
+<details class="adv"><summary>Zadanie O1 (3 pkt) — dany jest roztwór, nie woda <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Do 20 °C ochłodzono <strong>300 g nasyconego roztworu</strong> KNO₃ o temperaturze 60 °C. Ile gramów soli wykrystalizowało?</p>
+<p><strong>Rozwiązanie.</strong> W 60 °C na 100 g wody przypada 110 g soli, razem 210 g roztworu. Z 210 g takiego roztworu wypada 110 − 32 = 78 g. Proporcja: x = 78 · 300 / 210 ≈ <strong>111 g</strong>.
+Sprawdzenie: wody jest 300 · 100/210 ≈ 142,9 g, a 142,9 · 0,78 ≈ 111,4 g.</p>
+<p><strong>Punktacja:</strong> 1 pkt za masę roztworu 210 g, 1 pkt za proporcję, 1 pkt za wynik. <strong>Pułapka:</strong> wynik 234 g (78 · 3) traktuje 300 g jak masę wody.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O2 (4 pkt) — najpierw odparowanie, potem krystalizacja <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Z 200 g roztworu KNO₃ o stężeniu 20% odparowano wodę i roztwór ochłodzono do 20 °C.</p>
+<p>a) Ile wody trzeba odparować, żeby w 20 °C roztwór był dokładnie nasycony?</p>
+<p>b) Ile soli wykrystalizuje, gdy odparuje się 60 g wody?</p>
+<p><strong>Rozwiązanie.</strong> Soli jest 0,20 · 200 = 40 g, wody 160 g.</p>
+<p>a) 40 g soli potrzebuje w 20 °C 100 · 40/32 = 125 g wody. Trzeba odparować 160 − 125 = <strong>35 g</strong>.</p>
+<p>b) Zostaje 100 g wody, a ona utrzyma 32 g. Wypada 40 − 32 = <strong>8 g</strong>.</p>
+<p><strong>Punktacja:</strong> 1 pkt za masy soli i wody, 1 pkt za 125 g, 1 pkt za a), 1 pkt za b). <strong>Pułapka:</strong> odparowanie nie zmienia masy soli, tylko masę wody.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O3 (4 pkt) — czystość i wydajność oczyszczania <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Mieszaninę 110 g KNO₃ i 6 g NaCl rozpuszczono w 100 g wody w 60 °C, ochłodzono do 20 °C i przesączono.</p>
+<p>a) Jaki procent KNO₃ odzyskano?</p>
+<p>b) Przesącz odparowano do sucha. Ile procent masy suchej pozostałości stanowi NaCl?</p>
+<p>c) Ile najwyżej NaCl mogłoby być w mieszaninie, żeby kryształy KNO₃ nie zawierały NaCl?</p>
+<p><strong>Rozwiązanie.</strong> a) Wykrystalizowało 110 − 32 = 78 g, czyli 78/110 · 100% ≈ <strong>71%</strong>.</p>
+<p>b) W przesączu jest 32 g KNO₃ i 6 g NaCl, razem 38 g. 6/38 · 100% ≈ <strong>15,8%</strong>. Na początku NaCl stanowił 6/116 ≈ 5,2%, więc zanieczyszczenie zagęściło się w przesączu.</p>
+<p>c) W 20 °C 100 g wody utrzyma 36 g NaCl, więc najwyżej <strong>36 g</strong>.</p>
+<p><strong>Punktacja:</strong> a) 1 pkt, b) 2 pkt (masa 38 g, wynik), c) 1 pkt. <strong>Pułapka:</strong> w b) mianownik to sucha pozostałość, a nie początkowa mieszanina.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O4 (4 pkt) — trzy sole bez etykiet <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>W trzech naczyniach są białe sole: KNO₃, NaCl i NH₄Cl, po 50 g. Do każdej dodano 100 g wody i ogrzano do 60 °C, a potem ochłodzono do 20 °C. Podaj, ile osadu powinno być w każdym naczyniu w 60 °C i w 20 °C. Jak rozpoznać sole tylko na podstawie tych obserwacji?</p>
+<p><strong>Rozwiązanie.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sól</th><th>osad w 60 °C</th><th>osad w 20 °C</th></tr></thead>
+<tbody>
+<tr><td>KNO₃</td><td>0 g (mieści się 110 g)</td><td>50 − 32 = 18 g</td></tr>
+<tr><td>NH₄Cl</td><td>0 g (mieści się 55 g)</td><td>50 − 37 = 13 g</td></tr>
+<tr><td>NaCl</td><td>50 − 37 = 13 g</td><td>50 − 36 = 14 g</td></tr>
+</tbody></table></div>
+<p>NaCl rozpoznasz już w 60 °C: tylko tam zostaje osad. Pozostałe dwie sole odróżnisz po ochłodzeniu i odsączeniu: 18 g to KNO₃, 13 g to NH₄Cl.</p>
+<p><strong>Punktacja:</strong> 2 pkt za tabelę (1 pkt przy jednym błędzie), 1 pkt za rozpoznanie NaCl, 1 pkt za rozróżnienie pozostałych. <strong>Pułapka:</strong> samo „w której wypadło najwięcej” nie wystarcza bez wartości, bo 13 g i 14 g są prawie równe.</p>
+</div></details>
+<details class="adv"><summary>Zadanie O5 (3 pkt) — przecięcie krzywych <span class="adv-tag">poziom olimpijski</span></summary><div class="adv-body">
+<p>Odczytaj z wykresu, w jakiej temperaturze rozpuszczalności KNO₃ i NaCl są równe. Która sól wykrystalizuje pierwsza podczas odparowywania wody w 20 °C, a która w 60 °C, jeśli w roztworze jest po tyle samo gramów każdej z nich?</p>
+<p><strong>Rozwiązanie.</strong> Krzywe przecinają się w około <strong>23 °C</strong> (uznawane 21–26 °C), przy około 36 g na 100 g wody. W 20 °C mniej rozpuszczalny jest KNO₃ (32 &lt; 36), więc pierwszy osiąga nasycenie <strong>KNO₃</strong>. W 60 °C mniej rozpuszczalny jest <strong>NaCl</strong> (37 &lt; 110).</p>
+<p><strong>Punktacja:</strong> po 1 pkt za temperaturę i za każdą sól. <strong>Pułapka:</strong> „KNO₃ jest lepiej rozpuszczalny” jest prawdą dopiero powyżej punktu przecięcia.</p>
+</div></details>
 <hr class="lk-hr"/>
 </section>
 <section id="klucz">
 <div class="part-heading">KLUCZ I PUNKTACJA</div>
+<details class="answer"><summary>Pokaż pełny klucz zadań A–F w jednej tabeli</summary>
 <div class="table-wrap"><table>
 <thead><tr><th>Zad.</th><th>Odpowiedź</th><th>Punktacja / uwagi</th></tr></thead>
 <tbody>
 <tr><td>A1</td><td><strong>b</strong> — 31 g</td><td>1 pkt; wybór a) = 62 g, nie skalowano (odczyt traktowany jak wynik) — odnotuj</td></tr>
 <tr><td>A2</td><td><strong>c</strong> — 132 g</td><td>1 pkt; b) = pułapka „woda = roztwór"</td></tr>
 <tr><td>A3</td><td><strong>b</strong> — NaCl</td><td>1 pkt</td></tr>
-<tr><td>A4</td><td><strong>b</strong> — 78 g</td><td>1 pkt; d) = 138 g, sumowano zamiast odejmować</td></tr>
+<tr><td>A4</td><td><strong>b</strong> — 78 g</td><td>1 pkt; d) = 142 g (110 + 32), dodano zamiast odjąć</td></tr>
 <tr><td>B1</td><td><strong>F</strong> (na 100 g <strong>wody</strong>)</td><td>1 pkt</td></tr>
 <tr><td>B2</td><td><strong>P</strong></td><td>1 pkt</td></tr>
 <tr><td>B3</td><td><strong>F</strong> (maleje)</td><td>1 pkt</td></tr>
 <tr><td>B4</td><td><strong>P</strong></td><td>1 pkt</td></tr>
-<tr><td>B5</td><td><strong>P</strong> (0,16 w 20 °C; w wyższej temperaturze mniej)</td><td>1 pkt</td></tr>
+<tr><td>B5</td><td><strong>P</strong> (0,17 g w 20 °C, 0,14 g w 40 °C)</td><td>1 pkt</td></tr>
 <tr><td>B6</td><td><strong>F</strong> (≈52,4%; stężenie nie może przekraczać 100%)</td><td>1 pkt; pole do 30-sekundowego omówienia szablonu 3</td></tr>
 <tr><td>C1</td><td>55</td><td>1 pkt</td></tr>
 <tr><td>C2</td><td>40</td><td>1 pkt</td></tr>
@@ -1074,19 +1263,20 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 <tr><td>F1b</td><td>bezbarwne kryształy osiadają na dnie/przegrodach, ilość stałej substancji rośnie podczas chłodzenia</td><td>1 pkt</td></tr>
 <tr><td>F1c</td><td><strong>nasycony</strong> w 20 °C (ciecz pozostająca w równowadze z nadmiarem tej samej substancji jest nasycona; sam osad tego nie dowodzi)</td><td>1 pkt</td></tr>
 <tr><td>F2</td><td>(a) 36/136 ≈ 26,5%; (b) 110/210 ≈ 52,4%; wyjaśnienie: w mianowniku masa <strong>roztworu</strong> (woda+sól), nie sama woda — 110 g to składnik roztworu o masie 210 g</td><td>2 pkt za obliczenia (po 1), 1 pkt za wyjaśnienie</td></tr>
-<tr><td>F3</td><td>rozpuszczalność Ca(OH)₂ <strong>maleje</strong> z temperaturą (0,16 g w 20 °C, w wyższej mniej); przy podgrzaniu część rozpuszczonego wodorotlenku przestaje się mieścić i <strong>wysadza się jako drobny osad</strong> → mętnienie; brak CO₂ wyklucza reakcję z węglanem — winna jest sama zależność od temperatury</td><td>2 pkt (wskazanie malejącej zależności 1; połączenie z mętnieniem jako wysadzeniem nadmiaru 1)</td></tr>
+<tr><td>F3</td><td>rozpuszczalność Ca(OH)₂ <strong>maleje</strong> z temperaturą (0,17 g w 20 °C, 0,14 g w 40 °C, dalej jeszcze mniej); przy podgrzaniu część rozpuszczonego wodorotlenku przestaje się mieścić i <strong>wydziela się jako drobny osad</strong> → mętnienie; brak CO₂ wyklucza reakcję z węglanem — winna jest sama zależność od temperatury</td><td>2 pkt (wskazanie malejącej zależności 1; połączenie z mętnieniem jako wydzieleniem nadmiaru 1)</td></tr>
 <tr><td>F4</td><td>rubryka: osie podpisane z jednostkami (1), podziałka + poprawnie naniesione punkty (1), krzywe + legenda, KNO₃ wyraźnie stroma, NaCl płaska (1)</td><td>3 pkt łącznie</td></tr>
 </tbody></table></div>
 <p>Maksimum całości: <strong>35 pkt</strong> (suma rubryki: A 4 + B 6 + C 3 + D 3 + E 7 + F 12; pomocniczo — to nie diagnoza; służy do lokalizacji: sekcje A/B/C/D = odczyt, sekcje E/F = obliczenia).</p>
+</details>
 <hr class="lk-hr"/>
 </section>
-<section id="s7">
+<section id="s6">
 <div class="part-heading">BŁĘDY TYPOWE (klinika)</div>
 <ol>
 <li><strong>„G na 100 g roztworu"</strong> → oś Y to 100 g <strong>wody</strong>. Kontrola: roztwór nasycony NaCl ma Cp ≈ 26,5%, a nie 36% — i właśnie dlatego.</li>
 <li><strong>„110% stężenia"</strong> → stężenie % nie przekracza 100%. Gdy wychodzi więcej — mianownik źle (brakuje sumy 100 + S).</li>
 <li><strong>Skalowanie pominięte</strong> → tabela mówi o 100 g wody; dla 50 g albo 250 g wody odczyt trzeba przemnożyć. W zadaniu A1 wybór 62 g to dokładnie ten błąd.</li>
-<li><strong>Chłodzenie: dodawanie zamiast odejmowania</strong> → osad = S(gorące) − S(zimne). 78 g, nie 138 g.</li>
+<li><strong>Chłodzenie: dodawanie zamiast odejmowania</strong> → osad = S(gorące) − S(zimne). 78 g, nie 142 g (110 + 32).</li>
 <li><strong>„Powyżej krzywej = roztwór przesycony"</strong> (odpowiedź konkursowa) → na etapie I: nasycony <strong>z osadem</strong>. Przesycone to ciekawostka LO/OL, nie odpowiedź w arkuszu.</li>
 <li><strong>Gazy jak ciała stałe</strong> → dla gazów zależność jest ODWROTNA: ciepła woda = mniej CO₂/O₂. Ciepła soda i zimowe ryby to dwa zakotwiczenia pamięciowe.</li>
 <li><strong>Mętnienie wody wapiennej = zawsze CO₂</strong> → mętnieje też przy samym podgrzaniu, bo Ca(OH)₂ ma malejącą krzywą. Konkurs lubi tę pułapkę właśnie dlatego, że odruch mówi „CO₂".</li>
@@ -1098,11 +1288,11 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 <div class="part-heading">Ciekawostki</div>
 <div class="card card-extra">
 <span class="card-label">Dlaczego zimą w jeziorze żyją ryby</span>
-<p>Woda ma największą gęstość w około 4 °C. Zimna woda z powierzchni tonie, a lód pływa, bo jest lżejszy. Pod lodem utrzymuje się woda o temperaturze bliskiej 4 °C, w której zawiera najwięcej rozpuszczonego tlenu (zależność gazów z Wykładu 2). Źródło: ogólna wiedza o anomalii wody; do sprawdzenia w podręczniku.</p>
+<p>Woda ma największą gęstość w około 4 °C, więc taka woda opada na dno, a lód pływa po wierzchu. Pod lodem zostaje ciekła woda, a zimna woda mieści więcej tlenu niż ciepła (Wykład 2). Latem jest odwrotnie: w ciepłej wodzie tlenu bywa za mało i ryby śną. OpenStax podaje, że pstrąg potrzebuje około 7,5 mg tlenu na litr, a w 30 °C woda ma go w opisanym przykładzie tylko około 6,4 mg.</p>
 </div>
 <div class="card card-extra">
 <span class="card-label">Przesycony roztwór — demonstracja (LO)</span>
-<p>Octan sodu można rozpuścić w gorącej wodzie ponad jego rozpuszczalność w 20 °C. Po ostudzeniu roztwór pozostaje klarowny, ale wystarczy zarodek (kryształek), by cała nadwyżka natychmiast wykrystalizowała. Zjawisko omawiane jest w LO; na etapie I wystarczy pojęcie roztworu nasyconego z osadem.</p>
+<p>Octan sodu można rozpuścić w gorącej wodzie ponad jego rozpuszczalność w 20 °C. Po ostudzeniu roztwór pozostaje klarowny, ale wystarczy zarodek (kryształek), by nadwyżka szybko wykrystalizowała. Tak działają ogrzewacze do rąk: kliknięcie blaszki rozpoczyna krystalizację, a ona oddaje ciepło. Zjawisko omawiane jest w LO; na etapie I wystarczy pojęcie roztworu nasyconego z osadem.</p>
 </div>
 <div class="card card-extra">
 <span class="card-label">Dlaczego woda w czajniku ma kamień</span>
@@ -1111,31 +1301,7 @@ c) Jakim roztworem (względem 20 °C) jest ciecz znad osadu?</p>
 </section>
 <section id="test">
 <div class="part-heading">Test krótki</div>
-<p>? Ile gramów KNO₃ rozpuści się w 100 g wody w 20 °C?
-+ 32 g
-- 110 g
-- 62 g
-- 138 g</p>
-<p>? Jaka jest krzywa NaCl w zakresie 0–100 °C?
-+ prawie płaska — rozpuszczalność zmienia się mało
-- stroma i silnie rosnąca
-- malejąca
-- z wyraźnym maksimum</p>
-<p>? Nasycony roztwór KNO₃ (100 g wody, 60 °C) ostudzono do 20 °C. Ile wykrystalizuje?
-+ 78 g
-- 110 g
-- 32 g
-- 138 g</p>
-<p>? Jak zmienia się rozpuszczalność Ca(OH)₂ wraz z temperaturą?
-+ maleje
-- rośnie
-- jest stała
-- rośnie tylko powyżej 80 °C</p>
-<p>? Stężenie procentowe nasyconego KNO₃ w 60 °C wynosi około:
-+ 52%
-- 110%
-- 100%
-- 33%</p>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="110 g to wartość dla 60 °C, 62 g dla 40 °C, a 36 g to NaCl."><h5>1. Ile gramów KNO₃ rozpuści się w 100 g wody w 20 °C?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">32 g</button><button type="button" class="quiz-opt" data-a="1">110 g</button><button type="button" class="quiz-opt" data-a="2">62 g</button><button type="button" class="quiz-opt" data-a="3">36 g</button></div></div><div class="quiz-q" data-ok="0"><h5>2. Jaka jest krzywa NaCl w zakresie 20–80 °C?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">prawie płaska — rozpuszczalność zmienia się mało</button><button type="button" class="quiz-opt" data-a="1">stroma i silnie rosnąca</button><button type="button" class="quiz-opt" data-a="2">malejąca</button><button type="button" class="quiz-opt" data-a="3">z wyraźnym maksimum</button></div></div><div class="quiz-q" data-ok="0" data-fb="Osad to różnica 110 − 32. Wynik 142 g wychodzi, gdy dodasz."><h5>3. Nasycony roztwór KNO₃ (100 g wody, 60 °C) ostudzono do 20 °C. Ile wykrystalizuje?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">78 g</button><button type="button" class="quiz-opt" data-a="1">110 g</button><button type="button" class="quiz-opt" data-a="2">32 g</button><button type="button" class="quiz-opt" data-a="3">142 g</button></div></div><div class="quiz-q" data-ok="0"><h5>4. Jak zmienia się rozpuszczalność Ca(OH)₂ wraz z temperaturą?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">maleje</button><button type="button" class="quiz-opt" data-a="1">rośnie</button><button type="button" class="quiz-opt" data-a="2">jest stała</button><button type="button" class="quiz-opt" data-a="3">rośnie tylko powyżej 80 °C</button></div></div><div class="quiz-q" data-ok="0"><h5>5. Stężenie procentowe nasyconego KNO₃ w 60 °C wynosi około:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">52%</button><button type="button" class="quiz-opt" data-a="1">110%</button><button type="button" class="quiz-opt" data-a="2">100%</button><button type="button" class="quiz-opt" data-a="3">33%</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 <div class="card card-understand">
 <span class="card-label">Roztwór nasycony, przesycony i „punkt nad krzywą”</span>
 <p>Roztwór nasycony zawiera ilość rozpuszczonej substancji odpowiadającą jej rozpuszczalności w danych warunkach. Obecność nadmiaru stałej substancji nie jest konieczna.
@@ -1157,7 +1323,16 @@ Dane KNO₃ 62 i 110 można zachować jako jawnie wskazane dane zadaniowe, aby n
 <div class="part-heading">Słownik</div>
 <dl><div class="def-item"><dt>Krzywa rozpuszczalności</dt><dd>wykres pokazujący, ile gramów substancji rozpuści się w 100 g wody w danej temperaturze</dd></div><div class="def-item"><dt>Roztwór nasycony</dt><dd>roztwór zawierający ilość substancji odpowiadającą jej rozpuszczalności w danej temperaturze (punkt na krzywej); osad nie jest konieczny</dd></div><div class="def-item"><dt>Roztwór nienasycony</dt><dd>roztwór, który może rozpuścić jeszcze substancji (punkt pod krzywą)</dd></div><div class="def-item"><dt>Krystalizacja</dt><dd>wydzielanie się substancji stałej z roztworu, najczęściej przez oziębienie albo odparowanie</dd></div><div class="def-item"><dt>Osad nad krzywą</dt><dd>nadmiar substancji stałej, który nie zmieścił się w roztworze nasyconym (punkt nad krzywą)</dd></div></dl>
 </section>
-<section id="s8">
+<section id="zrodla">
+<div class="part-heading">Źródła</div>
+<ul>
+<li>Tabela rozpuszczalności (Wikipedia, przez wikiwand.com/en/articles/Solubility_table), pobrano 2026-12-22: KNO₃ 31,6 / 63,9 / 110 / 169, NaCl 35,9 / 36,4 / 37,0 / 37,9 (20, 40, 60, 80 °C), Ca(OH)₂ 0,189 / 0,173 / 0,141 (0, 20, 40 °C). Tabela A ma dla KNO₃ 62 i 167 zamiast 64 i 169: to dane zadaniowe, takie wartości podają też podręczniki szkolne.</li>
+<li>OpenStax, Chemistry 2e, rozdz. 11.3, pobrano: roztwór nasycony, nienasycony i przesycony, gazy a temperatura, ogrzewacze z octanem sodu, tlen dla pstrągów.</li>
+<li>LibreTexts, 9.4 „The Effect of Temperature on Solubility” (wynik wyszukiwania, nie pobrano): NaCl płaska, KNO₃ stroma.</li>
+<li>Zakres wymagań LKO chemia 2026/27.</li>
+</ul>
+</section>
+<section id="s7">
 <div class="part-heading">Notatka dla prowadzącego: granice</div>
 <p>Świadomie poza zakresem: rozpuszczalność w molach (Etap III LKO), Ksp i warunek strącania (LO, J10), wpływ ciśnienia na rozpuszczalność gazów poza jedną wzmianką o napoju, entalpia rozpuszczania, przesycone jako formalne pojęcie. W zadaniach celowo nie używamy interpolacji między punktami tabeli — wszystkie temperatury zadań istnieją w tabeli; na krzywej rysowanej w F4 uczeń może oszacować „między", ale zadania liczbowe tego nie wymagają. Jeśli uczeń zapyta, czemu NaCl prawie nie zależy od temperatury, a KNO₃ tak: pełna odpowiedź wymaga termodynamiki rozpuszczania (LO) — na dziś wystarczy: „krzywa jest taka, jaka jest, a my umiemy z niej korzystać".</p>
 <details class="lk-log"><summary>LOG ZMIANY — 2026-10-13</summary>
@@ -1172,6 +1347,13 @@ Dane KNO₃ 62 i 110 można zachować jako jawnie wskazane dane zadaniowe, aby n
 <p><strong>Dodano:</strong> ciekawostki (3, z oznaczeniem źródła), słownik (5 haseł).</p>
 <p><strong>Do sprawdzenia:</strong> wartości z tabel A i B (zgodne z ogólnie znanymi danymi, nie pobrane z osobnego źródła w tej sesji); numeracja sesji S6–S7 względem planu Sprintu A; ciekawostki poza tabelą źródłową.</p>
 </details>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
+<h3>LOG ZMIAN — 2026-12-22</h3>
+<p><strong>Dodano:</strong> cztery interaktywne rysunki (lekcja o wykresach nie miała dotąd żadnego), „Pojęcia i oznaczenia”, wykład od zera (§0), pięć zadań olimpijskich O1–O5, źródła.</p>
+<p><strong>Poprawiono:</strong> (1) błędna odpowiedź „138 g, sumowano” → 142 g, bo 110 + 32 = 142 (zad. A4, klucz, klinika, test); (2) karta „dlaczego dodajemy, a nie odejmujemy” mówiła odwrotnie niż wzór, napisana od nowa; (3) klucz diagnozy 1 wymagał osadu w roztworze nasyconym, sprzecznie z definicją niżej; (4) Ca(OH)₂: 0,16 → 0,17 g w 20 °C i dopisane 0,19 (0 °C) oraz 0,14 (40 °C) według źródła; (5) ciekawostka o rybach; (6) test krótki wyświetlał się jako zwykły tekst, bo brakowało bloku <code>::: test</code>; teraz działa jako quiz; (7) zadania i warianty odpowiedzi zlewały się w jeden akapit; (8) literówki („wodna wapienna”, „przeróbki”, „wysadza się”).</p>
+<p><strong>Usunięto:</strong> nic. Pełny klucz A–F, powtórzony po zadaniach, jest teraz zwinięty. Poprzednia wersja: <code>chemia/plany/LKO-KRZYWE_materialy_robocze_v1.md</code>.</p>
+<p><strong>Liczby:</strong> sekcje 19 → 24, test 5 → 5, fiszki 10 → 10, zadania 22 → 27, rysunki 0 → 4.</p>
+</details>
 <details class="lk-log"><summary>AUDYT W1/W2 — zewnętrzny, blok status LKO (2026-10-14)</summary>
 <h3>AUDYT W1/W2 — zewnętrzny, blok status LKO (2026-10-14)</h3>
 <p>Nieprzyjęte: trzy kroki (odczyt, skalowanie do masy wody, odjęcie ilości pozostającej) są w lekcji; przykład 110 → 32 g na 100 g wody daje 78 g (poprawnie); pułapka „110%” jest w lekcji.</p>
@@ -1180,6 +1362,370 @@ Dane KNO₃ 62 i 110 można zachować jako jawnie wskazane dane zadaniowe, aby n
 
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK: krzywe-rozpuszczalnosci (v2, SVG) — rozpuszczalność (g substancji na 100 g wody) a temperatura.
+   Dane: tabela A z LKO-KRZYWE i tabela z R03. Między punktami tabeli krzywa jest wygładzona (monotonicznie) — odczyt „ok.”.
+   Opcje (w lekcji): tryb="odczyt"       (domyślnie) wykres + zlewka: przesuwasz punkt (T, m), zlewka pokazuje osad
+                     tryb="chlodzenie"   nasycony roztwór stygnie od T1 do T2; osad i pełny zapis obliczenia
+                     tryb="oczyszczanie" KNO₃ z domieszką NaCl: ile „mieści” woda, co wypada, co zostaje
+                     tryb="stezenie"     masa roztworu = 100 g wody + S; dlaczego 110/100 to nie stężenie
+                     subst="KNO3,NaCl"   lista kluczy z DANE (pierwsza = wybrana na starcie)
+                     T="60" m="120"      punkt startowy (tryb odczyt) · T1 T2 mw — start trybu chłodzenie · strefy="0" bez podpisów stref */
+(function () {
+  var DANE = {
+    'KNO3':     {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[20, 32], [40, 62], [60, 110], [80, 167]]},
+    'NaCl':     {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[20, 36], [40, 36.5], [60, 37], [80, 38]]},
+    'NH4Cl':    {nazwa: 'NH₄Cl', kolor: '#16a34a', pkt: [[20, 37], [40, 46], [60, 55], [80, 66]]},
+    'KNO3-R03': {nazwa: 'KNO₃',  kolor: '#dc2626', pkt: [[0, 13], [20, 32], [40, 64], [60, 110], [80, 169]]},
+    'NaCl-R03': {nazwa: 'NaCl',  kolor: '#2563eb', pkt: [[0, 36], [20, 36], [40, 37], [60, 37], [80, 38]]}
+  };
+  /* styczne Fritscha–Carlsona: krzywa gładka i bez fałszywych „górek” między punktami */
+  Object.keys(DANE).forEach(function (k) {
+    var p = DANE[k].pkt, n = p.length, d = [], m = [], i;
+    for (i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+    m[0] = d[0]; m[n - 1] = d[n - 2];
+    for (i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]);
+    DANE[k].m = m;
+  });
+  function S(k, T) {
+    var d = DANE[k], p = d.pkt, i = 0;
+    T = Math.max(p[0][0], Math.min(p[p.length - 1][0], T));
+    while (i < p.length - 2 && T > p[i + 1][0]) i++;
+    var h = p[i + 1][0] - p[i][0], t = (T - p[i][0]) / h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * p[i][1] + (t3 - 2 * t2 + t) * h * d.m[i] + (3 * t2 - 2 * t3) * p[i + 1][1] + (t3 - t2) * h * d.m[i + 1];
+  }
+  function zTabeli(k, T) { return DANE[k].pkt.some(function (q) { return q[0] === T; }); }
+  function L(v, n) { var a = Math.pow(10, n === undefined ? 1 : n); return String(Math.round(v * a) / a).replace('.', ','); }
+  function Sr(k, T) { var v = S(k, T); return zTabeli(k, T) ? v : Math.round(v); }
+
+  var uid = 0;
+  function ramka(host, cls) { host.innerHTML = '<div class="kr ' + (cls || '') + '"></div>'; return host.firstChild; }
+  function css() {
+    if (document.getElementById('kr-css')) return;
+    var s = document.createElement('style'); s.id = 'kr-css';
+    s.textContent = '.kr{font-size:15px;color:var(--text)}.kr svg{display:block;width:100%;height:auto;overflow:visible}.kr text{font-family:system-ui,sans-serif;fill:var(--text-soft,#4a5568)}' +
+      '.kr-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);grid-template-areas:"g z" "s s";gap:4px 14px;align-items:end}.kr-2>svg:first-child{grid-area:g}.kr-2>svg+svg{grid-area:z}.kr-2>.kr-su{grid-area:s}.kr-ch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}' +
+      '.kr-w{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.55}.kr-w b{color:var(--text)}.kr-w p{margin:0 0 4px}.kr-w p:last-child{margin:0}' +
+      '.kr-st{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:14px;color:var(--surface,#fff)}.kr-su{margin-top:8px}.kr-go{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:999px;background:var(--accent,#0d6868);color:var(--bg,#fff);cursor:pointer;margin:6px 6px 0 0}' +
+      '.kr-ok{color:var(--c-basic,#2e7d4f);font-weight:700}.kr-zle{color:var(--c-error,#b83a45);font-weight:700}' +
+      '@media(max-width:560px){.kr-2{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"g g" "z s";align-items:center}.kr-2 label>span{flex:1 0 100%!important}}';
+    document.head.appendChild(s);
+  }
+
+  /* wykres: zwraca {svg, px, py, naT, naM, warstwa} */
+  function wykres(keys, Mmax, W, H) {
+    var l = 46, r = 10, t = 12, b = 40, T0 = Math.min.apply(null, keys.map(function (k) { return DANE[k].pkt[0][0]; })), T1 = 80;
+    var px = function (T) { return l + (T - T0) / (T1 - T0) * (W - l - r); }, py = function (m) { return H - b - m / Mmax * (H - t - b); }, o = '', i;
+    for (i = T0; i <= T1; i += 10) o += '<line x1="' + px(i) + '" x2="' + px(i) + '" y1="' + t + '" y2="' + (H - b) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 20 ? .6 : 1) + '"/>' + (i % 20 ? '' : '<text x="' + px(i) + '" y="' + (H - b + 16) + '" text-anchor="middle" font-size="12">' + i + '</text>');
+    for (i = 0; i <= Mmax; i += 20) o += '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + py(i) + '" y2="' + py(i) + '" style="stroke:var(--border,#e5e9ee)" stroke-width="' + (i % 40 ? .6 : 1) + '"/>' + (i % 40 ? '' : '<text x="' + (l - 6) + '" y="' + (py(i) + 4) + '" text-anchor="end" font-size="12">' + i + '</text>');
+    o += '<path d="M' + l + ' ' + t + 'V' + (H - b) + 'H' + (W - r) + '" fill="none" style="stroke:var(--text-soft,#4a5568)" stroke-width="1.5"/>' +
+      '<text x="' + ((l + W - r) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="12">temperatura (°C)</text>' +
+      '<text transform="translate(9 ' + ((t + H - b) / 2) + ') rotate(-90)" text-anchor="middle" font-size="12">g na 100 g wody</text>';
+    return {o: o, px: px, py: py, T0: T0, T1: T1, W: W, H: H, l: l, t: t, b: b, r: r, Mmax: Mmax,
+      linia: function (k) { var d = '', T; for (T = DANE[k].pkt[0][0]; T <= 80; T += 1) d += (d ? 'L' : 'M') + px(T).toFixed(1) + ' ' + py(S(k, T)).toFixed(1); return d; },
+      krzywa: function (k, on) {
+        return '<path d="' + this.linia(k) + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="' + (on ? 3 : 2) + '" stroke-linecap="round" opacity="' + (on ? 1 : .38) + '"/>' +
+          DANE[k].pkt.map(function (q) { return '<circle cx="' + px(q[0]) + '" cy="' + py(q[1]) + '" r="' + (on ? 3.5 : 2.5) + '" fill="' + DANE[k].kolor + '" opacity="' + (on ? 1 : .38) + '"/>'; }).join('');
+      }};
+  }
+
+  /* zlewka: masa rozpuszczona r, osad os (g na 100 g wody), T */
+  function zlewka(r, os, T, podpis) {
+    var o = '', hh = Math.min(62, os * .52), i, id = 'krz' + (++uid);
+    var dno = 176, a = [], los = function (n) { var v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+    o += '<defs><clipPath id="' + id + '"><path d="M14 40V168q0 10 10 10H96q10 0 10-10V40Z"/></clipPath></defs>';
+    o += '<g clip-path="url(#' + id + ')"><rect x="14" y="70" width="92" height="110" fill="#bee1f5" opacity=".75"/><ellipse cx="60" cy="70" rx="46" ry="5" fill="#d9eefa"/>';
+    var n = Math.min(46, Math.round(r / 3.6));                       // drobiny rozpuszczone: rozproszone w całej cieczy
+    for (i = 0; i < n; i++) o += '<circle cx="' + (20 + los(i + 3) * 80).toFixed(1) + '" cy="' + (78 + los(i + 91) * (92 - hh)).toFixed(1) + '" r="1.7" fill="#3b7fb0" opacity=".65"/>';
+    if (os > .4) {                                                     // kryształy: wzgórek na dnie
+      var g = Math.max(4, Math.round(os * 1.15));
+      for (i = 0; i < g; i++) { var u = los(i + 7) * 2 - 1, x = 60 + u * 40, y = dno - 3 - los(i + 55) * hh * (1 - u * u * .75), s = 5 + los(i + 200) * 4; a.push([y, '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s.toFixed(1) + '" height="' + s.toFixed(1) + '" transform="rotate(' + Math.round(los(i + 9) * 90) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" fill="#fdfefe" stroke="#8fa3b5" stroke-width=".9"/>']); }
+      a.sort(function (p, q) { return p[0] - q[0]; }).forEach(function (q) { o += q[1]; });
+    }
+    o += '</g><path d="M8 34h6V168q0 10 10 10H96q10 0 10-10V34h6" fill="none" style="stroke:var(--text-muted,#7f8da0)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 46V160" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>';
+    var tH = 12 + (T / 90) * 62;                                       // termometr
+    o += '<rect x="86" y="14" width="8" height="96" rx="4" fill="#fff" stroke="#7f8da0" stroke-width="1.2"/><rect x="88.4" y="' + (104 - tH) + '" width="3.2" height="' + tH + '" fill="#dc2626"/><circle cx="90" cy="108" r="6.5" fill="#dc2626" stroke="#7f8da0" stroke-width="1"/>';
+    o += '<text x="78" y="24" text-anchor="end" font-size="14" font-weight="700" style="fill:var(--text)">' + Math.round(T) + ' °C</text>';
+    o += '<text x="60" y="196" text-anchor="middle" font-size="12.5">' + podpis + '</text>';
+    return o;
+  }
+  var zlSvg = function (tytul) { return '<svg viewBox="0 0 120 202" role="img" aria-label="' + tytul + '"></svg>'; };
+
+  function suw(box, et, mn, mx, st, w, f) { var l = KLOCKI.ui.suwak(et, mn, mx, st, w, f); box.appendChild(l); return l.querySelector('input'); }
+  function chipy(box, keys, akt, f) {
+    var bs = keys.map(function (k) { var b = KLOCKI.ui.chip(DANE[k].nazwa, k === akt, function () { bs.forEach(function (c, i) { KLOCKI.ui.zaznacz(c, keys[i] === k); }); f(k); }); box.appendChild(b); return b; });
+  }
+
+  /* ------------------------------------------------ tryb: odczyt */
+  function odczyt(host, opc, keys) {
+    var R = ramka(host, 'kr-odczyt'), k = keys[0], T = Number(opc.T), m = Number(opc.m);
+    if (isNaN(T)) T = 40; if (opc.m === null || isNaN(m)) m = Math.round(S(k, T) * .6);
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 300" role="img" aria-label="Wykres krzywych rozpuszczalności z ruchomym punktem"></svg>' + zlSvg('Zlewka ze 100 g wody') + '<div class="kr-su"></div></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 300);
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    var su = R.querySelector('.kr-su'), gotowe = false;
+    var iT = suw(su, 'Temperatura', A.T0, 80, 1, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    var im = suw(su, 'Wsypano soli', 0, 180, 1, m, function (v, e) { m = v; e.textContent = v + ' g'; if (gotowe) rys(); });
+    function rys() {
+      var s = Sr(k, T), os = Math.max(0, m - s), rr = Math.min(m, s), rowno = Math.abs(m - s) < .75;
+      var stan = rowno ? ['nasycony', 'var(--c-understand,#2b5e9c)'] : m > s ? ['nasycony z osadem', 'var(--c-error,#b83a45)'] : ['nienasycony', 'var(--c-basic,#2e7d4f)'];
+      var ln = A.linia(k), dol = 'L' + A.px(80) + ' ' + A.py(0) + 'L' + A.px(A.T0) + ' ' + A.py(0) + 'Z', gora = 'L' + A.px(80) + ' ' + A.t + 'L' + A.px(A.T0) + ' ' + A.t + 'Z';
+      g.innerHTML = '<path d="' + ln + gora + '" style="fill:var(--c-error,#b83a45)" opacity="' + (m > s && !rowno ? .14 : .05) + '"/><path d="' + ln + dol + '" style="fill:var(--c-basic,#2e7d4f)" opacity="' + (m < s && !rowno ? .16 : .06) + '"/>' + A.o +
+        (Number(opc.strefy) === 0 ? '' : '<text x="' + (A.l + 10) + '" y="30" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">nad krzywą: osad na dnie</text><text x="' + (400 - A.r - 8) + '" y="' + (A.py(0) - 8) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">pod krzywą: jeszcze się zmieści</text>') +
+        keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.px(T) + ' ' + A.py(0) + 'V' + A.py(s) + 'H' + A.l + '" fill="none" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        '<line x1="' + A.px(T) + '" x2="' + A.px(T) + '" y1="' + A.py(m) + '" y2="' + A.py(s) + '" style="stroke:' + stan[1] + '" stroke-width="4" stroke-linecap="round" opacity=".55"/>' +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="22" fill="transparent" class="kr-h" style="cursor:grab;touch-action:none"/><circle cx="' + A.px(T) + '" cy="' + A.py(m) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2" pointer-events="none"/>';
+      z.innerHTML = zlewka(rr, os, T, os > .75 ? 'osad: ' + L(os) + ' g' : 'bez osadu');
+      var ok = zTabeli(k, T) ? '' : 'ok. ';
+      w.innerHTML = '<p><span class="kr-st" style="background:' + stan[1] + '">roztwór ' + stan[0] + '</span></p><p>W ' + T + ' °C w 100 g wody mieści się ' + ok + '<b>' + L(s) + ' g</b> ' + DANE[k].nazwa + '. Wsypano <b>' + L(m) + ' g</b>.</p><p>' +
+        (rowno ? 'Punkt leży na krzywej: rozpuściło się wszystko i nic więcej się nie zmieści.' : m > s ? 'Nadmiar na dnie: ' + L(m) + ' − ' + L(s) + ' = <b>' + ok + L(os) + ' g</b>.' : 'Zmieści się jeszcze: ' + L(s) + ' − ' + L(m) + ' = <b>' + ok + L(s - m) + ' g</b>.') + '</p>';
+    }
+    function zPkt(e) {
+      var b = g.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 400, y = (e.clientY - b.top) / b.height * 300;
+      iT.value = A.T0 + (x - A.l) / (400 - A.l - A.r) * (80 - A.T0); im.value = (300 - A.b - y) / (300 - A.t - A.b) * 180;
+      iT.dispatchEvent(new Event('input')); im.dispatchEvent(new Event('input'));
+    }
+    var ciag = false;
+    g.addEventListener('pointerdown', function (e) { if (e.target.classList.contains('kr-h')) { ciag = true; e.preventDefault(); } });
+    window.addEventListener('pointermove', function (e) { if (ciag) zPkt(e); }); window.addEventListener('pointerup', function () { ciag = false; }); window.addEventListener('pointercancel', function () { ciag = false; });
+    g.addEventListener('click', function (e) { if (!e.target.classList.contains('kr-h')) zPkt(e); });
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: chłodzenie */
+  function chlodzenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T1 = Number(opc.T1) || 60, T2 = Number(opc.T2) || 20, mw = Number(opc.mw) || 100, T = T1, raf = 0;
+    R.innerHTML = '<div class="kr-ch"></div><div class="kr-2"><svg class="kr-g" viewBox="0 0 400 270" role="img" aria-label="Punkt zjeżdża po krzywej podczas chłodzenia"></svg>' + zlSvg('Zlewka: podczas chłodzenia wypadają kryształy') + '<div class="kr-su"></div></div><button type="button" class="kr-go">Ochłodź</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('.kr-g'), z = R.querySelectorAll('svg')[1], w = R.querySelector('.kr-w'), A = wykres(keys, 180, 400, 270), go = R.querySelector('.kr-go'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; reset(); });
+    var su = R.querySelector('.kr-su');
+    suw(su, 'Start: T₁', 40, 80, 20, T1, function (v, e) { T1 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Koniec: T₂', 20, 60, 20, T2, function (v, e) { T2 = v; e.textContent = v + ' °C'; if (gotowe) reset(); });
+    suw(su, 'Masa wody', 50, 300, 50, mw, function (v, e) { mw = v; e.textContent = v + ' g'; if (gotowe) reset(); });
+    function reset() { cancelAnimationFrame(raf); T = T1; go.textContent = 'Ochłodź'; go.disabled = T2 >= T1; go.style.opacity = go.disabled ? .45 : 1; rys(); }
+    function rys() {
+      var s1 = S(k, T1), s = S(k, T), s2 = S(k, T2), kon = T === T2 && T2 < T1;
+      g.innerHTML = A.o + keys.map(function (q) { return q === k ? '' : A.krzywa(q, false); }).join('') + A.krzywa(k, true) +
+        '<path d="M' + A.l + ' ' + A.py(s1) + 'H' + A.px(T1) + 'M' + A.l + ' ' + A.py(s) + 'H' + A.px(T) + '" stroke="' + DANE[k].kolor + '" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+        (s1 - s > .5 ? '<line x1="' + (A.l + 14) + '" x2="' + (A.l + 14) + '" y1="' + A.py(s1) + '" y2="' + A.py(s) + '" style="stroke:var(--c-error,#b83a45)" stroke-width="5"/>' + (A.py(s) - A.py(s1) > 16 ? '<text x="' + (A.l + 23) + '" y="' + ((A.py(s1) + A.py(s)) / 2 + 5) + '" font-size="13.5" font-weight="700" style="fill:var(--c-error,#b83a45);paint-order:stroke;stroke:var(--surface,#fff);stroke-width:4px">wypada ' + L(s1 - s, 0) + ' g</text>' : '') : '') +
+        '<circle cx="' + A.px(T) + '" cy="' + A.py(s) + '" r="8" fill="#fbbf24" style="stroke:var(--text)" stroke-width="2"/>';
+      z.innerHTML = zlewka(s, s1 - s, T, s1 - s > .05 ? 'osad: ' + L((s1 - s) * mw / 100, kon ? 1 : 0) + ' g' : 'nasycony');
+      if (T2 >= T1) w.innerHTML = '<p>Ustaw T₂ niższe niż T₁.</p>';
+      else w.innerHTML = '<p>1. Odczyt: w ' + T1 + ' °C <b>' + L(s1) + ' g</b>, w ' + T2 + ' °C <b>' + L(s2) + ' g</b> (na 100 g wody).</p><p>2. Różnica: ' + L(s1) + ' − ' + L(s2) + ' = <b>' + L(s1 - s2) + ' g</b> na każde 100 g wody.</p><p>3. Skalowanie: ' + L(s1 - s2) + ' · ' + mw + ' / 100 = <b' + (kon ? ' class="kr-ok"' : '') + '>' + L((s1 - s2) * mw / 100) + ' g osadu</b>.</p>';
+    }
+    go.onclick = function () {
+      if (T === T2) { reset(); return; }
+      cancelAnimationFrame(raf); var t0 = performance.now(), cz = (typeof RM !== 'undefined' && RM) ? 1 : 3200;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); T = u >= 1 ? T2 : T1 + (T2 - T1) * u; rys(); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; reset();
+  }
+
+  /* ------------------------------------------------ tryb: oczyszczanie */
+  function oczyszczanie(host, opc) {
+    var R = ramka(host), M = {KNO3: Number(opc.mK) || 110, NaCl: Number(opc.mN) || 6}, T = 60, raf = 0;
+    R.innerHTML = '<svg viewBox="0 0 400 236" role="img" aria-label="Dwa pojemniki: ile KNO₃ i NaCl mieści 100 g wody"></svg><div class="kr-su"></div><button type="button" class="kr-go">Ochłodź do 20 °C</button><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), go = R.querySelector('.kr-go'), gotowe = false;
+    var iT = suw(R.querySelector('.kr-su'), 'Temperatura', 20, 60, 1, 60, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var o = '', os = {}, sk = 330 / 120;
+      ['KNO3', 'NaCl'].forEach(function (k, i) {
+        var y = 34 + i * 104, s = S(k, T), roz = Math.min(M[k], s), c = os[k] = Math.max(0, M[k] - s), d = DANE[k];
+        o += '<text x="10" y="' + (y - 12) + '" font-size="14.5" font-weight="700" style="fill:var(--text)">' + d.nazwa + '</text><text x="70" y="' + (y - 12) + '" font-size="12.5">woda mieści ' + (zTabeli(k, T) ? '' : 'ok. ') + L(s, zTabeli(k, T) ? 1 : 0) + ' g</text>' +
+          '<rect x="10" y="' + y + '" width="' + s * sk + '" height="34" rx="4" fill="#bee1f5" opacity=".45"/><rect x="10" y="' + y + '" width="' + roz * sk + '" height="34" rx="4" fill="' + d.kolor + '" opacity=".72"/>' +
+          (c > .5 ? '<rect x="' + (10 + s * sk) + '" y="' + y + '" width="' + c * sk + '" height="34" rx="4" fill="#fdfefe" stroke="#8fa3b5" stroke-width="1.5" stroke-dasharray="2 2"/>' : '') +
+          '<path d="M' + (10 + s * sk) + ' ' + (y - 6) + 'v46" style="stroke:var(--text)" stroke-width="2.5"/>' +
+          '<text x="10" y="' + (y + 52) + '" font-size="12.5">w roztworze: ' + L(roz, zTabeli(k, T) ? 1 : 0) + ' g</text>' + (c > .5 ? '<text x="' + (10 + M[k] * sk) + '" y="' + (y + 52) + '" text-anchor="end" font-size="12.5" font-weight="700" style="fill:var(--c-error,#b83a45)">kryształy: ' + L(c, zTabeli(k, T) ? 1 : 0) + ' g</text>' : '');
+      });
+      g.innerHTML = o + '<text x="10" y="230" font-size="12">pionowa kreska = granica: tyle mieści 100 g wody</text>';
+      w.innerHTML = os.KNO3 < .5 ? '<p>W 60 °C wszystko jest rozpuszczone: ' + L(M.KNO3) + ' g KNO₃ i ' + L(M.NaCl) + ' g NaCl w 100 g wody.</p>' : '<p>Granica KNO₃ przesunęła się w lewo, więc nadmiar <b>wypada jako kryształy</b>. Granica NaCl prawie stoi, a ' + L(M.NaCl) + ' g to dużo mniej, niż woda mieści, więc <b>sól kuchenna zostaje w wodzie</b>.</p>' + (T === 20 ? '<p class="kr-ok">Na sączku: ' + L(os.KNO3) + ' g KNO₃ bez NaCl.</p>' : '');
+    }
+    go.onclick = function () {
+      cancelAnimationFrame(raf); if (T <= 20) { iT.value = 60; iT.dispatchEvent(new Event('input')); go.textContent = 'Ochłodź do 20 °C'; return; }
+      var t0 = performance.now(), Tp = T, cz = (typeof RM !== 'undefined' && RM) ? 1 : 3000;
+      (function f(n) { var u = Math.max(0, Math.min(1, (n - t0) / cz)); iT.value = Tp + (20 - Tp) * u; iT.dispatchEvent(new Event('input')); if (u < 1) raf = requestAnimationFrame(f); else go.textContent = 'Od początku'; })(t0);
+    };
+    gotowe = true; rys();
+  }
+
+  /* ------------------------------------------------ tryb: stężenie */
+  function stezenie(host, opc, keys) {
+    var R = ramka(host), k = keys[0], T = Number(opc.T) || 60;
+    R.innerHTML = '<div class="kr-ch"></div><svg viewBox="0 0 400 128" role="img" aria-label="Pasek: 100 g wody i rozpuszczona sól razem tworzą masę roztworu"></svg><div class="kr-su"></div><div class="kr-w" aria-live="polite"></div>';
+    var g = R.querySelector('svg'), w = R.querySelector('.kr-w'), gotowe = false;
+    chipy(R.querySelector('.kr-ch'), keys, k, function (n) { k = n; rys(); });
+    suw(R.querySelector('.kr-su'), 'Temperatura', 20, 80, 20, T, function (v, e) { T = v; e.textContent = v + ' °C'; if (gotowe) rys(); });
+    function rys() {
+      var s = S(k, T), sk = 380 / 267, a = 10 + 100 * sk, e = a + s * sk, zl = s / 100 * 100, ok = s / (100 + s) * 100;
+      g.innerHTML = '<rect x="10" y="26" width="' + 100 * sk + '" height="40" fill="#bee1f5"/><rect x="' + a + '" y="26" width="' + s * sk + '" height="40" fill="' + DANE[k].kolor + '" opacity=".78"/><rect x="10" y="26" width="' + (e - 10) + '" height="40" rx="3" fill="none" style="stroke:var(--text-soft)" stroke-width="1.5"/>' +
+        '<text x="' + (10 + 50 * sk) + '" y="51" text-anchor="middle" font-size="14" font-weight="700" style="fill:#0f172a">woda 100 g</text><text x="' + ((a + e) / 2) + '" y="18" text-anchor="middle" font-size="13.5" font-weight="700" style="fill:var(--text)">' + DANE[k].nazwa + ' ' + L(s) + ' g</text>' +
+        '<path d="M10 76v8H' + e + 'v-8" fill="none" style="stroke:var(--c-basic,#2e7d4f)" stroke-width="2.5"/><text x="10" y="106" font-size="14" font-weight="700" style="fill:var(--c-basic,#2e7d4f)">cały roztwór: 100 + ' + L(s) + ' = ' + L(100 + s) + ' g</text>';
+      w.innerHTML = '<p><span class="kr-ok">✓ ' + L(s) + ' / ' + L(100 + s) + ' · 100% ≈ ' + L(ok) + '%</span> — sól dzielisz przez cały roztwór.</p><p><span class="kr-zle">✗ ' + L(s) + ' / 100 · 100% = ' + L(zl) + '%</span> — to dzielenie przez samą wodę' + (zl > 100 ? '; wynik ponad 100% od razu zdradza błąd.' : '; wynik wygląda rozsądnie, więc łatwo go przeoczyć.') + '</p>';
+    }
+    gotowe = true; rys();
+  }
+
+  KLOCKI.def('krzywe-rozpuszczalnosci', {
+    opis: 'Krzywe rozpuszczalności z ruchomym punktem i zlewką; tryby: odczyt, chłodzenie (masa osadu), oczyszczanie KNO₃ z NaCl, stężenie roztworu nasyconego.',
+    domyslne: {tryb: 'odczyt', subst: 'KNO3,NaCl,NH4Cl', T: 60, m: null, strefy: 1},
+    html: function (host, opc) {
+      css();
+      var keys = String(opc.subst || 'KNO3').split(',').map(function (k) { return k.trim(); }).filter(function (k) { return DANE[k]; });
+      if (!keys.length) keys = ['KNO3'];
+      ({chlodzenie: chlodzenie, oczyszczanie: oczyszczanie, stezenie: stezenie}[opc.tryb] || odczyt)(host, opc, keys);
+    }
+  });
+  KLOCKI.rozpKrzywe = {S: S, DANE: DANE};   // do testów
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

@@ -3,9 +3,9 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 567 KB)
+## .  (19 pl., 568 KB)
 - (zwinięte; `ls .`) — duże:
-- ⚠`INDEKS.html` 59 KB
+- ⚠`INDEKS.html` 60 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 106 KB
 - ⚠`przeglad_lekcji.json` 146 KB
@@ -342,7 +342,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (71 pl., 734 KB)
+## chemia/che-modular/engine/src/klocki  (73 pl., 759 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -647,16 +647,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/pakiet  (1 pl., 24 KB)
 - `okladka.html` 24 KB
 
-## chemia/pakiet/html  (74 pl., 12.5 MB)
+## chemia/pakiet/html  (74 pl., 12.7 MB)
 - (zwinięte; `ls chemia/pakiet/html`) — duże:
-- ⚠`C1c_konfiguracje_elektronowe.html` 283 KB
-- ⚠`C1c_kwasy_zasady_sole.html` 286 KB
-- ⚠`C1c_masy_sklad_procentowy.html` 276 KB
-- ⚠`C1c_wodorki_typy_reakcji.html` 283 KB
-- ⚠`C2m_mol_masa_molowa.html` 141 KB
-- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 202 KB
+- ⚠`C1c_konfiguracje_elektronowe.html` 285 KB
+- ⚠`C1c_kwasy_zasady_sole.html` 287 KB
+- ⚠`C1c_masy_sklad_procentowy.html` 277 KB
+- ⚠`C1c_wodorki_typy_reakcji.html` 284 KB
+- ⚠`C2m_mol_masa_molowa.html` 143 KB
+- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 203 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 140 KB
-- ⚠`C4_doswiadczenia_zbiorczo.html` 154 KB
+- ⚠`C4_doswiadczenia_zbiorczo.html` 155 KB
 
 ## chemia/pakiet/md  (74 pl., 2.5 MB)
 - (zwinięte; `ls chemia/pakiet/md`) — duże:
@@ -674,7 +674,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PILNE_F20_klinika_bledow_fundamentow.md` 21 KB
 - `PILNE_F21_zadania_transferowe_i_diagnostyka.md` 23 KB
 
-## chemia/plany  (31 pl., 846 KB)
+## chemia/plany  (32 pl., 880 KB)
 - (zwinięte; `ls chemia/plany`) — duże:
 - ⚠`BANK_PYTAN_CHE.md` 89 KB
 - ⚠`CHE_SPIS_TRESCI.md` 59 KB
@@ -754,6 +754,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
+## matematyka/html  (2 pl., 144 KB)
+- ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
+- `index.html` 1 KB
+
+## matematyka/lekcje_md  (1 pl., 25 KB)
+- `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
+
+## matematyka/slowniki  (1 pl., 1 KB)
+- `MAT-G01_slownik.md` 1 KB
+
 ## narzedzia  (38 pl., 211 KB)
 - (zwinięte; `ls narzedzia`)
 
@@ -764,7 +774,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (7 pl., 215 KB)
+## okladki  (7 pl., 216 KB)
 - ⚠`index.html` 106 KB
 - `okladka_angielski.html` 12 KB
 - `okladka_biologia.html` 24 KB
@@ -875,12 +885,12 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`LKO_B1B2_zestawy_treningowe.html` 114 KB
 - ⚠`LKO_DIAG_diagnoza_wejsciowa.html` 116 KB
 - ⚠`LKO_DOSW_katalog_doswiadczen.html` 137 KB
-- ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 134 KB
+- ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 191 KB
 - ⚠`LKO_METALE_szereg_jonowe_otrzymywanie.html` 129 KB
-- ⚠`LKO_ORG01_alkany.html` 226 KB
-- ⚠`LKO_ORG02_alkeny.html` 216 KB
+- ⚠`LKO_ORG01_alkany.html` 227 KB
+- ⚠`LKO_ORG02_alkeny.html` 217 KB
 
-## olimpiada/LKO_pakiet/md  (19 pl., 641 KB)
+## olimpiada/LKO_pakiet/md  (19 pl., 653 KB)
 - (zwinięte; `ls olimpiada/LKO_pakiet/md`)
 
 ## olimpiada/do_uzupelnienia  (21 pl., 123 KB)
@@ -1154,10 +1164,11 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `lekcja.js` 6 KB
 - `ulepszenia.css` 16 KB
 
-## szablon/motywy  (5 pl., 21 KB)
+## szablon/motywy  (6 pl., 23 KB)
 - `ang.css` 2 KB
 - `bio.css` 13 KB
 - `che.css` 2 KB
+- `mat.css` 2 KB
 - `oli.css` 3 KB
 - `pol.css` 2 KB
 
@@ -1293,7 +1304,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (71 pl., 734 KB)
+## wizualizacje-projekty/baza-mala/klocki  (73 pl., 759 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

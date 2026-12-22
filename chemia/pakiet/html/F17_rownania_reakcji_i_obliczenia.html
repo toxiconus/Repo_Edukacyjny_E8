@@ -712,13 +712,15 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
 @media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
 /* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
-@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}}
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
 /* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
 @media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
 @media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
 
 /* wskazówka przewijania poziomego tabel w klockach */
 [data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
 
 
 
@@ -1446,15 +1448,18 @@ Przykład: z 10 g CaCO₃ teoretycznie 5,6 g CaO, otrzymano 4,2 g → η = 4,2 /
     opc = Object.assign({}, k.domyslne || {}, opc || {});
     if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
     var c = document.createElement('canvas');
-    c.width = opc.szer || 480; c.height = opc.wys || 300;
-    c.style.width = '100%'; c.style.maxWidth = c.width + 'px'; c.style.height = 'auto';
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
     c.setAttribute('role', 'img');
     c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
     host.innerHTML = ''; host.appendChild(c);
     var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
-    var ctx = c.getContext('2d'), t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
     function klatka(now) {
-      try { k.rysuj(ctx, c.width, c.height, stan, (now - t0) / 1000, opc); } catch (e) { }
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
     }
     function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
     function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
@@ -1463,7 +1468,7 @@ Przykład: z 10 g CaCO₃ teoretycznie 5,6 g CaO, otrzymano 4,2 g → η = 4,2 /
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
       io.observe(c);
     } else if (!RM_) { start(); }
-    k.rysuj(ctx, c.width, c.height, stan, 0, opc);
+    k.rysuj(ctx, W, H, stan, 0, opc);
     return {stop: stop, start: start, stan: stan, canvas: c};
   }
   g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
@@ -1540,7 +1545,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
     suwak: function (et, mn, mx, st, w, f) {
       var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
-      l.innerHTML = '<span style="min-width:120px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1;min-width:140px;accent-color:var(--accent,#0d6868)"><b class="sv" style="min-width:64px"></b>';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
       var i = l.querySelector('input'), v = l.querySelector('.sv');
       i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
     },
@@ -1596,7 +1601,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       host.innerHTML = '<div class="br-ch" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px"></div><div class="br-r" style="font-size:18px;margin:6px 0 10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px"></div><div class="br-t" style="font-size:14px"></div>';
       var ch = host.querySelector('.br-ch'), rr = host.querySelector('.br-r'), tt = host.querySelector('.br-t');
       var BTN = 'border:1px solid var(--accent,#0d6868);border-radius:99px;padding:4px 12px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:0;height:auto;width:auto;flex:none;line-height:1.3;margin:0;box-shadow:none;background:var(--surface,#fff);color:var(--accent,#0d6868)';
-      var SM = 'border:1px solid var(--border-strong,#94a3b8);border-radius:6px;width:24px;height:24px;min-height:0;min-width:0;padding:0;margin:0;font:600 14px system-ui;cursor:pointer;background:var(--surface,#fff);color:inherit;line-height:1;box-shadow:none';
+      var SM = 'border:1px solid var(--border-strong,#94a3b8);border-radius:6px;width:32px;height:32px;min-height:0;min-width:0;padding:0;margin:0;font:600 14px system-ui;cursor:pointer;background:var(--surface,#fff);color:inherit;line-height:1;box-shadow:none';
       var st = null;
       function laduj(r) {
         var p = r.split(/->|→/); if (p.length !== 2) return;
@@ -1813,7 +1818,7 @@ function anim(sc,sp,dur){var T0=null,raf=null,R=sc.warstwa,parts=[],bub=[],osad=
    var e=so.shape==='chips'?S('rect',{x:x,y:y,width:r*2.2,height:r,rx:1,fill:rgb(c)}):S('circle',{cx:x,cy:y,r:r,fill:rgb(c)});R.appendChild(e);parts.push({e:e,r:r,x:x,y:y})}}
   if(sp.ppt){var pc=kol(sp.ppt);for(var j=0;j<40;j++){var o=S('circle',{cx:sc.lewa+6+Math.random()*(sc.prawa-sc.lewa-12),cy:sc.poz+Math.random()*(sc.dno-sc.poz),r:1.6+Math.random(),fill:rgb(pc),opacity:0});R.appendChild(o);osad.push({e:o,y0:+o.getAttribute('cy'),d:Math.random()})}}
   if(sp.turb){var tb=S('rect',{x:0,y:sc.poz,width:300,height:250,fill:'rgba(255,255,255,0)'});R.appendChild(tb);sc.tb=tb}else sc.tb=null;
-  if(sp.foam){var fm=S('rect',{x:0,y:sc.poz-4,width:300,height:0,fill:'rgba(250,250,245,.9)'});R.appendChild(fm);sc.fm=fm}else sc.fm=null}
+  if(sp.foam){var fm=S('rect',{x:sc.lewa+3,y:sc.poz,width:sc.prawa-sc.lewa-6,height:0,rx:13,fill:sp.foamCol?rgb(kol(sp.foamCol)):'rgba(250,250,245,.92)',stroke:'rgba(0,0,0,.18)'});R.appendChild(fm);sc.fm=fm}else sc.fm=null}
  function krok(ts){if(T0==null)T0=ts;var t=Math.min(1,(ts-T0)/(dur*1000)),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
   if(sc.ciecz&&(sp.l0||sp.l1))sc.ciecz.setAttribute('fill',rgb(mix(kol(sp.l0||'sol-water'),kol(sp.l1||sp.l0||'sol-water'),e),.85));
   var so=sp.solid;if(so){var end=so.end==null?1:so.end;parts.forEach(function(p){var k=1-(1-end)*e;if(p.e.tagName==='circle')p.e.setAttribute('r',Math.max(0,p.r*k));else{p.e.setAttribute('width',Math.max(0,p.r*2.2*k));}
@@ -1821,11 +1826,11 @@ function anim(sc,sp,dur){var T0=null,raf=null,R=sc.warstwa,parts=[],bub=[],osad=
   if(sp.heat&&(sp.T||0)>=700&&sc.v==='crucible'){var b=Math.max(0,Math.sin(Math.PI*Math.min(1,e*1.4)));sc.blask=sc.blask||(function(){var x=S('circle',{cx:150,cy:118,r:30,fill:'rgba(255,255,255,0)'});sc.g.appendChild(x);return x})();sc.blask.setAttribute('fill','rgba(255,255,240,'+(.9*b).toFixed(2)+')');sc.blask.setAttribute('r',20+30*b)}
   osad.forEach(function(o){var a=Math.max(0,Math.min(1,(e-.15)*1.6)),y=o.y0+(sc.dno-4-o.y0)*Math.max(0,e-.3-o.d*.3)/0.7;o.e.setAttribute('opacity',a.toFixed(2));o.e.setAttribute('cy',Math.min(sc.dno-3,y))});
   if(sc.tb)sc.tb.setAttribute('fill','rgba(255,255,255,'+(0.55*Math.sin(Math.PI*Math.min(1,e*1.2))).toFixed(2)+')');
-  if(sc.fm)sc.fm.setAttribute('height',Math.max(0,22*(sp.foam||0)*Math.sin(Math.PI*e)));
+  if(sc.fm){var fh=Math.max(0,24*(sp.foam||0)*(sp.foamKeep?Math.min(1,e*1.5):Math.sin(Math.PI*e)));sc.fm.setAttribute('height',fh);sc.fm.setAttribute('y',sc.poz-fh+3)}
   if(sp.gas&&t<1&&Math.random()<(sp.bubN||1)*0.12*Math.sin(Math.PI*e)+0.02){var x0=sc.lewa+8+Math.random()*(sc.prawa-sc.lewa-16),c=S('circle',{cx:x0,cy:sc.dno-6,r:1.5+Math.random()*2.5,fill:'rgba(255,255,255,.75)',stroke:'rgba(100,116,139,.6)'});R.appendChild(c);bub.push({e:c,y:sc.dno-6,v:1+Math.random()*1.5})}
   bub=bub.filter(function(b){b.y-=b.v;b.e.setAttribute('cy',b.y);if(b.y<sc.poz){R.removeChild(b.e);return false}return true});
-  if(sp.fumes&&Math.random()<.08*Math.sin(Math.PI*e)){var w=S('circle',{cx:sc.lewa+20+Math.random()*(sc.prawa-sc.lewa-40),cy:sc.top,r:4,fill:'rgba(220,220,220,.5)'});sc.g.appendChild(w);dym.push({e:w,y:sc.top,r:4})}
-  dym=dym.filter(function(d){d.y-=.8;d.r+=.25;d.e.setAttribute('cy',d.y);d.e.setAttribute('r',d.r);d.e.setAttribute('opacity',Math.max(0,1-(sc.top-d.y)/60));if(sc.top-d.y>60){sc.g.removeChild(d.e);return false}return true});
+  if(sp.fumes&&Math.random()<.14*Math.max(.25,Math.sin(Math.PI*e))){var w=S('circle',{cx:sc.lewa+20+Math.random()*(sc.prawa-sc.lewa-40),cy:sc.top,r:5,fill:sp.fumeCol||'rgba(235,235,235,.75)',stroke:'rgba(120,130,140,.25)'});sc.g.appendChild(w);dym.push({e:w,y:sc.top,r:5})}
+  dym=dym.filter(function(d){d.y-=.8;d.r+=.3;d.e.setAttribute('cy',d.y);d.e.setAttribute('r',d.r);d.e.setAttribute('opacity',Math.max(0,.9-(sc.top-d.y)/90));if(sc.top-d.y>90){sc.g.removeChild(d.e);return false}return true});
   if(sc.flame)sc.flame.setAttribute('transform','translate(0,'+(Math.sin(ts/90)*1.5).toFixed(1)+')');
   if(t<1||bub.length||dym.length)raf=requestAnimationFrame(krok);else raf=null}
  return {play:function(){if(raf)cancelAnimationFrame(raf);T0=null;start();raf=requestAnimationFrame(krok)}}}
@@ -1858,7 +1863,7 @@ var RXL=C.RXL={
     naH2o: {n: 'Na + H₂O (+ fenoloftaleina)', l0: ['ind-fenoloftaleina', 7], l1: ['ind-fenoloftaleina', 13], solid: {col: [226, 229, 233], eq: 3, end: 0, t: 'chips', shape: 'chips'}, gas: 'H2', bubN: 1.8, heat: .3, eq: '2 Na + 2 H₂O → 2 NaOH + H₂↑'},
     kH2o: {n: 'K + H₂O (+ fenoloftaleina)', l0: ['ind-fenoloftaleina', 7], l1: ['ind-fenoloftaleina', 13], solid: {col: [238, 240, 243], eq: 2, end: 0, t: 'chips', shape: 'chips'}, gas: 'H2', bubN: 3, heat: .6, eq: '2 K + 2 H₂O → 2 KOH + H₂↑ (gwałtownie)'},
     hno3Bialko: {n: 'Białko + stężony HNO₃ (próba ksantoproteinowa; pokaz)', solid: {col: [240, 238, 228], eq: 4, end: .5, t: 'powder', shape: 'powder'}, l0: '#e9f2f6', l1: '#e8c43c', teacher: 1, eq: 'białko (reszty aromatyczne) + HNO₃ → żółte nitrozwiązki'},
-    hno3Swiatlo: {n: 'Stężony HNO₃ na świetle żółknie (pokaz)', l0: '#eef3f5', l1: '#f0d678', fumes: 1, bubN: .3, teacher: 1, eq: '4 HNO₃ →(hν) 4 NO₂ + O₂ + 2 H₂O (brunatny NO₂ barwi kwas)'},
+    hno3Swiatlo: {n: 'Stężony HNO₃ na świetle żółknie (pokaz)', l0: '#eef3f5', l1: '#f0d678', fumes: 1, fumeCol: 'rgba(176,96,40,.55)', bubN: .3, teacher: 1, eq: '4 HNO₃ →(hν) 4 NO₂ + O₂ + 2 H₂O (brunatny NO₂ barwi kwas)'},
     znHcl: {n: 'Zn + HCl', solid: {col: [150, 158, 170], eq: 4, end: .4, t: 'chips', shape: 'chips'}, gas: 'H2', bubN: 1.6, eq: 'Zn + 2 HCl → ZnCl₂ + H₂↑'},
     mgHcl: {n: 'Mg + HCl', solid: {col: [190, 196, 204], eq: 3, end: .1, t: 'chips', shape: 'chips'}, gas: 'H2', bubN: 2.6, heat: 0, eq: 'Mg + 2 HCl → MgCl₂ + H₂↑'},
     feHcl: {n: 'Fe + HCl (wolno)', solid: {col: [110, 112, 118], eq: 4, end: .8, t: 'chips', shape: 'chips'}, l1: 'ion-fe2', gas: 'H2', bubN: .5, eq: 'Fe + 2 HCl → FeCl₂ + H₂↑'},
@@ -1866,7 +1871,7 @@ var RXL=C.RXL={
     caco3Hcl: {n: 'CaCO₃ + HCl', solid: {col: [242, 242, 236], eq: 4, end: .3, t: 'chips', shape: 'chips'}, gas: 'CO2', bubN: 1.8, foam: .3, eq: 'CaCO₃ + 2 HCl → CaCl₂ + H₂O + CO₂↑'},
     naohHclPhph: {n: 'NaOH + HCl (fenoloftaleina)', l0: ['ind-fenoloftaleina', 13], l1: ['ind-fenoloftaleina', 7], eq: 'NaOH + HCl → NaCl + H₂O'},
     cuoH2so4: {n: 'CuO + H₂SO₄ (ogrzewanie)', vessel: 'tube', heat: 1, T: 60, solid: {col: [28, 28, 30], eq: 3, end: 0, t: 'powder', shape: 'powder'}, l1: 'ion-cu2', eq: 'CuO + H₂SO₄ → CuSO₄ + H₂O'},
-    cukierH2so4: {n: 'Cukier + stężony H₂SO₄ (pokaz nauczyciela)', solid: {col: [250, 250, 246], eq: 4, end: .2, t: 'powder', shape: 'powder'}, l0: '#e9f2f6', l1: '#2a1b10', foam: 1.4, fumes: 1, teacher: 1, eq: 'C₁₂H₂₂O₁₁ → 12 C + 11 H₂O (odwodnienie)'},
+    cukierH2so4: {n: 'Cukier + stężony H₂SO₄ (pokaz nauczyciela)', solid: {col: [250, 250, 246], eq: 4, end: .2, t: 'powder', shape: 'powder'}, l0: '#e9f2f6', l1: '#2a1b10', foam: 1.8, foamKeep: 1, foamCol: [34, 24, 16], fumes: 1, teacher: 1, eq: 'C₁₂H₂₂O₁₁ → 12 C + 11 H₂O (odwodnienie)'},
     hclDymi: {n: 'Stężony HCl „dymi”', gas: 'HCl', bubN: .3, fumes: 1, teacher: 1, eq: 'HCl(g) + H₂O(para) → mgiełka kropelek kwasu'},
     sodaOcet: {n: 'Soda oczyszczona + ocet', solid: {col: [246, 246, 240], eq: 4, end: 0, t: 'powder', shape: 'powder'}, gas: 'CO2', bubN: 2.4, foam: .9, eq: 'NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑'},
     skorupkaOcet: {n: 'Skorupka jajka + ocet', solid: {col: [236, 228, 210], eq: 4, end: .4, t: 'chips', shape: 'chips'}, gas: 'CO2', bubN: 1, eq: 'CaCO₃ + 2 CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂↑'},

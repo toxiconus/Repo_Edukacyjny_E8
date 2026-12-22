@@ -14,7 +14,7 @@ DOKUMENTY = ['eksport/PROMPTY_INDEKS.md', 'eksport/W1_PROMPT.md', 'eksport/W2_ZA
              'biologia/bio/PRZEKAZANIE.md', 'biologia/bio/BIO_KATALOG.md', 'olimpiada/PRZEKAZANIE.md']
 KATALOGI = [
     # md lekcji
-    'chemia/che-modular/lessons-md/gotowe', 'biologia/bio/md', 'polski', 'olimpiada/LKO_pakiet/md', 'angielski',
+    'chemia/che-modular/lessons-md/gotowe', 'biologia/bio/md', 'polski', 'olimpiada/LKO_pakiet/md', 'angielski', 'matematyka',
     # html lekcji (wygenerowane — do podglądu i przekazania)
     'chemia/html', 'biologia/html', 'polski/html', 'olimpiada/html', 'olimpiada/LKO_pakiet/html', 'angielski/html',
     # małe silniki i narzędzia

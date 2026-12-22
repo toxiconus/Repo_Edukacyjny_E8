@@ -306,7 +306,8 @@
       "model_widok.js",
       "z_n05_wodorki.js",
       "gra_klasyfikacja.js",
-      "profil_energii.js"
+      "profil_energii.js",
+      "bilans_rownania.js"
     ],
     "C2m": [
       "klocki.js",

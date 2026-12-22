@@ -30,6 +30,7 @@ ZRODLA = [
     ('biologia', 'biologia/bio/md/*.md'),
     ('polski (lekcje)', 'polski/lekcje/*.md'),
     ('polski (podstawy)', 'polski/podstawy/*.md'),
+    ('matematyka', 'matematyka/lekcje_md/*.md'),
 ]
 out = ['# SPIS LEKCJI (generowany: `python3 narzedzia/spis_lekcji.py`)', '',
        'Stan: %s. KB = rozmiar pliku md. Wiz. = liczba @klocek/@model/@zlewka; @opis = liczba opisów (powinna być równa wiz.).' % datetime.date.today(),
@@ -78,6 +79,7 @@ PRZEDMIOTY = [  # (katalog indeksu, tytuł, [(nazwa sekcji, wzorzec md, katalog 
     ('chemia', 'Chemia', [('chemia (che-modular)', 'chemia/che-modular/lessons-md/gotowe/*.md', 'chemia/che-modular/dist')]),
     ('biologia', 'Biologia', [('biologia', 'biologia/bio/md/*.md', 'biologia/bio/dist')]),
     ('polski', 'Język polski', [('polski (lekcje)', 'polski/lekcje/*.md', None), ('polski (podstawy)', 'polski/podstawy/*.md', None)]),
+    ('matematyka', 'Matematyka', [('matematyka', 'matematyka/lekcje_md/*.md', 'matematyka/html')]),
 ]
 CSS = ('<style>:root{--bg:#fff;--tx:#0f172a;--soft:#64748b;--line:#e2e8f0;--ac:#0d6868;--warn:#b45309}'
        '@media(prefers-color-scheme:dark){:root{--bg:#0f1b1e;--tx:#e8eef2;--soft:#94a3b8;--line:#2b3d42;--ac:#5eead4;--warn:#fbbf24}}'
@@ -98,7 +100,7 @@ def wiersze(wz, dist, baza):
         uw = '<span class="w">dług @opis: %d</span>' % (v - o) if v > o else ''
         r.append('<tr><td>%s</td><td>%s</td><td class="s">%s</td><td class="n">%d</td><td class="n">%d</td><td>%s</td></tr>' % (lnk, H.escape(etap(n)), H.escape(warstwy(t)), kb, v, uw))
     return r
-PRZ_ARCH = {'chemia': ('chemia',), 'biologia': ('biologia',), 'polski': ()}
+PRZ_ARCH = {'chemia': ('chemia',), 'biologia': ('biologia',), 'polski': (), 'matematyka': ()}
 def arch_html(przedmioty, baza):
     r = []
     for x in sorted(ARCH['wpisy'], key=lambda x: (x['przedmiot'], x['etap'], x['rok'])):
@@ -127,5 +129,5 @@ def strona(tyt, sekcje, baza, kryt):
 for kat, tyt, sek in PRZEDMIOTY:
     open(os.path.join(kat, 'INDEKS.html'), 'w', encoding='utf-8').write(strona('Indeks lekcji — ' + tyt, sek, kat, kat))
 open('INDEKS.html', 'w', encoding='utf-8').write(strona('Indeks lekcji — wszystkie przedmioty', [x for _, _, s in PRZEDMIOTY for x in s], '.', 'wszystkie').replace(
-    '</h1>', '</h1><p>Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
+    '</h1>', '</h1><p>Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="matematyka/INDEKS.html">matematyka</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
 print('INDEKS.html + indeksy przedmiotów')

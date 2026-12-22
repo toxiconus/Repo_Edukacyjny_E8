@@ -19,6 +19,7 @@ GRUPY = [
     ("polski", "Polski", ROOT / "polski/html", "copy", ROOT / "polski"),
     ("biologia", "Biologia", ROOT / "biologia/html", "copy", ROOT / "biologia"),
     ("angielski", "Angielski", ROOT / "angielski/html", "copy", ROOT / "angielski"),
+    ("matematyka", "Matematyka", ROOT / "matematyka/html", "copy", ROOT / "matematyka"),
     ("olimpiada", "Olimpiada (OLI)", ROOT / "olimpiada/html", "copy", ROOT / "olimpiada"),
 ]
 
