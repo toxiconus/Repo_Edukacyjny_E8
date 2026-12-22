@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (119)
+## Wszystkie klocki (124)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -50,6 +50,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `kat-rownolegle` | mat_plaszczyzna.js | Dwie proste równoległe przecięte trzecią: pary kątów i ich miary. | {p: 'od'} | — |
 | `kat-trojkat` | mat_plaszczyzna.js | Trzy rogi trójkąta oderwane i złożone przy jednej prostej: suma kątów 180°. | {} | — |
 | `kat-wielokat` | mat_plaszczyzna.js | Wielokąt foremny podzielony przekątnymi z jednego wierzchołka na trójkąty: suma kątów. | {n: '5'} | — |
+| `kolo-figury` | mat_kolo.js | Pola figur zbudowanych z kół: pierścień, okno z półkolem, kwadrat bez koła, cztery ćwiartki. | {f: 'pierscien', r: '3'} | — |
+| `kolo-kawalki` | mat_kolo.js | Koło pocięte na jednakowe wycinki układa się prawie w prostokąt o bokach πr i r. | {n: '16'} | — |
+| `kolo-toczenie` | mat_kolo.js | Koło toczy się po prostej i odwija swój obwód: 3 średnice i jeszcze kawałek. | {} | — |
 | `konfiguracje` | konfiguracje.js | Konfiguracja elektronowa pierwiastków Z ≤ 36: kolejność podpowłok, pudełka orbitali, powłoki K–N. | {z: 19, max: 36} | C1c×1 |
 | `konstruktor-tlenku` | okresowy_tlenki.js | Konstruktor wzoru tlenku metodą W–K–S–K: wartościowość pierwiastka i tlenu, krzyżowanie, skracanie, kontrola sumy stopni utlenienia; można też sprawdzić własny wzór. | {el: 'Al'} | N02×1 |
 | `krzywe-rozpuszczalnosci` | krzywe_rozpuszczalnosci.js | Krzywe rozpuszczalności z ruchomym punktem i zlewką; tryby: odczyt, chłodzenie (masa osadu), oczyszczanie KNO₃ z NaCl, stężenie roztworu nasyconego. | {tryb: 'odczyt', subst: 'KNO3,NaCl,NH4Cl', T: 60, m: null, strefy: 1} | LKO×4, REV03×1 |
@@ -128,6 +131,8 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `uklad-okresowy` | uklad_okresowy.js | Tablica Mendelejewa: kafelki litowców i berylowców z opisem i przyciskami prób; pełny układ z przełącznikiem grup. | {grupa: 'oba', wybrany: 'Na'} | P01×1 |
 | `uklad-okresowy-54` | okresowy_tlenki.js | Układ okresowy pierwiastków 1–54: komórki kolorowane wg okresu i grupy, bloku, elektronów walencyjnych, promienia, elektroujemności, energii jonizacji lub charakteru tlen | {tryb: 'adres', wybrany: 'Na', tryby: 'adres,blok,wal,r,en,ie,tlenki'} | F04×1, F06×1, N02×1 |
 | `ulam-pole` | mat_ulamki.js | Mnożenie ułamków jako część prostokąta: ułamek z ułamka. | {a: '2', b: '3', c: '3', d: '4'} | — |
+| `uz-kolumny` | mat_uzasadnij.js | Dowód na kropkach: przełożenie jednej kropki pokazuje, dlaczego własność działa dla każdej liczby. | {t: 'trzy', n: '4'} | — |
+| `uz-ocen` | mat_uzasadnij.js | Oceń rozwiązanie jak egzaminator: 0, 1 czy 2 punkty, z wyjaśnieniem. | {} | — |
 | `wskazniki-statyw` | kwasy_modele.js | Statyw siedmiu probówek (HCl, ocet, woda, NaCl, soda oczyszczona, woda amoniakalna, NaOH) i wybór wskaźnika (uniwersalny, fenoloftaleina, oranż metylowy); najpierw przewi | {wskaznik: 'uni'} | N03×1, N04×1 |
 | `wsp-odcinek` | mat_plaszczyzna.js | Dwa punkty w układzie współrzędnych: przesunięcie, długość z Pitagorasa i środek odcinka. | {} | — |
 | `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×12, N04×6 |

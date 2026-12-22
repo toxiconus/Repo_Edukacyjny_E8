@@ -106,6 +106,8 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `kat-rownolegle`, `kat-trojkat`, `kat-wielokat`, `wsp-odcinek` | mat_plaszczyzna.js | Matematyka: kąty przy prostych równoległych, suma kątów, odcinek w układzie współrzędnych |
 | `losuj-potomstwo` | bio_potomstwo.js | Biologia: losowanie potomstwa Aa × Aa i Aa × aa, mała rodzina a duża liczba |
 | `zad-tlumacz` | mat_tekstowe.js | Matematyka: zadanie tekstowe w pięciu krokach z modelem paskowym (nowe zadanie = wpis w `Z`) |
+| `kolo-toczenie`, `kolo-kawalki`, `kolo-figury` | mat_kolo.js | Matematyka: obwód jako odwinięty brzeg, pole jako prostokąt z wycinków, figury z kół |
+| `uz-kolumny`, `uz-ocen` | mat_uzasadnij.js | Matematyka: dowód na kropkach, ocenianie rozwiązań 0–2 pkt |
 | `nwd-plytki`, `ulam-pole` | mat_ulamki.js | Matematyka: NWD jako płytka, mnożenie ułamków jako pole |
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |
 | `lek-motyw`, `lek-os` | pol_lektury.js | Polski: lektury dobrane do motywu; przebieg lektury krok po kroku (nowa lektura = wpis w `OS`) |

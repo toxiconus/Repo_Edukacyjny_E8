@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 441 | 279 | 83 | 79 |
+| 446 | 284 | 83 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -329,6 +329,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `kinetics-v01` (CHE model: Szybkość reakcji: metal + kwas solny (pomiar objętości H₂))
 - `kohHcl` (CHE gfx/reakcje: chemia)
 - `kohHno3` (CHE gfx/reakcje: chemia)
+- `kolo-figury` (klocek: mat_kolo.js)
+- `kolo-kawalki` (klocek: mat_kolo.js)
+- `kolo-toczenie` (klocek: mat_kolo.js)
 - `kw-bufor-v01` (CHE model: Bufor octanowy kontra czysta woda — dodawaj kwas i zasadę)
 - `kw-doswiadczenia-v01` (CHE model: Pracownia: doświadczenia z kwasami)
 - `kw-reszty-v01` (CHE model: Kwas → reszta kwasowa → sole)
@@ -453,6 +456,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `tubeRack` (CHE gfx/naczynia: chemia)
 - `turbidity` (CHE gfx/efekty: chemia)
 - `ulam-pole` (klocek: mat_ulamki.js)
+- `uz-kolumny` (klocek: mat_uzasadnij.js)
+- `uz-ocen` (klocek: mat_uzasadnij.js)
 - `volFlask` (CHE gfx/naczynia: chemia)
 - `watchGlass` (CHE gfx/naczynia: chemia)
 - `wsp-odcinek` (klocek: mat_plaszczyzna.js)
@@ -660,6 +665,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `kod-genetyczny` | BIO | 4 | BIO.02.L011.jak_dna_przechowuje_informacje ×1, BIO.02.L020.czym_sa_mutacje_i_jakie ×1, BIO.02.L021.powtorka_genetyki ×1, BIO.06.L090.extra_olimpijska ×1 |
 | `kohHcl` | CHE gfx/reakcje | 0 | — |
 | `kohHno3` | CHE gfx/reakcje | 0 | — |
+| `kolo-figury` | klocek | 0 | — |
+| `kolo-kawalki` | klocek | 0 | — |
+| `kolo-toczenie` | klocek | 0 | — |
 | `komorka-nakladki` | BIO | 2 | BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1 |
 | `konczyny-homologiczne` | BIO | 2 | BIO.03.L030.czym_jest_ewolucja_i_jakie ×1, BIO.03.L032.powtorka_ewolucji ×1 |
 | `konfiguracje` | klocek | 1 | C1c_konfiguracje_elektronowe ×1 |
@@ -885,6 +893,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `uklad-okresowy-54` | klocek | 3 | F04 ×1, F06 ×1, N02 ×1 |
 | `uklad-rozrodczy` | BIO | 2 | BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.07.U11.rozmnazanie_i_rozwoj ×1 |
 | `ulam-pole` | klocek | 0 | — |
+| `uz-kolumny` | klocek | 0 | — |
+| `uz-ocen` | klocek | 0 | — |
 | `volFlask` | CHE gfx/naczynia | 0 | — |
 | `watchGlass` | CHE gfx/naczynia | 0 | — |
 | `wdech-wydech` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |

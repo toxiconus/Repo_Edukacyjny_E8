@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1086 KB |
+| `klocki` | kopia folderu | 1107 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -110,6 +110,8 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_tekstowe.js` | matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach |
 | `bio_potomstwo.js` | biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1 |
 | `zwiazki_zycia.js` | tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza) |
+| `mat_kolo.js` | matematyka: okrąg i koło — kolo-toczenie, kolo-kawalki, kolo-figury |
+| `mat_uzasadnij.js` | matematyka: uzasadnianie — uz-kolumny, uz-ocen |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -191,6 +193,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **L017**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzyzowka_mendla.js`, `bio_potomstwo.js`
 - **LKO-ORG09**: `klocki.js`, `pomocnicze.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zwiazki_zycia.js`, `karta_bhp.js`
 - **LKO-ORG10**: `klocki.js`, `pomocnicze.js`, `c2d_core.js`, `c2d_grupy.js`, `c2d_wzor.js`, `c2d_prosta.js`, `c2d_klocek.js`, `naczynia.js`, `probowki_odczyn.js`, `probowki_wybor.js`, `zwiazki_zycia.js`, `karta_bhp.js`
+- **MAT-G05**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_kolo.js`
+- **MAT-R03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_uzasadnij.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

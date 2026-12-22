@@ -87,7 +87,9 @@
     "mat_ulamki.js": "matematyka: nwd-plytki, ulam-pole",
     "mat_tekstowe.js": "matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach",
     "bio_potomstwo.js": "biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1",
-    "zwiazki_zycia.js": "tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza)"
+    "zwiazki_zycia.js": "tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza)",
+    "mat_kolo.js": "matematyka: okrąg i koło — kolo-toczenie, kolo-kawalki, kolo-figury",
+    "mat_uzasadnij.js": "matematyka: uzasadnianie — uz-kolumny, uz-ocen"
   },
   "lekcje": {
     "P01": [
@@ -816,6 +818,18 @@
       "probowki_wybor.js",
       "zwiazki_zycia.js",
       "karta_bhp.js"
+    ],
+    "MAT-G05": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_kolo.js"
+    ],
+    "MAT-R03": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_uzasadnij.js"
     ]
   },
   "css": [

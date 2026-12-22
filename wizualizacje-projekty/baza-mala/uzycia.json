@@ -245,6 +245,8 @@
   "czasteczki-3d": "klocek",
   "destylacja": "klocek",
   "izotopy": "klocek",
+  "uz-kolumny": "klocek",
+  "uz-ocen": "klocek",
   "tluszcz-budowa": "klocek",
   "peptyd": "klocek",
   "nwd-plytki": "klocek",
@@ -267,6 +269,9 @@
   "lancuch-przemian": "klocek",
   "karta-bhp": "klocek",
   "uklad-okresowy": "klocek",
+  "kolo-toczenie": "klocek",
+  "kolo-kawalki": "klocek",
+  "kolo-figury": "klocek",
   "pol-budowa": "klocek",
   "petla-regulacji": "klocek",
   "profil-energii": "klocek",
@@ -735,6 +740,8 @@
    "C1c_masy_sklad_procentowy": 1,
    "F05": 1
   },
+  "uz-kolumny": {},
+  "uz-ocen": {},
   "tluszcz-budowa": {
    "LKO_ORG09_tluszcze": 1
   },
@@ -835,6 +842,9 @@
   "uklad-okresowy": {
    "P01": 1
   },
+  "kolo-toczenie": {},
+  "kolo-kawalki": {},
+  "kolo-figury": {},
   "pol-budowa": {
    "POL.08.E01.probny_e8_2026_12": 2
   },
@@ -1602,8 +1612,13 @@
   "metanSpalanie",
   "fig-reszta",
   "fig-graniastoslup",
+  "uz-kolumny",
+  "uz-ocen",
   "nwd-plytki",
   "ulam-pole",
+  "kolo-toczenie",
+  "kolo-kawalki",
+  "kolo-figury",
   "plomien",
   "pit-kwadraty",
   "pit-dowod",
