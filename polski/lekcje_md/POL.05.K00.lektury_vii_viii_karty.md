@@ -246,7 +246,7 @@ Trzy duchy u Scrooge'a | przeszłości, teraźniejszości, przyszłości | basic
 ## 11 | Ciekawostki {#ciekawostki}
 
 ::: karta extra | Ordon żył jeszcze pół wieku
-Prawdziwy Konstanty Julian Ordon przeżył wybuch reduty w 1831 roku. Prochy wysadził najpewniej kto inny, kapitan Feliks Nowosielski. Ordon walczył później między innymi we Włoszech, a zmarł w 1887 roku we Florencji.
+Prawdziwy Konstanty Julian Ordon przeżył wybuch reduty w 1831 roku. Nie ma pewności, co spowodowało wybuch: jedni wskazują kapitana Feliksa Nowosielskiego, inni przypadek. Ordon walczył później między innymi we Włoszech, a zmarł w 1887 roku we Florencji.
 :::
 
 ::: karta extra | Skawiński miał pierwowzór

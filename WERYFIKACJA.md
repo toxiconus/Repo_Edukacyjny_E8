@@ -286,6 +286,9 @@ Zasada: po każdym audycie surowa odpowiedź trafia do `<przedmiot>/plany/audyty
 | polski | POL-K09 | Mały Książę | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | polski | POL-K05 | Pan Tadeusz | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | polski | POL-K10 | Latarnik i Quo vadis | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| polski | POL-K03 | Świtezianka i Reduta Ordona | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| polski | POL-K11 | Syzyfowe prace | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| polski | POL-K12 | Artysta | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | angielski | L028 | E-maile na egzamin: pięć wzorów i jak z nich korzystać | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | angielski | L029 | Wpis na blogu: pięć wzorów i jak pisać własne | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | chemia | R03A | Mieszanie roztworów: §2.1 roztwór jako prostokąt | 2026-12-22 (dopisek) | rachunki sprawdzone; W1 zewnętrzny do zrobienia | log w lekcji | — |

@@ -3,9 +3,9 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 576 KB)
+## .  (19 pl., 575 KB)
 - (zwinięte; `ls .`) — duże:
-- ⚠`INDEKS.html` 60 KB
+- ⚠`INDEKS.html` 59 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 110 KB
 - ⚠`przeglad_lekcji.json` 146 KB
@@ -351,7 +351,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (85 pl., 951 KB)
+## chemia/che-modular/engine/src/klocki  (85 pl., 955 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -813,15 +813,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 233 KB)
-- ⚠`index.html` 114 KB
+## okladki  (8 pl., 235 KB)
+- ⚠`index.html` 115 KB
 - `okladka_angielski.html` 13 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
 - `okladka_matematyka.html` 5 KB
 - `okladka_olimpiada.html` 5 KB
-- `okladka_polski.html` 34 KB
+- `okladka_polski.html` 35 KB
 
 ## okladki/angielski/html  (30 pl., 3.3 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
@@ -907,7 +907,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `OLI.CHE.R07.stechiometria_z_nadmiarem.md` 10 KB
 - `OLI.CHE.X04.szereg_aktywnosci_metali.md` 17 KB
 
-## okladki/polski/html  (83 pl., 10.3 MB)
+## okladki/polski/html  (85 pl., 10.6 MB)
 - (zwinięte; `ls okladki/polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -918,7 +918,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## okladki/polski/md  (83 pl., 1.7 MB)
+## okladki/polski/md  (85 pl., 1.7 MB)
 - (zwinięte; `ls okladki/polski/md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
@@ -1166,7 +1166,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `POL.01.L010.srodki_stylistyczne.md` 23 KB
 - `POL.01.L011.elementy_utworu_moral_puenta.md` 22 KB
 
-## polski/html  (84 pl., 10.3 MB)
+## polski/html  (86 pl., 10.6 MB)
 - (zwinięte; `ls polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -1177,10 +1177,10 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## polski/lekcje  (24 pl., 68 KB)
+## polski/lekcje  (21 pl., 64 KB)
 - (zwinięte; `ls polski/lekcje`)
 
-## polski/lekcje_md  (14 pl., 498 KB)
+## polski/lekcje_md  (16 pl., 533 KB)
 - (zwinięte; `ls polski/lekcje_md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
@@ -1213,14 +1213,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
 
-## polski/slowniki  (8 pl., 5 KB)
+## polski/slowniki  (10 pl., 6 KB)
 - `POL-E01_slownik.md` 1 KB
 - `POL-K00_slownik.md` 1 KB
 - `POL-K04_slownik.md` 1 KB
+- `POL-K05_slownik.md` 1 KB
 - `POL-K06_slownik.md` 1 KB
 - `POL-K07_slownik.md` 1 KB
 - `POL-K08_slownik.md` 1 KB
 - `POL-K09_slownik.md` 1 KB
+- `POL-K10_slownik.md` 1 KB
 - `POL-K13_slownik.md` 1 KB
 
 ## polski/szablon  (2 pl., 23 KB)
@@ -1265,7 +1267,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `BRAKI_WIZUALIZACJI.md` 16 KB
 - `KATALOG_KLOCKOW.md` 40 KB
 - `README.md` 3 KB
-- ⚠`UZYCIA_WIZUALIZACJI.md` 75 KB
+- ⚠`UZYCIA_WIZUALIZACJI.md` 76 KB
 - `uzycia.json` 40 KB
 
 ## wizualizacje-projekty/baza-mala/biblioteki/biologia  (1 pl., 10 KB)
@@ -1373,7 +1375,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (85 pl., 951 KB)
+## wizualizacje-projekty/baza-mala/klocki  (85 pl., 955 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

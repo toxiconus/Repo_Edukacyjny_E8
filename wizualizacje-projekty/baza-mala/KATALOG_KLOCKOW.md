@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1000 KB |
+| `klocki` | kopia folderu | 1004 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -104,7 +104,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `ang_egzamin.js` | angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE); ang-wersje (ten sam temat w 3 wersjach) |
 | `pol_pisanie.js` | polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części |
 | `mat_liczby.js` | matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki |
-| `pol_lektury.js` | polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis) |
+| `pol_lektury.js` | polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis, syzyfowe, switezianka, reduta) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -176,6 +176,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **POL-K09**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 - **POL-K05**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 - **POL-K10**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
+- **POL-K03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
+- **POL-K11**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

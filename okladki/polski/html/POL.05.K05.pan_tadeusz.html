@@ -1181,7 +1181,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     }
   });
 
-  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"|"soplica"|"latarnik"|"quovadis"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"|"soplica"|"latarnik"|"quovadis"|"syzyfowe"|"switezianka"|"reduta"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
      Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
   var OS = {
     balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
@@ -1261,7 +1261,28 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       ['Ranny', 2, [], 'Próbuje porwać Ligię z pomocą Chilona. Olbrzym Ursus łamie mu rękę, a chrześcijanie, zamiast się zemścić, opiekują się nim.', 'Kimś zdumionym. Pierwszy raz widzi, że można odpowiedzieć dobrem na zło.'],
       ['Chrzest', 4, [], 'Uczy się od Piotra i Pawła. Łagodnieje, uwalnia niewolników i przyjmuje chrzest.', 'Człowiekiem, który kocha i szanuje, zamiast posiadać.'],
       ['Pożar i więzienie', 4, [], 'Rzym płonie. Neron zrzuca winę na chrześcijan. Ligia trafia do więzienia, a Winicjusz próbuje ją ratować.', 'Człowiekiem wiernym, gotowym cierpieć razem z ukochaną.'],
-      ['Arena', 5, [], 'Ursus zabija tura, do którego przywiązano Ligię. Winicjusz pokazuje ludowi swoje blizny i prosi o łaskę.', 'Człowiekiem, który dla miłości rezygnuje z dumy.']]}
+      ['Arena', 5, [], 'Ursus zabija tura, do którego przywiązano Ligię. Winicjusz pokazuje ludowi swoje blizny i prosi o łaskę.', 'Człowiekiem, który dla miłości rezygnuje z dumy.']]},
+    syzyfowe: {os: 'świadomość Marcina', pyt: 'Co się w nim dzieje?', kto: [], e: [
+      ['Owczary', 1, [], 'Mały Marcin trafia do wiejskiej szkoły. Uczy się po rosyjsku na pamięć i niewiele rozumie. Tęskni za domem.', 'Boi się i tęskni. Nie wie jeszcze, że szkoła ma zrobić z niego Rosjanina.'],
+      ['Gimnazjum', 1, [], 'Zdaje do gimnazjum w Klerykowie. Wszystkie lekcje są po rosyjsku, a za polską mowę grożą kary.', 'Przyzwyczaja się. Uczniowie traktują rosyjski jak zwykły szkolny obowiązek.'],
+      ['Rosyjski teatr', 0, [], 'Inspektor chwali Marcina i podsuwa mu rosyjskie książki. Marcin zachwyca się tamtą kulturą i namawia kolegów do teatru.', 'Ulega. Podstęp działa lepiej niż kara, bo schlebia jego ambicji.'],
+      ['Zygier', 4, [], 'Na lekcji polskiego nowy uczeń, Bernard Zygier, recytuje „Redutę Ordona”. Klasa zamiera.', 'Wstrząs. Marcin nagle rozumie, kim jest i co mu odbierano.'],
+      ['Górka', 5, [], 'Chłopcy zbierają się w tajemnicy. Czytają Mickiewicza i Słowackiego, dyskutują i uczą się sami.', 'Wybiera świadomie. Pracuje nad sobą i pomaga innym.'],
+      ['Po maturze', 5, [], 'Ukochana Biruta wyjeżdża w głąb Rosji. Marcina, zrozpaczonego, bez słowa pociesza Andrzej Radek.', 'Cierpi, ale nie jest sam. Przyjaźń syna chłopa i szlachcica daje nadzieję.']]},
+    switezianka: {os: 'zagrożenie', pyt: 'Po czym to poznać?', kto: [], e: [
+      ['Spacer', 1, [], 'Nocą, brzegiem jeziora Świteź, idzie strzelec z tajemniczą dziewczyną. Nikt nie wie, skąd przyszła.', 'Narrator sam przyznaje, że nie wie, kim ona jest. Księżyc i jezioro zapowiadają coś niezwykłego.'],
+      ['Prośba', 2, [], 'Strzelec chce, żeby zamieszkała w jego chatce. Dziewczyna boi się, że mężczyźni szybko się zmieniają.', 'Mówi o pięknym głosie i lisich zamiarach. To pierwsze ostrzeżenie.'],
+      ['Przysięga', 3, [], 'Chłopak przysięga wierność przy blasku księżyca i wzywa siły piekielne. Ona radzi, by dotrzymał słowa.', 'Dziewczyna wprost zapowiada karę: biada temu, kto złamie przysięgę.'],
+      ['Pokusa', 4, [], 'Z wody wynurza się przepiękna nimfa. Kusi go, zaprasza w fale i szydzi z tamtej dziewczyny.', 'Woda ożywa, burzy się i wciąga. Chłopak waha się, a potem biegnie w głębinę.'],
+      ['Rozpoznanie', 5, [], 'Obłok znika. Nimfa i dziewczyna spod lasu to ta sama osoba. Strzelec złamał słowo po kilku chwilach.', 'Pytanie o przysięgę brzmi jak wyrok.'],
+      ['Kara', 5, [], 'Jezioro pochłania ciało strzelca, a jego dusza ma tysiąc lat jęczeć pod modrzewiem.', 'Karze sama natura. Tak dzieje się w balladach: nie ma winy bez kary.']]},
+    reduta: {os: 'napięcie', pyt: 'Jak to pokazano?', kto: [], e: [
+      ['Na dziale', 1, [], 'Adiutant wchodzi na działo i patrzy na pole bitwy. Własne oddziały nie dostały rozkazu, by strzelać.', 'Narrator to naoczny świadek. Dzięki temu opis wydaje się prawdziwy.'],
+      ['Atak', 3, [], 'Rosyjskie kolumny ciągną jak lawa błota. Reduta ma tylko sześć dział.', 'Porównania: wojska jak lawa i sępy, reduta jak głaz w morzu. Kontrast ogromu i małości.'],
+      ['Car', 2, [], 'Narrator przerywa opis i pyta, gdzie jest król, który wysyła tych ludzi na śmierć.', 'Pytania retoryczne i ironia: car jest daleko i nie ryzykuje życia.'],
+      ['Ostatnie naboje', 4, [], 'Żołnierz sięga do ładownicy i nic nie znajduje. Kończy się amunicja, wróg wdziera się na wały.', 'Krótkie zdania, urwane czynności. Zbliżenie na jednego człowieka.'],
+      ['Wybuch', 5, [], 'Ordon biegnie z zapaloną świecą do lochu z prochem. Błysk, huk, ziemia i ludzie lecą w górę.', 'Wyrazy dźwiękonaśladowcze i nagła cisza po nich.'],
+      ['Mogiła', 3, [], 'Zostaje kopiec ziemi. Obrońcy i napastnicy leżą w nim razem i dopiero teraz mają pokój.', 'Metafora: mogiła jest rozjemcą. Na końcu generał nazywa Ordona patronem szańców.']]}
   };
   KLOCKI.def('lek-os', {
     opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',

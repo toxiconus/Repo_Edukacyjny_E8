@@ -85,7 +85,7 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 |---|---|---|---|---|---|---|
 | K01 | Biblia i mitologia jako kontekst kultury | NOWA — konteksty (nieegzaminacyjne wpros | — | — | BRAK | — |
 | K02 | Jan Kochanowski — fraszki, pieśni, treny VII i VIII | NOWA | `polski/lekcje/PL_K02_jan_kochanowski_fraszki_piesni_treny_vii.md` | 1 | PUSTY | — |
-| K03 | Adam Mickiewicz — „Świtezianka", „Reduta Ordona" | NOWA (sonety krymskie — wykreślone w 202 | `polski/lekcje/PL_K03_adam_mickiewicz_switezianka_reduta_ordon.md` | 1 | PUSTY | — |
+| K03 | Adam Mickiewicz — „Świtezianka", „Reduta Ordona" | NOWA (sonety krymskie — wykreślone w 202 | `polski/lekcje_md/POL.05.K03.switezianka_reduta_ordona.md` | 16 | NOWA | — |
 | K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje_md/POL.05.K04.dziady_cz_ii.md` | 15 | NOWA | — |
 | K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje_md/POL.05.K05.pan_tadeusz.md` | 17 | NOWA | — |
 | K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje_md/POL.05.K06.zemsta.md` | 16 | NOWA | — |
@@ -93,8 +93,8 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje_md/POL.05.K08.opowiesc_wigilijna.md` | 16 | NOWA | — |
 | K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje_md/POL.05.K09.maly_ksiaze.md` | 16 | NOWA | — |
 | K10 | Henryk Sienkiewicz — „Latarnik", „Quo vadis" (fragmenty) | NOWA | `polski/lekcje_md/POL.05.K10.latarnik_quo_vadis.md` | 18 | NOWA | — |
-| K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje/PL_K11_stefan_zeromski_syzyfowe_prace_fragmenty.md` | 1 | PUSTY | — |
-| K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje/PL_K12_slawomir_mrozek_artysta.md` | 1 | PUSTY | — |
+| K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje_md/POL.05.K11.syzyfowe_prace.md` | 15 | NOWA | — |
+| K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje_md/POL.05.K12.artysta.md` | 13 | NOWA | — |
 | K13 | Aleksander Kamiński — „Kamienie na szaniec" | NOWA | `polski/lekcje_md/POL.05.K13.kamienie_na_szaniec.md` | 18 | NOWA | — |
 | K14 | Liryka VII–VIII — wiersze wskazane w podstawie (Baczyński, Herbert, Sz | NOWA — do priorytetu E8 (wiersz w każdym | `polski/lekcje/PL_K14_liryka_vii_viii_wiersze_wskazane_w_podst.md` | 1 | PUSTY | — |
 | K15 | Lektury wykreślone w 2024 (treny I i V, „Śmierć Pułkownika", „Żona mod | NOWA — zasób dodatkowy i przejściowy, ni | — | — | BRAK | — |
