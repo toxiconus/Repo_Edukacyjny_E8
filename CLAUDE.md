@@ -69,7 +69,7 @@ Każdy model (Haiku, Sonnet, zewnętrzne AI) przy tworzeniu i audycie lekcji **m
 
 ## Strona główna kursu (jedna)
 - `index.html` w katalogu głównym = wejście dla ucznia (przedmioty, działy, wspólna wyszukiwarka, postęp, terminy). Generuje `narzedzia/strona_glowna.py` (wołane przez `zbuduj_wszystkie.py` i `odswiez_wszystko.py`); terminy w stałej `TERMINY`. `INDEKS.html` i `okladki/index.html` to spisy robocze autora.
-- Wersja na telefon (jedna strona w Claude „Lekcje: ósma klasa”): `python3 eksport/kurs_telefon.py KATALOG` → krótkie nazwy plików, lista zmienionych; wysyłać tylko zmienione pliki.
+- Wersja na telefon (jedna strona w Claude „Lekcje: ósma klasa”, slug `f2802b52-0fcf-4164-8968-befa20a768e8`, 306 plików, limit 256 na jedno wysłanie): `python3 eksport/kurs_telefon.py KATALOG` → krótkie nazwy plików, lista zmienionych; wysyłać tylko zmienione pliki.
 
 ## Eksport do analizy (Perplexity)
 - Rejestr weryfikacji: `WERYFIKACJA.md` (W1 = treść wysłanego zapisu, W2 = zakres). Po każdym audycie: surowa odpowiedź do `chemia/plany/audyty/` (lub `<przedmiot>/plany/audyty/`), poprawki do lekcji gotowej albo jako sekcja „AUDYT W1” do kanonu, wiersz w rejestrze. LaTeX z odpowiedzi → Unicode: `narzedzia/latex2uni.py`. Dla lekcji z kanonu (niegotowych) jednym poleceniem: `python3 narzedzia/audyt_do_kanonu.py <odpowiedź> [--uwaga KOD "tekst"]` (zapis surowy + sekcja AUDYT W1 + wiersz rejestru).
