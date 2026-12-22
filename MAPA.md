@@ -7,7 +7,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 59 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
-- ⚠`WERYFIKACJA.md` 110 KB
+- ⚠`WERYFIKACJA.md` 111 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
 ## angielski  (11 pl., 2.3 MB)
@@ -200,7 +200,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## chemia/che-modular  (17 pl., 218 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
-- ⚠`PROGRESS.md` 80 KB
+- ⚠`PROGRESS.md` 81 KB
 
 ## chemia/che-modular/engine/docs  (1 pl., 5 KB)
 - `ARCHITEKTURA.md` 5 KB
@@ -813,15 +813,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 235 KB)
-- ⚠`index.html` 115 KB
+## okladki  (8 pl., 237 KB)
+- ⚠`index.html` 116 KB
 - `okladka_angielski.html` 13 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
 - `okladka_matematyka.html` 5 KB
 - `okladka_olimpiada.html` 5 KB
-- `okladka_polski.html` 35 KB
+- `okladka_polski.html` 36 KB
 
 ## okladki/angielski/html  (30 pl., 3.3 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
@@ -907,7 +907,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `OLI.CHE.R07.stechiometria_z_nadmiarem.md` 10 KB
 - `OLI.CHE.X04.szereg_aktywnosci_metali.md` 17 KB
 
-## okladki/polski/html  (85 pl., 10.6 MB)
+## okladki/polski/html  (88 pl., 11.1 MB)
 - (zwinięte; `ls okladki/polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -918,7 +918,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## okladki/polski/md  (85 pl., 1.7 MB)
+## okladki/polski/md  (88 pl., 1.8 MB)
 - (zwinięte; `ls okladki/polski/md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
@@ -1166,7 +1166,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `POL.01.L010.srodki_stylistyczne.md` 23 KB
 - `POL.01.L011.elementy_utworu_moral_puenta.md` 22 KB
 
-## polski/html  (86 pl., 10.6 MB)
+## polski/html  (89 pl., 11.1 MB)
 - (zwinięte; `ls polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -1177,10 +1177,10 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## polski/lekcje  (21 pl., 64 KB)
+## polski/lekcje  (19 pl., 61 KB)
 - (zwinięte; `ls polski/lekcje`)
 
-## polski/lekcje_md  (16 pl., 533 KB)
+## polski/lekcje_md  (19 pl., 579 KB)
 - (zwinięte; `ls polski/lekcje_md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
@@ -1213,17 +1213,8 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
 
-## polski/slowniki  (10 pl., 6 KB)
-- `POL-E01_slownik.md` 1 KB
-- `POL-K00_slownik.md` 1 KB
-- `POL-K04_slownik.md` 1 KB
-- `POL-K05_slownik.md` 1 KB
-- `POL-K06_slownik.md` 1 KB
-- `POL-K07_slownik.md` 1 KB
-- `POL-K08_slownik.md` 1 KB
-- `POL-K09_slownik.md` 1 KB
-- `POL-K10_slownik.md` 1 KB
-- `POL-K13_slownik.md` 1 KB
+## polski/slowniki  (13 pl., 8 KB)
+- (zwinięte; `ls polski/slowniki`)
 
 ## polski/szablon  (2 pl., 23 KB)
 - `POL_KATALOG_GRAFIK.md` 1 KB

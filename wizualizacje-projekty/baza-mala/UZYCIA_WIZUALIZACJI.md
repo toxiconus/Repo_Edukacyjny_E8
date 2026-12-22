@@ -1193,6 +1193,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | polski | POL.04.D12.kontrola_jezyka_i_zapisu | — |
 | polski | POL.04.D13.zadania_przekrojowe_i_pulapki | — |
 | polski | POL.05.K00.lektury_vii_viii_karty | `lek-motyw` ×1 |
+| polski | POL.05.K02.kochanowski | — |
 | polski | POL.05.K03.switezianka_reduta_ordona | `lek-os` ×2 |
 | polski | POL.05.K04.dziady_cz_ii | `lek-os` ×1 |
 | polski | POL.05.K05.pan_tadeusz | `lek-os` ×1 |
@@ -1204,6 +1205,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | polski | POL.05.K11.syzyfowe_prace | `lek-os` ×1 |
 | polski | POL.05.K12.artysta | — |
 | polski | POL.05.K13.kamienie_na_szaniec | `lek-os` ×1 |
+| polski | POL.05.K14.jak_czytac_wiersz | — |
 | polski | POL.08.E01.probny_e8_2026_12 | `pol-budowa` ×2 |
 
 ## 7. Jak podmienić wizualizację na nowszą

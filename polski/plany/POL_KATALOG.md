@@ -84,7 +84,7 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
 | K01 | Biblia i mitologia jako kontekst kultury | NOWA — konteksty (nieegzaminacyjne wpros | — | — | BRAK | — |
-| K02 | Jan Kochanowski — fraszki, pieśni, treny VII i VIII | NOWA | `polski/lekcje/PL_K02_jan_kochanowski_fraszki_piesni_treny_vii.md` | 1 | PUSTY | — |
+| K02 | Jan Kochanowski — fraszki, pieśni, treny VII i VIII | NOWA | `polski/lekcje_md/POL.05.K02.kochanowski.md` | 18 | NOWA | — |
 | K03 | Adam Mickiewicz — „Świtezianka", „Reduta Ordona" | NOWA (sonety krymskie — wykreślone w 202 | `polski/lekcje_md/POL.05.K03.switezianka_reduta_ordona.md` | 16 | NOWA | — |
 | K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje_md/POL.05.K04.dziady_cz_ii.md` | 15 | NOWA | — |
 | K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje_md/POL.05.K05.pan_tadeusz.md` | 17 | NOWA | — |
@@ -96,7 +96,7 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje_md/POL.05.K11.syzyfowe_prace.md` | 15 | NOWA | — |
 | K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje_md/POL.05.K12.artysta.md` | 13 | NOWA | — |
 | K13 | Aleksander Kamiński — „Kamienie na szaniec" | NOWA | `polski/lekcje_md/POL.05.K13.kamienie_na_szaniec.md` | 18 | NOWA | — |
-| K14 | Liryka VII–VIII — wiersze wskazane w podstawie (Baczyński, Herbert, Sz | NOWA — do priorytetu E8 (wiersz w każdym | `polski/lekcje/PL_K14_liryka_vii_viii_wiersze_wskazane_w_podst.md` | 1 | PUSTY | — |
+| K14 | Liryka VII–VIII — wiersze wskazane w podstawie (Baczyński, Herbert, Sz | NOWA — do priorytetu E8 (wiersz w każdym | `polski/lekcje_md/POL.05.K14.jak_czytac_wiersz.md` | 14 | NOWA | — |
 | K15 | Lektury wykreślone w 2024 (treny I i V, „Śmierć Pułkownika", „Żona mod | NOWA — zasób dodatkowy i przejściowy, ni | — | — | BRAK | — |
 
 ## POL.06 LIT — teoria literatury i gatunki
