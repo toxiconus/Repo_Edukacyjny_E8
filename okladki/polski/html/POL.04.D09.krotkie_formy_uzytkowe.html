@@ -858,7 +858,10 @@ main li,main p{overflow-wrap:anywhere}
 <p>Najczęściej gubi się pytanie drugie. „Serdecznie zapraszamy na turniej” brzmi naturalnie, ale nie mówi, <strong>kogo</strong> zapraszasz. Wystarczą dwa słowa: „zapraszamy <strong>wszystkich uczniów</strong>”, „zapraszam <strong>Cię, Olu</strong>”.</p>
 <p>Drugie miejsce zajmuje termin. „W piątek” to za mało, bo piątków jest wiele. Napisz: „w piątek 15 stycznia 2027 roku o godzinie 14:00”.</p>
 <p>Wszystko mieści się w jednym zdaniu. Oto szkielet, który możesz zapamiętać:</p>
-<p class="mini-note"><strong>[Kto]</strong> zaprasza <strong>[kogo]</strong> na <strong>[co]</strong>, które odbędzie się <strong>[kiedy]</strong> o godzinie <strong>[której]</strong> w <strong>[gdzie]</strong>.</p>
+<div class="card card-basic">
+<span class="card-label">Szkielet zdania</span>
+<p><strong>[Kto]</strong> zaprasza <strong>[kogo]</strong> na <strong>[co]</strong>, które odbędzie się <strong>[kiedy]</strong> o godzinie <strong>[której]</strong> w <strong>[gdzie]</strong>.</p>
+</div>
 <p>Potem dwa zdania z argumentami i podpis. To cały tekst.</p>
 <figure class="lk-fig" data-klocek="pis-elementy" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Znajdź elementy i policz punkty</figcaption></figure>
 <!-- OPIS: Pięć krótkich zaproszeń, między innymi na noc filmową, turniej szachowy, premierę „Zemsty”, spotkanie z autorką i kiermasz ciast. Pod każdym siedem przycisków: kto zaprasza, kogo, na co, kiedy, gdzie, argument 1 i argument 2. Uczeń zaznacza to, co jest w tekście. Po sprawdzeniu przy obecnych elementach jest zielony znak, przy brakujących czerwony, a pod spodem punkty za treść i formę oraz wyjaśnienie. Wniosek: najczęściej brakuje adresata, terminu albo drugiego argumentu. -->
@@ -1049,7 +1052,7 @@ Punktacja jak w zadaniu 1.</p>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D08.list_oficjalny.html"><small>Poprzednia</small>List oficjalny — cel, układ i formalny rejestr</a><a class="lk-nast" href="POL.04.D10.streszczenie_i_przeksztalcanie.html"><small>Następna</small>Streszczenie i przekształcanie tekstu</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D08.list_oficjalny.html"><small>Poprzednia</small>List oficjalny — cel, układ i formalny rejestr</a><a class="lk-nast" href="POL.04.D10.streszczenie_i_przeksztalcanie.html"><small>Następna</small>Streszczenie: co zostaje, a co wypada</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
 <footer class="footer"><p>Język polski · lekcja D09</p></footer>
 </main>
 <script>
@@ -1350,6 +1353,13 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
     ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
     ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
+  OCE.wniosek = {co: 'Zdanie', op: ['podane wprost', 'wniosek', 'domysł'], pyt: 'Tekst o bibliotece rzeczy: skąd to wiesz?', z: [
+    ['Latem w bibliotece rzeczy często pożycza się namioty.', 0, 'Tekst mówi to dosłownie: „latem namioty”.'],
+    ['To, co ludzie pożyczają, zależy od pory roku.', 1, 'Nikt tego nie napisał, ale wynika to z sanek zimą i namiotów latem.'],
+    ['Właściciel sklepu zarabia mniej niż rok temu.', 2, 'On tak uważa. Tekst nie podaje żadnych danych o jego zarobkach.'],
+    ['Zniszczenia zdarzają się rzadko.', 1, 'Cztery przedmioty z trzystu to mniej więcej jeden na siedemdziesiąt pięć. Liczby są podane, a ocenę wyciągasz sam.'],
+    ['Pani Ewa ufa dziś ludziom bardziej niż na początku.', 1, 'Najpierw się bała, a teraz mówi, że ludzie dbają o wspólne rzeczy.'],
+    ['Wkrótce biblioteka rzeczy powstanie w każdym mieście.', 2, 'Tekst mówi o kilku miastach. O przyszłości nie ma ani słowa.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D10 · Streszczenie i przekształcanie tekstu</title>
+<title>POL-D10 · Streszczenie: co zostaje, a co wypada</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,217 +719,563 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D10 Streszczenie i przekształcanie tekstu</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D10 Streszczenie: co zostaje, a co wypada</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D10</div><h1>Streszczenie i przekształcanie tekstu</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Streszczenie</a><a class="toc-link" href="#s2">2. Metoda tworzenia streszczenia</a><a class="toc-link" href="#s3">3. Cytat, parafraza, streszczenie i interpretacja</a><a class="toc-link" href="#s4">4. Przekształcanie formy</a><a class="toc-link" href="#s5">5. Ćwiczenia</a><a class="toc-link" href="#s6">6. Klucz i wskazówki</a><a class="toc-link" href="#s7">7. Lista kontrolna</a><a class="toc-link" href="#s8">8. Samoocena</a><a class="toc-link" href="#s9">9. Jak zachować relacje logiczne przy skracaniu?</a><a class="toc-link" href="#s10">10. Ćwiczenie: streszczenie bez nadinterpretacji</a><a class="toc-link" href="#s11">11. Przekształcanie wypowiedzi</a><a class="toc-link" href="#s12">12. Zadanie samodzielne</a><a class="toc-link" href="#s13">13. Test: wybierz właściwy rodzaj przekształcenia</a><a class="toc-link" href="#s14">14. Kontrola sensu po przekształceniu</a><a class="toc-link" href="#s15">15. Metoda akapitów: co zachować, co usunąć?</a><a class="toc-link" href="#s16">16. Pełny tekst treningowy i streszczenie</a><a class="toc-link" href="#s17">17. Trzy długości — zachowanie sensu pod limitem</a><a class="toc-link" href="#s18">18. Przekształcenia bez zmiany sensu</a><a class="toc-link" href="#s19">19. Ćwiczenia z kluczem</a><a class="toc-link" href="#s20">20. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Streszczenie</div>
-<p>Streszczenie przedstawia najważniejsze treści krócej niż tekst źródłowy. Nie jest listą przypadkowych szczegółów ani własną oceną autora streszczenia.</p>
-<p>Dobre streszczenie:</p>
-<ul>
-<li>zachowuje główny temat i sens;</li>
-<li>uwzględnia kluczowe informacje;</li>
-<li>usuwa szczegóły drugorzędne i powtórzenia;</li>
-<li>zachowuje logiczną kolejność;</li>
-<li>nie dodaje faktów ani ocen spoza tekstu;</li>
-<li>jest samodzielne i zrozumiałe;</li>
-<li>odpowiada limitowi długości, jeśli został określony.</li>
-</ul>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Metoda tworzenia streszczenia</div>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D10</div><h1>Streszczenie: co zostaje, a co wypada</h1><p class="lead">Streszczać umie każdy, kto opowiadał film koledze w jednej minucie. Trzeba tylko wiedzieć, co wyrzucić, i nie dodać nic od siebie.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">STRESZCZENIE</span> <span class="level-badge level-exam">2 PUNKTY</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: streszczenie, parafraza, przekształcanie tekstu, hierarchia informacji, spójność; streszczenie z lukami</span><span><b>Powiązania:</b> czytanie (D01), odpowiedź z uzasadnieniem (D04), mowa zależna (G17), karty lektur (K00), próbny egzamin (E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — walizka na weekend</a><a class="toc-link" href="#wykresl">2. Wykreśl szczegóły</a><a class="toc-link" href="#luki">3. Streszczenie z lukami</a><a class="toc-link" href="#slowa">4. Słowa, których nie wolno zgubić</a><a class="toc-link" href="#sasiedzi">5. Streszczenie i jego sąsiedzi</a><a class="toc-link" href="#lektura">6. Streszczenie lektury</a><a class="toc-link" href="#przeksztalcanie">7. Przekształcanie</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#mapa">9. Mapa pojęć</a><a class="toc-link" href="#zadania">10. Zadania</a><a class="toc-link" href="#konkurs">11. Poziom konkursowy</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li>Przeczytaj cały tekst.</li>
-<li>W każdym akapicie zaznacz jedną najważniejszą myśl.</li>
-<li>Oddziel informacje główne od przykładów i dygresji.</li>
-<li>Ustal, jak akapity łączą się w całość.</li>
-<li>Zapisz najważniejsze treści własnymi słowami.</li>
-<li>Porównaj streszczenie z tekstem: sprawdź, czy niczego istotnego nie pominięto i niczego nie dopisano.</li>
-<li>Skróć powtórzenia i sprawdź spójność.</li>
+<li>Wykreślić z tekstu <strong>szczegóły</strong>: opisy, przykłady, liczby, imiona.</li>
+<li>Zostawić: <strong>kto, co, dlaczego, z jakim skutkiem</strong>.</li>
+<li>Zastąpić listę <strong>jednym słowem ogólnym</strong>: jabłka, gruszki, śliwki → owoce.</li>
+<li>Pisać <strong>własnymi słowami</strong>, bez cytatów i dialogów.</li>
+<li>Nie dodawać <strong>ocen ani domysłów</strong>.</li>
+<li>Nie zgubić słów <em>nie, jeśli, prawdopodobnie, jednak</em>.</li>
+<li>W lukach wpisywać słowo, które pasuje <strong>sensem i końcówką</strong>.</li>
 </ol>
 </section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Cytat, parafraza, streszczenie i interpretacja</div>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>streszczenie</strong></td><td>krótko o najważniejszym</td><td>trzy zdania zamiast strony</td></tr>
+<tr><td><strong>parafraza</strong></td><td>to samo innymi słowami, podobna długość</td><td></td></tr>
+<tr><td><strong>cytat</strong></td><td>dokładne słowa w cudzysłowie</td><td></td></tr>
+<tr><td><strong>interpretacja</strong></td><td>wyjaśnienie sensu</td><td>„Latarnia symbolizuje spokój.”</td></tr>
+<tr><td><strong>uogólnienie</strong></td><td>jedno słowo zamiast wielu</td><td>piła, młotek → narzędzia</td></tr>
+<tr><td><strong>szczegół</strong></td><td>można go usunąć, a sens zostaje</td><td>kolor drzwi</td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Znajdź słowo ogólne: a) skrzypce, flet, bęben, b) smutek, radość, strach.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>a) instrumenty, b) uczucia (emocje).</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — walizka na weekend</div>
+<p>Jedziesz na dwa dni i masz małą walizkę. Szafa jest pełna, ale nie bierzesz wszystkiego. Pytasz przy każdej rzeczy: <strong>czy bez niej dam sobie radę?</strong> Kurtka zostaje w walizce, trzeci sweter wraca do szafy.</p>
+<p>Streszczenie pakujesz tak samo. Przy każdym zdaniu pytasz: <strong>czy bez niego czytelnik zrozumie, co się stało i dlaczego?</strong></p>
+<p>Zwykle do walizki wchodzą:</p>
 <ul>
-<li><strong>Cytat:</strong> dokładne słowa źródła.</li>
-<li><strong>Parafraza:</strong> ten sam sens wyrażony własnymi słowami, zwykle z zachowaniem podobnego zakresu informacji.</li>
-<li><strong>Streszczenie:</strong> skrót najważniejszych treści.</li>
-<li><strong>Interpretacja:</strong> wyjaśnienie znaczenia, sensu lub funkcji na podstawie przesłanek.</li>
+<li><strong>kto</strong> i <strong>co zrobił</strong>,</li>
+<li><strong>dlaczego</strong> to zrobił,</li>
+<li><strong>co z tego wynikło</strong>.</li>
 </ul>
-<p>Nie zapisuj parafrazy w cudzysłowie. Nie nazywaj streszczeniem tekstu, który dodaje własne wnioski i ocenę.</p>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Przekształcanie formy</div>
-<p>Przekształcenie może polegać na zmianie osoby, czasu, rodzaju wypowiedzi, rejestru, formy gramatycznej lub sposobu przedstawienia informacji. Zmiana formy nie może niepostrzeżenie zmienić sensu.</p>
-<p>Przed przekształceniem ustal:</p>
+<p>W szafie zostają:</p>
 <ul>
-<li>co musi pozostać niezmienione;</li>
-<li>co polecenie każe zmienić;</li>
-<li>czy trzeba zachować wszystkie informacje;</li>
-<li>czy zmienia się nadawca, odbiorca lub sytuacja;</li>
-<li>czy po zmianie trzeba poprawić zaimki, czasy i interpunkcję.</li>
+<li>jak coś wyglądało,</li>
+<li>przykłady i anegdoty,</li>
+<li>imiona osób pobocznych i dokładne liczby,</li>
+<li>słowa bohaterów.</li>
 </ul>
+<p>Potem zostaje druga sztuka: <strong>złożyć</strong> rzeczy ciaśniej. Zamiast „Ola, Bartek i Zuza wynosili siano, deski i grabie” napisz „młodzież uprzątnęła stodołę”. Trzy imiona zmieniły się w jedno słowo, a trzy przedmioty w jedną czynność.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dwa ruchy</span>
+<p><strong>Wykreśl</strong>, co niepotrzebne. <strong>Uogólnij</strong>, co zostało.</p>
+</div>
 </section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Ćwiczenia</div>
-<h3>Ćwiczenie 1 — streszczenie</h3>
-<p class="mini-note">Uczniowie przygotowali wystawę dawnych fotografii szkoły. Każde zdjęcie otrzymało datę i krótki opis. Podczas przerw uczniowie porównywali dawny wygląd budynku z obecnym. Organizatorzy planują kolejną wystawę, ale chcą wcześniej zebrać propozycje tematów.</p>
-<p>Streść tekst w jednym lub dwóch zdaniach.</p>
-<h3>Ćwiczenie 2 — rozpoznaj błąd</h3>
-<p>Uczeń streszcza tekst o wystawie tak: „Wystawa była ogromnym sukcesem i wszyscy uczniowie ją uwielbiali”. Wskaż, dlaczego to nie jest rzetelne streszczenie.</p>
-<h3>Ćwiczenie 3 — parafraza</h3>
-<p>Przekształć zdanie „Organizatorzy planują kolejną wystawę, ale chcą wcześniej zebrać propozycje tematów” własnymi słowami, zachowując sens.</p>
-<h3>Ćwiczenie 4 — skracanie</h3>
-<p>Skróć podany akapit do jednego zdania, zachowując przyczynę i skutek. Nie usuwaj informacji, która wyjaśnia, dlaczego podjęto działanie.</p>
-<h3>Ćwiczenie 5 — poziom konkursowy</h3>
-<p>Streść tekst, w którym autor przedstawia dwa stanowiska i nie rozstrzyga sporu. Zadbaj, by streszczenie nie przypisało autorowi poparcia jednej strony, jeśli tekst tego nie wskazuje.</p>
+<section id="wykresl">
+<div class="part-heading"><span class="part-num">2</span> Wykreśl szczegóły</div>
+<figure class="lk-fig" data-klocek="czyt-skrot" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Co można wyrzucić z walizki?</figcaption></figure>
+<!-- OPIS: Dziewięć zdań o kinie, które mieszkańcy Brzozówki urządzili w stodole. Dotknięcie zdania przekreśla je. Po sprawdzeniu zdania ważne są zielone, a szczegóły szare i przekreślone, z krótkim powodem w nawiasie: opis wyglądu, imiona, pojedynczy przykład, ciekawostka. Pomyłki mają czerwoną ramkę. Pod spodem jest gotowe streszczenie w trzech zdaniach. Wniosek: zostają zdarzenie, przyczyna, sposób działania i skutek. -->
+<p>Zauważ dwie rzeczy. Zdanie o autobusie wygląda na szczegół, a jest <strong>przyczyną</strong>, więc zostaje. Zdanie o panu Romanie wzrusza, ale streszczenie bez niego nic nie traci.</p>
 </section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Klucz i wskazówki</div>
-<p><strong>Ćwiczenie 1 — przykład:</strong> „Uczniowie przygotowali wystawę dawnych fotografii szkoły, opisując zdjęcia datami i krótkimi informacjami. Po jej obejrzeniu organizatorzy planują kolejną edycję, której temat chcą ustalić na podstawie propozycji uczniów”.</p>
-<p>Ćwiczenie 2: tekst źródłowy nie podaje oceny sukcesu ani opinii wszystkich uczniów; uczeń dopisał ocenę i nieuzasadnione uogólnienie.</p>
-<p>Ćwiczenie 3: „Przed przygotowaniem następnej wystawy organizatorzy zamierzają poznać pomysły na jej temat”.</p>
-<p>W pozostałych ćwiczeniach oceniaj zachowanie sensu, kompletność informacji kluczowych i brak dopowiedzeń.</p>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Lista kontrolna</div>
-<ul>
-<li>[ ] Ująłem główną myśl.</li>
-<li>[ ] Zachowałem najważniejsze informacje.</li>
-<li>[ ] Usunąłem szczegóły drugorzędne.</li>
-<li>[ ] Nie dodałem oceny ani informacji spoza tekstu.</li>
-<li>[ ] Zachowałem relacje przyczyny, skutku i przeciwstawienia.</li>
-<li>[ ] Zmieniłem formę zgodnie z poleceniem.</li>
-<li>[ ] Sprawdziłem spójność i limit długości.</li>
-</ul>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Samoocena</div>
-<p>Czy potrafię skrócić tekst bez zniekształcenia sensu? Czy odróżniam parafrazę od streszczenia i interpretacji? Czy po zmianie formy zachowuję informacje, które polecenie każe zachować?</p>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Jak zachować relacje logiczne przy skracaniu?</div>
-<p>Podczas skracania łatwo usunąć słowo, które zmienia sens. „Wprowadzono zmianę, ponieważ wyniki były słabe” nie znaczy tego samego co „Wprowadzono zmianę, chociaż wyniki były słabe”. Zwracaj uwagę na przyczynę, skutek, przeciwstawienie, warunek i zastrzeżenie.</p>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Ćwiczenie: streszczenie bez nadinterpretacji</div>
-<p>Tekst: „W dwóch klasach przeprowadzono warsztaty o planowaniu nauki. Po spotkaniach część uczniów zadeklarowała, że korzysta z kalendarza. Nie sprawdzono jednak, czy poprawiły się ich wyniki”.</p>
-<p><strong>Dobre streszczenie:</strong> „W dwóch klasach odbyły się warsztaty o planowaniu nauki, po których część uczniów zadeklarowała korzystanie z kalendarza. Nie zbadano, czy warsztaty wpłynęły na wyniki uczniów”.</p>
-<p><strong>Błędne streszczenie:</strong> „Warsztaty poprawiły wyniki uczniów, którzy zaczęli lepiej się uczyć”. Taka informacja nie występuje w źródle.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Przekształcanie wypowiedzi</div>
-<p>Przy zmianie osoby lub czasu sprawdź, czy zmieniają się zaimki, formy czasowników i określenia czasu. Przy przejściu z mowy niezależnej do zależnej mogą zmienić się zaimki i określenia miejsca lub czasu, a także interpunkcja. Zawsze sprawdź, czy zachowano sens wypowiedzi oraz kto jest jej nadawcą.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Zadanie samodzielne</div>
-<p>Wybierz tekst o długości 150–250 słów. Zrób streszczenie w 3–4 zdaniach, następnie w jednym zdaniu. Porównaj wersje: które informacje zostały pominięte i czy główna myśl nadal jest czytelna? Nie dodawaj własnej oceny.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Test: wybierz właściwy rodzaj przekształcenia</div>
+<section id="luki">
+<div class="part-heading"><span class="part-num">3</span> Streszczenie z lukami</div>
+<p>Takie zadanie było na próbnym egzaminie w grudniu 2026 roku i dawało 2 punkty. Dostajesz gotowe streszczenie, w którym brakuje słów.</p>
 <ol>
-<li>Przytoczenie dokładnych słów autora — <strong>cytat</strong>.</li>
-<li>Zapisanie tej samej informacji własnymi słowami bez zmiany sensu — <strong>parafraza</strong>.</li>
-<li>Skrócenie dłuższego tekstu do najważniejszych informacji — <strong>streszczenie</strong>.</li>
-<li>Wyjaśnienie symbolicznego znaczenia elementu utworu na podstawie tekstu — <strong>interpretacja</strong>.</li>
+<li>Przeczytaj <strong>całe</strong> streszczenie z lukami.</li>
+<li>Znajdź w tekście miejsce, którego dotyczy luka.</li>
+<li>Wpisz słowo <strong>ogólne</strong>, a nie wyliczankę.</li>
+<li>Przeczytaj zdanie i sprawdź <strong>końcówkę</strong>.</li>
 </ol>
-<p><strong>Ćwiczenie:</strong> weź krótki akapit i wykonaj wszystkie cztery działania. Sprawdź, czy cytat jest dosłowny, parafraza nie zmienia informacji, streszczenie usuwa szczegóły, a interpretacja zawiera uzasadnienie.</p>
+<figure class="lk-fig" data-klocek="czyt-luki" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Uzupełnij streszczenie tekstu o kinie</figcaption></figure>
+<!-- OPIS: Streszczenie tekstu o kinie w stodole z czterema rozwijanymi listami. Przy każdej luce trzy propozycje: dobra, zbyt szczegółowa i niezgodna z tekstem, na przykład młodzi ludzie, Ola, Bartek i Zuza, robotnicy. Po sprawdzeniu przy każdej luce pojawia się wyjaśnienie wyboru i liczba dobrych odpowiedzi. Wniosek: poprawne słowo jest prawdziwe i jednocześnie wystarczająco ogólne. -->
+<div class="card card-warning">
+<span class="card-label">Prawda, ale nie do luki</span>
+<p>„Ola, Bartek i Zuza” to informacja zgodna z tekstem. Mimo to w streszczeniu lepiej napisać „młodzież”. Czytelnik streszczenia nie wie, kim jest Zuza.</p>
+</div>
 </section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Kontrola sensu po przekształceniu</div>
-<p>Porównaj oryginał i wersję po zmianie. Zadaj pytania: czy zmienił się nadawca? Czy zachowano warunek lub zastrzeżenie? Czy nie zniknęła przyczyna? Czy nie zamieniono możliwości w pewność? Czy zaimki nadal wskazują te same osoby? Ta kontrola jest szczególnie ważna przy skracaniu tekstów argumentacyjnych i przekształcaniu mowy zależnej.</p>
+<section id="slowa">
+<div class="part-heading"><span class="part-num">4</span> Słowa, których nie wolno zgubić</div>
+<p>Skracając, łatwo wyrzucić małe słowo i odwrócić sens.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tekst</th><th>Złe skrócenie</th><th>Dobre skrócenie</th></tr></thead>
+<tbody>
+<tr><td>Projekt <strong>może</strong> pomóc, <strong>jeśli</strong> znajdą się chętni.</td><td>Projekt pomoże.</td><td>Projekt może pomóc, jeśli będą chętni.</td></tr>
+<tr><td><strong>Nie sprawdzono</strong>, czy warsztaty działają.</td><td>Warsztaty nie działają.</td><td>Skuteczności warsztatów nie zbadano.</td></tr>
+<tr><td><strong>Zdaniem</strong> dyrektora budynek jest za mały.</td><td>Budynek jest za mały.</td><td>Dyrektor uważa budynek za zbyt mały.</td></tr>
+<tr><td><strong>Część</strong> uczniów była zadowolona.</td><td>Uczniowie byli zadowoleni.</td><td>Część uczniów była zadowolona.</td></tr>
+</tbody></table></div>
 </section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Metoda akapitów: co zachować, co usunąć?</div>
-<p>Dla każdego akapitu zapisz roboczo jedno zdanie odpowiadające na pytanie: „Co nowego wnosi ten fragment do całości?”. Następnie oznacz elementy:</p>
+<section id="sasiedzi">
+<div class="part-heading"><span class="part-num">5</span> Streszczenie i jego sąsiedzi</div>
+<p>Zdanie z tekstu: <em>„Mimo ulewy na boisko przyszli prawie wszyscy, a trener ze wzruszenia nie mógł mówić”.</em></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Forma</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>cytat</strong></td><td>„trener ze wzruszenia nie mógł mówić”</td></tr>
+<tr><td><strong>parafraza</strong></td><td>Chociaż mocno padało, zjawiła się niemal cała drużyna i trener był tak poruszony, że zabrakło mu słów.</td></tr>
+<tr><td><strong>streszczenie</strong></td><td>Drużyna przyszła mimo deszczu, co wzruszyło trenera.</td></tr>
+<tr><td><strong>interpretacja</strong></td><td>Ta scena pokazuje, że zawodnicy szanują trenera.</td></tr>
+</tbody></table></div>
+<p>Interpretacja nie należy do streszczenia, nawet jeśli jest trafna.</p>
+</section>
+<section id="lektura">
+<div class="part-heading"><span class="part-num">6</span> Streszczenie lektury</div>
+<p>Przy lekturze używaj <strong>czasu teraźniejszego</strong> i trzymaj się kolejności zdarzeń.</p>
+<div class="card card-basic">
+<span class="card-label">Wzór: „Balladyna” w trzech zdaniach</span>
+<p>Dwie córki ubogiej wdowy zbierają w lesie maliny, bo od wyniku zależy, która wyjdzie za bogatego Kirkora. Balladyna zabija siostrę, zostaje panią zamku i popełnia kolejne zbrodnie, żeby ukryć pierwszą i zdobyć władzę. Gdy zasiada na tronie i sama wydaje na siebie wyrok, ginie od pioruna.</p>
+</div>
+<p>Policz, czego tu <strong>nie ma</strong>: Goplany, Grabca, Pustelnika i cytatów. W dłuższym streszczeniu by się znaleźli. O tym, co wypada, decyduje <strong>limit długości</strong>.</p>
+</section>
+<section id="przeksztalcanie">
+<div class="part-heading"><span class="part-num">7</span> Przekształcanie</div>
+<p>Czasem zadanie każe zmienić formę bez zmiany sensu.</p>
 <ul>
-<li><strong>G</strong> — myśl główna lub informacja konieczna do zrozumienia całości;</li>
-<li><strong>U</strong> — uzasadnienie, przyczyna, skutek lub ważne zastrzeżenie;</li>
-<li><strong>P</strong> — przykład, ilustracja lub szczegół;</li>
-<li><strong>D</strong> — dygresja, powtórzenie lub ozdobnik, który można usunąć.</li>
+<li><strong>Dwa zdania w jedno:</strong> <em>Padało. Nie wyszliśmy.</em> → <em>Nie wyszliśmy, ponieważ padało.</em></li>
+<li><strong>Mowa niezależna w zależną:</strong> <em>Marta powiedziała: „Jutro przyjdę”.</em> → <em>Marta powiedziała, że przyjdzie następnego dnia.</em> (więcej w lekcji G17)</li>
+<li><strong>Styl potoczny w oficjalny:</strong> <em>Kibelek nie działa.</em> → <em>Toaleta jest nieczynna.</em></li>
+<li><strong>Strona czynna w bierną:</strong> <em>Uczniowie posadzili drzewo.</em> → <em>Drzewo zostało posadzone przez uczniów.</em></li>
 </ul>
-<p>Nie usuwaj automatycznie każdego przykładu. Jeśli bez niego nie wiadomo, na czym polega argument albo czego dotyczy wniosek, przykład może być istotny. Nie usuwaj też zastrzeżeń typu „jednak”, „nie wiadomo, czy”, „pod warunkiem że” — mogą zmieniać sens całego tekstu.</p>
+<p>Po każdej zmianie sprawdź trzy rzeczy: <strong>kto, kiedy, na pewno czy być może</strong>.</p>
 </section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Pełny tekst treningowy i streszczenie</div>
-<p><strong>Tekst źródłowy:</strong></p>
-<p class="mini-note">W bibliotece szkolnej rozpoczęto projekt „Książka w podróży”. Uczniowie mogą zostawić na specjalnej półce książkę, którą już przeczytali, i zabrać inny egzemplarz. Każdy tytuł otrzymuje kartę, na której czytelnik może napisać krótką rekomendację, ale nie ma obowiązku ujawniania swojego nazwiska. W pierwszych dwóch tygodniach wymieniono 38 książek. Opiekunka biblioteki zauważyła, że część uczniów rozmawia o polecanych tytułach, jednak nie przeprowadzono ankiety, która pokazałaby, czy projekt zachęcił do czytania osoby wcześniej rzadko odwiedzające bibliotekę. Po miesiącu organizatorzy zamierzają ocenić liczbę wymienionych książek i zebrać opinie uczestników.</p>
-<h3>Streszczenie modelowe</h3>
-<p>W bibliotece szkolnej uruchomiono wymianę przeczytanych książek, do których można dołączać anonimowe rekomendacje. W pierwszych dwóch tygodniach wymieniono 38 egzemplarzy i zaobserwowano rozmowy uczniów o tytułach, ale nie ustalono, czy projekt zachęcił do czytania nowych osób. Po miesiącu organizatorzy planują ocenić liczbę wymian i zebrać opinie uczestników.</p>
-<h3>Co zachowano?</h3>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">8</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Autor pięknie opisuje kino.</td><td class="col-ok" data-label="Poprawa">Tekst przedstawia historię kina.</td><td data-label="Dlaczego">Ocena nie należy do streszczenia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Ola, Bartek i Zuza wynosili grabie.</td><td class="col-ok" data-label="Poprawa">Młodzież uprzątnęła stodołę.</td><td data-label="Dlaczego">Uogólnij.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">I wtedy pani mówi: „Zróbmy zbiórkę!”.</td><td class="col-ok" data-label="Poprawa">Mieszkańcy zorganizowali zbiórkę.</td><td data-label="Dlaczego">Bez dialogów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">pominięta przyczyna</td><td class="col-ok" data-label="Poprawa">ponieważ zlikwidowano autobus</td><td data-label="Dlaczego">Bez „dlaczego” historia jest niezrozumiała.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">połowa streszczenia o początku</td><td class="col-ok" data-label="Poprawa">równe proporcje</td><td data-label="Dlaczego">Koniec bywa najważniejszy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">przepisane zdania z tekstu</td><td class="col-ok" data-label="Poprawa">własne słowa</td><td data-label="Dlaczego">Przepisywanie to nie skracanie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">nadziei (w luce: „mieli …”)</td><td class="col-ok" data-label="Poprawa">nadzieję</td><td data-label="Dlaczego">Sprawdź końcówkę.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Streszczenie to pierwszy i ostatni akapit.</p><p class="myth-ok"><span>Poprawnie</span>Ważne informacje bywają w środku.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Im więcej szczegółów, tym lepsze streszczenie.</p><p class="myth-ok"><span>Poprawnie</span>Odwrotnie. Szczegóły zabierają miejsce na sens.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Można dodać swoje zdanie na koniec.</p><p class="myth-ok"><span>Poprawnie</span>Nie. Opinia to już inna forma.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">9</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Streszczenie</span><ul><li><span>zostaje</span><ul><li><span>kto i co</span></li><li><span>dlaczego</span></li><li><span>z jakim skutkiem</span></li></ul></li><li><span>wypada</span><ul><li><span>opisy, przykłady</span></li><li><span>imiona, liczby</span></li><li><span>dialogi, cytaty</span></li></ul></li><li><span>ruchy</span><ul><li><span>wykreśl</span></li><li><span>uogólnij</span></li><li><span>połącz zdania</span></li></ul></li><li><span>pilnuj</span><ul><li><span>nie, jeśli, może, część</span></li><li><span>bez ocen</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">10</span> Zadania</div>
+<p><em>Tekst do zadań 1–3:</em> <strong>W bibliotece szkolnej ruszył projekt „Książka w podróży”. Na zielonej półce przy oknie można zostawić przeczytaną książkę i zabrać inną. Do każdej dołączona jest karteczka na krótką rekomendację. W ciągu dwóch tygodni wymieniono trzydzieści osiem tytułów, między innymi „Hobbita” i kilka kryminałów. Nie wiadomo jednak, czy dzięki temu zaczęli czytać ci, którzy wcześniej nie zaglądali do biblioteki.</strong></p>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–2)</span>
+<p>Wypisz trzy szczegóły, które pominiesz w streszczeniu.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Na przykład: zielona półka przy oknie, tytuł „Hobbit” i kryminały, karteczka na rekomendację (jeśli limit jest mały). <strong>2 pkt</strong> za trzy, <strong>1 pkt</strong> za dwa.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Streść tekst w dwóch zdaniach.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>W szkolnej bibliotece uczniowie mogą wymieniać się przeczytanymi książkami. Projekt cieszy się zainteresowaniem, ale nie wiadomo, czy przyciągnął nowych czytelników.
+<strong>1 pkt</strong> za zasadę projektu, <strong>1 pkt</strong> za wynik, <strong>1 pkt</strong> za zachowane zastrzeżenie. Dodana ocena odbiera 1 pkt.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2)</span>
+<p>Uzupełnij: „Uczniowie zostawiają na półce przeczytane książki i mogą je ……… innym. Nie zbadano, czy projekt zwiększył ……… osób, które rzadko odwiedzały bibliotekę”.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Na przykład: <strong>polecić</strong> (polecać) i <strong>zainteresowanie</strong> czytaniem lub <strong>aktywność</strong>. Słowo musi pasować do zdania. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–2)</span>
+<p>Uczeń streścił zdanie „Szkoła może kupić nowe komputery, jeśli dostanie dotację” słowami: „Szkoła kupi komputery z dotacji”. Co zmienił? Popraw.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Zgubił warunek i zamienił możliwość w pewność. Poprawnie: „Zakup komputerów zależy od otrzymania dotacji”. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Streść „Opowieść wigilijną” w trzech zdaniach.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Skąpy i samotny Ebenezer Scrooge gardzi świętami i ludźmi. W noc wigilijną duchy pokazują mu jego przeszłość, teraźniejszość i możliwą przyszłość, w której umiera przez nikogo nieopłakiwany. Wstrząśnięty Scrooge zmienia swoje życie i zaczyna pomagać innym.
+<strong>1 pkt</strong> za punkt wyjścia, <strong>1 pkt</strong> za wizyty duchów, <strong>1 pkt</strong> za przemianę, <strong>1 pkt</strong> za brak ocen i szczegółów.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">11</span> Poziom konkursowy</div>
+<details class="adv"><summary>Streszczenie sporu <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Gdy tekst przedstawia dwie strony, streszczenie musi oddać <strong>obie</strong> i nie może rozstrzygać. <em>„Zwolennicy ogródka podkreślają naukę odpowiedzialności, a krytycy kłopot z opieką w wakacje. Autor nie wskazuje rozwiązania dobrego dla każdej szkoły”.</em></p>
+<p><strong>Pułapka:</strong> poświęcenie całego miejsca stronie, z którą się zgadzasz.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Streść tę samą „Zemstę” dwa razy: w jednym zdaniu i w czterech. Wyjaśnij, co doszło w dłuższej wersji.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> <em>Jedno zdanie:</em> Spór dwóch sąsiadów kończy się zgodą dzięki małżeństwu ich młodych krewnych. <em>Cztery zdania:</em> Cześnik Raptusiewicz i Rejent Milczek mieszkają w jednym zamku i kłócą się o mur graniczny. Każdy próbuje wykorzystać plany małżeńskie, żeby dokuczyć drugiemu. Cześnik z zemsty doprowadza do ślubu swojej bratanicy Klary z synem Rejenta Wacławem, nie wiedząc, że młodzi się kochają. Małżeństwo prowadzi do pojednania. Doszły: imiona, przyczyna sporu i sposób, w jaki zemsta obróciła się w zgodę.</p>
+<p><strong>Punktacja:</strong> 1 pkt wersja krótka, 2 pkt długa, 1 pkt wyjaśnienie. <strong>Pułapka:</strong> dłuższa wersja z większą liczbą scen, ale bez przyczyn.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="To zdarzenie i jego przyczyna."><h5>1. Które zdanie powinno zostać w streszczeniu?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Wioska miała siedem domów z niebieskimi okiennicami.</button><button type="button" class="quiz-opt" data-a="2">„Och, jak tu pięknie!” – zawołała Hania.</button><button type="button" class="quiz-opt" data-a="0">Ponieważ zabrakło wody, wioskę przeniesiono nad rzekę.</button><button type="button" class="quiz-opt" data-a="3">Sołtys nosił słomkowy kapelusz.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jedno określenie obejmuje wszystko i nic nie dodaje."><h5>2. Najlepsze uogólnienie: „przynieśli koce, śpiwory i poduszki” to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">przynieśli koce i inne</button><button type="button" class="quiz-opt" data-a="0">przynieśli rzeczy do spania</button><button type="button" class="quiz-opt" data-a="3">przynieśli bagaż na wyprawę w góry</button><button type="button" class="quiz-opt" data-a="2">przynieśli trzy rzeczy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Brak wiedzy to nie to samo co brak działania."><h5>3. „Nie sprawdzono, czy lek działa”. Wierne skrócenie to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Lek działa słabo.</button><button type="button" class="quiz-opt" data-a="1">Lek nie działa.</button><button type="button" class="quiz-opt" data-a="0">Działania leku nie zbadano.</button><button type="button" class="quiz-opt" data-a="3">Lek sprawdzono.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Ocena nie pochodzi z tekstu."><h5>4. Czego nie wolno dodać do streszczenia?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">własnej oceny</button><button type="button" class="quiz-opt" data-a="2">skutku</button><button type="button" class="quiz-opt" data-a="1">przyczyny zdarzeń</button><button type="button" class="quiz-opt" data-a="3">imienia głównego bohatera</button></div></div><div class="quiz-q" data-ok="0" data-fb="Pasuje sens i końcówka."><h5>5. W luce „Mieszkańcy zebrali … na sprzęt” najlepiej pasuje</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">nagrodę z konkursu wędkarskiego</button><button type="button" class="quiz-opt" data-a="2">pan Roman</button><button type="button" class="quiz-opt" data-a="1">pieniędzmi</button><button type="button" class="quiz-opt" data-a="0">pieniądze</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>Streszczenie</dt><dd>krótkie przedstawienie najważniejszych treści tekstu własnymi słowami</dd></div><div class="def-item"><dt>Parafraza</dt><dd>wyrażenie tej samej treści innymi słowami</dd></div><div class="def-item"><dt>Uogólnienie</dt><dd>zastąpienie kilku szczegółów jednym określeniem</dd></div><div class="def-item"><dt>Szczegół</dt><dd>informacja, której usunięcie nie zmienia głównego sensu</dd></div><div class="def-item"><dt>Interpretacja</dt><dd>objaśnienie znaczenia, a nie samej treści</dd></div><div class="def-item"><dt>Zastrzeżenie</dt><dd>słowo lub zdanie ograniczające pewność albo zakres twierdzenia</dd></div><div class="def-item"><dt>Limit</dt><dd>największa dozwolona długość tekstu</dd></div><div class="def-item"><dt>Przekształcenie</dt><dd>zmiana formy wypowiedzi z zachowaniem sensu</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Dwa ruchy przy streszczaniu</span><span class="back">wykreśl, uogólnij</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co zostaje zawsze?</span><span class="back">kto, co, dlaczego, skutek</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Trzy imiona pobocznych osób</span><span class="back">jedno słowo ogólne</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Ocena w streszczeniu</span><span class="back">nie wolno</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Dialog w streszczeniu</span><span class="back">zamień na zdanie o tym, co postanowiono</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">„może”, „jeśli”, „część”</span><span class="back">muszą zostać</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Luka: dwa warunki</span><span class="back">sens i końcówka</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Streszczenie lektury: czas</span><span class="back">teraźniejszy</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Parafraza a streszczenie</span><span class="back">podobna długość; dużo krócej</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Interpretacja</span><span class="back">mówi, co to znaczy</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Streszczenie sporu</span><span class="back">obie strony, bez rozstrzygania</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">15</span> Mosty i ciekawostki</div>
+<p><strong>Informatyka:</strong> kompresja pliku też usuwa powtórzenia, żeby zmieścić więcej w mniejszym miejscu. <strong>Historia:</strong> notatka z lekcji to streszczenie: przyczyny, przebieg, skutki. <strong>Matematyka:</strong> „dane, szukane” to streszczenie zadania tekstowego.</p>
+<div class="card card-extra">
+<span class="card-label">Streszczenie, które przyniosło sławę</span>
+<p>Naukowcy zaczynają artykuł od abstraktu, czyli streszczenia na kilkanaście linijek. Większość czytelników na nim poprzestaje, więc nieraz pracuje się nad nim dłużej niż nad innymi częściami.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Tekst z okładki</span>
+<p>Opis z tyłu książki wygląda jak streszczenie, ale nim nie jest. Celowo urywa się w najciekawszym miejscu i chwali książkę, bo ma zachęcać.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Lapidarny, czyli kamienny</span>
+<p>Tak mówimy o tekście bardzo zwięzłym. Słowo pochodzi od łacińskiego <em>lapis</em>, kamień. Kto kuł litery w kamieniu, ten nie marnował słów.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
 <ul>
-<li>cel i mechanizm projektu;</li>
-<li>wynik liczbowy z określonym okresem;</li>
-<li>obserwację rozmów;</li>
-<li>ważne ograniczenie wiedzy;</li>
-<li>plan dalszej oceny.</li>
-</ul>
-<h3>Co pominięto?</h3>
-<p>Szczegół o braku obowiązku podawania nazwiska można pominąć w bardzo krótkim streszczeniu, jeśli nie jest ważny dla pytania. Jeśli polecenie dotyczy zasad anonimowości, trzeba go zachować. Zakres streszczenia zależy od celu i limitu.</p>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Trzy długości — zachowanie sensu pod limitem</div>
-<p><strong>Wersja 1 — dwa zdania:</strong> „W bibliotece szkolnej uruchomiono wymianę przeczytanych książek z możliwością dodawania rekomendacji. Po dwóch tygodniach wymieniono 38 egzemplarzy, lecz nie sprawdzono jeszcze, czy projekt zachęcił do czytania nowych osób; ocenę zaplanowano po miesiącu”.</p>
-<p><strong>Wersja 2 — jedno zdanie:</strong> „Szkolna wymiana książek przyniosła 38 wymian w dwa tygodnie, ale jej wpływ na zainteresowanie czytaniem nie został jeszcze zbadany”.</p>
-<p><strong>Wersja 3 — bardzo krótka notatka:</strong> „Wymiana książek działa; po dwóch tygodniach nie oceniono jeszcze jej wpływu na czytelnictwo”.</p>
-<p>Wersja trzecia jest użyteczna jako notatka robocza, ale pomija konkretną liczbę. Nie będzie najlepsza, jeśli polecenie wymaga podania wyniku liczbowego.</p>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Przekształcenia bez zmiany sensu</div>
-<h3>Mowa niezależna → zależna</h3>
-<p>Oryginał: Marta powiedziała: „Jutro przyniosę książkę tutaj”.</p>
-<p>Przekształcenie w relacji wypowiadanej później z innego miejsca: Marta powiedziała, że następnego dnia przyniesie książkę tam.</p>
-<p>Zmiana „jutro” na „następnego dnia” i „tutaj” na „tam” zależy od sytuacji, z której relacjonujemy wypowiedź. Nie zmieniaj ich mechanicznie, jeśli kontekst pozostaje ten sam.</p>
-<h3>Styl potoczny → oficjalny</h3>
-<p>Oryginał: „Nie da się znaleźć książek, bo oznaczenia są bez sensu”.</p>
-<p>Przekształcenie: „Czytelne oznaczenia działów mogłyby ułatwić samodzielne odnajdywanie książek w bibliotece”.</p>
-<p>To nie jest wyłącznie zamiana słów na bardziej formalne. Zmieniono również oskarżycielski ton na opis problemu i propozycję rozwiązania. W zadaniu wymagającym zachowania dokładnego sensu nie wolno jednak usuwać ważnej informacji o emocjach lub ocenie nadawcy.</p>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Ćwiczenia z kluczem</div>
-<h3>A. Co jest konieczne?</h3>
-<p>Z tekstu źródłowego z rozdziału 16 wybierz trzy informacje, które muszą znaleźć się w streszczeniu, jeśli pytanie brzmi: „Jakie są dotychczasowe wyniki projektu i czego jeszcze nie wiadomo?”.</p>
-<p><strong>Klucz:</strong> 38 wymienionych książek w pierwszych dwóch tygodniach; zaobserwowane rozmowy o tytułach można podać jako obserwację uzupełniającą; nie wiadomo, czy projekt zachęcił do czytania osoby rzadko odwiedzające bibliotekę. Sam plan oceny po miesiącu jest dodatkową informacją, jeśli odpowiedź ma objąć dalsze działania.</p>
-<h3>B. Wykryj zmianę sensu</h3>
-<p>Źródło: „Nie sprawdzono, czy warsztaty wpłynęły na wyniki”.</p>
-<ul>
-<li>Wersja 1: „Wpływ warsztatów na wyniki nie został sprawdzony”.</li>
-<li>Wersja 2: „Warsztaty nie wpłynęły na wyniki”.</li>
-</ul>
-<p><strong>Klucz:</strong> Wersja 1 zachowuje sens; wersja 2 zmienia brak wiedzy w twierdzenie o braku wpływu.</p>
-<h3>C. Zachowaj zastrzeżenie</h3>
-<p>Źródło: „Projekt może poprawić dostęp do książek, jeśli półka będzie regularnie uzupełniana”.</p>
-<p>Niepoprawne skrócenie: „Projekt poprawi dostęp do książek”. Zniknął warunek. Poprawnie: „Projekt może poprawić dostęp do książek pod warunkiem regularnego uzupełniania półki”.</p>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Kontrola po drugim cyklu</div>
-<ul>
-<li>[x] Dodano pełny tekst źródłowy i streszczenia o różnej długości.</li>
-<li>[x] Pokazano, że wybór informacji zależy od celu i limitu polecenia.</li>
-<li>[x] Dodano przekształcenia mowy zależnej i rejestru z kontrolą kontekstu.</li>
-<li>[x] Wyraźnie odróżniono brak danych od dowodu braku efektu.</li>
-<li>[ ] Pozostaje niezależna recenzja i porównanie z aktualnymi wymaganiami egzaminacyjnymi.</li>
+<li>Próbny egzamin ósmoklasisty z grudnia 2026, zadanie ze streszczeniem z lukami, omówiony w lekcji POL-E01.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025” (oke.krakow.pl, część dokumentu, 2026-12-22).</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>.</li>
+<li>Teksty o kinie i bibliotece napisane do lekcji. Fabuła lektur zgodna z lekcjami K06–K08. Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Streszczenie zachowuje najważniejsze informacje i relacje, nie zawiera komentarza ani szczegółów drugorzędnych; przekształcenie musi zachować sens.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0. Przeniesione: cytat, parafraza, streszczenie i interpretacja, zachowanie warunku i zastrzeżenia, tekst „Książka w podróży” (skrócony), brak danych a brak efektu, mowa zależna i zmiana stylu, streszczenie sporu. Dodane: streszczenie z lukami, wykreślanie, uogólnianie, streszczenie lektury, zadania z punktacją, test, fiszki, słownik.</li>
+<li>Nowe klocki <code>czyt-skrot</code> i <code>czyt-luki</code> (<code>pol_czytanie.js</code>).</li>
+<li>Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D10.streszczenie_i_przeksztalcanie_v3.0.md</code>.</li>
 </ul>
 </details>
 </details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D09.krotkie_formy_uzytkowe.html"><small>Poprzednia</small>Zaproszenie i ogłoszenie: 3 punkty z listy</a><a class="lk-nast" href="POL.04.D11.lektura_jako_dowod.html"><small>Następna</small>Lektura jako dowód: jedna scena, wiele tematów</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<footer class="footer"><p>Język polski · lekcja D10</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Czytanie ze zrozumieniem i streszczenie:
+   czyt-dowod — dotknij zdania, które jest dowodem; czyt-skrot — wykreśl szczegóły; czyt-luki — uzupełnij streszczenie. */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55';
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.style.cssText = c; if (x) e.textContent = x; return e; }
+  function guz(w, t, f) { w.textContent = ''; var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; w.appendChild(b); }
+  function zdania(w, A, f) {
+    var out = []; w.textContent = '';
+    A.forEach(function (ak) { var p = el('p', 'margin:0 0 10px;font-family:Georgia,serif;font-size:16.5px;line-height:1.7'); ak.forEach(function (z) { var s = el('span', 'cursor:pointer;border-radius:5px;padding:2px 1px', z), i = out.length; s.setAttribute('role', 'button'); s.tabIndex = 0; s.addEventListener('click', function () { f(i, s); }); s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(i, s); } }); p.appendChild(s); p.appendChild(document.createTextNode(' ')); out.push(s); }); w.appendChild(p); });
+    return out;
+  }
+  function stan(w, d, h) { w.style.cssText = RAMKA + ';border-left:4px solid ' + (d ? OK : ZL); w.innerHTML = '<b style="color:' + (d ? OK : ZL) + '"></b> '; w.firstChild.textContent = h[0]; w.appendChild(document.createTextNode(h[1])); }
+
+  var A = [
+    ['W naszych domach leżą przedmioty, których używamy raz w roku.', 'Wiertarka, namiot czy duży garnek przez większość czasu tylko zajmują miejsce.', 'Właśnie dlatego w kilku miastach powstały biblioteki rzeczy.', 'Zamiast książek stoją w nich narzędzia, sprzęt sportowy i naczynia na duże przyjęcia.', 'Zasada jest prosta: pożyczasz, używasz, oddajesz.'],
+    ['Pani Ewa, która prowadzi taką bibliotekę w Zielonej Dolinie, mówi, że zimą największym wzięciem cieszą się sanki, a latem namioty.', '„Bałam się, że wszystko wróci połamane, a ludzie dbają o wspólne rzeczy bardziej niż o własne” – przyznaje.', 'W ciągu roku na trzysta wypożyczonych przedmiotów zniszczono cztery.'],
+    ['Nie każdy jest jednak zachwycony.', 'Właściciel pobliskiego sklepu z narzędziami uważa, że pożyczanie odbiera mu klientów.', 'Pani Ewa odpowiada, że niektórzy po wypróbowaniu sprzętu kupują własny.', 'Nikt jeszcze nie policzył, kto ma rację.']];
+  var P = [
+    ['Które zdanie dowodzi, że pożyczone rzeczy rzadko się niszczą?', [7], 'Liczby są najmocniejszym dowodem: cztery z trzystu. Słowa pani Ewy to jej opinia.'],
+    ['Które zdanie pokazuje, że obawy pani Ewy się nie sprawdziły?', [6], 'W jednym zdaniu jest i obawa („bałam się”), i to, co stało się naprawdę.'],
+    ['Które zdanie wyjaśnia, po co powstały biblioteki rzeczy?', [0, 1], 'Przyczyna stoi przed słowami „właśnie dlatego”. Dobre są oba pierwsze zdania.'],
+    ['Które zdanie zapowiada, że teraz pojawi się inne stanowisko?', [8], 'Słowo „jednak” to znak zakrętu w tekście.'],
+    ['Które zdanie zawiera opinię osoby, która nie lubi tego pomysłu?', [9], 'Poznajesz po słowie „uważa”. To opinia właściciela sklepu, a nie autora tekstu.'],
+    ['Które zdanie dowodzi, że autor nie rozstrzyga sporu?', [11], 'Autor mówi wprost, że brakuje danych.']];
+  KLOCKI.def('czyt-dowod', {
+    opis: 'Tekst i pytania: dotknij zdania, które jest dowodem.', domyslne: {},
+    html: function (host) {
+      var i = 0, dob = 0, pierw = true, kon = false; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><p class="q" style="font-weight:700;margin:4px 0 8px"></p><div class="z" style="' + RAMKA + '"></div><div class="w" aria-live="polite" style="margin-top:10px"></div><div class="b" style="margin:10px 0"></div>';
+      function q(x) { return host.querySelector('.' + x); } var S;
+      function start() {
+        pierw = true; kon = false; q('n').textContent = 'Pytanie ' + (i + 1) + ' z ' + P.length + '. Dotknij zdania w tekście.'; q('q').textContent = P[i][0]; q('w').textContent = ''; q('w').style.cssText = 'margin-top:10px'; q('b').textContent = '';
+        S = zdania(q('z'), A, function (j, s) {
+          if (kon) return; var d = P[i][1].indexOf(j) >= 0;
+          if (!d) { pierw = false; s.style.background = '#fdecea'; s.style.color = '#17202b'; stan(q('w'), false, ['To nie jest dowód.', 'Zapytaj: czy to zdanie samo wystarczy, żeby odpowiedzieć? Szukaj dalej.']); return; }
+          kon = true; if (pierw) dob++; P[i][1].forEach(function (k) { S[k].style.background = '#dcf3e3'; S[k].style.color = '#17202b'; }); var os = i === P.length - 1; stan(q('w'), true, ['Tak.', P[i][2] + (os ? ' Za pierwszym razem: ' + dob + ' z ' + P.length + '.' : '')]);
+          guz(q('b'), os ? 'Jeszcze raz' : 'Następne pytanie', function () { if (os) { i = 0; dob = 0; } else i++; start(); });
+        });
+      }
+      start();
+    }
+  });
+
+  /* tekst do streszczenia; 1 = ważne, 0 = szczegół */
+  var B = [
+    ['Mieszkańcy Brzozówki od roku prowadzą kino w starej stodole.', 1, ''], ['Ma ona czerwone drzwi i skrzypiącą podłogę.', 0, 'opis wyglądu'],
+    ['Pomysł narodził się, gdy zlikwidowano wieczorny autobus i młodzież nie miała jak dojechać do miasta.', 1, 'to przyczyna'], ['Ola, Bartek i Zuza przez trzy soboty wynosili ze stodoły siano, deski i zardzewiałe grabie.', 0, 'imiona i lista przedmiotów'],
+    ['Pieniądze na sprzęt zebrano wśród mieszkańców.', 1, ''], ['Pan Roman wrzucił do puszki całą nagrodę z konkursu wędkarskiego.', 0, 'pojedynczy przykład'],
+    ['Seanse są bezpłatne, a o porządek i herbatę dbają sami widzowie.', 1, ''], ['Na pierwszym filmie zabrakło krzeseł i część osób siedziała na słomie.', 0, 'ciekawostka'],
+    ['Dziś do stodoły przychodzą także starsi ludzie, którzy wcześniej rzadko się spotykali.', 1, 'to skutek']];
+  KLOCKI.def('czyt-skrot', {
+    opis: 'Wykreślanie szczegółów z tekstu przed napisaniem streszczenia.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div style="font-weight:700;margin-bottom:8px">Dotknij zdań, które można pominąć w streszczeniu.</div><div class="z" style="' + RAMKA + '"></div><div class="b" style="margin:10px 0"></div><div class="w" aria-live="polite"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var u = {}, kon = false; q('w').textContent = ''; q('w').removeAttribute('style');
+        var S = zdania(q('z'), [B.map(function (x) { return x[0]; })], function (i, s) { if (kon) return; u[i] = !u[i]; s.style.textDecoration = u[i] ? 'line-through' : 'none'; s.style.opacity = u[i] ? '.6' : '1'; s.setAttribute('aria-pressed', !!u[i]); });
+        guz(q('b'), 'Sprawdź', function () {
+          kon = true; var zle = 0; S.forEach(function (s, i) { var d = !!u[i] === !B[i][1]; s.style.opacity = '1'; s.style.color = '#17202b'; s.style.background = B[i][1] ? '#dcf3e3' : '#e9edf1'; s.style.textDecoration = B[i][1] ? 'none' : 'line-through'; if (!d) { zle++; s.style.outline = '2px solid ' + ZL; } if (B[i][2]) { var m = el('small', 'color:#51606e;font-family:system-ui,sans-serif;display:inline-block;text-decoration:none', ' (' + B[i][2] + ')'); s.after(m); } });
+          stan(q('w'), !zle, [zle ? 'Pomyłki: ' + zle + ' (czerwona ramka).' : 'Wszystko dobrze.', 'Zielone zdania są potrzebne, przekreślone to szczegóły. Z zielonych powstaje streszczenie:']);
+          q('w').appendChild(el('p', 'margin:8px 0 0;font-family:Georgia,serif', 'Mieszkańcy Brzozówki urządzili w stodole kino, ponieważ młodzież straciła wieczorny dojazd do miasta. Sprzęt kupili ze zbiórki, a o bezpłatne seanse dbają widzowie. Kino stało się miejscem spotkań różnych pokoleń.'));
+          guz(q('b'), 'Jeszcze raz', start);
+        });
+      }
+      start();
+    }
+  });
+
+  var L = [
+    ['Kino w Brzozówce powstało, ponieważ młodzież nie miała ', [['dojazdu', 1, 'Słowo ogólne: obejmuje autobus i drogę do miasta.'], ['krzeseł', 0, 'To szczegół z pierwszego seansu, a nie przyczyna.'], ['pieniędzy', 0, 'Tekst nic o tym nie mówi.']], ' do miasta. '],
+    ['Stodołę uprzątnęli ', [['młodzi ludzie', 1, 'Jedno określenie zastępuje trzy imiona.'], ['Ola, Bartek i Zuza', 0, 'Prawda, ale zbyt szczegółowo jak na streszczenie.'], ['robotnicy', 0, 'Niezgodne z tekstem.']], '. '],
+    ['Sprzęt kupiono dzięki ', [['zbiórce', 1, 'Nazwa całego działania.'], ['panu Romanowi', 0, 'To tylko jeden z darczyńców.'], ['biletom', 0, 'Seanse są bezpłatne.']], ' wśród mieszkańców. '],
+    ['Dziś kino ', [['łączy', 1, 'Tak: spotykają się młodzi i starsi.'], ['dzieli', 0, 'Przeciwny sens.'], ['bawi', 0, 'Możliwe, ale tekst podkreśla spotkania pokoleń.']], ' mieszkańców w różnym wieku.']];
+  KLOCKI.def('czyt-luki', {
+    opis: 'Streszczenie z lukami: wybór słowa i wyjaśnienie.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = ''; var p = el('div', RAMKA + ';font-family:Georgia,serif;font-size:17px;line-height:2.4'), b = el('div', 'margin:10px 0'), w = el('div'); w.setAttribute('aria-live', 'polite'); [p, b, w].forEach(function (x) { host.appendChild(x); });
+      function start() {
+        p.textContent = ''; w.textContent = ''; w.removeAttribute('style');
+        var S = L.map(function (l, i) { p.appendChild(document.createTextNode(l[0])); var s = el('select', 'font:inherit;font-size:16px;line-height:1.4;padding:6px;border-radius:8px;border:1.5px solid var(--border,#9aa7b3);background:var(--surface,#fff);color:inherit;max-width:100%'); s.setAttribute('aria-label', 'Luka ' + (i + 1)); s.appendChild(new Option('wybierz', '')); l[1].map(function (o, j) { return [o, j]; }).sort(function (x, y) { return (x[1] * 2 + i) % 3 - (y[1] * 2 + i) % 3; }).forEach(function (o) { s.appendChild(new Option(o[0][0], o[1])); }); p.appendChild(s); p.appendChild(document.createTextNode(l[2])); return s; });
+        guz(b, 'Sprawdź', function () {
+          var ile = 0; w.style.cssText = RAMKA; w.textContent = '';
+          S.forEach(function (s, i) { var o = s.value === '' ? null : L[i][1][+s.value], d = o && o[1]; if (d) ile++; s.style.borderColor = d ? OK : ZL; var r = el('div', 'margin:4px 0'), n = el('b', 'color:' + (d ? OK : ZL), (i + 1) + '. ' + (o ? o[0] : 'brak') + ': '); r.appendChild(n); r.appendChild(document.createTextNode(o ? o[2] : 'wybierz słowo.')); w.appendChild(r); });
+          w.appendChild(el('b', '', 'Dobre luki: ' + ile + ' z 4.')); if (ile === 4) guz(b, 'Jeszcze raz', start);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

@@ -6,7 +6,7 @@ numer: 2
 wersja: 3.0
 poziom: E8 + rozszerzenie konkursowe
 status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: PL.D01
+wymaga: POL-D01
 ---
 
 # D02. Fakt, opinia, teza, argument, przykład i wniosek

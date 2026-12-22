@@ -1,228 +1,325 @@
 ---
-kod: PL.D10
-przedmiot: język polski
-blok: D
-numer: 10
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
+kod: POL-D10
+tytul: Streszczenie: co zostaje, a co wypada
+lead: Streszczać umie każdy, kto opowiadał film koledze w jednej minucie. Trzeba tylko wiedzieć, co wyrzucić, i nie dodać nic od siebie.
+plakietki: [[basic:E8]] [[understand:STRESZCZENIE]] [[exam:2 PUNKTY]]
+zakres: podstawa programowa: streszczenie, parafraza, przekształcanie tekstu, hierarchia informacji, spójność; streszczenie z lukami
+powiazania: czytanie (D01), odpowiedź z uzasadnieniem (D04), mowa zależna (G17), karty lektur (K00), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: temat i główna myśl tekstu (D01)
+opis: Informacje ważne i szczegóły, uogólnianie, streszczenie z lukami jak na egzaminie, streszczenie a parafraza, cytat i interpretacja, słowa, których nie wolno zgubić, ćwiczenia z wykreślaniem
+zrodla: Próbny egzamin z grudnia 2026 (E01), Informator CKE z języka polskiego od 2024/2025, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D10
 ---
 
-# D10. Streszczenie i przekształcanie tekstu
+::: minimum | Muszę umieć — 7 punktów
+1. Wykreślić z tekstu **szczegóły**: opisy, przykłady, liczby, imiona.
+2. Zostawić: **kto, co, dlaczego, z jakim skutkiem**.
+3. Zastąpić listę **jednym słowem ogólnym**: jabłka, gruszki, śliwki → owoce.
+4. Pisać **własnymi słowami**, bez cytatów i dialogów.
+5. Nie dodawać **ocen ani domysłów**.
+6. Nie zgubić słów *nie, jeśli, prawdopodobnie, jednak*.
+7. W lukach wpisywać słowo, które pasuje **sensem i końcówką**.
+:::
 
-## 1. Streszczenie
+## Pojęcia i oznaczenia {#pojecia}
 
-Streszczenie przedstawia najważniejsze treści krócej niż tekst źródłowy. Nie jest listą przypadkowych szczegółów ani własną oceną autora streszczenia.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **streszczenie** | krótko o najważniejszym | trzy zdania zamiast strony |
+| **parafraza** | to samo innymi słowami, podobna długość | |
+| **cytat** | dokładne słowa w cudzysłowie | |
+| **interpretacja** | wyjaśnienie sensu | „Latarnia symbolizuje spokój.” |
+| **uogólnienie** | jedno słowo zamiast wielu | piła, młotek → narzędzia |
+| **szczegół** | można go usunąć, a sens zostaje | kolor drzwi |
 
-Dobre streszczenie:
-- zachowuje główny temat i sens;
-- uwzględnia kluczowe informacje;
-- usuwa szczegóły drugorzędne i powtórzenia;
-- zachowuje logiczną kolejność;
-- nie dodaje faktów ani ocen spoza tekstu;
-- jest samodzielne i zrozumiałe;
-- odpowiada limitowi długości, jeśli został określony.
+## Przypomnienie {#przypomnienie}
 
-## 2. Metoda tworzenia streszczenia
+Znajdź słowo ogólne: a) skrzypce, flet, bęben, b) smutek, radość, strach.
 
-1. Przeczytaj cały tekst.
-2. W każdym akapicie zaznacz jedną najważniejszą myśl.
-3. Oddziel informacje główne od przykładów i dygresji.
-4. Ustal, jak akapity łączą się w całość.
-5. Zapisz najważniejsze treści własnymi słowami.
-6. Porównaj streszczenie z tekstem: sprawdź, czy niczego istotnego nie pominięto i niczego nie dopisano.
-7. Skróć powtórzenia i sprawdź spójność.
+::: odp | Sprawdź
+a) instrumenty, b) uczucia (emocje).
+:::
 
-## 3. Cytat, parafraza, streszczenie i interpretacja
+## 1 | Wykład — walizka na weekend {#wyklad}
 
-- **Cytat:** dokładne słowa źródła.
-- **Parafraza:** ten sam sens wyrażony własnymi słowami, zwykle z zachowaniem podobnego zakresu informacji.
-- **Streszczenie:** skrót najważniejszych treści.
-- **Interpretacja:** wyjaśnienie znaczenia, sensu lub funkcji na podstawie przesłanek.
+Jedziesz na dwa dni i masz małą walizkę. Szafa jest pełna, ale nie bierzesz wszystkiego. Pytasz przy każdej rzeczy: **czy bez niej dam sobie radę?** Kurtka zostaje w walizce, trzeci sweter wraca do szafy.
 
-Nie zapisuj parafrazy w cudzysłowie. Nie nazywaj streszczeniem tekstu, który dodaje własne wnioski i ocenę.
+Streszczenie pakujesz tak samo. Przy każdym zdaniu pytasz: **czy bez niego czytelnik zrozumie, co się stało i dlaczego?**
 
-## 4. Przekształcanie formy
+Zwykle do walizki wchodzą:
 
-Przekształcenie może polegać na zmianie osoby, czasu, rodzaju wypowiedzi, rejestru, formy gramatycznej lub sposobu przedstawienia informacji. Zmiana formy nie może niepostrzeżenie zmienić sensu.
+- **kto** i **co zrobił**,
+- **dlaczego** to zrobił,
+- **co z tego wynikło**.
 
-Przed przekształceniem ustal:
-- co musi pozostać niezmienione;
-- co polecenie każe zmienić;
-- czy trzeba zachować wszystkie informacje;
-- czy zmienia się nadawca, odbiorca lub sytuacja;
-- czy po zmianie trzeba poprawić zaimki, czasy i interpunkcję.
+W szafie zostają:
 
-## 5. Ćwiczenia
+- jak coś wyglądało,
+- przykłady i anegdoty,
+- imiona osób pobocznych i dokładne liczby,
+- słowa bohaterów.
 
-### Ćwiczenie 1 — streszczenie
+Potem zostaje druga sztuka: **złożyć** rzeczy ciaśniej. Zamiast „Ola, Bartek i Zuza wynosili siano, deski i grabie” napisz „młodzież uprzątnęła stodołę”. Trzy imiona zmieniły się w jedno słowo, a trzy przedmioty w jedną czynność.
 
-> Uczniowie przygotowali wystawę dawnych fotografii szkoły. Każde zdjęcie otrzymało datę i krótki opis. Podczas przerw uczniowie porównywali dawny wygląd budynku z obecnym. Organizatorzy planują kolejną wystawę, ale chcą wcześniej zebrać propozycje tematów.
+::: karta understand | W skrócie — dwa ruchy
+**Wykreśl**, co niepotrzebne. **Uogólnij**, co zostało.
+:::
 
-Streść tekst w jednym lub dwóch zdaniach.
+## 2 | Wykreśl szczegóły {#wykresl}
 
-### Ćwiczenie 2 — rozpoznaj błąd
+@klocek czyt-skrot {} | Co można wyrzucić z walizki?
+@opis Dziewięć zdań o kinie, które mieszkańcy Brzozówki urządzili w stodole. Dotknięcie zdania przekreśla je. Po sprawdzeniu zdania ważne są zielone, a szczegóły szare i przekreślone, z krótkim powodem w nawiasie: opis wyglądu, imiona, pojedynczy przykład, ciekawostka. Pomyłki mają czerwoną ramkę. Pod spodem jest gotowe streszczenie w trzech zdaniach. Wniosek: zostają zdarzenie, przyczyna, sposób działania i skutek.
 
-Uczeń streszcza tekst o wystawie tak: „Wystawa była ogromnym sukcesem i wszyscy uczniowie ją uwielbiali”. Wskaż, dlaczego to nie jest rzetelne streszczenie.
+Zauważ dwie rzeczy. Zdanie o autobusie wygląda na szczegół, a jest **przyczyną**, więc zostaje. Zdanie o panu Romanie wzrusza, ale streszczenie bez niego nic nie traci.
 
-### Ćwiczenie 3 — parafraza
+## 3 | Streszczenie z lukami {#luki}
 
-Przekształć zdanie „Organizatorzy planują kolejną wystawę, ale chcą wcześniej zebrać propozycje tematów” własnymi słowami, zachowując sens.
+Takie zadanie było na próbnym egzaminie w grudniu 2026 roku i dawało 2 punkty. Dostajesz gotowe streszczenie, w którym brakuje słów.
 
-### Ćwiczenie 4 — skracanie
+1. Przeczytaj **całe** streszczenie z lukami.
+2. Znajdź w tekście miejsce, którego dotyczy luka.
+3. Wpisz słowo **ogólne**, a nie wyliczankę.
+4. Przeczytaj zdanie i sprawdź **końcówkę**.
 
-Skróć podany akapit do jednego zdania, zachowując przyczynę i skutek. Nie usuwaj informacji, która wyjaśnia, dlaczego podjęto działanie.
+@klocek czyt-luki {} | Uzupełnij streszczenie tekstu o kinie
+@opis Streszczenie tekstu o kinie w stodole z czterema rozwijanymi listami. Przy każdej luce trzy propozycje: dobra, zbyt szczegółowa i niezgodna z tekstem, na przykład młodzi ludzie, Ola, Bartek i Zuza, robotnicy. Po sprawdzeniu przy każdej luce pojawia się wyjaśnienie wyboru i liczba dobrych odpowiedzi. Wniosek: poprawne słowo jest prawdziwe i jednocześnie wystarczająco ogólne.
 
-### Ćwiczenie 5 — poziom konkursowy
+::: karta warning | Prawda, ale nie do luki
+„Ola, Bartek i Zuza” to informacja zgodna z tekstem. Mimo to w streszczeniu lepiej napisać „młodzież”. Czytelnik streszczenia nie wie, kim jest Zuza.
+:::
 
-Streść tekst, w którym autor przedstawia dwa stanowiska i nie rozstrzyga sporu. Zadbaj, by streszczenie nie przypisało autorowi poparcia jednej strony, jeśli tekst tego nie wskazuje.
+## 4 | Słowa, których nie wolno zgubić {#slowa}
 
-## 6. Klucz i wskazówki
+Skracając, łatwo wyrzucić małe słowo i odwrócić sens.
 
-**Ćwiczenie 1 — przykład:** „Uczniowie przygotowali wystawę dawnych fotografii szkoły, opisując zdjęcia datami i krótkimi informacjami. Po jej obejrzeniu organizatorzy planują kolejną edycję, której temat chcą ustalić na podstawie propozycji uczniów”.
+| Tekst | Złe skrócenie | Dobre skrócenie |
+|---|---|---|
+| Projekt **może** pomóc, **jeśli** znajdą się chętni. | Projekt pomoże. | Projekt może pomóc, jeśli będą chętni. |
+| **Nie sprawdzono**, czy warsztaty działają. | Warsztaty nie działają. | Skuteczności warsztatów nie zbadano. |
+| **Zdaniem** dyrektora budynek jest za mały. | Budynek jest za mały. | Dyrektor uważa budynek za zbyt mały. |
+| **Część** uczniów była zadowolona. | Uczniowie byli zadowoleni. | Część uczniów była zadowolona. |
 
-Ćwiczenie 2: tekst źródłowy nie podaje oceny sukcesu ani opinii wszystkich uczniów; uczeń dopisał ocenę i nieuzasadnione uogólnienie.
+## 5 | Streszczenie i jego sąsiedzi {#sasiedzi}
 
-Ćwiczenie 3: „Przed przygotowaniem następnej wystawy organizatorzy zamierzają poznać pomysły na jej temat”.
+Zdanie z tekstu: *„Mimo ulewy na boisko przyszli prawie wszyscy, a trener ze wzruszenia nie mógł mówić”.*
 
-W pozostałych ćwiczeniach oceniaj zachowanie sensu, kompletność informacji kluczowych i brak dopowiedzeń.
-
-## 7. Lista kontrolna
-
-- [ ] Ująłem główną myśl.
-- [ ] Zachowałem najważniejsze informacje.
-- [ ] Usunąłem szczegóły drugorzędne.
-- [ ] Nie dodałem oceny ani informacji spoza tekstu.
-- [ ] Zachowałem relacje przyczyny, skutku i przeciwstawienia.
-- [ ] Zmieniłem formę zgodnie z poleceniem.
-- [ ] Sprawdziłem spójność i limit długości.
-
-## 8. Samoocena
-
-Czy potrafię skrócić tekst bez zniekształcenia sensu? Czy odróżniam parafrazę od streszczenia i interpretacji? Czy po zmianie formy zachowuję informacje, które polecenie każe zachować?
-
-## 9. Jak zachować relacje logiczne przy skracaniu?
-
-Podczas skracania łatwo usunąć słowo, które zmienia sens. „Wprowadzono zmianę, ponieważ wyniki były słabe” nie znaczy tego samego co „Wprowadzono zmianę, chociaż wyniki były słabe”. Zwracaj uwagę na przyczynę, skutek, przeciwstawienie, warunek i zastrzeżenie.
-
-## 10. Ćwiczenie: streszczenie bez nadinterpretacji
-
-Tekst: „W dwóch klasach przeprowadzono warsztaty o planowaniu nauki. Po spotkaniach część uczniów zadeklarowała, że korzysta z kalendarza. Nie sprawdzono jednak, czy poprawiły się ich wyniki”.
-
-**Dobre streszczenie:** „W dwóch klasach odbyły się warsztaty o planowaniu nauki, po których część uczniów zadeklarowała korzystanie z kalendarza. Nie zbadano, czy warsztaty wpłynęły na wyniki uczniów”.
-
-**Błędne streszczenie:** „Warsztaty poprawiły wyniki uczniów, którzy zaczęli lepiej się uczyć”. Taka informacja nie występuje w źródle.
-
-## 11. Przekształcanie wypowiedzi
-
-Przy zmianie osoby lub czasu sprawdź, czy zmieniają się zaimki, formy czasowników i określenia czasu. Przy przejściu z mowy niezależnej do zależnej mogą zmienić się zaimki i określenia miejsca lub czasu, a także interpunkcja. Zawsze sprawdź, czy zachowano sens wypowiedzi oraz kto jest jej nadawcą.
-
-## 12. Zadanie samodzielne
-
-Wybierz tekst o długości 150–250 słów. Zrób streszczenie w 3–4 zdaniach, następnie w jednym zdaniu. Porównaj wersje: które informacje zostały pominięte i czy główna myśl nadal jest czytelna? Nie dodawaj własnej oceny.
-
-## 13. Test: wybierz właściwy rodzaj przekształcenia
-
-1. Przytoczenie dokładnych słów autora — **cytat**.
-2. Zapisanie tej samej informacji własnymi słowami bez zmiany sensu — **parafraza**.
-3. Skrócenie dłuższego tekstu do najważniejszych informacji — **streszczenie**.
-4. Wyjaśnienie symbolicznego znaczenia elementu utworu na podstawie tekstu — **interpretacja**.
-
-**Ćwiczenie:** weź krótki akapit i wykonaj wszystkie cztery działania. Sprawdź, czy cytat jest dosłowny, parafraza nie zmienia informacji, streszczenie usuwa szczegóły, a interpretacja zawiera uzasadnienie.
-
-## 14. Kontrola sensu po przekształceniu
-
-Porównaj oryginał i wersję po zmianie. Zadaj pytania: czy zmienił się nadawca? Czy zachowano warunek lub zastrzeżenie? Czy nie zniknęła przyczyna? Czy nie zamieniono możliwości w pewność? Czy zaimki nadal wskazują te same osoby? Ta kontrola jest szczególnie ważna przy skracaniu tekstów argumentacyjnych i przekształcaniu mowy zależnej.
-
-
-
-## 15. Metoda akapitów: co zachować, co usunąć?
-
-Dla każdego akapitu zapisz roboczo jedno zdanie odpowiadające na pytanie: „Co nowego wnosi ten fragment do całości?”. Następnie oznacz elementy:
-- **G** — myśl główna lub informacja konieczna do zrozumienia całości;
-- **U** — uzasadnienie, przyczyna, skutek lub ważne zastrzeżenie;
-- **P** — przykład, ilustracja lub szczegół;
-- **D** — dygresja, powtórzenie lub ozdobnik, który można usunąć.
-
-Nie usuwaj automatycznie każdego przykładu. Jeśli bez niego nie wiadomo, na czym polega argument albo czego dotyczy wniosek, przykład może być istotny. Nie usuwaj też zastrzeżeń typu „jednak”, „nie wiadomo, czy”, „pod warunkiem że” — mogą zmieniać sens całego tekstu.
-
-## 16. Pełny tekst treningowy i streszczenie
-
-**Tekst źródłowy:**
-
-> W bibliotece szkolnej rozpoczęto projekt „Książka w podróży”. Uczniowie mogą zostawić na specjalnej półce książkę, którą już przeczytali, i zabrać inny egzemplarz. Każdy tytuł otrzymuje kartę, na której czytelnik może napisać krótką rekomendację, ale nie ma obowiązku ujawniania swojego nazwiska. W pierwszych dwóch tygodniach wymieniono 38 książek. Opiekunka biblioteki zauważyła, że część uczniów rozmawia o polecanych tytułach, jednak nie przeprowadzono ankiety, która pokazałaby, czy projekt zachęcił do czytania osoby wcześniej rzadko odwiedzające bibliotekę. Po miesiącu organizatorzy zamierzają ocenić liczbę wymienionych książek i zebrać opinie uczestników.
-
-### Streszczenie modelowe
-
-W bibliotece szkolnej uruchomiono wymianę przeczytanych książek, do których można dołączać anonimowe rekomendacje. W pierwszych dwóch tygodniach wymieniono 38 egzemplarzy i zaobserwowano rozmowy uczniów o tytułach, ale nie ustalono, czy projekt zachęcił do czytania nowych osób. Po miesiącu organizatorzy planują ocenić liczbę wymian i zebrać opinie uczestników.
-
-### Co zachowano?
-- cel i mechanizm projektu;
-- wynik liczbowy z określonym okresem;
-- obserwację rozmów;
-- ważne ograniczenie wiedzy;
-- plan dalszej oceny.
-
-### Co pominięto?
-Szczegół o braku obowiązku podawania nazwiska można pominąć w bardzo krótkim streszczeniu, jeśli nie jest ważny dla pytania. Jeśli polecenie dotyczy zasad anonimowości, trzeba go zachować. Zakres streszczenia zależy od celu i limitu.
-
-## 17. Trzy długości — zachowanie sensu pod limitem
-
-**Wersja 1 — dwa zdania:** „W bibliotece szkolnej uruchomiono wymianę przeczytanych książek z możliwością dodawania rekomendacji. Po dwóch tygodniach wymieniono 38 egzemplarzy, lecz nie sprawdzono jeszcze, czy projekt zachęcił do czytania nowych osób; ocenę zaplanowano po miesiącu”.
-
-**Wersja 2 — jedno zdanie:** „Szkolna wymiana książek przyniosła 38 wymian w dwa tygodnie, ale jej wpływ na zainteresowanie czytaniem nie został jeszcze zbadany”.
-
-**Wersja 3 — bardzo krótka notatka:** „Wymiana książek działa; po dwóch tygodniach nie oceniono jeszcze jej wpływu na czytelnictwo”.
-
-Wersja trzecia jest użyteczna jako notatka robocza, ale pomija konkretną liczbę. Nie będzie najlepsza, jeśli polecenie wymaga podania wyniku liczbowego.
-
-## 18. Przekształcenia bez zmiany sensu
-
-### Mowa niezależna → zależna
-Oryginał: Marta powiedziała: „Jutro przyniosę książkę tutaj”.
-
-Przekształcenie w relacji wypowiadanej później z innego miejsca: Marta powiedziała, że następnego dnia przyniesie książkę tam.
-
-Zmiana „jutro” na „następnego dnia” i „tutaj” na „tam” zależy od sytuacji, z której relacjonujemy wypowiedź. Nie zmieniaj ich mechanicznie, jeśli kontekst pozostaje ten sam.
-
-### Styl potoczny → oficjalny
-Oryginał: „Nie da się znaleźć książek, bo oznaczenia są bez sensu”.
-
-Przekształcenie: „Czytelne oznaczenia działów mogłyby ułatwić samodzielne odnajdywanie książek w bibliotece”.
-
-To nie jest wyłącznie zamiana słów na bardziej formalne. Zmieniono również oskarżycielski ton na opis problemu i propozycję rozwiązania. W zadaniu wymagającym zachowania dokładnego sensu nie wolno jednak usuwać ważnej informacji o emocjach lub ocenie nadawcy.
-
-## 19. Ćwiczenia z kluczem
-
-### A. Co jest konieczne?
-Z tekstu źródłowego z rozdziału 16 wybierz trzy informacje, które muszą znaleźć się w streszczeniu, jeśli pytanie brzmi: „Jakie są dotychczasowe wyniki projektu i czego jeszcze nie wiadomo?”.
-
-**Klucz:** 38 wymienionych książek w pierwszych dwóch tygodniach; zaobserwowane rozmowy o tytułach można podać jako obserwację uzupełniającą; nie wiadomo, czy projekt zachęcił do czytania osoby rzadko odwiedzające bibliotekę. Sam plan oceny po miesiącu jest dodatkową informacją, jeśli odpowiedź ma objąć dalsze działania.
-
-### B. Wykryj zmianę sensu
-Źródło: „Nie sprawdzono, czy warsztaty wpłynęły na wyniki”.
-- Wersja 1: „Wpływ warsztatów na wyniki nie został sprawdzony”.
-- Wersja 2: „Warsztaty nie wpłynęły na wyniki”.
-
-**Klucz:** Wersja 1 zachowuje sens; wersja 2 zmienia brak wiedzy w twierdzenie o braku wpływu.
-
-### C. Zachowaj zastrzeżenie
-Źródło: „Projekt może poprawić dostęp do książek, jeśli półka będzie regularnie uzupełniana”.
-
-Niepoprawne skrócenie: „Projekt poprawi dostęp do książek”. Zniknął warunek. Poprawnie: „Projekt może poprawić dostęp do książek pod warunkiem regularnego uzupełniania półki”.
-
-## 20. Kontrola po drugim cyklu
-
-- [x] Dodano pełny tekst źródłowy i streszczenia o różnej długości.
-- [x] Pokazano, że wybór informacji zależy od celu i limitu polecenia.
-- [x] Dodano przekształcenia mowy zależnej i rejestru z kontrolą kontekstu.
-- [x] Wyraźnie odróżniono brak danych od dowodu braku efektu.
-- [ ] Pozostaje niezależna recenzja i porównanie z aktualnymi wymaganiami egzaminacyjnymi.
-
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
-
-**Doprecyzowanie kontrolne:** Streszczenie zachowuje najważniejsze informacje i relacje, nie zawiera komentarza ani szczegółów drugorzędnych; przekształcenie musi zachować sens.
-
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+| Forma | Przykład |
+|---|---|
+| **cytat** | „trener ze wzruszenia nie mógł mówić” |
+| **parafraza** | Chociaż mocno padało, zjawiła się niemal cała drużyna i trener był tak poruszony, że zabrakło mu słów. |
+| **streszczenie** | Drużyna przyszła mimo deszczu, co wzruszyło trenera. |
+| **interpretacja** | Ta scena pokazuje, że zawodnicy szanują trenera. |
+
+Interpretacja nie należy do streszczenia, nawet jeśli jest trafna.
+
+## 6 | Streszczenie lektury {#lektura}
+
+Przy lekturze używaj **czasu teraźniejszego** i trzymaj się kolejności zdarzeń.
+
+::: karta basic | Wzór: „Balladyna” w trzech zdaniach
+Dwie córki ubogiej wdowy zbierają w lesie maliny, bo od wyniku zależy, która wyjdzie za bogatego Kirkora. Balladyna zabija siostrę, zostaje panią zamku i popełnia kolejne zbrodnie, żeby ukryć pierwszą i zdobyć władzę. Gdy zasiada na tronie i sama wydaje na siebie wyrok, ginie od pioruna.
+:::
+
+Policz, czego tu **nie ma**: Goplany, Grabca, Pustelnika i cytatów. W dłuższym streszczeniu by się znaleźli. O tym, co wypada, decyduje **limit długości**.
+
+## 7 | Przekształcanie {#przeksztalcanie}
+
+Czasem zadanie każe zmienić formę bez zmiany sensu.
+
+- **Dwa zdania w jedno:** *Padało. Nie wyszliśmy.* → *Nie wyszliśmy, ponieważ padało.*
+- **Mowa niezależna w zależną:** *Marta powiedziała: „Jutro przyjdę”.* → *Marta powiedziała, że przyjdzie następnego dnia.* (więcej w lekcji G17)
+- **Styl potoczny w oficjalny:** *Kibelek nie działa.* → *Toaleta jest nieczynna.*
+- **Strona czynna w bierną:** *Uczniowie posadzili drzewo.* → *Drzewo zostało posadzone przez uczniów.*
+
+Po każdej zmianie sprawdź trzy rzeczy: **kto, kiedy, na pewno czy być może**.
+
+## 8 | Klinika błędów {#klinika}
+
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| Autor pięknie opisuje kino. | Tekst przedstawia historię kina. | Ocena nie należy do streszczenia. |
+| Ola, Bartek i Zuza wynosili grabie. | Młodzież uprzątnęła stodołę. | Uogólnij. |
+| I wtedy pani mówi: „Zróbmy zbiórkę!”. | Mieszkańcy zorganizowali zbiórkę. | Bez dialogów. |
+| pominięta przyczyna | ponieważ zlikwidowano autobus | Bez „dlaczego” historia jest niezrozumiała. |
+| połowa streszczenia o początku | równe proporcje | Koniec bywa najważniejszy. |
+| przepisane zdania z tekstu | własne słowa | Przepisywanie to nie skracanie. |
+| nadziei (w luce: „mieli …”) | nadzieję | Sprawdź końcówkę. |
+:::
+
+::: mity
+Streszczenie to pierwszy i ostatni akapit. || Ważne informacje bywają w środku.
+Im więcej szczegółów, tym lepsze streszczenie. || Odwrotnie. Szczegóły zabierają miejsce na sens.
+Można dodać swoje zdanie na koniec. || Nie. Opinia to już inna forma.
+:::
+
+## 9 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Streszczenie
+  - zostaje
+    - kto i co
+    - dlaczego
+    - z jakim skutkiem
+  - wypada
+    - opisy, przykłady
+    - imiona, liczby
+    - dialogi, cytaty
+  - ruchy
+    - wykreśl
+    - uogólnij
+    - połącz zdania
+  - pilnuj
+    - nie, jeśli, może, część
+    - bez ocen
+:::
+
+## 10 | Zadania {#zadania}
+
+*Tekst do zadań 1–3:* **W bibliotece szkolnej ruszył projekt „Książka w podróży”. Na zielonej półce przy oknie można zostawić przeczytaną książkę i zabrać inną. Do każdej dołączona jest karteczka na krótką rekomendację. W ciągu dwóch tygodni wymieniono trzydzieści osiem tytułów, między innymi „Hobbita” i kilka kryminałów. Nie wiadomo jednak, czy dzięki temu zaczęli czytać ci, którzy wcześniej nie zaglądali do biblioteki.**
+
+::: karta exam | Zadanie 1 (0–2)
+Wypisz trzy szczegóły, które pominiesz w streszczeniu.
+:::
+::: odp | Rozwiązanie
+Na przykład: zielona półka przy oknie, tytuł „Hobbit” i kryminały, karteczka na rekomendację (jeśli limit jest mały). **2 pkt** za trzy, **1 pkt** za dwa.
+:::
+
+::: karta exam | Zadanie 2 (0–3)
+Streść tekst w dwóch zdaniach.
+:::
+::: odp | Przykładowe rozwiązanie
+W szkolnej bibliotece uczniowie mogą wymieniać się przeczytanymi książkami. Projekt cieszy się zainteresowaniem, ale nie wiadomo, czy przyciągnął nowych czytelników.
+**1 pkt** za zasadę projektu, **1 pkt** za wynik, **1 pkt** za zachowane zastrzeżenie. Dodana ocena odbiera 1 pkt.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Uzupełnij: „Uczniowie zostawiają na półce przeczytane książki i mogą je ……… innym. Nie zbadano, czy projekt zwiększył ……… osób, które rzadko odwiedzały bibliotekę”.
+:::
+::: odp | Rozwiązanie
+Na przykład: **polecić** (polecać) i **zainteresowanie** czytaniem lub **aktywność**. Słowo musi pasować do zdania. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 4 (0–2)
+Uczeń streścił zdanie „Szkoła może kupić nowe komputery, jeśli dostanie dotację” słowami: „Szkoła kupi komputery z dotacji”. Co zmienił? Popraw.
+:::
+::: odp | Rozwiązanie
+Zgubił warunek i zamienił możliwość w pewność. Poprawnie: „Zakup komputerów zależy od otrzymania dotacji”. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 5 (0–4)
+Streść „Opowieść wigilijną” w trzech zdaniach.
+:::
+::: odp | Przykładowe rozwiązanie
+Skąpy i samotny Ebenezer Scrooge gardzi świętami i ludźmi. W noc wigilijną duchy pokazują mu jego przeszłość, teraźniejszość i możliwą przyszłość, w której umiera przez nikogo nieopłakiwany. Wstrząśnięty Scrooge zmienia swoje życie i zaczyna pomagać innym.
+**1 pkt** za punkt wyjścia, **1 pkt** za wizyty duchów, **1 pkt** za przemianę, **1 pkt** za brak ocen i szczegółów.
+:::
+
+## 11 | Poziom konkursowy {#konkurs}
+
+::: adv | Streszczenie sporu | konkurs
+Gdy tekst przedstawia dwie strony, streszczenie musi oddać **obie** i nie może rozstrzygać. *„Zwolennicy ogródka podkreślają naukę odpowiedzialności, a krytycy kłopot z opieką w wakacje. Autor nie wskazuje rozwiązania dobrego dla każdej szkoły”.*
+
+**Pułapka:** poświęcenie całego miejsca stronie, z którą się zgadzasz.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Streść tę samą „Zemstę” dwa razy: w jednym zdaniu i w czterech. Wyjaśnij, co doszło w dłuższej wersji.
+
+**Przykładowe rozwiązanie.** *Jedno zdanie:* Spór dwóch sąsiadów kończy się zgodą dzięki małżeństwu ich młodych krewnych. *Cztery zdania:* Cześnik Raptusiewicz i Rejent Milczek mieszkają w jednym zamku i kłócą się o mur graniczny. Każdy próbuje wykorzystać plany małżeńskie, żeby dokuczyć drugiemu. Cześnik z zemsty doprowadza do ślubu swojej bratanicy Klary z synem Rejenta Wacławem, nie wiedząc, że młodzi się kochają. Małżeństwo prowadzi do pojednania. Doszły: imiona, przyczyna sporu i sposób, w jaki zemsta obróciła się w zgodę.
+
+**Punktacja:** 1 pkt wersja krótka, 2 pkt długa, 1 pkt wyjaśnienie. **Pułapka:** dłuższa wersja z większą liczbą scen, ale bez przyczyn.
+:::
+
+## 12 | Test {#test}
+
+::: test
+? Które zdanie powinno zostać w streszczeniu?
++ Ponieważ zabrakło wody, wioskę przeniesiono nad rzekę.
+- Wioska miała siedem domów z niebieskimi okiennicami.
+- „Och, jak tu pięknie!” – zawołała Hania.
+- Sołtys nosił słomkowy kapelusz.
+! To zdarzenie i jego przyczyna.
+? Najlepsze uogólnienie: „przynieśli koce, śpiwory i poduszki” to
++ przynieśli rzeczy do spania
+- przynieśli koce i inne
+- przynieśli trzy rzeczy
+- przynieśli bagaż na wyprawę w góry
+! Jedno określenie obejmuje wszystko i nic nie dodaje.
+? „Nie sprawdzono, czy lek działa”. Wierne skrócenie to
++ Działania leku nie zbadano.
+- Lek nie działa.
+- Lek działa słabo.
+- Lek sprawdzono.
+! Brak wiedzy to nie to samo co brak działania.
+? Czego nie wolno dodać do streszczenia?
++ własnej oceny
+- przyczyny zdarzeń
+- skutku
+- imienia głównego bohatera
+! Ocena nie pochodzi z tekstu.
+? W luce „Mieszkańcy zebrali … na sprzęt” najlepiej pasuje
++ pieniądze
+- pieniędzmi
+- pan Roman
+- nagrodę z konkursu wędkarskiego
+! Pasuje sens i końcówka.
+:::
+
+## 13 | Słownik {#slownik}
+
+::: slownik
+Streszczenie :: krótkie przedstawienie najważniejszych treści tekstu własnymi słowami
+Parafraza :: wyrażenie tej samej treści innymi słowami
+Uogólnienie :: zastąpienie kilku szczegółów jednym określeniem
+Szczegół :: informacja, której usunięcie nie zmienia głównego sensu
+Interpretacja :: objaśnienie znaczenia, a nie samej treści
+Zastrzeżenie :: słowo lub zdanie ograniczające pewność albo zakres twierdzenia
+Limit :: największa dozwolona długość tekstu
+Przekształcenie :: zmiana formy wypowiedzi z zachowaniem sensu
+:::
+
+## 14 | Fiszki {#fiszki}
+
+::: fiszki
+Dwa ruchy przy streszczaniu | wykreśl, uogólnij | basic:podstawa
+Co zostaje zawsze? | kto, co, dlaczego, skutek | basic:podstawa
+Trzy imiona pobocznych osób | jedno słowo ogólne | exam:egzamin
+Ocena w streszczeniu | nie wolno | exam:pułapka
+Dialog w streszczeniu | zamień na zdanie o tym, co postanowiono | exam:pułapka
+„może”, „jeśli”, „część” | muszą zostać | exam:pułapka
+Luka: dwa warunki | sens i końcówka | exam:egzamin
+Streszczenie lektury: czas | teraźniejszy | basic:podstawa
+Parafraza a streszczenie | podobna długość; dużo krócej | understand:rozumienie
+Interpretacja | mówi, co to znaczy | understand:rozumienie
+Streszczenie sporu | obie strony, bez rozstrzygania | extra:konkurs
+:::
+
+## 15 | Mosty i ciekawostki {#ciekawostki}
+
+**Informatyka:** kompresja pliku też usuwa powtórzenia, żeby zmieścić więcej w mniejszym miejscu. **Historia:** notatka z lekcji to streszczenie: przyczyny, przebieg, skutki. **Matematyka:** „dane, szukane” to streszczenie zadania tekstowego.
+
+::: karta extra | Streszczenie, które przyniosło sławę
+Naukowcy zaczynają artykuł od abstraktu, czyli streszczenia na kilkanaście linijek. Większość czytelników na nim poprzestaje, więc nieraz pracuje się nad nim dłużej niż nad innymi częściami.
+:::
+
+::: karta extra | Tekst z okładki
+Opis z tyłu książki wygląda jak streszczenie, ale nim nie jest. Celowo urywa się w najciekawszym miejscu i chwali książkę, bo ma zachęcać.
+:::
+
+::: karta extra | Lapidarny, czyli kamienny
+Tak mówimy o tekście bardzo zwięzłym. Słowo pochodzi od łacińskiego *lapis*, kamień. Kto kuł litery w kamieniu, ten nie marnował słów.
+:::
+
+## 16 | Źródła {#zrodla}
+
+- Próbny egzamin ósmoklasisty z grudnia 2026, zadanie ze streszczeniem z lukami, omówiony w lekcji POL-E01.
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025” (oke.krakow.pl, część dokumentu, 2026-12-22).
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`.
+- Teksty o kinie i bibliotece napisane do lekcji. Fabuła lektur zgodna z lekcjami K06–K08. Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0. Przeniesione: cytat, parafraza, streszczenie i interpretacja, zachowanie warunku i zastrzeżenia, tekst „Książka w podróży” (skrócony), brak danych a brak efektu, mowa zależna i zmiana stylu, streszczenie sporu. Dodane: streszczenie z lukami, wykreślanie, uogólnianie, streszczenie lektury, zadania z punktacją, test, fiszki, słownik.
+- Nowe klocki `czyt-skrot` i `czyt-luki` (`pol_czytanie.js`).
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D10.streszczenie_i_przeksztalcanie_v3.0.md`.

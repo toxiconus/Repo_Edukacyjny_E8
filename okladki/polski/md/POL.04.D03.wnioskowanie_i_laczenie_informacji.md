@@ -6,7 +6,7 @@ numer: 3
 wersja: 3.0
 poziom: E8 + rozszerzenie konkursowe
 status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: PL.D01, PL.D02
+wymaga: POL-D01, PL.D02
 ---
 
 # D03. Wnioskowanie i łączenie informacji

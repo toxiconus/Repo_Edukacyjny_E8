@@ -8,7 +8,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`INDEKS.html` 54 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 115 KB
-- ⚠`index.html` 234 KB
+- ⚠`index.html` 233 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
 ## angielski  (11 pl., 2.3 MB)
@@ -211,7 +211,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che  (1 pl., 1 KB)
 - `README.md` 1 KB
 
-## chemia/che-modular  (17 pl., 222 KB)
+## chemia/che-modular  (17 pl., 223 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
 - ⚠`PROGRESS.md` 85 KB
 
@@ -364,7 +364,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (102 pl., 1.1 MB)
+## chemia/che-modular/engine/src/klocki  (103 pl., 1.1 MB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -1124,7 +1124,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## polski/blok_D/audyty  (13 pl., 13 KB)
 - (zwinięte; `ls polski/blok_D/audyty`)
 
-## polski/blok_D/lekcje  (13 pl., 227 KB)
+## polski/blok_D/lekcje  (13 pl., 215 KB)
 - (zwinięte; `ls polski/blok_D/lekcje`)
 
 ## polski/blok_G  (1 pl., 7 KB)
@@ -1170,7 +1170,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
 
-## polski/niewykorzystane  (35 pl., 269 KB)
+## polski/niewykorzystane  (37 pl., 291 KB)
 - (zwinięte; `ls polski/niewykorzystane`)
 
 ## polski/plany  (3 pl., 61 KB)
@@ -1201,7 +1201,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
 
-## polski/slowniki  (21 pl., 13 KB)
+## polski/slowniki  (23 pl., 14 KB)
 - (zwinięte; `ls polski/slowniki`)
 
 ## polski/szablon  (2 pl., 23 KB)
@@ -1242,9 +1242,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 187 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 189 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
-- `KATALOG_KLOCKOW.md` 44 KB
+- `KATALOG_KLOCKOW.md` 45 KB
 - `README.md` 3 KB
 - ⚠`UZYCIA_WIZUALIZACJI.md` 80 KB
 - `uzycia.json` 44 KB
@@ -1354,7 +1354,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (102 pl., 1.1 MB)
+## wizualizacje-projekty/baza-mala/klocki  (103 pl., 1.1 MB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

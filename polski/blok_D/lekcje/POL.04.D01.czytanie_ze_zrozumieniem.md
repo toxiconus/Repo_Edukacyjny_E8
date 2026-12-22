@@ -1,553 +1,340 @@
 ---
-kod: PL.D01
-przedmiot: język polski
-blok: D
-numer: 1
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: czytanie ze zrozumieniem, podstawowe pojęcia tekstu
-zalecane: PL.D02, PL.D03, POL-D04
+kod: POL-D01
+tytul: Czytanie ze zrozumieniem: pokaż palcem, skąd wiesz
+lead: Odpowiedź prawie zawsze jest w tekście. Trzeba ją znaleźć, a nie zgadnąć. Nauczysz się czytać jak detektyw, który ma dowód na każde zdanie.
+plakietki: [[basic:E8]] [[understand:CZYTANIE]] [[exam:CZĘŚĆ PIERWSZA]]
+zakres: podstawa programowa: odbiór tekstów nieliterackich, wyszukiwanie informacji jawnych i ukrytych, temat i główna myśl, funkcja tekstu, fakt i opinia, znaczenie słowa w kontekście
+powiazania: fakt i opinia (D02), wnioskowanie (D03), odpowiedź z uzasadnieniem (D04), streszczenie (D10), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: płynne czytanie krótkiego artykułu
+opis: Trzy przeczytania tekstu, dowód w tekście, informacja wprost, wniosek i domysł, główna myśl, cel autora, słowa drogowskazy, zadania prawda i fałsz, praca z tekstem o bibliotece rzeczy
+zrodla: Informator CKE z języka polskiego od 2024/2025, próbny egzamin z grudnia 2026 (E01), wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D01
 ---
 
-# D01. Czytanie ze zrozumieniem tekstu nieliterackiego
-
-## 1. Po co jest ta lekcja?
-
-Na egzaminie i w konkursach nie wystarczy przeczytać tekst i „mniej więcej wiedzieć, o co chodzi”. Trzeba umieć wskazać, **co tekst mówi wprost, co z niego wynika, jak autor buduje myśl oraz które fragmenty potwierdzają odpowiedź**. Czytanie ze zrozumieniem jest procesem dowodzenia: odpowiedź ma mieć podstawę w tekście.
-
-Tekstem nieliterackim może być między innymi artykuł popularnonaukowy, notatka, reportaż, wywiad, instrukcja, ogłoszenie, fragment poradnika, tekst argumentacyjny, wpis informacyjny, opis zjawiska, wykres z komentarzem albo zestaw dwóch materiałów. Tekst może informować, objaśniać, przekonywać, oceniać, ostrzegać, zachęcać lub łączyć kilka celów.
-
-### Cele lekcji
-Po jej ukończeniu uczeń potrafi:
-1. określić temat, główną myśl i problem tekstu;
-2. oddzielić informacje jawne od wniosków, hipotez i nieuzasadnionych domysłów;
-3. odszukać dowód tekstowy i dobrać jego zakres do pytania;
-4. rozpoznać cel, adresata, stanowisko autora oraz sposób argumentowania;
-5. odczytywać relacje między częściami tekstu, akapitami i zdaniami;
-6. rozumieć znaczenie słów i wyrażeń z kontekstu;
-7. analizować tytuł, przykład, dane liczbowe, cytat i elementy graficzne;
-8. odpowiadać precyzyjnie, zgodnie z czasownikiem operacyjnym w poleceniu;
-9. zauważać ograniczenia informacji: czego na podstawie tekstu nie da się stwierdzić;
-10. sprawdzić, czy odpowiedź jest kompletna, logiczna i poparta dowodem.
-
-## 2. Najważniejsze pojęcia
-
-**Temat** — to, czego dotyczy tekst lub jego część. Najczęściej można go ująć krótkim wyrażeniem, np. „wymiana książek w szkole”.
-
-**Główna myśl** — najważniejsza informacja o temacie, którą tekst przekazuje. Zwykle da się ją zapisać pełnym zdaniem.
-
-**Problem** — pytanie, zagadnienie lub trudność, którą tekst rozważa, np. „czy szkolna wymiana książek rzeczywiście zachęca do czytania?”.
-
-**Informacja jawna** — treść podana wprost.
-
-**Wniosek** — treść wynikająca z informacji w tekście, choć niekoniecznie wypowiedziana dosłownie.
-
-**Hipoteza** — możliwe wyjaśnienie, które wymaga sprawdzenia. Nie wolno przedstawiać jej jako ustalonego faktu.
-
-**Domysł nieuzasadniony** — twierdzenie, którego tekst ani nie podaje, ani nie pozwala rozsądnie wyprowadzić.
-
-**Teza** — stanowisko, które autor stawia i próbuje uzasadnić.
-
-**Argument** — racja przemawiająca za stanowiskiem.
-
-**Przykład** — konkretna sytuacja, która ilustruje argument. Sam przykład nie zawsze dowodzi, że twierdzenie jest prawdziwe w każdym przypadku.
-
-**Dowód tekstowy** — fragment, informacja, dane lub relacja między zdaniami, na których można oprzeć odpowiedź.
-
-**Intencja autora** — to, co autor chce osiągnąć przez tekst, np. wyjaśnić zjawisko lub przekonać odbiorcę do zmiany zachowania.
-
-**Adresat** — osoba lub grupa, do której tekst jest kierowany.
-
-## 3. Procedura pierwszego czytania
-
-Nie zaczynaj od podkreślania każdego zdania. Pierwsze czytanie ma dać ogólną orientację.
-
-1. Przeczytaj tytuł i — jeśli występują — śródtytuły, podpisy ilustracji, źródło i datę.
-2. Przeczytaj tekst w całości, nie zatrzymując się przy każdym trudnym słowie.
-3. Po lekturze odpowiedz sobie: „O czym jest tekst?” oraz „Co autor chce o tym powiedzieć?”.
-4. Zauważ, czy tekst opisuje, wyjaśnia, opowiada, porównuje, czy przekonuje.
-5. Dopiero potem wróć do poleceń i czytaj odpowiednie fragmenty dokładniej.
-
-**Dlaczego to działa?** Jeśli uczeń czyta każde zdanie bez rozpoznania całości, łatwo zapamiętuje szczegół, ale gubi sens. Z kolei samo ogólne wrażenie nie wystarczy do odpowiedzi na pytania szczegółowe. Potrzebne są oba poziomy: orientacja w całości i precyzyjny powrót do dowodu.
-
-## 4. Temat, główna myśl i problem — nie myl ich
-
-Przeczytaj tekst:
-
-> W szkolnej bibliotece uruchomiono półkę wymiany książek. Uczniowie mogą przynosić przeczytane tytuły i zabierać inne. Po miesiącu opiekun biblioteki zauważył, że regał jest regularnie uzupełniany, a uczniowie częściej pytają kolegów o polecane książki. Nie przeprowadzono jednak ankiety, która pozwoliłaby ocenić, czy wszyscy uczniowie są zadowoleni z inicjatywy.
-
-- **Temat:** szkolna półka wymiany książek.
-- **Główna myśl:** półka umożliwia uczniom wymianę lektur i sprzyja polecaniu sobie książek, ale tekst nie rozstrzyga, jak inicjatywę ocenia cała społeczność.
-- **Problem:** jakie efekty przyniosła inicjatywa i czego jeszcze nie wiadomo?
-
-Temat bywa za krótki, aby odpowiedzieć na pytanie o główną myśl. Z kolei streszczenie wszystkich szczegółów nie jest potrzebne, jeśli polecenie prosi o jedno zdanie określające sens tekstu.
-
-### Jak sprawdzić główną myśl?
-- Czy obejmuje najważniejszy sens, a nie jeden szczegół?
-- Czy jest zdaniem, które coś stwierdza o temacie?
-- Czy nie dopisuje informacji, których tekst nie zawiera?
-- Czy pasuje do całości, a nie tylko do pierwszego akapitu?
-
-## 5. Informacja jawna, wniosek i nadinterpretacja
-
-Rozważ trzy stwierdzenia na podstawie tekstu z poprzedniego rozdziału:
-
-1. „Uczniowie mogą przynosić książki i zabierać inne” — **informacja jawna**.
-2. „Półka daje uczniom dodatkowy sposób zdobywania książek” — **uzasadniony wniosek**.
-3. „Półka sprawiła, że wszyscy uczniowie zaczęli czytać więcej” — **nadinterpretacja**: tekst nie podaje takiego wyniku i nie obejmuje wszystkich uczniów.
-
-Wniosek nie jest dowolną myślą, która wydaje się prawdopodobna. Musi wynikać z danych. Jeżeli istnieje kilka możliwych wyjaśnień, nie wybieraj jednego jako pewnego bez dodatkowych przesłanek.
-
-### Test trzech pytań
-1. Czy tekst mówi to wprost?
-2. Jeśli nie — jakie konkretne informacje pozwalają to wywnioskować?
-3. Czy istnieje inne wyjaśnienie, którego tekst nie wyklucza?
-
-Jeśli odpowiedź opiera się wyłącznie na wiedzy własnej, doświadczeniu lub stereotypie, nie jest jeszcze wnioskiem z tekstu.
-
-## 6. Jak znaleźć dowód tekstowy
-
-Dowód nie musi być długim cytatem. Może nim być konkretna informacja lub zestaw danych. Dobierz jego zakres do pytania.
-
-**Przykład polecenia:** „Wyjaśnij, dlaczego nie można stwierdzić, że inicjatywę poparli wszyscy uczniowie”.
-
-**Dowód:** tekst informuje, że nie przeprowadzono ankiety oceniającej inicjatywę przez całą społeczność. 
-
-**Odpowiedź:** „Nie można tego stwierdzić, ponieważ nie przeprowadzono ankiety, która pokazałaby, jak inicjatywę oceniają wszyscy uczniowie”.
-
-### Cytat czy własne słowa?
-- Jeśli polecenie brzmi **„zacytuj”**, przytocz dokładny fragment. Nie poprawiaj jego brzmienia i wyraźnie oddziel cytat.
-- Jeśli polecenie brzmi **„wskaż”**, często wystarczy krótka informacja.
-- Jeśli polecenie brzmi **„wyjaśnij”** lub **„uzasadnij”**, zwykle trzeba zbudować własne zdanie pokazujące związek między dowodem a odpowiedzią.
-- Jeśli polecenie prosi o odpowiedź na podstawie tekstu, nie zastępuj wyjaśnienia samym przepisaniem dużego fragmentu.
-
-### Zasada minimalnego wystarczającego dowodu
-Wybierz najmniejszy fragment, który rzeczywiście potwierdza odpowiedź. Zbyt krótki może nie uzasadniać wniosku, a zbyt długi zaciemnia tok rozumowania i zwiększa ryzyko przepisania treści nieistotnej.
-
-## 7. Cel autora, adresat i funkcja tekstu
-
-Autor może przede wszystkim:
-- informować o wydarzeniu lub stanie rzeczy;
-- wyjaśniać, jak lub dlaczego coś się dzieje;
-- przekonywać do określonego stanowiska;
-- zachęcać do działania;
-- ostrzegać przed ryzykiem;
-- oceniać zjawisko;
-- instruować, jak wykonać czynność;
-- bawić lub wzbudzać emocje.
-
-Tekst może realizować kilka funkcji naraz. W poleceniu pytającym o **główny cel** wybierz funkcję najważniejszą, a nie dowolną, która również występuje.
-
-### Jak rozpoznać cel?
-Sprawdź:
-- czy autor podaje głównie dane i fakty;
-- czy tłumaczy przyczyny i skutki;
-- czy przedstawia stanowisko oraz argumenty;
-- czy używa bezpośrednich apeli i czasowników nakłaniających;
-- czy podaje instrukcje krok po kroku;
-- czy zwraca się do określonej grupy;
-- jaki skutek ma wywołać tekst u odbiorcy.
-
-**Pułapka:** tekst o zdrowiu nie musi służyć wyłącznie informowaniu. Jeśli jego głównym zadaniem jest nakłonienie czytelnika do konkretnego zachowania, może przede wszystkim przekonywać lub zachęcać.
-
-## 8. Stanowisko autora a stanowisko osoby cytowanej
-
-W artykule mogą pojawić się wypowiedzi ekspertów, świadków, rozmówców lub krytyków. Nie przypisuj autorowi automatycznie każdej opinii występującej w tekście.
-
-Zwróć uwagę na wyrażenia: „zdaniem rozmówcy”, „jak twierdzi badacz”, „autor polemizuje z opinią”, „przeciwnicy rozwiązania uważają”. Mogą one sygnalizować dystans, przytoczenie cudzego zdania albo spór.
-
-Jeśli tekst przedstawia dwa stanowiska, sprawdź, czy autor:
-- popiera jedno z nich;
-- pozostaje neutralny;
-- porównuje argumenty;
-- krytykuje oba;
-- nie rozstrzyga problemu.
-
-Nie wyciągaj wniosku o stanowisku autora z samego faktu, że dane zdanie pojawiło się w tekście.
-
-## 9. Budowa tekstu i relacje między akapitami
-
-Akapity nie są luźnym zbiorem zdań. Każdy może pełnić odrębną funkcję:
-- wprowadzać problem;
-- przedstawiać tło lub definicję;
-- podawać argument;
-- przytaczać przykład lub dane;
-- przedstawiać kontrargument;
-- odpowiadać na kontrargument;
-- podsumowywać rozważania.
-
-### Wyrazy sygnalizujące relacje
-- **przyczyna:** ponieważ, gdyż, z powodu;
-- **skutek:** dlatego, wskutek tego, w rezultacie;
-- **przeciwstawienie:** jednak, natomiast, mimo to;
-- **dodanie:** ponadto, także, co więcej;
-- **przykład:** na przykład, między innymi;
-- **wniosek:** zatem, a więc, wynika z tego;
-- **warunek:** jeśli, pod warunkiem że;
-- **ustępstwo:** chociaż, mimo że.
-
-Słowa te są wskazówką, nie automatycznym dowodem. Autor może użyć „dlatego” błędnie albo nieprecyzyjnie; należy sprawdzić logiczny związek między treściami.
-
-## 10. Znaczenie słowa z kontekstu
-
-Jeśli nie znasz słowa, nie zgaduj na podstawie podobnego brzmienia. Sprawdź:
-1. zdanie, w którym występuje;
-2. zdania sąsiednie;
-3. przykłady lub objaśnienia podane przez autora;
-4. przeciwstawienia i synonimy;
-5. temat całego tekstu.
-
-**Przykład:** „Mimo początkowego sceptycyzmu mieszkańcy zaczęli korzystać z nowego rozwiązania”. Nawet bez dokładnej definicji słowa „sceptycyzm” kontekst wskazuje, że chodzi o początkową nieufność lub wątpliwości, które później osłabły.
-
-Pamiętaj, że słowo może mieć znaczenie dosłowne, przenośne, specjalistyczne albo zależne od kontekstu. Jeśli polecenie dotyczy znaczenia w tekście, nie podawaj przypadkowego znaczenia słownikowego, które tutaj nie pasuje.
-
-## 11. Tytuł, dane, ilustracje i źródła
-
-### Tytuł
-Tytuł może nazywać temat, podkreślać problem, przyciągać uwagę albo zawierać metaforę. Dobry tytuł do zadania powinien pasować do całego tekstu, a nie tylko do jednego przykładu.
-
-### Dane liczbowe
-- Odczytuj dokładnie jednostki, okres i grupę, której dotyczą dane.
-- Wzrost liczby nie musi oznaczać wzrostu odsetka, jeśli zmieniła się liczebność całej grupy.
-- Następstwo czasowe nie dowodzi samo w sobie związku przyczynowego.
-- Nie porównuj danych z różnych okresów bez sprawdzenia, czy są porównywalne.
-
-### Ilustracja lub wykres
-Sprawdź podpis, legendę, osie, jednostki i źródło. Nie przypisuj ilustracji informacji, których nie pokazuje. Jeśli polecenie pyta o relację tekstu i grafiki, określ, czy grafika ilustruje, uzupełnia, konkretyzuje, czy może pozostaje w napięciu z tekstem.
-
-### Źródło i data
-Źródło może pomóc ustalić, kto przygotował materiał i w jakim celu. Data jest istotna, gdy tekst dotyczy aktualnych danych lub zmieniającej się sytuacji. Nie oznacza to jednak, że tekst jest prawdziwy tylko dlatego, że ma podane źródło — nadal trzeba oceniać jego argumenty i wiarygodność.
-
-## 12. Analiza polecenia: czasownik operacyjny
-
-| Czasownik | Oczekiwane działanie | Czego unikać |
+::: minimum | Muszę umieć — 8 punktów
+1. Przeczytać **cały** tekst, zanim zajrzę do odpowiedzi.
+2. Znaleźć w tekście **zdanie, które jest dowodem**.
+3. Odróżnić informację **podaną wprost**, **wniosek** i **domysł**.
+4. Powiedzieć jednym zdaniem, jaka jest **główna myśl**.
+5. Wskazać, **czyja** to opinia: autora czy osoby, o której pisze.
+6. Rozpoznać cel tekstu: informuje, wyjaśnia, przekonuje, zachęca.
+7. Odgadnąć znaczenie słowa z **sąsiednich zdań**.
+8. W zadaniu prawda/fałsz sprawdzić **każde** słowo zdania.
+:::
+
+## Pojęcia i oznaczenia {#pojecia}
+
+| Słowo | Co znaczy | Przykład |
 |---|---|---|
-| wskaż | podaj konkretną informację | długiego streszczenia |
-| wymień | podaj wymagane elementy | pominięcia jednego z nich |
-| określ | nazwij cechę, temat, cel lub funkcję | opisu bez jasnej odpowiedzi |
-| wyjaśnij | pokaż, jak lub dlaczego zachodzi zjawisko | samego powtórzenia treści |
-| uzasadnij | podaj rację lub dowód wspierający odpowiedź | gołej opinii |
-| porównaj | wskaż podobieństwa i/lub różnice według polecenia | opisu tylko jednego elementu |
-| oceń | sformułuj ocenę według kryterium i ją uzasadnij | samego „podoba mi się” |
-| zacytuj | przytocz dokładne słowa | parafrazy w cudzysłowie |
-| sformułuj wniosek | wyprowadź uogólnienie z danych | dodawania niepotwierdzonych faktów |
-| wykaż | przedstaw dowód i wyjaśnij jego znaczenie | samego stwierdzenia bez dowodu |
+| **temat** | o czym jest tekst, kilka słów | biblioteki rzeczy |
+| **główna myśl** | co autor mówi o temacie, całe zdanie | Pożyczanie rzeczy się sprawdza, ale budzi też spory. |
+| **informacja wprost** | jest napisana | „zniszczono cztery” |
+| **wniosek** | nie jest napisany, ale da się udowodnić | Zniszczenia są rzadkie. |
+| **domysł** | tekst go nie potwierdza | Sklep upadnie. |
+| **kontekst** | sąsiednie słowa i zdania | |
+| **PF** | zapis: pierwsze zdanie prawdziwe, drugie fałszywe | |
 
-Przed pisaniem odpowiedzi policz wymagane elementy. Polecenie „Podaj dwie przyczyny i wyjaśnij jedną z nich” zawiera trzy obowiązki: dwie przyczyny oraz rozwinięcie jednej.
+## Przypomnienie {#przypomnienie}
 
-## 13. Najczęstsze błędy
+„Namiot kosztuje 300 zł” i „Namiot jest za drogi”. Które zdanie to fakt?
 
-1. **Odpowiedź z pamięci zamiast z tekstu.** Uczeń dopowiada to, co wie o świecie, choć pytanie dotyczy materiału.
-2. **Mylenie tematu z główną myślą.** Jedno słowo nie odpowiada na pytanie o sens całego tekstu.
-3. **Nadinterpretacja.** Z jednego przykładu wyciągany jest wniosek o wszystkich ludziach lub każdej sytuacji.
-4. **Mylenie kolejności z przyczyną.** To, że B wydarzyło się po A, nie dowodzi, że A spowodowało B.
-5. **Przepisywanie zbyt długiego fragmentu.** Odpowiedź nie pokazuje, że uczeń rozumie sens.
-6. **Brak wyjaśnienia.** Uczeń podaje przykład, ale nie łączy go z wnioskiem.
-7. **Pomijanie części polecenia.** Odpowiedź może być poprawna, lecz niekompletna.
-8. **Przypisanie cytowanej opinii autorowi.** Nie rozpoznano, kto wypowiada dane stanowisko.
-9. **Zbyt ogólny cel tekstu.** „Autor chce coś przekazać” nie jest użyteczną odpowiedzią.
-10. **Odpowiedź sprzeczna z ograniczeniem tekstu.** Uczeń twierdzi, że coś jest pewne, choć materiał wskazuje brak danych.
+::: odp | Sprawdź
+Pierwsze. Cenę można sprawdzić, a „za drogi” to ocena.
+:::
 
-## 14. Uniwersalny algorytm odpowiedzi
+## 1 | Wykład — dlaczego tekst trzeba przeczytać trzy razy {#wyklad}
 
-**KROK 1 — Rozpoznaj zadanie.** Podkreśl czasownik i zaznacz liczbę wymaganych elementów.
+Kiedy przyjeżdżasz do nowego miasta, nie liczysz od razu kostek na rynku. Najpierw rozglądasz się: gdzie ratusz, gdzie rzeka, gdzie dworzec. Dopiero potem szukasz konkretnej ulicy. Z tekstem jest tak samo.
 
-**KROK 2 — Zlokalizuj fragment.** Znajdź zdanie, akapit, dane lub relację, które dotyczą pytania.
+**Pierwsze czytanie: rozejrzyj się.** Od tytułu do ostatniego zdania, bez podkreślania. Na końcu odpowiedz sobie: *o czym to jest i co autor o tym myśli?*
 
-**KROK 3 — Ustal rodzaj informacji.** Czy jest jawna, czy trzeba wyprowadzić wniosek?
+**Drugie czytanie: szukaj.** Weź pierwsze pytanie. Znajdź w nim słowo klucz, a potem miejsce w tekście, które o tym mówi. Przeczytaj też zdanie **przed** i **po**.
 
-**KROK 4 — Sformułuj odpowiedź.** Zacznij od konkretnej odpowiedzi, a następnie dodaj dowód lub wyjaśnienie, jeśli jest wymagane.
+**Trzecie czytanie: sprawdź.** Masz odpowiedź. Połóż palec na zdaniu, które ją potwierdza. Jeśli nie umiesz go wskazać, zgadujesz.
 
-**KROK 5 — Sprawdź granice.** Czy nie dopisujesz informacji spoza tekstu? Czy wniosek nie jest zbyt szeroki?
+Najwięcej punktów ucieka nie dlatego, że tekst jest trudny. Uciekają, bo odpowiedź **brzmi rozsądnie** i zgadza się z tym, co uczeń wie o świecie, tylko że w tekście jej nie ma.
 
-**KROK 6 — Sprawdź kompletność.** Czy odpowiedziałeś na wszystkie części polecenia?
+::: karta understand | W skrócie — jedna zasada
+Na egzaminie nie pytają, jak jest **naprawdę**. Pytają, jak jest **w tekście**.
+:::
 
-## 15. Lekcja na przykładzie — tekst i pełna analiza
+## 2 | Tekst do tej lekcji {#tekst}
 
-### Tekst A
+::: karta understand | Pożycz mi wiertarkę
+W naszych domach leżą przedmioty, których używamy raz w roku. Wiertarka, namiot czy duży garnek przez większość czasu tylko zajmują miejsce. Właśnie dlatego w kilku miastach powstały biblioteki rzeczy. Zamiast książek stoją w nich narzędzia, sprzęt sportowy i naczynia na duże przyjęcia. Zasada jest prosta: pożyczasz, używasz, oddajesz.
 
-> W kilku szkołach rozpoczęto pilotaż „cichej przerwy”. W wyznaczonej sali uczniowie mogą przez dziesięć minut odpocząć bez głośnych rozmów i muzyki. Pomysł powstał po rozmowach z osobami, które mówiły, że hałas na korytarzu utrudnia im odpoczynek. Po dwóch tygodniach opiekunowie zauważyli, że z sali korzystała regularnie niewielka grupa uczniów. Nie zebrano jednak jeszcze danych o wpływie rozwiązania na samopoczucie ani o tym, czy podobnej przestrzeni potrzebuje większa liczba osób.
+Pani Ewa, która prowadzi taką bibliotekę w Zielonej Dolinie, mówi, że zimą największym wzięciem cieszą się sanki, a latem namioty. „Bałam się, że wszystko wróci połamane, a ludzie dbają o wspólne rzeczy bardziej niż o własne” – przyznaje. W ciągu roku na trzysta wypożyczonych przedmiotów zniszczono cztery.
 
-### Pytania i rozwiązania
+Nie każdy jest jednak zachwycony. Właściciel pobliskiego sklepu z narzędziami uważa, że pożyczanie odbiera mu klientów. Pani Ewa odpowiada, że niektórzy po wypróbowaniu sprzętu kupują własny. Nikt jeszcze nie policzył, kto ma rację.
+:::
 
-**1. Jaki jest temat tekstu?**  
-Przykładowa odpowiedź: pilotaż cichej przerwy w szkołach. To temat, a nie pełna główna myśl.
+*Tekst napisany na potrzeby lekcji. Zielona Dolina i pani Ewa są zmyślone.*
 
-**2. Jaka potrzeba stała się impulsem do wprowadzenia rozwiązania?**  
-Odpowiedź: część uczniów zgłaszała, że hałas na korytarzu utrudnia im odpoczynek. Jest to informacja jawna.
+## 3 | Znajdź dowód {#dowod}
 
-**3. Co wiadomo po dwóch tygodniach?**  
-Odpowiedź: z sali regularnie korzystała niewielka grupa uczniów. Nie wiadomo jeszcze, czy rozwiązanie poprawiło ich samopoczucie.
+@klocek czyt-dowod {} | Dotknij zdania, które wystarczy za odpowiedź
+@opis Tekst o bibliotece rzeczy podzielony na dwanaście zdań, z których każde można dotknąć. Nad nim sześć kolejnych pytań, na przykład które zdanie dowodzi, że rzeczy rzadko się niszczą, albo które zapowiada inne stanowisko. Złe zdanie robi się różowe, dobre zielone, a pod tekstem pojawia się wyjaśnienie. Na końcu widać, ile odpowiedzi było trafnych za pierwszym razem. Wniosek: do każdego pytania pasuje konkretne miejsce w tekście, a liczby są mocniejszym dowodem niż czyjaś opinia.
 
-**4. Czy tekst dowodzi, że cicha przerwa poprawiła samopoczucie uczniów?**  
-Nie. Tekst mówi wprost, że nie zebrano jeszcze danych o wpływie rozwiązania na samopoczucie. Samo korzystanie z sali nie dowodzi skuteczności.
+## 4 | Wprost, wniosek czy domysł? {#wniosek}
 
-**5. Czy można stwierdzić, że większość uczniów potrzebuje takiej sali?**  
-Nie. W tekście nie ma danych pozwalających ustalić, ilu uczniów jej potrzebuje. Regularne korzystanie przez niewielką grupę nie rozstrzyga o potrzebach większości.
+- **Wprost:** mogę to przepisać z tekstu.
+- **Wniosek:** nie mogę przepisać, ale mogę **udowodnić**.
+- **Domysł:** brzmi prawdopodobnie, ale dowodu brak.
 
-**6. Jaki jest główny cel tekstu?**  
-Najbezpieczniej: poinformowanie o pilotażu i dotychczasowych obserwacjach. Tekst nie zawiera wyraźnego apelu, by rozwiązanie wprowadzić wszędzie.
+@klocek pis-ocena {t="wniosek"} | Skąd to wiesz?
+@opis Sześć zdań o tekście o bibliotece rzeczy. Pod każdym trzy przyciski: podane wprost, wniosek, domysł. Przykłady: latem pożycza się namioty, wybór zależy od pory roku, właściciel sklepu zarabia mniej niż rok temu. Po wyborze pojawia się wyjaśnienie, a na końcu liczba trafień. Wniosek: opinia bohatera tekstu nie jest dowodem na to, że tak jest naprawdę.
 
-**7. Sformułuj główną myśl.**  
-Przykład: „W kilku szkołach testuje się cichą przerwę jako odpowiedź na zgłaszany przez część uczniów problem hałasu, lecz na razie nie ma danych pozwalających ocenić skuteczność rozwiązania”.
+## 5 | Temat i główna myśl {#mysl}
 
-**8. Podaj tytuł.**  
-Możliwe: „Cicha przerwa w pilotażu” albo „Miejsce na odpoczynek od hałasu”. Tytuł powinien odpowiadać całemu tekstowi.
+| | Przykład | Ocena |
+|---|---|---|
+| Temat | biblioteki rzeczy | dobrze: krótko i o całości |
+| Za wąsko | Pani Ewa bała się o sprzęt. | tylko jedno zdanie tekstu |
+| Za szeroko | Ludzie powinni się dzielić. | autor tego nie napisał |
+| **Główna myśl** | Biblioteki rzeczy ułatwiają dzielenie się sprzętem i dobrze działają, choć nie wszyscy je popierają. | obejmuje wszystkie trzy akapity |
 
-### Tekst B — kontrast stanowisk
+**Sprawdzian:** przyłóż swoje zdanie do każdego akapitu. Jeśli do któregoś nie pasuje, jest za wąskie.
 
-> Zwolennicy szkolnych ogródków podkreślają, że uczniowie mogą obserwować rozwój roślin i uczyć się odpowiedzialności za wspólną przestrzeń. Krytycy wskazują, że ogródek wymaga regularnej opieki także w czasie wakacji. W jednej ze szkół dyżury przy podlewaniu rozdzielono między kilka klas, a podczas wakacji opiekę przejęli wolontariusze. Nie wiadomo, czy taki model sprawdziłby się w każdej szkole, ponieważ placówki różnią się wielkością, dostępnością terenu i możliwościami organizacyjnymi.
+**Dobry tytuł** też musi pasować do całości. „Sanki zimą” to tytuł jednego zdania.
 
-**9. Jakie dwa stanowiska przedstawia tekst?**  
-Zwolennicy podkreślają wartość edukacyjną i wychowawczą ogródka; krytycy wskazują na trudność zapewnienia regularnej opieki.
+## 6 | Kto to mówi i po co? {#cel}
 
-**10. Czy przykład jednej szkoły dowodzi, że problem wakacyjnej opieki da się rozwiązać wszędzie?**  
-Nie. Pokazuje jeden możliwy sposób działania, ale tekst wskazuje różnice między szkołami.
+W tekście słychać trzy głosy: **autora**, **pani Ewy** i **właściciela sklepu**. Nie przypisuj autorowi cudzej opinii. Szukaj słów: *uważa, twierdzi, zdaniem, przyznaje, odpowiada*.
 
-**11. Czy autor jednoznacznie popiera ogródki?**  
-Nie da się tego stwierdzić z pełną pewnością. Tekst przedstawia argumenty obu stron i zaznacza ograniczenia przykładu, ale nie formułuje jednoznacznej rekomendacji.
+| Cel tekstu | Po czym poznać |
+|---|---|
+| **informuje** | fakty, liczby, daty, brak ocen |
+| **wyjaśnia** | *dlatego, ponieważ, to znaczy, na przykład* |
+| **przekonuje** | stanowisko autora i argumenty |
+| **zachęca** | zwroty do czytelnika: *spróbuj, przyjdź* |
+| **ostrzega** | *uwaga, nie wolno, grozi* |
 
-## 16. Ćwiczenia samodzielne
+Nasz tekst przede wszystkim **informuje**. Autor pokazuje dwie strony i nie mówi, kto ma rację.
 
-### Ćwiczenie 1 — temat i główna myśl
+## 7 | Drogowskazy w tekście {#drogowskazy}
 
-> W miejskim parku ustawiono tabliczki z nazwami drzew. Przy każdej nazwie znalazła się krótka informacja o pochodzeniu gatunku i jego cechach. Po kilku tygodniach nauczyciele zaczęli wykorzystywać trasę podczas lekcji przyrody. Organizatorzy nie sprawdzili jednak, czy odwiedzający zapamiętują podane informacje.
+| Słowo | Co zapowiada |
+|---|---|
+| **jednak, ale, natomiast, mimo to** | zakręt: teraz coś przeciwnego |
+| **dlatego, więc, w rezultacie** | skutek; przyczyna stoi **przed** nim |
+| **ponieważ, bo, gdyż** | przyczyna |
+| **na przykład, między innymi** | szczegół do poprzedniego zdania |
+| **ponadto, również** | kolejny element |
+| **podsumowując, a zatem** | wniosek autora |
 
-A. Podaj temat.  
-B. Sformułuj główną myśl.  
-C. Wskaż jeden efekt, który tekst potwierdza.  
-D. Wskaż jeden efekt, którego tekst nie potwierdza.
+## 8 | Nieznane słowo {#slowo}
 
-### Ćwiczenie 2 — fakt czy wniosek?
+*…zimą **największym wzięciem cieszą się** sanki.*
 
-Na podstawie tekstu A oceń prawdziwość twierdzeń i uzasadnij odpowiedź:
-1. Cicha przerwa trwa dziesięć minut.
-2. Wszyscy uczniowie źle znoszą hałas.
-3. Pomysł powstał po rozmowach z uczniami.
-4. Cicha przerwa na pewno poprawiła wyniki w nauce.
-5. Rozwiązanie jest testowane, a nie opisane jako powszechnie obowiązujące.
-
-### Ćwiczenie 3 — cel autora
-
-Przeczytaj:
-
-> Zanim wyrzucisz baterię do zwykłego kosza, zatrzymaj się. Zużyte baterie mogą zawierać substancje szkodliwe dla środowiska, dlatego należy oddawać je do przeznaczonych do tego pojemników. Takie pojemniki znajdziesz między innymi w wielu sklepach i szkołach.
-
-A. Określ główny cel tekstu.  
-B. Wskaż zdanie zawierające zachętę lub apel.  
-C. Podaj informację, która uzasadnia apel.  
-D. Do kogo tekst jest kierowany?
-
-### Ćwiczenie 4 — relacje logiczne
-
-Uzupełnij właściwym określeniem: przyczyna, skutek, przeciwstawienie, przykład, wniosek.
-1. „Ponieważ zabrakło danych, nie można jeszcze porównać wyników” — relacja między brakiem danych a niemożnością porównania.
-2. „Wiele roślin potrzebuje światła. Na przykład słonecznik kieruje młode pędy ku światłu” — funkcja drugiego zdania.
-3. „Frekwencja wzrosła, jednak nie wiadomo, czy zmieniły się wyniki nauczania” — funkcja słowa „jednak”.
-4. „Nie zbadano wszystkich klas, zatem wynik nie opisuje całej szkoły” — funkcja słowa „zatem”.
-
-### Ćwiczenie 5 — dwa materiały
-
-Tekst 1: „W ankiecie 60 z 100 badanych uczniów zadeklarowało, że woli pracować w małych grupach”.  
-Tekst 2: „Nauczyciel zauważył, że podczas jednego projektu większość grup szybko podzieliła zadania”.
-
-A. Co wynika z tekstu 1?  
-B. Co wynika z tekstu 2?  
-C. Czy można stwierdzić, że wszyscy uczniowie najlepiej uczą się w grupach? Dlaczego?  
-D. Czy oba teksty mierzą to samo zjawisko? Wyjaśnij.
-
-### Ćwiczenie 6 — odpowiedź z dowodem
-
-Odpowiedz na pytanie: „Dlaczego nie można uznać, że ogródki szkolne sprawdzą się w każdej placówce?”. Odpowiedź powinna zawierać stanowisko i przesłankę z tekstu B.
-
-### Ćwiczenie 7 — tytuł
-
-Podaj dwa tytuły do tekstu B: jeden informacyjny, drugi bardziej przyciągający uwagę. Oba muszą pasować do całości i nie mogą obiecywać treści, których tekst nie zawiera.
-
-### Ćwiczenie 8 — poziom konkursowy
-
-> W pierwszym semestrze szkoła zorganizowała trzy spotkania autorskie. Po każdym spotkaniu biblioteka odnotowała wzrost wypożyczeń książek danego autora. W tym samym okresie uczniowie realizowali projekt czytelniczy, a nauczyciele częściej przypominali o dostępnych zbiorach. Bibliotekarz uznał, że spotkania mogły przyczynić się do wzrostu zainteresowania, ale zaznaczył, że obserwacja nie pozwala oddzielić wpływu spotkań od innych działań.
-
-A. Jakie zjawisko zaobserwowano?  
-B. Jaką hipotezę stawia bibliotekarz?  
-C. Dlaczego nie przedstawia jej jako pewnego związku przyczynowego?  
-D. Wymień dwie inne okoliczności, które mogły wpłynąć na wynik.  
-E. Zaproponuj badanie, które lepiej pomogłoby ocenić wpływ spotkań.
-
-## 17. Klucz odpowiedzi i omówienie
-
-**Ćwiczenie 1**  
-A. Oznaczenie drzew w parku i wykorzystanie tabliczek do poznawania gatunków.  
-B. Tabliczki informacyjne umożliwiają poznawanie drzew i zostały wykorzystane podczas lekcji, ale nie sprawdzono, czy odwiedzający zapamiętują informacje.  
-C. Nauczyciele zaczęli wykorzystywać trasę podczas lekcji przyrody.  
-D. Nie wiadomo, czy odwiedzający zapamiętują podane informacje.
-
-**Ćwiczenie 2**  
-1. Prawda — informacja jawna.  
-2. Fałsz / brak podstaw — tekst mówi o części uczniów, nie o wszystkich.  
-3. Prawda — informacja jawna.  
-4. Brak podstaw — tekst nie podaje wyników nauczania.  
-5. Prawda — tekst mówi o pilotażu w kilku szkołach.
-
-**Ćwiczenie 3**  
-A. Ostrzeżenie i zachęcenie do właściwego postępowania z bateriami.  
-B. „Zanim wyrzucisz baterię do zwykłego kosza, zatrzymaj się” — bezpośredni apel.  
-C. Zużyte baterie mogą zawierać substancje szkodliwe dla środowiska.  
-D. Do osób korzystających z baterii, w praktyce do szerokiego grona odbiorców.
-
-**Ćwiczenie 4**  
-1. przyczyna; 2. przykład; 3. przeciwstawienie; 4. wniosek.
-
-**Ćwiczenie 5**  
-A. W badanej grupie 60% uczniów zadeklarowało preferencję pracy w małych grupach.  
-B. Podczas jednego projektu większość grup szybko podzieliła zadania.  
-C. Nie. Dane dotyczą określonej grupy, deklaracji i jednego projektu; nie dowodzą, że wszyscy najlepiej uczą się w grupach.  
-D. Nie całkiem: tekst 1 dotyczy deklarowanej preferencji, a tekst 2 obserwowanego zachowania podczas konkretnego projektu.
-
-**Ćwiczenie 6**  
-Przykład: „Nie można uznać, że ogródki sprawdzą się w każdej placówce, ponieważ szkoły różnią się wielkością, dostępnością terenu i możliwościami organizacyjnymi, a opisany sposób zapewnienia opieki dotyczy tylko jednej szkoły”.
-
-**Ćwiczenie 7**  
-Przykładowe tytuły: „Szkolny ogródek: korzyści i obowiązki”; „Kto podleje ogródek podczas wakacji?”. Drugi jest bardziej przyciągający uwagę, ale nadal odpowiada problemowi tekstu.
-
-**Ćwiczenie 8**  
-A. Po spotkaniach autorskich wzrastały wypożyczenia książek danego autora.  
-B. Spotkania mogły przyczynić się do wzrostu zainteresowania.  
-C. W tym samym czasie prowadzono inne działania, więc nie można oddzielić ich wpływu. Samo następstwo w czasie nie dowodzi przyczyny.  
-D. Projekt czytelniczy i częstsze przypominanie o zbiorach; możliwe są też inne czynniki, jeśli uczeń wyjaśni ich sens.  
-E. Można porównać podobne grupy lub okresy, uwzględnić liczbę wypożyczeń przed i po spotkaniu, sprawdzić inne działania oraz zebrać dane o zainteresowaniu. Projekt badania powinien być etyczny i możliwy do przeprowadzenia.
-
-## 18. Test końcowy — 20 punktów
-
-Przeczytaj tekst:
-
-> W ramach szkolnego projektu uczniowie mogli przez miesiąc korzystać z „strefy skupienia” — miejsca przeznaczonego do cichej pracy. Zasady były proste: nie prowadziło się tam rozmów, a telefony należało wyciszyć. Opiekun projektu zanotował, że uczniowie korzystali ze strefy przede wszystkim przed sprawdzianami. Część osób powiedziała, że łatwiej im się tam skoncentrować. Nie porównano jednak wyników tych uczniów z wynikami osób uczących się w innych warunkach, więc nie wiadomo, czy strefa poprawiła efekty nauki. Po miesiącu szkoła postanowiła zebrać opinie większej liczby uczniów przed podjęciem decyzji o stałym wprowadzeniu rozwiązania.
-
-1. Podaj temat tekstu. (1 pkt)  
-2. Sformułuj główną myśl tekstu. (2 pkt)  
-3. Wymień dwie zasady korzystania ze strefy. (2 pkt)  
-4. Wskaż, kiedy uczniowie korzystali ze strefy przede wszystkim. (1 pkt)  
-5. Czy tekst dowodzi, że strefa poprawiła wyniki nauki? Uzasadnij. (2 pkt)  
-6. Jaką funkcję pełni informacja o braku porównania wyników? (2 pkt)  
-7. Określ główny cel tekstu. (1 pkt)  
-8. Podaj informację jawną i wniosek wynikający z tekstu. (2 pkt)  
-9. Wyjaśnij, dlaczego szkoła postanowiła zebrać więcej opinii. (2 pkt)  
-10. Zaproponuj tytuł i uzasadnij jego trafność. (2 pkt)  
-11. Wskaż jeden wniosek, którego nie wolno wyciągnąć na podstawie tekstu. (1 pkt)  
-12. Wyjaśnij różnicę między „uczniowie mówili, że łatwiej im się koncentruje” a „strefa poprawiła efekty nauki”. (2 pkt)
-
-### Klucz testu
-1. Korzystanie ze szkolnej strefy skupienia.  
-2. Przykład: „Strefa skupienia była używana przez uczniów, część z nich deklarowała lepszą koncentrację, lecz brak porównania wyników nie pozwala stwierdzić, że poprawiła efekty nauki”.  
-3. Nie prowadzić rozmów; wyciszyć telefony.  
-4. Przed sprawdzianami.  
-5. Nie; tekst mówi, że nie porównano wyników uczniów uczących się w różnych warunkach.  
-6. Ogranicza siłę wniosku i wyraźnie wskazuje, czego jeszcze nie wiadomo.  
-7. Poinformowanie o pilotażu i ostrożnym podejściu szkoły do decyzji.  
-8. Jawna: projekt trwał miesiąc. Wniosek: szkoła nie uznała dotychczasowych obserwacji za wystarczające do stałego wdrożenia.  
-9. Dotychczasowe opinie pochodziły tylko od części osób, a szkoła chce poznać szerszą perspektywę przed decyzją.  
-10. Np. „Strefa skupienia na próbę” — oddaje testowy charakter rozwiązania. Uzasadnienie musi wskazać związek tytułu z treścią.  
-11. Np. „Wszyscy uczniowie lepiej się uczą w ciszy” albo „strefa na pewno podnosi oceny”.  
-12. Pierwsze zdanie przedstawia subiektywną deklarację części uczniów; drugie jest szerszym twierdzeniem o efekcie nauki, którego tekst nie potwierdza obiektywnym porównaniem.
-
-Punktacja testu jest autorskim narzędziem treningowym, nie oficjalną punktacją CKE. Przy odpowiedziach otwartych należy uznać inne sformułowania, jeśli są zgodne z tekstem, kompletne i logiczne.
-
-## 19. Fiszki do powtórki
-
-- **Temat:** o czym jest tekst?
-- **Główna myśl:** co tekst najważniejszego mówi o temacie?
-- **Informacja jawna:** co zostało podane wprost?
-- **Wniosek:** co wynika z przesłanek tekstowych?
-- **Nadinterpretacja:** co wykracza poza dostępne dane?
-- **Dowód tekstowy:** który fragment uzasadnia odpowiedź?
-- **Cel autora:** co autor chce osiągnąć?
-- **Adresat:** do kogo kieruje tekst?
-- **Teza:** jakie stanowisko jest uzasadniane?
-- **Argument:** dlaczego stanowisko ma być słuszne?
-- **Przykład:** jaka konkretna sytuacja ilustruje argument?
-- **Korelacja a przyczynowość:** współwystępowanie lub następstwo nie dowodzi samo w sobie przyczyny.
-- **Cytat:** dokładne słowa źródła.
-- **Parafraza:** ten sam sens zapisany własnymi słowami.
-
-## 20. Samoocena i plan naprawczy
-
-Oceń każde zdanie: „umiem samodzielnie”, „umiem z pomocą”, „muszę przećwiczyć”.
-- Potrafię oddzielić temat od głównej myśli.
-- Zaznaczam w tekście dowód przed napisaniem odpowiedzi.
-- Nie utożsamiam domysłu z wnioskiem.
-- Rozpoznaję główny cel i adresata tekstu.
-- Odczytuję relacje między akapitami.
-- Rozumiem trudniejsze słowa z kontekstu.
-- Odróżniam stanowisko autora od cytowanej opinii.
-- Odpowiadam na wszystkie części polecenia.
-- Wiem, kiedy dane nie wystarczają do rozstrzygnięcia problemu.
-
-Jeśli najtrudniejsze są wnioski, wróć do rozdziału 5 i ćwiczeń 2 oraz 8. Jeśli tracisz punkty przez niepełne odpowiedzi, ćwicz algorytm z rozdziału 14 i test końcowy. Jeśli mylisz cel tekstu z tematem, przeanalizuj ponownie rozdział 7.
-
-## 21. Kontrola końcowa lekcji
-
-- [x] Rozdzielono temat, główną myśl i problem.
-- [x] Wyjaśniono różnicę między informacją jawną, wnioskiem, hipotezą i nadinterpretacją.
-- [x] Dodano procedurę pracy z poleceniem i dowodem tekstowym.
-- [x] Omówiono cel, adresata, stanowisko autora, strukturę i kontekst.
-- [x] Dodano analizę danych, grafiki, tytułu i źródeł.
-- [x] Uwzględniono pułapki, ćwiczenia stopniowane i klucz.
-- [x] Dodano test końcowy, fiszki i samoocenę.
-- [x] Oznaczono punktację jako autorską.
-- [ ] Pozostaje końcowe porównanie całego bloku z aktualnym informatorem CKE i ponowny audyt zakresu po ukończeniu D02–D13.
-
-## Źródło odniesienia do wymagań egzaminacyjnych
-
-Centralna Komisja Egzaminacyjna, *Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025*: https://bip.cke.gov.pl/attachments/download/9824. Materiał treningowy jest autorskim opracowaniem i nie zastępuje informatora ani arkuszy egzaminacyjnych.
-
-
-## 22. Dodatkowy warsztat: tabela, odsetek i granice porównania
-
-W zadaniach egzaminacyjnych tekst może łączyć się z tabelą lub wykresem. Najpierw ustal, **co dokładnie mierzy dana liczba**: liczbę osób, odsetek, średnią, liczbę zdarzeń czy deklarację ankietowanych. Dopiero potem porównuj wyniki.
-
-| Miesiąc | Liczba wypożyczeń | Liczba uczniów zapisanych do biblioteki |
-|---|---:|---:|
-| Wrzesień | 120 | 60 |
-| Październik | 150 | 100 |
-
-**Pytania:**
-1. O ile wzrosła liczba wypożyczeń?
-2. O ile procent wzrosła liczba wypożyczeń względem września?
-3. Czy z tabeli wynika, że każdy zapisany uczeń wypożyczył więcej książek?
-4. Podaj dwa możliwe wyjaśnienia wzrostu liczby wypożyczeń, których tabela nie rozstrzyga.
-
-**Klucz:** 1. O 30. 2. O 25% (30 ÷ 120 × 100%). 3. Nie. Tabela podaje łączną liczbę wypożyczeń i liczbę zapisanych uczniów, ale nie pokazuje, jak wypożyczenia rozkładają się między osoby. 4. Na przykład wzrost liczby zapisanych uczniów, większa liczba dostępnych tytułów, akcja czytelnicza lub różna długość okresu aktywności — hipotezy trzeba oznaczyć jako możliwe, a nie potwierdzone.
-
-**Pułapka:** liczba wypożyczeń wzrosła o 25%, a liczba zapisanych uczniów wzrosła o 66,7% (z 60 do 100). Nie można zatem na podstawie samych sum twierdzić, że przeciętny uczeń wypożyczał więcej książek. W przybliżeniu liczba wypożyczeń na jednego zapisanego ucznia spadła z 2 do 1,5, ale i ten wskaźnik nie mówi, czy każdy uczeń zachował się podobnie.
-
-## 23. Kontrola odpowiedzi w zadaniach wieloźródłowych
-
-Gdy polecenie odwołuje się do tekstu i grafiki, odpowiedz osobno na trzy pytania:
-1. Co wynika z tekstu?
-2. Co rzeczywiście pokazuje grafika?
-3. Jaka relacja zachodzi między materiałami: uzupełniają się, potwierdzają, pokazują różne aspekty czy są sprzeczne?
-
-Nie zakładaj sprzeczności tylko dlatego, że liczby są różne — materiały mogą obejmować inne okresy, grupy lub definicje. Nie zakładaj zgodności tylko dlatego, że oba dotyczą tego samego tematu.
-
-### Zadanie kontrolne
-
-Tekst informuje, że „większość ankietowanych uczniów popiera wydłużenie przerwy”. Wykres pokazuje, że w ankiecie wzięło udział 40 osób, z których 22 poparły zmianę, 12 było przeciw, a 6 nie miało zdania.
-
-**Czy materiały są zgodne?** Tak, jeśli „większość” oznacza więcej niż połowę badanych: 22 z 40 osób to 55%. **Czy oznacza to, że większość wszystkich uczniów szkoły popiera zmianę?** Nie, ponieważ wykres opisuje wyłącznie uczestników ankiety; nie wiadomo, czy próba odzwierciedla całą społeczność.
-
-## 24. Audyt po drugim cyklu — co sprawdzono
-
-- Rozdzielono deklarację, obserwację i wynik liczbowy.
-- Dodano zadanie, w którym liczebność próby zmienia się między okresami.
-- Sprawdzono, czy klucz nie wyciąga wniosków o jednostkach na podstawie samych danych zbiorczych.
-- Doprecyzowano pracę z materiałami tekstowymi i graficznymi.
-- Zachowano wcześniejsze ćwiczenia i klucz; dodatek rozszerza lekcję, a nie zastępuje jej.
-
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
-
-**Doprecyzowanie kontrolne:** Rozróżnij temat, główną myśl, cel i wniosek; odpowiedź opieraj na dowodzie z tekstu, nie na wiedzy spoza materiału.
-
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+Nie znasz tego zwrotu? Zrób trzy rzeczy: przeczytaj zdania obok, wstaw prostsze słowo i sprawdź, czy zdanie ma sens. „Zimą sanki są **najchętniej wypożyczane**” pasuje. „Zimą sanki są najdroższe” nie pasuje, bo o cenie nie ma ani słowa.
+
+::: karta warning | Znajome słowo w nowym znaczeniu
+W zadaniu często pytają o znaczenie **w tym tekście**. *Zamek* może być budowlą, zapięciem kurtki albo częścią drzwi. Wybierz to, które pasuje do zdania, a nie to, które znasz najlepiej.
+:::
+
+## 9 | Prawda czy fałsz: pułapki {#pf}
+
+Zdanie jest prawdziwe tylko wtedy, gdy **każda** jego część się zgadza.
+
+| Pułapka | Przykład | Dlaczego fałsz |
+|---|---|---|
+| słowo **wszyscy, zawsze, tylko** | W bibliotece rzeczy są tylko narzędzia. | są też sprzęt sportowy i naczynia |
+| zamieniona osoba | Pani Ewa uważa, że traci klientów. | to właściciel sklepu |
+| odwrócona przyczyna | Rzeczy zajmują miejsce, bo powstały biblioteki. | jest na odwrót |
+| zmieniona liczba | Zniszczono jeden przedmiot na cztery. | cztery na trzysta |
+| prawda ze świata | Pożyczanie jest dobre dla środowiska. | może i tak, ale tekst o tym nie mówi |
+
+::: karta basic | Gdy masz do wyboru A, B, C, D
+Nie szukaj od razu dobrej odpowiedzi. **Skreślaj złe** i przy każdej powiedz, dlaczego odpada. Zostanie jedna.
+:::
+
+## 10 | Klinika błędów {#klinika}
+
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| najpierw pytania, potem fragment tekstu | najpierw cały tekst | Bez całości łatwo o złą główną myśl. |
+| odpowiedź z własnej wiedzy | odpowiedź z tekstu | Pytanie zaczyna się od „na podstawie tekstu”. |
+| jedno słowo jako główna myśl | pełne zdanie | Słowo to temat. |
+| „Autor uważa, że traci klientów.” | „Właściciel sklepu uważa…” | To nie jest głos autora. |
+| przepisany cały akapit | jedno zdanie, które wystarczy | Dowód ma być krótki. |
+| „Tekst dowodzi, że sklep ma straty.” | „Tekst podaje opinię o stratach.” | Opinia to nie dane. |
+:::
+
+::: mity
+Kto dużo czyta, nie musi ćwiczyć zadań. || Pomaga bardzo, ale zadania sprawdzają też uważność na pojedyncze słowa.
+Najdłuższa odpowiedź jest zwykle poprawna. || Nie ma takiej reguły. Decyduje zgodność z tekstem.
+Trudny tekst trzeba czytać wolniej od pierwszego słowa. || Lepiej raz szybko w całości, a potem wolno w potrzebnym miejscu.
+:::
+
+## 11 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Czytanie ze zrozumieniem
+  - trzy czytania
+    - całość
+    - miejsce
+    - dowód
+  - co wiem
+    - wprost
+    - wniosek
+    - domysł (nie)
+  - całość tekstu
+    - temat
+    - główna myśl
+    - cel autora
+  - szczegóły
+    - czyj to głos
+    - drogowskazy
+    - znaczenie słowa
+:::
+
+## 12 | Zadania {#zadania}
+
+Zadania 1–3 dotyczą tekstu z §2.
+
+::: karta exam | Zadanie 1 (0–1)
+Oceń prawdziwość zdań. A. Biblioteki rzeczy powstały, bo ludzie rzadko używają niektórych przedmiotów. B. Autor zgadza się z właścicielem sklepu.
+:::
+::: odp | Rozwiązanie
+**PF.** A wynika ze zdań przed słowami „właśnie dlatego”. B jest fałszywe, bo autor pisze, że nikt nie policzył, kto ma rację. **1 pkt** za obie odpowiedzi.
+:::
+
+::: karta exam | Zadanie 2 (0–1)
+Jaką funkcję pełni trzeci akapit? A. Podaje przykład. B. Przedstawia inne stanowisko. C. Powtarza wnioski. D. Wyjaśnia trudne pojęcie.
+:::
+::: odp | Rozwiązanie
+**B.** Świadczy o tym słowo „jednak” i opinia właściciela sklepu.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Wyjaśnij, dlaczego pani Ewa podaje przykład osób, które po wypróbowaniu sprzętu kupują własny.
+:::
+::: odp | Przykładowe rozwiązanie
+Chce odpowiedzieć na zarzut właściciela sklepu i pokazać, że pożyczanie może mu też przynosić klientów. **1 pkt** za wskazanie, że to odpowiedź na zarzut, **1 pkt** za sens argumentu.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+*„Zanim wyrzucisz baterię do zwykłego kosza, zatrzymaj się. Zużyte baterie mogą zawierać substancje szkodliwe dla środowiska, dlatego oddawaj je do specjalnych pojemników. Znajdziesz je w wielu sklepach i szkołach”.*
+a) Jaki jest główny cel tekstu? b) Zacytuj uzasadnienie apelu. c) Do kogo tekst jest skierowany?
+:::
+::: odp | Rozwiązanie
+a) Zachęcenie do oddawania baterii do pojemników. b) „Zużyte baterie mogą zawierać substancje szkodliwe dla środowiska”. c) Do każdego, kto używa baterii. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 5 (0–2)
+*„W kilku szkołach działa sala cichej przerwy. Po dwóch tygodniach regularnie korzystała z niej niewielka grupa uczniów. Nie zbadano jeszcze, jak wpływa to na ich samopoczucie”.*
+Uczeń napisał: „Cicha przerwa poprawiła samopoczucie uczniów”. Czy ma rację? Uzasadnij.
+:::
+::: odp | Rozwiązanie
+Nie, ponieważ tekst mówi wprost, że wpływu na samopoczucie jeszcze nie zbadano. Wiadomo tylko, że część uczniów korzysta z sali. **1 pkt** za odpowiedź, **1 pkt** za dowód.
+:::
+
+## 13 | Poziom konkursowy {#konkurs}
+
+::: adv | Autor, który nie mówi wprost | konkurs
+Bywa, że autor ukrywa ocenę w doborze słów. „Burmistrz **wreszcie raczył** odpowiedzieć” to krytyka, choć nie ma słowa „źle”. Szukaj przymiotników i czasowników z emocją: *raczył, wymachiwał, zaszczycił, zaledwie, aż*.
+
+**Pułapka:** ironia. Zdanie „No, świetnie to wymyślili” może znaczyć coś przeciwnego.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+*„Po każdym spotkaniu autorskim biblioteka notowała więcej wypożyczeń. W tym samym czasie trwał konkurs czytelniczy. Bibliotekarz sądzi, że spotkania mogły pomóc, ale nie ma pewności”.* Jaką hipotezę stawia bibliotekarz? Dlaczego nie nazywa jej faktem? Zaproponuj sposób sprawdzenia.
+
+**Przykładowe rozwiązanie.** Hipoteza: spotkania zwiększają liczbę wypożyczeń. Nie jest pewna, bo równocześnie działał konkurs i nie wiadomo, co wpłynęło na wynik. Sprawdzenie: porównać wypożyczenia po spotkaniu w okresie, w którym nie ma konkursu.
+
+**Punktacja:** 1 pkt hipoteza, 1 pkt powód, 2 pkt pomysł z porównaniem. **Pułapka:** uznanie, że „po” znaczy „z powodu”.
+:::
+
+## 14 | Test {#test}
+
+::: test
+? Co jest główną myślą tekstu o bibliotece rzeczy?
++ Pożyczanie rzeczy dobrze działa, choć budzi też sprzeciw.
+- Biblioteki rzeczy.
+- Pani Ewa bała się, że sprzęt wróci połamany.
+- Sklepy z narzędziami znikną.
+! Główna myśl to zdanie obejmujące całość.
+? Które zdanie zawiera wniosek, a nie informację wprost?
++ Wybór sprzętu zależy od pory roku.
+- W ciągu roku zniszczono cztery przedmioty.
+- W bibliotece są narzędzia.
+- Właściciel sklepu uważa, że traci klientów.
+! Pozostałe zdania można wskazać w tekście.
+? Słowo „jednak” na początku akapitu zapowiada
++ inne spojrzenie niż wcześniej
+- przykład
+- powtórzenie
+- zakończenie
+! To drogowskaz „zakręt”.
+? „W bibliotece rzeczy są tylko narzędzia”. To zdanie jest
++ fałszywe, bo wymieniono też inne przedmioty
+- prawdziwe, bo narzędzia wymieniono
+- prawdziwe, bo tak bywa
+- niemożliwe do oceny
+! Słowo „tylko” zmienia sens całego zdania.
+? Najlepszy dowód, że ludzie dbają o pożyczone rzeczy, to
++ liczba zniszczonych przedmiotów
+- opinia pani Ewy
+- opinia właściciela sklepu
+- tytuł tekstu
+! Dane są mocniejsze niż opinia.
+:::
+
+## 15 | Słownik {#slownik}
+
+::: slownik
+Temat :: to, czego dotyczy tekst, wyrażone krótko
+Główna myśl :: najważniejsza treść tekstu ujęta w zdanie
+Wniosek :: informacja nienapisana wprost, którą można udowodnić tekstem
+Domysł :: przypuszczenie, którego tekst nie potwierdza
+Dowód tekstowy :: fragment lub dane, na których opiera się odpowiedź
+Kontekst :: otoczenie słowa lub zdania, które pomaga je zrozumieć
+Adresat :: osoba lub grupa, do której kierowany jest tekst
+Funkcja akapitu :: zadanie, jakie akapit pełni w całym tekście
+:::
+
+## 16 | Fiszki {#fiszki}
+
+::: fiszki
+Trzy czytania | całość, miejsce, dowód | basic:podstawa
+Temat a główna myśl | kilka słów; całe zdanie | basic:podstawa
+Wniosek a domysł | wniosek udowodnisz tekstem | understand:rozumienie
+„jednak” | zakręt, coś przeciwnego | exam:egzamin
+„dlatego” | przyczyna stoi przed nim | exam:egzamin
+„tylko”, „zawsze”, „wszyscy” w PF | sprawdź podwójnie | exam:pułapka
+„uważa”, „twierdzi” | to opinia tej osoby, nie autora | exam:pułapka
+Nieznane słowo | podstaw prostsze i sprawdź sens | basic:podstawa
+Liczby czy opinia? | liczby są mocniejszym dowodem | understand:rozumienie
+Zadanie zamknięte | skreślaj złe odpowiedzi | exam:egzamin
+Tekst a wiedza o świecie | odpowiadam z tekstu | exam:pułapka
+:::
+
+## 17 | Mosty i ciekawostki {#ciekawostki}
+
+**Matematyka:** w zadaniu tekstowym też najpierw czytasz całość, a potem szukasz danych. **Angielski:** zadania *reading* mają te same pułapki: jedno słowo zmienia zdanie prawdziwe w fałszywe. **Biologia:** w opisie doświadczenia wynik i wniosek to dwie różne rzeczy.
+
+::: karta extra | Oko skacze
+Podczas czytania wzrok nie płynie po linijce, tylko przeskakuje i zatrzymuje się na ułamek sekundy. Część krótkich słów pomija. Dlatego tak łatwo przegapić „nie”.
+:::
+
+::: karta extra | Biblioteki rzeczy istnieją naprawdę
+Zielona Dolina jest zmyślona, ale miejsca, w których pożycza się narzędzia lub sprzęt domowy, działają w różnych krajach. Po angielsku mówi się na nie *library of things*.
+:::
+
+::: karta extra | Czytanie po cichu
+Święty Augustyn opisał w IV wieku zdziwienie, że biskup Ambroży czyta, nie poruszając ustami. Wtedy częściej czytano na głos, nawet w samotności.
+:::
+
+## 18 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025” (oke.krakow.pl, część dokumentu, 2026-12-22).
+- Typy zadań: próbny egzamin z grudnia 2026, omówiony w lekcji POL-E01.
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`, tam też dodatkowe teksty i test na 20 punktów.
+- Tekst „Pożycz mi wiertarkę” napisany do tej lekcji. Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0. Przeniesione: temat, główna myśl i problem, informacja jawna, wniosek i domysł, cel autora, stanowisko autora a osoby cytowanej, wyrazy sygnalizujące relacje, znaczenie z kontekstu, teksty o bateriach, cichej przerwie i spotkaniach autorskich (skrócone). Tabela czasowników polecenia jest teraz w D04, dane liczbowe i porównywanie źródeł w D03.
+- Nowy klocek `czyt-dowod` (`pol_czytanie.js`), zestaw `wniosek` w `pis-ocena`.
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D01.czytanie_ze_zrozumieniem_v3.0.md`.

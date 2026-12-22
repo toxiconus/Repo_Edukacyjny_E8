@@ -354,6 +354,9 @@
   "palnik-gazowy": "klocek",
   "stechiometria": "klocek",
   "nadmiar-substratu": "klocek",
+  "czyt-dowod": "klocek",
+  "czyt-skrot": "klocek",
+  "czyt-luki": "klocek",
   "doswiadczenie": "klocek",
   "rownania-jonowe": "klocek",
   "probowki": "klocek",
@@ -880,6 +883,7 @@
    "POL.04.D06.opowiadanie_tworcze": 1
   },
   "pis-ocena": {
+   "POL.04.D01.czytanie_ze_zrozumieniem": 1,
    "POL.04.D04.odpowiedz_pelna_i_uzasadnienie": 1,
    "POL.04.D05.rozprawka": 1,
    "POL.04.D06.opowiadanie_tworcze": 1,
@@ -1092,6 +1096,15 @@
   },
   "nadmiar-substratu": {
    "R07": 1
+  },
+  "czyt-dowod": {
+   "POL.04.D01.czytanie_ze_zrozumieniem": 1
+  },
+  "czyt-skrot": {
+   "POL.04.D10.streszczenie_i_przeksztalcanie": 1
+  },
+  "czyt-luki": {
+   "POL.04.D10.streszczenie_i_przeksztalcanie": 1
   },
   "doswiadczenie": {
    "C1c_kwasy_zasady_sole": 1,
@@ -1805,6 +1818,9 @@
   "estryfikacja",
   "lek-scena",
   "nadmiar-substratu",
+  "czyt-dowod",
+  "czyt-skrot",
+  "czyt-luki",
   "reakcje-przewidz",
   "osady-dwie-sole",
   "mapa-jonow",

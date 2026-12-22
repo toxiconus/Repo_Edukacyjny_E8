@@ -1317,6 +1317,13 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
     ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
     ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
+  OCE.wniosek = {co: 'Zdanie', op: ['podane wprost', 'wniosek', 'domysł'], pyt: 'Tekst o bibliotece rzeczy: skąd to wiesz?', z: [
+    ['Latem w bibliotece rzeczy często pożycza się namioty.', 0, 'Tekst mówi to dosłownie: „latem namioty”.'],
+    ['To, co ludzie pożyczają, zależy od pory roku.', 1, 'Nikt tego nie napisał, ale wynika to z sanek zimą i namiotów latem.'],
+    ['Właściciel sklepu zarabia mniej niż rok temu.', 2, 'On tak uważa. Tekst nie podaje żadnych danych o jego zarobkach.'],
+    ['Zniszczenia zdarzają się rzadko.', 1, 'Cztery przedmioty z trzystu to mniej więcej jeden na siedemdziesiąt pięć. Liczby są podane, a ocenę wyciągasz sam.'],
+    ['Pani Ewa ufa dziś ludziom bardziej niż na początku.', 1, 'Najpierw się bała, a teraz mówi, że ludzie dbają o wspólne rzeczy.'],
+    ['Wkrótce biblioteka rzeczy powstanie w każdym mieście.', 2, 'Tekst mówi o kilku miastach. O przyszłości nie ma ani słowa.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {

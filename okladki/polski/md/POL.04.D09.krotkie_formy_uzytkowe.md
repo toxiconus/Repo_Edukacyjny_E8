@@ -69,7 +69,9 @@ Drugie miejsce zajmuje termin. „W piątek” to za mało, bo piątków jest wi
 
 Wszystko mieści się w jednym zdaniu. Oto szkielet, który możesz zapamiętać:
 
-> **[Kto]** zaprasza **[kogo]** na **[co]**, które odbędzie się **[kiedy]** o godzinie **[której]** w **[gdzie]**.
+::: karta basic | Szkielet zdania
+**[Kto]** zaprasza **[kogo]** na **[co]**, które odbędzie się **[kiedy]** o godzinie **[której]** w **[gdzie]**.
+:::
 
 Potem dwa zdania z argumentami i podpis. To cały tekst.
 
