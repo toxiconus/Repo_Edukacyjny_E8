@@ -26,7 +26,7 @@ stopka: Matematyka · powtórka E01
 
 ## Jak korzystać z tej powtórki {#jak}
 
-Treści zadań są tu streszczone, więc miej obok siebie arkusz. Przy każdym zadaniu jest **pierwszy ruch**, bo to na nim najczęściej się staje. Zakryj kolumnę z wynikiem i spróbuj sam. Potem zrób **zadanie bliźniacze**: ten sam typ, inne liczby.
+Treści zadań są tu streszczone, więc miej obok siebie arkusz. Pod tabelami jest **tłumacz**: to samo zadanie rozpisane w pięciu krokach, które odsłaniasz po próbie na kartce. Przy każdym zadaniu jest **pierwszy ruch**, bo to na nim najczęściej się staje. Zakryj kolumnę z wynikiem i spróbuj sam. Potem zrób **zadanie bliźniacze**: ten sam typ, inne liczby.
 
 ## 1 | Wykład — trzy pytania przed liczeniem {#wyklad}
 
@@ -52,6 +52,9 @@ Proporcja działa tylko wtedy, gdy podwojenie jednej wielkości podwaja drugą. 
 @klocek row-brak {z="a"} | Zadanie 18 na dwóch paskach
 @opis Przerywana linia to cena prezentu. Pasek „wszyscy po 70 zł” nie sięga do niej o 30 zł. Gdy każdy dołoży 10 zł, pasek przekracza cenę o 40 zł. Dopłata razem wynosi 30 + 40 = 70 zł, czyli 7 osób, a cena 7 · 70 + 30 = 520 zł. Dwa inne zestawy liczb do ćwiczenia: 45 i 50 zł oraz przypadek, w którym dwa razy brakuje. Wniosek: cena jest wspólna dla obu zdań, więc to ona daje równanie.
 
+@klocek zad-tlumacz {z="z7" lista="z7"} | Zadanie 7 w pięciu krokach
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Zadanie 7: dwa paski tej samej długości k. Pierwszy to 9 · l i 3, drugi to 8 · l, 8 i 7. Z równości l + 3 = 15 wynika l = 12 i k = 111. Wniosek: ta sama liczba zapisana dwa razy daje równanie.
+
 ::: karta exam | Bliźniak do 18 (3 pkt)
 Klasa kupuje grę. Jeśli każdy chętny da 35 zł, zabraknie 24 zł. Jeśli każdy da 40 zł, zostanie 21 zł. Ile kosztuje gra?
 :::
@@ -73,6 +76,9 @@ Liczba k podzielona przez 7 daje iloraz l i resztę 2. Podzielona przez 6 daje i
 | 5 | x to liczba banknotów 200 zł, 100 zł jest 2x, a 50 zł jest 2x − 1. Pomnóż liczbę sztuk przez wartość. | **A:** 200x + 100 · 2x + 50(2x − 1) = 950 |
 | 17 | x to namioty dwuosobowe, czteroosobowych jest x − 5, sześcioosobowych 2x. Razem 31. | x = 9, **18 namiotów** |
 
+@klocek zad-tlumacz {z="z5" lista="z5 z17"} | Zadania 5 i 17 na paskach
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Zadanie 5: dwusetki to jeden pasek x, setki dwa paski, pięćdziesiątki dwa paski bez jednej sztuki; po pomnożeniu przez wartość: 200x + 100 · 2x + 50(2x − 1) = 950. Zadanie 17: dwuosobowe jeden pasek, czteroosobowe pasek bez 5, sześcioosobowe dwa paski, razem 31; cztery paski to 36, jeden to 9, sześcioosobowych 18. Wniosek: najpierw paski sztuk, potem równanie.
+
 ::: karta warning | Pułapka w zadaniach 5 i 17
 „Dwuosobowych jest o 5 **więcej** niż czteroosobowych” znaczy, że czteroosobowych jest o 5 **mniej**: x − 5. Sprawdź na małych liczbach: 9 i 4. Tak samo „setek jest o 1 więcej niż pięćdziesiątek” daje 2x − 1 pięćdziesiątek.
 :::
@@ -91,6 +97,9 @@ x — górskie. x + (x − 4) + 2x = 40, 4x = 44, x = 11. Dziecięcych jest **22
 | 10 | Punkty B i D leżą na tej samej wysokości. Odcinek BD (długość 8) dzieli czworokąt na dwa trójkąty o wysokościach 2 i 3. | 8 + 12 = **20** |
 | 14 | Prostokąt 6 na 4 i pół koła o promieniu 3, bo średnica to 6. | **24 + 4,5π** |
 | 20 | Całość 25, białe trójkąty 0,5 i 8. | **16,5 cm²** |
+
+@klocek zad-tlumacz {z="z10" lista="z10 z14"} | Zadania 10 i 14: podziel figurę
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Zadanie 10: czworokąt A (−1, −2), B (4, 1), C (2, 3), D (−4, 1) na kratce, pozioma przekątna BD o długości 8 dzieli go na niebieski trójkąt o wysokości 2 i pomarańczowy o wysokości 3; pola 8 i 12, razem 20. Zadanie 14: prostokąt 6 na 4 i półkole o promieniu 3 na dłuższym boku; pole 24 + 4,5π. Wniosek: dziwną figurę dzielę na proste części.
 
 @klocek fig-reszta {s="5" d="1"} | Zadanie 20: policz białe, a nie zacieniowane
 @opis Kwadrat ABCD o boku 5 cm przecięty pionowym odcinkiem EF (DF = 1 cm) i przekątną AC, które spotykają się w punkcie P. Niebieska część to dwa nieregularne kawałki, białe są dwa trójkąty prostokątne. Kroki: całe pole 25 cm²; białe trójkąty o równych przyprostokątnych 1 i 1 oraz 4 i 4, czyli 0,5 i 8; różnica 25 − 0,5 − 8 = 16,5 cm²; sprawdzenie dwoma trapezami 4,5 + 12 = 16,5. Do wyboru także bok 8 z DF = 2 i bok 6 z DF = 3. Wniosek: gdy część zacieniowana jest dziwna, a biała prosta, odejmij białą od całości.
@@ -111,6 +120,9 @@ Ten sam rysunek, ale bok kwadratu ma 8 cm, a DF = 2 cm. Oblicz pole zacieniowane
 | 15 | Podstawa to trójkąt prostokątny 9 i 12. Policz jego pole 54 i trzeci bok 15 (Pitagoras). | V = **540**, pole boczne 36 · 10 = **360** |
 | 21 | Podstawą jest trapez, choć bryła na nim nie stoi. Pole 12 cm², potem 66 = 12 · BC. | **BC = 5,5 cm** |
 
+@klocek zad-tlumacz {z="z15" lista="z15"} | Zadanie 15: podstawa i pas ścian
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Podstawa: trójkąt prostokątny 9, 12, 15. Obok pas trzech ścian bocznych o szerokościach 9, 12 i 15 oraz wysokości 10, pola 90, 120 i 150. Objętość 54 · 10 = 540, pole boczne 360. Wniosek: ściany są trzy, więc trzeba znać trzeci bok.
+
 @klocek fig-graniastoslup | Zadanie 21: postaw bryłę na właściwej podstawie
 @opis Graniastosłup leżący na ścianie bocznej; dwa jednakowe, równoległe trapezy (boki 2,5 i 3,5 cm, wysokość 4 cm) są niebieskie, a szukana krawędź BC jest czerwona i oznaczona znakiem zapytania. Suwak obraca bryłę o 90°, aż stanie na trapezie; czerwona krawędź jest wtedy wysokością. Kroki: pole trapezu (2,5 + 3,5) : 2 · 4 = 12 cm², zapis 66 = 12 · H, wynik 66 : 12 = 5,5 cm. Drugi zestaw: trapez 2 i 4, wysokość 5, objętość 90, wynik 6 cm. Wniosek: podstawa to jedna z dwóch jednakowych równoległych ścian, a nie ta, na której bryła stoi.
 
@@ -127,6 +139,9 @@ Pole podstawy 60 cm², V = **600 cm³**. Przeciwprostokątna 17 cm, obwód 40 cm
 |---|---|---|
 | 11 | 1,5 minuty mieści się w godzinie 40 razy, więc 600 m · 40. | 24 000 m, czyli **24 km/h** |
 | 12 | Najpierw boki w metrach: 5 · 80 cm = 4 m oraz 4,5 · 80 cm = 3,6 m. | 4 · 3,6 = **14,4 m²** |
+
+@klocek zad-tlumacz {z="z11" lista="z11 z12"} | Zadania 11 i 12: jednostki na rysunku
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Zadanie 11: godzina podzielona na 40 kratek po 1,5 minuty, jedna kratka to 600 m; 40 · 600 m = 24 km, czyli 24 km/h. Zadanie 12: mały prostokąt planu 5 cm na 4,5 cm i duży pokój 4 m na 3,6 m, strzałka „razy 80”; pole 14,4 m². Wniosek: najpierw zamiana, potem liczenie.
 
 ::: karta warning | Pułapka: skala działa na długości
 Pole na planie to 22,5 cm². Pomnożenie go przez 80 daje zły wynik, bo pole rośnie 80 · 80 razy. Zamieniaj boki, a pole licz na końcu.
@@ -146,6 +161,9 @@ a) 3 minuty mieszczą się w godzinie 20 razy: 900 · 20 = 18 000 m, czyli **18 
 | 8 | Średnia pięciu liczb to 105 : 5 = 21. Usunięcie liczby równej średniej nie zmienia średniej. | **21** |
 | 9 | Suma kątów trójkąta to 180°, a kąty przyległe też dają 180°: 110° i 70°. | kąty 40° i 50°: **F, P** |
 | 13 | Trzeci bok musi być większy od 9 − 1 i mniejszy od 9 + 1, więc tylko 9. | równoramienny, obwód **19** |
+
+@klocek zad-tlumacz {z="z8" lista="z8 z9 z13"} | Zadania 8, 9 i 13: co mówi rysunek
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Zadanie 8: liczby 10, 19, 21, 26, 29 na osi, średnia 21 jako punkt równowagi, bo po lewej brakuje 11 + 2 = 13, a po prawej jest za dużo 5 + 8 = 13. Zadanie 9: trójkąt z kątem prostym przy A, 30° przy B, 60° przy C i punktem D na BC; kąt ADB 110°, więc BAD 40° i CAD 50°. Zadanie 13: odcinek 9 i krótki bok 1 obracany wokół jego końca; trzeci bok jest dłuższy niż 8 i krótszy niż 10. Wniosek: dobry rysunek zastępuje długie liczenie.
 
 ::: karta exam | Bliźniaki do 8 i 13 (2 pkt)
 a) Którą z liczb 4, 7, 10, 12, 17 można usunąć, żeby średnia się nie zmieniła? b) Trójkąt ma boki całkowite, dwa z nich to 12 i 1. Jaki ma obwód?
@@ -175,6 +193,9 @@ a) √64 = **8**, nie 10 − 6. b) 3⁶ · 3⁴ : 3⁶ = **81**. c) 4x + 4 − x
 
 Liczby dwucyfrowe o sumie cyfr większej od 15 to: 79, 88, 97 (suma 16), 89, 98 (suma 17) i 99 (suma 18). Jest ich **6**. Przez 11 dzielą się 88 i 99. Prawdopodobieństwo: 2/6 = **1/3**.
 
+@klocek zad-tlumacz {z="z16" lista="z16"} | Zadanie 16: sześć piłeczek
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Piłeczki pogrupowane według sumy cyfr: 16 (79, 88, 97), 17 (89, 98), 18 (99); zielone 88 i 99 dzielą się przez 11. Prawdopodobieństwo 2/6 = 1/3. Wniosek: uporządkowana lista chroni przed pominięciem.
+
 Wypisuj **według sumy cyfr**, od najmniejszej. Wtedy niczego nie pominiesz, a na egzaminie widać Twój sposób.
 
 ::: karta exam | Bliźniak do 16 (2 pkt)
@@ -194,6 +215,9 @@ K, L i M to środki boków AB, BC i CD prostokąta. Trzeba uzasadnić, że pole 
 4. **Policz:** pole KLM = b · (a : 2) : 2 = ab : 4.
 5. **Wniosek:** ab to 4 razy ab : 4.
 
+@klocek zad-tlumacz {z="z19" lista="z19"} | Zadanie 19: osiem jednakowych trójkątów
+@opis Pięć kroków odsłanianych po kolei: pytanie, dane, rysunek, rachunek, sprawdzenie; przed każdym ramka „Teraz Ty”. Prostokąt ABCD, K, L, M to środki boków AB, BC i CD; trójkąt KLM jest fioletowy. Przerywane linie dzielą prostokąt na 8 jednakowych trójkątów prostokątnych, a KLM zawiera 2 z nich, numery 5 i 6. Wniosek: 8 to cztery razy 2, więc pole prostokąta jest 4 razy większe.
+
 ::: karta understand | W skrócie — co jest uzasadnieniem
 Mierzenie rysunku albo podstawienie jednej pary liczb to tylko przykład. Uzasadnienie musi działać dla **każdego** prostokąta, dlatego liczysz na literach a i b.
 :::
@@ -204,6 +228,32 @@ Połączono środki kolejnych boków prostokąta i powstał czworokąt. Uzasadni
 ::: odp | Rozwiązanie
 Boki prostokąta: a i b. W rogach odcięto cztery trójkąty prostokątne o przyprostokątnych a : 2 i b : 2. Każdy ma pole ab : 8, razem ab : 2. Zostaje ab − ab : 2 = **ab : 2**.
 :::
+
+## 10.1 | Za co są punkty w zadaniach otwartych {#punkty}
+
+Zadania 16–21 to połowa wszystkich punktów: 15 z 30. Wielu punktów nie traci się na trudnej matematyce, tylko na braku zapisu.
+
+| Zad. | Pierwszy punkt już za | Komplet za |
+|---|---|---|
+| 16 (2 pkt) | wypisanie liczb o sumie cyfr większej od 15 | wynik 1/3 z zapisem |
+| 17 (2 pkt) | równanie z jedną niewiadomą albo (31 + 5) : 4 | wynik 18 z obliczeniami |
+| 18 (3 pkt) | równanie na liczbę wnuków albo poprawny rysunek | cena 520 zł z obliczeniami |
+| 19 (2 pkt) | oba pola zapisane tymi samymi literami | porównanie pól i wniosek |
+| 20 (3 pkt) | przyprostokątne białych trójkątów albo wymiary trapezów | 16,5 cm² z jednostką |
+| 21 (3 pkt) | metodę liczenia pola trapezu | 5,5 cm z jednostką |
+
+::: karta warning | Sam wynik to 0 punktów
+Nawet poprawna odpowiedź bez obliczeń nie daje nic. Zawsze zostaw ślad: równanie, rysunek z liczbami albo sprawdzenie.
+:::
+
+::: karta basic | Cztery zasady, które ratują punkty
+1. **Nie skreślaj niedokończonego rozwiązania.** Pierwszy krok bywa wart punkt.
+2. **Pomyłka w rachunku** przy dobrej metodzie, konsekwentnie doprowadzonej do końca, kosztuje 1 punkt, a nie wszystkie.
+3. **Jednostka** w zadaniach 20 i 21 należy do wyniku. Jej brak liczy się jak błąd rachunkowy.
+4. **Rysunek też jest rozwiązaniem.** Paski w zadaniu 18, na których widać 7 wnuków i cenę 520 zł, dają komplet punktów.
+:::
+
+W zadaniu 19 działa odwrotna zasada: konkretne liczby zamiast liter to **0 punktów**.
 
 ## 11 | Klinika błędów {#klinika}
 
@@ -305,8 +355,8 @@ Usuwam liczbę równą średniej | średnia się nie zmienia | understand:rozumi
 ## 16 | Źródła {#zrodla}
 
 - Arkusz CKE OMAP-100-2612 z 15 grudnia 2026; treści zadań streszczone. Dane i wyniki z opracowań: szaloneliczby.pl i osmoklasista-online.pl (pobrane 2026-12-22), wszystkie wyniki przeliczone niezależnie. Zadania 18, 20 i 21 porównane ze zdjęciami arkusza.
-- Zasad oceniania CKE nie udało się pobrać. Punktacja zadań bliźniaczych jest autorska.
+- Zasady oceniania CKE do arkusza OMAP-100-2612 (streszczone w §10.1): https://matematyzm.pl/arkusze/M_E8_2026_12_CKE_O.pdf, odczytane 2026-12-22. Punktacja zadań bliźniaczych jest autorska.
 
 ## LOG ZMIAN — 2026-12-22
 
-Nowa powtórka. Nowe klocki `fig-reszta`, `fig-graniastoslup` (plik `mat_figury.js`), użyty `row-brak`. Do zrobienia: audyt W1, porównanie z zasadami oceniania CKE.
+Nowa powtórka. Nowe klocki `fig-reszta`, `fig-graniastoslup` (plik `mat_figury.js`), użyty `row-brak`. Druga zmiana tego samego dnia: tłumacz `zad-tlumacz` w pięciu krokach dla 13 zadań (5, 7–17, 19) i §10.1 z zasadami oceniania CKE. Nic nie usunięto. Do zrobienia: audyt W1.

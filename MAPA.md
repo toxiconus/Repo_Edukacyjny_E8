@@ -3,7 +3,7 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 577 KB)
+## .  (19 pl., 576 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 59 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
@@ -351,7 +351,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (85 pl., 957 KB)
+## chemia/che-modular/engine/src/klocki  (88 pl., 1004 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -662,7 +662,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`C1c_kwasy_zasady_sole.html` 294 KB
 - ⚠`C1c_masy_sklad_procentowy.html` 284 KB
 - ⚠`C1c_wodorki_typy_reakcji.html` 291 KB
-- ⚠`C2m_mol_masa_molowa.html` 143 KB
+- ⚠`C2m_mol_masa_molowa.html` 144 KB
 - ⚠`C2w_wzor_elementarny_rzeczywisty.html` 203 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 140 KB
 - ⚠`C4_doswiadczenia_zbiorczo.html` 155 KB
@@ -766,42 +766,25 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## matematyka  (1 pl., 5 KB)
 - `INDEKS.html` 5 KB
 
-## matematyka/html  (10 pl., 1.2 MB)
+## matematyka/html  (14 pl., 1.8 MB)
+- (zwinięte; `ls matematyka/html`) — duże:
 - ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 136 KB
-- ⚠`MAT.08.E01.probny_e8_2026_12.html` 146 KB
+- ⚠`MAT.08.E01.probny_e8_2026_12.html` 181 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
 - ⚠`MAT.08.G02.pola_i_bryly.html` 138 KB
+- ⚠`MAT.08.G03.katy_i_wielokaty.html` 128 KB
+- ⚠`MAT.08.G04.uklad_wspolrzednych.html` 124 KB
 - ⚠`MAT.08.L01.potegi_i_pierwiastki.html` 125 KB
-- ⚠`MAT.08.P01.procenty.html` 127 KB
-- ⚠`MAT.08.P02.proporcje_i_jednostki.html` 125 KB
-- ⚠`MAT.08.R01.rownania_zadania_tekstowe.html` 146 KB
-- ⚠`MAT.08.S01.srednia_i_prawdopodobienstwo.html` 126 KB
-- `index.html` 2 KB
+- ⚠`MAT.08.L02.podzielnosc_i_ulamki.html` 121 KB
 
-## matematyka/lekcje_md  (9 pl., 164 KB)
-- `MAT.08.A01.mnozenie_nawiasow_wzory.md` 20 KB
-- `MAT.08.E01.probny_e8_2026_12.md` 17 KB
-- `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
-- `MAT.08.G02.pola_i_bryly.md` 19 KB
-- `MAT.08.L01.potegi_i_pierwiastki.md` 13 KB
-- `MAT.08.P01.procenty.md` 19 KB
-- `MAT.08.P02.proporcje_i_jednostki.md` 13 KB
-- `MAT.08.R01.rownania_zadania_tekstowe.md` 24 KB
-- `MAT.08.S01.srednia_i_prawdopodobienstwo.md` 14 KB
+## matematyka/lekcje_md  (13 pl., 235 KB)
+- (zwinięte; `ls matematyka/lekcje_md`)
 
 ## matematyka/plany  (1 pl., 3 KB)
 - `MAPA_ZPE.md` 3 KB
 
-## matematyka/slowniki  (9 pl., 6 KB)
-- `MAT-A01_slownik.md` 1 KB
-- `MAT-E01_slownik.md` 1 KB
-- `MAT-G01_slownik.md` 1 KB
-- `MAT-G02_slownik.md` 1 KB
-- `MAT-L01_slownik.md` 1 KB
-- `MAT-P01_slownik.md` 1 KB
-- `MAT-P02_slownik.md` 1 KB
-- `MAT-R01_slownik.md` 1 KB
-- `MAT-S01_slownik.md` 1 KB
+## matematyka/slowniki  (13 pl., 9 KB)
+- (zwinięte; `ls matematyka/slowniki`)
 
 ## narzedzia  (38 pl., 211 KB)
 - (zwinięte; `ls narzedzia`)
@@ -863,27 +846,19 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 56 KB
 - ⚠`BIO.02.L014.jak_komorki_ciala_powstaja_i.md` 61 KB
 
-## okladki/matematyka/html  (9 pl., 1.2 MB)
+## okladki/matematyka/html  (13 pl., 1.8 MB)
+- (zwinięte; `ls okladki/matematyka/html`) — duże:
 - ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 136 KB
-- ⚠`MAT.08.E01.probny_e8_2026_12.html` 146 KB
+- ⚠`MAT.08.E01.probny_e8_2026_12.html` 181 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
 - ⚠`MAT.08.G02.pola_i_bryly.html` 138 KB
+- ⚠`MAT.08.G03.katy_i_wielokaty.html` 128 KB
+- ⚠`MAT.08.G04.uklad_wspolrzednych.html` 124 KB
 - ⚠`MAT.08.L01.potegi_i_pierwiastki.html` 125 KB
-- ⚠`MAT.08.P01.procenty.html` 127 KB
-- ⚠`MAT.08.P02.proporcje_i_jednostki.html` 125 KB
-- ⚠`MAT.08.R01.rownania_zadania_tekstowe.html` 146 KB
-- ⚠`MAT.08.S01.srednia_i_prawdopodobienstwo.html` 126 KB
+- ⚠`MAT.08.L02.podzielnosc_i_ulamki.html` 121 KB
 
-## okladki/matematyka/md  (9 pl., 164 KB)
-- `MAT.08.A01.mnozenie_nawiasow_wzory.md` 20 KB
-- `MAT.08.E01.probny_e8_2026_12.md` 17 KB
-- `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
-- `MAT.08.G02.pola_i_bryly.md` 19 KB
-- `MAT.08.L01.potegi_i_pierwiastki.md` 13 KB
-- `MAT.08.P01.procenty.md` 19 KB
-- `MAT.08.P02.proporcje_i_jednostki.md` 13 KB
-- `MAT.08.R01.rownania_zadania_tekstowe.md` 24 KB
-- `MAT.08.S01.srednia_i_prawdopodobienstwo.md` 14 KB
+## okladki/matematyka/md  (13 pl., 235 KB)
+- (zwinięte; `ls okladki/matematyka/md`)
 
 ## okladki/olimpiada/html  (9 pl., 725 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 80 KB
@@ -945,9 +920,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls olimpiada/LKO_pakiet/html`) — duże:
 - ⚠`LKO_A1_symulacja_etap_I.html` 126 KB
 - ⚠`LKO_B1B2_zestawy_treningowe.html` 114 KB
-- ⚠`LKO_DIAG_diagnoza_wejsciowa.html` 116 KB
+- ⚠`LKO_DIAG_diagnoza_wejsciowa.html` 117 KB
 - ⚠`LKO_DOSW_katalog_doswiadczen.html` 137 KB
-- ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 191 KB
+- ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 192 KB
 - ⚠`LKO_METALE_szereg_jonowe_otrzymywanie.html` 187 KB
 - ⚠`LKO_ORG01_alkany.html` 227 KB
 - ⚠`LKO_ORG02_alkeny.html` 217 KB
@@ -1366,7 +1341,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (85 pl., 957 KB)
+## wizualizacje-projekty/baza-mala/klocki  (88 pl., 1004 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

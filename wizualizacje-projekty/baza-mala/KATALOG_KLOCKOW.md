@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1037 KB |
+| `klocki` | kopia folderu | 1053 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -160,7 +160,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-P01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_procenty.js`
 - **MAT-R01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`
 - **MAT-A01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_nawiasy.js`
-- **MAT-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`, `mat_figury.js`
+- **MAT-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`, `mat_figury.js`, `mat_tekstowe.js`
 - **MAT-G02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_bryly.js`
 - **ANG-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
 - **L026**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`

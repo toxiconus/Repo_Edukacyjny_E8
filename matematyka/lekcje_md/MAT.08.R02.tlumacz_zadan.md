@@ -105,7 +105,7 @@ Najwygodniej oznaczyć przez x **najmniejszą** albo tę, z którą porównywane
 
 ## 4 | Zadania z próbnego egzaminu pięcioma krokami {#probny}
 
-Treści są streszczone własnymi słowami. Pełna analiza wszystkich zadań jest w lekcji MAT-E01.
+Treści są streszczone własnymi słowami. Trzynaście kolejnych zadań z arkusza, każde z rysunkiem i pięcioma krokami, jest w lekcji MAT-E01.
 
 ### Zadanie 18: składka na prezent
 

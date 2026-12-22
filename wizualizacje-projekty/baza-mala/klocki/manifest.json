@@ -619,7 +619,8 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_rownania.js",
-      "mat_figury.js"
+      "mat_figury.js",
+      "mat_tekstowe.js"
     ],
     "MAT-G02": [
       "klocki.js",
