@@ -98,7 +98,8 @@
     "pol_przecinek.js": "polski: interpunkcja — pis-przecinek (stawianie przecinków dotknięciem); t = spojniki | ktory | imieslow | pulapki | tekst",
     "pol_formy.js": "polski: krótkie formy — pis-elementy (zaznacz elementy zaproszenia, punktacja CKE)",
     "pol_korekta.js": "polski: lek-scena (jedna scena, trzy tematy), pis-korekta (znajdź błędy w tekście); t = rozprawka | opowiadanie | jezyk",
-    "pol_czytanie.js": "polski: czytanie — czyt-dowod (wskaż zdanie-dowód), czyt-skrot (wykreśl szczegóły), czyt-luki (streszczenie z lukami)"
+    "pol_czytanie.js": "polski: czytanie — czyt-dowod (wskaż zdanie-dowód), czyt-skrot (wykreśl szczegóły), czyt-luki (streszczenie z lukami)",
+    "pol_dane.js": "polski: czyt-dane — wykres z uciętą osią, suma a średnia na dzień"
   },
   "lekcje": {
     "P01": [
@@ -933,6 +934,19 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "pol_czytanie.js"
+    ],
+    "POL-D02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_wypracowanie.js"
+    ],
+    "POL-D03": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_wypracowanie.js",
+      "pol_dane.js"
     ]
   },
   "css": [

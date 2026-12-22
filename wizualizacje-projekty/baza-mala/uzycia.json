@@ -271,6 +271,7 @@
   "detektor-tlenku": "klocek",
   "reaktor-tlenku": "klocek",
   "trend-tlenkow": "klocek",
+  "czyt-dane": "klocek",
   "lancuch-przemian": "klocek",
   "karta-bhp": "klocek",
   "uklad-okresowy": "klocek",
@@ -844,6 +845,9 @@
   "trend-tlenkow": {
    "N02": 1
   },
+  "czyt-dane": {
+   "POL.04.D03.wnioskowanie_i_laczenie_informacji": 1
+  },
   "lancuch-przemian": {
    "N02": 3,
    "N05": 1
@@ -884,6 +888,8 @@
   },
   "pis-ocena": {
    "POL.04.D01.czytanie_ze_zrozumieniem": 1,
+   "POL.04.D02.fakt_opinia_teza_argument_wniosek": 3,
+   "POL.04.D03.wnioskowanie_i_laczenie_informacji": 1,
    "POL.04.D04.odpowiedz_pelna_i_uzasadnienie": 1,
    "POL.04.D05.rozprawka": 1,
    "POL.04.D06.opowiadanie_tworcze": 1,
@@ -1793,6 +1799,7 @@
   "detektor-tlenku",
   "reaktor-tlenku",
   "trend-tlenkow",
+  "czyt-dane",
   "uklad-okresowy",
   "pis-elementy",
   "profil-energii",

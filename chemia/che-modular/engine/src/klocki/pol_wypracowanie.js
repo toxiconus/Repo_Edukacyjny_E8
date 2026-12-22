@@ -111,6 +111,33 @@
     ['Zniszczenia zdarzają się rzadko.', 1, 'Cztery przedmioty z trzystu to mniej więcej jeden na siedemdziesiąt pięć. Liczby są podane, a ocenę wyciągasz sam.'],
     ['Pani Ewa ufa dziś ludziom bardziej niż na początku.', 1, 'Najpierw się bała, a teraz mówi, że ludzie dbają o wspólne rzeczy.'],
     ['Wkrótce biblioteka rzeczy powstanie w każdym mieście.', 2, 'Tekst mówi o kilku miastach. O przyszłości nie ma ani słowa.']]};
+  OCE.fakt = {co: 'Zdanie', op: ['fakt', 'opinia'], pyt: 'Czy to zdanie da się sprawdzić, czy ocenia?', z: [
+    ['„Zemstę” napisał Aleksander Fredro.', 0, 'Wystarczy zajrzeć na okładkę.'],
+    ['„Zemsta” to najzabawniejsza polska komedia.', 1, 'Słowo „najzabawniejsza” zależy od gustu. Nie ma na to miarki.'],
+    ['Mount Everest ma 5000 metrów wysokości.', 0, 'Zdanie jest nieprawdziwe, ale podaje coś, co można sprawdzić. Ma postać faktu, tylko błędnego. Szczyt ma około 8849 m.'],
+    ['Wycieczka trwała zdecydowanie za długo.', 1, '„Za długo” to ocena. Faktem byłoby: „Wycieczka trwała sześć godzin”.'],
+    ['Według ankiety 28 z 40 uczniów lubi stołówkę.', 0, 'Faktem jest wynik ankiety. Opiniami były odpowiedzi poszczególnych uczniów.'],
+    ['Każdy powinien przeczytać „Małego Księcia”.', 1, '„Powinien” wyraża stanowisko. W rozprawce to zdanie mogłoby być tezą.']]};
+  OCE.rola = {co: 'Zdanie', op: ['teza', 'argument', 'przykład', 'wniosek'], pyt: 'Jaką rolę pełni zdanie w wypowiedzi o szkolnym ogródku?', z: [
+    ['Nasza szkoła powinna założyć ogródek.', 0, 'To stanowisko, którego autor będzie bronić.'],
+    ['Opieka nad roślinami uczy systematyczności.', 1, 'To powód: odpowiada na pytanie „dlaczego?”.'],
+    ['Klasa 6a przez dwa miesiące codziennie podlewała pomidory i zebrała cztery skrzynki.', 2, 'Konkretna klasa i konkretne zdarzenie.'],
+    ['Własne warzywa pokazują też, ile pracy kosztuje jedzenie.', 1, 'Drugi powód, inny niż pierwszy.'],
+    ['Ogródek warto więc założyć, jeśli znajdą się opiekunowie na wakacje.', 3, 'Zbiera rozważania i wraca do tezy. Poznajesz po słowie „więc”.']]};
+  OCE.chwyt = {co: 'Wypowiedź', op: ['uczciwy argument', 'nieuczciwy chwyt'], pyt: 'Czy to rzetelnie uzasadnia stanowisko?', z: [
+    ['Nie słuchajmy Kuby, przecież on ma dwóję z matematyki.', 1, 'Atak na osobę. Ocena z matematyki nie mówi nic o tym, czy pomysł Kuby jest dobry.'],
+    ['Pojemnik na baterie warto ustawić przy wejściu, bo mija go każdy uczeń.', 0, 'Powód dotyczy sprawy i da się go sprawdzić.'],
+    ['Wszyscy tak robią, więc to musi być dobre.', 1, 'Odwołanie do tłumu. Popularność nie jest dowodem.'],
+    ['Albo kupimy tablety, albo szkoła upadnie.', 1, 'Fałszywy wybór: ukrywa wszystkie inne możliwości.'],
+    ['Mój kuzyn nie uczył się i zdał, więc nauka jest niepotrzebna.', 1, 'Jeden przypadek nie dowodzi reguły.'],
+    ['Zajęcia warto zacząć później, bo w ankiecie połowa klasy skarży się na niewyspanie.', 0, 'Jest dana i związek ze sprawą. Można dyskutować, ale argument jest uczciwy.']]};
+  OCE.granica = {co: 'Wniosek', op: ['można tak napisać', 'za daleko'], pyt: 'W marcu z wypożyczalni gier skorzystało 16 osób, w kwietniu 24. W kwietniu na stronie szkoły pojawiła się instrukcja.', z: [
+    ['W kwietniu z wypożyczalni skorzystało więcej osób niż w marcu.', 0, '24 to więcej niż 16. Czysty odczyt danych.'],
+    ['Liczba użytkowników wzrosła o połowę.', 0, 'Wzrost o 8, a 8 to połowa z 16, czyli 50%.'],
+    ['Instrukcja sprawiła, że przyszło więcej osób.', 1, 'To możliwe, ale nieudowodnione. W kwietniu mogło się zmienić także coś innego.'],
+    ['Instrukcja mogła zachęcić część uczniów.', 0, 'Słowo „mogła” uczciwie pokazuje, że to przypuszczenie.'],
+    ['W maju skorzystają 32 osoby.', 1, 'Dwa miesiące to za mało, żeby przewidywać trzeci.'],
+    ['Uczniowie wolą gry od książek.', 1, 'O książkach nie ma tu żadnych danych.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {

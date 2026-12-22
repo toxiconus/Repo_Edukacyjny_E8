@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D03 · Wnioskowanie i łączenie informacji</title>
+<title>POL-D03 · Wnioskowanie: ile wolno powiedzieć na podstawie danych</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,212 +719,668 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D03 Wnioskowanie i łączenie informacji</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D03 Wnioskowanie: ile wolno powiedzieć na podstawie danych</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D03</div><h1>Wnioskowanie i łączenie informacji</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Czym jest wnioskowanie?</a><a class="toc-link" href="#s2">2. Cztery poziomy pewności</a><a class="toc-link" href="#s3">3. Nie myl następstwa z przyczyną</a><a class="toc-link" href="#s4">4. Wnioskowanie z kilku informacji</a><a class="toc-link" href="#s5">5. Wnioskowanie z dwóch tekstów</a><a class="toc-link" href="#s6">6. Ćwiczenia</a><a class="toc-link" href="#s7">7. Klucz</a><a class="toc-link" href="#s8">8. Test końcowy</a><a class="toc-link" href="#s9">9. Wnioskowanie z przemilczeń i ograniczeń</a><a class="toc-link" href="#s10">10. Dodatkowy zestaw ćwiczeń</a><a class="toc-link" href="#s11">11. Pełne zadanie z kluczem — wniosek krok po kroku</a><a class="toc-link" href="#s12">12. Błędy językowe we wnioskach</a><a class="toc-link" href="#s13">13. Procedura wnioskowania z dwóch źródeł — kontrola porównywalności</a><a class="toc-link" href="#s14">14. Zadanie: odczyt danych i ostrożny wniosek</a><a class="toc-link" href="#s15">15. Ćwiczenie: sprzeczność czy różnica perspektyw?</a><a class="toc-link" href="#s16">16. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Czym jest wnioskowanie?</div>
-<p>Wnioskowanie polega na wyprowadzeniu nowej informacji z przesłanek. W zadaniach językowych przesłankami są zwykle zdania tekstu, dane z tabeli, fragmenty dwóch materiałów albo informacje o bohaterze. Poprawny wniosek musi wynikać z przesłanek i nie może być od nich silniejszy.</p>
-<p><strong>Przesłanka</strong> — informacja, na której opieramy rozumowanie.
-<strong>Wniosek</strong> — stwierdzenie, które z przesłanek wynika.
-<strong>Hipoteza</strong> — możliwe wyjaśnienie, które trzeba sprawdzić.
-<strong>Kontrprzykład</strong> — przypadek, który podważa zbyt ogólne twierdzenie.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Cztery poziomy pewności</div>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D03</div><h1>Wnioskowanie: ile wolno powiedzieć na podstawie danych</h1><p class="lead">Dobry wniosek jest jak dobrze dopasowany but: nie za ciasny i nie za duży. Nauczysz się mówić dokładnie tyle, ile wynika z tekstu, tabeli i wykresu.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">WNIOSKI</span> <span class="level-badge level-exam">DWA TEKSTY</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: wyciąganie wniosków, porównywanie informacji z różnych tekstów, odczytywanie danych z tabel i wykresów, krytyczne czytanie</span><span><b>Powiązania:</b> czytanie (D01), fakt i opinia (D02), odpowiedź z uzasadnieniem (D04), mapa i wykresy (matematyka), próbny egzamin (E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — cztery schodki pewności</a><a class="toc-link" href="#przyczyna">2. Po nie znaczy przez</a><a class="toc-link" href="#dane">3. Dane, które mówią co innego, niż wyglądają</a><a class="toc-link" href="#dwa-teksty">4. Wykład — dwa teksty, jedna sprawa</a><a class="toc-link" href="#milczenie">5. Gdy tekst milczy</a><a class="toc-link" href="#literacki">6. Wnioski z tekstu literackiego</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#mapa">8. Mapa pojęć</a><a class="toc-link" href="#zadania">9. Zadania</a><a class="toc-link" href="#konkurs">10. Poziom konkursowy</a><a class="toc-link" href="#test">11. Test</a><a class="toc-link" href="#slownik">12. Słownik</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">15. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li><strong>Wprost podane:</strong> tekst stwierdza, że w projekcie uczestniczyło 18 osób.</li>
-<li><strong>Silnie uzasadnione:</strong> uczestnicy mieli możliwość zapoznania się z materiałami, skoro tekst mówi, że otrzymali je przed spotkaniem.</li>
-<li><strong>Możliwe, ale niepotwierdzone:</strong> materiały mogły wpłynąć na aktywność uczestników.</li>
-<li><strong>Bez podstaw:</strong> wszyscy uczestnicy byli zadowoleni i nauczyli się więcej.</li>
-</ol>
-<p>W odpowiedzi trzeba zachować ten sam poziom pewności, który dopuszczają dane.</p>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Nie myl następstwa z przyczyną</div>
-<p>Jeśli wydarzenie B nastąpiło po wydarzeniu A, nie oznacza to automatycznie, że A spowodowało B. Mogły zadziałać inne czynniki albo oba zjawiska mogły mieć wspólną przyczynę.</p>
-<p>Przykład: po spotkaniu autorskim wzrosła liczba wypożyczeń. To obserwacja. Spotkanie mogło przyczynić się do wzrostu, ale jeśli równocześnie rozpoczął się projekt czytelniczy, nie można przypisać całego efektu jednemu działaniu.</p>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Wnioskowanie z kilku informacji</div>
-<p>W zadaniach wieloelementowych najpierw wypisz informacje osobno, a dopiero potem je połącz. Nie łącz informacji tylko dlatego, że występują blisko siebie.</p>
-<p>Przykład:</p>
-<ul>
-<li>W poniedziałek biblioteka była zamknięta.</li>
-<li>We wtorek wypożyczono 40 książek.</li>
-<li>W środę odbyło się spotkanie z pisarzem.</li>
-</ul>
-<p>Nie wynika z tego, że spotkanie spowodowało wtorkową liczbę wypożyczeń — wydarzenie miało miejsce później.</p>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Wnioskowanie z dwóch tekstów</div>
-<p>Teksty mogą:</p>
-<ul>
-<li>potwierdzać się;</li>
-<li>uzupełniać;</li>
-<li>opisywać ten sam problem z różnych perspektyw;</li>
-<li>przedstawiać sprzeczne dane;</li>
-<li>dotyczyć podobnego, ale nie identycznego zjawiska.</li>
-</ul>
-<p>Przed połączeniem sprawdź, czy odnoszą się do tej samej grupy, okresu, pojęcia i metody. Deklaracja w ankiecie nie jest tym samym co zachowanie zaobserwowane w praktyce.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenia</div>
-<h3>Ćwiczenie 1</h3>
-<p class="mini-note">W pierwszym tygodniu warsztatów uczestniczyło 12 osób, a w trzecim — 19. W tym okresie organizatorzy wysłali dwa przypomnienia. Nie zebrano danych o powodach dołączenia nowych uczestników.</p>
-<ol>
-<li>Podaj dwie informacje jawne.</li>
-<li>Sformułuj jeden uzasadniony wniosek.</li>
-<li>Wskaż twierdzenie, którego tekst nie potwierdza.</li>
-<li>Wyjaśnij, dlaczego nie można stwierdzić, że wzrost spowodowały przypomnienia.</li>
-</ol>
-<h3>Ćwiczenie 2</h3>
-<p>Tekst A: „W ankiecie 60% respondentów zadeklarowało, że lubi pracę w małych grupach”.
-Tekst B: „Podczas jednego projektu większość zespołów szybko podzieliła zadania”.</p>
-<ol>
-<li>Co wynika z A?</li>
-<li>Co wynika z B?</li>
-<li>Czy oba teksty mówią o tym samym? Uzasadnij.</li>
-<li>Podaj jeden wniosek ostrożny i jeden wniosek zbyt daleko idący.</li>
-</ol>
-<h3>Ćwiczenie 3 — kontrargument</h3>
-<p class="mini-note">Zwolennicy szkolnego ogródka twierdzą, że uczniowie dzięki niemu uczą się odpowiedzialności. Krytycy zauważają, że opieka nad roślinami wymaga czasu również podczas wakacji. W jednej szkole dyżury wakacyjne podjęli wolontariusze.</p>
-<p>Czy przykład jednej szkoły dowodzi, że problem opieki wakacyjnej można rozwiązać wszędzie? Napisz odpowiedź i uzasadnij ją dwoma przesłankami.</p>
-<h3>Ćwiczenie 4 — poziom konkursowy</h3>
-<p class="mini-note">Po wprowadzeniu nowych oznaczeń w bibliotece uczniowie szybciej odnajdywali książki podczas dwóch obserwowanych przerw. Obserwatorzy nie mierzyli jednak czasu wcześniej, a w badanym okresie bibliotekarz pomagał uczniom częściej niż zwykle.</p>
-<ol>
-<li>Jakie stwierdzenie jest potwierdzone?</li>
-<li>Jakie ograniczenia ma obserwacja?</li>
-<li>Czy można uznać, że oznaczenia były przyczyną szybszego odnajdywania książek?</li>
-<li>Zaproponuj lepszy sposób sprawdzenia skuteczności oznaczeń.</li>
+<li>Powiedzieć, <strong>z jakich zdań</strong> wynika mój wniosek.</li>
+<li>Nie twierdzić więcej, niż pozwala tekst.</li>
+<li>Wiedzieć, że <strong>po</strong> nie znaczy <strong>przez</strong>.</li>
+<li>Porównać dwa teksty <strong>w tej samej sprawie</strong>: co łączy, co różni.</li>
+<li>Przy wykresie sprawdzić <strong>oś, jednostki, tytuł, okres</strong>.</li>
+<li>Odróżnić wzrost <strong>liczby</strong> od wzrostu <strong>średniej</strong> lub <strong>procentu</strong>.</li>
+<li>Używać słów: <em>może, prawdopodobnie, w tej grupie, tekst nie podaje</em>.</li>
 </ol>
 </section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Klucz</div>
-<p><strong>Ćwiczenie 1:</strong> 1. Liczba uczestników wzrosła z 12 do 19; wysłano dwa przypomnienia. 2. W czasie warsztatów wzrosła liczba uczestników. 3. „Przypomnienia na pewno spowodowały wzrost”. 4. Brak danych o przyczynach, a możliwe są inne wyjaśnienia.</p>
-<p><strong>Ćwiczenie 2:</strong> A dotyczy deklaracji 60% badanej grupy; B opisuje zachowanie większości zespołów w jednym projekcie. Nie są to identyczne dane. Ostrożny wniosek: część respondentów deklaruje preferencję pracy w grupach, a w konkretnym projekcie zespoły dzieliły zadania. Zbyt daleko idący: wszyscy uczniowie zawsze najlepiej pracują w grupach.</p>
-<p><strong>Ćwiczenie 3:</strong> Nie. Tekst podaje jeden przykład, ale szkoły mogą różnić się organizacją i liczbą wolontariuszy; nie ma dowodu, że wszędzie uda się zapewnić opiekę.</p>
-<p><strong>Ćwiczenie 4:</strong> Potwierdzono szybsze odnajdywanie książek podczas dwóch obserwowanych przerw. Nie ma porównania z okresem wcześniejszym, a pomoc bibliotekarza mogła wpłynąć na wynik. Nie da się przypisać efektu wyłącznie oznaczeniom. Można porównać podobne zadania przed i po zmianie, z podobnym poziomem pomocy i większą liczbą obserwacji.</p>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Test końcowy</div>
-<p>Napisz krótką odpowiedź na pytanie: „Dlaczego w tekstach informacyjnych należy odróżniać obserwację od wyjaśnienia przyczyny?”. W odpowiedzi użyj przykładu i wyjaśnij, czego nie można stwierdzić bez dodatkowych danych.</p>
-<h3>Samoocena</h3>
-<p>Potrafię oddzielać fakty od hipotez, łączyć dane bez dopowiadania, zauważać ograniczenia próby i metody oraz wskazywać, kiedy wniosek jest zbyt szeroki.</p>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Wnioskowanie z przemilczeń i ograniczeń</div>
-<p>Brak informacji nie zawsze dowodzi, że dane zjawisko nie wystąpiło. Jeśli tekst nie wspomina o niezadowoleniu uczestników, nie można od razu wnioskować, że wszyscy byli zadowoleni. Jeśli autor nie podaje kosztów, nie znaczy to, że rozwiązanie było bezpłatne. W odpowiedzi odróżniaj:</p>
-<ul>
-<li>„tekst nie informuje, czy…” — bezpieczne stwierdzenie o granicy źródła;</li>
-<li>„nie wydarzyło się…” — stwierdzenie o rzeczywistości, wymagające dowodu;</li>
-<li>„prawdopodobnie…” — hipoteza, którą należy oprzeć na przesłankach i oznaczyć jako niepewną.</li>
-</ul>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Dodatkowy zestaw ćwiczeń</div>
-<h3>A. Czy wniosek wynika z danych?</h3>
-<p class="mini-note">W marcu z biblioteki wypożyczono 240 książek, a w kwietniu 300. W kwietniu biblioteka zorganizowała spotkanie czytelnicze i uruchomiła nową półkę tematyczną.</p>
-<p>Oceń:</p>
-<ol>
-<li>W kwietniu wypożyczono o 60 książek więcej niż w marcu.</li>
-<li>Spotkanie czytelnicze spowodowało cały wzrost.</li>
-<li>Wzrost mógł mieć związek z jedną lub obiema nowymi inicjatywami.</li>
-<li>Wszyscy uczniowie zaczęli czytać częściej.</li>
-</ol>
-<p><strong>Klucz:</strong> 1. Wynika wprost z danych. 2. Nie wynika — nie można odseparować wpływu spotkania i półki ani innych czynników. 3. Możliwa hipoteza, nie pewny fakt. 4. Brak podstaw.</p>
-<h3>B. Połącz dwa źródła</h3>
-<p>Źródło 1: „W ankiecie 45% uczniów zadeklarowało, że czyta codziennie”.
-Źródło 2: „W dzienniczkach czytania oddanych przez część klasy większość wpisów dotyczyła trzech dni w tygodniu”.</p>
-<p>Napisz dwa zdania, które rzetelnie zestawiają wyniki, nie zakładając, że badano te same osoby i ten sam okres, jeśli tekst tego nie mówi.</p>
-<p><strong>Przykład:</strong> „Ankieta wskazuje, że 45% respondentów deklaruje codzienne czytanie. Dzienniczki części klasy pokazują inny wzór aktywności w analizowanych wpisach, ale bez informacji o doborze uczestników i okresie nie można uznać tych wyników za bezpośrednio sprzeczne”.</p>
-<h3>C. Wniosek z danych liczbowych</h3>
-<p>Jeśli liczba uczestników wzrosła z 20 do 30, oblicz wzrost bezwzględny (10 osób) i procentowy (50%). Nie pisz „wzrost o 10%” — to inna wartość. W tekstach z danymi zawsze sprawdzaj, czy pytanie dotyczy liczby, różnicy, procentu czy punktów procentowych.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Pełne zadanie z kluczem — wniosek krok po kroku</div>
-<p class="mini-note">W pierwszym miesiącu działania szkolnej wypożyczalni gier skorzystało z niej 16 uczniów. W drugim miesiącu — 24. W tym samym czasie samorząd umieścił na stronie szkoły instrukcję korzystania z wypożyczalni. Nie zebrano informacji, czy wzrost wynikał z publikacji instrukcji, większej liczby dostępnych gier czy poleceń koleżeńskich.</p>
-<p><strong>Polecenia:</strong></p>
-<ol>
-<li>Zapisz dwie informacje jawne.</li>
-<li>Oblicz, o ile osób wzrosła liczba użytkowników.</li>
-<li>Sformułuj najdalej idący bezpieczny wniosek.</li>
-<li>Podaj dwie hipotezy wyjaśniające wzrost.</li>
-<li>Wyjaśnij, dlaczego nie można uznać jednej z hipotez za udowodnioną.</li>
-<li>Zaproponuj, jakie dane warto zbierać w kolejnym miesiącu.</li>
-</ol>
-<p><strong>Klucz:</strong> 1. W pierwszym miesiącu skorzystało 16 osób, w drugim 24; opublikowano instrukcję. 2. Wzrost o 8 osób. 3. W drugim miesiącu z wypożyczalni skorzystało więcej uczniów niż w pierwszym. 4. Wpływ instrukcji; większy wybór gier; polecenia koleżeńskie — wystarczą dwie sensowne hipotezy. 5. Współwystępowanie nie dowodzi przyczyny, a tekst wymienia kilka możliwych czynników. 6. Liczbę dostępnych gier, źródło informacji o wypożyczalni, liczbę wypożyczeń i porównywalne dane z kolejnych miesięcy.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Błędy językowe we wnioskach</div>
-<p>Unikaj słów „zawsze”, „wszyscy”, „nikt”, „na pewno”, „udowadnia”, gdy dane są ograniczone. Często trafniejsze są formuły: „tekst wskazuje”, „można przypuszczać”, „wynik sugeruje”, „na podstawie podanych danych nie da się ustalić”. Nie osłabiaj jednak bez potrzeby informacji, która jest podana wprost — jeśli tekst jednoznacznie podaje liczbę, nie pisz „być może było 24 uczestników”. Ostrożność ma odpowiadać rzeczywistemu poziomowi niepewności.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Procedura wnioskowania z dwóch źródeł — kontrola porównywalności</div>
-<p>Zanim połączysz dwa źródła, sprawdź pięć wymiarów:</p>
-<ol>
-<li><strong>Kogo badano?</strong> Ta sama grupa, różne grupy czy brak informacji?</li>
-<li><strong>Kiedy zebrano dane?</strong> Ten sam okres czy różne terminy?</li>
-<li><strong>Co mierzono?</strong> Deklarację, zachowanie, wynik testu, liczbę zdarzeń czy opinię?</li>
-<li><strong>Jak mierzono?</strong> Ankietą, obserwacją, rejestrem, testem czy oceną eksperta?</li>
-<li><strong>Jaki jest zakres danych?</strong> Cała populacja, próba, pojedynczy przypadek czy przykład ilustracyjny?</li>
-</ol>
-<p>Jeżeli choć jeden z tych wymiarów jest inny, wyniki nadal można zestawić, ale trzeba nazwać różnicę. Nie nazywaj ich sprzecznymi bez sprawdzenia, czy naprawdę odpowiadają na to samo pytanie.</p>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Zadanie: odczyt danych i ostrożny wniosek</div>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Okres</th><th>Liczba wypożyczeń</th><th>Liczba dni otwarcia</th></tr></thead>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>Marzec</td><td>180</td><td>20</td></tr>
-<tr><td>Kwiecień</td><td>198</td><td>22</td></tr>
+<tr><td><strong>przesłanka</strong></td><td>informacja, z której wnioskuję</td><td>W kwietniu było 22 dni otwarcia.</td></tr>
+<tr><td><strong>wniosek</strong></td><td>to, co z niej wynika</td><td>Biblioteka działała dłużej niż w marcu.</td></tr>
+<tr><td><strong>hipoteza</strong></td><td>możliwe wyjaśnienie do sprawdzenia</td><td>Może pomogła pogoda.</td></tr>
+<tr><td><strong>przyczyna</strong></td><td>to, co naprawdę spowodowało skutek</td><td></td></tr>
+<tr><td><strong>próba</strong></td><td>grupa, którą zbadano</td><td>dwie klasy</td></tr>
+<tr><td><strong>średnia</strong></td><td>suma podzielona przez liczbę składników</td><td>180 : 20 = 9</td></tr>
 </tbody></table></div>
-<p><strong>Polecenia:</strong></p>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Liczba uczestników wzrosła z 20 do 30. O ile osób i o ile procent?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>O 10 osób i o 50%, bo 10 to połowa z 20. Nie „o 10%”.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — cztery schodki pewności</div>
+<p>Zosia widzi rano mokrą ulicę. Co może powiedzieć?</p>
 <ol>
-<li>O ile wzrosła łączna liczba wypożyczeń?</li>
-<li>Czy sama różnica 18 wypożyczeń dowodzi, że uczniowie częściej korzystali z biblioteki w każdym dniu?</li>
-<li>Oblicz średnią liczbę wypożyczeń na dzień dla obu miesięcy.</li>
-<li>Sformułuj wniosek zgodny z danymi.</li>
-<li>Wymień jedną informację, której tabela nie pokazuje.</li>
+<li><strong>„Ulica jest mokra.”</strong> To widzi. Pewne.</li>
+<li><strong>„Coś ją zmoczyło.”</strong> Tego nie widziała, ale inaczej być nie może. Mocny wniosek.</li>
+<li><strong>„Pewnie w nocy padało.”</strong> Bardzo możliwe. Ale mogła też przejechać polewaczka. Hipoteza.</li>
+<li><strong>„Całą noc była burza.”</strong> Skąd to wie? Znikąd.</li>
 </ol>
-<p><strong>Klucz:</strong> 1. O 18. 2. Nie, bo kwiecień miał więcej dni otwarcia. 3. Marzec: 180 ÷ 20 = 9 dziennie; kwiecień: 198 ÷ 22 = 9 dziennie. 4. Łączna liczba wypożyczeń była wyższa w kwietniu, ale średnia dzienna pozostała taka sama. 5. Na przykład liczba unikalnych użytkowników, rozkład wypożyczeń między uczniów, tytuły lub przyczyny zmian.</p>
-<p><strong>Wniosek metodologiczny:</strong> zanim uznasz wzrost sumy za wzrost intensywności zjawiska, sprawdź mianownik, okres i wielkość grupy.</p>
+<p>Każde zdanie na egzaminie stoi na jednym z tych schodków. Zadanie „jaki wniosek wynika z tekstu” prosi o <strong>drugi</strong> schodek. Złe odpowiedzi najczęściej stoją na trzecim: brzmią rozsądnie, ale istnieje inne wyjaśnienie.</p>
+<p><strong>Sprawdzian polewaczki:</strong> zapytaj „czy mogło być inaczej?”. Jeśli tak, nie pisz „na pewno”.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — słowa na każdy schodek</span>
+<p>1: <em>tekst podaje, że…</em> 2: <em>wynika z tego, że…</em> 3: <em>możliwe, że…</em> 4: nie piszę.</p>
+</div>
 </section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Ćwiczenie: sprzeczność czy różnica perspektyw?</div>
-<p>Źródło A: „W ankiecie 70% respondentów zadeklarowało, że lubi pracę w grupie”.</p>
-<p>Źródło B: „Podczas jednego zadania obserwator zanotował, że dwie z pięciu grup miały trudności z podziałem obowiązków”.</p>
-<p>Czy źródła sobie przeczą? <strong>Nie muszą.</strong> A dotyczy deklarowanej preferencji respondentów, a B — zachowania zespołów w konkretnej sytuacji. Można lubić pracę grupową i jednocześnie mieć trudności z organizacją pojedynczego zadania. Aby porównać wyniki mocniej, należałoby znać dobór uczestników, warunki obserwacji i treść ankiety.</p>
+<section id="przyczyna">
+<div class="part-heading"><span class="part-num">2</span> Po nie znaczy przez</div>
+<p><em>W kwietniu na stronie szkoły pojawiła się instrukcja wypożyczalni gier. W kwietniu przyszło więcej osób.</em></p>
+<p>Kuszące jest: „Przyszły <strong>dzięki</strong> instrukcji”. Może tak, a może padał deszcz, przybyło gier albo zaczęły się przygotowania do turnieju. Dwa zdarzenia stoją obok siebie, ale nikt nie pokazał, że jedno <strong>popchnęło</strong> drugie.</p>
+<figure class="lk-fig" data-klocek="pis-ocena" data-opt="{&quot;t&quot;: &quot;granica&quot;}"><div class="lk-fig-body"></div><figcaption>Można tak napisać czy to za daleko?</figcaption></figure>
+<!-- OPIS: Dane: w marcu z wypożyczalni gier skorzystało 16 osób, w kwietniu 24, a w kwietniu pojawiła się też instrukcja. Sześć wniosków do oceny, na przykład wzrost o połowę, instrukcja sprawiła, instrukcja mogła, w maju skorzystają 32 osoby. Przyciski: można tak napisać i za daleko. Po wyborze pojawia się wyjaśnienie. Wniosek: jedno słowo „mogła” zmienia nieuprawnione twierdzenie w uczciwą hipotezę. -->
+<p><strong>Skąd więc wiadomo, że coś jest przyczyną?</strong> Trzeba porównać. Dwie podobne grupy, różnica tylko jedna. Tak działają doświadczenia na biologii i chemii.</p>
 </section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Kontrola po drugim cyklu</div>
+<section id="dane">
+<div class="part-heading"><span class="part-num">3</span> Dane, które mówią co innego, niż wyglądają</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Miesiąc</th><th>Wypożyczenia</th><th>Dni otwarcia</th></tr></thead>
+<tbody>
+<tr><td>marzec</td><td>180</td><td>20</td></tr>
+<tr><td>kwiecień</td><td>198</td><td>22</td></tr>
+</tbody></table></div>
+<p>Nagłówek w gazetce: „Uczniowie czytają więcej!”. Sprawdź, czy ma rację.</p>
+<figure class="lk-fig" data-klocek="czyt-dane" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Przełącz oś i sposób liczenia</figcaption></figure>
+<!-- OPIS: Wykres słupkowy wypożyczeń w marcu i kwietniu. Pierwsza para przycisków wybiera sumę (180 i 198) albo średnią na dzień (9 i 9), druga oś od zera albo oś uciętą, zaczynającą się od 170. Przy osi uciętej drugi słupek wygląda na prawie trzy razy wyższy, a czerwone kreski pokazują miejsce cięcia. Pod wykresem opis tego, co naprawdę widać. Wniosek: suma wzrosła, bo biblioteka była otwarta dwa dni dłużej, a dziennie wypożyczano tyle samo. -->
+<div class="card card-basic">
+<span class="card-label">Cztery pytania do wykresu</span>
+<p><strong>1.</strong> Co jest na osiach i w jakich jednostkach? <strong>2.</strong> Od jakiej liczby zaczyna się oś? <strong>3.</strong> Kogo i kiedy badano? <strong>4.</strong> Czy porównuję to samo: sumę z sumą, procent z procentem?</p>
+</div>
+</section>
+<section id="dwa-teksty">
+<div class="part-heading"><span class="part-num">4</span> Wykład — dwa teksty, jedna sprawa</div>
+<p>Na egzaminie są dwa teksty i pytanie, które każe je zestawić. Wielu uczniów pisze o każdym osobno: „W pierwszym jest o tym, a w drugim o tamtym”. To jak opis dwóch zdjęć leżących w różnych pokojach. Trzeba położyć je <strong>obok siebie</strong>.</p>
+<ol>
+<li><strong>Nazwij wspólną sprawę</strong> słowami z polecenia: czytanie książek, kolekcjonowanie, przyjaźń.</li>
+<li><strong>Zapytaj każdy tekst o to samo:</strong> <em>co mówisz o tej sprawie?</em></li>
+<li><strong>Połącz odpowiedzi</strong> słowem <em>natomiast</em>, <em>także</em>, <em>w obu</em>.</li>
+</ol>
+<div class="table-wrap"><table>
+<thead><tr><th>Sprawa: kolekcjonowanie</th><th>Tekst 1</th><th>Tekst 2</th></tr></thead>
+<tbody>
+<tr><td>Po co?</td><td>z zamiłowania</td><td>także dla prestiżu i pieniędzy</td></tr>
+</tbody></table></div>
+<p><em>Odpowiedź:</em> W obu tekstach kolekcjonowanie jest pasją, <strong>natomiast</strong> tylko w drugim pojawia się korzyść finansowa.</p>
+<p><strong>Teksty mogą:</strong> potwierdzać się, uzupełniać, różnić perspektywą albo przeczyć sobie. „Lubię pracę w grupie” i „nasza grupa się pokłóciła” wcale sobie nie przeczą. Jedno mówi o upodobaniu, a drugie o zdarzeniu.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — zanim napiszesz „teksty są sprzeczne”</span>
+<p>Sprawdź: ta sama grupa? ten sam czas? to samo pytanie? Jeśli nie, napisz: „teksty pokazują różne strony sprawy”.</p>
+</div>
+</section>
+<section id="milczenie">
+<div class="part-heading"><span class="part-num">5</span> Gdy tekst milczy</div>
+<p>Brak informacji to nie informacja o braku.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tekst</th><th>Źle</th><th>Dobrze</th></tr></thead>
+<tbody>
+<tr><td>nie wspomina o kosztach</td><td>Wycieczka była za darmo.</td><td>Tekst nie podaje kosztów.</td></tr>
+<tr><td>nie zbadano wyników</td><td>Metoda nie działa.</td><td>Nie wiadomo, czy metoda działa.</td></tr>
+<tr><td>cytuje zadowolonych</td><td>Wszyscy byli zadowoleni.</td><td>Rozmówcy byli zadowoleni.</td></tr>
+</tbody></table></div>
+</section>
+<section id="literacki">
+<div class="part-heading"><span class="part-num">6</span> Wnioski z tekstu literackiego</div>
+<p>W opowiadaniu autor rzadko pisze „był smutny”. Zostawia ślady, a ty wnioskujesz.</p>
+<p><em>Dziadek postawił na stole dwie szklanki. Popatrzył na nie chwilę i jedną schował z powrotem.</em></p>
+<p><strong>Ślad:</strong> dwie szklanki, jedna schowana. <strong>Wniosek:</strong> dziadek mieszkał z kimś, kogo już nie ma, i jeszcze się do tego nie przyzwyczaił. <strong>Uczucie:</strong> tęsknota.</p>
+<p>Odpowiadając, podaj ślad: „<strong>Świadczy o tym</strong> to, że odruchowo wyjął dwie szklanki”.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Po spotkaniu wzrosło czytelnictwo, więc to dzięki niemu.</td><td class="col-ok" data-label="Poprawa">Spotkanie mogło się do tego przyczynić.</td><td data-label="Dlaczego">Kolejność to nie przyczyna.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Wszyscy uczniowie wolą grupy.</td><td class="col-ok" data-label="Poprawa">60 ze 100 pytanych woli grupy.</td><td data-label="Dlaczego">Wniosek o badanej grupie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Wzrost z 20 do 30 to 10%.</td><td class="col-ok" data-label="Poprawa">Wzrost o 10 osób, czyli o 50%.</td><td data-label="Dlaczego">Procent liczymy od wartości początkowej.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">dwa osobne opisy tekstów</td><td class="col-ok" data-label="Poprawa">jedno zdanie z „natomiast”</td><td data-label="Dlaczego">Polecenie kazało porównać.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Słupek jest trzy razy wyższy.</td><td class="col-ok" data-label="Poprawa">198 to o 10% więcej niż 180.</td><td data-label="Dlaczego">Oś nie zaczynała się od zera.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Nie napisali, że bolało, więc nie bolało.</td><td class="col-ok" data-label="Poprawa">Tekst o tym nie mówi.</td><td data-label="Dlaczego">Milczenie to nie dowód.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Ostrożny wniosek to słaby wniosek.</p><p class="myth-ok"><span>Poprawnie</span>Jest mocniejszy, bo nikt go nie obali.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Wykres nie kłamie.</p><p class="myth-ok"><span>Poprawnie</span>Liczby mogą być prawdziwe, a obraz mylący.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Dwa różne wyniki znaczą, że ktoś się pomylił.</p><p class="myth-ok"><span>Poprawnie</span>Mogły badać różnych ludzi albo co innego.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">8</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Wnioskowanie</span><ul><li><span>schodki</span><ul><li><span>wprost</span></li><li><span>wniosek</span></li><li><span>hipoteza</span></li><li><span>bez podstaw</span></li></ul></li><li><span>pułapki</span><ul><li><span>po, więc przez</span></li><li><span>mała grupa</span></li><li><span>milczenie tekstu</span></li></ul></li><li><span>dane</span><ul><li><span>oś i jednostki</span></li><li><span>suma, średnia, procent</span></li></ul></li><li><span>dwa teksty</span><ul><li><span>wspólna sprawa</span></li><li><span>to samo pytanie</span></li><li><span>natomiast, w obu</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">9</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–1)</span>
+<p><em>„W pierwszym tygodniu na warsztaty przyszło 12 osób, w trzecim 19. Nie pytano nowych uczestników, skąd się dowiedzieli o zajęciach”.</em> Który wniosek jest uprawniony? A. Pomogły plakaty. B. Liczba uczestników wzrosła. C. Warsztaty podobały się wszystkim. D. Za tydzień przyjdą 23 osoby.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p><strong>B.</strong> A podaje przyczynę, której nie zbadano, C mówi o wszystkich, a D zgaduje przyszłość.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–2)</span>
+<p>Tekst A: „Las uczy mnie ciszy. Wracam z niego spokojniejszy”. Tekst B: „W lesie nigdy nie jest cicho: stuka dzięcioł, trzeszczą gałęzie, szumi wszystko naraz. Uwielbiam ten hałas”. Co łączy, a co różni autorów?</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Obaj lubią las. Pierwszy ceni w nim ciszę i spokój, natomiast drugi dźwięki i ruch. <strong>1 pkt</strong> podobieństwo, <strong>1 pkt</strong> różnica odnosząca się do obu tekstów.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2)</span>
+<p><em>„Mama trzeci raz przestawiła ten sam wazon i spojrzała na zegarek. Za oknem zatrzymał się samochód. To nie był ten”.</em> Co czuje bohaterka? Uzasadnij.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Niepokój, zniecierpliwienie: czeka na kogoś. Świadczy o tym to, że bez potrzeby przestawia wazon, sprawdza godzinę i nasłuchuje samochodu. <strong>1 pkt</strong> uczucie, <strong>1 pkt</strong> ślad z tekstu.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Szkolny sklepik sprzedał w poniedziałek 40 jabłek, a w piątek 60. W poniedziałek w szkole było 200 uczniów, a w piątek 300. a) O ile procent wzrosła sprzedaż? b) Ile jabłek przypadało na 100 uczniów każdego dnia? c) Czy uczniowie polubili jabłka bardziej?</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) o 20 z 40, czyli o <strong>50%</strong>. b) 40 : 2 = 20 i 60 : 3 = 20, <strong>po 20</strong>. c) Dane tego nie pokazują: sprzedaż wzrosła, bo w piątek było więcej uczniów. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–2)</span>
+<p>Popraw wniosek tak, żeby był uczciwy: „W ankiecie w naszej klasie 15 z 25 osób woli e-booki. Młodzież nie chce już papierowych książek”.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>W naszej klasie większość pytanych osób woli e-booki, ale 10 osób z 25 wybrało inną odpowiedź. O całej młodzieży ta ankieta nic nie mówi. <strong>1 pkt</strong> za ograniczenie do klasy, <strong>1 pkt</strong> za usunięcie „nie chce już”.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">10</span> Poziom konkursowy</div>
+<details class="adv"><summary>Wspólna przyczyna <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Latem rośnie sprzedaż lodów i liczba utonięć. Czy lody są groźne? Oba zjawiska mają <strong>wspólną przyczynę</strong>: upał. Ludzie jedzą lody i częściej wchodzą do wody.</p>
+<p><strong>Pułapka:</strong> gdy dwie rzeczy rosną razem, są trzy możliwości: A powoduje B, B powoduje A albo obie powoduje C.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (5 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p><em>„W bibliotece powieszono nowe oznaczenia. Podczas dwóch przerw uczniowie szybko znajdowali książki. Wcześniej czasu nie mierzono, a bibliotekarz w tych dniach częściej pomagał”.</em> Wskaż dwa braki tej obserwacji i zaproponuj lepsze badanie.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> Brak 1: nie ma pomiaru sprzed zmiany, więc nie wiadomo, czy jest szybciej. Brak 2: bibliotekarz pomagał częściej, więc to mógł być jego wpływ. Lepsze badanie: zmierzyć czas szukania tych samych książek przed zmianą i po niej, bez pomocy, u podobnej liczby uczniów.</p>
+<p><strong>Punktacja:</strong> po 1 pkt za brak, 3 pkt za badanie: pomiar przed i po, te same warunki, większa liczba osób. <strong>Pułapka:</strong> odpowiedź „zapytać uczniów, czy im się podoba” bada co innego.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="„Od kiedy” mówi o czasie, a nie o przyczynie."><h5>1. „Od kiedy mamy nowego trenera, wygrywamy”. Co wiadomo na pewno?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">drużyna będzie dalej wygrywać</button><button type="button" class="quiz-opt" data-a="0">zwycięstwa zaczęły się po zmianie trenera</button><button type="button" class="quiz-opt" data-a="1">trener jest przyczyną zwycięstw</button><button type="button" class="quiz-opt" data-a="2">stary trener był zły</button></div></div><div class="quiz-q" data-ok="0" data-fb="Liczby mogą być prawdziwe, tylko obraz przesadza."><h5>2. Oś wykresu zaczyna się od 95. Co trzeba zrobić?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">odrzucić dane jako fałszywe</button><button type="button" class="quiz-opt" data-a="2">uznać, że wyższy słupek znaczy dużo więcej</button><button type="button" class="quiz-opt" data-a="0">porównać liczby, a nie wysokość słupków</button><button type="button" class="quiz-opt" data-a="3">narysować wykres kołowy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Obaj odpowiadają na to samo pytanie: gdzie lepiej żyć."><h5>3. Które zdanie porównuje oba teksty?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Pierwszy tekst jest o mieście. Drugi ma trzy akapity.</button><button type="button" class="quiz-opt" data-a="3">Drugi autor lubi wieś.</button><button type="button" class="quiz-opt" data-a="2">Oba teksty są ciekawe.</button><button type="button" class="quiz-opt" data-a="0">Pierwszy autor chwali miasto, natomiast drugi woli wieś.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Milczenie tekstu niczego nie dowodzi."><h5>4. Tekst nie podaje ceny biletu. Możesz napisać, że</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">bilet był bezpłatny</button><button type="button" class="quiz-opt" data-a="3">cena nie miała znaczenia</button><button type="button" class="quiz-opt" data-a="0">tekst nie informuje o cenie</button><button type="button" class="quiz-opt" data-a="2">bilet był drogi</button></div></div><div class="quiz-q" data-ok="0" data-fb="10 to jedna czwarta z 40."><h5>5. Z 40 do 50 osób to wzrost o</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">50%</button><button type="button" class="quiz-opt" data-a="1">10%</button><button type="button" class="quiz-opt" data-a="2">20%</button><button type="button" class="quiz-opt" data-a="0">25%</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">12</span> Słownik</div>
+<dl><div class="def-item"><dt>Przesłanka</dt><dd>informacja, na której opiera się wniosek</dd></div><div class="def-item"><dt>Wnioskowanie</dt><dd>dochodzenie do nowej informacji na podstawie znanych</dd></div><div class="def-item"><dt>Hipoteza</dt><dd>przypuszczenie, które trzeba sprawdzić</dd></div><div class="def-item"><dt>Następstwo</dt><dd>kolejność zdarzeń w czasie, bez pewności co do przyczyny</dd></div><div class="def-item"><dt>Przyczyna</dt><dd>zdarzenie, które wywołuje skutek</dd></div><div class="def-item"><dt>Próba</dt><dd>grupa osób lub rzeczy, którą zbadano</dd></div><div class="def-item"><dt>Średnia</dt><dd>suma wartości podzielona przez ich liczbę</dd></div><div class="def-item"><dt>Kontrprzykład</dt><dd>przypadek obalający twierdzenie ogólne</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">13</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Sprawdzian polewaczki</span><span class="back">czy mogło być inaczej?</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">„po” a „przez”</span><span class="back">czas; przyczyna</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Hipoteza: jakie słowa?</span><span class="back">może, prawdopodobnie</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dwa teksty: pierwszy krok</span><span class="back">nazwij wspólną sprawę</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Słowo do różnicy</span><span class="back">natomiast</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Oś ucięta</span><span class="back">obraz przesadza różnicę</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Suma czy średnia?</span><span class="back">sprawdź liczbę dni albo osób</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Procent wzrostu</span><span class="back">różnica podzielona przez wartość początkową</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Brak informacji</span><span class="back">„tekst nie podaje”</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Wniosek z opowiadania</span><span class="back">podaj ślad: gest, przedmiot, słowa</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Lody i utonięcia</span><span class="back">wspólna przyczyna: upał</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">14</span> Mosty i ciekawostki</div>
+<p><strong>Matematyka:</strong> średnia i procent z §3 to te same rachunki co w statystyce. <strong>Biologia:</strong> próba kontrolna w doświadczeniu odpowiada na pytanie „czy mogło być inaczej?”. <strong>Historia:</strong> pisma jednej strony konfliktu to nie cały obraz wojny.</p>
+<div class="card card-extra">
+<span class="card-label">Samoloty z dziurami</span>
+<p>W czasie II wojny światowej statystyk Abraham Wald badał samoloty wracające z przestrzelinami. Poradził wzmocnić miejsca <strong>bez</strong> dziur. Maszyny trafione właśnie tam po prostu nie wróciły.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Bociany i dzieci</span>
+<p>W wielu krajach tam, gdzie jest więcej bocianów, rodzi się więcej dzieci. Powód jest prosty: na wsiach jest więcej gniazd, a rodziny bywają większe. Bocian niczego nie przynosi.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Florence Nightingale rysuje</span>
+<p>Słynna pielęgniarka z wojny krymskiej przekonała urzędników do zmian w szpitalach wykresem, a nie przemową. Pokazała, że więcej żołnierzy umierało z powodu chorób niż od ran.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">15</span> Źródła</div>
 <ul>
-<li>[x] Dodano procedurę porównywania populacji, okresu, mierzonego zjawiska, metody i zakresu danych.</li>
-<li>[x] Dodano zadanie, w którym surowa liczba rośnie, ale średnia dzienna się nie zmienia.</li>
-<li>[x] Dodano przykład pozornej sprzeczności między deklaracją a obserwacją.</li>
-<li>[x] Klucz nie wyciąga wniosków przyczynowych z samego następstwa.</li>
-<li>[ ] Niezależna recenzja ekspercka pozostaje osobnym etapem.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025” (oke.krakow.pl, część dokumentu, 2026-12-22).</li>
+<li>Zadania z porównaniem tekstów: próbny egzamin z grudnia 2026, omówiony w lekcji POL-E01.</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>.</li>
+<li>Dane w przykładach są zmyślone. Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Wniosek musi wynikać z podanych danych; nie dopisuj informacji, których tekst nie uzasadnia. Przy łączeniu źródeł wskaż, co wspólnego lub różnego wynika z obu.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0. Przeniesione: cztery poziomy pewności, następstwo i przyczyna, porównywalność dwóch źródeł (skrócona do trzech pytań), wypożyczalnia gier, tabela marzec i kwiecień ze średnią na dzień, wnioskowanie z przemilczeń, oznaczenia w bibliotece. Dodane: wykres z uciętą osią, wnioski z tekstu literackiego, wspólna przyczyna, zadania z punktacją, test, fiszki, słownik.</li>
+<li>Nowy klocek <code>czyt-dane</code> (<code>pol_dane.js</code>), zestaw <code>granica</code> w <code>pis-ocena</code>.</li>
+<li>Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D03.wnioskowanie_i_laczenie_informacji_v3.0.md</code>.</li>
 </ul>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D02.fakt_opinia_teza_argument_wniosek.html"><small>Poprzednia</small>Fakt, opinia, teza, argument, przykład i wniosek</a><a class="lk-nast" href="POL.04.D04.odpowiedz_pelna_i_uzasadnienie.html"><small>Następna</small>Odpowiedź, która dostaje punkt: „wyjaśnij” i „uzasadnij”</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D02.fakt_opinia_teza_argument_wniosek.html"><small>Poprzednia</small>Fakt, opinia, teza, argument: kto tu próbuje cię przekonać</a><a class="lk-nast" href="POL.04.D04.odpowiedz_pelna_i_uzasadnienie.html"><small>Następna</small>Odpowiedź, która dostaje punkt: „wyjaśnij” i „uzasadnij”</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język polski · lekcja D03</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCKI: wypracowanie na egzaminie (POL-D05 rozprawka, POL-D06 opowiadanie).
+   pis-model     wzorcowa praca; uczeń wybiera funkcję (teza, racja, przykład… albo opis, dialog, zwrot akcji…) i widzi ją w tekście; dotknięcie fragmentu daje komentarz. Opcja t = rozprawka | opowiadanie
+   pis-ocena     ocenianie fragmentów jak egzaminator, z wyjaśnieniem. Opcja t
+   pis-warsztat  pole do pisania z licznikiem wyrazów i akapitów, progami 180 i 200 oraz listą kontrolną; tekst zostaje w przeglądarce. Opcja t */
+(function () {
+  var RAMKA = 'background:var(--surface-soft,#f5f7f9);border:1px solid var(--border,#dfe4ea);border-radius:10px;padding:10px 12px;line-height:1.6', OK = 'var(--basic,#1d7a4d)', ZL = 'var(--warning,#b3372f)', TS = 'var(--text-soft,#56626f)';
+  var BAR = {a: '37,99,235', b: '217,119,6', c: '22,140,80', d: '147,51,234', e: '219,39,119', f: '13,148,136', g: '120,113,108', h: '220,38,38'};
+  function el(t, st, tx) { var e = document.createElement(t); if (st) e.style.cssText = st; if (tx != null) e.textContent = tx; return e; }
+  function wyrazy(s) { var m = s.replace(/[—–]/g, ' ').match(/[0-9A-Za-zÀ-ž]+(?:[-’'][0-9A-Za-zÀ-ž]+)*/g); return m ? m.length : 0; }
+
+  var MOD = {
+    rozprawka: {
+      temat: 'Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.',
+      f: {teza: ['Teza', 'a'], racja: ['Racja', 'b'], przyklad: ['Przykład', 'c'], wyj: ['Wyjaśnienie', 'd'], wniosek: ['Wniosek', 'e'], lacz: ['Łączniki', 'f']},
+      p: [
+        [['O ludziach, którzy nas zawiedli, często mówimy: „on już taki jest”. Zakładamy, że charakteru nie da się poprawić. ', 0, 'Wprowadzenie: znane zdanie z życia, które od razu stawia problem. Bez ogólników o „dzisiejszych czasach”.'], ['Moim zdaniem człowiek może się zmienić, jeśli zobaczy skutki swoich czynów i weźmie za nie odpowiedzialność.', 'teza', 'Teza odpowiada wprost na pytanie z tematu i podaje warunek. Ten warunek poprowadzi oba argumenty.']],
+        [['Po pierwsze, ', 'lacz', 'Porządkuje argumenty.'], ['do zmiany skłania zrozumienie, jak nasze zachowanie wpływa na innych. ', 'racja', 'Racja: powód, dlaczego teza jest prawdziwa. Jeszcze bez bohatera.'], ['Ebenezer Scrooge z „Opowieści wigilijnej” Charlesa Dickensa przez lata dbał tylko o pieniądze. Duchy pokazują mu biedny, ale kochający się dom Boba Cratchita, chorego Tima i własny grób, nad którym nikt nie płacze. Po przebudzeniu Scrooge wysyła Cratchitom indyka, podnosi pensję swojemu pracownikowi i odwiedza siostrzeńca. ', 'przyklad', 'Przykład: trzy konkretne obrazy i trzy konkretne czyny. To nie jest streszczenie całej książki, tylko sceny potrzebne do racji.'], ['Nie zmienia go sam strach, lecz to, że po raz pierwszy patrzy na swoje życie oczami innych. ', 'wyj', 'Wyjaśnienie: łączy sceny z racją. Bez tego zdania akapit byłby powierzchowny.'], ['Jego przemiana jest więc prawdziwa, bo widać ją w działaniu.', 'wniosek', 'Wniosek cząstkowy: wraca do tezy.']],
+        [['Po drugie, ', 'lacz', 'Zapowiada nowy argument.'], ['prawdziwa zmiana wymaga wysiłku i naprawiania zła. ', 'racja', 'Druga racja jest inna niż pierwsza: tam było zrozumienie, tu jest wysiłek.'], ['Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie ucieka jednak przed winą. Walczy za ojczyznę, zostaje mnichem i jako ksiądz Robak przygotowuje powstanie na Litwie. W bitwie zasłania Hrabiego, krewnego Horeszków. ', 'przyklad', 'Inny utwór literacki, tak jak każe temat. Podane są autor, tytuł i wydarzenia.'], ['Kiedyś kierowała nim duma, a teraz służy innym, ukrywa nazwisko i nie szuka pochwał. ', 'wyj', 'Wyjaśnienie przez kontrast: kiedyś i teraz.'], ['Dawny zabijaka staje się człowiekiem gotowym do poświęcenia.', 'wniosek', 'Wniosek cząstkowy.']],
+        [['Można powiedzieć, ', 'lacz', 'Zapowiada kontrargument.'], ['że to tylko bohaterowie książek, a w życiu ludzie wracają do starych nawyków. Rzeczywiście, zmiana nie następuje w jedną noc i nie każdemu się udaje. ', 0, 'Kontrargument. Nie jest obowiązkowy, ale pogłębia pracę.'], ['Czytelnicy od pokoleń wierzą jednak Scrooge’owi i Soplicy, bo znają podobnych ludzi z własnego otoczenia.', 0, 'Odpowiedź na kontrargument.']],
+        [['Podsumowując, ', 'lacz', 'Zapowiada zakończenie.'], ['człowiek może się zmienić, choć nikt nie zrobi tego za niego. ', 'teza', 'Powrót do tezy innymi słowami.'], ['Potrzebuje chwili, w której zobaczy prawdę o sobie, i odwagi, żeby zacząć naprawiać to, co zepsuł.', 'wniosek', 'Zakończenie zbiera oba argumenty: zrozumienie i naprawianie. Nie wprowadza niczego nowego.']]
+      ]
+    },
+    opowiadanie: {
+      temat: 'Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.',
+      f: {czas: ['Czas akcji', 'a'], miejsce: ['Miejsce akcji', 'b'], opis: ['Opis', 'c'], char: ['Charakterystyka', 'd'], dialog: ['Dialog', 'e'], retro: ['Retrospekcja', 'g'], zwrot: ['Zwrot akcji', 'f'], kulm: ['Punkt kulminacyjny', 'h'], puenta: ['Puenta', 'a']},
+      p: [
+        [['W ostatni piątek przed feriami ', 'czas', 'Czas akcji: jedno określenie wystarczy.'], ['zostałem sam w szkolnej bibliotece. ', 'miejsce', 'Miejsce akcji, potem uzupełnione szczegółami.'], ['Pachniało kurzem i mandarynkami, a za oknem śnieg padał tak gęsto, że latarnie wyglądały jak rozmazane plamy. ', 'opis', 'Krótki opis: zapach i obraz. Buduje nastrój, nie zatrzymuje akcji.'], ['Miałem dwadzieścia minut, żeby skończyć prezentację. Telefon znów zawibrował. Dziadek. Odrzuciłem połączenie.', 0, 'Problem bohatera: pośpiech i odrzucony telefon. To przygotowuje zakończenie.']],
+        [['— Dlaczego nie odbierasz? — zapytał ktoś cicho.', 'dialog', 'Dialog uruchamia akcję.']],
+        [['Na parapecie siedział jasnowłosy chłopiec w długim szaliku. Patrzył uważnie i poważnie, jakby pytanie, które zadał, było najważniejsze na świecie. ', 'char', 'Charakterystyka: wygląd i cecha (powaga, ciekawość) pokazana w zachowaniu.'], ['Od razu go poznałem. Mały Książę nigdy nie rezygnował z raz zadanego pytania.', 0, 'Bohater lektury rozpoznany po cesze z książki, a nie tylko po imieniu.']],
+        [['— Nie mam czasu — mruknąłem.', 'dialog', 'Odpowiedź, która mówi o problemie.']],
+        [['— Znałem kogoś, kto liczył gwiazdy i też nie miał czasu — westchnął. — Był bardzo samotny. ', 'dialog', 'Nawiązanie do Biznesmena. Lektura pracuje w fabule, a nie jest tylko wspomniana.'], ['Ja zostawiłem na planecie różę. Podlewałem ją i osłaniałem przed wiatrem, a jednak odszedłem, bo nie umiałem jej słuchać.', 'retro', 'Retrospekcja: krótki powrót do wydarzeń z książki.']],
+        [['Chciałem odpowiedzieć, lecz ', 0, ''], ['nagle zgasło światło. Komputer umilkł, a moja prezentacja zniknęła razem z nim. ', 'zwrot', 'Zwrot akcji: zmienia położenie bohatera.'], ['W ciemności świecił tylko telefon. Trzecie nieodebrane połączenie.', 0, 'Napięcie rośnie.']],
+        [['Serce waliło mi jak młot. Mogłem biec do informatyka i ratować pracę. Mogłem też zrobić coś innego. Popatrzyłem na chłopca, potem na ekran i nacisnąłem zieloną słuchawkę. ', 'kulm', 'Punkt kulminacyjny: decyzja w chwili największego napięcia.'], ['Dziadek siedział na przystanku. Autobus nie przyjechał, a on nie mógł iść dalej po śliskim chodniku.', 0, 'Stawka okazuje się poważniejsza niż prezentacja.']],
+        [['— Idę po ciebie! — krzyknąłem i chwyciłem kurtkę.', 'dialog', 'Decyzja zamienia się w działanie.']],
+        [['Kiedy się odwróciłem, parapet był pusty. Została na nim tylko mandarynka. Zjedliśmy ją z dziadkiem na pół, idąc powoli przez śnieg. Prezentację napisałem od nowa w niedzielę. ', 0, 'Rozwiązanie: wynika z decyzji, nie z przypadku.'], ['Komputer zapisuje pliki, ale tylko my możemy zapisać komuś swój czas.', 'puenta', 'Puenta: jedno zdanie, które wraca do tematu.']]
+      ]
+    }
+  };
+  KLOCKI.def('pis-model', {
+    opis: 'Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var M = MOD[opc.t] || MOD.rozprawka, akt = '', W = [], ch = []; host.innerHTML = '';
+      host.appendChild(el('p', 'margin:0 0 10px;font-weight:700', 'Temat: ' + M.temat));
+      var g = el('div', 'position:sticky;top:0'), tx = el('div', 'font:16.5px/1.75 Georgia,serif;margin:10px 0'), k = el('div', RAMKA); k.setAttribute('aria-live', 'polite'); host.appendChild(g); g.style.position = 'static';
+      Object.keys(M.f).forEach(function (f) { var c = KLOCKI.ui.chip(M.f[f][0], false, function () { akt = akt === f ? '' : f; ch.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === akt); }); rys(); }); ch.push([c, f]); g.appendChild(c); });
+      host.appendChild(tx); host.appendChild(k); var n = 0;
+      M.p.forEach(function (p) { var a = el('p', 'margin:0 0 .55em'); p.forEach(function (z) { var s = el('span', 'border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone', z[0]); if (z[2]) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { W.forEach(function (w) { w[0].style.outline = 'none'; }); s.style.outline = '2px solid var(--accent,#0b6496)'; k.innerHTML = '<b></b> <span></span>'; k.firstChild.textContent = z[1] ? M.f[z[1]][0] + ':' : 'Komentarz:'; k.lastChild.textContent = z[2]; }); } a.appendChild(s); W.push([s, z[1]]); n += wyrazy(z[0]); }); tx.appendChild(a); });
+      function rys() { W.forEach(function (w) { var t = akt && w[1] === akt; w[0].style.background = t ? 'rgba(' + BAR[M.f[akt][1]] + ',.24)' : 'none'; w[0].style.outline = 'none'; }); var ile = W.filter(function (w) { return w[1] === akt; }).length; k.textContent = akt ? M.f[akt][0] + ': zaznaczone fragmenty: ' + ile + '. Dotknij fragmentu, żeby przeczytać komentarz.' : 'Ta praca ma ' + n + ' wyrazów. Wybierz funkcję u góry albo dotknij zdania.'; }
+      rys();
+    }
+  });
+
+  var OCE = {
+    rozprawka: {op: ['powierzchowny', 'pogłębiony'], pyt: 'Temat: Czy warto pomagać innym? Jaki to argument?', z: [
+      ['Warto pomagać innym, bo to dobre. Na przykład bohaterowie „Kamieni na szaniec” sobie pomagali. Dlatego trzeba pomagać.', 0, 'Nie ma konkretnego wydarzenia ani wyjaśnienia. „Bo to dobre” powtarza tezę innymi słowami.'],
+      ['Pomoc pokazuje, że człowiek nie jest sam nawet w najgorszej chwili. W „Kamieniach na szaniec” przyjaciele nie zostawiają aresztowanego Rudego. Ryzykują życie w akcji pod Arsenałem i odbijają go z rąk gestapo. Rudy umiera, ale wśród swoich. Pomoc miała sens, choć nie uratowała mu życia.', 1, 'Jest racja, konkretna scena, wyjaśnienie i myśl, która wychodzi poza oczywistość: pomoc ma wartość także wtedy, gdy nie kończy się sukcesem.'],
+      ['W „Opowieści wigilijnej” Scrooge był skąpy. Najpierw przyszedł Marley, potem trzy duchy. Pierwszy pokazał przeszłość, drugi teraźniejszość, a trzeci przyszłość. Potem Scrooge się obudził i kupił indyka.', 0, 'To streszczenie. Brakuje racji i odpowiedzi na pytanie, dlaczego warto pomagać.'],
+      ['Pomaganie zmienia także tego, kto pomaga. Scrooge z „Opowieści wigilijnej” był bogaty, ale samotny i ponury. Gdy wysłał Cratchitom indyka i zaczął dbać o Tima, po raz pierwszy od lat się śmiał. Dając, sam odzyskał radość i ludzi wokół siebie.', 1, 'Racja jest nieoczywista, sceny konkretne, a ostatnie zdanie wyjaśnia, co z nich wynika.'],
+      ['Uważam, że warto pomagać. Po pierwsze, pomaganie jest ważne. Po drugie, pomaganie jest potrzebne. Po trzecie, każdy może potrzebować pomocy.', 0, 'Trzy hasła zamiast argumentów. Dwa pierwsze mówią to samo. Lepiej rozwinąć jeden powód niż wyliczyć trzy.']]},
+    opowiadanie: {op: ['streszcza', 'opowiada'], pyt: 'Czy ten fragment tylko streszcza wydarzenia, czy naprawdę opowiada?', z: [
+      ['Poszliśmy do lasu, spotkaliśmy wilka, uciekliśmy i wróciliśmy do domu. Było strasznie, ale fajnie.', 0, 'Cztery zdarzenia w jednym zdaniu i nazwane emocje. Czytelnik niczego nie widzi.'],
+      ['Gałąź trzasnęła za moimi plecami. Zamarłem. Balladyna uniosła palec do ust, a w malinach coś ciężko odetchnęło.', 1, 'Jedna chwila pokazana dźwiękiem, gestem i oddechem. Napięcie rośnie bez słowa „strasznie”.'],
+      ['— Cześć — powiedział Papkin. — Cześć — powiedziałem. — Co słychać? — zapytał. — Dobrze — odpowiedziałem.', 0, 'Jest dialog, ale nic nie wnosi: nie zdradza charakteru ani nie popycha akcji. Element musi być funkcjonalny.'],
+      ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
+      ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
+  };
+  OCE.nie = {co: 'Przykład', op: ['łącznie', 'rozdzielnie'], pyt: 'Jak zapiszesz „nie” z wyrazem w nawiasie?', z: [
+    ['Na biurku leżał (nie)przeczytany list.', 0, 'nieprzeczytany: imiesłów przymiotnikowy odpowiada na pytanie „jaki?”.'],
+    ['(Nie)wiedząc, co robić, zadzwonił do Oli.', 1, 'nie wiedząc: imiesłów na -ąc, który się nie odmienia, zachowuje się jak czasownik.'],
+    ['To była (nie)najlepsza decyzja.', 0, 'nienajlepsza: od 2026 r. przymiotnik piszemy łącznie w każdym stopniu. Dawne „nie najlepsza” do 2030 r. też jest uznawane na egzaminie.'],
+    ['(Nie)ma czasu na kłótnie.', 1, 'nie ma: czasownik.'],
+    ['Zachował się (nie)uprzejmie.', 0, 'nieuprzejmie: przysłówek od przymiotnika „uprzejmy”.'],
+    ['(Nie)zawsze wygrywa najsilniejszy.', 1, 'nie zawsze: „zawsze” nie pochodzi od przymiotnika.'],
+    ['(Nie)którzy uczniowie już wyszli.', 0, 'niektórzy: utrwalony wyjątek, jak „niejaki” i „nieswój”.'],
+    ['(Nie)zrobiono jeszcze zdjęć.', 1, 'nie zrobiono: forma na -no to czasownik.']]};
+  OCE.nowe = {co: 'Przykład', op: ['nowy zapis', 'dawny zapis', 'bez zmian'], pyt: 'Zapis wprowadzony w 2026 r., dawny, czy taki sam przed reformą i po niej?', z: [
+    ['Mój wujek jest Lublinianinem.', 0, 'Mieszkańców miast, dzielnic i wsi piszemy teraz wielką literą. Dawniej: lublinianin.'],
+    ['Spotkajmy się przy ulicy Długiej.', 2, 'Słowo „ulica” nadal ma małą literę.'],
+    ['Idziemy na plac Zbawiciela.', 1, 'Nowy zapis: Plac Zbawiciela. Tak samo: Park, Most, Pomnik, Zamek, Kościół, Aleja.'],
+    ['Polka i Francuzka pojechały do Europy.', 2, 'Mieszkańców krajów i kontynentów zawsze pisaliśmy wielką literą.'],
+    ['Zastanawiam się, czy by nie zadzwonić.', 0, 'Po spójnikach „by” stoi teraz osobno. Dawniej: czyby.'],
+    ['Dziś poszło mi nie najlepiej.', 1, 'Nowy zapis: nienajlepiej.'],
+    ['Kupiłem niebieskiego Forda.', 0, 'Wielką literą piszemy teraz także pojedynczy egzemplarz wyrobu. Dawniej: niebieskiego forda.'],
+    ['Napisałbym do niej, gdybym miał adres.', 2, '„By” z osobową formą czasownika zawsze pisaliśmy łącznie.']]};
+  OCE.odpowiedz = {co: 'Odpowiedź', op: ['1 punkt', '0 punktów'], pyt: 'Tekst: „Podpisy pod zdjęciami podawały datę i krótki opis”. Polecenie: Wyjaśnij, dlaczego podpisy pomagały zwiedzającym.', z: [
+    ['Bo były pomocne.', 1, 'Powtarza polecenie innymi słowami. Nie wiadomo, na czym polegała pomoc.'],
+    ['Podpisy pomagały, ponieważ dzięki dacie i opisowi zwiedzający wiedzieli, kiedy zrobiono zdjęcie i co ono przedstawia.', 0, 'Jest odpowiedź, dowód z tekstu i związek między nimi.'],
+    ['Podpisy zawierały datę i krótki opis.', 1, 'To prawda, ale tylko przepisana z tekstu. Brakuje słowa „dlaczego”: co zwiedzający dzięki temu zyskali?'],
+    ['Zwiedzający mogli sprawdzić w podpisie datę, więc rozumieli, z jakich czasów pochodzi zdjęcie.', 0, 'Krótko, bez słowa „ponieważ”, a związek jest jasny. Schemat to pomoc, a nie wymóg.'],
+    ['Podpisy pomagały, bo były duże i kolorowe, więc każdy je zauważył.', 1, 'Tekst nic nie mówi o wielkości ani kolorze. Dopisany szczegół nie jest dowodem.']]};
+  OCE.zacheta = {co: 'Zdanie', op: ['argument', 'puste hasło'], pyt: 'Zaproszenie na warsztaty kaligrafii. Czy to argument, który zachęca właśnie do nich?', z: [
+    ['Na pewno będzie super!', 1, 'Pasuje do każdego wydarzenia na świecie.'],
+    ['Nauczysz się ozdobnie podpisywać kartki świąteczne.', 0, 'Konkretna korzyść, której nie da turniej szachowy ani mecz.'],
+    ['Serdecznie zapraszamy wszystkich chętnych.', 1, 'To uprzejmość, a nie powód, żeby przyjść.'],
+    ['Pracę ze stalówką pokaże ci zawodowa kaligrafka.', 0, 'Rzadka okazja związana z tym wydarzeniem.'],
+    ['Warto przyjść, bo warto rozwijać zainteresowania.', 1, 'Zbyt ogólne. Dopisz, jaką umiejętność i do czego ją wykorzystasz.'],
+    ['Powolne pisanie uspokaja po tygodniu pełnym sprawdzianów.', 0, 'Drugi rodzaj korzyści: samopoczucie. Dobrze łączy się z argumentem o umiejętności.']]};
+  OCE.fakty = {co: 'Zdanie', op: ['zgodne z lekturą', 'błąd rzeczowy'], pyt: 'Czy uczeń dobrze pamięta lekturę?', z: [
+    ['Rudy zginął podczas akcji pod Arsenałem.', 1, 'Pod Arsenałem Rudego odbito. Zmarł kilka dni później wskutek tortur, którym poddano go w śledztwie.'],
+    ['Balladyna zabiła Alinę w lesie podczas zbierania malin.', 0, 'Tak. Kirkor miał ożenić się z tą, która pierwsza wróci z pełnym dzbankiem malin.'],
+    ['Scrooge był wspólnikiem Marleya.', 0, 'Tak. Marley zmarł siedem lat przed wydarzeniami i pojawia się jako duch.'],
+    ['W „Zemście” Cześnik i Rejent kłócą się o las.', 1, 'Spór dotyczy muru granicznego przy zamku.'],
+    ['Lis uczy Małego Księcia, na czym polega oswajanie.', 0, 'Tak. „Oswoić” znaczy dla Lisa „stworzyć więzy”.'],
+    ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
+    ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
+    ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
+  OCE.wniosek = {co: 'Zdanie', op: ['podane wprost', 'wniosek', 'domysł'], pyt: 'Tekst o bibliotece rzeczy: skąd to wiesz?', z: [
+    ['Latem w bibliotece rzeczy często pożycza się namioty.', 0, 'Tekst mówi to dosłownie: „latem namioty”.'],
+    ['To, co ludzie pożyczają, zależy od pory roku.', 1, 'Nikt tego nie napisał, ale wynika to z sanek zimą i namiotów latem.'],
+    ['Właściciel sklepu zarabia mniej niż rok temu.', 2, 'On tak uważa. Tekst nie podaje żadnych danych o jego zarobkach.'],
+    ['Zniszczenia zdarzają się rzadko.', 1, 'Cztery przedmioty z trzystu to mniej więcej jeden na siedemdziesiąt pięć. Liczby są podane, a ocenę wyciągasz sam.'],
+    ['Pani Ewa ufa dziś ludziom bardziej niż na początku.', 1, 'Najpierw się bała, a teraz mówi, że ludzie dbają o wspólne rzeczy.'],
+    ['Wkrótce biblioteka rzeczy powstanie w każdym mieście.', 2, 'Tekst mówi o kilku miastach. O przyszłości nie ma ani słowa.']]};
+  OCE.fakt = {co: 'Zdanie', op: ['fakt', 'opinia'], pyt: 'Czy to zdanie da się sprawdzić, czy ocenia?', z: [
+    ['„Zemstę” napisał Aleksander Fredro.', 0, 'Wystarczy zajrzeć na okładkę.'],
+    ['„Zemsta” to najzabawniejsza polska komedia.', 1, 'Słowo „najzabawniejsza” zależy od gustu. Nie ma na to miarki.'],
+    ['Mount Everest ma 5000 metrów wysokości.', 0, 'Zdanie jest nieprawdziwe, ale podaje coś, co można sprawdzić. Ma postać faktu, tylko błędnego. Szczyt ma około 8849 m.'],
+    ['Wycieczka trwała zdecydowanie za długo.', 1, '„Za długo” to ocena. Faktem byłoby: „Wycieczka trwała sześć godzin”.'],
+    ['Według ankiety 28 z 40 uczniów lubi stołówkę.', 0, 'Faktem jest wynik ankiety. Opiniami były odpowiedzi poszczególnych uczniów.'],
+    ['Każdy powinien przeczytać „Małego Księcia”.', 1, '„Powinien” wyraża stanowisko. W rozprawce to zdanie mogłoby być tezą.']]};
+  OCE.rola = {co: 'Zdanie', op: ['teza', 'argument', 'przykład', 'wniosek'], pyt: 'Jaką rolę pełni zdanie w wypowiedzi o szkolnym ogródku?', z: [
+    ['Nasza szkoła powinna założyć ogródek.', 0, 'To stanowisko, którego autor będzie bronić.'],
+    ['Opieka nad roślinami uczy systematyczności.', 1, 'To powód: odpowiada na pytanie „dlaczego?”.'],
+    ['Klasa 6a przez dwa miesiące codziennie podlewała pomidory i zebrała cztery skrzynki.', 2, 'Konkretna klasa i konkretne zdarzenie.'],
+    ['Własne warzywa pokazują też, ile pracy kosztuje jedzenie.', 1, 'Drugi powód, inny niż pierwszy.'],
+    ['Ogródek warto więc założyć, jeśli znajdą się opiekunowie na wakacje.', 3, 'Zbiera rozważania i wraca do tezy. Poznajesz po słowie „więc”.']]};
+  OCE.chwyt = {co: 'Wypowiedź', op: ['uczciwy argument', 'nieuczciwy chwyt'], pyt: 'Czy to rzetelnie uzasadnia stanowisko?', z: [
+    ['Nie słuchajmy Kuby, przecież on ma dwóję z matematyki.', 1, 'Atak na osobę. Ocena z matematyki nie mówi nic o tym, czy pomysł Kuby jest dobry.'],
+    ['Pojemnik na baterie warto ustawić przy wejściu, bo mija go każdy uczeń.', 0, 'Powód dotyczy sprawy i da się go sprawdzić.'],
+    ['Wszyscy tak robią, więc to musi być dobre.', 1, 'Odwołanie do tłumu. Popularność nie jest dowodem.'],
+    ['Albo kupimy tablety, albo szkoła upadnie.', 1, 'Fałszywy wybór: ukrywa wszystkie inne możliwości.'],
+    ['Mój kuzyn nie uczył się i zdał, więc nauka jest niepotrzebna.', 1, 'Jeden przypadek nie dowodzi reguły.'],
+    ['Zajęcia warto zacząć później, bo w ankiecie połowa klasy skarży się na niewyspanie.', 0, 'Jest dana i związek ze sprawą. Można dyskutować, ale argument jest uczciwy.']]};
+  OCE.granica = {co: 'Wniosek', op: ['można tak napisać', 'za daleko'], pyt: 'W marcu z wypożyczalni gier skorzystało 16 osób, w kwietniu 24. W kwietniu na stronie szkoły pojawiła się instrukcja.', z: [
+    ['W kwietniu z wypożyczalni skorzystało więcej osób niż w marcu.', 0, '24 to więcej niż 16. Czysty odczyt danych.'],
+    ['Liczba użytkowników wzrosła o połowę.', 0, 'Wzrost o 8, a 8 to połowa z 16, czyli 50%.'],
+    ['Instrukcja sprawiła, że przyszło więcej osób.', 1, 'To możliwe, ale nieudowodnione. W kwietniu mogło się zmienić także coś innego.'],
+    ['Instrukcja mogła zachęcić część uczniów.', 0, 'Słowo „mogła” uczciwie pokazuje, że to przypuszczenie.'],
+    ['W maju skorzystają 32 osoby.', 1, 'Dwa miesiące to za mało, żeby przewidywać trzeci.'],
+    ['Uczniowie wolą gry od książek.', 1, 'O książkach nie ma tu żadnych danych.']]};
+  KLOCKI.def('pis-ocena', {
+    opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var O = OCE[opc.t] || OCE.rozprawka, i = 0, dob = 0; host.innerHTML = '<div class="k"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><div class="w" aria-live="polite"></div>';
+      var K = host.querySelector('.k'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', (O.co || 'Fragment') + ' ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        O.op.forEach(function (n, j) { guz(n, function () {
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie. Poprawna odpowiedź: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
+        }); });
+      }
+      start();
+    }
+  });
+
+  var LIS = {
+    rozprawka: ['Odpowiadam dokładnie na pytanie z tematu', 'Jest teza albo hipoteza', 'Lektura obowiązkowa: autor, tytuł, konkretna scena', 'Drugi utwór, jeśli każe temat', 'Po każdym przykładzie jest wyjaśnienie', 'Zakończenie wraca do tezy', 'Sprawdzone przecinki przed „że”, „który”, „ponieważ”'],
+    opowiadanie: ['Opowiadam dokładnie o tym, co jest w temacie', 'Bohater lektury działa, a nie tylko się pojawia', 'Co najmniej 6 elementów z listy dziesięciu', 'Jest punkt kulminacyjny', 'Dialog zapisany od myślnika, każda osoba w nowej linii', 'Jeden narrator i jeden czas', 'Ostatnie zdanie wraca do tematu']
+  };
+  KLOCKI.def('pis-warsztat', {
+    opis: 'Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var t = LIS[opc.t] ? opc.t : 'rozprawka', key = 'pis:' + t, S = {}; try { S = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { S = {}; } S.l = S.l || [];
+      host.innerHTML = ''; var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:230px;font:16px/1.65 Georgia,serif;padding:12px;border:1.5px solid var(--border,#cfd6dd);border-radius:10px;background:var(--surface,#fff);color:inherit;resize:vertical'); ta.id = 'pis-' + t; ta.setAttribute('aria-label', 'Twoja praca'); ta.placeholder = 'Zacznij tutaj. Nowy akapit: naciśnij Enter.'; ta.value = S.x || '';
+      var pas = el('div', 'position:relative;height:12px;border-radius:6px;background:var(--border,#dfe4ea);margin:12px 0 6px;overflow:hidden'), w = el('i', 'display:block;height:100%;width:0'), pr = el('span', 'position:absolute;top:0;bottom:0;left:' + 100 * 200 / 350 + '%;width:3px;background:var(--text,#17202b)'); pas.appendChild(w); pas.appendChild(pr);
+      var st = el('div', RAMKA), li = el('div', 'margin-top:12px'), cz = 0; st.setAttribute('aria-live', 'polite'); [ta, pas, st, li].forEach(function (x) { host.appendChild(x); });
+      li.appendChild(el('b', '', 'Sprawdź przed oddaniem'));
+      LIS[t].forEach(function (n, i) { var l = el('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.45'), c = el('input', 'width:20px;height:20px;flex:none;margin:1px 0 0'); c.type = 'checkbox'; c.checked = !!S.l[i]; c.addEventListener('change', function () { S.l[i] = c.checked ? 1 : 0; zap(); }); l.appendChild(c); l.appendChild(el('span', '', n)); li.appendChild(l); });
+      function zap() { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} }
+      function licz() {
+        var x = ta.value, n = wyrazy(x), a = x.split(/\n+/).filter(function (z) { return z.trim(); }).length; w.style.width = Math.min(100, 100 * n / 350) + '%'; w.style.background = n > 180 ? (n >= 200 ? OK : '#d97706') : ZL;
+        var m = {}, cz0 = 'jest było bardzo mieć żeby tylko który która które przez jego jest swoje swoją kiedy także również'.split(' '); (x.toLowerCase().match(/[a-zà-ž]{4,}/g) || []).forEach(function (z) { if (cz0.indexOf(z) < 0) m[z] = (m[z] || 0) + 1; });
+        var pow = Object.keys(m).filter(function (z) { return m[z] >= 5; }).sort(function (p, q) { return m[q] - m[p]; }).slice(0, 3).map(function (z) { return '„' + z + '” ' + m[z] + ' razy'; });
+        st.innerHTML = '<b></b><div class="p"></div>'; st.firstChild.textContent = 'Wyrazy: ' + n + ', akapity: ' + a; st.lastChild.textContent = (n === 0 ? 'Kreska na pasku to 200 wyrazów, wymagane minimum.' : n <= 180 ? 'Do 180 wyrazów egzaminator ocenia tylko 3 z 8 kryteriów. Brakuje ' + (200 - n) + ' do minimum.' : n < 200 ? 'Blisko. Jeszcze ' + (200 - n) + ' do minimum.' : 'Minimum osiągnięte. Teraz sprawdź listę poniżej.') + (n >= 60 && a < 3 && t === 'rozprawka' ? ' Podziel tekst na akapity.' : '') + (pow.length ? ' Często powtarzasz: ' + pow.join(', ') + '.' : '');
+      }
+      ta.addEventListener('input', function () { licz(); clearTimeout(cz); cz = setTimeout(function () { S.x = ta.value; zap(); }, 400); });
+      licz();
+    }
+  });
+})();
+
+/* czyt-dane — ten sam wynik na wykresie: oś od zera albo ucięta, suma albo średnia na dzień. */
+(function () {
+  var D = {suma: {n: 'Wypożyczenia razem', v: [180, 198], cut: 170, max: 200, j: 'książek'}, dzien: {n: 'Średnio na dzień', v: [9, 9], cut: 8, max: 10, j: 'książek dziennie'}};
+  var M = ['marzec', 'kwiecień'];
+  var T = {
+    'suma0': 'Uczciwy obraz: kwietniowy słupek jest o jedną dziesiątą wyższy. Wzrost jest, ale niewielki.',
+    'suma1': 'Oś zaczyna się od 170, więc drugi słupek wygląda na prawie trzy razy wyższy. Liczby są prawdziwe, a wrażenie fałszywe. Zawsze sprawdź, od czego zaczyna się oś.',
+    'dzien0': 'W kwietniu biblioteka była otwarta 22 dni, a w marcu 20. Średnio wypożyczano tyle samo: 180 : 20 = 9 i 198 : 22 = 9. Większa suma wzięła się z większej liczby dni.',
+    'dzien1': 'Przy równych wartościach nawet ucięta oś niczego nie zmienia: słupki są takie same.'};
+  KLOCKI.def('czyt-dane', {
+    opis: 'Wykres z przełączaną osią i sposobem liczenia: kiedy dane mylą.', domyslne: {},
+    html: function (host) {
+      var k = 'suma', c = 0; host.innerHTML = '<div class="a"></div><div class="o" style="margin:4px 0"></div><svg viewBox="0 0 320 230" role="img" style="width:100%;max-width:420px;display:block;margin:6px auto"></svg><div class="w" aria-live="polite" style="padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55"></div>';
+      function q(x) { return host.querySelector(x); }
+      function rzad(w, O, f) { var ch = O.map(function (o, i) { var b = KLOCKI.ui.chip(o[1], !i, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, j === i); }); f(o[0]); rys(); }); w.appendChild(b); return b; }); }
+      function rys() {
+        var d = D[k], lo = c ? d.cut : 0, y = function (v) { return 190 - (v - lo) / (d.max - lo) * 160; }, s = '', i, t = c ? [lo, (lo + d.max) / 2, d.max] : [0, d.max / 2, d.max];
+        t.forEach(function (v) { s += '<line x1="46" x2="310" y1="' + y(v) + '" y2="' + y(v) + '" stroke="var(--border,#d5dbe1)"/><text x="40" y="' + (y(v) + 5) + '" text-anchor="end" font-size="14" fill="var(--text-soft,#51606e)">' + String(v).replace('.', ',') + '</text>'; });
+        for (i = 0; i < 2; i++) s += '<rect x="' + (82 + i * 118) + '" y="' + y(d.v[i]) + '" width="74" height="' + (190 - y(d.v[i])) + '" rx="4" fill="' + (i ? '#7a2545' : '#b98a9b') + '"/><text x="' + (119 + i * 118) + '" y="' + (y(d.v[i]) - 6) + '" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text,#17202b)">' + d.v[i] + '</text><text x="' + (119 + i * 118) + '" y="212" text-anchor="middle" font-size="15" fill="var(--text,#17202b)">' + M[i] + '</text>';
+        if (c) s += '<path d="M50 180 l12 -6 M50 174 l12 -6" stroke="#b3261e" stroke-width="2.5"/>';
+        q('svg').innerHTML = s; q('svg').setAttribute('aria-label', d.n + ': marzec ' + d.v[0] + ', kwiecień ' + d.v[1] + ' ' + d.j + ', oś od ' + lo); q('.w').textContent = T[k + c];
+      }
+      rzad(q('.a'), [['suma', D.suma.n], ['dzien', D.dzien.n]], function (v) { k = v; }); rzad(q('.o'), [[0, 'oś od zera'], [1, 'oś ucięta']], function (v) { c = v; }); rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

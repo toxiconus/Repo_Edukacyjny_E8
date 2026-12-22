@@ -63,8 +63,8 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
 | D01 | Czytanie ze zrozumieniem tekstu nieliterackiego | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D01.czytanie_ze_zrozumieniem.md` (+1) | 18 | PRZEBUDOWANA | — |
-| D02 | Fakt, opinia, teza, argument, przykład, wniosek | ISTNIEJE | `polski/blok_D/audyty/D02_AUDYT.md` | 1 | ? | — |
-| D03 | Wnioskowanie i łączenie informacji | ISTNIEJE | `polski/blok_D/audyty/D03_AUDYT.md` | 1 | ? | — |
+| D02 | Fakt, opinia, teza, argument, przykład, wniosek | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D02.fakt_opinia_teza_argument_wniosek.md` (+1) | 15 | PRZEBUDOWANA | — |
+| D03 | Wnioskowanie i łączenie informacji | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D03.wnioskowanie_i_laczenie_informacji.md` (+1) | 16 | PRZEBUDOWANA | — |
 | D04 | Odpowiedź pełnym zdaniem i uzasadnienie | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D04.odpowiedz_pelna_i_uzasadnienie.md` (+1) | 17 | PRZEBUDOWANA | — |
 | D05 | Rozprawka — stanowisko, argumentacja, kompozycja | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D05.rozprawka.md` (+1) | 21 | PRZEBUDOWANA | — |
 | D06 | Opowiadanie twórcze | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D06.opowiadanie_tworcze.md` (+1) | 20 | PRZEBUDOWANA | — |

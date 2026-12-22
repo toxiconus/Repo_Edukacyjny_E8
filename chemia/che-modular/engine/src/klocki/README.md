@@ -116,6 +116,7 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `pis-elementy` | pol_formy.js | Polski: które elementy ma zaproszenie i ile to punktów (kryteria CKE); `pis-ocena` ma też zestawy `odpowiedz` i `zacheta` |
 | `lek-scena`, `pis-korekta` | pol_korekta.js | Polski: jedna scena z lektury do trzech tematów; szukanie błędów w tekście (`t` = rozprawka, opowiadanie, jezyk); `pis-ocena` ma też zestaw `fakty` |
 | `czyt-dowod`, `czyt-skrot`, `czyt-luki` | pol_czytanie.js | Polski: zdanie-dowód w tekście, wykreślanie szczegółów, streszczenie z lukami; `pis-ocena` ma też zestaw `wniosek` |
+| `czyt-dane` | pol_dane.js | Polski: wykres z osią od zera albo uciętą, suma a średnia; `pis-ocena` ma też zestawy `fakt`, `rola`, `chwyt`, `granica` |
 | `pis-przecinek` | pol_przecinek.js | Polski: stawianie przecinków dotknięciem, sprawdzenie i reguła; `t` = spojniki, ktory, imieslow, pulapki, tekst |
 | `nwd-plytki`, `ulam-pole` | mat_ulamki.js | Matematyka: NWD jako płytka, mnożenie ułamków jako pole |
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |
