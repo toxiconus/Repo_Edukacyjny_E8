@@ -344,6 +344,8 @@
   "sym-odbicie": "klocek",
   "sym-osie": "klocek",
   "sym-rowno": "klocek",
+  "lek-scena": "klocek",
+  "pis-korekta": "klocek",
   "bilans-rownania": "klocek",
   "zl-drzewo": "klocek",
   "zl-kod": "klocek",
@@ -783,6 +785,7 @@
    "N02": 1
   },
   "lek-motyw": {
+   "POL.04.D11.lektura_jako_dowod": 1,
    "POL.05.K00.lektury_vii_viii_karty": 1
   },
   "lek-os": {
@@ -881,6 +884,7 @@
    "POL.04.D05.rozprawka": 1,
    "POL.04.D06.opowiadanie_tworcze": 1,
    "POL.04.D09.krotkie_formy_uzytkowe": 1,
+   "POL.04.D11.lektura_jako_dowod": 1,
    "POL.08.P01.ortografia_nie_i_zasady_2026": 2
   },
   "pis-warsztat": {
@@ -1052,6 +1056,12 @@
   "sym-odbicie": {},
   "sym-osie": {},
   "sym-rowno": {},
+  "lek-scena": {
+   "POL.04.D11.lektura_jako_dowod": 1
+  },
+  "pis-korekta": {
+   "POL.04.D12.kontrola_jezyka_i_zapisu": 3
+  },
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
    "C3": 1,
@@ -1763,7 +1773,6 @@
   "tluszcz-budowa",
   "peptyd",
   "palenie",
-  "lek-motyw",
   "zobojetnianie-jony",
   "bilans-spalania",
   "sklad-procentowy",
@@ -1794,6 +1803,7 @@
   "ang-punkty",
   "skala-ph",
   "estryfikacja",
+  "lek-scena",
   "nadmiar-substratu",
   "reakcje-przewidz",
   "osady-dwie-sole",
@@ -1833,6 +1843,7 @@
   "krzywe-rozpuszczalnosci",
   "trojkat-przeliczen",
   "pis-przecinek",
+  "lek-motyw",
   "lek-os",
   "przewodnictwo",
   "diagram-bohra",
@@ -1858,6 +1869,7 @@
   "ang-email",
   "ang-wersje",
   "palniki",
+  "pis-korekta",
   "bilans-rownania",
   "zbieranie-gazu",
   "palnik-gazowy",

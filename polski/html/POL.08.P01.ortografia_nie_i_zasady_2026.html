@@ -1308,6 +1308,15 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     ['Pracę ze stalówką pokaże ci zawodowa kaligrafka.', 0, 'Rzadka okazja związana z tym wydarzeniem.'],
     ['Warto przyjść, bo warto rozwijać zainteresowania.', 1, 'Zbyt ogólne. Dopisz, jaką umiejętność i do czego ją wykorzystasz.'],
     ['Powolne pisanie uspokaja po tygodniu pełnym sprawdzianów.', 0, 'Drugi rodzaj korzyści: samopoczucie. Dobrze łączy się z argumentem o umiejętności.']]};
+  OCE.fakty = {co: 'Zdanie', op: ['zgodne z lekturą', 'błąd rzeczowy'], pyt: 'Czy uczeń dobrze pamięta lekturę?', z: [
+    ['Rudy zginął podczas akcji pod Arsenałem.', 1, 'Pod Arsenałem Rudego odbito. Zmarł kilka dni później wskutek tortur, którym poddano go w śledztwie.'],
+    ['Balladyna zabiła Alinę w lesie podczas zbierania malin.', 0, 'Tak. Kirkor miał ożenić się z tą, która pierwsza wróci z pełnym dzbankiem malin.'],
+    ['Scrooge był wspólnikiem Marleya.', 0, 'Tak. Marley zmarł siedem lat przed wydarzeniami i pojawia się jako duch.'],
+    ['W „Zemście” Cześnik i Rejent kłócą się o las.', 1, 'Spór dotyczy muru granicznego przy zamku.'],
+    ['Lis uczy Małego Księcia, na czym polega oswajanie.', 0, 'Tak. „Oswoić” znaczy dla Lisa „stworzyć więzy”.'],
+    ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
+    ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
+    ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {

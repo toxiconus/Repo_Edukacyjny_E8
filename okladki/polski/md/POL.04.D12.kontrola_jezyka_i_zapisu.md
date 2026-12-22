@@ -1,191 +1,343 @@
 ---
-kod: PL.D12
-przedmiot: język polski
-blok: D
-numer: 12
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
+kod: POL-D12
+tytul: Korekta: jak znaleźć własne błędy
+lead: Za język, ortografię i przecinki jest w wypracowaniu 7 punktów. Część z nich odzyskasz w ostatnich minutach, jeśli wiesz, czego szukać.
+plakietki: [[basic:E8]] [[understand:KOREKTA]] [[exam:7 PUNKTÓW]]
+zakres: podstawa programowa: poprawność językowa, ortograficzna i interpunkcyjna, redagowanie i poprawianie własnego tekstu
+powiazania: rozprawka (D05), opowiadanie (D06), przecinek (P03), ortografia i zasady 2026 (P01), zaimek (G05), czasownik (G02)
+poziom: E8 + konkurs
+wymaga: przecinek (P03) i pisownia „nie” (P01)
+opis: Rodzaje błędów i punkty, kolejność korekty, najczęstsze błędy językowe, niejasne zaimki, powtórzenia, szukanie błędów w tekstach uczniów, własna lista błędów
+zrodla: Informator CKE z języka polskiego od 2024/2025, lekcje P01 i P03, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D12
 ---
 
-# D12. Kontrola języka, ortografii i interpunkcji
+::: minimum | Muszę umieć — 7 punktów
+1. Sprawdzać w kolejności: **temat, budowa, język, zapis**.
+2. Szukać **jednego rodzaju błędów naraz**.
+3. Czytać tekst od **ostatniego zdania** do pierwszego.
+4. Znać pewniaki: *tę książkę, wziąć, poszedłem, rozumieją, półtora roku*.
+5. Trzymać się **jednego czasu** i jednej osoby.
+6. Sprawdzać, do kogo odnosi się **„on”, „ona”, „jego”**.
+7. Mieć własną listę **pięciu błędów**, które robię najczęściej.
+:::
 
-## 1. Korekta jest częścią pisania
+## Pojęcia i oznaczenia {#pojecia}
 
-Nie zostawiaj kontroli na przypadkowe ostatnie sekundy. Najpierw sprawdź treść i kompletność, potem kompozycję i spójność, następnie język, ortografię i interpunkcję. Korekta nie polega na czytaniu tekstu od początku w pośpiechu — wykonuj osobne przejścia dla różnych typów błędów.
+| Rodzaj błędu | Na czym polega | Przykład |
+|---|---|---|
+| **językowy: fleksyjny** | zła forma wyrazu | *tą książkę* → *tę książkę* |
+| **językowy: składniowy** | źle połączone wyrazy lub zdania | *używać długopis* → *używać długopisu* |
+| **językowy: leksykalny** | wyraz w złym znaczeniu | *ubrać buty* → *włożyć buty* |
+| **językowy: frazeologiczny** | zepsuty związek wyrazowy | *odgrywać znaczenie* → *mieć znaczenie* |
+| **ortograficzny** | zła pisownia | *napewno* → *na pewno* |
+| **interpunkcyjny** | brak znaku lub zbędny znak | *Wiem że* → *Wiem, że* |
+| **stylistyczny** | niepasujące słowa, powtórzenia | *Scrooge był mega wredny* |
 
-## 2. Kontrola treści
+## Przypomnienie {#przypomnienie}
 
-- Czy odpowiedziałem na wszystkie części polecenia?
-- Czy zachowałem wymaganą formę?
-- Czy argumenty mają wyjaśnienia?
-- Czy przykłady są trafne i zgodne z lekturą?
-- Czy wnioski wynikają z przesłanek?
-- Czy nie dopisałem faktów, których źródło nie potwierdza?
+Popraw: *Niewiem czy przyjdę.*
 
-## 3. Kontrola kompozycji
+::: odp | Sprawdź
+*Nie wiem**,** czy przyjdę.* Jeden błąd ortograficzny i jeden interpunkcyjny.
+:::
 
-Sprawdź kolejność myśli, akapity, powtórzenia i odniesienia zaimków. Jeśli używasz „on”, „ona”, „to”, upewnij się, że odbiorca wie, do czego się odnoszą. W dłuższej wypowiedzi każdy akapit powinien rozwijać jedną główną myśl.
+## 1 | Ile to kosztuje {#punkty}
 
-## 4. Kontrola językowa
+| Kryterium | Punkty | Komplet | Zero |
+|---|---|---|---|
+| Język | 4 | najwyżej 4 błędy i bogate słownictwo | wiele błędów lub bardzo ubogi język |
+| Ortografia | 2 | najwyżej 1 błąd | 4 błędy lub więcej |
+| Interpunkcja | 1 | najwyżej 9 błędów | 10 lub więcej |
 
-Zwróć uwagę na:
-- zgodność podmiotu z orzeczeniem;
-- poprawne przypadki i końcówki;
-- konsekwentny czas i osobę narracji;
-- składnię zdań złożonych;
-- unikanie niejasnych, przeciążonych zdań;
-- dobór stylu do odbiorcy;
-- ograniczenie powtórzeń.
+Zobacz, gdzie opłaca się szukać. **Jedna** poprawiona pomyłka ortograficzna może dać cały punkt: z dwóch błędów na jeden. Przy przecinkach masz większy zapas, ale brakujących bywa najwięcej.
 
-## 5. Ortografia i interpunkcja
+::: karta warning | Najpierw długość
+Przy 180 wyrazach lub mniej za język, ortografię i interpunkcję nie ma żadnych punktów. Zanim zaczniesz szukać przecinków, policz wyrazy.
+:::
 
-Sprawdź szczególnie miejsca, w których często popełniasz błędy: wielkie litery i nazwy własne, zapis tytułów, „ó/u”, „rz/ż”, „ch/h”, „nie” z różnymi częściami mowy, przecinki w zdaniach złożonych i zapis dialogu. Reguły pisowni mogą ulegać zmianom, dlatego materiały normatywne należy weryfikować według zasad obowiązujących w danym roku szkolnym.
+## 2 | Wykład — dlaczego nie widzisz własnych błędów {#wyklad}
 
-Nie ucz się pojedynczych przykładów jako uniwersalnej reguły. Jeśli nie masz pewności, sprawdź słownik lub aktualne źródło normatywne.
+Przeczytaj szybko: *Wczoraj poszliśmy do do kina na nowy film.* Zauważyłeś podwójne „do”? Wiele osób nie. Mózg nie czyta litera po literze. Zgaduje, co powinno być dalej, i pokazuje ci **to, co chciałeś napisać**. W cudzym tekście zgaduje gorzej, dlatego cudze błędy widać od razu.
 
-## 6. Korekta w czterech przejściach
+Trzeba więc sprawić, żeby własny tekst stał się obcy. Są na to trzy sposoby:
 
-**Przejście 1 — sens:** czy praca odpowiada tematowi?  
-**Przejście 2 — struktura:** czy kolejność i akapity są logiczne?  
-**Przejście 3 — język:** czy zdania są poprawne i czytelne?  
-**Przejście 4 — zapis:** ortografia, interpunkcja, wielkie litery i znaki.
+1. **Czytaj od końca.** Ostatnie zdanie, potem przedostatnie. Znika historia, zostają zdania.
+2. **Wskazuj palcem lub długopisem** każde słowo. Oko nie może wtedy przeskakiwać.
+3. **Szukaj jednej rzeczy naraz.** Najpierw tylko „nie”, potem tylko „że”, potem tylko końcówki.
 
-## 7. Ćwiczenie korektorskie
+Trzeci sposób działa najlepiej. Kto szuka „wszystkich błędów”, ten znajduje dwa. Kto szuka wyłącznie słowa „który”, ten sprawdzi każde.
 
-Popraw tekst:
+::: karta understand | W skrócie — kolejność ma sens
+Nie poprawiaj przecinka w akapicie, który zaraz skreślisz. **Temat → budowa → język → zapis.** Od rzeczy dużych do małych.
+:::
 
-> Moim zdaniem warto dbać o bibliotekę ponieważ korzysta z niej wiele osób. Uczniowie którzy mają dostęp do książek mogą rozwijać zainteresowania. Nie wszyscy jednak pamiętają o oddawaniu książek dlatego trzeba wprowadzić jasne zasady. To napewno ułatwi wszystkim korzystanie z biblioteki.
+## 3 | Cztery przejścia {#przejscia}
 
-### Przykładowa korekta
+**Przejście 1: temat i budowa.** Czy odpowiadam na pytanie z tematu? Czy jest lektura obowiązkowa? Czy są akapity? Czy zakończenie wraca do tezy?
 
-„Moim zdaniem warto dbać o bibliotekę, ponieważ korzysta z niej wiele osób. Uczniowie, którzy mają dostęp do książek, mogą rozwijać zainteresowania. Nie wszyscy jednak pamiętają o oddawaniu książek, dlatego trzeba wprowadzić jasne zasady. To na pewno ułatwi wszystkim korzystanie z biblioteki”.
+**Przejście 2: język.** Czy czas jest jeden? Czy wiadomo, kto to „on”? Czy to samo słowo nie stoi trzy razy w jednym akapicie?
 
-Korekta dotyczy przecinków, zapisu „na pewno” i porządku interpunkcyjnego. Przy każdej poprawce umiej wyjaśnić regułę.
+**Przejście 3: ortografia.** Każde „nie”, każde „na pewno”, wielkie litery w nazwiskach i tytułach, wyrazy z twojej listy.
 
-## 8. Ćwiczenia
+**Przejście 4: interpunkcja.** Każde *że, który, bo, ponieważ, gdy, ale, więc* i każde słowo na *-ąc*.
 
-1. Własną pracę przeczytaj osobno pod kątem treści i zapisu; zanotuj co najmniej trzy poprawki.
-2. Podziel zbyt długie zdanie na dwa, nie tracąc relacji przyczyny i skutku.
-3. Znajdź zaimek, którego odniesienie jest niejasne, i popraw zdanie.
-4. Sprawdź w aktualnym źródle normatywnym pisownię trzech wyrazów, co do których masz wątpliwości.
-5. Przygotuj własną listę pięciu najczęściej popełnianych błędów i sprawdzaj ją przed oddaniem pracy.
+::: karta basic | Gdy zostało bardzo mało czasu
+Zrób trzy rzeczy: sprawdź tytuł i autora lektury, każde „nie” z czasownikiem oraz przecinki przed „że” i „który”.
+:::
 
-## 9. Lista kontrolna przed oddaniem
+## 4 | Pewniaki językowe {#pewniaki}
 
-- [ ] Treść odpowiada poleceniu.
-- [ ] Wszystkie wymagane elementy są obecne.
-- [ ] Akapity i kolejność myśli są logiczne.
-- [ ] Nie ma niejasnych odniesień zaimków.
-- [ ] Sprawdziłem składnię i zgodność form.
-- [ ] Sprawdziłem interpunkcję zdań złożonych.
-- [ ] Sprawdziłem pisownię i wielkie litery.
-- [ ] Forma i rejestr odpowiadają odbiorcy.
+| Źle | Dobrze | Jak zapamiętać |
+|---|---|---|
+| tą książkę | **tę** książkę | biernik: widzę tę; narzędnik: z tą |
+| poszłem | **poszedłem** | poszłam, ale poszedłem |
+| wziąść | **wziąć** | jak „zacząć” |
+| rozumią, umią | **rozumieją, umieją** | „oni” + -eją |
+| lubiał | **lubił** | lubić, lubił |
+| półtorej roku | **półtora** roku | półtorej godziny (ona), półtora roku (on) |
+| dwoje uczennic | **dwie** uczennice | dwoje: osoby różnej płci, dzieci |
+| przekonywujący | **przekonujący** | przekonuję |
+| w każdym bądź razie | **w każdym razie** | |
+| pisze na tablicy | **jest napisane** | |
+| ubrać kurtkę | **włożyć** kurtkę | ubrać się w kurtkę |
+| odnośnie lektury | odnośnie **do** lektury | |
+| w dwutysięcznym dziesiątym | w **dwa tysiące** dziesiątym | odmieniasz tylko koniec |
 
-## 10. Samoocena
+**Masło maślane:** *cofać się do tyłu, spadać w dół, okres czasu, kontynuować dalej, fakt autentyczny*. Jedno ze słów jest zbędne.
 
-Czy potrafię poprawiać tekst według osobnych kryteriów, a nie tylko czytać go ponownie? Czy sprawdzam reguły w wiarygodnym źródle, gdy mam wątpliwości? Kontrola ma poprawiać czytelność, a nie zmieniać sens wypowiedzi.
+@klocek pis-korekta {t="jezyk"} | Siedem błędów językowych
+@opis Krótki tekst o spektaklu, w którym każde słowo można dotknąć. Ukryto w nim siedem błędów językowych, między innymi przekonywujący, w każdym bądź razie, półtorej dnia i ubrał buty. Dotknięcie błędu skreśla go na czerwono i pokazuje poprawną formę na zielono oraz regułę. Licznik podaje liczbę znalezionych i chybionych, a przycisk odsłania pozostałe. Wniosek: najczęstsze błędy językowe dają się zapamiętać jako krótka lista.
 
-## 11. Jak zrobić korektę skutecznie?
+## 5 | Kto to jest „on”? {#zaimki}
 
-Czytaj tekst w różny sposób podczas kolejnych przejść. Przy kontroli sensu patrz na całe akapity; przy kontroli składni analizuj zdanie po zdaniu; przy kontroli pisowni zwracaj uwagę na konkretne trudności. Czytanie wyłącznie „na głos” może pomóc wykryć niezgrabne zdania, ale nie zastąpi sprawdzenia ortografii.
+*Zośka odwiedził Rudego, gdy był w szpitalu. Był zmartwiony.*
 
-## 12. Ćwiczenie: niejasne odniesienie
-
-Zdanie: „Ania rozmawiała z Olą, gdy wróciła do domu. Była zdenerwowana”. Nie wiadomo jednoznacznie, która osoba wróciła i która była zdenerwowana. Popraw zdanie, doprecyzowując podmiot, np. „Gdy Ania wróciła do domu, rozmawiała z Olą przez telefon. Ania była zdenerwowana”. W innej wersji można wybrać Olę, jeśli taki jest zamierzony sens.
-
-## 13. Kontrola normy językowej
-
-Jeżeli zadanie dotyczy konkretnej reguły ortograficznej lub interpunkcyjnej, sprawdź ją w aktualnym źródle normatywnym, a nie w przypadkowym wpisie internetowym. W materiałach edukacyjnych warto podawać datę aktualizacji zasad, jeśli zmiany mogą mieć znaczenie. Nie należy dopisywać wyjątków, których nie potwierdzono.
-
-## 14. Plan korekty na 3 minuty
-
-Jeśli zostało niewiele czasu, nie próbuj poprawiać wszystkiego naraz. W pierwszej minucie sprawdź, czy praca odpowiada na temat i zawiera wszystkie wymagane elementy. W drugiej przeczytaj zdania pod kątem brakujących słów, niejasnych zaimków i oczywistych błędów składniowych. W trzeciej sprawdź znaki kończące zdania, przecinki w zdaniach złożonych, wielkie litery oraz pisownię słów, co do których masz wątpliwości.
-
-To procedura awaryjna, nie zastępstwo pełnej korekty. W pracy domowej lub treningowej warto poświęcić więcej czasu i zanotować powtarzające się błędy.
-
-## 15. Dziennik błędów
-
-Po każdej pracy zapisz 1–3 najważniejsze błędy, ich poprawne formy i krótką zasadę. Przed kolejnym tekstem przeczytaj notatkę. Nie twórz listy dziesiątek błędów, której nigdy nie używasz — wybieraj te, które najczęściej obniżają jakość Twoich prac.
-
-
-
-## 16. Korekta według hierarchii — od treści do znaków
-
-Nie poprawiaj najpierw przecinków w akapicie, który trzeba będzie przepisać, bo nie odpowiada na temat. Stosuj kolejność:
-
-1. **Zgodność z poleceniem:** forma, temat, wymagane elementy i źródła.
-2. **Logika:** stanowisko, argumenty, wnioski i związki przyczynowo-skutkowe.
-3. **Kompozycja:** kolejność, akapity, powtórzenia, przejścia między myślami.
-4. **Składnia i fleksja:** zgoda podmiotu z orzeczeniem, przypadki, zaimki, konstrukcje zdań.
-5. **Ortografia i interpunkcja:** pisownia, wielkie litery, przecinki, cudzysłowy i zapis dialogu.
-6. **Czytelność:** czy zdania da się zrozumieć przy pierwszym czytaniu i czy słownictwo pasuje do formy.
-
-Jeśli masz mało czasu, sprawdź najpierw elementy, których brak powoduje, że odpowiedź nie wykonuje polecenia, a potem najczęstsze własne błędy.
-
-## 17. Klinika korektorska — zdania do naprawy
-
-### A. Interpunkcja i składnia
-
-Tekst: „Uczniowie którzy przynieśli książki mogli wybrać inne tytuły ponieważ regał był już uporządkowany”.
-
-Korekta: „Uczniowie, którzy przynieśli książki, mogli wybrać inne tytuły, ponieważ regał był już uporządkowany”.
-
-Wyjaśnienie: zdanie podrzędne względne „którzy przynieśli książki” należy oddzielić przecinkami; przed „ponieważ” rozpoczynającym zdanie podrzędne stawiamy przecinek.
-
-### B. Niezgodność logiczna
-
-Tekst: „Nie przeprowadzono ankiety, więc wszyscy uczniowie byli zadowoleni”.
-
-Korekta sensu: „Nie przeprowadzono ankiety, dlatego nie wiadomo, jak inicjatywę oceniali uczniowie”.
-
-To nie jest błąd samej interpunkcji. Trzeba poprawić rozumowanie: brak danych nie potwierdza pozytywnej oceny.
-
-### C. Niejasny zaimek
-
-Tekst: „Marta przekazała Oli notatkę, kiedy wróciła do klasy. Była zadowolona”.
-
-Możliwa korekta: „Kiedy Marta wróciła do klasy, przekazała Oli notatkę. Marta była zadowolona”. Jeśli zadowolona była Ola, należy napisać to wprost. Wybór zależy od zamierzonego sensu.
-
-### D. Styl nieadekwatny do formy
-
-Tekst listu oficjalnego: „Hej, zróbcie coś z tym bałaganem, bo to jest mega słabe”.
-
-Korekta: „Zwracam się z prośbą o rozważenie zmian w organizacji przestrzeni, ponieważ obecny układ utrudnia korzystanie z niej”. Jeśli to zadanie wymaga wskazania konkretnego problemu, trzeba go nazwać precyzyjniej, zamiast ukrywać za ogólnikiem.
-
-## 18. Rejestr własnych błędów
-
-Prowadź tabelę, którą aktualizujesz po każdej pracy:
-
-| Data/praca | Mój błąd | Poprawna wersja | Reguła lub sposób sprawdzenia | Co sprawdzę następnym razem? |
-|---|---|---|---|---|
-| przykładowa | „napewno” | „na pewno” | utrwalony zapis rozdzielny | pisownię wyrażeń przyimkowych |
-| przykładowa | brak przecinka | przecinek przed zdaniem podrzędnym | rozpoznaję granice zdań składowych | zdania z „ponieważ”, „który”, „gdy” |
-
-Nie kopiuj przykładów bez związku z własnymi błędami. Celem jest stworzenie krótkiej listy, którą naprawdę sprawdzisz przed oddaniem kolejnej pracy.
-
-## 19. Test korektorski z kluczem
-
-Popraw tekst i uzasadnij przynajmniej trzy zmiany:
-
-> Uważam że warto organizować spotkania czytelnicze. Uczniowie którzy biorą w nich udział mogą polecać książki innym, jednak nie wiadomo czy każdy uczestnik zaczyna czytać częściej. To ważne ponieważ sama obecność na spotkaniu nie oznacza jeszcze zmiany nawyków.
-
-**Korekta:** „Uważam, że warto organizować spotkania czytelnicze. Uczniowie, którzy biorą w nich udział, mogą polecać książki innym, jednak nie wiadomo, czy każdy uczestnik zaczyna czytać częściej. To ważne, ponieważ sama obecność na spotkaniu nie oznacza jeszcze zmiany nawyków”.
-
-**Uzasadnienie:** przecinek po „uważam” oddziela zdanie nadrzędne od podrzędnego; zdanie względne „którzy biorą w nich udział” oddzielamy przecinkami; przecinek przed „czy” wprowadza zdanie podrzędne; przecinek przed „ponieważ” wprowadza przyczynę. Nie zmieniono ostrożnego sensu wypowiedzi.
-
-## 20. Kontrola po drugim cyklu
-
-- [x] Uporządkowano kolejność korekty: najpierw treść i logika, potem zapis.
-- [x] Dodano przykłady błędów logicznych, składniowych, interpunkcyjnych i stylistycznych.
-- [x] Dodano szablon dziennika błędów i test z uzasadnieniem poprawek.
-- [x] Zachowano zastrzeżenie, by reguły zmienne normatywnie sprawdzać w aktualnych źródłach.
-- [ ] Pozostaje niezależna korekta polonistyczna i kontrola aktualnych wymagań.
-
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
-
-**Doprecyzowanie kontrolne:** Kontrola końcowa obejmuje zgodność z poleceniem, akapity, składnię, fleksję, ortografię, interpunkcję i czytelność; poprawność oceniaj w kontekście reguł.
-
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+Kto był w szpitalu? Kto był zmartwiony? Autor wie, czytelnik nie. Poprawka: *Zośka odwiedził Rudego w szpitalu. Patrzył na przyjaciela ze zmartwieniem.*
+
+**Podmiot w imiesłowie.** *Wracając do domu, zaczął padać deszcz.* Wychodzi na to, że to deszcz wracał do domu. Osoba w obu częściach musi być ta sama: *Wracając do domu, **zmokłem**.* Albo: *Gdy wracałem do domu, zaczął padać deszcz.*
+
+## 6 | Powtórzenia i styl {#styl}
+
+Zamiast czwarty raz pisać „Balladyna”, użyj: *bohaterka, dziewczyna, córka wdowy, żona Kirkora*. Zamiast „jest”: *staje się, pozostaje, okazuje się*. Uważaj tylko, by nie przesadzić: „tytułowa protagonistka dramatu” trzy razy z rzędu brzmi gorzej niż imię.
+
+| Mowa potoczna | W wypracowaniu |
+|---|---|
+| mega, super, fajny | wyjątkowy, ciekawy, udany |
+| Scrooge się ogarnął | Scrooge zmienił swoje postępowanie |
+| no i wtedy | wtedy |
+| kasa | pieniądze, majątek |
+
+W dialogu opowiadania mowa potoczna jest dozwolona, jeśli pasuje do postaci.
+
+## 7 | Zostań korektorem {#korekta}
+
+Znajdź po siedem błędów. Zapisz, których nie zauważyłeś: to początek twojej listy.
+
+@klocek pis-korekta {t="rozprawka"} | Fragment rozprawki
+@opis Akapit rozprawki o Ebenezerze Scrooge’u z siedmioma błędami: trzema ortograficznymi, dwoma językowymi i dwoma interpunkcyjnymi. Dotknięcie błędnego słowa pokazuje poprawkę, rodzaj błędu w osobnym kolorze i regułę. Wniosek: w jednym akapicie mieszają się różne rodzaje błędów, dlatego lepiej szukać ich po kolei.
+
+@klocek pis-korekta {t="opowiadanie"} | Fragment opowiadania
+@opis Fragment opowiadania z siedmioma błędami: trzema językowymi (poszłem, wziąść, zmiana czasu na teraźniejszy), trzema interpunkcyjnymi (przecinek po zdaniu z kiedy, kropka przed powiedział, przecinek przed patrząc) i jednym ortograficznym (wkońcu). Po dotknięciu widać poprawkę i regułę. Wniosek: w opowiadaniu trzeba dodatkowo pilnować czasu i zapisu dialogu.
+
+## 8 | Twoja lista pięciu błędów {#lista}
+
+Po każdej sprawdzonej pracy dopisz **najwyżej trzy** błędy. Gdy błąd nie pojawi się w trzech kolejnych pracach, skreśl go.
+
+| Mój błąd | Poprawnie | Jak to sprawdzę |
+|---|---|---|
+| napewno | na pewno | szukam „na” i „nie” |
+| brak przecinka przed „który” | , który | zakreślam każde „który” |
+| … | … | … |
+
+Lista dwudziestu błędów nie działa, bo nikt nie sprawdza dwudziestu rzeczy. Pięć działa.
+
+## 9 | Klinika błędów {#klinika}
+
+::: klinika | Błąd w korekcie | Lepiej | Dlaczego?
+| jedno czytanie „na wszystko” | kilka krótkich przejść | Oko widzi to, czego szuka. |
+| zaczynanie od przecinków | zaczynanie od tematu | Najpierw rzeczy najdroższe. |
+| zmiana słowa, którego jestem pewien | poprawiam tylko z powodem | Panika tworzy nowe błędy. |
+| trudne słowo z niepewną pisownią | znany synonim | Nie musisz używać wyrazu, którego nie umiesz zapisać. |
+| nieczytelne skreślenia | jedna prosta kreska i poprawka nad nią | Egzaminator musi odczytać tekst. |
+| wymiana wszystkich „jest” | wymiana w miejscach, gdzie razi | Styl ma być naturalny. |
+:::
+
+::: mity
+Czytanie na głos w myślach wystarczy. || Pomaga wykryć niezgrabne zdania, ale nie pokaże „ż” zamiast „rz”.
+Program w komputerze mnie nauczył, że piszę dobrze. || Na egzaminie go nie ma, a „także” i „tak że” i tak pomyli.
+Dobry uczeń nie robi błędów w brudnopisie. || Robi, ale umie je znaleźć.
+:::
+
+## 10 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Korekta
+  - kolejność
+    - temat i budowa
+    - język
+    - ortografia
+    - interpunkcja
+  - sposoby
+    - od końca
+    - z palcem
+    - jedna rzecz naraz
+  - język
+    - formy: tę, wziąć, poszedłem
+    - jeden czas
+    - jasne zaimki
+  - lista pięciu błędów
+:::
+
+## 11 | Zadania {#zadania}
+
+::: karta exam | Zadanie 1 (0–4)
+Popraw: *Moim zdaniem warto dbać o bibliotekę ponieważ korzysta z niej wiele osób. Uczniowie którzy czytają rozumią więcej.*
+:::
+::: odp | Rozwiązanie
+Moim zdaniem warto dbać o bibliotekę**,** ponieważ korzysta z niej wiele osób. Uczniowie**,** którzy czytają**,** **rozumieją** więcej.
+Po **1 pkt** za przecinek przed „ponieważ”, oba przecinki przy „którzy” liczone osobno i formę „rozumieją”.
+:::
+
+::: karta exam | Zadanie 2 (0–2)
+Wyjaśnij, na czym polega błąd, i popraw: *Czytając książkę, zadzwonił telefon.*
+:::
+::: odp | Rozwiązanie
+Imiesłów „czytając” i orzeczenie „zadzwonił” mają różnych wykonawców: wychodzi, że to telefon czytał. *Gdy czytałem książkę, zadzwonił telefon.*
+**1 pkt** za wyjaśnienie, **1 pkt** za poprawkę.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Usuń niejasność: *Ania rozmawiała z Olą, gdy wróciła do domu. Była zdenerwowana.*
+:::
+::: odp | Przykładowe rozwiązanie
+*Gdy Ania wróciła do domu, zadzwoniła do Oli. Koleżanka usłyszała w jej głosie zdenerwowanie.* **1 pkt** za jasne, kto wrócił, **1 pkt** za jasne, kto był zdenerwowany. Możliwy jest też drugi wariant, z Olą.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+Zamień na styl wypracowania: *Papkin to mega tchórz, no i ciągle ściemnia, że jest super wojownikiem.*
+:::
+::: odp | Przykładowe rozwiązanie
+*Papkin jest wyjątkowym tchórzem, a mimo to stale przechwala się swoimi rycerskimi czynami.* Po **1 pkt** za usunięcie: „mega”, „ściemnia”, „no i”.
+:::
+
+::: karta exam | Zadanie 5 (0–3)
+W pracy są: 2 błędy ortograficzne, 8 interpunkcyjnych i 5 językowych przy szerokim słownictwie. Ile punktów dostanie uczeń za te trzy kryteria? Co opłaca się poprawić najpierw, jeśli zdąży znaleźć tylko dwa błędy?
+:::
+::: odp | Rozwiązanie
+Ortografia: 1 pkt, interpunkcja: 1 pkt, język: 3 pkt, razem **5 z 7**. Najbardziej opłaca się poprawić jeden błąd ortograficzny (2 pkt zamiast 1) i jeden językowy (4 pkt zamiast 3). Razem byłoby **7 z 7**.
+**1 pkt** za obliczenie, po **1 pkt** za każdy wskazany błąd.
+:::
+
+## 12 | Poziom konkursowy {#konkurs}
+
+::: adv | Norma wzorcowa i użytkowa | konkurs
+Niektóre formy wolno powiedzieć w rozmowie, ale w tekście starannym rażą. *Tą książkę* w mowie jest dopuszczalne, w piśmie: *tę*. Zadania konkursowe pytają często, **w jakiej sytuacji** dana forma pasuje.
+
+**Pułapka:** odpowiedź „to błąd” bez słowa o sytuacji.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Znajdź i nazwij błędy: *W 2010 roku ukazał się film, który odniósł duże wrażenie na widzach. Reżyser wyszedł naprzeciw oczekiwań publiczności.*
+
+**Rozwiązanie.** „Odniósł wrażenie” to błąd frazeologiczny: film **zrobił** wrażenie (*odnieść* można sukces albo samemu odnieść wrażenie, że…). „Wyjść naprzeciw” łączy się z celownikiem: naprzeciw **oczekiwaniom**, więc to błąd składniowy.
+
+**Punktacja:** po 1 pkt za poprawkę i po 1 pkt za nazwę. **Pułapka:** w pierwszym zdaniu data jest zapisana dobrze.
+:::
+
+## 13 | Test {#test}
+
+::: test
+? Od czego zacząć korektę?
++ od sprawdzenia, czy praca odpowiada na temat
+- od przecinków
+- od przepisania na czysto
+- od liczenia akapitów
+! Od rzeczy najważniejszych do drobnych.
+? Które zdanie jest poprawne?
++ Przeczytałem tę książkę w półtora dnia.
+- Przeczytałem tą książkę w półtora dnia.
+- Przeczytałem tę książkę w półtorej dnia.
+- Przeczytałem tą książkę w półtorej dnia.
+! Biernik: tę. Dzień jest rodzaju męskiego: półtora.
+? Co jest nie tak: „Idąc przez park, zgubiły mi się klucze”?
++ wychodzi, że to klucze szły przez park
+- brakuje przecinka
+- „idąc” to błąd ortograficzny
+- wszystko jest dobrze
+! Popraw: Idąc przez park, zgubiłem klucze.
+? Dlaczego warto czytać pracę od ostatniego zdania?
++ przestajesz śledzić treść i widzisz zapis
+- tak jest szybciej
+- egzaminator też tak czyta
+- znajdziesz błędy rzeczowe
+! Mózg nie zgaduje wtedy ciągu dalszego.
+? Nie jesteś pewien pisowni trudnego słowa. Najlepiej
++ zastąpić je innym, które znasz
+- napisać niewyraźnie
+- napisać dwie wersje
+- zostawić lukę
+! Synonim nic nie kosztuje.
+:::
+
+## 14 | Słownik {#slownik}
+
+::: slownik
+Korekta :: sprawdzanie i poprawianie gotowego tekstu
+Błąd fleksyjny :: niewłaściwa forma odmiany wyrazu
+Błąd składniowy :: niewłaściwe połączenie wyrazów lub zdań
+Błąd leksykalny :: użycie wyrazu w niewłaściwym znaczeniu
+Błąd frazeologiczny :: zniekształcenie utrwalonego związku wyrazowego
+Pleonazm :: połączenie, w którym jedno słowo powtarza sens drugiego
+Styl :: dobór słów i zdań odpowiedni do sytuacji i formy
+Norma językowa :: zbiór form uznanych za poprawne
+:::
+
+## 15 | Fiszki {#fiszki}
+
+::: fiszki
+Kolejność korekty | temat, budowa, język, zapis | basic:podstawa
+Widzę … książkę | tę | exam:pułapka
+On … (iść, dokonany) | poszedł; ja poszedłem | basic:podstawa
+wziąść czy wziąć? | wziąć | exam:pułapka
+Oni … (rozumieć) | rozumieją | exam:pułapka
+… roku (1,5) | półtora | exam:pułapka
+… godziny (1,5) | półtorej | exam:pułapka
+okres czasu | pleonazm; okres albo czas | extra:konkurs
+Wracając do domu, zaczął padać deszcz | różni wykonawcy, błąd | exam:pułapka
+Ortografia: z 2 błędów na 1 | zysk 1 punktu | exam:egzamin
+Interpunkcja: limit | 9 błędów | exam:egzamin
+Ile błędów na własnej liście? | najwyżej pięć | understand:rozumienie
+Najlepszy sposób szukania | jeden rodzaj błędu naraz | understand:rozumienie
+:::
+
+## 16 | Mosty i ciekawostki {#ciekawostki}
+
+**Informatyka:** programista też szuka błędów, a nazywa to debugowaniem. Często tłumaczy kod na głos gumowej kaczce, żeby spojrzeć na niego z zewnątrz. **Matematyka:** sprawdzenie wyniku inną drogą działa tak samo jak czytanie od końca.
+
+::: karta extra | Chochlik drukarski
+Tak nazywa się żartobliwie sprawcę błędów w gazetach i książkach. Dawniej zecerzy układali tekst z pojedynczych czcionek i łatwo było włożyć złą.
+:::
+
+::: karta extra | Errata
+To lista błędów dołączona do wydrukowanej już książki. Słowo jest łacińskie i znaczy po prostu „pomyłki”.
+:::
+
+::: karta extra | „Oboje” i „obaj”
+*Obaj* to dwaj mężczyźni, *obie* to dwie kobiety, a *oboje* to kobieta i mężczyzna. Jednym słowem polszczyzna mówi, kto stoi przed tobą.
+:::
+
+## 17 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: progi błędów (oke.krakow.pl, część dokumentu, 2026-12-22).
+- Lekcje P01 i P03: ortografia i interpunkcja.
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`.
+- Lista poprawnych form i ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0. Przeniesione: kolejność od treści do znaków, cztery przejścia, korekta awaryjna, niejasny zaimek (Ania i Ola), tekst o bibliotece, styl niepasujący do formy, dziennik błędów (skrócony do pięciu pozycji). Usunięty podział na minuty. Dodane: punktacja, pewniaki językowe, błąd imiesłowu, trzy teksty do poprawy, zadania z punktacją, test, fiszki, słownik.
+- Nowy klocek `pis-korekta` (`pol_korekta.js`).
+- Do W1: progi za język (informator CKE), status „tą książkę” w normie użytkowej.
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D12.kontrola_jezyka_i_zapisu_v3.0.md`.

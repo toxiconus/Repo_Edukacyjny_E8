@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (141)
+## Wszystkie klocki (143)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -65,6 +65,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `lancuch-przemian` | lancuch_przemian.js | Schemat przemian: wzory substancji z podpisaną klasą (metal, tlenek, wodorotlenek, kwas, sól) połączone strzałkami z literami reakcji; układ liniowy albo obieg. | {wezly: 'Ca,CaO,Ca(OH)2,CaCO3', etyk: 'A,B,C', zamkniety: 0} | N02×3, N05×1 |
 | `lek-motyw` | pol_lektury.js | Wybierasz motyw z tematu wypracowania i widzisz pasujące lektury z klas VII–VIII: bohatera, sytuację i wniosek odsłaniany po namyśle. | {m: 'przemiana'} | — |
 | `lek-os` | pol_lektury.js | Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem. | {l: 'balladyna'} | — |
+| `lek-scena` | pol_korekta.js | Jedna scena z lektury i trzy tematy: ten sam fakt, inne wyjaśnienie. | {} | — |
 | `linie-pola` | fizyka_elektrostatyka.js | Linie pola dwóch ładunków: wychodzą z ładunku dodatniego i wchodzą do ujemnego; gęstość linii pokazuje siłę pola. Znaki ładunków można zmieniać. | {q1: 1, q2: -1} | FIZ01×1 |
 | `losuj-kostki` | mat_liczby.js | Tabela 36 wyników rzutu dwiema kostkami: zaznaczone wyniki sprzyjające, prawdopodobieństwo i symulacja wielu rzutów. | {e: 'suma7'} | — |
 | `losuj-potomstwo` | bio_potomstwo.js | Losowanie potomstwa krzyżówki jednogenowej i porównanie z przewidywaniem szachownicy. | {k: 'AaAa'} | — |
@@ -90,6 +91,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `ph-indicators-v03` | ph_panel.js | Panel pH — wskaźniki, roztwory, drabinka · v0.05 | (port; opcje z widoku) | N03×1, N04×1 |
 | `pier-kwadrat` | mat_liczby.js | Pierwiastek kwadratowy jako bok kwadratu o danym polu: między jakimi liczbami całkowitymi leży i jak wyłączyć czynnik. | {n: 40} | — |
 | `pis-elementy` | pol_formy.js | Kontrola krótkiej formy: zaznaczasz obecne elementy i sprawdzasz punktację. | {} | — |
+| `pis-korekta` | pol_korekta.js | Szukanie błędów w tekście ucznia: poprawka, rodzaj błędu i reguła. | {t: 'rozprawka'} | — |
 | `pis-model` | pol_wypracowanie.js | Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami. | {t: 'rozprawka'} | — |
 | `pis-ocena` | pol_wypracowanie.js | Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem. | {t: 'rozprawka'} | — |
 | `pis-przecinek` | pol_przecinek.js | Stawianie przecinków dotknięciem i sprawdzenie z regułą. | {t: 'spojniki'} | — |

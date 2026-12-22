@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D12 · Kontrola języka, ortografii i interpunkcji</title>
+<title>POL-D12 · Korekta: jak znaleźć własne błędy</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,186 +719,772 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D12 Kontrola języka, ortografii i interpunkcji</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D12 Korekta: jak znaleźć własne błędy</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D12</div><h1>Kontrola języka, ortografii i interpunkcji</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Korekta jest częścią pisania</a><a class="toc-link" href="#s2">2. Kontrola treści</a><a class="toc-link" href="#s3">3. Kontrola kompozycji</a><a class="toc-link" href="#s4">4. Kontrola językowa</a><a class="toc-link" href="#s5">5. Ortografia i interpunkcja</a><a class="toc-link" href="#s6">6. Korekta w czterech przejściach</a><a class="toc-link" href="#s7">7. Ćwiczenie korektorskie</a><a class="toc-link" href="#s8">8. Ćwiczenia</a><a class="toc-link" href="#s9">9. Lista kontrolna przed oddaniem</a><a class="toc-link" href="#s10">10. Samoocena</a><a class="toc-link" href="#s11">11. Jak zrobić korektę skutecznie?</a><a class="toc-link" href="#s12">12. Ćwiczenie: niejasne odniesienie</a><a class="toc-link" href="#s13">13. Kontrola normy językowej</a><a class="toc-link" href="#s14">14. Plan korekty na 3 minuty</a><a class="toc-link" href="#s15">15. Dziennik błędów</a><a class="toc-link" href="#s16">16. Korekta według hierarchii — od treści do znaków</a><a class="toc-link" href="#s17">17. Klinika korektorska — zdania do naprawy</a><a class="toc-link" href="#s18">18. Rejestr własnych błędów</a><a class="toc-link" href="#s19">19. Test korektorski z kluczem</a><a class="toc-link" href="#s20">20. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Korekta jest częścią pisania</div>
-<p>Nie zostawiaj kontroli na przypadkowe ostatnie sekundy. Najpierw sprawdź treść i kompletność, potem kompozycję i spójność, następnie język, ortografię i interpunkcję. Korekta nie polega na czytaniu tekstu od początku w pośpiechu — wykonuj osobne przejścia dla różnych typów błędów.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Kontrola treści</div>
-<ul>
-<li>Czy odpowiedziałem na wszystkie części polecenia?</li>
-<li>Czy zachowałem wymaganą formę?</li>
-<li>Czy argumenty mają wyjaśnienia?</li>
-<li>Czy przykłady są trafne i zgodne z lekturą?</li>
-<li>Czy wnioski wynikają z przesłanek?</li>
-<li>Czy nie dopisałem faktów, których źródło nie potwierdza?</li>
-</ul>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Kontrola kompozycji</div>
-<p>Sprawdź kolejność myśli, akapity, powtórzenia i odniesienia zaimków. Jeśli używasz „on”, „ona”, „to”, upewnij się, że odbiorca wie, do czego się odnoszą. W dłuższej wypowiedzi każdy akapit powinien rozwijać jedną główną myśl.</p>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Kontrola językowa</div>
-<p>Zwróć uwagę na:</p>
-<ul>
-<li>zgodność podmiotu z orzeczeniem;</li>
-<li>poprawne przypadki i końcówki;</li>
-<li>konsekwentny czas i osobę narracji;</li>
-<li>składnię zdań złożonych;</li>
-<li>unikanie niejasnych, przeciążonych zdań;</li>
-<li>dobór stylu do odbiorcy;</li>
-<li>ograniczenie powtórzeń.</li>
-</ul>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Ortografia i interpunkcja</div>
-<p>Sprawdź szczególnie miejsca, w których często popełniasz błędy: wielkie litery i nazwy własne, zapis tytułów, „ó/u”, „rz/ż”, „ch/h”, „nie” z różnymi częściami mowy, przecinki w zdaniach złożonych i zapis dialogu. Reguły pisowni mogą ulegać zmianom, dlatego materiały normatywne należy weryfikować według zasad obowiązujących w danym roku szkolnym.</p>
-<p>Nie ucz się pojedynczych przykładów jako uniwersalnej reguły. Jeśli nie masz pewności, sprawdź słownik lub aktualne źródło normatywne.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Korekta w czterech przejściach</div>
-<p><strong>Przejście 1 — sens:</strong> czy praca odpowiada tematowi?
-<strong>Przejście 2 — struktura:</strong> czy kolejność i akapity są logiczne?
-<strong>Przejście 3 — język:</strong> czy zdania są poprawne i czytelne?
-<strong>Przejście 4 — zapis:</strong> ortografia, interpunkcja, wielkie litery i znaki.</p>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Ćwiczenie korektorskie</div>
-<p>Popraw tekst:</p>
-<p class="mini-note">Moim zdaniem warto dbać o bibliotekę ponieważ korzysta z niej wiele osób. Uczniowie którzy mają dostęp do książek mogą rozwijać zainteresowania. Nie wszyscy jednak pamiętają o oddawaniu książek dlatego trzeba wprowadzić jasne zasady. To napewno ułatwi wszystkim korzystanie z biblioteki.</p>
-<h3>Przykładowa korekta</h3>
-<p>„Moim zdaniem warto dbać o bibliotekę, ponieważ korzysta z niej wiele osób. Uczniowie, którzy mają dostęp do książek, mogą rozwijać zainteresowania. Nie wszyscy jednak pamiętają o oddawaniu książek, dlatego trzeba wprowadzić jasne zasady. To na pewno ułatwi wszystkim korzystanie z biblioteki”.</p>
-<p>Korekta dotyczy przecinków, zapisu „na pewno” i porządku interpunkcyjnego. Przy każdej poprawce umiej wyjaśnić regułę.</p>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Ćwiczenia</div>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D12</div><h1>Korekta: jak znaleźć własne błędy</h1><p class="lead">Za język, ortografię i przecinki jest w wypracowaniu 7 punktów. Część z nich odzyskasz w ostatnich minutach, jeśli wiesz, czego szukać.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">KOREKTA</span> <span class="level-badge level-exam">7 PUNKTÓW</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: poprawność językowa, ortograficzna i interpunkcyjna, redagowanie i poprawianie własnego tekstu</span><span><b>Powiązania:</b> rozprawka (D05), opowiadanie (D06), przecinek (P03), ortografia i zasady 2026 (P01), zaimek (G05), czasownik (G02)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#punkty">1. Ile to kosztuje</a><a class="toc-link" href="#wyklad">2. Wykład — dlaczego nie widzisz własnych błędów</a><a class="toc-link" href="#przejscia">3. Cztery przejścia</a><a class="toc-link" href="#pewniaki">4. Pewniaki językowe</a><a class="toc-link" href="#zaimki">5. Kto to jest „on”?</a><a class="toc-link" href="#styl">6. Powtórzenia i styl</a><a class="toc-link" href="#korekta">7. Zostań korektorem</a><a class="toc-link" href="#lista">8. Twoja lista pięciu błędów</a><a class="toc-link" href="#klinika">9. Klinika błędów</a><a class="toc-link" href="#mapa">10. Mapa pojęć</a><a class="toc-link" href="#zadania">11. Zadania</a><a class="toc-link" href="#konkurs">12. Poziom konkursowy</a><a class="toc-link" href="#test">13. Test</a><a class="toc-link" href="#slownik">14. Słownik</a><a class="toc-link" href="#fiszki">15. Fiszki</a><a class="toc-link" href="#ciekawostki">16. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">17. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li>Własną pracę przeczytaj osobno pod kątem treści i zapisu; zanotuj co najmniej trzy poprawki.</li>
-<li>Podziel zbyt długie zdanie na dwa, nie tracąc relacji przyczyny i skutku.</li>
-<li>Znajdź zaimek, którego odniesienie jest niejasne, i popraw zdanie.</li>
-<li>Sprawdź w aktualnym źródle normatywnym pisownię trzech wyrazów, co do których masz wątpliwości.</li>
-<li>Przygotuj własną listę pięciu najczęściej popełnianych błędów i sprawdzaj ją przed oddaniem pracy.</li>
+<li>Sprawdzać w kolejności: <strong>temat, budowa, język, zapis</strong>.</li>
+<li>Szukać <strong>jednego rodzaju błędów naraz</strong>.</li>
+<li>Czytać tekst od <strong>ostatniego zdania</strong> do pierwszego.</li>
+<li>Znać pewniaki: <em>tę książkę, wziąć, poszedłem, rozumieją, półtora roku</em>.</li>
+<li>Trzymać się <strong>jednego czasu</strong> i jednej osoby.</li>
+<li>Sprawdzać, do kogo odnosi się <strong>„on”, „ona”, „jego”</strong>.</li>
+<li>Mieć własną listę <strong>pięciu błędów</strong>, które robię najczęściej.</li>
 </ol>
 </section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Lista kontrolna przed oddaniem</div>
-<ul>
-<li>[ ] Treść odpowiada poleceniu.</li>
-<li>[ ] Wszystkie wymagane elementy są obecne.</li>
-<li>[ ] Akapity i kolejność myśli są logiczne.</li>
-<li>[ ] Nie ma niejasnych odniesień zaimków.</li>
-<li>[ ] Sprawdziłem składnię i zgodność form.</li>
-<li>[ ] Sprawdziłem interpunkcję zdań złożonych.</li>
-<li>[ ] Sprawdziłem pisownię i wielkie litery.</li>
-<li>[ ] Forma i rejestr odpowiadają odbiorcy.</li>
-</ul>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Samoocena</div>
-<p>Czy potrafię poprawiać tekst według osobnych kryteriów, a nie tylko czytać go ponownie? Czy sprawdzam reguły w wiarygodnym źródle, gdy mam wątpliwości? Kontrola ma poprawiać czytelność, a nie zmieniać sens wypowiedzi.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Jak zrobić korektę skutecznie?</div>
-<p>Czytaj tekst w różny sposób podczas kolejnych przejść. Przy kontroli sensu patrz na całe akapity; przy kontroli składni analizuj zdanie po zdaniu; przy kontroli pisowni zwracaj uwagę na konkretne trudności. Czytanie wyłącznie „na głos” może pomóc wykryć niezgrabne zdania, ale nie zastąpi sprawdzenia ortografii.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Ćwiczenie: niejasne odniesienie</div>
-<p>Zdanie: „Ania rozmawiała z Olą, gdy wróciła do domu. Była zdenerwowana”. Nie wiadomo jednoznacznie, która osoba wróciła i która była zdenerwowana. Popraw zdanie, doprecyzowując podmiot, np. „Gdy Ania wróciła do domu, rozmawiała z Olą przez telefon. Ania była zdenerwowana”. W innej wersji można wybrać Olę, jeśli taki jest zamierzony sens.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Kontrola normy językowej</div>
-<p>Jeżeli zadanie dotyczy konkretnej reguły ortograficznej lub interpunkcyjnej, sprawdź ją w aktualnym źródle normatywnym, a nie w przypadkowym wpisie internetowym. W materiałach edukacyjnych warto podawać datę aktualizacji zasad, jeśli zmiany mogą mieć znaczenie. Nie należy dopisywać wyjątków, których nie potwierdzono.</p>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Plan korekty na 3 minuty</div>
-<p>Jeśli zostało niewiele czasu, nie próbuj poprawiać wszystkiego naraz. W pierwszej minucie sprawdź, czy praca odpowiada na temat i zawiera wszystkie wymagane elementy. W drugiej przeczytaj zdania pod kątem brakujących słów, niejasnych zaimków i oczywistych błędów składniowych. W trzeciej sprawdź znaki kończące zdania, przecinki w zdaniach złożonych, wielkie litery oraz pisownię słów, co do których masz wątpliwości.</p>
-<p>To procedura awaryjna, nie zastępstwo pełnej korekty. W pracy domowej lub treningowej warto poświęcić więcej czasu i zanotować powtarzające się błędy.</p>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Dziennik błędów</div>
-<p>Po każdej pracy zapisz 1–3 najważniejsze błędy, ich poprawne formy i krótką zasadę. Przed kolejnym tekstem przeczytaj notatkę. Nie twórz listy dziesiątek błędów, której nigdy nie używasz — wybieraj te, które najczęściej obniżają jakość Twoich prac.</p>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Korekta według hierarchii — od treści do znaków</div>
-<p>Nie poprawiaj najpierw przecinków w akapicie, który trzeba będzie przepisać, bo nie odpowiada na temat. Stosuj kolejność:</p>
-<ol>
-<li><strong>Zgodność z poleceniem:</strong> forma, temat, wymagane elementy i źródła.</li>
-<li><strong>Logika:</strong> stanowisko, argumenty, wnioski i związki przyczynowo-skutkowe.</li>
-<li><strong>Kompozycja:</strong> kolejność, akapity, powtórzenia, przejścia między myślami.</li>
-<li><strong>Składnia i fleksja:</strong> zgoda podmiotu z orzeczeniem, przypadki, zaimki, konstrukcje zdań.</li>
-<li><strong>Ortografia i interpunkcja:</strong> pisownia, wielkie litery, przecinki, cudzysłowy i zapis dialogu.</li>
-<li><strong>Czytelność:</strong> czy zdania da się zrozumieć przy pierwszym czytaniu i czy słownictwo pasuje do formy.</li>
-</ol>
-<p>Jeśli masz mało czasu, sprawdź najpierw elementy, których brak powoduje, że odpowiedź nie wykonuje polecenia, a potem najczęstsze własne błędy.</p>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Klinika korektorska — zdania do naprawy</div>
-<h3>A. Interpunkcja i składnia</h3>
-<p>Tekst: „Uczniowie którzy przynieśli książki mogli wybrać inne tytuły ponieważ regał był już uporządkowany”.</p>
-<p>Korekta: „Uczniowie, którzy przynieśli książki, mogli wybrać inne tytuły, ponieważ regał był już uporządkowany”.</p>
-<p>Wyjaśnienie: zdanie podrzędne względne „którzy przynieśli książki” należy oddzielić przecinkami; przed „ponieważ” rozpoczynającym zdanie podrzędne stawiamy przecinek.</p>
-<h3>B. Niezgodność logiczna</h3>
-<p>Tekst: „Nie przeprowadzono ankiety, więc wszyscy uczniowie byli zadowoleni”.</p>
-<p>Korekta sensu: „Nie przeprowadzono ankiety, dlatego nie wiadomo, jak inicjatywę oceniali uczniowie”.</p>
-<p>To nie jest błąd samej interpunkcji. Trzeba poprawić rozumowanie: brak danych nie potwierdza pozytywnej oceny.</p>
-<h3>C. Niejasny zaimek</h3>
-<p>Tekst: „Marta przekazała Oli notatkę, kiedy wróciła do klasy. Była zadowolona”.</p>
-<p>Możliwa korekta: „Kiedy Marta wróciła do klasy, przekazała Oli notatkę. Marta była zadowolona”. Jeśli zadowolona była Ola, należy napisać to wprost. Wybór zależy od zamierzonego sensu.</p>
-<h3>D. Styl nieadekwatny do formy</h3>
-<p>Tekst listu oficjalnego: „Hej, zróbcie coś z tym bałaganem, bo to jest mega słabe”.</p>
-<p>Korekta: „Zwracam się z prośbą o rozważenie zmian w organizacji przestrzeni, ponieważ obecny układ utrudnia korzystanie z niej”. Jeśli to zadanie wymaga wskazania konkretnego problemu, trzeba go nazwać precyzyjniej, zamiast ukrywać za ogólnikiem.</p>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Rejestr własnych błędów</div>
-<p>Prowadź tabelę, którą aktualizujesz po każdej pracy:</p>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Data/praca</th><th>Mój błąd</th><th>Poprawna wersja</th><th>Reguła lub sposób sprawdzenia</th><th>Co sprawdzę następnym razem?</th></tr></thead>
+<thead><tr><th>Rodzaj błędu</th><th>Na czym polega</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>przykładowa</td><td>„napewno”</td><td>„na pewno”</td><td>utrwalony zapis rozdzielny</td><td>pisownię wyrażeń przyimkowych</td></tr>
-<tr><td>przykładowa</td><td>brak przecinka</td><td>przecinek przed zdaniem podrzędnym</td><td>rozpoznaję granice zdań składowych</td><td>zdania z „ponieważ”, „który”, „gdy”</td></tr>
+<tr><td><strong>językowy: fleksyjny</strong></td><td>zła forma wyrazu</td><td><em>tą książkę</em> → <em>tę książkę</em></td></tr>
+<tr><td><strong>językowy: składniowy</strong></td><td>źle połączone wyrazy lub zdania</td><td><em>używać długopis</em> → <em>używać długopisu</em></td></tr>
+<tr><td><strong>językowy: leksykalny</strong></td><td>wyraz w złym znaczeniu</td><td><em>ubrać buty</em> → <em>włożyć buty</em></td></tr>
+<tr><td><strong>językowy: frazeologiczny</strong></td><td>zepsuty związek wyrazowy</td><td><em>odgrywać znaczenie</em> → <em>mieć znaczenie</em></td></tr>
+<tr><td><strong>ortograficzny</strong></td><td>zła pisownia</td><td><em>napewno</em> → <em>na pewno</em></td></tr>
+<tr><td><strong>interpunkcyjny</strong></td><td>brak znaku lub zbędny znak</td><td><em>Wiem że</em> → <em>Wiem, że</em></td></tr>
+<tr><td><strong>stylistyczny</strong></td><td>niepasujące słowa, powtórzenia</td><td><em>Scrooge był mega wredny</em></td></tr>
 </tbody></table></div>
-<p>Nie kopiuj przykładów bez związku z własnymi błędami. Celem jest stworzenie krótkiej listy, którą naprawdę sprawdzisz przed oddaniem kolejnej pracy.</p>
 </section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Test korektorski z kluczem</div>
-<p>Popraw tekst i uzasadnij przynajmniej trzy zmiany:</p>
-<p class="mini-note">Uważam że warto organizować spotkania czytelnicze. Uczniowie którzy biorą w nich udział mogą polecać książki innym, jednak nie wiadomo czy każdy uczestnik zaczyna czytać częściej. To ważne ponieważ sama obecność na spotkaniu nie oznacza jeszcze zmiany nawyków.</p>
-<p><strong>Korekta:</strong> „Uważam, że warto organizować spotkania czytelnicze. Uczniowie, którzy biorą w nich udział, mogą polecać książki innym, jednak nie wiadomo, czy każdy uczestnik zaczyna czytać częściej. To ważne, ponieważ sama obecność na spotkaniu nie oznacza jeszcze zmiany nawyków”.</p>
-<p><strong>Uzasadnienie:</strong> przecinek po „uważam” oddziela zdanie nadrzędne od podrzędnego; zdanie względne „którzy biorą w nich udział” oddzielamy przecinkami; przecinek przed „czy” wprowadza zdanie podrzędne; przecinek przed „ponieważ” wprowadza przyczynę. Nie zmieniono ostrożnego sensu wypowiedzi.</p>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Popraw: <em>Niewiem czy przyjdę.</em></p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>Nie wiem<strong>,</strong> czy przyjdę.</em> Jeden błąd ortograficzny i jeden interpunkcyjny.</p>
+</details>
 </section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Kontrola po drugim cyklu</div>
+<section id="punkty">
+<div class="part-heading"><span class="part-num">1</span> Ile to kosztuje</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Kryterium</th><th>Punkty</th><th>Komplet</th><th>Zero</th></tr></thead>
+<tbody>
+<tr><td>Język</td><td>4</td><td>najwyżej 4 błędy i bogate słownictwo</td><td>wiele błędów lub bardzo ubogi język</td></tr>
+<tr><td>Ortografia</td><td>2</td><td>najwyżej 1 błąd</td><td>4 błędy lub więcej</td></tr>
+<tr><td>Interpunkcja</td><td>1</td><td>najwyżej 9 błędów</td><td>10 lub więcej</td></tr>
+</tbody></table></div>
+<p>Zobacz, gdzie opłaca się szukać. <strong>Jedna</strong> poprawiona pomyłka ortograficzna może dać cały punkt: z dwóch błędów na jeden. Przy przecinkach masz większy zapas, ale brakujących bywa najwięcej.</p>
+<div class="card card-warning">
+<span class="card-label">Najpierw długość</span>
+<p>Przy 180 wyrazach lub mniej za język, ortografię i interpunkcję nie ma żadnych punktów. Zanim zaczniesz szukać przecinków, policz wyrazy.</p>
+</div>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">2</span> Wykład — dlaczego nie widzisz własnych błędów</div>
+<p>Przeczytaj szybko: <em>Wczoraj poszliśmy do do kina na nowy film.</em> Zauważyłeś podwójne „do”? Wiele osób nie. Mózg nie czyta litera po literze. Zgaduje, co powinno być dalej, i pokazuje ci <strong>to, co chciałeś napisać</strong>. W cudzym tekście zgaduje gorzej, dlatego cudze błędy widać od razu.</p>
+<p>Trzeba więc sprawić, żeby własny tekst stał się obcy. Są na to trzy sposoby:</p>
+<ol>
+<li><strong>Czytaj od końca.</strong> Ostatnie zdanie, potem przedostatnie. Znika historia, zostają zdania.</li>
+<li><strong>Wskazuj palcem lub długopisem</strong> każde słowo. Oko nie może wtedy przeskakiwać.</li>
+<li><strong>Szukaj jednej rzeczy naraz.</strong> Najpierw tylko „nie”, potem tylko „że”, potem tylko końcówki.</li>
+</ol>
+<p>Trzeci sposób działa najlepiej. Kto szuka „wszystkich błędów”, ten znajduje dwa. Kto szuka wyłącznie słowa „który”, ten sprawdzi każde.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — kolejność ma sens</span>
+<p>Nie poprawiaj przecinka w akapicie, który zaraz skreślisz. <strong>Temat → budowa → język → zapis.</strong> Od rzeczy dużych do małych.</p>
+</div>
+</section>
+<section id="przejscia">
+<div class="part-heading"><span class="part-num">3</span> Cztery przejścia</div>
+<p><strong>Przejście 1: temat i budowa.</strong> Czy odpowiadam na pytanie z tematu? Czy jest lektura obowiązkowa? Czy są akapity? Czy zakończenie wraca do tezy?</p>
+<p><strong>Przejście 2: język.</strong> Czy czas jest jeden? Czy wiadomo, kto to „on”? Czy to samo słowo nie stoi trzy razy w jednym akapicie?</p>
+<p><strong>Przejście 3: ortografia.</strong> Każde „nie”, każde „na pewno”, wielkie litery w nazwiskach i tytułach, wyrazy z twojej listy.</p>
+<p><strong>Przejście 4: interpunkcja.</strong> Każde <em>że, który, bo, ponieważ, gdy, ale, więc</em> i każde słowo na <em>-ąc</em>.</p>
+<div class="card card-basic">
+<span class="card-label">Gdy zostało bardzo mało czasu</span>
+<p>Zrób trzy rzeczy: sprawdź tytuł i autora lektury, każde „nie” z czasownikiem oraz przecinki przed „że” i „który”.</p>
+</div>
+</section>
+<section id="pewniaki">
+<div class="part-heading"><span class="part-num">4</span> Pewniaki językowe</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Źle</th><th>Dobrze</th><th>Jak zapamiętać</th></tr></thead>
+<tbody>
+<tr><td>tą książkę</td><td><strong>tę</strong> książkę</td><td>biernik: widzę tę; narzędnik: z tą</td></tr>
+<tr><td>poszłem</td><td><strong>poszedłem</strong></td><td>poszłam, ale poszedłem</td></tr>
+<tr><td>wziąść</td><td><strong>wziąć</strong></td><td>jak „zacząć”</td></tr>
+<tr><td>rozumią, umią</td><td><strong>rozumieją, umieją</strong></td><td>„oni” + -eją</td></tr>
+<tr><td>lubiał</td><td><strong>lubił</strong></td><td>lubić, lubił</td></tr>
+<tr><td>półtorej roku</td><td><strong>półtora</strong> roku</td><td>półtorej godziny (ona), półtora roku (on)</td></tr>
+<tr><td>dwoje uczennic</td><td><strong>dwie</strong> uczennice</td><td>dwoje: osoby różnej płci, dzieci</td></tr>
+<tr><td>przekonywujący</td><td><strong>przekonujący</strong></td><td>przekonuję</td></tr>
+<tr><td>w każdym bądź razie</td><td><strong>w każdym razie</strong></td><td></td></tr>
+<tr><td>pisze na tablicy</td><td><strong>jest napisane</strong></td><td></td></tr>
+<tr><td>ubrać kurtkę</td><td><strong>włożyć</strong> kurtkę</td><td>ubrać się w kurtkę</td></tr>
+<tr><td>odnośnie lektury</td><td>odnośnie <strong>do</strong> lektury</td><td></td></tr>
+<tr><td>w dwutysięcznym dziesiątym</td><td>w <strong>dwa tysiące</strong> dziesiątym</td><td>odmieniasz tylko koniec</td></tr>
+</tbody></table></div>
+<p><strong>Masło maślane:</strong> <em>cofać się do tyłu, spadać w dół, okres czasu, kontynuować dalej, fakt autentyczny</em>. Jedno ze słów jest zbędne.</p>
+<figure class="lk-fig" data-klocek="pis-korekta" data-opt="{&quot;t&quot;: &quot;jezyk&quot;}"><div class="lk-fig-body"></div><figcaption>Siedem błędów językowych</figcaption></figure>
+<!-- OPIS: Krótki tekst o spektaklu, w którym każde słowo można dotknąć. Ukryto w nim siedem błędów językowych, między innymi przekonywujący, w każdym bądź razie, półtorej dnia i ubrał buty. Dotknięcie błędu skreśla go na czerwono i pokazuje poprawną formę na zielono oraz regułę. Licznik podaje liczbę znalezionych i chybionych, a przycisk odsłania pozostałe. Wniosek: najczęstsze błędy językowe dają się zapamiętać jako krótka lista. -->
+</section>
+<section id="zaimki">
+<div class="part-heading"><span class="part-num">5</span> Kto to jest „on”?</div>
+<p><em>Zośka odwiedził Rudego, gdy był w szpitalu. Był zmartwiony.</em></p>
+<p>Kto był w szpitalu? Kto był zmartwiony? Autor wie, czytelnik nie. Poprawka: <em>Zośka odwiedził Rudego w szpitalu. Patrzył na przyjaciela ze zmartwieniem.</em></p>
+<p><strong>Podmiot w imiesłowie.</strong> <em>Wracając do domu, zaczął padać deszcz.</em> Wychodzi na to, że to deszcz wracał do domu. Osoba w obu częściach musi być ta sama: <em>Wracając do domu, <strong>zmokłem</strong>.</em> Albo: <em>Gdy wracałem do domu, zaczął padać deszcz.</em></p>
+</section>
+<section id="styl">
+<div class="part-heading"><span class="part-num">6</span> Powtórzenia i styl</div>
+<p>Zamiast czwarty raz pisać „Balladyna”, użyj: <em>bohaterka, dziewczyna, córka wdowy, żona Kirkora</em>. Zamiast „jest”: <em>staje się, pozostaje, okazuje się</em>. Uważaj tylko, by nie przesadzić: „tytułowa protagonistka dramatu” trzy razy z rzędu brzmi gorzej niż imię.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mowa potoczna</th><th>W wypracowaniu</th></tr></thead>
+<tbody>
+<tr><td>mega, super, fajny</td><td>wyjątkowy, ciekawy, udany</td></tr>
+<tr><td>Scrooge się ogarnął</td><td>Scrooge zmienił swoje postępowanie</td></tr>
+<tr><td>no i wtedy</td><td>wtedy</td></tr>
+<tr><td>kasa</td><td>pieniądze, majątek</td></tr>
+</tbody></table></div>
+<p>W dialogu opowiadania mowa potoczna jest dozwolona, jeśli pasuje do postaci.</p>
+</section>
+<section id="korekta">
+<div class="part-heading"><span class="part-num">7</span> Zostań korektorem</div>
+<p>Znajdź po siedem błędów. Zapisz, których nie zauważyłeś: to początek twojej listy.</p>
+<figure class="lk-fig" data-klocek="pis-korekta" data-opt="{&quot;t&quot;: &quot;rozprawka&quot;}"><div class="lk-fig-body"></div><figcaption>Fragment rozprawki</figcaption></figure>
+<!-- OPIS: Akapit rozprawki o Ebenezerze Scrooge’u z siedmioma błędami: trzema ortograficznymi, dwoma językowymi i dwoma interpunkcyjnymi. Dotknięcie błędnego słowa pokazuje poprawkę, rodzaj błędu w osobnym kolorze i regułę. Wniosek: w jednym akapicie mieszają się różne rodzaje błędów, dlatego lepiej szukać ich po kolei. -->
+<figure class="lk-fig" data-klocek="pis-korekta" data-opt="{&quot;t&quot;: &quot;opowiadanie&quot;}"><div class="lk-fig-body"></div><figcaption>Fragment opowiadania</figcaption></figure>
+<!-- OPIS: Fragment opowiadania z siedmioma błędami: trzema językowymi (poszłem, wziąść, zmiana czasu na teraźniejszy), trzema interpunkcyjnymi (przecinek po zdaniu z kiedy, kropka przed powiedział, przecinek przed patrząc) i jednym ortograficznym (wkońcu). Po dotknięciu widać poprawkę i regułę. Wniosek: w opowiadaniu trzeba dodatkowo pilnować czasu i zapisu dialogu. -->
+</section>
+<section id="lista">
+<div class="part-heading"><span class="part-num">8</span> Twoja lista pięciu błędów</div>
+<p>Po każdej sprawdzonej pracy dopisz <strong>najwyżej trzy</strong> błędy. Gdy błąd nie pojawi się w trzech kolejnych pracach, skreśl go.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Mój błąd</th><th>Poprawnie</th><th>Jak to sprawdzę</th></tr></thead>
+<tbody>
+<tr><td>napewno</td><td>na pewno</td><td>szukam „na” i „nie”</td></tr>
+<tr><td>brak przecinka przed „który”</td><td>, który</td><td>zakreślam każde „który”</td></tr>
+<tr><td>…</td><td>…</td><td>…</td></tr>
+</tbody></table></div>
+<p>Lista dwudziestu błędów nie działa, bo nikt nie sprawdza dwudziestu rzeczy. Pięć działa.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">9</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd w korekcie</th><th>Lepiej</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">jedno czytanie „na wszystko”</td><td class="col-ok" data-label="Poprawa">kilka krótkich przejść</td><td data-label="Dlaczego">Oko widzi to, czego szuka.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">zaczynanie od przecinków</td><td class="col-ok" data-label="Poprawa">zaczynanie od tematu</td><td data-label="Dlaczego">Najpierw rzeczy najdroższe.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">zmiana słowa, którego jestem pewien</td><td class="col-ok" data-label="Poprawa">poprawiam tylko z powodem</td><td data-label="Dlaczego">Panika tworzy nowe błędy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">trudne słowo z niepewną pisownią</td><td class="col-ok" data-label="Poprawa">znany synonim</td><td data-label="Dlaczego">Nie musisz używać wyrazu, którego nie umiesz zapisać.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">nieczytelne skreślenia</td><td class="col-ok" data-label="Poprawa">jedna prosta kreska i poprawka nad nią</td><td data-label="Dlaczego">Egzaminator musi odczytać tekst.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">wymiana wszystkich „jest”</td><td class="col-ok" data-label="Poprawa">wymiana w miejscach, gdzie razi</td><td data-label="Dlaczego">Styl ma być naturalny.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Czytanie na głos w myślach wystarczy.</p><p class="myth-ok"><span>Poprawnie</span>Pomaga wykryć niezgrabne zdania, ale nie pokaże „ż” zamiast „rz”.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Program w komputerze mnie nauczył, że piszę dobrze.</p><p class="myth-ok"><span>Poprawnie</span>Na egzaminie go nie ma, a „także” i „tak że” i tak pomyli.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Dobry uczeń nie robi błędów w brudnopisie.</p><p class="myth-ok"><span>Poprawnie</span>Robi, ale umie je znaleźć.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">10</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Korekta</span><ul><li><span>kolejność</span><ul><li><span>temat i budowa</span></li><li><span>język</span></li><li><span>ortografia</span></li><li><span>interpunkcja</span></li></ul></li><li><span>sposoby</span><ul><li><span>od końca</span></li><li><span>z palcem</span></li><li><span>jedna rzecz naraz</span></li></ul></li><li><span>język</span><ul><li><span>formy: tę, wziąć, poszedłem</span></li><li><span>jeden czas</span></li><li><span>jasne zaimki</span></li></ul></li><li><span>lista pięciu błędów</span></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">11</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–4)</span>
+<p>Popraw: <em>Moim zdaniem warto dbać o bibliotekę ponieważ korzysta z niej wiele osób. Uczniowie którzy czytają rozumią więcej.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Moim zdaniem warto dbać o bibliotekę<strong>,</strong> ponieważ korzysta z niej wiele osób. Uczniowie<strong>,</strong> którzy czytają<strong>,</strong> <strong>rozumieją</strong> więcej.
+Po <strong>1 pkt</strong> za przecinek przed „ponieważ”, oba przecinki przy „którzy” liczone osobno i formę „rozumieją”.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–2)</span>
+<p>Wyjaśnij, na czym polega błąd, i popraw: <em>Czytając książkę, zadzwonił telefon.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Imiesłów „czytając” i orzeczenie „zadzwonił” mają różnych wykonawców: wychodzi, że to telefon czytał. <em>Gdy czytałem książkę, zadzwonił telefon.</em>
+<strong>1 pkt</strong> za wyjaśnienie, <strong>1 pkt</strong> za poprawkę.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2)</span>
+<p>Usuń niejasność: <em>Ania rozmawiała z Olą, gdy wróciła do domu. Była zdenerwowana.</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>Gdy Ania wróciła do domu, zadzwoniła do Oli. Koleżanka usłyszała w jej głosie zdenerwowanie.</em> <strong>1 pkt</strong> za jasne, kto wrócił, <strong>1 pkt</strong> za jasne, kto był zdenerwowany. Możliwy jest też drugi wariant, z Olą.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Zamień na styl wypracowania: <em>Papkin to mega tchórz, no i ciągle ściemnia, że jest super wojownikiem.</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>Papkin jest wyjątkowym tchórzem, a mimo to stale przechwala się swoimi rycerskimi czynami.</em> Po <strong>1 pkt</strong> za usunięcie: „mega”, „ściemnia”, „no i”.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–3)</span>
+<p>W pracy są: 2 błędy ortograficzne, 8 interpunkcyjnych i 5 językowych przy szerokim słownictwie. Ile punktów dostanie uczeń za te trzy kryteria? Co opłaca się poprawić najpierw, jeśli zdąży znaleźć tylko dwa błędy?</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>Ortografia: 1 pkt, interpunkcja: 1 pkt, język: 3 pkt, razem <strong>5 z 7</strong>. Najbardziej opłaca się poprawić jeden błąd ortograficzny (2 pkt zamiast 1) i jeden językowy (4 pkt zamiast 3). Razem byłoby <strong>7 z 7</strong>.
+<strong>1 pkt</strong> za obliczenie, po <strong>1 pkt</strong> za każdy wskazany błąd.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">12</span> Poziom konkursowy</div>
+<details class="adv"><summary>Norma wzorcowa i użytkowa <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Niektóre formy wolno powiedzieć w rozmowie, ale w tekście starannym rażą. <em>Tą książkę</em> w mowie jest dopuszczalne, w piśmie: <em>tę</em>. Zadania konkursowe pytają często, <strong>w jakiej sytuacji</strong> dana forma pasuje.</p>
+<p><strong>Pułapka:</strong> odpowiedź „to błąd” bez słowa o sytuacji.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Znajdź i nazwij błędy: <em>W 2010 roku ukazał się film, który odniósł duże wrażenie na widzach. Reżyser wyszedł naprzeciw oczekiwań publiczności.</em></p>
+<p><strong>Rozwiązanie.</strong> „Odniósł wrażenie” to błąd frazeologiczny: film <strong>zrobił</strong> wrażenie (<em>odnieść</em> można sukces albo samemu odnieść wrażenie, że…). „Wyjść naprzeciw” łączy się z celownikiem: naprzeciw <strong>oczekiwaniom</strong>, więc to błąd składniowy.</p>
+<p><strong>Punktacja:</strong> po 1 pkt za poprawkę i po 1 pkt za nazwę. <strong>Pułapka:</strong> w pierwszym zdaniu data jest zapisana dobrze.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">13</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Od rzeczy najważniejszych do drobnych."><h5>1. Od czego zacząć korektę?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">od liczenia akapitów</button><button type="button" class="quiz-opt" data-a="0">od sprawdzenia, czy praca odpowiada na temat</button><button type="button" class="quiz-opt" data-a="2">od przepisania na czysto</button><button type="button" class="quiz-opt" data-a="1">od przecinków</button></div></div><div class="quiz-q" data-ok="0" data-fb="Biernik: tę. Dzień jest rodzaju męskiego: półtora."><h5>2. Które zdanie jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Przeczytałem tę książkę w półtorej dnia.</button><button type="button" class="quiz-opt" data-a="3">Przeczytałem tą książkę w półtorej dnia.</button><button type="button" class="quiz-opt" data-a="0">Przeczytałem tę książkę w półtora dnia.</button><button type="button" class="quiz-opt" data-a="1">Przeczytałem tą książkę w półtora dnia.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Popraw: Idąc przez park, zgubiłem klucze."><h5>3. Co jest nie tak: „Idąc przez park, zgubiły mi się klucze”?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">wychodzi, że to klucze szły przez park</button><button type="button" class="quiz-opt" data-a="2">„idąc” to błąd ortograficzny</button><button type="button" class="quiz-opt" data-a="1">brakuje przecinka</button><button type="button" class="quiz-opt" data-a="3">wszystko jest dobrze</button></div></div><div class="quiz-q" data-ok="0" data-fb="Mózg nie zgaduje wtedy ciągu dalszego."><h5>4. Dlaczego warto czytać pracę od ostatniego zdania?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">znajdziesz błędy rzeczowe</button><button type="button" class="quiz-opt" data-a="1">tak jest szybciej</button><button type="button" class="quiz-opt" data-a="2">egzaminator też tak czyta</button><button type="button" class="quiz-opt" data-a="0">przestajesz śledzić treść i widzisz zapis</button></div></div><div class="quiz-q" data-ok="0" data-fb="Synonim nic nie kosztuje."><h5>5. Nie jesteś pewien pisowni trudnego słowa. Najlepiej</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">napisać niewyraźnie</button><button type="button" class="quiz-opt" data-a="3">zostawić lukę</button><button type="button" class="quiz-opt" data-a="0">zastąpić je innym, które znasz</button><button type="button" class="quiz-opt" data-a="2">napisać dwie wersje</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">14</span> Słownik</div>
+<dl><div class="def-item"><dt>Korekta</dt><dd>sprawdzanie i poprawianie gotowego tekstu</dd></div><div class="def-item"><dt>Błąd fleksyjny</dt><dd>niewłaściwa forma odmiany wyrazu</dd></div><div class="def-item"><dt>Błąd składniowy</dt><dd>niewłaściwe połączenie wyrazów lub zdań</dd></div><div class="def-item"><dt>Błąd leksykalny</dt><dd>użycie wyrazu w niewłaściwym znaczeniu</dd></div><div class="def-item"><dt>Błąd frazeologiczny</dt><dd>zniekształcenie utrwalonego związku wyrazowego</dd></div><div class="def-item"><dt>Pleonazm</dt><dd>połączenie, w którym jedno słowo powtarza sens drugiego</dd></div><div class="def-item"><dt>Styl</dt><dd>dobór słów i zdań odpowiedni do sytuacji i formy</dd></div><div class="def-item"><dt>Norma językowa</dt><dd>zbiór form uznanych za poprawne</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">15</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Kolejność korekty</span><span class="back">temat, budowa, język, zapis</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Widzę … książkę</span><span class="back">tę</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">On … (iść, dokonany)</span><span class="back">poszedł; ja poszedłem</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">wziąść czy wziąć?</span><span class="back">wziąć</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Oni … (rozumieć)</span><span class="back">rozumieją</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">… roku (1,5)</span><span class="back">półtora</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">… godziny (1,5)</span><span class="back">półtorej</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">okres czasu</span><span class="back">pleonazm; okres albo czas</span><span class="card-tag tag-extra">konkurs</span></button><button class="flashcard" type="button"><span class="front">Wracając do domu, zaczął padać deszcz</span><span class="back">różni wykonawcy, błąd</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Ortografia: z 2 błędów na 1</span><span class="back">zysk 1 punktu</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Interpunkcja: limit</span><span class="back">9 błędów</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Ile błędów na własnej liście?</span><span class="back">najwyżej pięć</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Najlepszy sposób szukania</span><span class="back">jeden rodzaj błędu naraz</span><span class="card-tag tag-understand">rozumienie</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">16</span> Mosty i ciekawostki</div>
+<p><strong>Informatyka:</strong> programista też szuka błędów, a nazywa to debugowaniem. Często tłumaczy kod na głos gumowej kaczce, żeby spojrzeć na niego z zewnątrz. <strong>Matematyka:</strong> sprawdzenie wyniku inną drogą działa tak samo jak czytanie od końca.</p>
+<div class="card card-extra">
+<span class="card-label">Chochlik drukarski</span>
+<p>Tak nazywa się żartobliwie sprawcę błędów w gazetach i książkach. Dawniej zecerzy układali tekst z pojedynczych czcionek i łatwo było włożyć złą.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Errata</span>
+<p>To lista błędów dołączona do wydrukowanej już książki. Słowo jest łacińskie i znaczy po prostu „pomyłki”.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">„Oboje” i „obaj”</span>
+<p><em>Obaj</em> to dwaj mężczyźni, <em>obie</em> to dwie kobiety, a <em>oboje</em> to kobieta i mężczyzna. Jednym słowem polszczyzna mówi, kto stoi przed tobą.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">17</span> Źródła</div>
 <ul>
-<li>[x] Uporządkowano kolejność korekty: najpierw treść i logika, potem zapis.</li>
-<li>[x] Dodano przykłady błędów logicznych, składniowych, interpunkcyjnych i stylistycznych.</li>
-<li>[x] Dodano szablon dziennika błędów i test z uzasadnieniem poprawek.</li>
-<li>[x] Zachowano zastrzeżenie, by reguły zmienne normatywnie sprawdzać w aktualnych źródłach.</li>
-<li>[ ] Pozostaje niezależna korekta polonistyczna i kontrola aktualnych wymagań.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: progi błędów (oke.krakow.pl, część dokumentu, 2026-12-22).</li>
+<li>Lekcje P01 i P03: ortografia i interpunkcja.</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>.</li>
+<li>Lista poprawnych form i ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Kontrola końcowa obejmuje zgodność z poleceniem, akapity, składnię, fleksję, ortografię, interpunkcję i czytelność; poprawność oceniaj w kontekście reguł.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0. Przeniesione: kolejność od treści do znaków, cztery przejścia, korekta awaryjna, niejasny zaimek (Ania i Ola), tekst o bibliotece, styl niepasujący do formy, dziennik błędów (skrócony do pięciu pozycji). Usunięty podział na minuty. Dodane: punktacja, pewniaki językowe, błąd imiesłowu, trzy teksty do poprawy, zadania z punktacją, test, fiszki, słownik.</li>
+<li>Nowy klocek <code>pis-korekta</code> (<code>pol_korekta.js</code>).</li>
+<li>Do W1: progi za język (informator CKE), status „tą książkę” w normie użytkowej.</li>
+<li>Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D12.kontrola_jezyka_i_zapisu_v3.0.md</code>.</li>
 </ul>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D11.lektura_jako_dowod.html"><small>Poprzednia</small>Lektura jako dowód w odpowiedzi argumentacyjnej</a><a class="lk-nast" href="POL.04.D13.zadania_przekrojowe_i_pulapki.html"><small>Następna</small>Zadania przekrojowe i pułapki konkursowe</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D11.lektura_jako_dowod.html"><small>Poprzednia</small>Lektura jako dowód: jedna scena, wiele tematów</a><a class="lk-nast" href="POL.04.D13.zadania_przekrojowe_i_pulapki.html"><small>Następna</small>Zadania przekrojowe i pułapki konkursowe</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język polski · lekcja D12</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCKI: wypracowanie na egzaminie (POL-D05 rozprawka, POL-D06 opowiadanie).
+   pis-model     wzorcowa praca; uczeń wybiera funkcję (teza, racja, przykład… albo opis, dialog, zwrot akcji…) i widzi ją w tekście; dotknięcie fragmentu daje komentarz. Opcja t = rozprawka | opowiadanie
+   pis-ocena     ocenianie fragmentów jak egzaminator, z wyjaśnieniem. Opcja t
+   pis-warsztat  pole do pisania z licznikiem wyrazów i akapitów, progami 180 i 200 oraz listą kontrolną; tekst zostaje w przeglądarce. Opcja t */
+(function () {
+  var RAMKA = 'background:var(--surface-soft,#f5f7f9);border:1px solid var(--border,#dfe4ea);border-radius:10px;padding:10px 12px;line-height:1.6', OK = 'var(--basic,#1d7a4d)', ZL = 'var(--warning,#b3372f)', TS = 'var(--text-soft,#56626f)';
+  var BAR = {a: '37,99,235', b: '217,119,6', c: '22,140,80', d: '147,51,234', e: '219,39,119', f: '13,148,136', g: '120,113,108', h: '220,38,38'};
+  function el(t, st, tx) { var e = document.createElement(t); if (st) e.style.cssText = st; if (tx != null) e.textContent = tx; return e; }
+  function wyrazy(s) { var m = s.replace(/[—–]/g, ' ').match(/[0-9A-Za-zÀ-ž]+(?:[-’'][0-9A-Za-zÀ-ž]+)*/g); return m ? m.length : 0; }
+
+  var MOD = {
+    rozprawka: {
+      temat: 'Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.',
+      f: {teza: ['Teza', 'a'], racja: ['Racja', 'b'], przyklad: ['Przykład', 'c'], wyj: ['Wyjaśnienie', 'd'], wniosek: ['Wniosek', 'e'], lacz: ['Łączniki', 'f']},
+      p: [
+        [['O ludziach, którzy nas zawiedli, często mówimy: „on już taki jest”. Zakładamy, że charakteru nie da się poprawić. ', 0, 'Wprowadzenie: znane zdanie z życia, które od razu stawia problem. Bez ogólników o „dzisiejszych czasach”.'], ['Moim zdaniem człowiek może się zmienić, jeśli zobaczy skutki swoich czynów i weźmie za nie odpowiedzialność.', 'teza', 'Teza odpowiada wprost na pytanie z tematu i podaje warunek. Ten warunek poprowadzi oba argumenty.']],
+        [['Po pierwsze, ', 'lacz', 'Porządkuje argumenty.'], ['do zmiany skłania zrozumienie, jak nasze zachowanie wpływa na innych. ', 'racja', 'Racja: powód, dlaczego teza jest prawdziwa. Jeszcze bez bohatera.'], ['Ebenezer Scrooge z „Opowieści wigilijnej” Charlesa Dickensa przez lata dbał tylko o pieniądze. Duchy pokazują mu biedny, ale kochający się dom Boba Cratchita, chorego Tima i własny grób, nad którym nikt nie płacze. Po przebudzeniu Scrooge wysyła Cratchitom indyka, podnosi pensję swojemu pracownikowi i odwiedza siostrzeńca. ', 'przyklad', 'Przykład: trzy konkretne obrazy i trzy konkretne czyny. To nie jest streszczenie całej książki, tylko sceny potrzebne do racji.'], ['Nie zmienia go sam strach, lecz to, że po raz pierwszy patrzy na swoje życie oczami innych. ', 'wyj', 'Wyjaśnienie: łączy sceny z racją. Bez tego zdania akapit byłby powierzchowny.'], ['Jego przemiana jest więc prawdziwa, bo widać ją w działaniu.', 'wniosek', 'Wniosek cząstkowy: wraca do tezy.']],
+        [['Po drugie, ', 'lacz', 'Zapowiada nowy argument.'], ['prawdziwa zmiana wymaga wysiłku i naprawiania zła. ', 'racja', 'Druga racja jest inna niż pierwsza: tam było zrozumienie, tu jest wysiłek.'], ['Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie ucieka jednak przed winą. Walczy za ojczyznę, zostaje mnichem i jako ksiądz Robak przygotowuje powstanie na Litwie. W bitwie zasłania Hrabiego, krewnego Horeszków. ', 'przyklad', 'Inny utwór literacki, tak jak każe temat. Podane są autor, tytuł i wydarzenia.'], ['Kiedyś kierowała nim duma, a teraz służy innym, ukrywa nazwisko i nie szuka pochwał. ', 'wyj', 'Wyjaśnienie przez kontrast: kiedyś i teraz.'], ['Dawny zabijaka staje się człowiekiem gotowym do poświęcenia.', 'wniosek', 'Wniosek cząstkowy.']],
+        [['Można powiedzieć, ', 'lacz', 'Zapowiada kontrargument.'], ['że to tylko bohaterowie książek, a w życiu ludzie wracają do starych nawyków. Rzeczywiście, zmiana nie następuje w jedną noc i nie każdemu się udaje. ', 0, 'Kontrargument. Nie jest obowiązkowy, ale pogłębia pracę.'], ['Czytelnicy od pokoleń wierzą jednak Scrooge’owi i Soplicy, bo znają podobnych ludzi z własnego otoczenia.', 0, 'Odpowiedź na kontrargument.']],
+        [['Podsumowując, ', 'lacz', 'Zapowiada zakończenie.'], ['człowiek może się zmienić, choć nikt nie zrobi tego za niego. ', 'teza', 'Powrót do tezy innymi słowami.'], ['Potrzebuje chwili, w której zobaczy prawdę o sobie, i odwagi, żeby zacząć naprawiać to, co zepsuł.', 'wniosek', 'Zakończenie zbiera oba argumenty: zrozumienie i naprawianie. Nie wprowadza niczego nowego.']]
+      ]
+    },
+    opowiadanie: {
+      temat: 'Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.',
+      f: {czas: ['Czas akcji', 'a'], miejsce: ['Miejsce akcji', 'b'], opis: ['Opis', 'c'], char: ['Charakterystyka', 'd'], dialog: ['Dialog', 'e'], retro: ['Retrospekcja', 'g'], zwrot: ['Zwrot akcji', 'f'], kulm: ['Punkt kulminacyjny', 'h'], puenta: ['Puenta', 'a']},
+      p: [
+        [['W ostatni piątek przed feriami ', 'czas', 'Czas akcji: jedno określenie wystarczy.'], ['zostałem sam w szkolnej bibliotece. ', 'miejsce', 'Miejsce akcji, potem uzupełnione szczegółami.'], ['Pachniało kurzem i mandarynkami, a za oknem śnieg padał tak gęsto, że latarnie wyglądały jak rozmazane plamy. ', 'opis', 'Krótki opis: zapach i obraz. Buduje nastrój, nie zatrzymuje akcji.'], ['Miałem dwadzieścia minut, żeby skończyć prezentację. Telefon znów zawibrował. Dziadek. Odrzuciłem połączenie.', 0, 'Problem bohatera: pośpiech i odrzucony telefon. To przygotowuje zakończenie.']],
+        [['— Dlaczego nie odbierasz? — zapytał ktoś cicho.', 'dialog', 'Dialog uruchamia akcję.']],
+        [['Na parapecie siedział jasnowłosy chłopiec w długim szaliku. Patrzył uważnie i poważnie, jakby pytanie, które zadał, było najważniejsze na świecie. ', 'char', 'Charakterystyka: wygląd i cecha (powaga, ciekawość) pokazana w zachowaniu.'], ['Od razu go poznałem. Mały Książę nigdy nie rezygnował z raz zadanego pytania.', 0, 'Bohater lektury rozpoznany po cesze z książki, a nie tylko po imieniu.']],
+        [['— Nie mam czasu — mruknąłem.', 'dialog', 'Odpowiedź, która mówi o problemie.']],
+        [['— Znałem kogoś, kto liczył gwiazdy i też nie miał czasu — westchnął. — Był bardzo samotny. ', 'dialog', 'Nawiązanie do Biznesmena. Lektura pracuje w fabule, a nie jest tylko wspomniana.'], ['Ja zostawiłem na planecie różę. Podlewałem ją i osłaniałem przed wiatrem, a jednak odszedłem, bo nie umiałem jej słuchać.', 'retro', 'Retrospekcja: krótki powrót do wydarzeń z książki.']],
+        [['Chciałem odpowiedzieć, lecz ', 0, ''], ['nagle zgasło światło. Komputer umilkł, a moja prezentacja zniknęła razem z nim. ', 'zwrot', 'Zwrot akcji: zmienia położenie bohatera.'], ['W ciemności świecił tylko telefon. Trzecie nieodebrane połączenie.', 0, 'Napięcie rośnie.']],
+        [['Serce waliło mi jak młot. Mogłem biec do informatyka i ratować pracę. Mogłem też zrobić coś innego. Popatrzyłem na chłopca, potem na ekran i nacisnąłem zieloną słuchawkę. ', 'kulm', 'Punkt kulminacyjny: decyzja w chwili największego napięcia.'], ['Dziadek siedział na przystanku. Autobus nie przyjechał, a on nie mógł iść dalej po śliskim chodniku.', 0, 'Stawka okazuje się poważniejsza niż prezentacja.']],
+        [['— Idę po ciebie! — krzyknąłem i chwyciłem kurtkę.', 'dialog', 'Decyzja zamienia się w działanie.']],
+        [['Kiedy się odwróciłem, parapet był pusty. Została na nim tylko mandarynka. Zjedliśmy ją z dziadkiem na pół, idąc powoli przez śnieg. Prezentację napisałem od nowa w niedzielę. ', 0, 'Rozwiązanie: wynika z decyzji, nie z przypadku.'], ['Komputer zapisuje pliki, ale tylko my możemy zapisać komuś swój czas.', 'puenta', 'Puenta: jedno zdanie, które wraca do tematu.']]
+      ]
+    }
+  };
+  KLOCKI.def('pis-model', {
+    opis: 'Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var M = MOD[opc.t] || MOD.rozprawka, akt = '', W = [], ch = []; host.innerHTML = '';
+      host.appendChild(el('p', 'margin:0 0 10px;font-weight:700', 'Temat: ' + M.temat));
+      var g = el('div', 'position:sticky;top:0'), tx = el('div', 'font:16.5px/1.75 Georgia,serif;margin:10px 0'), k = el('div', RAMKA); k.setAttribute('aria-live', 'polite'); host.appendChild(g); g.style.position = 'static';
+      Object.keys(M.f).forEach(function (f) { var c = KLOCKI.ui.chip(M.f[f][0], false, function () { akt = akt === f ? '' : f; ch.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === akt); }); rys(); }); ch.push([c, f]); g.appendChild(c); });
+      host.appendChild(tx); host.appendChild(k); var n = 0;
+      M.p.forEach(function (p) { var a = el('p', 'margin:0 0 .55em'); p.forEach(function (z) { var s = el('span', 'border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone', z[0]); if (z[2]) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { W.forEach(function (w) { w[0].style.outline = 'none'; }); s.style.outline = '2px solid var(--accent,#0b6496)'; k.innerHTML = '<b></b> <span></span>'; k.firstChild.textContent = z[1] ? M.f[z[1]][0] + ':' : 'Komentarz:'; k.lastChild.textContent = z[2]; }); } a.appendChild(s); W.push([s, z[1]]); n += wyrazy(z[0]); }); tx.appendChild(a); });
+      function rys() { W.forEach(function (w) { var t = akt && w[1] === akt; w[0].style.background = t ? 'rgba(' + BAR[M.f[akt][1]] + ',.24)' : 'none'; w[0].style.outline = 'none'; }); var ile = W.filter(function (w) { return w[1] === akt; }).length; k.textContent = akt ? M.f[akt][0] + ': zaznaczone fragmenty: ' + ile + '. Dotknij fragmentu, żeby przeczytać komentarz.' : 'Ta praca ma ' + n + ' wyrazów. Wybierz funkcję u góry albo dotknij zdania.'; }
+      rys();
+    }
+  });
+
+  var OCE = {
+    rozprawka: {op: ['powierzchowny', 'pogłębiony'], pyt: 'Temat: Czy warto pomagać innym? Jaki to argument?', z: [
+      ['Warto pomagać innym, bo to dobre. Na przykład bohaterowie „Kamieni na szaniec” sobie pomagali. Dlatego trzeba pomagać.', 0, 'Nie ma konkretnego wydarzenia ani wyjaśnienia. „Bo to dobre” powtarza tezę innymi słowami.'],
+      ['Pomoc pokazuje, że człowiek nie jest sam nawet w najgorszej chwili. W „Kamieniach na szaniec” przyjaciele nie zostawiają aresztowanego Rudego. Ryzykują życie w akcji pod Arsenałem i odbijają go z rąk gestapo. Rudy umiera, ale wśród swoich. Pomoc miała sens, choć nie uratowała mu życia.', 1, 'Jest racja, konkretna scena, wyjaśnienie i myśl, która wychodzi poza oczywistość: pomoc ma wartość także wtedy, gdy nie kończy się sukcesem.'],
+      ['W „Opowieści wigilijnej” Scrooge był skąpy. Najpierw przyszedł Marley, potem trzy duchy. Pierwszy pokazał przeszłość, drugi teraźniejszość, a trzeci przyszłość. Potem Scrooge się obudził i kupił indyka.', 0, 'To streszczenie. Brakuje racji i odpowiedzi na pytanie, dlaczego warto pomagać.'],
+      ['Pomaganie zmienia także tego, kto pomaga. Scrooge z „Opowieści wigilijnej” był bogaty, ale samotny i ponury. Gdy wysłał Cratchitom indyka i zaczął dbać o Tima, po raz pierwszy od lat się śmiał. Dając, sam odzyskał radość i ludzi wokół siebie.', 1, 'Racja jest nieoczywista, sceny konkretne, a ostatnie zdanie wyjaśnia, co z nich wynika.'],
+      ['Uważam, że warto pomagać. Po pierwsze, pomaganie jest ważne. Po drugie, pomaganie jest potrzebne. Po trzecie, każdy może potrzebować pomocy.', 0, 'Trzy hasła zamiast argumentów. Dwa pierwsze mówią to samo. Lepiej rozwinąć jeden powód niż wyliczyć trzy.']]},
+    opowiadanie: {op: ['streszcza', 'opowiada'], pyt: 'Czy ten fragment tylko streszcza wydarzenia, czy naprawdę opowiada?', z: [
+      ['Poszliśmy do lasu, spotkaliśmy wilka, uciekliśmy i wróciliśmy do domu. Było strasznie, ale fajnie.', 0, 'Cztery zdarzenia w jednym zdaniu i nazwane emocje. Czytelnik niczego nie widzi.'],
+      ['Gałąź trzasnęła za moimi plecami. Zamarłem. Balladyna uniosła palec do ust, a w malinach coś ciężko odetchnęło.', 1, 'Jedna chwila pokazana dźwiękiem, gestem i oddechem. Napięcie rośnie bez słowa „strasznie”.'],
+      ['— Cześć — powiedział Papkin. — Cześć — powiedziałem. — Co słychać? — zapytał. — Dobrze — odpowiedziałem.', 0, 'Jest dialog, ale nic nie wnosi: nie zdradza charakteru ani nie popycha akcji. Element musi być funkcjonalny.'],
+      ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
+      ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
+  };
+  OCE.nie = {co: 'Przykład', op: ['łącznie', 'rozdzielnie'], pyt: 'Jak zapiszesz „nie” z wyrazem w nawiasie?', z: [
+    ['Na biurku leżał (nie)przeczytany list.', 0, 'nieprzeczytany: imiesłów przymiotnikowy odpowiada na pytanie „jaki?”.'],
+    ['(Nie)wiedząc, co robić, zadzwonił do Oli.', 1, 'nie wiedząc: imiesłów na -ąc, który się nie odmienia, zachowuje się jak czasownik.'],
+    ['To była (nie)najlepsza decyzja.', 0, 'nienajlepsza: od 2026 r. przymiotnik piszemy łącznie w każdym stopniu. Dawne „nie najlepsza” do 2030 r. też jest uznawane na egzaminie.'],
+    ['(Nie)ma czasu na kłótnie.', 1, 'nie ma: czasownik.'],
+    ['Zachował się (nie)uprzejmie.', 0, 'nieuprzejmie: przysłówek od przymiotnika „uprzejmy”.'],
+    ['(Nie)zawsze wygrywa najsilniejszy.', 1, 'nie zawsze: „zawsze” nie pochodzi od przymiotnika.'],
+    ['(Nie)którzy uczniowie już wyszli.', 0, 'niektórzy: utrwalony wyjątek, jak „niejaki” i „nieswój”.'],
+    ['(Nie)zrobiono jeszcze zdjęć.', 1, 'nie zrobiono: forma na -no to czasownik.']]};
+  OCE.nowe = {co: 'Przykład', op: ['nowy zapis', 'dawny zapis', 'bez zmian'], pyt: 'Zapis wprowadzony w 2026 r., dawny, czy taki sam przed reformą i po niej?', z: [
+    ['Mój wujek jest Lublinianinem.', 0, 'Mieszkańców miast, dzielnic i wsi piszemy teraz wielką literą. Dawniej: lublinianin.'],
+    ['Spotkajmy się przy ulicy Długiej.', 2, 'Słowo „ulica” nadal ma małą literę.'],
+    ['Idziemy na plac Zbawiciela.', 1, 'Nowy zapis: Plac Zbawiciela. Tak samo: Park, Most, Pomnik, Zamek, Kościół, Aleja.'],
+    ['Polka i Francuzka pojechały do Europy.', 2, 'Mieszkańców krajów i kontynentów zawsze pisaliśmy wielką literą.'],
+    ['Zastanawiam się, czy by nie zadzwonić.', 0, 'Po spójnikach „by” stoi teraz osobno. Dawniej: czyby.'],
+    ['Dziś poszło mi nie najlepiej.', 1, 'Nowy zapis: nienajlepiej.'],
+    ['Kupiłem niebieskiego Forda.', 0, 'Wielką literą piszemy teraz także pojedynczy egzemplarz wyrobu. Dawniej: niebieskiego forda.'],
+    ['Napisałbym do niej, gdybym miał adres.', 2, '„By” z osobową formą czasownika zawsze pisaliśmy łącznie.']]};
+  OCE.odpowiedz = {co: 'Odpowiedź', op: ['1 punkt', '0 punktów'], pyt: 'Tekst: „Podpisy pod zdjęciami podawały datę i krótki opis”. Polecenie: Wyjaśnij, dlaczego podpisy pomagały zwiedzającym.', z: [
+    ['Bo były pomocne.', 1, 'Powtarza polecenie innymi słowami. Nie wiadomo, na czym polegała pomoc.'],
+    ['Podpisy pomagały, ponieważ dzięki dacie i opisowi zwiedzający wiedzieli, kiedy zrobiono zdjęcie i co ono przedstawia.', 0, 'Jest odpowiedź, dowód z tekstu i związek między nimi.'],
+    ['Podpisy zawierały datę i krótki opis.', 1, 'To prawda, ale tylko przepisana z tekstu. Brakuje słowa „dlaczego”: co zwiedzający dzięki temu zyskali?'],
+    ['Zwiedzający mogli sprawdzić w podpisie datę, więc rozumieli, z jakich czasów pochodzi zdjęcie.', 0, 'Krótko, bez słowa „ponieważ”, a związek jest jasny. Schemat to pomoc, a nie wymóg.'],
+    ['Podpisy pomagały, bo były duże i kolorowe, więc każdy je zauważył.', 1, 'Tekst nic nie mówi o wielkości ani kolorze. Dopisany szczegół nie jest dowodem.']]};
+  OCE.zacheta = {co: 'Zdanie', op: ['argument', 'puste hasło'], pyt: 'Zaproszenie na warsztaty kaligrafii. Czy to argument, który zachęca właśnie do nich?', z: [
+    ['Na pewno będzie super!', 1, 'Pasuje do każdego wydarzenia na świecie.'],
+    ['Nauczysz się ozdobnie podpisywać kartki świąteczne.', 0, 'Konkretna korzyść, której nie da turniej szachowy ani mecz.'],
+    ['Serdecznie zapraszamy wszystkich chętnych.', 1, 'To uprzejmość, a nie powód, żeby przyjść.'],
+    ['Pracę ze stalówką pokaże ci zawodowa kaligrafka.', 0, 'Rzadka okazja związana z tym wydarzeniem.'],
+    ['Warto przyjść, bo warto rozwijać zainteresowania.', 1, 'Zbyt ogólne. Dopisz, jaką umiejętność i do czego ją wykorzystasz.'],
+    ['Powolne pisanie uspokaja po tygodniu pełnym sprawdzianów.', 0, 'Drugi rodzaj korzyści: samopoczucie. Dobrze łączy się z argumentem o umiejętności.']]};
+  OCE.fakty = {co: 'Zdanie', op: ['zgodne z lekturą', 'błąd rzeczowy'], pyt: 'Czy uczeń dobrze pamięta lekturę?', z: [
+    ['Rudy zginął podczas akcji pod Arsenałem.', 1, 'Pod Arsenałem Rudego odbito. Zmarł kilka dni później wskutek tortur, którym poddano go w śledztwie.'],
+    ['Balladyna zabiła Alinę w lesie podczas zbierania malin.', 0, 'Tak. Kirkor miał ożenić się z tą, która pierwsza wróci z pełnym dzbankiem malin.'],
+    ['Scrooge był wspólnikiem Marleya.', 0, 'Tak. Marley zmarł siedem lat przed wydarzeniami i pojawia się jako duch.'],
+    ['W „Zemście” Cześnik i Rejent kłócą się o las.', 1, 'Spór dotyczy muru granicznego przy zamku.'],
+    ['Lis uczy Małego Księcia, na czym polega oswajanie.', 0, 'Tak. „Oswoić” znaczy dla Lisa „stworzyć więzy”.'],
+    ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
+    ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
+    ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
+  KLOCKI.def('pis-ocena', {
+    opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var O = OCE[opc.t] || OCE.rozprawka, i = 0, dob = 0; host.innerHTML = '<div class="k"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><div class="w" aria-live="polite"></div>';
+      var K = host.querySelector('.k'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', (O.co || 'Fragment') + ' ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        O.op.forEach(function (n, j) { guz(n, function () {
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie. Poprawna odpowiedź: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
+        }); });
+      }
+      start();
+    }
+  });
+
+  var LIS = {
+    rozprawka: ['Odpowiadam dokładnie na pytanie z tematu', 'Jest teza albo hipoteza', 'Lektura obowiązkowa: autor, tytuł, konkretna scena', 'Drugi utwór, jeśli każe temat', 'Po każdym przykładzie jest wyjaśnienie', 'Zakończenie wraca do tezy', 'Sprawdzone przecinki przed „że”, „który”, „ponieważ”'],
+    opowiadanie: ['Opowiadam dokładnie o tym, co jest w temacie', 'Bohater lektury działa, a nie tylko się pojawia', 'Co najmniej 6 elementów z listy dziesięciu', 'Jest punkt kulminacyjny', 'Dialog zapisany od myślnika, każda osoba w nowej linii', 'Jeden narrator i jeden czas', 'Ostatnie zdanie wraca do tematu']
+  };
+  KLOCKI.def('pis-warsztat', {
+    opis: 'Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var t = LIS[opc.t] ? opc.t : 'rozprawka', key = 'pis:' + t, S = {}; try { S = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { S = {}; } S.l = S.l || [];
+      host.innerHTML = ''; var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:230px;font:16px/1.65 Georgia,serif;padding:12px;border:1.5px solid var(--border,#cfd6dd);border-radius:10px;background:var(--surface,#fff);color:inherit;resize:vertical'); ta.id = 'pis-' + t; ta.setAttribute('aria-label', 'Twoja praca'); ta.placeholder = 'Zacznij tutaj. Nowy akapit: naciśnij Enter.'; ta.value = S.x || '';
+      var pas = el('div', 'position:relative;height:12px;border-radius:6px;background:var(--border,#dfe4ea);margin:12px 0 6px;overflow:hidden'), w = el('i', 'display:block;height:100%;width:0'), pr = el('span', 'position:absolute;top:0;bottom:0;left:' + 100 * 200 / 350 + '%;width:3px;background:var(--text,#17202b)'); pas.appendChild(w); pas.appendChild(pr);
+      var st = el('div', RAMKA), li = el('div', 'margin-top:12px'), cz = 0; st.setAttribute('aria-live', 'polite'); [ta, pas, st, li].forEach(function (x) { host.appendChild(x); });
+      li.appendChild(el('b', '', 'Sprawdź przed oddaniem'));
+      LIS[t].forEach(function (n, i) { var l = el('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.45'), c = el('input', 'width:20px;height:20px;flex:none;margin:1px 0 0'); c.type = 'checkbox'; c.checked = !!S.l[i]; c.addEventListener('change', function () { S.l[i] = c.checked ? 1 : 0; zap(); }); l.appendChild(c); l.appendChild(el('span', '', n)); li.appendChild(l); });
+      function zap() { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} }
+      function licz() {
+        var x = ta.value, n = wyrazy(x), a = x.split(/\n+/).filter(function (z) { return z.trim(); }).length; w.style.width = Math.min(100, 100 * n / 350) + '%'; w.style.background = n > 180 ? (n >= 200 ? OK : '#d97706') : ZL;
+        var m = {}, cz0 = 'jest było bardzo mieć żeby tylko który która które przez jego jest swoje swoją kiedy także również'.split(' '); (x.toLowerCase().match(/[a-zà-ž]{4,}/g) || []).forEach(function (z) { if (cz0.indexOf(z) < 0) m[z] = (m[z] || 0) + 1; });
+        var pow = Object.keys(m).filter(function (z) { return m[z] >= 5; }).sort(function (p, q) { return m[q] - m[p]; }).slice(0, 3).map(function (z) { return '„' + z + '” ' + m[z] + ' razy'; });
+        st.innerHTML = '<b></b><div class="p"></div>'; st.firstChild.textContent = 'Wyrazy: ' + n + ', akapity: ' + a; st.lastChild.textContent = (n === 0 ? 'Kreska na pasku to 200 wyrazów, wymagane minimum.' : n <= 180 ? 'Do 180 wyrazów egzaminator ocenia tylko 3 z 8 kryteriów. Brakuje ' + (200 - n) + ' do minimum.' : n < 200 ? 'Blisko. Jeszcze ' + (200 - n) + ' do minimum.' : 'Minimum osiągnięte. Teraz sprawdź listę poniżej.') + (n >= 60 && a < 3 && t === 'rozprawka' ? ' Podziel tekst na akapity.' : '') + (pow.length ? ' Często powtarzasz: ' + pow.join(', ') + '.' : '');
+      }
+      ta.addEventListener('input', function () { licz(); clearTimeout(cz); cz = setTimeout(function () { S.x = ta.value; zap(); }, 400); });
+      licz();
+    }
+  });
+})();
+
+/* lek-scena — jedna scena z lektury, kilka tematów: fakt zostaje, zmienia się wyjaśnienie.
+   pis-korekta {t="rozprawka"|"opowiadanie"|"jezyk"} — dotknij błędu w tekście, zobacz poprawkę, rodzaj błędu i regułę. */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55';
+  var S = [
+    ['Scrooge ogląda swój grób', 'Duch Przyszłości pokazuje Scrooge’owi zaniedbany grób, na którym jest jego nazwisko. Nikt go nie opłakuje.', [
+      ['Czy człowiek może się zmienić?', 'Ta scena pokazuje, że do zmiany potrzebny jest wstrząs: dopiero widok skutków własnego życia skłania Scrooge’a do działania.'],
+      ['Czy samotność jest wyborem?', 'Scena pokazuje, że samotność Scrooge’a nie spadła na niego z zewnątrz. Sam przez lata odpychał ludzi, więc nikt nie przyszedł.'],
+      ['Co jest w życiu najważniejsze?', 'Majątek Scrooge’a nie ma przy grobie żadnego znaczenia. Liczy się to, czy ktoś będzie za nim tęsknił.']]],
+    ['Akcja pod Arsenałem', 'Zośka i jego koledzy atakują niemiecką więźniarkę i odbijają Rudego. Alek zostaje śmiertelnie ranny.', [
+      ['Czym jest prawdziwa przyjaźń?', 'Koledzy ryzykują życie dla jednego człowieka. Przyjaźń sprawdza się tu w czynie, a nie w słowach.'],
+      ['Czy odwaga ma swoją cenę?', 'Akcja się udaje, ale Alek umiera od ran. Odwaga nie chroni przed stratą, a mimo to bohaterowie uznają, że było warto.'],
+      ['Czy warto działać razem?', 'Rudego ratuje cały zespół, w którym każdy ma swoje zadanie. W pojedynkę nikt nie miałby szans.']]],
+    ['Balladyna wypiera się matki', 'Balladyna, już jako pani zamku, wstydzi się ubogiej matki i nie chce się do niej przyznać. Stara wdowa zostaje wygnana.', [
+      ['Do czego prowadzi ambicja?', 'Dla pozycji Balladyna odrzuca osobę, która ją kochała. Ambicja bez granic niszczy najbliższe więzi.'],
+      ['Czy warto pamiętać, skąd pochodzimy?', 'Bohaterka próbuje wymazać swoją przeszłość, ale żyje przez to w ciągłym kłamstwie i strachu.'],
+      ['Czy zło można ukryć?', 'Jedno kłamstwo wymaga następnych. Wyparcie się matki jest kolejnym krokiem po zabójstwie siostry, a nie jego końcem.']]],
+    ['Lis prosi: oswój mnie', 'Lis tłumaczy Małemu Księciu, że musi przychodzić codziennie i siadać coraz bliżej, żeby stali się dla siebie potrzebni.', [
+      ['Czym jest prawdziwa przyjaźń?', 'Przyjaźń nie powstaje od razu. Wymaga czasu, cierpliwości i powtarzanych drobnych gestów.'],
+      ['Czy jesteśmy odpowiedzialni za innych?', 'Kto kogoś oswoił, nie może po prostu odejść i zapomnieć. Dzięki Lisowi Mały Książę rozumie, że ma obowiązek wobec Róży.'],
+      ['Czego możemy nauczyć się od innych?', 'Mały Książę sam nie rozumiał swojej tęsknoty za Różą. Dopiero rozmowa z Lisem pomogła mu ją nazwać.']]]];
+  KLOCKI.def('lek-scena', {
+    opis: 'Jedna scena z lektury i trzy tematy: ten sam fakt, inne wyjaśnienie.', domyslne: {},
+    html: function (host) {
+      var i = 0, t = -1; host.innerHTML = '<div class="a"></div><div class="f" style="' + RAMKA + ';margin:10px 0"></div><b>Wybierz temat i najpierw sam powiedz, co ta scena pokazuje:</b><div class="b" style="margin:8px 0"></div><div class="w" aria-live="polite"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      var ch = S.map(function (s, j) { var c = KLOCKI.ui.chip(s[0], !j, function () { i = j; ch.forEach(function (d, k) { KLOCKI.ui.zaznacz(d, k === i); }); rys(); }); q('a').appendChild(c); return c; });
+      function rys() {
+        q('f').innerHTML = '<span style="display:block;font-size:13px;font-weight:700;color:var(--text-soft,#51606e)">Fakt z lektury</span>'; q('f').appendChild(document.createTextNode(S[i][1])); q('b').textContent = ''; q('w').textContent = ''; q('w').removeAttribute('style');
+        var cc = S[i][2].map(function (x) { var c = KLOCKI.ui.chip(x[0], false, function () { cc.forEach(function (d) { KLOCKI.ui.zaznacz(d, d === c); }); q('w').style.cssText = RAMKA + ';border-left:4px solid ' + OK; q('w').innerHTML = '<span style="display:block;font-size:13px;font-weight:700;color:' + OK + '">Wyjaśnienie do tego tematu</span>'; q('w').appendChild(document.createTextNode(x[1])); }); q('b').appendChild(c); return c; });
+      }
+      rys();
+    }
+  });
+
+  /* {błąd|poprawka|j,o,i|reguła} */
+  var T = {
+    rozprawka: 'Uważam, {rze|że|o|„Że” ma ż. „Rze” to nie jest spójnik.} warto pomagać innym. Pokazuje to historia Ebenezera {Scrooge’a|Scrooge’a,|i|Przed „który” zaczyna się zdanie podrzędne.} który przez lata {lubiał|lubił|j|Poprawna forma to „lubił”.} tylko pieniądze. Duchy pokazały mu {tą|tę|j|W bierniku: tę zmianę, tę scenę, tę książkę.} przyszłość, której się bał. {Napewno|Na pewno|o|Zawsze osobno.} był to dla niego {wstrząs|wstrząs,|i|Przed „ponieważ” stawiamy przecinek.} ponieważ zobaczył własny grób. Od tej pory {nieodmawiał|nie odmawiał|o|„Nie” z czasownikiem osobno.} pomocy Bobowi Cratchitowi.',
+    opowiadanie: 'Kiedy zgasło {światło|światło,|i|Koniec zdania z „kiedy”, dalej jest drugie orzeczenie.} usłyszałem szept. {Poszłem|Poszedłem|j|Rodzaj męski: poszedłem, wszedłem, wyszedłem.} w stronę okna i {widzę|zobaczyłem|j|Cała historia jest w czasie przeszłym. Nie zmieniaj czasu w środku.} chłopca w długim szaliku. — Nie bój {się.|się|i|Przed „powiedział” nie ma kropki.} — powiedział {cicho|cicho,|i|Imiesłów „patrząc” razem z określeniami oddzielamy przecinkiem.} patrząc mi w oczy. {Wziąść|Wziąć|j|Jedyna poprawna forma to „wziąć”.} go za rękę czy uciekać? {Wkońcu|W końcu|o|Osobno: w końcu, na razie, od razu.} usiadłem obok niego.',
+    jezyk: 'Bohater jest {przekonywujący|przekonujący|j|Przekonujący albo przekonywający. Forma mieszana jest błędna.}, bo działa. W {każdym bądź razie|każdym razie|j|To skrzyżowanie dwóch zwrotów: „w każdym razie” i „bądź co bądź”.} nie poddaje się. Na tablicy {pisze|jest napisane|j|Napis sam nie pisze. W tekście starannym: jest napisane.}, że spektakl trwa {półtorej|półtora|j|Półtora roku, półtora dnia, ale półtorej godziny.} dnia. Aktor {ubrał|włożył|j|Buty i kurtkę wkładamy. Ubieramy kogoś albo siebie.} stare buty. Widzowie {rozumią|rozumieją|j|Rozumieją, umieją.} jego smutek i nie chcą cofać się {do tyłu|(zbędne)|j|Cofać można się tylko do tyłu. To pleonazm, czyli masło maślane.}.'
+  };
+  var R = {j: ['językowy', '#6d28d9'], o: ['ortograficzny', '#b45309'], i: ['interpunkcyjny', '#1d4ed8']};
+  KLOCKI.def('pis-korekta', {
+    opis: 'Szukanie błędów w tekście ucznia: poprawka, rodzaj błędu i reguła.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var src = T[String(opc.t)] || T.rozprawka;
+      function start() {
+        var zn = 0, pud = 0, pop = null, ile = (src.match(/\{/g) || []).length, bl = [];
+        host.innerHTML = '<div class="n" style="font-weight:700"></div><div class="z" style="' + RAMKA + ';margin:8px 0;font-family:Georgia,serif;font-size:18px;line-height:2"></div><div class="b" style="margin:10px 0"></div><div class="w" aria-live="polite"></div>';
+        function q(x) { return host.querySelector('.' + x); }
+        function licz() { q('n').textContent = 'Znalezione błędy: ' + zn + ' z ' + ile + (pud ? ', chybione: ' + pud : ''); }
+        function guz(t, f) { q('b').textContent = ''; var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; q('b').appendChild(b); }
+        function popraw(b, d, sam) { if (b.dataset.g) return; b.dataset.g = '1'; b.innerHTML = '<s style="color:' + ZL + '"></s> <b style="color:' + (sam ? OK : ZL) + '"></b>'; b.firstChild.textContent = d[0]; b.lastChild.textContent = d[1]; if (sam) zn++; if (zn === ile) { q('b').textContent = ''; guz('Jeszcze raz', start); } licz(); }
+        function wiersz(d) { return '<div style="margin:4px 0"><b style="color:' + R[d[2]][1] + '">' + R[d[2]][0] + ':</b> <b>' + d[1] + '</b> – ' + d[3] + '</div>'; }
+        src.split(/(\{[^}]*\})/).forEach(function (cz) {
+          if (!cz) return; var d = cz.charAt(0) === '{' ? cz.slice(1, -1).split('|') : null;
+          (d ? [d[0]] : cz.split(/(\s+)/)).forEach(function (sl) {
+            if (!sl) return; if (/^\s+$/.test(sl) || /^[—.,?!]+$/.test(sl)) { q('z').appendChild(document.createTextNode(sl)); return; }
+            var b = document.createElement('span'); b.setAttribute('role', 'button'); b.tabIndex = 0; b.style.cssText = 'cursor:pointer;border-radius:5px;padding:3px 1px'; b.textContent = sl; q('z').appendChild(b); if (d) bl.push([b, d]); var pp = pop; pop = d && d[2] === 'i' ? [b, d] : null;
+            function f() { if (b.dataset.g) return; if (!d && pp && !pp[0].dataset.g) { pp[0].click(); return; } if (d) { popraw(b, d, true); q('w').style.cssText = RAMKA + ';border-left:4px solid ' + OK; q('w').innerHTML = wiersz(d); } else { b.dataset.g = '1'; b.style.background = 'var(--border,#e2e7ec)'; pud++; licz(); q('w').style.cssText = RAMKA; q('w').textContent = 'Tu nie ma błędu. Szukaj dalej.'; } }
+            b.addEventListener('click', f); b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+          });
+        });
+        guz('Pokaż pozostałe', function () { var r = bl.filter(function (x) { return !x[0].dataset.g; }); r.forEach(function (x) { popraw(x[0], x[1], false); }); q('w').style.cssText = RAMKA; q('w').innerHTML = r.map(function (x) { return wiersz(x[1]); }).join(''); guz('Jeszcze raz', start); });
+        licz();
+      }
+      start();
+    }
+  });
+})();
+
+/* Interpunkcja: pis-przecinek — dotknij wyrazu, żeby postawić po nim przecinek, potem sprawdź i przeczytaj regułę.
+   Zestawy: spojniki, ktory, imieslow, pulapki, tekst. Zdanie zapisane z poprawnymi przecinkami + wyjaśnienia. */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55';
+  var Z = {
+    spojniki: [
+      ['Chciałem pomóc, ale zabrakło mi czasu.', 'Przed „ale” zawsze. Podobnie: lecz, jednak, więc, dlatego, a.'],
+      ['Kupiłem chleb i mleko.', 'Bez przecinka: pojedyncze „i” łączy bez niego.'],
+      ['Nie poszedł na trening, bo bolało go kolano.', 'Przed „bo” zaczyna się zdanie podrzędne.'],
+      ['Powiedziała, że przyjdzie albo zadzwoni.', 'Przed „że” tak, przed pojedynczym „albo” nie.'],
+      ['Kiedy skończył się film, zapaliły się światła.', 'Zdanie podrzędne stoi na początku. Przecinek jest tam, gdzie się kończy: między dwoma orzeczeniami.'],
+      ['Nie miał ani zeszytu, ani długopisu.', 'Spójnik się powtarza, więc przecinek stoi przed drugim „ani”.']],
+    ktory: [
+      ['Czytam książkę, którą poleciła mi siostra.', 'Zdanie z „który” na końcu: jeden przecinek.'],
+      ['Chłopiec, który mieszka obok, gra na perkusji.', 'Zdanie wtrącone: przecinek przed i po. Ten drugi ginie najczęściej.'],
+      ['To jest dom, w którym mieszkał poeta.', 'Przyimek należy do zdania podrzędnego, więc przecinek stoi przed „w”, a nie przed „którym”.'],
+      ['Film, o którym mówiłeś, już widziałem.', 'Przecinek przed „o” i drugi na końcu wtrącenia.'],
+      ['Nie wiem, która godzina.', 'Tu „która” wprowadza pytanie zależne. Przecinek też jest potrzebny.']],
+    imieslow: [
+      ['Wracając do domu, spotkałem Tomka.', 'Równoważnik zdania z imiesłowem na -ąc oddzielamy zawsze.'],
+      ['Zuzanna, usłyszawszy hałas, zamknęła okno.', 'Równoważnik wtrącony: przecinki z obu stron.'],
+      ['Usiadł na ławce, nie mówiąc ani słowa.', '„Nie” należy do imiesłowu, więc przecinek stoi przed „nie”.'],
+      ['Zmęczony chłopiec usiadł na ławce.', 'Bez przecinka: „zmęczony” to zwykłe określenie rzeczownika.'],
+      ['Czytając, zapomniał o kolacji.', 'Nawet pojedynczy imiesłów na -ąc oddzielamy przecinkiem.']],
+    pulapki: [
+      ['Wyszedł na spacer, mimo że padał deszcz.', '„Mimo że” to całość. Przecinek stoi przed „mimo”, nie w środku.'],
+      ['Jestem wyższy niż mój brat.', 'Bez przecinka: po „niż” nie ma orzeczenia.'],
+      ['Było trudniej, niż się spodziewałem.', 'Po „niż” jest orzeczenie, więc to zdanie i przecinek jest potrzebny.'],
+      ['Aniu, zamknij okno.', 'Zwrot do osoby oddzielamy przecinkiem.'],
+      ['Na pewno przyjdę jutro.', 'Bez przecinka. „Na pewno”, „chyba” i „może” nie są oddzielane.'],
+      ['Kolega, z którym siedzę, i jego brat grają w szachy.', 'Przecinek przed „i” zamyka tu wtrącenie. Spójnik nie ma na niego wpływu.']],
+    tekst: [
+      ['Uważam, że warto pomagać innym. Ebenezer Scrooge, który myślał tylko o pieniądzach, był samotny. Gdy zobaczył swój grób, zrozumiał, co stracił. Zaczął więc pomagać Cratchitom i odwiedził siostrzeńca.', 'Pięć przecinków: przed „że”; przed i po zdaniu z „który”; po „grób”, gdzie kończy się zdanie z „gdy”; przed „co”. W ostatnim zdaniu przecinka nie ma: „więc” stoi w środku zdania, a „i” jest pojedyncze.']]
+  };
+  KLOCKI.def('pis-przecinek', {
+    opis: 'Stawianie przecinków dotknięciem i sprawdzenie z regułą.', domyslne: {t: 'spojniki'},
+    html: function (host, opc) {
+      var L = Z[String(opc.t)] || Z.spojniki, i = 0, dob = 0;
+      host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" style="' + RAMKA + ';margin:8px 0;font-family:Georgia,serif;font-size:18px;padding:8px"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div><div class="w" aria-live="polite"></div>';
+      var N = host.querySelector('.n'), T = host.querySelector('.z'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var s = L[i], sl = s[0].split(' '), stan = {}, kon = false; N.textContent = (L.length > 1 ? 'Zdanie ' + (i + 1) + ' z ' + L.length + '. ' : '') + 'Dotknij wyrazu, po którym ma stać przecinek.'; T.textContent = ''; B.textContent = ''; W.textContent = ''; W.removeAttribute('style');
+        var G = sl.map(function (x, j) {
+          var cz = x.replace(/,$/, ''), b = document.createElement('button'); b.type = 'button'; b.style.cssText = 'font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:8px 4px;min-height:42px;cursor:pointer'; b.textContent = cz;
+          function opis() { b.setAttribute('aria-pressed', stan[j] ? 'true' : 'false'); } opis();
+          b.addEventListener('click', function () { if (kon || j === sl.length - 1 || /[.!?]$/.test(cz)) return; stan[j] = !stan[j]; b.textContent = cz + (stan[j] ? ',' : ''); b.style.background = stan[j] ? 'var(--accent-soft,#e6eef5)' : 'none'; opis(); }); T.appendChild(b); return [b, cz, /,$/.test(x)];
+        });
+        guz('Sprawdź', function () {
+          var brak = 0, zb = 0; kon = true;
+          G.forEach(function (g, j) {
+            if (g[2] === !!stan[j]) { g[0].style.background = 'none'; if (g[2]) g[0].innerHTML = g[1] + '<b style="color:' + OK + ';font-size:1.3em">,</b>'; return; }
+            if (g[2]) { brak++; g[0].innerHTML = g[1] + '<b style="color:' + ZL + ';font-size:1.3em">,</b>'; g[0].style.background = '#fdecea'; g[0].style.color = '#17202b'; } else { zb++; g[0].innerHTML = g[1] + '<s style="color:' + ZL + '">,</s>'; g[0].style.background = '#fdecea'; g[0].style.color = '#17202b'; }
+          });
+          var d = !brak && !zb, os = i === L.length - 1; if (d) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (d ? OK : ZL);
+          W.innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Popraw: ' + [brak ? 'brakuje ' + brak : '', zb ? 'zbędnych ' + zb : ''].filter(Boolean).join(', ') + '.') + '</b> ' + s[1] + (os && L.length > 1 ? '<div><b>Bez błędu: ' + dob + ' z ' + L.length + '.</b></div>' : '');
+          B.textContent = ''; guz(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); });
+        });
+      }
+      start();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

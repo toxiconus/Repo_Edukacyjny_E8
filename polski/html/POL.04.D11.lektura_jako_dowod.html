@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D11 · Lektura jako dowód w odpowiedzi argumentacyjnej</title>
+<title>POL-D11 · Lektura jako dowód: jedna scena, wiele tematów</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,193 +719,886 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D11 Lektura jako dowód w odpowiedzi argumentacyjnej</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D11 Lektura jako dowód: jedna scena, wiele tematów</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D11</div><h1>Lektura jako dowód w odpowiedzi argumentacyjnej</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Dlaczego samo przywołanie tytułu nie wystarcza?</a><a class="toc-link" href="#s2">2. Schemat pracy z przykładem</a><a class="toc-link" href="#s3">3. Fakt fabularny a interpretacja</a><a class="toc-link" href="#s4">4. Dobór przykładu</a><a class="toc-link" href="#s5">5. Przykład modelowy</a><a class="toc-link" href="#s6">6. Ćwiczenia</a><a class="toc-link" href="#s7">7. Kryteria oceny przykładu</a><a class="toc-link" href="#s8">8. Lista kontrolna</a><a class="toc-link" href="#s9">9. Samoocena</a><a class="toc-link" href="#s10">10. Jak zapobiegać błędom rzeczowym?</a><a class="toc-link" href="#s11">11. Ćwiczenie: wybierz najlepszy dowód</a><a class="toc-link" href="#s12">12. Ćwiczenie pisemne</a><a class="toc-link" href="#s13">13. Test końcowy — akapit z lekturą</a><a class="toc-link" href="#s14">14. Jak korzystać z kilku lektur?</a><a class="toc-link" href="#s15">15. Jak wybierać lekturę pod temat, a nie temat pod lekturę</a><a class="toc-link" href="#s16">16. Model z lektury — od faktu do argumentu</a><a class="toc-link" href="#s17">17. Trzy częste sposoby nadużywania lektury</a><a class="toc-link" href="#s18">18. Ćwiczenie: wybierz i obroń przykład</a><a class="toc-link" href="#s19">19. Jak pracować, gdy nie pamiętasz szczegółu?</a><a class="toc-link" href="#s20">20. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Dlaczego samo przywołanie tytułu nie wystarcza?</div>
-<p>Przykład z lektury ma wspierać argument. Nie wystarczy napisać, że „widać to w książce X”. Trzeba wskazać konkretną sytuację, zachowanie lub decyzję bohatera, a następnie wyjaśnić, co ona pokazuje i jak wiąże się z tematem.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Schemat pracy z przykładem</div>
-<p><strong>Problem → argument → sytuacja z utworu → zachowanie bohatera → interpretacja → związek z tezą.</strong></p>
-<p>Nie musisz streszczać całej fabuły. Wybierz wydarzenie najbardziej przydatne dla danego problemu.</p>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Fakt fabularny a interpretacja</div>
-<ul>
-<li><strong>Fakt fabularny:</strong> co w utworze się wydarzyło.</li>
-<li><strong>Interpretacja:</strong> jakie znaczenie można przypisać wydarzeniu.</li>
-<li><strong>Ocena:</strong> jak oceniamy decyzję bohatera i według jakiego kryterium.</li>
-</ul>
-<p>Interpretacja powinna mieć podstawę w utworze. Nie przypisuj bohaterowi motywów, których tekst nie potwierdza, i nie przedstawiaj własnej hipotezy jako bezspornego faktu fabularnego.</p>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Dobór przykładu</div>
-<p>Zadaj sobie pytania:</p>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D11</div><h1>Lektura jako dowód: jedna scena, wiele tematów</h1><p class="lead">Nie musisz pamiętać całej książki. Wystarczą dwie, trzy sceny, które znasz na pewno, i umiejętność powiedzenia, co z nich wynika.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">LEKTURY</span> <span class="level-badge level-exam">WYPRACOWANIE</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: interpretowanie i wykorzystywanie utworów literackich, argumentowanie z odwołaniem do lektury; lektury obowiązkowe klas VII–VIII</span><span><b>Powiązania:</b> karty lektur (K00), odpowiedź z uzasadnieniem (D04), rozprawka (D05), opowiadanie (D06), Balladyna (K07), Opowieść wigilijna (K08), Mały Książę (K09), Kamienie na szaniec (K13)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — świadek w sądzie</a><a class="toc-link" href="#scena">2. Jedna scena, trzy tematy</a><a class="toc-link" href="#wybor">3. Od tematu do lektury</a><a class="toc-link" href="#fakt">4. Fakt, interpretacja, ocena</a><a class="toc-link" href="#rzeczowy">5. Błąd rzeczowy</a><a class="toc-link" href="#wplatanie">6. Jak wpleść przykład w tekst</a><a class="toc-link" href="#karta">7. Karta sceny</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#mapa">9. Mapa pojęć</a><a class="toc-link" href="#zadania">10. Zadania</a><a class="toc-link" href="#konkurs">11. Poziom konkursowy</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li>Czy sytuacja rzeczywiście dotyczy tematu?</li>
-<li>Czy pamiętam wydarzenia poprawnie?</li>
-<li>Czy potrafię wskazać zachowanie lub decyzję, a nie tylko ogólną cechę postaci?</li>
-<li>Czy wyjaśnię związek przykładu z argumentem?</li>
-<li>Czy nie potrzebuję dodać kontekstu, aby przykład był zrozumiały?</li>
+<li>Zacząć od <strong>tematu</strong>, a dopiero potem wybrać lekturę.</li>
+<li>Podać <strong>autora, tytuł, bohatera</strong>.</li>
+<li>Opisać <strong>jedną scenę</strong> w jednym, dwóch zdaniach.</li>
+<li>Dopisać, <strong>co ona pokazuje</strong> w sprawie, o którą pyta temat.</li>
+<li>Nie wpisywać szczegółów, których nie jestem pewien.</li>
+<li>Nie wyciągać z losu jednej postaci wniosku o wszystkich ludziach.</li>
+<li>Mieć przygotowane trzy lektury, a w każdej dwie sceny.</li>
 </ol>
 </section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Przykład modelowy</div>
-<p>Temat: „Trudna sytuacja może ujawnić charakter człowieka”.</p>
-<p>Zamiast: „Pokazuje to bohater lektury, który był odważny”.</p>
-<p>Zastosuj schemat: „W sytuacji zagrożenia bohater podejmuje decyzję, która naraża go na koszt, ale pomaga innej osobie. Jego zachowanie pokazuje, że kieruje się odpowiedzialnością, a nie wyłącznie własną wygodą. Dlatego przykład wspiera tezę, że trudne okoliczności mogą ujawniać hierarchię wartości człowieka”.</p>
-<p>To schemat rozumowania, nie opis konkretnej lektury. Przy pisaniu trzeba podać poprawny tytuł i konkretne wydarzenie.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenia</div>
-<ol>
-<li>Wybierz lekturę, w której bohater ponosi konsekwencje własnej decyzji. Zapisz wydarzenie i wyjaśnij, czego uczy.</li>
-<li>Dobierz przykład do tematu „Przyjaźń wymaga odpowiedzialności”. Nie streszczaj całej książki.</li>
-<li>Wskaż, co jest faktem fabularnym, a co interpretacją w przygotowanej odpowiedzi.</li>
-<li>Popraw odpowiedź: „Bohater był dobry, więc dowodzi to, że każdy człowiek w trudnej sytuacji zachowa się dobrze”.</li>
-<li>Przygotuj dwa różne przykłady do tej samej tezy i wyjaśnij, który jest trafniejszy.</li>
-</ol>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Kryteria oceny przykładu</div>
-<ul>
-<li>poprawność treści utworu;</li>
-<li>trafność wobec tematu;</li>
-<li>konkretność sytuacji;</li>
-<li>wyjaśnienie znaczenia;</li>
-<li>jasny związek z argumentem;</li>
-<li>brak nieuzasadnionego uogólnienia.</li>
-</ul>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Lista kontrolna</div>
-<ul>
-<li>[ ] Nie pomyliłem wydarzeń ani postaci.</li>
-<li>[ ] Wybrałem konkretną sytuację.</li>
-<li>[ ] Wyjaśniłem, co pokazuje zachowanie bohatera.</li>
-<li>[ ] Powiązałem przykład z tematem.</li>
-<li>[ ] Oddzieliłem fakt fabularny od interpretacji.</li>
-<li>[ ] Nie rozciągnąłem wniosku na wszystkich ludzi bez podstaw.</li>
-</ul>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Samoocena</div>
-<p>Czy umiem wykorzystać lekturę jako dowód, a nie tylko jako streszczenie? Czy potrafię wyjaśnić, dlaczego dany epizod jest trafny? W razie wątpliwości sprawdź tekst lektury lub wiarygodne opracowanie, zamiast polegać na niepewnej pamięci.</p>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Jak zapobiegać błędom rzeczowym?</div>
-<p>Jeżeli nie pamiętasz dokładnie wydarzenia, nie uzupełniaj go intuicją. Wróć do tekstu lektury lub sprawdzonego opracowania. Pomylenie kolejności wydarzeń albo motywacji postaci może osłabić nawet dobrze zaplanowany argument. Opracowanie pomaga odświeżyć pamięć, ale w razie rozbieżności pierwszeństwo ma utwór.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Ćwiczenie: wybierz najlepszy dowód</div>
-<p>Temat: „Odpowiedzialność wymaga gotowości do ponoszenia konsekwencji”.</p>
-<ul>
-<li>Przykład A: bohater mówi, że jest odpowiedzialny.</li>
-<li>Przykład B: bohater podejmuje decyzję, przyznaje się do jej skutków i próbuje naprawić szkodę.</li>
-<li>Przykład C: autor opisuje wygląd bohatera.</li>
-</ul>
-<p>Najbardziej przydatny jest przykład B, ponieważ przedstawia konkretne działanie i jego konsekwencje. A może być przydatny tylko wtedy, gdy słowa zostaną zestawione z postępowaniem. C nie dotyczy bezpośrednio problemu.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Ćwiczenie pisemne</div>
-<p>Napisz jeden akapit argumentacyjny, korzystając z lektury, którą dobrze znasz. Zaznacz: twierdzenie, wydarzenie, interpretację i wniosek. Następnie usuń zdania, które streszczają fabułę, ale nie pomagają uzasadnić tezy.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Test końcowy — akapit z lekturą</div>
-<p>Temat: „Czy człowiek powinien ponosić odpowiedzialność za swoje decyzje?”. Wybierz lekturę, którą pamiętasz dobrze. Napisz akapit zawierający: stanowisko cząstkowe, konkretną decyzję bohatera, konsekwencję tej decyzji, interpretację i związek z tematem. Nie wystarczy ogólne stwierdzenie, że bohater był odpowiedzialny.</p>
-<h3>Kryteria samooceny</h3>
-<ul>
-<li>Czy przykład jest poprawny fabularnie?</li>
-<li>Czy dotyczy odpowiedzialności, a nie tylko innej cechy bohatera?</li>
-<li>Czy pokazuję konsekwencję decyzji?</li>
-<li>Czy wyjaśniam znaczenie wydarzenia?</li>
-<li>Czy wniosek nie jest szerszy niż przykład?</li>
-</ul>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Jak korzystać z kilku lektur?</div>
-<p>Jeśli temat wymaga kilku przykładów, wybierz takie, które pokazują różne aspekty problemu, a nie dwa niemal identyczne epizody. Krótkie, precyzyjnie objaśnione przykłady są często skuteczniejsze niż długie streszczenia. Upewnij się, że każdy przykład wnosi coś nowego do argumentacji.</p>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Jak wybierać lekturę pod temat, a nie temat pod lekturę</div>
-<p>Najpierw ustal, co dokładnie trzeba udowodnić. Dopiero potem wybierz utwór. Jeśli zaczynasz od ulubionej lektury, możesz próbować dopasować ją do problemu na siłę i streszczać wydarzenia, które niewiele wnoszą.</p>
-<p><strong>Krok 1 — nazwij ideę:</strong> np. odpowiedzialność, przyjaźń, odwaga, samotność, przemiana, konsekwencje decyzji.</p>
-<p><strong>Krok 2 — doprecyzuj relację:</strong> czy temat dotyczy przyczyny, skutku, konfliktu wartości, ceny decyzji czy zmiany postaci?</p>
-<p><strong>Krok 3 — wybierz konkretny epizod:</strong> decyzję, rozmowę, próbę, odmowę, poświęcenie, błąd lub konsekwencję.</p>
-<p><strong>Krok 4 — sprawdź fakty:</strong> imiona, kolejność wydarzeń, motywacje i skutki. Jeśli nie pamiętasz, sprawdź utwór.</p>
-<p><strong>Krok 5 — wyjaśnij znaczenie:</strong> co dokładnie epizod pokazuje i dlaczego wspiera argument?</p>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Model z lektury — od faktu do argumentu</div>
-<p><strong>Temat:</strong> „Czy człowiek powinien ponosić odpowiedzialność za swoje decyzje?”</p>
-<p><strong>Przykład z <em>Opowieści wigilijnej</em> Charlesa Dickensa:</strong> przemiana Ebenezera Scrooge’a wiąże się z konfrontacją z własnym postępowaniem i możliwymi konsekwencjami dalszego życia. Bohater dostrzega, że jego skąpstwo i obojętność wpływają na relacje z innymi. Po tej konfrontacji zaczyna postępować inaczej i podejmuje działania na rzecz ludzi, których wcześniej traktował z dystansem.</p>
-<p><strong>Akapit argumentacyjny:</strong> „Człowiek powinien brać odpowiedzialność za swoje decyzje, ponieważ ich skutki dotykają nie tylko jego samego. W <em>Opowieści wigilijnej</em> Scrooge dostrzega, do czego prowadzi jego obojętność wobec innych, i postanawia zmienić zachowanie. Jego przemiana pokazuje, że uznanie konsekwencji własnych wyborów może być początkiem naprawy relacji. Nie oznacza to, że każdą szkodę można łatwo cofnąć, lecz że odpowiedzialność wymaga działania, a nie tylko żalu”.</p>
-<p><strong>Dlaczego przykład jest użyteczny?</strong> Wskazuje konkretną postawę, zmianę i związek z tematem. Nie streszcza całej fabuły i nie twierdzi, że Scrooge naprawił każdy skutek swoich wcześniejszych decyzji.</p>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Trzy częste sposoby nadużywania lektury</div>
-<ol>
-<li><strong>Tytuł zamiast dowodu:</strong> „Widać to w <em>Opowieści wigilijnej</em>”. Brakuje wydarzenia i wyjaśnienia.</li>
-<li><strong>Streszczenie zamiast argumentu:</strong> uczeń opowiada kilka rozdziałów, ale nie mówi, co z nich wynika dla tematu.</li>
-<li><strong>Nadmierne uogólnienie:</strong> „Scrooge się zmienił, więc każdy człowiek zmieni się po trudnym doświadczeniu”. Jedna postać nie dowodzi reguły dotyczącej wszystkich ludzi.</li>
-</ol>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Ćwiczenie: wybierz i obroń przykład</div>
-<p>Temat: „Przyjaźń wymaga odpowiedzialności”. Przygotuj dwa możliwe przykłady z lektur, które znasz. Dla każdego uzupełnij tabelę:</p>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>Jakie wydarzenie przywołuję?</td><td>konkretna sytuacja</td></tr>
-<tr><td>Jakie działanie lub decyzja jest ważna?</td><td>czyn bohatera, nie tylko cecha</td></tr>
-<tr><td>Co pokazuje to działanie?</td><td>interpretacja oparta na utworze</td></tr>
-<tr><td>Jak łączy się z tematem?</td><td>wyjaśnienie związku</td></tr>
-<tr><td>Jakie jest ograniczenie przykładu?</td><td>czego nie dowodzi</td></tr>
+<tr><td><strong>fakt fabularny</strong></td><td>to, co się wydarzyło w utworze</td><td>Scrooge wysyła Cratchitom indyka</td></tr>
+<tr><td><strong>interpretacja</strong></td><td>co to zdarzenie znaczy</td><td>uczy się dawać</td></tr>
+<tr><td><strong>ocena</strong></td><td>czy to dobrze, czy źle i dlaczego</td><td>postąpił słusznie, bo…</td></tr>
+<tr><td><strong>scena</strong></td><td>jedno zdarzenie w jednym miejscu i czasie</td><td>rozmowa z Lisem</td></tr>
+<tr><td><strong>motyw</strong></td><td>temat powracający w wielu utworach</td><td>przemiana, wina, przyjaźń</td></tr>
+<tr><td><strong>błąd rzeczowy</strong></td><td>niezgodność z treścią utworu</td><td>„Alina zabiła Balladynę”</td></tr>
 </tbody></table></div>
-<p>Wybierz przykład, który najłatwiej objaśnić i który bezpośrednio dotyczy odpowiedzialności. Nie wybieraj automatycznie postaci „najbardziej znanej”.</p>
 </section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Jak pracować, gdy nie pamiętasz szczegółu?</div>
-<p>Nie wymyślaj dialogu, cytatu ani zdarzenia. Możesz:</p>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Z czego składa się pełny argument?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>Racja, przykład, wyjaśnienie, wniosek. W tej lekcji zajmujemy się drugą i trzecią częścią.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — świadek w sądzie</div>
+<p>Wyobraź sobie, że bronisz w sądzie zdania „Człowiek może się zmienić”. Wzywasz świadka: Ebenezera Scrooge’a. Co zrobi dobry obrońca? Nie każe świadkowi opowiadać całego życia od dzieciństwa. Zada <strong>jedno pytanie o jedno zdarzenie</strong>, które pomaga w sprawie. A potem odwróci się do sędziego i powie: „Proszę zauważyć, co z tego wynika”.</p>
+<p>Z lekturą jest tak samo.</p>
+<ol>
+<li><strong>Wezwij świadka:</strong> autor, tytuł, bohater.</li>
+<li><strong>Zapytaj o jedno zdarzenie:</strong> co zrobił, w jakiej sytuacji.</li>
+<li><strong>Zwróć się do sędziego:</strong> co to pokazuje w naszej sprawie.</li>
+</ol>
+<p>Najczęściej uczniowie zatrzymują się na punkcie drugim. Świadek mówi i mówi, a sędzia nie wie, po co go wezwano. To jest właśnie <strong>streszczenie zamiast argumentu</strong>.</p>
+<p><em>Świadek bez obrońcy:</em> Scrooge był skąpy. Odwiedził go Marley, a potem trzy duchy. Rano obudził się i kupił indyka.</p>
+<p><em>Świadek z obrońcą:</em> W „Opowieści wigilijnej” Charlesa Dickensa Scrooge widzi własny opuszczony grób i następnego dnia zaczyna pomagać Cratchitom. <strong>Ta scena pokazuje, że człowiek zmienia się wtedy, gdy zobaczy skutki swoich wyborów.</strong></p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — pytanie po każdym przykładzie</span>
+<p><strong>I co z tego wynika dla mojego tematu?</strong> Odpowiedź na to pytanie jest warta więcej niż trzy kolejne wydarzenia z książki.</p>
+</div>
+</section>
+<section id="scena">
+<div class="part-heading"><span class="part-num">2</span> Jedna scena, trzy tematy</div>
+<p>Uczniowie myślą, że na każdy temat trzeba mieć inną lekturę. Tymczasem <strong>ten sam fakt</strong> może wspierać różne tezy. Zmienia się tylko wyjaśnienie.</p>
+<figure class="lk-fig" data-klocek="lek-scena" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Wybierz scenę i temat</figcaption></figure>
+<!-- OPIS: Cztery sceny do wyboru: Scrooge ogląda swój grób, akcja pod Arsenałem, Balladyna wypiera się matki, Lis prosi o oswojenie. Pod wybraną sceną stoi jeden stały opis faktu i trzy tematy, na przykład czy człowiek może się zmienić, czy samotność jest wyborem i co jest w życiu najważniejsze. Po dotknięciu tematu pojawia się wyjaśnienie dopasowane do niego. Wniosek: fakt pozostaje ten sam, a wyjaśnienie trzeba napisać od nowa pod każdy temat. -->
+<p>Zrób tak z dwiema własnymi scenami. To najlepsza powtórka przed egzaminem: krótka i przydatna przy każdym temacie.</p>
+</section>
+<section id="wybor">
+<div class="part-heading"><span class="part-num">3</span> Od tematu do lektury</div>
+<p>Zły kierunek: „Lubię «Zemstę», więc napiszę o «Zemście»”. Dobry kierunek:</p>
+<ol>
+<li><strong>Nazwij sprawę</strong> jednym słowem: przemiana, odwaga, samotność.</li>
+<li><strong>Doprecyzuj:</strong> pytają o przyczynę, skutek czy cenę? „Czy odwaga <strong>zawsze się opłaca</strong>?” to pytanie o cenę.</li>
+<li><strong>Znajdź czyn albo decyzję</strong> bohatera. Czyn jest lepszym dowodem niż słowa.</li>
+<li><strong>Sprawdź pewność:</strong> czy opowiesz tę scenę bez zgadywania?</li>
+</ol>
+<figure class="lk-fig" data-klocek="lek-motyw" data-opt="{&quot;m&quot;: &quot;przyjazn&quot;}"><div class="lk-fig-body"></div><figcaption>Szukasz lektury do motywu? Zacznij tutaj</figcaption></figure>
+<!-- OPIS: Osiem przycisków z motywami, na przykład przemiana, wina i kara, przyjaźń, odwaga, ojczyzna. Po wyborze pojawiają się karty lektur z bohaterem i jedną sytuacją, a przycisk odsłania wniosek. Na starcie wybrana jest przyjaźń: Mały Książę i Lis, bohaterowie „Kamieni na szaniec” oraz Scrooge i Fred. Wniosek: do każdego motywu warto mieć przygotowane dwie lektury. -->
+</section>
+<section id="fakt">
+<div class="part-heading"><span class="part-num">4</span> Fakt, interpretacja, ocena</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Zdanie</th><th>Co to jest</th></tr></thead>
+<tbody>
+<tr><td>Rudy nie wydał kolegów podczas śledztwa.</td><td>fakt</td></tr>
+<tr><td>Lojalność była dla niego ważniejsza niż ból.</td><td>interpretacja</td></tr>
+<tr><td>Postąpił jak bohater, bo ochronił innych.</td><td>ocena z uzasadnieniem</td></tr>
+</tbody></table></div>
+<p>Fakt można sprawdzić w książce. Interpretację trzeba <strong>oprzeć na fakcie</strong>. Jeśli napiszesz: „Rudy nie bał się niczego”, egzaminator zapyta: skąd to wiesz? Bezpieczniej: „Mimo strachu i bólu nie wydał kolegów”.</p>
+<div class="card card-warning">
+<span class="card-label">Za duży wniosek</span>
+<p>„Scrooge się zmienił, <strong>więc każdy</strong> człowiek może się zmienić”. Jedna postać nie jest dowodem na wszystkich. Napisz: „Przykład Scrooge’a pokazuje, że zmiana <strong>jest możliwa</strong> nawet po wielu latach”.</p>
+</div>
+</section>
+<section id="rzeczowy">
+<div class="part-heading"><span class="part-num">5</span> Błąd rzeczowy</div>
+<p>Za znajomość lektury są w wypracowaniu 2 punkty. Jeden lub dwa błędy rzeczowe zabierają jeden z nich. W krótkiej odpowiedzi błąd dotyczący lektury obowiązkowej oznacza 0 punktów.</p>
+<figure class="lk-fig" data-klocek="pis-ocena" data-opt="{&quot;t&quot;: &quot;fakty&quot;}"><div class="lk-fig-body"></div><figcaption>Sprawdź swoją pamięć</figcaption></figure>
+<!-- OPIS: Osiem zdań o lekturach obowiązkowych, na przykład o śmierci Rudego, o malinach w „Balladynie”, o sporze w „Zemście” i o widmie złego pana. Pod każdym przyciski: zgodne z lekturą i błąd rzeczowy. Po wyborze pojawia się poprawna informacja, a na końcu liczba trafień. Wniosek: łatwo pomylić szczegół, dlatego do pracy wpisujemy tylko to, czego jesteśmy pewni. -->
+<p><strong>Nie pamiętasz szczegółu? Zejdź poziom wyżej.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ryzykownie</th><th>Bezpiecznie</th></tr></thead>
+<tbody>
+<tr><td>Duchy przyszły o północy, o pierwszej i o drugiej.</td><td>Duchy odwiedziły Scrooge’a w noc wigilijną.</td></tr>
+<tr><td>Zmyślony cytat w cudzysłowie</td><td>Sens słów własnymi słowami</td></tr>
+<tr><td>Akcja odbyła się 27 lutego.</td><td>Akcja odbyła się w okupowanej Warszawie.</td></tr>
+</tbody></table></div>
+</section>
+<section id="wplatanie">
+<div class="part-heading"><span class="part-num">6</span> Jak wpleść przykład w tekst</div>
 <ul>
-<li>przywołać ogólną sytuację, której jesteś pewien;</li>
-<li>pominąć szczegół, którego nie pamiętasz;</li>
-<li>sprawdzić tekst lub wiarygodne opracowanie przed napisaniem pracy;</li>
-<li>zamiast cytatu użyć poprawnej parafrazy, jeśli polecenie nie wymaga cytowania.</li>
+<li><strong>Wejście:</strong> <em>Dobrym przykładem jest…</em>, <em>Przekonał się o tym…</em>, <em>Tak postępuje…</em></li>
+<li><strong>Scena:</strong> jedno, dwa zdania w czasie teraźniejszym: <em>Scrooge widzi, rozumie, postanawia.</em></li>
+<li><strong>Wyjście:</strong> <em>Ta scena pokazuje, że…</em>, <em>Decyzja bohatera świadczy o…</em>, <em>Jego los ostrzega, że…</em></li>
 </ul>
-<p>Jeżeli zadanie wymaga konkretnego przykładu z określonej lektury obowiązkowej, nie zastępuj go dowolnym filmem lub własnym doświadczeniem. Najpierw sprawdź wymaganie polecenia.</p>
+<p><strong>Odmiana, która się przydaje:</strong> w „Balladynie” Juliusza Słowackiego, w „Dziadach” cz. II Adama Mickiewicza, w „Małym Księciu” Antoine’a de Saint-Exupéry’ego, w „Kamieniach na szaniec” Aleksandra Kamińskiego, w „Zemście” Aleksandra Fredry, w „Opowieści wigilijnej” Charlesa Dickensa. Scrooge: <em>Scrooge’a, Scrooge’owi, ze Scrooge’em</em>.</p>
+<p><strong>Dwa przykłady w jednej pracy</strong> powinny pokazywać różne strony sprawy. Scrooge zmienia się ze strachu przed samotnością, a Jacek Soplica z poczucia winy. To dwa argumenty. Dwóch bohaterów, którzy zmieniają się tak samo, to jeden argument powtórzony dwa razy.</p>
 </section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Kontrola po drugim cyklu</div>
+<section id="karta">
+<div class="part-heading"><span class="part-num">7</span> Karta sceny</div>
+<p>Przygotuj sześć takich kart: trzy lektury, po dwie sceny.</p>
+<div class="card card-basic">
+<span class="card-label">Wzór karty</span>
+<p><strong>Lektura:</strong> „Balladyna”, Juliusz Słowacki
+<strong>Kto i co robi:</strong> Balladyna zabija Alinę w lesie, żeby zostać żoną Kirkora.
+<strong>Dlaczego:</strong> chce bogactwa i pozycji.
+<strong>Skutek:</strong> musi ukrywać zbrodnię i popełnia następne.
+<strong>Pasuje do tematów:</strong> ambicja, wina i kara, wybór, rodzina.
+<strong>Czego nie wiem na pewno:</strong> … (sprawdzę w książce)</p>
+</div>
+<p>Ostatnia linijka jest najważniejsza. Pokazuje, co powtórzyć.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">8</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">Widać to w „Zemście”.</td><td class="col-ok" data-label="Poprawa">podana scena i wniosek</td><td data-label="Dlaczego">Tytuł nie jest dowodem.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">pół strony streszczenia</td><td class="col-ok" data-label="Poprawa">dwa zdania i „to pokazuje, że”</td><td data-label="Dlaczego">Oceniane jest wykorzystanie lektury.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Bohater był dobry.</td><td class="col-ok" data-label="Poprawa">podzielił się, uratował, przyznał się</td><td data-label="Dlaczego">Czyn przekonuje bardziej niż przymiotnik.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Każdy tak zrobi.</td><td class="col-ok" data-label="Poprawa">Ten przykład pokazuje, że można.</td><td data-label="Dlaczego">Zbyt szeroki wniosek.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Autor chciał nam powiedzieć</td><td class="col-ok" data-label="Poprawa">Scena pokazuje</td><td data-label="Dlaczego">Nie wiesz, co chciał autor.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">scena z filmu, której nie ma w książce</td><td class="col-ok" data-label="Poprawa">scena z książki</td><td data-label="Dlaczego">Ekranizacje zmieniają fabułę.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Słowacki w „Dziadach”</td><td class="col-ok" data-label="Poprawa">Mickiewicz w „Dziadach”</td><td data-label="Dlaczego">Błąd rzeczowy.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba znać wszystkie lektury tak samo dobrze.</p><p class="myth-ok"><span>Poprawnie</span>Trzy opanowane naprawdę dobrze pasują do większości tematów. Resztę poznaj na tyle, by rozpoznać ją w zadaniu.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Cytaty dają dodatkowe punkty.</p><p class="myth-ok"><span>Poprawnie</span>Nie są wymagane. Zmyślony cytat szkodzi.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Lepiej wybrać rzadką lekturę, żeby się wyróżnić.</p><p class="myth-ok"><span>Poprawnie</span>Lepiej tę, którą pamiętasz.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">9</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Lektura jako dowód</span><ul><li><span>wybór</span><ul><li><span>temat, potem lektura</span></li><li><span>czyn lub decyzja</span></li><li><span>tylko pewne fakty</span></li></ul></li><li><span>zapis</span><ul><li><span>autor, tytuł, bohater</span></li><li><span>jedna scena</span></li><li><span>co z tego wynika</span></li></ul></li><li><span>błędy</span><ul><li><span>streszczenie</span></li><li><span>błąd rzeczowy</span></li><li><span>za duży wniosek</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">10</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–2)</span>
+<p>Wybierz lekturę obowiązkową, w której bohater żałuje swojej decyzji. Podaj tytuł i bohatera. Wyjaśnij, czego żałuje.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>„Opowieść wigilijna”, Ebenezer Scrooge. Żałuje, że przez lata odpychał ludzi, między innymi siostrzeńca Freda, i został sam.
+<strong>1 pkt</strong> za tytuł i bohatera, <strong>1 pkt</strong> za konkretne wyjaśnienie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Oznacz zdania: fakt, interpretacja czy ocena? a) Lis prosi Małego Księcia, żeby go oswoił. b) Lis czuje się samotny. c) Lis dobrze zrobił, że zdradził swoją tajemnicę, bo pomógł przyjacielowi.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) fakt, b) interpretacja, c) ocena. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Popraw argument: <em>Trzeba być uczciwym. W „Balladynie” była Balladyna, która zabiła siostrę, i była też Goplana, która kochała Grabca. Dlatego uczciwość jest ważna.</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Nieuczciwość niszczy tego, kto po nią sięga. Balladyna z dramatu Juliusza Słowackiego ukrywa zabójstwo siostry i musi odtąd bać się każdego, kto mógłby odkryć prawdę. Jej los pokazuje, że kłamstwo nie daje bezpieczeństwa, tylko wymaga następnych kłamstw.
+<strong>1 pkt</strong> za rację, <strong>1 pkt</strong> za jedną właściwą scenę (bez Goplany), <strong>1 pkt</strong> za wyjaśnienie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–4)</span>
+<p>Do sceny „Cześnik zmusza Wacława do ślubu z Klarą” dopisz wyjaśnienie do dwóch tematów: a) Do czego prowadzi chęć zemsty? b) Czy zły zamiar może mieć dobry skutek?</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>a) Cześnik tak bardzo chce dokuczyć Rejentowi, że nie zauważa, iż robi zakochanym przysługę. Zemsta zaślepia. b) Cześnik kieruje się złością, a mimo to ślub doprowadza do zgody. Skutek bywa inny niż zamiar.
+Po <strong>2 pkt</strong>: 1 za związek z tematem, 1 za oparcie na scenie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Napisz jeden akapit do tematu: „Czy człowiek powinien ponosić odpowiedzialność za swoje decyzje?”.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Człowiek powinien brać odpowiedzialność za swoje decyzje, bo ich skutki dotykają także innych. Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie szuka jednak wymówek: zostaje mnichem i służy ojczyźnie pod przybranym nazwiskiem. Jego życie pokazuje, że winy nie da się cofnąć, ale można za nią odpowiedzieć czynem.
+<strong>1 pkt</strong> racja, <strong>1 pkt</strong> autor, tytuł i scena, <strong>1 pkt</strong> wyjaśnienie, <strong>1 pkt</strong> brak błędów rzeczowych.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">11</span> Poziom konkursowy</div>
+<details class="adv"><summary>Przykład, który przeczy tezie <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Mocna praca potrafi użyć lektury <strong>przeciw</strong> sobie i odpowiedzieć. <em>Skawińskiego lektura kosztowała utratę pracy. Czy to znaczy, że nie warto wzruszać się książką? Nie: stracił posadę, ale odzyskał coś, czego nie miał od czterdziestu lat.</em></p>
+<p><strong>Pułapka:</strong> kontrprzykład bez odpowiedzi osłabia tezę.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (5 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Porównaj dwóch bohaterów, którzy dopuścili się zła: Balladynę i Jacka Soplicę. Wskaż podobieństwo, różnicę i sformułuj wniosek.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> Podobieństwo: oboje zabijają człowieka i ukrywają prawdę o sobie. Różnica: Balladyna kryje zbrodnię kolejnymi zbrodniami, a Soplica próbuje odkupić winę służbą innym. Wniosek: o człowieku decyduje nie tylko sam zły czyn, lecz także to, co zrobi później.</p>
+<p><strong>Punktacja:</strong> 1 pkt podobieństwo, 2 pkt różnica z dwoma konkretami, 2 pkt wniosek. <strong>Pułapka:</strong> dwa osobne streszczenia zamiast porównania.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Lektura ma służyć tematowi."><h5>1. Od czego zacząć wybór przykładu?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">od cytatu</button><button type="button" class="quiz-opt" data-a="0">od nazwania sprawy, o którą pyta temat</button><button type="button" class="quiz-opt" data-a="1">od ulubionej książki</button><button type="button" class="quiz-opt" data-a="2">od najdłuższej lektury</button></div></div><div class="quiz-q" data-ok="0" data-fb="Pozostałe zdania można sprawdzić wprost w tekście."><h5>2. Które zdanie jest interpretacją?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Scrooge bał się, że umrze niekochany.</button><button type="button" class="quiz-opt" data-a="1">Scrooge prowadził kantor.</button><button type="button" class="quiz-opt" data-a="2">Scrooge miał siostrzeńca Freda.</button><button type="button" class="quiz-opt" data-a="3">Scrooge wysłał Cratchitom indyka.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dopisz: „Ta scena pokazuje, że…”."><h5>3. Czego brakuje: „W «Kamieniach na szaniec» Aleksandra Kamińskiego koledzy odbijają Rudego”?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">sceny</button><button type="button" class="quiz-opt" data-a="0">wyjaśnienia, co ta scena pokazuje</button><button type="button" class="quiz-opt" data-a="1">nazwiska autora</button><button type="button" class="quiz-opt" data-a="3">tytułu</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zmyślony cytat to błąd rzeczowy."><h5>4. Nie pamiętasz dokładnych słów Lisa. Co zrobisz?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">wymyślę podobny cytat</button><button type="button" class="quiz-opt" data-a="2">zostawię puste miejsce</button><button type="button" class="quiz-opt" data-a="3">przypiszę słowa Małemu Księciu</button><button type="button" class="quiz-opt" data-a="0">oddam ich sens własnymi słowami</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jedna postać nie dowodzi reguły."><h5>5. Który wniosek jest za szeroki?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Los Balladyny pokazuje, że ambicja bez granic jest groźna.</button><button type="button" class="quiz-opt" data-a="2">Balladyna dla władzy poświęciła rodzinę.</button><button type="button" class="quiz-opt" data-a="0">Balladyna była ambitna, więc ambicja zawsze prowadzi do zbrodni.</button><button type="button" class="quiz-opt" data-a="3">Kolejne zbrodnie Balladyny wynikają z pierwszej.</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>Fakt fabularny</dt><dd>zdarzenie, które można odnaleźć w utworze</dd></div><div class="def-item"><dt>Interpretacja</dt><dd>wyjaśnienie sensu zdarzenia oparte na tekście</dd></div><div class="def-item"><dt>Ocena</dt><dd>sąd o postępowaniu bohatera, z uzasadnieniem</dd></div><div class="def-item"><dt>Błąd rzeczowy</dt><dd>informacja niezgodna z treścią utworu lub wiedzą o nim</dd></div><div class="def-item"><dt>Motyw</dt><dd>element lub temat powtarzający się w wielu utworach</dd></div><div class="def-item"><dt>Scena</dt><dd>zdarzenie rozgrywające się w jednym miejscu i czasie</dd></div><div class="def-item"><dt>Uogólnienie</dt><dd>wniosek rozciągnięty na wiele przypadków</dd></div><div class="def-item"><dt>Kontrprzykład</dt><dd>przykład, który przeczy twierdzeniu</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Trzy kroki z lekturą</span><span class="back">świadek, zdarzenie, co z tego wynika</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Najpierw temat czy lektura?</span><span class="back">temat</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Fakt a interpretacja</span><span class="back">fakt sprawdzisz w książce, interpretację uzasadniasz</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Zdanie po scenie</span><span class="back">„Ta scena pokazuje, że…”</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Błąd rzeczowy w krótkiej odpowiedzi</span><span class="back">0 punktów</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">1–2 błędy rzeczowe w wypracowaniu</span><span class="back">1 z 2 punktów za lekturę</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Nie pamiętam szczegółu</span><span class="back">piszę ogólniej, nie zmyślam</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">O co kłócą się Cześnik i Rejent?</span><span class="back">o mur graniczny</span><span class="card-tag tag-basic">lektury</span></button><button class="flashcard" type="button"><span class="front">Kto zmarł po akcji pod Arsenałem?</span><span class="back">Rudy i Alek</span><span class="card-tag tag-basic">lektury</span></button><button class="flashcard" type="button"><span class="front">Autor „Balladyny”</span><span class="back">Juliusz Słowacki</span><span class="card-tag tag-basic">lektury</span></button><button class="flashcard" type="button"><span class="front">Autor „Dziadów” cz. II</span><span class="back">Adam Mickiewicz</span><span class="card-tag tag-basic">lektury</span></button><button class="flashcard" type="button"><span class="front">Ile kart sceny przygotować?</span><span class="back">sześć: trzy lektury po dwie</span><span class="card-tag tag-exam">egzamin</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">15</span> Mosty i ciekawostki</div>
+<p><strong>Historia:</strong> źródło historyczne też trzeba najpierw opisać, a potem wyjaśnić, o czym świadczy. <strong>Biologia:</strong> obserwacja i wniosek to osobne rubryki w karcie doświadczenia, tak jak fakt i interpretacja.</p>
+<div class="card card-extra">
+<span class="card-label">„Opowieść wigilijna” powstała w kilka tygodni</span>
+<p>Dickens napisał ją jesienią 1843 roku. Książka ukazała się tuż przed Bożym Narodzeniem i pierwszy nakład rozszedł się w kilka dni.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Słowo „scrooge”</span>
+<p>W języku angielskim nazwisko bohatera stało się zwykłym rzeczownikiem. <em>A scrooge</em> to po prostu skąpiec.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Mickiewicz i numeracja „Dziadów”</span>
+<p>Część II i IV ukazały się w 1823 roku, a część III dopiero w 1832. Kolejność numerów nie jest kolejnością powstawania.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
 <ul>
-<li>[x] Dodano procedurę wyboru lektury po analizie tematu.</li>
-<li>[x] Dodano konkretny model argumentu z <em>Opowieści wigilijnej</em>.</li>
-<li>[x] Rozdzielono fakt fabularny, interpretację i zakres wniosku.</li>
-<li>[x] Dodano tabelę porównywania kandydatów na przykład.</li>
-<li>[ ] Pozostaje niezależna recenzja polonistyczna i kontrola wymagań aktualnego egzaminu.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: kryterium kompetencji literackich, lista utworów (oke.krakow.pl, część dokumentu, 2026-12-22).</li>
+<li>CKE, zasady oceniania testu diagnostycznego OPOP-800-2412 (oke.poznan.pl, 2026-12-22): błąd rzeczowy w odpowiedzi o lekturze.</li>
+<li>Lekcja POL-K00 i lekcje lektur K04–K13: fakty fabularne. Ta sama lekcja w wersji 3.0: <code>polski/niewykorzystane/</code>.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Odwołanie do lektury musi być trafne rzeczowo i funkcjonalne: przykład wspiera argument, a nie tylko wymienia tytuł lub bohatera.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0. Przeniesione: fakt, interpretacja i ocena, wybór lektury od tematu, trzy nadużycia lektury, model ze Scrooge’em, zasada „nie pamiętam, nie zmyślam”, tabela pytań do przykładu (teraz karta sceny). Dodane: jedna scena w wielu tematach, sprawdzian faktów, zadania z punktacją, test, fiszki, słownik.</li>
+<li>Nowy klocek <code>lek-scena</code> (<code>pol_korekta.js</code>), zestaw <code>fakty</code> w <code>pis-ocena</code>, użyty istniejący <code>lek-motyw</code>.</li>
+<li>Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D11.lektura_jako_dowod_v3.0.md</code>.</li>
 </ul>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D10.streszczenie_i_przeksztalcanie.html"><small>Poprzednia</small>Streszczenie i przekształcanie tekstu</a><a class="lk-nast" href="POL.04.D12.kontrola_jezyka_i_zapisu.html"><small>Następna</small>Kontrola języka, ortografii i interpunkcji</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D10.streszczenie_i_przeksztalcanie.html"><small>Poprzednia</small>Streszczenie i przekształcanie tekstu</a><a class="lk-nast" href="POL.04.D12.kontrola_jezyka_i_zapisu.html"><small>Następna</small>Korekta: jak znaleźć własne błędy</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język polski · lekcja D11</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCKI: wypracowanie na egzaminie (POL-D05 rozprawka, POL-D06 opowiadanie).
+   pis-model     wzorcowa praca; uczeń wybiera funkcję (teza, racja, przykład… albo opis, dialog, zwrot akcji…) i widzi ją w tekście; dotknięcie fragmentu daje komentarz. Opcja t = rozprawka | opowiadanie
+   pis-ocena     ocenianie fragmentów jak egzaminator, z wyjaśnieniem. Opcja t
+   pis-warsztat  pole do pisania z licznikiem wyrazów i akapitów, progami 180 i 200 oraz listą kontrolną; tekst zostaje w przeglądarce. Opcja t */
+(function () {
+  var RAMKA = 'background:var(--surface-soft,#f5f7f9);border:1px solid var(--border,#dfe4ea);border-radius:10px;padding:10px 12px;line-height:1.6', OK = 'var(--basic,#1d7a4d)', ZL = 'var(--warning,#b3372f)', TS = 'var(--text-soft,#56626f)';
+  var BAR = {a: '37,99,235', b: '217,119,6', c: '22,140,80', d: '147,51,234', e: '219,39,119', f: '13,148,136', g: '120,113,108', h: '220,38,38'};
+  function el(t, st, tx) { var e = document.createElement(t); if (st) e.style.cssText = st; if (tx != null) e.textContent = tx; return e; }
+  function wyrazy(s) { var m = s.replace(/[—–]/g, ' ').match(/[0-9A-Za-zÀ-ž]+(?:[-’'][0-9A-Za-zÀ-ž]+)*/g); return m ? m.length : 0; }
+
+  var MOD = {
+    rozprawka: {
+      temat: 'Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.',
+      f: {teza: ['Teza', 'a'], racja: ['Racja', 'b'], przyklad: ['Przykład', 'c'], wyj: ['Wyjaśnienie', 'd'], wniosek: ['Wniosek', 'e'], lacz: ['Łączniki', 'f']},
+      p: [
+        [['O ludziach, którzy nas zawiedli, często mówimy: „on już taki jest”. Zakładamy, że charakteru nie da się poprawić. ', 0, 'Wprowadzenie: znane zdanie z życia, które od razu stawia problem. Bez ogólników o „dzisiejszych czasach”.'], ['Moim zdaniem człowiek może się zmienić, jeśli zobaczy skutki swoich czynów i weźmie za nie odpowiedzialność.', 'teza', 'Teza odpowiada wprost na pytanie z tematu i podaje warunek. Ten warunek poprowadzi oba argumenty.']],
+        [['Po pierwsze, ', 'lacz', 'Porządkuje argumenty.'], ['do zmiany skłania zrozumienie, jak nasze zachowanie wpływa na innych. ', 'racja', 'Racja: powód, dlaczego teza jest prawdziwa. Jeszcze bez bohatera.'], ['Ebenezer Scrooge z „Opowieści wigilijnej” Charlesa Dickensa przez lata dbał tylko o pieniądze. Duchy pokazują mu biedny, ale kochający się dom Boba Cratchita, chorego Tima i własny grób, nad którym nikt nie płacze. Po przebudzeniu Scrooge wysyła Cratchitom indyka, podnosi pensję swojemu pracownikowi i odwiedza siostrzeńca. ', 'przyklad', 'Przykład: trzy konkretne obrazy i trzy konkretne czyny. To nie jest streszczenie całej książki, tylko sceny potrzebne do racji.'], ['Nie zmienia go sam strach, lecz to, że po raz pierwszy patrzy na swoje życie oczami innych. ', 'wyj', 'Wyjaśnienie: łączy sceny z racją. Bez tego zdania akapit byłby powierzchowny.'], ['Jego przemiana jest więc prawdziwa, bo widać ją w działaniu.', 'wniosek', 'Wniosek cząstkowy: wraca do tezy.']],
+        [['Po drugie, ', 'lacz', 'Zapowiada nowy argument.'], ['prawdziwa zmiana wymaga wysiłku i naprawiania zła. ', 'racja', 'Druga racja jest inna niż pierwsza: tam było zrozumienie, tu jest wysiłek.'], ['Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie ucieka jednak przed winą. Walczy za ojczyznę, zostaje mnichem i jako ksiądz Robak przygotowuje powstanie na Litwie. W bitwie zasłania Hrabiego, krewnego Horeszków. ', 'przyklad', 'Inny utwór literacki, tak jak każe temat. Podane są autor, tytuł i wydarzenia.'], ['Kiedyś kierowała nim duma, a teraz służy innym, ukrywa nazwisko i nie szuka pochwał. ', 'wyj', 'Wyjaśnienie przez kontrast: kiedyś i teraz.'], ['Dawny zabijaka staje się człowiekiem gotowym do poświęcenia.', 'wniosek', 'Wniosek cząstkowy.']],
+        [['Można powiedzieć, ', 'lacz', 'Zapowiada kontrargument.'], ['że to tylko bohaterowie książek, a w życiu ludzie wracają do starych nawyków. Rzeczywiście, zmiana nie następuje w jedną noc i nie każdemu się udaje. ', 0, 'Kontrargument. Nie jest obowiązkowy, ale pogłębia pracę.'], ['Czytelnicy od pokoleń wierzą jednak Scrooge’owi i Soplicy, bo znają podobnych ludzi z własnego otoczenia.', 0, 'Odpowiedź na kontrargument.']],
+        [['Podsumowując, ', 'lacz', 'Zapowiada zakończenie.'], ['człowiek może się zmienić, choć nikt nie zrobi tego za niego. ', 'teza', 'Powrót do tezy innymi słowami.'], ['Potrzebuje chwili, w której zobaczy prawdę o sobie, i odwagi, żeby zacząć naprawiać to, co zepsuł.', 'wniosek', 'Zakończenie zbiera oba argumenty: zrozumienie i naprawianie. Nie wprowadza niczego nowego.']]
+      ]
+    },
+    opowiadanie: {
+      temat: 'Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.',
+      f: {czas: ['Czas akcji', 'a'], miejsce: ['Miejsce akcji', 'b'], opis: ['Opis', 'c'], char: ['Charakterystyka', 'd'], dialog: ['Dialog', 'e'], retro: ['Retrospekcja', 'g'], zwrot: ['Zwrot akcji', 'f'], kulm: ['Punkt kulminacyjny', 'h'], puenta: ['Puenta', 'a']},
+      p: [
+        [['W ostatni piątek przed feriami ', 'czas', 'Czas akcji: jedno określenie wystarczy.'], ['zostałem sam w szkolnej bibliotece. ', 'miejsce', 'Miejsce akcji, potem uzupełnione szczegółami.'], ['Pachniało kurzem i mandarynkami, a za oknem śnieg padał tak gęsto, że latarnie wyglądały jak rozmazane plamy. ', 'opis', 'Krótki opis: zapach i obraz. Buduje nastrój, nie zatrzymuje akcji.'], ['Miałem dwadzieścia minut, żeby skończyć prezentację. Telefon znów zawibrował. Dziadek. Odrzuciłem połączenie.', 0, 'Problem bohatera: pośpiech i odrzucony telefon. To przygotowuje zakończenie.']],
+        [['— Dlaczego nie odbierasz? — zapytał ktoś cicho.', 'dialog', 'Dialog uruchamia akcję.']],
+        [['Na parapecie siedział jasnowłosy chłopiec w długim szaliku. Patrzył uważnie i poważnie, jakby pytanie, które zadał, było najważniejsze na świecie. ', 'char', 'Charakterystyka: wygląd i cecha (powaga, ciekawość) pokazana w zachowaniu.'], ['Od razu go poznałem. Mały Książę nigdy nie rezygnował z raz zadanego pytania.', 0, 'Bohater lektury rozpoznany po cesze z książki, a nie tylko po imieniu.']],
+        [['— Nie mam czasu — mruknąłem.', 'dialog', 'Odpowiedź, która mówi o problemie.']],
+        [['— Znałem kogoś, kto liczył gwiazdy i też nie miał czasu — westchnął. — Był bardzo samotny. ', 'dialog', 'Nawiązanie do Biznesmena. Lektura pracuje w fabule, a nie jest tylko wspomniana.'], ['Ja zostawiłem na planecie różę. Podlewałem ją i osłaniałem przed wiatrem, a jednak odszedłem, bo nie umiałem jej słuchać.', 'retro', 'Retrospekcja: krótki powrót do wydarzeń z książki.']],
+        [['Chciałem odpowiedzieć, lecz ', 0, ''], ['nagle zgasło światło. Komputer umilkł, a moja prezentacja zniknęła razem z nim. ', 'zwrot', 'Zwrot akcji: zmienia położenie bohatera.'], ['W ciemności świecił tylko telefon. Trzecie nieodebrane połączenie.', 0, 'Napięcie rośnie.']],
+        [['Serce waliło mi jak młot. Mogłem biec do informatyka i ratować pracę. Mogłem też zrobić coś innego. Popatrzyłem na chłopca, potem na ekran i nacisnąłem zieloną słuchawkę. ', 'kulm', 'Punkt kulminacyjny: decyzja w chwili największego napięcia.'], ['Dziadek siedział na przystanku. Autobus nie przyjechał, a on nie mógł iść dalej po śliskim chodniku.', 0, 'Stawka okazuje się poważniejsza niż prezentacja.']],
+        [['— Idę po ciebie! — krzyknąłem i chwyciłem kurtkę.', 'dialog', 'Decyzja zamienia się w działanie.']],
+        [['Kiedy się odwróciłem, parapet był pusty. Została na nim tylko mandarynka. Zjedliśmy ją z dziadkiem na pół, idąc powoli przez śnieg. Prezentację napisałem od nowa w niedzielę. ', 0, 'Rozwiązanie: wynika z decyzji, nie z przypadku.'], ['Komputer zapisuje pliki, ale tylko my możemy zapisać komuś swój czas.', 'puenta', 'Puenta: jedno zdanie, które wraca do tematu.']]
+      ]
+    }
+  };
+  KLOCKI.def('pis-model', {
+    opis: 'Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var M = MOD[opc.t] || MOD.rozprawka, akt = '', W = [], ch = []; host.innerHTML = '';
+      host.appendChild(el('p', 'margin:0 0 10px;font-weight:700', 'Temat: ' + M.temat));
+      var g = el('div', 'position:sticky;top:0'), tx = el('div', 'font:16.5px/1.75 Georgia,serif;margin:10px 0'), k = el('div', RAMKA); k.setAttribute('aria-live', 'polite'); host.appendChild(g); g.style.position = 'static';
+      Object.keys(M.f).forEach(function (f) { var c = KLOCKI.ui.chip(M.f[f][0], false, function () { akt = akt === f ? '' : f; ch.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === akt); }); rys(); }); ch.push([c, f]); g.appendChild(c); });
+      host.appendChild(tx); host.appendChild(k); var n = 0;
+      M.p.forEach(function (p) { var a = el('p', 'margin:0 0 .55em'); p.forEach(function (z) { var s = el('span', 'border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone', z[0]); if (z[2]) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { W.forEach(function (w) { w[0].style.outline = 'none'; }); s.style.outline = '2px solid var(--accent,#0b6496)'; k.innerHTML = '<b></b> <span></span>'; k.firstChild.textContent = z[1] ? M.f[z[1]][0] + ':' : 'Komentarz:'; k.lastChild.textContent = z[2]; }); } a.appendChild(s); W.push([s, z[1]]); n += wyrazy(z[0]); }); tx.appendChild(a); });
+      function rys() { W.forEach(function (w) { var t = akt && w[1] === akt; w[0].style.background = t ? 'rgba(' + BAR[M.f[akt][1]] + ',.24)' : 'none'; w[0].style.outline = 'none'; }); var ile = W.filter(function (w) { return w[1] === akt; }).length; k.textContent = akt ? M.f[akt][0] + ': zaznaczone fragmenty: ' + ile + '. Dotknij fragmentu, żeby przeczytać komentarz.' : 'Ta praca ma ' + n + ' wyrazów. Wybierz funkcję u góry albo dotknij zdania.'; }
+      rys();
+    }
+  });
+
+  var OCE = {
+    rozprawka: {op: ['powierzchowny', 'pogłębiony'], pyt: 'Temat: Czy warto pomagać innym? Jaki to argument?', z: [
+      ['Warto pomagać innym, bo to dobre. Na przykład bohaterowie „Kamieni na szaniec” sobie pomagali. Dlatego trzeba pomagać.', 0, 'Nie ma konkretnego wydarzenia ani wyjaśnienia. „Bo to dobre” powtarza tezę innymi słowami.'],
+      ['Pomoc pokazuje, że człowiek nie jest sam nawet w najgorszej chwili. W „Kamieniach na szaniec” przyjaciele nie zostawiają aresztowanego Rudego. Ryzykują życie w akcji pod Arsenałem i odbijają go z rąk gestapo. Rudy umiera, ale wśród swoich. Pomoc miała sens, choć nie uratowała mu życia.', 1, 'Jest racja, konkretna scena, wyjaśnienie i myśl, która wychodzi poza oczywistość: pomoc ma wartość także wtedy, gdy nie kończy się sukcesem.'],
+      ['W „Opowieści wigilijnej” Scrooge był skąpy. Najpierw przyszedł Marley, potem trzy duchy. Pierwszy pokazał przeszłość, drugi teraźniejszość, a trzeci przyszłość. Potem Scrooge się obudził i kupił indyka.', 0, 'To streszczenie. Brakuje racji i odpowiedzi na pytanie, dlaczego warto pomagać.'],
+      ['Pomaganie zmienia także tego, kto pomaga. Scrooge z „Opowieści wigilijnej” był bogaty, ale samotny i ponury. Gdy wysłał Cratchitom indyka i zaczął dbać o Tima, po raz pierwszy od lat się śmiał. Dając, sam odzyskał radość i ludzi wokół siebie.', 1, 'Racja jest nieoczywista, sceny konkretne, a ostatnie zdanie wyjaśnia, co z nich wynika.'],
+      ['Uważam, że warto pomagać. Po pierwsze, pomaganie jest ważne. Po drugie, pomaganie jest potrzebne. Po trzecie, każdy może potrzebować pomocy.', 0, 'Trzy hasła zamiast argumentów. Dwa pierwsze mówią to samo. Lepiej rozwinąć jeden powód niż wyliczyć trzy.']]},
+    opowiadanie: {op: ['streszcza', 'opowiada'], pyt: 'Czy ten fragment tylko streszcza wydarzenia, czy naprawdę opowiada?', z: [
+      ['Poszliśmy do lasu, spotkaliśmy wilka, uciekliśmy i wróciliśmy do domu. Było strasznie, ale fajnie.', 0, 'Cztery zdarzenia w jednym zdaniu i nazwane emocje. Czytelnik niczego nie widzi.'],
+      ['Gałąź trzasnęła za moimi plecami. Zamarłem. Balladyna uniosła palec do ust, a w malinach coś ciężko odetchnęło.', 1, 'Jedna chwila pokazana dźwiękiem, gestem i oddechem. Napięcie rośnie bez słowa „strasznie”.'],
+      ['— Cześć — powiedział Papkin. — Cześć — powiedziałem. — Co słychać? — zapytał. — Dobrze — odpowiedziałem.', 0, 'Jest dialog, ale nic nie wnosi: nie zdradza charakteru ani nie popycha akcji. Element musi być funkcjonalny.'],
+      ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
+      ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
+  };
+  OCE.nie = {co: 'Przykład', op: ['łącznie', 'rozdzielnie'], pyt: 'Jak zapiszesz „nie” z wyrazem w nawiasie?', z: [
+    ['Na biurku leżał (nie)przeczytany list.', 0, 'nieprzeczytany: imiesłów przymiotnikowy odpowiada na pytanie „jaki?”.'],
+    ['(Nie)wiedząc, co robić, zadzwonił do Oli.', 1, 'nie wiedząc: imiesłów na -ąc, który się nie odmienia, zachowuje się jak czasownik.'],
+    ['To była (nie)najlepsza decyzja.', 0, 'nienajlepsza: od 2026 r. przymiotnik piszemy łącznie w każdym stopniu. Dawne „nie najlepsza” do 2030 r. też jest uznawane na egzaminie.'],
+    ['(Nie)ma czasu na kłótnie.', 1, 'nie ma: czasownik.'],
+    ['Zachował się (nie)uprzejmie.', 0, 'nieuprzejmie: przysłówek od przymiotnika „uprzejmy”.'],
+    ['(Nie)zawsze wygrywa najsilniejszy.', 1, 'nie zawsze: „zawsze” nie pochodzi od przymiotnika.'],
+    ['(Nie)którzy uczniowie już wyszli.', 0, 'niektórzy: utrwalony wyjątek, jak „niejaki” i „nieswój”.'],
+    ['(Nie)zrobiono jeszcze zdjęć.', 1, 'nie zrobiono: forma na -no to czasownik.']]};
+  OCE.nowe = {co: 'Przykład', op: ['nowy zapis', 'dawny zapis', 'bez zmian'], pyt: 'Zapis wprowadzony w 2026 r., dawny, czy taki sam przed reformą i po niej?', z: [
+    ['Mój wujek jest Lublinianinem.', 0, 'Mieszkańców miast, dzielnic i wsi piszemy teraz wielką literą. Dawniej: lublinianin.'],
+    ['Spotkajmy się przy ulicy Długiej.', 2, 'Słowo „ulica” nadal ma małą literę.'],
+    ['Idziemy na plac Zbawiciela.', 1, 'Nowy zapis: Plac Zbawiciela. Tak samo: Park, Most, Pomnik, Zamek, Kościół, Aleja.'],
+    ['Polka i Francuzka pojechały do Europy.', 2, 'Mieszkańców krajów i kontynentów zawsze pisaliśmy wielką literą.'],
+    ['Zastanawiam się, czy by nie zadzwonić.', 0, 'Po spójnikach „by” stoi teraz osobno. Dawniej: czyby.'],
+    ['Dziś poszło mi nie najlepiej.', 1, 'Nowy zapis: nienajlepiej.'],
+    ['Kupiłem niebieskiego Forda.', 0, 'Wielką literą piszemy teraz także pojedynczy egzemplarz wyrobu. Dawniej: niebieskiego forda.'],
+    ['Napisałbym do niej, gdybym miał adres.', 2, '„By” z osobową formą czasownika zawsze pisaliśmy łącznie.']]};
+  OCE.odpowiedz = {co: 'Odpowiedź', op: ['1 punkt', '0 punktów'], pyt: 'Tekst: „Podpisy pod zdjęciami podawały datę i krótki opis”. Polecenie: Wyjaśnij, dlaczego podpisy pomagały zwiedzającym.', z: [
+    ['Bo były pomocne.', 1, 'Powtarza polecenie innymi słowami. Nie wiadomo, na czym polegała pomoc.'],
+    ['Podpisy pomagały, ponieważ dzięki dacie i opisowi zwiedzający wiedzieli, kiedy zrobiono zdjęcie i co ono przedstawia.', 0, 'Jest odpowiedź, dowód z tekstu i związek między nimi.'],
+    ['Podpisy zawierały datę i krótki opis.', 1, 'To prawda, ale tylko przepisana z tekstu. Brakuje słowa „dlaczego”: co zwiedzający dzięki temu zyskali?'],
+    ['Zwiedzający mogli sprawdzić w podpisie datę, więc rozumieli, z jakich czasów pochodzi zdjęcie.', 0, 'Krótko, bez słowa „ponieważ”, a związek jest jasny. Schemat to pomoc, a nie wymóg.'],
+    ['Podpisy pomagały, bo były duże i kolorowe, więc każdy je zauważył.', 1, 'Tekst nic nie mówi o wielkości ani kolorze. Dopisany szczegół nie jest dowodem.']]};
+  OCE.zacheta = {co: 'Zdanie', op: ['argument', 'puste hasło'], pyt: 'Zaproszenie na warsztaty kaligrafii. Czy to argument, który zachęca właśnie do nich?', z: [
+    ['Na pewno będzie super!', 1, 'Pasuje do każdego wydarzenia na świecie.'],
+    ['Nauczysz się ozdobnie podpisywać kartki świąteczne.', 0, 'Konkretna korzyść, której nie da turniej szachowy ani mecz.'],
+    ['Serdecznie zapraszamy wszystkich chętnych.', 1, 'To uprzejmość, a nie powód, żeby przyjść.'],
+    ['Pracę ze stalówką pokaże ci zawodowa kaligrafka.', 0, 'Rzadka okazja związana z tym wydarzeniem.'],
+    ['Warto przyjść, bo warto rozwijać zainteresowania.', 1, 'Zbyt ogólne. Dopisz, jaką umiejętność i do czego ją wykorzystasz.'],
+    ['Powolne pisanie uspokaja po tygodniu pełnym sprawdzianów.', 0, 'Drugi rodzaj korzyści: samopoczucie. Dobrze łączy się z argumentem o umiejętności.']]};
+  OCE.fakty = {co: 'Zdanie', op: ['zgodne z lekturą', 'błąd rzeczowy'], pyt: 'Czy uczeń dobrze pamięta lekturę?', z: [
+    ['Rudy zginął podczas akcji pod Arsenałem.', 1, 'Pod Arsenałem Rudego odbito. Zmarł kilka dni później wskutek tortur, którym poddano go w śledztwie.'],
+    ['Balladyna zabiła Alinę w lesie podczas zbierania malin.', 0, 'Tak. Kirkor miał ożenić się z tą, która pierwsza wróci z pełnym dzbankiem malin.'],
+    ['Scrooge był wspólnikiem Marleya.', 0, 'Tak. Marley zmarł siedem lat przed wydarzeniami i pojawia się jako duch.'],
+    ['W „Zemście” Cześnik i Rejent kłócą się o las.', 1, 'Spór dotyczy muru granicznego przy zamku.'],
+    ['Lis uczy Małego Księcia, na czym polega oswajanie.', 0, 'Tak. „Oswoić” znaczy dla Lisa „stworzyć więzy”.'],
+    ['W „Dziadach” cz. II widmo złego pana dostaje od chłopów wodę i ulgę.', 1, 'Nikt nie może mu pomóc. Ptaki, dusze skrzywdzonych poddanych, odbierają mu jedzenie i picie.'],
+    ['Skawiński z „Latarnika” walczył w powstaniu i przez wiele lat tułał się po świecie.', 0, 'Tak. Dlatego spokojna praca w latarni tak wiele dla niego znaczyła.'],
+    ['Papkin jest odważnym rycerzem w służbie Rejenta.', 1, 'Jest tchórzem i samochwałą, a służy Cześnikowi.']]};
+  KLOCKI.def('pis-ocena', {
+    opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var O = OCE[opc.t] || OCE.rozprawka, i = 0, dob = 0; host.innerHTML = '<div class="k"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><div class="w" aria-live="polite"></div>';
+      var K = host.querySelector('.k'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', (O.co || 'Fragment') + ' ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        O.op.forEach(function (n, j) { guz(n, function () {
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie. Poprawna odpowiedź: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
+        }); });
+      }
+      start();
+    }
+  });
+
+  var LIS = {
+    rozprawka: ['Odpowiadam dokładnie na pytanie z tematu', 'Jest teza albo hipoteza', 'Lektura obowiązkowa: autor, tytuł, konkretna scena', 'Drugi utwór, jeśli każe temat', 'Po każdym przykładzie jest wyjaśnienie', 'Zakończenie wraca do tezy', 'Sprawdzone przecinki przed „że”, „który”, „ponieważ”'],
+    opowiadanie: ['Opowiadam dokładnie o tym, co jest w temacie', 'Bohater lektury działa, a nie tylko się pojawia', 'Co najmniej 6 elementów z listy dziesięciu', 'Jest punkt kulminacyjny', 'Dialog zapisany od myślnika, każda osoba w nowej linii', 'Jeden narrator i jeden czas', 'Ostatnie zdanie wraca do tematu']
+  };
+  KLOCKI.def('pis-warsztat', {
+    opis: 'Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var t = LIS[opc.t] ? opc.t : 'rozprawka', key = 'pis:' + t, S = {}; try { S = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { S = {}; } S.l = S.l || [];
+      host.innerHTML = ''; var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:230px;font:16px/1.65 Georgia,serif;padding:12px;border:1.5px solid var(--border,#cfd6dd);border-radius:10px;background:var(--surface,#fff);color:inherit;resize:vertical'); ta.id = 'pis-' + t; ta.setAttribute('aria-label', 'Twoja praca'); ta.placeholder = 'Zacznij tutaj. Nowy akapit: naciśnij Enter.'; ta.value = S.x || '';
+      var pas = el('div', 'position:relative;height:12px;border-radius:6px;background:var(--border,#dfe4ea);margin:12px 0 6px;overflow:hidden'), w = el('i', 'display:block;height:100%;width:0'), pr = el('span', 'position:absolute;top:0;bottom:0;left:' + 100 * 200 / 350 + '%;width:3px;background:var(--text,#17202b)'); pas.appendChild(w); pas.appendChild(pr);
+      var st = el('div', RAMKA), li = el('div', 'margin-top:12px'), cz = 0; st.setAttribute('aria-live', 'polite'); [ta, pas, st, li].forEach(function (x) { host.appendChild(x); });
+      li.appendChild(el('b', '', 'Sprawdź przed oddaniem'));
+      LIS[t].forEach(function (n, i) { var l = el('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.45'), c = el('input', 'width:20px;height:20px;flex:none;margin:1px 0 0'); c.type = 'checkbox'; c.checked = !!S.l[i]; c.addEventListener('change', function () { S.l[i] = c.checked ? 1 : 0; zap(); }); l.appendChild(c); l.appendChild(el('span', '', n)); li.appendChild(l); });
+      function zap() { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} }
+      function licz() {
+        var x = ta.value, n = wyrazy(x), a = x.split(/\n+/).filter(function (z) { return z.trim(); }).length; w.style.width = Math.min(100, 100 * n / 350) + '%'; w.style.background = n > 180 ? (n >= 200 ? OK : '#d97706') : ZL;
+        var m = {}, cz0 = 'jest było bardzo mieć żeby tylko który która które przez jego jest swoje swoją kiedy także również'.split(' '); (x.toLowerCase().match(/[a-zà-ž]{4,}/g) || []).forEach(function (z) { if (cz0.indexOf(z) < 0) m[z] = (m[z] || 0) + 1; });
+        var pow = Object.keys(m).filter(function (z) { return m[z] >= 5; }).sort(function (p, q) { return m[q] - m[p]; }).slice(0, 3).map(function (z) { return '„' + z + '” ' + m[z] + ' razy'; });
+        st.innerHTML = '<b></b><div class="p"></div>'; st.firstChild.textContent = 'Wyrazy: ' + n + ', akapity: ' + a; st.lastChild.textContent = (n === 0 ? 'Kreska na pasku to 200 wyrazów, wymagane minimum.' : n <= 180 ? 'Do 180 wyrazów egzaminator ocenia tylko 3 z 8 kryteriów. Brakuje ' + (200 - n) + ' do minimum.' : n < 200 ? 'Blisko. Jeszcze ' + (200 - n) + ' do minimum.' : 'Minimum osiągnięte. Teraz sprawdź listę poniżej.') + (n >= 60 && a < 3 && t === 'rozprawka' ? ' Podziel tekst na akapity.' : '') + (pow.length ? ' Często powtarzasz: ' + pow.join(', ') + '.' : '');
+      }
+      ta.addEventListener('input', function () { licz(); clearTimeout(cz); cz = setTimeout(function () { S.x = ta.value; zap(); }, 400); });
+      licz();
+    }
+  });
+})();
+
+/* lek-scena — jedna scena z lektury, kilka tematów: fakt zostaje, zmienia się wyjaśnienie.
+   pis-korekta {t="rozprawka"|"opowiadanie"|"jezyk"} — dotknij błędu w tekście, zobacz poprawkę, rodzaj błędu i regułę. */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55';
+  var S = [
+    ['Scrooge ogląda swój grób', 'Duch Przyszłości pokazuje Scrooge’owi zaniedbany grób, na którym jest jego nazwisko. Nikt go nie opłakuje.', [
+      ['Czy człowiek może się zmienić?', 'Ta scena pokazuje, że do zmiany potrzebny jest wstrząs: dopiero widok skutków własnego życia skłania Scrooge’a do działania.'],
+      ['Czy samotność jest wyborem?', 'Scena pokazuje, że samotność Scrooge’a nie spadła na niego z zewnątrz. Sam przez lata odpychał ludzi, więc nikt nie przyszedł.'],
+      ['Co jest w życiu najważniejsze?', 'Majątek Scrooge’a nie ma przy grobie żadnego znaczenia. Liczy się to, czy ktoś będzie za nim tęsknił.']]],
+    ['Akcja pod Arsenałem', 'Zośka i jego koledzy atakują niemiecką więźniarkę i odbijają Rudego. Alek zostaje śmiertelnie ranny.', [
+      ['Czym jest prawdziwa przyjaźń?', 'Koledzy ryzykują życie dla jednego człowieka. Przyjaźń sprawdza się tu w czynie, a nie w słowach.'],
+      ['Czy odwaga ma swoją cenę?', 'Akcja się udaje, ale Alek umiera od ran. Odwaga nie chroni przed stratą, a mimo to bohaterowie uznają, że było warto.'],
+      ['Czy warto działać razem?', 'Rudego ratuje cały zespół, w którym każdy ma swoje zadanie. W pojedynkę nikt nie miałby szans.']]],
+    ['Balladyna wypiera się matki', 'Balladyna, już jako pani zamku, wstydzi się ubogiej matki i nie chce się do niej przyznać. Stara wdowa zostaje wygnana.', [
+      ['Do czego prowadzi ambicja?', 'Dla pozycji Balladyna odrzuca osobę, która ją kochała. Ambicja bez granic niszczy najbliższe więzi.'],
+      ['Czy warto pamiętać, skąd pochodzimy?', 'Bohaterka próbuje wymazać swoją przeszłość, ale żyje przez to w ciągłym kłamstwie i strachu.'],
+      ['Czy zło można ukryć?', 'Jedno kłamstwo wymaga następnych. Wyparcie się matki jest kolejnym krokiem po zabójstwie siostry, a nie jego końcem.']]],
+    ['Lis prosi: oswój mnie', 'Lis tłumaczy Małemu Księciu, że musi przychodzić codziennie i siadać coraz bliżej, żeby stali się dla siebie potrzebni.', [
+      ['Czym jest prawdziwa przyjaźń?', 'Przyjaźń nie powstaje od razu. Wymaga czasu, cierpliwości i powtarzanych drobnych gestów.'],
+      ['Czy jesteśmy odpowiedzialni za innych?', 'Kto kogoś oswoił, nie może po prostu odejść i zapomnieć. Dzięki Lisowi Mały Książę rozumie, że ma obowiązek wobec Róży.'],
+      ['Czego możemy nauczyć się od innych?', 'Mały Książę sam nie rozumiał swojej tęsknoty za Różą. Dopiero rozmowa z Lisem pomogła mu ją nazwać.']]]];
+  KLOCKI.def('lek-scena', {
+    opis: 'Jedna scena z lektury i trzy tematy: ten sam fakt, inne wyjaśnienie.', domyslne: {},
+    html: function (host) {
+      var i = 0, t = -1; host.innerHTML = '<div class="a"></div><div class="f" style="' + RAMKA + ';margin:10px 0"></div><b>Wybierz temat i najpierw sam powiedz, co ta scena pokazuje:</b><div class="b" style="margin:8px 0"></div><div class="w" aria-live="polite"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      var ch = S.map(function (s, j) { var c = KLOCKI.ui.chip(s[0], !j, function () { i = j; ch.forEach(function (d, k) { KLOCKI.ui.zaznacz(d, k === i); }); rys(); }); q('a').appendChild(c); return c; });
+      function rys() {
+        q('f').innerHTML = '<span style="display:block;font-size:13px;font-weight:700;color:var(--text-soft,#51606e)">Fakt z lektury</span>'; q('f').appendChild(document.createTextNode(S[i][1])); q('b').textContent = ''; q('w').textContent = ''; q('w').removeAttribute('style');
+        var cc = S[i][2].map(function (x) { var c = KLOCKI.ui.chip(x[0], false, function () { cc.forEach(function (d) { KLOCKI.ui.zaznacz(d, d === c); }); q('w').style.cssText = RAMKA + ';border-left:4px solid ' + OK; q('w').innerHTML = '<span style="display:block;font-size:13px;font-weight:700;color:' + OK + '">Wyjaśnienie do tego tematu</span>'; q('w').appendChild(document.createTextNode(x[1])); }); q('b').appendChild(c); return c; });
+      }
+      rys();
+    }
+  });
+
+  /* {błąd|poprawka|j,o,i|reguła} */
+  var T = {
+    rozprawka: 'Uważam, {rze|że|o|„Że” ma ż. „Rze” to nie jest spójnik.} warto pomagać innym. Pokazuje to historia Ebenezera {Scrooge’a|Scrooge’a,|i|Przed „który” zaczyna się zdanie podrzędne.} który przez lata {lubiał|lubił|j|Poprawna forma to „lubił”.} tylko pieniądze. Duchy pokazały mu {tą|tę|j|W bierniku: tę zmianę, tę scenę, tę książkę.} przyszłość, której się bał. {Napewno|Na pewno|o|Zawsze osobno.} był to dla niego {wstrząs|wstrząs,|i|Przed „ponieważ” stawiamy przecinek.} ponieważ zobaczył własny grób. Od tej pory {nieodmawiał|nie odmawiał|o|„Nie” z czasownikiem osobno.} pomocy Bobowi Cratchitowi.',
+    opowiadanie: 'Kiedy zgasło {światło|światło,|i|Koniec zdania z „kiedy”, dalej jest drugie orzeczenie.} usłyszałem szept. {Poszłem|Poszedłem|j|Rodzaj męski: poszedłem, wszedłem, wyszedłem.} w stronę okna i {widzę|zobaczyłem|j|Cała historia jest w czasie przeszłym. Nie zmieniaj czasu w środku.} chłopca w długim szaliku. — Nie bój {się.|się|i|Przed „powiedział” nie ma kropki.} — powiedział {cicho|cicho,|i|Imiesłów „patrząc” razem z określeniami oddzielamy przecinkiem.} patrząc mi w oczy. {Wziąść|Wziąć|j|Jedyna poprawna forma to „wziąć”.} go za rękę czy uciekać? {Wkońcu|W końcu|o|Osobno: w końcu, na razie, od razu.} usiadłem obok niego.',
+    jezyk: 'Bohater jest {przekonywujący|przekonujący|j|Przekonujący albo przekonywający. Forma mieszana jest błędna.}, bo działa. W {każdym bądź razie|każdym razie|j|To skrzyżowanie dwóch zwrotów: „w każdym razie” i „bądź co bądź”.} nie poddaje się. Na tablicy {pisze|jest napisane|j|Napis sam nie pisze. W tekście starannym: jest napisane.}, że spektakl trwa {półtorej|półtora|j|Półtora roku, półtora dnia, ale półtorej godziny.} dnia. Aktor {ubrał|włożył|j|Buty i kurtkę wkładamy. Ubieramy kogoś albo siebie.} stare buty. Widzowie {rozumią|rozumieją|j|Rozumieją, umieją.} jego smutek i nie chcą cofać się {do tyłu|(zbędne)|j|Cofać można się tylko do tyłu. To pleonazm, czyli masło maślane.}.'
+  };
+  var R = {j: ['językowy', '#6d28d9'], o: ['ortograficzny', '#b45309'], i: ['interpunkcyjny', '#1d4ed8']};
+  KLOCKI.def('pis-korekta', {
+    opis: 'Szukanie błędów w tekście ucznia: poprawka, rodzaj błędu i reguła.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var src = T[String(opc.t)] || T.rozprawka;
+      function start() {
+        var zn = 0, pud = 0, pop = null, ile = (src.match(/\{/g) || []).length, bl = [];
+        host.innerHTML = '<div class="n" style="font-weight:700"></div><div class="z" style="' + RAMKA + ';margin:8px 0;font-family:Georgia,serif;font-size:18px;line-height:2"></div><div class="b" style="margin:10px 0"></div><div class="w" aria-live="polite"></div>';
+        function q(x) { return host.querySelector('.' + x); }
+        function licz() { q('n').textContent = 'Znalezione błędy: ' + zn + ' z ' + ile + (pud ? ', chybione: ' + pud : ''); }
+        function guz(t, f) { q('b').textContent = ''; var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; q('b').appendChild(b); }
+        function popraw(b, d, sam) { if (b.dataset.g) return; b.dataset.g = '1'; b.innerHTML = '<s style="color:' + ZL + '"></s> <b style="color:' + (sam ? OK : ZL) + '"></b>'; b.firstChild.textContent = d[0]; b.lastChild.textContent = d[1]; if (sam) zn++; if (zn === ile) { q('b').textContent = ''; guz('Jeszcze raz', start); } licz(); }
+        function wiersz(d) { return '<div style="margin:4px 0"><b style="color:' + R[d[2]][1] + '">' + R[d[2]][0] + ':</b> <b>' + d[1] + '</b> – ' + d[3] + '</div>'; }
+        src.split(/(\{[^}]*\})/).forEach(function (cz) {
+          if (!cz) return; var d = cz.charAt(0) === '{' ? cz.slice(1, -1).split('|') : null;
+          (d ? [d[0]] : cz.split(/(\s+)/)).forEach(function (sl) {
+            if (!sl) return; if (/^\s+$/.test(sl) || /^[—.,?!]+$/.test(sl)) { q('z').appendChild(document.createTextNode(sl)); return; }
+            var b = document.createElement('span'); b.setAttribute('role', 'button'); b.tabIndex = 0; b.style.cssText = 'cursor:pointer;border-radius:5px;padding:3px 1px'; b.textContent = sl; q('z').appendChild(b); if (d) bl.push([b, d]); var pp = pop; pop = d && d[2] === 'i' ? [b, d] : null;
+            function f() { if (b.dataset.g) return; if (!d && pp && !pp[0].dataset.g) { pp[0].click(); return; } if (d) { popraw(b, d, true); q('w').style.cssText = RAMKA + ';border-left:4px solid ' + OK; q('w').innerHTML = wiersz(d); } else { b.dataset.g = '1'; b.style.background = 'var(--border,#e2e7ec)'; pud++; licz(); q('w').style.cssText = RAMKA; q('w').textContent = 'Tu nie ma błędu. Szukaj dalej.'; } }
+            b.addEventListener('click', f); b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } });
+          });
+        });
+        guz('Pokaż pozostałe', function () { var r = bl.filter(function (x) { return !x[0].dataset.g; }); r.forEach(function (x) { popraw(x[0], x[1], false); }); q('w').style.cssText = RAMKA; q('w').innerHTML = r.map(function (x) { return wiersz(x[1]); }).join(''); guz('Jeszcze raz', start); });
+        licz();
+      }
+      start();
+    }
+  });
+})();
+
+/* KLOCEK lek-motyw {m="dar"} — wybierasz motyw z tematu, dostajesz lektury obowiązkowe VII–VIII: bohater, sytuacja, wniosek.
+   Wniosek odsłania się po kliknięciu, żeby uczeń najpierw spróbował sam. */
+(function () {
+  var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KD = 'var(--c-basic,#2e7d4f)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  var M = {
+    przemiana: {n: 'Przemiana', c: [
+      ['Opowieść wigilijna', 'Ebenezer Scrooge', 'Widzi z duchami swoją przeszłość, teraźniejszość i samotną śmierć.', 'Człowiek może się zmienić w każdym wieku, jeśli zobaczy skutki swojego życia.'],
+      ['Quo vadis', 'Marek Winicjusz', 'Z porywczego żołnierza, który chce porwać Ligię, staje się człowiekiem łagodnym.', 'Miłość i spotkanie z innymi wartościami zmieniają silniej niż przymus.'],
+      ['Pan Tadeusz', 'Jacek Soplica (ksiądz Robak)', 'Po zabiciu Stolnika porzuca dawne życie, zostaje zakonnikiem i służy ojczyźnie.', 'Winy nie da się cofnąć, ale można próbować ją odkupić.'],
+      ['Syzyfowe prace', 'Marcin Borowicz', 'Uległy uczeń rosyjskiej szkoły przeżywa wstrząs, gdy Zygier recytuje „Redutę Ordona”.', 'Literatura potrafi obudzić w człowieku tożsamość.']]},
+    wina: {n: 'Wina i kara', c: [
+      ['Balladyna', 'Balladyna', 'Zabija siostrę Alinę, wypiera się matki, a na końcu ginie od pioruna.', 'Jedna zbrodnia pociąga następne, a kara przychodzi, nawet gdy ludzie jej nie wymierzą.'],
+      ['Dziady cz. II', 'Widmo złego pana', 'Za życia był okrutny dla poddanych, po śmierci cierpi głód i nikt nie może mu pomóc.', 'Kto nie był człowiekiem dla innych, sam nie znajdzie litości.'],
+      ['Świtezianka', 'strzelec', 'Przysięga wierność, a po chwili łamie słowo i ginie w jeziorze.', 'Danego słowa nie wolno lekceważyć.'],
+      ['Latarnik', 'Skawiński', 'Zaczytany nie zapala latarni i traci upragniony spokój.', 'Nawet niezawinione zaniedbanie obowiązku ma skutki.']]},
+    przyjazn: {n: 'Przyjaźń', c: [
+      ['Mały Książę', 'Mały Książę i Lis', 'Lis uczy go oswajania: przyjaźń wymaga czasu i cierpliwości.', 'Stajemy się odpowiedzialni za tych, z którymi tworzymy więź.'],
+      ['Kamienie na szaniec', 'Alek, Zośka i Rudy', 'Zośka organizuje odbicie Rudego z rąk gestapo pod Arsenałem.', 'Prawdziwy przyjaciel ryzykuje, gdy potrzebna jest pomoc.'],
+      ['Opowieść wigilijna', 'Scrooge i Fred', 'Siostrzeniec co roku zaprasza go na święta, mimo odmów.', 'Życzliwość bez wzajemności może w końcu otworzyć drugiego człowieka.']]},
+    odwaga: {n: 'Odwaga i poświęcenie', c: [
+      ['Kamienie na szaniec', 'Rudy', 'Torturowany podczas przesłuchań nie zdradza kolegów.', 'Odwaga to wierność innym, nawet za cenę cierpienia.'],
+      ['Reduta Ordona', 'obrońcy reduty', 'Bronią się przed ogromną przewagą, a na końcu reduta wylatuje w powietrze.', 'Bohaterstwo może być zwycięstwem moralnym mimo klęski.'],
+      ['Syzyfowe prace', 'Bernard Zygier', 'W rosyjskiej szkole recytuje zakazany polski wiersz.', 'Odwagą bywa także słowo powiedziane we właściwej chwili.'],
+      ['Quo vadis', 'chrześcijanie', 'Prześladowani przez Nerona nie wyrzekają się wiary.', 'Siła przekonań może być większa niż siła władzy.']]},
+    ojczyzna: {n: 'Ojczyzna', c: [
+      ['Latarnik', 'Skawiński', 'Po czterdziestu latach tułaczki wzrusza go „Pan Tadeusz”.', 'Ojczyznę nosi się w języku i wspomnieniach, nawet daleko od domu.'],
+      ['Pan Tadeusz', 'mieszkańcy Soplicowa', 'Zwaśnione rody godzą się i razem ruszają do walki.', 'Wspólny cel jest ważniejszy niż dawne urazy.'],
+      ['Kamienie na szaniec', 'harcerze Szarych Szeregów', 'Prowadzą mały sabotaż i pracują nad sobą.', 'Patriotyzm to codzienna praca, a nie tylko walka.'],
+      ['Syzyfowe prace', 'uczniowie z Klerykowa', 'Spotykają się potajemnie, by czytać polską literaturę.', 'Rusyfikacja okazała się pracą daremną, stąd tytuł.']]},
+    konflikt: {n: 'Konflikt i zgoda', c: [
+      ['Zemsta', 'Cześnik i Rejent', 'Kłócą się o mur, a ślub Klary i Wacława prowadzi do zgody.', 'Spory o drobiazgi wynikają z dumy, a zgoda jest możliwa.'],
+      ['Pan Tadeusz', 'Soplicowie i Horeszkowie', 'Spór o zamek kończą zaręczyny Tadeusza i Zosi.', 'Młode pokolenie może zakończyć konflikt starszych.'],
+      ['Balladyna', 'Balladyna i matka', 'Wstydzi się matki i wypędza ją z zamku.', 'Ambicja może zniszczyć najbliższe więzi.']]},
+    dar: {n: 'Dar', c: [
+      ['Latarnik', 'Skawiński', 'Dostaje paczkę polskich książek.', 'Najcenniejszy dar nie musi być drogi, ma trafiać w to, czego komuś brakuje.'],
+      ['Mały Książę', 'Lis', 'Na pożegnanie daje Małemu Księciu tajemnicę: dobrze widzi się tylko sercem.', 'Darem może być mądrość.'],
+      ['Opowieść wigilijna', 'Scrooge', 'Posyła rodzinie Cratchitów indyka i podnosi Bobowi pensję.', 'Dawanie uszczęśliwia także tego, kto daje.']]},
+    marzenia: {n: 'Marzenia i ambicje', c: [
+      ['Artysta', 'Kogut', 'Zgłasza się do cyrku i udaje lwa, zamiast być sobą.', 'Ambicja bez uczciwej oceny własnych możliwości ośmiesza.'],
+      ['Balladyna', 'Balladyna', 'Dla władzy posuwa się do zbrodni.', 'Cel nie usprawiedliwia środków.'],
+      ['Mały Książę', 'dorośli z planet', 'Król chce rządzić, Próżny być podziwiany, Bankier liczy gwiazdy.', 'Można gonić za rzeczami, które nic nie znaczą.'],
+      ['Zemsta', 'Papkin', 'Przechwala się odwagą, a jest tchórzem.', 'Udawanie kogoś innego prędzej czy później się wydaje.']]}
+  };
+  KLOCKI.def('lek-motyw', {
+    opis: 'Wybierasz motyw z tematu wypracowania i widzisz pasujące lektury z klas VII–VIII: bohatera, sytuację i wniosek odsłaniany po namyśle.',
+    domyslne: {m: 'przemiana'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="lm-t" style="margin-bottom:8px"></div><div class="lm-l"></div>';
+      var t = host.querySelector('.lm-t'), l = host.querySelector('.lm-l'), k = M[opc.m] ? opc.m : 'przemiana', cs = Object.keys(M).map(function (z) { var c = KLOCKI.ui.chip(M[z].n, z === k, function () { k = z; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === k); }); rys(); }); t.appendChild(c); return [c, z]; });
+      function rys() {
+        l.innerHTML = ''; M[k].c.forEach(function (e) {
+          var d = document.createElement('div'); d.style.cssText = RAMKA + ';border-left:4px solid ' + KA;
+          d.innerHTML = '<div style="font-weight:700;color:' + KA + '">„' + e[0] + '”</div><div><b>' + e[1] + '.</b> ' + e[2] + '</div>';
+          var w = document.createElement('div'); w.style.cssText = 'display:none;margin-top:4px;color:' + KD; w.innerHTML = '<b>Wniosek:</b> ' + e[3];
+          var b = KLOCKI.ui.btn('I co z tego wynika?', function () { w.style.display = 'block'; b.style.display = 'none'; }); d.appendChild(b); d.appendChild(w); l.appendChild(d);
+        });
+      }
+      rys();
+    }
+  });
+
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"|"soplica"|"latarnik"|"quovadis"|"syzyfowe"|"switezianka"|"reduta"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+     Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
+  var OS = {
+    balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
+      ['Chata', 0, [], 'Książę Kirkor szuka ubogiej żony. Ma wybrać tę siostrę, która pierwsza nazbiera dzban malin.', 'Jeszcze nic się nie stało. Balladyna jest ambitna, ale niewinna.'],
+      ['Las', 1, ['Alina'], 'Alina ma pełny dzban. Balladyna zabija ją nożem i zabiera maliny. Na czole zostaje krwawa plama.', 'Tak. Nikt jej nie zmuszał, siostra jej nie zagrażała. To najważniejszy wybór w całym dramacie.'],
+      ['Zamek', 3, [], 'Jest żoną Kirkora. Ukrywa, kim jest jej matka, i każe ją trzymać w wieży. Mąż wyrusza na wojnę.', 'Tak. Mogła wyznać prawdę mężowi, ale wybrała wstyd i kłamstwo.'],
+      ['Posłaniec', 3, ['Gralon'], 'Gralon przywozi dar od Kirkora. Balladyna boi się, że wie za dużo. Zabija go z pomocą Kostryna.', 'Tak, ale jest trudniej: teraz ma wspólnika i dwie tajemnice.'],
+      ['Uczta', 3, ['Matka'], 'Matka przychodzi do gości. Balladyna mówi, że jej nie zna, i każe ją wypędzić w burzę.', 'Tak. Nikogo tu nie zabija, a mimo to zrywa ostatnią więź z dawnym życiem.'],
+      ['Noc', 4, ['Grabiec', 'Pustelnik'], 'Z Kostrynem zabija śpiącego Grabca, bo ma koronę Lecha. Każe też zgładzić Pustelnika, który zna prawdę.', 'Coraz mniej. Teraz zabija już nie tylko ze strachu, ale i dla korony.'],
+      ['Bitwa', 4, ['Kirkor'], 'Wojsko Kostryna pokonuje Kirkora. Mąż ginie.', 'Zło przerosło prywatną tajemnicę: płaci za nie cały kraj.'],
+      ['Chleb', 5, ['Kostryn'], 'Kroi chleb nożem zatrutym z jednej strony. Kostryn umiera, a ona sama zostaje królową.', 'Pozbyła się ostatniego świadka i ostatniego sojusznika. Obok niej nie ma już nikogo.'],
+      ['Sąd', 0, [], 'Jako królowa sądzi nieznanych winnych: otrucia Kostryna, zabicia Aliny i skrzywdzenia matki. Trzy razy skazuje siebie. Uderza piorun.', 'Mogła skłamać, a jednak wydała wyrok. Chciała być sprawiedliwą królową, ale prawda okazała się wyrokiem na nią.']]},
+    kamienie: {os: 'ryzyko', pyt: 'Jaką wartość tu widać?', kto: ['Alek', 'Rudy', 'Zośka'], e: [
+      ['Matura 1939', 0, [], 'Trzej koledzy z liceum Batorego i harcerskiej drużyny zdają maturę. Planują studia i wakacje.', 'Przyjaźń i praca nad sobą. Zaczęły się przed wojną, a nie pod Arsenałem.'],
+      ['Wrzesień', 1, [], 'Wybucha wojna. Chłopcy idą z drużyną na wschód, a potem wracają do zajętej Warszawy.', 'Odpowiedzialność za młodszych i niezgoda na bezczynność.'],
+      ['Praca i nauka', 1, [], 'Zarabiają na życie, np. szklą okna i dają korepetycje. Uczą się potajemnie.', 'Pracowitość. Bohaterstwo to także zwykłe, codzienne obowiązki.'],
+      ['Mały sabotaż', 2, [], 'Rudy maluje kotwicę na pomniku Lotnika. Alek zdejmuje niemiecką tablicę z pomnika Kopernika.', 'Pomysłowość i odwaga bez zabijania. Celem było podtrzymanie nadziei.'],
+      ['Dywersja', 4, [], 'Walczą z bronią. W noc sylwestrową 1942/1943 wysadzają tory pod Kraśnikiem.', 'Gotowość do walki, a razem z nią rozterki: pierwszy raz trzeba zabijać.'],
+      ['Aresztowanie', 4, [], 'W nocy z 22 na 23 marca 1943 r. gestapo zabiera Rudego i jego ojca. Rudy jest bity, ale milczy.', 'Wierność. Milczenie Rudego chroni kolegów.'],
+      ['Arsenał', 5, [], '26 marca Zośka z kolegami odbija Rudego z więźniarki. Alek zostaje ranny.', 'Braterstwo: przyjaciela nie zostawia się w potrzebie.'],
+      ['30 marca', 5, ['Rudy', 'Alek'], 'Rudy umiera wskutek tortur, Alek od ran. Tego samego dnia.', 'Godność wobec śmierci i cena, jaką płaci się za wolność.'],
+      ['Celestynów', 5, [], 'Zośka jest załamany, ale wraca do działania. W maju 1943 r. bierze udział w uwolnieniu więźniów z transportu.', 'Siła mimo żałoby. Zośka spisuje też wspomnienia o przyjaciołach.'],
+      ['Sieczychy', 5, ['Zośka'], 'W nocy z 20 na 21 sierpnia 1943 r. Zośka ginie w ataku na strażnicę graniczną.', 'Służba do końca. Zostaje pytanie: czy życie takich ludzi można było ocalić?']]},
+    dziady: {os: 'groza', pyt: 'Czego zabrakło w życiu?', kto: [], e: [
+      ['Kaplica', 1, [], 'Noc przed Zaduszkami. Guślarz każe zasłonić okna i zgasić światła. Chór pyta, co to będzie.', 'Jeszcze nikogo nie ma. Nastrój budują ciemność, cisza i powtarzane pytanie.'],
+      ['Józio i Rózia', 1, [], 'Przylatują dwa aniołki. Miały wszystko, a nie mogą wejść do nieba. Proszą o dwa ziarna gorczycy.', 'Goryczy, czyli trudu i smutku. Bez niej człowiek nie poznaje całego życia.'],
+      ['Zły Pan', 5, [], 'O północy za oknem staje widmo dziedzica. Prosi o wodę i ziarna pszenicy, ale ptaki wszystko mu wyrywają.', 'Litości. Kto nie był człowiekiem dla innych, temu ludzie nie mogą pomóc.'],
+      ['Zosia', 2, [], 'Zjawia się piękna pasterka z wiankiem i barankiem. Prosi, żeby ktoś ściągnął ją na ziemię.', 'Miłości. Lekceważyła uczucia innych i z nikim się nie związała.'],
+      ['Milczące widmo', 4, [], 'Nieproszona zjawa z raną w piersi milczy, nie słucha zaklęć i idzie za kobietą w żałobie.', 'Tego nie wiemy. Guślarz też nie. Odpowiedzi trzeba szukać w innych częściach „Dziadów”.']]},
+    zemsta: {os: 'złość', pyt: 'Co tu śmieszy?', kto: [], e: [
+      ['Plan Cześnika', 1, [], 'Cześnik chce się ożenić z Podstoliną, bo jest bogata. Boi się jednak rozmów z kobietami i wysyła Papkina.', 'Komizm postaci: groźny szlachcic jest nieśmiały, a swatem zostaje największy samochwała.'],
+      ['Bójka o mur', 4, [], 'Rejent naprawia mur graniczny. Cześnik wysyła ludzi z kijami, a sam krzyczy z okna.', 'Komizm sytuacji i słowa: dorośli biją się o dziurę w murze, a nazywają się przy tym lubymi sąsiadami.'],
+      ['Jeniec', 2, [], 'Wacław, syn Rejenta, daje się Papkinowi wziąć do niewoli. Chce być blisko Klary.', 'Komizm sytuacji: jeniec sam zabiega o niewolę, a Papkin chwali się zwycięstwem.'],
+      ['Krokodyl', 2, [], 'Papkin wyznaje Klarze miłość. Ona żąda milczenia, postu i żywego krokodyla.', 'Komizm słowa: Papkin powtarza słowo krokodyl z coraz większym przerażeniem.'],
+      ['Wyzwanie', 4, [], 'Papkin zanosi Rejentowi wyzwanie na pojedynek. Najpierw zuchwały, potem ledwie mówi.', 'Komizm postaci: im spokojniejszy jest Rejent, tym mniejszy robi się Papkin.'],
+      ['Intercyza', 5, [], 'Rejent chce ożenić syna z Podstoliną, żeby dokuczyć Cześnikowi. Za zerwanie umowy grozi 100 tysięcy.', 'Niewiele. Rejent dla zemsty poświęca szczęście syna. Komedia robi się tu poważna.'],
+      ['Testament i list', 5, [], 'Papkin myśli, że wypił truciznę, i pisze testament. Cześnik dyktuje Dyndalskiemu list w imieniu Klary.', 'Komizm sytuacji i słowa: Dyndalski zapisuje wszystko dosłownie, a zakochana panna mówi jak stary szlachcic.'],
+      ['Ślub', 3, [], 'Cześnik więzi Wacława i daje mu wybór: wieża albo ślub z Klarą. Wacław wybiera ślub.', 'Komizm sytuacji: Cześnik chce ukarać wroga, a spełnia marzenie jego syna.'],
+      ['Zgoda', 0, [], 'Rejent przychodzi się bić, a zastaje nowożeńców. Klara płaci umówioną sumę i sąsiedzi się godzą.', 'Odwrócenie: zemsta doprowadziła do zgody, chociaż nikt tego nie planował.']]},
+    ksiaze: {os: 'zrozumienie', pyt: 'Czego się tu uczy?', kto: [], e: [
+      ['Róża', 0, [], 'Na małej planecie wyrasta piękna i kapryśna Róża. Mały Książę dba o nią, ale jej słowa go ranią. Odlatuje.', 'Jeszcze niewiele. Ocenia Różę po słowach, a nie po tym, co dla niego robi.'],
+      ['Król i Próżny', 1, [], 'Król chce rządzić, choć nie ma poddanych. Próżny czeka na oklaski, choć nikt nie przychodzi.', 'Władza i podziw nic nie znaczą, gdy obok nie ma nikogo.'],
+      ['Pijak i Bankier', 1, [], 'Pijak pije, żeby zapomnieć, że wstydzi się picia. Bankier liczy gwiazdy i uważa je za swoje.', 'Można kręcić się w kółko albo posiadać rzeczy, którym nic się nie daje.'],
+      ['Latarnik i Geograf', 2, [], 'Latarnik bez przerwy zapala i gasi lampę. Geograf opisuje świat, którego nie widział. Mówi, że kwiaty szybko przemijają.', 'Latarnik troszczy się o coś poza sobą. A Róża jest krucha i została sama.'],
+      ['Ogród róż', 1, [], 'Na Ziemi widzi tysiące róż takich jak jego. Płacze, bo myślał, że ma jedyną na świecie.', 'Czuje rozczarowanie. Patrzy jeszcze tylko na wygląd.'],
+      ['Lis', 4, [], 'Lis prosi, żeby go oswoić. Uczy cierpliwości, stałych pór spotkań i odpowiedzialności.', 'Róża jest jedyna, bo poświęcił jej czas. Najważniejszego nie widać oczami.'],
+      ['Studnia', 4, [], 'Pilot i Mały Książę szukają wody na pustyni. Znajdują studnię i razem piją.', 'Woda smakuje inaczej, gdy kosztowała wysiłek i gdy pije się ją z przyjacielem.'],
+      ['Powrót', 5, [], 'Po roku na Ziemi prosi żmiję o pomoc i wraca do Róży. Pilot patrzy odtąd w gwiazdy i słyszy śmiech.', 'Miłość oznacza odpowiedzialność, a przyjaciel zostaje w pamięci mimo rozstania.']]},
+    wigilia: {os: 'otwarte serce', pyt: 'Co go porusza?', kto: [], e: [
+      ['Kantor', 0, [], 'Wigilia. Scrooge żałuje pracownikowi węgla, odprawia kwestujących i odrzuca zaproszenie Freda.', 'Nic. Święta uważa za stratę czasu i pieniędzy.'],
+      ['Marley', 1, [], 'Duch zmarłego wspólnika dźwiga łańcuch z kasetek i kłódek. Zapowiada trzy duchy.', 'Strach. Widzi, że sam wykuwa taki łańcuch.'],
+      ['Przeszłość', 2, [], 'Pierwszy duch pokazuje samotnego chłopca w szkole, dobrą siostrę, wesołego pana Fezziwiga i narzeczoną, która odeszła.', 'Żal. Kiedyś umiał kochać, a potem wybrał pieniądze.'],
+      ['Dom Cratchitów', 3, [], 'Drugi duch prowadzi go do biednej, ale kochającej się rodziny pracownika. Mały Tim jest ciężko chory.', 'Litość. Pierwszy raz pyta, czy ktoś inny będzie żył.'],
+      ['Przyjęcie u Freda', 3, [], 'Goście bawią się i żartują ze Scrooge\'a, ale Fred życzy mu dobrze.', 'Tęsknota. Ma ochotę zostać i bawić się z nimi.'],
+      ['Przyszłość', 4, [], 'Trzeci duch milczy. Pokazuje śmierć człowieka, po którym nikt nie płacze, żałobę po Timie i zaniedbany grób z napisem: Ebenezer Scrooge.', 'Przerażenie i nadzieja. Pyta, czy można to jeszcze zmienić.'],
+      ['Poranek', 5, [], 'Budzi się w Boże Narodzenie. Posyła Cratchitom indyka, idzie do Freda, podnosi Bobowi pensję i pomaga Timowi.', 'Radość. Zmiana widoczna jest w czynach, a nie w obietnicach.']]},
+    soplica: {os: 'dobro', pyt: 'Dlaczego to ważne?', kto: [], e: [
+      ['Młodość', 3, [], 'Jacek jest zuchwały, lubiany i bywa na zamku Stolnika Horeszki. Kocha jego córkę Ewę, a ona jego.', 'Stolnik traktuje go jak przyjaciela, dopóki potrzebuje jego głosów na sejmikach.'],
+      ['Odmowa', 2, [], 'Stolnik udaje, że nie wie o miłości. Jacek dostaje znak odmowy, a Ewa musi wyjść za innego.', 'Urażona duma rośnie w nim latami. To ona, a nie nienawiść do ojczyzny, jest źródłem zła.'],
+      ['Strzał', 0, [], 'Rosjanie atakują zamek. Jacek stoi z boku, a gdy widzi zwycięskiego Stolnika, strzela i zabija go.', 'Działa w gniewie. Wszyscy uznają go za zdrajcę, choć z Rosjanami się nie umawiał.'],
+      ['Ucieczka', 1, [], 'Znienawidzony, zostawia małego Tadeusza bratu i wyjeżdża. Walczy w wojsku Napoleona.', 'Mógłby się usprawiedliwiać, a wybiera pokutę.'],
+      ['Ksiądz Robak', 3, [], 'Wraca jako zakonnik i tajny wysłannik. Nikomu nie mówi, kim jest, nawet synowi.', 'Przybiera nazwisko Robak na znak pokory. Dawniej chciał być podziwiany.'],
+      ['Ratunek', 4, [], 'Zabija niedźwiedzia, który zagraża Tadeuszowi i Hrabiemu. W bitwie osłania Hrabiego własnym ciałem.', 'Ratuje życie człowieka z rodu Horeszków, czyli rodu swojej ofiary.'],
+      ['Spowiedź', 5, [], 'Umierając, wyznaje wszystko Gerwazemu. Klucznik mówi, że Stolnik przed śmiercią dał znak przebaczenia.', 'Prawda przynosi spokój obu stronom. Gerwazy rezygnuje z zemsty.'],
+      ['Pamięć', 5, [], 'Wiosną 1812 roku ogłoszono, że Jacek odzyskał dobre imię. Tadeusz i Zosia zaręczają się.', 'Miłość dzieci kończy spór, który zaczął się od miłości rodziców.']]},
+    latarnik: {os: 'spokój', pyt: 'Co czuje Skawiński?', kto: [], e: [
+      ['Tułacz', 0, [], 'Ma około siedemdziesięciu lat. Walczył w wielu krajach, imał się różnych zajęć i wszędzie prześladował go pech.', 'Zmęczenie. Pragnie tylko jednego: odpocząć.'],
+      ['Posada', 3, [], 'Konsul Falconbridge przyjmuje go na latarnika w Aspinwall. Warunek: ani jednego zaniedbania.', 'Ogromną radość. Wydaje mu się, że dopłynął do portu.'],
+      ['Wieża', 4, [], 'Żyje sam między morzem i niebem. Karmi mewy i prawie nie schodzi na ląd.', 'Spokój, ale też obojętność. Powoli przestaje myśleć o świecie.'],
+      ['Paczka', 3, [], 'Dostaje polskie książki w podziękowaniu za datek dla Towarzystwa Polskiego. Wśród nich jest „Pan Tadeusz”.', 'Zdziwienie i wzruszenie. Od lat nie słyszał polskiej mowy.'],
+      ['Lektura', 5, [], 'Czyta inwokację na głos, płacze, a potem śni o rodzinnej wsi. Zapada noc.', 'Szczęście i tęsknotę naraz. Myślami jest w domu.'],
+      ['Ranek', 0, [], 'Budzi go Johns. Latarnia nie świeciła, łódź osiadła na mieliźnie. Skawiński traci posadę.', 'Wstrząs. Przez jedną noc stracił to, o czym marzył.'],
+      ['Nowa droga', 2, [], 'Znów rusza w świat, zgarbiony, ale z błyszczącymi oczami. Pod płaszczem ma książkę.', 'Smutek, a jednocześnie siłę. Odzyskał więź z ojczyzną.']]},
+    quovadis: {os: 'zmiana Winicjusza', pyt: 'Kim jest teraz Winicjusz?', kto: [], e: [
+      ['Zachwyt', 0, [], 'Winicjusz widzi Ligię w domu Aulusów. Chce ją mieć i prosi o pomoc wuja, Petroniusza.', 'Rozpieszczonym patrycjuszem. Myśli o Ligii jak o zdobyczy.'],
+      ['Ucieczka Ligii', 0, [], 'Ligia ma trafić do jego domu, ale chrześcijanie ją odbijają. Wściekły Winicjusz karze niewolników.', 'Człowiekiem gwałtownym, który wyładowuje gniew na słabszych.'],
+      ['Ranny', 2, [], 'Próbuje porwać Ligię z pomocą Chilona. Olbrzym Ursus łamie mu rękę, a chrześcijanie, zamiast się zemścić, opiekują się nim.', 'Kimś zdumionym. Pierwszy raz widzi, że można odpowiedzieć dobrem na zło.'],
+      ['Chrzest', 4, [], 'Uczy się od Piotra i Pawła. Łagodnieje, uwalnia niewolników i przyjmuje chrzest.', 'Człowiekiem, który kocha i szanuje, zamiast posiadać.'],
+      ['Pożar i więzienie', 4, [], 'Rzym płonie. Neron zrzuca winę na chrześcijan. Ligia trafia do więzienia, a Winicjusz próbuje ją ratować.', 'Człowiekiem wiernym, gotowym cierpieć razem z ukochaną.'],
+      ['Arena', 5, [], 'Ursus zabija tura, do którego przywiązano Ligię. Winicjusz pokazuje ludowi swoje blizny i prosi o łaskę.', 'Człowiekiem, który dla miłości rezygnuje z dumy.']]},
+    syzyfowe: {os: 'świadomość Marcina', pyt: 'Co się w nim dzieje?', kto: [], e: [
+      ['Owczary', 1, [], 'Mały Marcin trafia do wiejskiej szkoły. Uczy się po rosyjsku na pamięć i niewiele rozumie. Tęskni za domem.', 'Boi się i tęskni. Nie wie jeszcze, że szkoła ma zrobić z niego Rosjanina.'],
+      ['Gimnazjum', 1, [], 'Zdaje do gimnazjum w Klerykowie. Wszystkie lekcje są po rosyjsku, a za polską mowę grożą kary.', 'Przyzwyczaja się. Uczniowie traktują rosyjski jak zwykły szkolny obowiązek.'],
+      ['Rosyjski teatr', 0, [], 'Inspektor chwali Marcina i podsuwa mu rosyjskie książki. Marcin zachwyca się tamtą kulturą i namawia kolegów do teatru.', 'Ulega. Podstęp działa lepiej niż kara, bo schlebia jego ambicji.'],
+      ['Zygier', 4, [], 'Na lekcji polskiego nowy uczeń, Bernard Zygier, recytuje „Redutę Ordona”. Klasa zamiera.', 'Wstrząs. Marcin nagle rozumie, kim jest i co mu odbierano.'],
+      ['Górka', 5, [], 'Chłopcy zbierają się w tajemnicy. Czytają Mickiewicza i Słowackiego, dyskutują i uczą się sami.', 'Wybiera świadomie. Pracuje nad sobą i pomaga innym.'],
+      ['Po maturze', 5, [], 'Ukochana Biruta wyjeżdża w głąb Rosji. Marcina, zrozpaczonego, bez słowa pociesza Andrzej Radek.', 'Cierpi, ale nie jest sam. Przyjaźń syna chłopa i szlachcica daje nadzieję.']]},
+    switezianka: {os: 'zagrożenie', pyt: 'Po czym to poznać?', kto: [], e: [
+      ['Spacer', 1, [], 'Nocą, brzegiem jeziora Świteź, idzie strzelec z tajemniczą dziewczyną. Nikt nie wie, skąd przyszła.', 'Narrator sam przyznaje, że nie wie, kim ona jest. Księżyc i jezioro zapowiadają coś niezwykłego.'],
+      ['Prośba', 2, [], 'Strzelec chce, żeby zamieszkała w jego chatce. Dziewczyna boi się, że mężczyźni szybko się zmieniają.', 'Mówi o pięknym głosie i lisich zamiarach. To pierwsze ostrzeżenie.'],
+      ['Przysięga', 3, [], 'Chłopak przysięga wierność przy blasku księżyca i wzywa siły piekielne. Ona radzi, by dotrzymał słowa.', 'Dziewczyna wprost zapowiada karę: biada temu, kto złamie przysięgę.'],
+      ['Pokusa', 4, [], 'Z wody wynurza się przepiękna nimfa. Kusi go, zaprasza w fale i szydzi z tamtej dziewczyny.', 'Woda ożywa, burzy się i wciąga. Chłopak waha się, a potem biegnie w głębinę.'],
+      ['Rozpoznanie', 5, [], 'Obłok znika. Nimfa i dziewczyna spod lasu to ta sama osoba. Strzelec złamał słowo po kilku chwilach.', 'Pytanie o przysięgę brzmi jak wyrok.'],
+      ['Kara', 5, [], 'Jezioro pochłania ciało strzelca, a jego dusza ma tysiąc lat jęczeć pod modrzewiem.', 'Karze sama natura. Tak dzieje się w balladach: nie ma winy bez kary.']]},
+    reduta: {os: 'napięcie', pyt: 'Jak to pokazano?', kto: [], e: [
+      ['Na dziale', 1, [], 'Adiutant wchodzi na działo i patrzy na pole bitwy. Własne oddziały nie dostały rozkazu, by strzelać.', 'Narrator to naoczny świadek. Dzięki temu opis wydaje się prawdziwy.'],
+      ['Atak', 3, [], 'Rosyjskie kolumny ciągną jak lawa błota. Reduta ma tylko sześć dział.', 'Porównania: wojska jak lawa i sępy, reduta jak głaz w morzu. Kontrast ogromu i małości.'],
+      ['Car', 2, [], 'Narrator przerywa opis i pyta, gdzie jest król, który wysyła tych ludzi na śmierć.', 'Pytania retoryczne i ironia: car jest daleko i nie ryzykuje życia.'],
+      ['Ostatnie naboje', 4, [], 'Żołnierz sięga do ładownicy i nic nie znajduje. Kończy się amunicja, wróg wdziera się na wały.', 'Krótkie zdania, urwane czynności. Zbliżenie na jednego człowieka.'],
+      ['Wybuch', 5, [], 'Ordon biegnie z zapaloną świecą do lochu z prochem. Błysk, huk, ziemia i ludzie lecą w górę.', 'Wyrazy dźwiękonaśladowcze i nagła cisza po nich.'],
+      ['Mogiła', 3, [], 'Zostaje kopiec ziemi. Obrońcy i napastnicy leżą w nim razem i dopiero teraz mają pokój.', 'Metafora: mogiła jest rozjemcą. Na końcu generał nazywa Ordona patronem szańców.']]}
+  };
+  KLOCKI.def('lek-os', {
+    opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',
+    domyslne: {l: 'balladyna'},
+    html: function (host, opc) {
+      var D = OS[opc.l] || OS.balladyna, n = D.e.length, i = 0, KZ = 'var(--c-error,#b91c1c)';
+      host.innerHTML = '<svg class="lo-svg" viewBox="0 0 400 138" role="img" aria-label="Linia: ' + D.os + ' w kolejnych wydarzeniach" style="width:100%;height:auto;display:block"></svg><div class="lo-k" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px"></div><div class="lo-w"></div><div class="lo-b" style="margin-top:8px"></div>';
+      var q = function (z) { return host.querySelector('.lo-' + z); }, X = function (k) { return 24 + k * 352 / (n - 1); }, Y = function (k) { return 112 - D.e[k][1] * 17; }, odkr = false;
+      var bp = KLOCKI.ui.btn(D.pyt, function () { odkr = true; rys(); }), bw = KLOCKI.ui.btn('Wstecz', function () { if (i) { i--; odkr = false; rys(); } }), bd = KLOCKI.ui.btn('Dalej', function () { i = (i + 1) % n; odkr = false; rys(); });
+      [bw, bd, bp].forEach(function (b) { q('b').appendChild(b); });
+      q('svg').addEventListener('click', function (e) { var k = e.target.getAttribute('data-k'); if (k !== null) { i = +k; odkr = false; rys(); } });
+      function rys() {
+        var o = '<text x="14" y="14" style="fill:' + KB + ';font-size:14px;font-weight:700">↑ ' + D.os + '</text><path d="M14 122H388" style="stroke:var(--text-muted,#64748b)" stroke-width="1.2"/>', d = '', k;
+        for (k = 0; k < n; k++) d += (k ? 'L' : 'M') + X(k) + ' ' + Y(k);
+        o += '<path d="' + d + '" fill="none" style="stroke:var(--text-muted,#64748b)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".6"/>'; d = '';
+        for (k = 0; k <= i; k++) d += (k ? 'L' : 'M') + X(k) + ' ' + Y(k);
+        o += '<path d="' + d + '" fill="none" style="stroke:' + KB + '" stroke-width="3.4" stroke-linejoin="round"/>';
+        for (k = 0; k < n; k++) o += '<circle cx="' + X(k) + '" cy="' + Y(k) + '" r="' + (k === i ? 9 : 6) + '" style="fill:' + (k <= i ? KB : 'var(--surface,#fff)') + ';stroke:' + KB + '" stroke-width="2"/>' + (D.e[k][2].length ? '<text x="' + X(k) + '" y="136" text-anchor="middle" style="fill:' + KZ + ';font-size:13px;font-weight:700">✕</text>' : '') + '<rect data-k="' + k + '" x="' + (X(k) - 18) + '" y="16" width="36" height="122" fill="transparent" style="cursor:pointer"/>';
+        q('svg').innerHTML = o;
+        var brak = []; for (k = 0; k <= i; k++) brak = brak.concat(D.e[k][2]);
+        q('k').innerHTML = D.kto.map(function (z) { var t = brak.indexOf(z) >= 0, now = D.e[i][2].indexOf(z) >= 0; return '<span style="padding:3px 9px;border-radius:999px;font-size:13px;font-weight:600;border:1.5px ' + (t ? 'dashed ' + (now ? KZ : 'var(--border-strong,#94a3b8)') : 'solid ' + KA) + ';color:' + (now ? KZ : t ? 'var(--text-muted,#64748b)' : KA) + ';' + (t ? 'text-decoration:line-through' : '') + '">' + z + '</span>'; }).join('');
+        q('w').innerHTML = '<div style="' + RAMKA + '"><b>' + (i + 1) + ' z ' + n + ' · ' + D.e[i][0] + '.</b> ' + D.e[i][3] + (odkr ? '<div style="margin-top:6px;color:' + KD + '"><b>' + D.pyt + '</b> ' + D.e[i][4] + '</div>' : '') + '</div>';
+        bw.style.display = i ? '' : 'none'; bd.innerHTML = i === n - 1 ? 'Od początku' : 'Dalej'; bp.style.display = odkr ? 'none' : '';
+      }
+      rys();
+    }
+  });
+  KLOCKI.lekMotyw = M;   // do testów
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

@@ -72,8 +72,8 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | D08 | List oficjalny | ISTNIEJE | `polski/blok_D/audyty/D08_AUDYT.md` | 0 | ? | — |
 | D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D09.krotkie_formy_uzytkowe.md` (+1) | 18 | PRZEBUDOWANA | — |
 | D10 | Streszczenie i przekształcanie tekstu | ISTNIEJE | `polski/blok_D/audyty/D10_AUDYT.md` | 0 | ? | — |
-| D11 | Lektura jako dowód w odpowiedzi | ISTNIEJE | `polski/blok_D/audyty/D11_AUDYT.md` | 0 | ? | — |
-| D12 | Kontrola języka, ortografii i interpunkcji | ISTNIEJE | `polski/blok_D/audyty/D12_AUDYT.md` | 0 | ? | — |
+| D11 | Lektura jako dowód w odpowiedzi | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D11.lektura_jako_dowod.md` (+1) | 18 | PRZEBUDOWANA | — |
+| D12 | Kontrola języka, ortografii i interpunkcji | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D12.kontrola_jezyka_i_zapisu.md` (+1) | 17 | PRZEBUDOWANA | — |
 | D13 | Zadania przekrojowe i pułapki | ISTNIEJE | `polski/blok_D/audyty/D13_AUDYT.md` | 1 | ? | — |
 | D14 | Teksty kultury: plakat, reprodukcja obrazu, film, instrukcja, schemat | NOWA — E8 wprost sprawdza plakat/reprodu | — | — | BRAK | — |
 | D15 | Porównywanie tekstów (właściciel teorii — konsumenci: M04, B05) | NOWA | — | — | BRAK | — |

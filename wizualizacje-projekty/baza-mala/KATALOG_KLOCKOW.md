@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1186 KB |
+| `klocki` | kopia folderu | 1198 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -119,6 +119,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `pol_wypracowanie.js` | polski: wypracowanie — pis-model (wzorcowa praca z komentarzami), pis-ocena, pis-warsztat (licznik wyrazów); t = rozprawka | opowiadanie |
 | `pol_przecinek.js` | polski: interpunkcja — pis-przecinek (stawianie przecinków dotknięciem); t = spojniki | ktory | imieslow | pulapki | tekst |
 | `pol_formy.js` | polski: krótkie formy — pis-elementy (zaznacz elementy zaproszenia, punktacja CKE) |
+| `pol_korekta.js` | polski: lek-scena (jedna scena, trzy tematy), pis-korekta (znajdź błędy w tekście); t = rozprawka | opowiadanie | jezyk |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -212,6 +213,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **POL-P01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wypracowanie.js`
 - **POL-D04**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_pisanie.js`, `pol_wypracowanie.js`
 - **POL-D09**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_pisanie.js`, `pol_wypracowanie.js`, `pol_formy.js`
+- **POL-D11**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wypracowanie.js`, `pol_korekta.js`, `pol_lektury.js`
+- **POL-D12**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wypracowanie.js`, `pol_korekta.js`, `pol_przecinek.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 
