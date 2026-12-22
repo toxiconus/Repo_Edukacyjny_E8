@@ -637,6 +637,9 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 .poz-blok{display:block}
 @media print{.poz-bar{display:none}body[data-poz] .poz-roz,body[data-poz] .poz-pon{display:revert!important}}
 
+/* długie adresy w źródłach nie rozpychają strony na telefonie */
+main li,main p{overflow-wrap:anywhere}
+
 /* motyw mat (Matematyka) — kolory, wzór nagłówka (trójkąt z kwadratami), komponenty przedmiotu */
 :root{--accent:#0b6394;--accent-dark:#084766;--accent-soft:#e4f1f8;--accent-line:#b9d9ea;--accent-glow:rgba(11,99,148,.15);--hl-key:#0b6394;--hl-key-bg:#d9ecf6;--hl-formula:#084766;--hl-formula-bg:#e4f1f8;--ka:#1d4ed8;--kb:#b45309;--kc:#6d28d9;--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 130 200%27%3E%3Cg fill=%27none%27 stroke=%27%230b6394%27 stroke-width=%273.5%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M42 96V60l48 36zM42 96H6V60h36zM42 96v48h48V96zM42 60L78 12l48 36-36 48z%27/%3E%3Cpath d=%27M42 88h8v8%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#7cc0e6;--accent-dark:#b9e0f5;--accent-soft:#12283a;--accent-line:#2b5068;--accent-glow:rgba(124,192,230,.2);--hl-key:#9fd2ee;--hl-key-bg:#173247;--hl-formula:#b9e0f5;--hl-formula-bg:#12283a;--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}

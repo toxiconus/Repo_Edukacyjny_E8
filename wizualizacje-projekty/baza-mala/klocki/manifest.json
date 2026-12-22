@@ -82,7 +82,10 @@
     "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE); ang-wersje (ten sam temat w 3 wersjach)",
     "pol_pisanie.js": "polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części",
     "mat_liczby.js": "matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki",
-    "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis, syzyfowe, switezianka, reduta)"
+    "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis, syzyfowe, switezianka, reduta)",
+    "mat_plaszczyzna.js": "matematyka: kat-rownolegle, kat-trojkat, kat-wielokat, wsp-odcinek",
+    "mat_ulamki.js": "matematyka: nwd-plytki, ulam-pole",
+    "mat_tekstowe.js": "matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach"
   },
   "lekcje": {
     "P01": [
@@ -738,6 +741,32 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "pol_lektury.js"
+    ],
+    "MAT-G03": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_plaszczyzna.js"
+    ],
+    "MAT-G04": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_plaszczyzna.js"
+    ],
+    "MAT-L02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_ulamki.js"
+    ],
+    "MAT-R02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_figury.js",
+      "mat_rownania.js",
+      "mat_tekstowe.js"
     ]
   },
   "css": [

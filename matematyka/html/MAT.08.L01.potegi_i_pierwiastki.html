@@ -637,6 +637,9 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 .poz-blok{display:block}
 @media print{.poz-bar{display:none}body[data-poz] .poz-roz,body[data-poz] .poz-pon{display:revert!important}}
 
+/* długie adresy w źródłach nie rozpychają strony na telefonie */
+main li,main p{overflow-wrap:anywhere}
+
 /* motyw mat (Matematyka) — kolory, wzór nagłówka (trójkąt z kwadratami), komponenty przedmiotu */
 :root{--accent:#0b6394;--accent-dark:#084766;--accent-soft:#e4f1f8;--accent-line:#b9d9ea;--accent-glow:rgba(11,99,148,.15);--hl-key:#0b6394;--hl-key-bg:#d9ecf6;--hl-formula:#084766;--hl-formula-bg:#e4f1f8;--ka:#1d4ed8;--kb:#b45309;--kc:#6d28d9;--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 130 200%27%3E%3Cg fill=%27none%27 stroke=%27%230b6394%27 stroke-width=%273.5%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M42 96V60l48 36zM42 96H6V60h36zM42 96v48h48V96zM42 60L78 12l48 36-36 48z%27/%3E%3Cpath d=%27M42 88h8v8%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#7cc0e6;--accent-dark:#b9e0f5;--accent-soft:#12283a;--accent-line:#2b5068;--accent-glow:rgba(124,192,230,.2);--hl-key:#9fd2ee;--hl-key-bg:#173247;--hl-formula:#b9e0f5;--hl-formula-bg:#12283a;--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
@@ -1108,7 +1111,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
   var PO = {
     mn: {n: '2³ · 2⁴', a: '2³ · 2⁴', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 4, KB); }, c: 'Trzy dwójki i cztery dwójki to razem <b>siedem</b> dwójek.', d: '2³ · 2⁴ = 2³⁺⁴ = 2⁷ = 128', z: 'Mnożysz potęgi o tej samej podstawie: wykładniki <b>dodajesz</b>.'},
     dz: {n: '2⁷ : 2³', a: '2⁷ : 2³', b: function () { return kl(2, 7, KA, 3) + '<div style="border-top:2px solid var(--text);width:210px;margin:2px 0"></div>' + kl(2, 3, KB, 3); }, c: 'Trzy dwójki skracają się z trzema dwójkami. Zostają <b>cztery</b>.', d: '2⁷ : 2³ = 2⁷⁻³ = 2⁴ = 16', z: 'Dzielisz potęgi o tej samej podstawie: wykładniki <b>odejmujesz</b>.'},
-    po: {n: '(2³)²', a: '(2³)²', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 3, KA); }, c: 'Dwa razy bierzesz grupę trzech dwójek, czyli <b>2 · 3 = 6</b> dwójek.', d: '(2³)² = 2³ ˙ ² = 2⁶ = 64', z: 'Potęgujesz potęgę: wykładniki <b>mnożysz</b>.'},
+    po: {n: '(2³)²', a: '(2³)²', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 3, KA); }, c: 'Dwa razy bierzesz grupę trzech dwójek, czyli <b>2 · 3 = 6</b> dwójek.', d: '(2³)² = 2⁶ = 64', z: 'Potęgujesz potęgę: wykładniki <b>mnożysz</b>.'},
     wy: {n: '2³ · 5³', a: '2³ · 5³', b: function () { return [0, 1, 2].map(function () { return kl(2, 1, KA) + kl(5, 1, KB); }).join(' · '); }, c: 'Podstawy są różne, ale wykładnik ten sam. Łączysz w pary: trzy razy (2 · 5).', d: '2³ · 5³ = (2 · 5)³ = 10³ = 1000', z: 'Ten sam wykładnik: mnożysz <b>podstawy</b>, wykładnik zostaje.'}
   };
   KLOCKI.def('pot-dzialania', {

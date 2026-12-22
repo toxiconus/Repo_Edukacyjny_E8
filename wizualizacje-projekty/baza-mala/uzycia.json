@@ -244,6 +244,8 @@
   "czasteczki-3d": "klocek",
   "destylacja": "klocek",
   "izotopy": "klocek",
+  "nwd-plytki": "klocek",
+  "ulam-pole": "klocek",
   "krzywe-rozpuszczalnosci": "klocek",
   "trojkat-przeliczen": "klocek",
   "palenie": "klocek",
@@ -306,6 +308,7 @@
   "sred-poziom": "klocek",
   "losuj-kostki": "klocek",
   "estryfikacja": "klocek",
+  "zad-tlumacz": "klocek",
   "palniki": "klocek",
   "row-waga": "klocek",
   "row-pasek": "klocek",
@@ -334,6 +337,10 @@
   "zlewki-rx": "klocek",
   "reakcje-przewidz": "klocek",
   "osady-dwie-sole": "klocek",
+  "kat-rownolegle": "klocek",
+  "kat-trojkat": "klocek",
+  "kat-wielokat": "klocek",
+  "wsp-odcinek": "klocek",
   "tabela-rozpuszczalnosci": "klocek",
   "mapa-jonow": "klocek",
   "szybkosc-reakcji": "klocek",
@@ -720,6 +727,8 @@
    "C1c_masy_sklad_procentowy": 1,
    "F05": 1
   },
+  "nwd-plytki": {},
+  "ulam-pole": {},
   "krzywe-rozpuszczalnosci": {
    "LKO_KRZYWE_krzywe_rozpuszczalnosci": 4
   },
@@ -941,6 +950,7 @@
   "estryfikacja": {
    "LKO_ORG06_estry": 1
   },
+  "zad-tlumacz": {},
   "palniki": {
    "F07": 1,
    "P01": 1
@@ -1038,6 +1048,10 @@
   "osady-dwie-sole": {
    "J03": 1
   },
+  "kat-rownolegle": {},
+  "kat-trojkat": {},
+  "kat-wielokat": {},
+  "wsp-odcinek": {},
   "tabela-rozpuszczalnosci": {
    "C1c_kwasy_zasady_sole": 1,
    "J03": 2,
@@ -1562,6 +1576,8 @@
   "metanSpalanie",
   "fig-reszta",
   "fig-graniastoslup",
+  "nwd-plytki",
+  "ulam-pole",
   "plomien",
   "pit-kwadraty",
   "pit-dowod",
@@ -1572,6 +1588,7 @@
   "prop-test",
   "sred-poziom",
   "losuj-kostki",
+  "zad-tlumacz",
   "row-waga",
   "row-pasek",
   "row-ruch",
@@ -1586,6 +1603,10 @@
   "naw-kwadrat",
   "naw-roznica",
   "naw-dopelnij",
+  "kat-rownolegle",
+  "kat-trojkat",
+  "kat-wielokat",
+  "wsp-odcinek",
   "id",
   "f06-doswiadczenia-v01",
   "cah2H2o",

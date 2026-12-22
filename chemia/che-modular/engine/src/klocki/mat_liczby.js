@@ -19,7 +19,7 @@
   var PO = {
     mn: {n: '2³ · 2⁴', a: '2³ · 2⁴', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 4, KB); }, c: 'Trzy dwójki i cztery dwójki to razem <b>siedem</b> dwójek.', d: '2³ · 2⁴ = 2³⁺⁴ = 2⁷ = 128', z: 'Mnożysz potęgi o tej samej podstawie: wykładniki <b>dodajesz</b>.'},
     dz: {n: '2⁷ : 2³', a: '2⁷ : 2³', b: function () { return kl(2, 7, KA, 3) + '<div style="border-top:2px solid var(--text);width:210px;margin:2px 0"></div>' + kl(2, 3, KB, 3); }, c: 'Trzy dwójki skracają się z trzema dwójkami. Zostają <b>cztery</b>.', d: '2⁷ : 2³ = 2⁷⁻³ = 2⁴ = 16', z: 'Dzielisz potęgi o tej samej podstawie: wykładniki <b>odejmujesz</b>.'},
-    po: {n: '(2³)²', a: '(2³)²', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 3, KA); }, c: 'Dwa razy bierzesz grupę trzech dwójek, czyli <b>2 · 3 = 6</b> dwójek.', d: '(2³)² = 2³ ˙ ² = 2⁶ = 64', z: 'Potęgujesz potęgę: wykładniki <b>mnożysz</b>.'},
+    po: {n: '(2³)²', a: '(2³)²', b: function () { return kl(2, 3, KA) + ' · ' + kl(2, 3, KA); }, c: 'Dwa razy bierzesz grupę trzech dwójek, czyli <b>2 · 3 = 6</b> dwójek.', d: '(2³)² = 2⁶ = 64', z: 'Potęgujesz potęgę: wykładniki <b>mnożysz</b>.'},
     wy: {n: '2³ · 5³', a: '2³ · 5³', b: function () { return [0, 1, 2].map(function () { return kl(2, 1, KA) + kl(5, 1, KB); }).join(' · '); }, c: 'Podstawy są różne, ale wykładnik ten sam. Łączysz w pary: trzy razy (2 · 5).', d: '2³ · 5³ = (2 · 5)³ = 10³ = 1000', z: 'Ten sam wykładnik: mnożysz <b>podstawy</b>, wykładnik zostaje.'}
   };
   KLOCKI.def('pot-dzialania', {

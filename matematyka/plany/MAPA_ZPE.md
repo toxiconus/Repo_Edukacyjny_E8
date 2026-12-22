@@ -11,3 +11,7 @@
 | MAT-L01 potęgi i pierwiastki | https://zpe.gov.pl/a/DF788QE7O | Potęga o wykładniku naturalnym; pierwiastki; notacja wykładnicza | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |
 | MAT-P02 proporcje i jednostki | — | — | do znalezienia | — |
 | MAT-S01 średnia i prawdopodobieństwo | https://zpe.gov.pl/a/prawdopodobienstwo-zdarzenia-losowego/DuzPBrfYG · https://zpe.gov.pl/a/D1GRvvSK1 | Prawdopodobieństwo w prostych doświadczeniach | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |
+| MAT-R02 tłumacz zadań | https://zpe.gov.pl/a/ocena-i-weryfikacja-rozwiazania-zadania-tekstowego/DCabUVTSI · https://zpe.gov.pl/a/5-zastosowanie-rownan-do-rozwiazywania-zadan-tekstowych/D69IZ8UgU · https://zpe.gov.pl/pdf/PGMkGfpCa | Analiza treści, rysunek, sprawdzenie | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |
+| MAT-G03 kąty i wielokąty | https://zpe.gov.pl/a/DJjfYtCMW · https://zpe.gov.pl/a/DsPsPBNGb · https://zpe.gov.pl/a/DYgpshpoF | Kąty, trójkąty, wielokąty | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |
+| MAT-L02 podzielność i ułamki | https://zpe.gov.pl/a/DTY8I4CoH · https://zpe.gov.pl/a/D7GHFGGU3 · https://zpe.gov.pl/a/D8H5MHJ81 · https://zpe.gov.pl/a/D1QKNUMDM | Podzielność, NWD i NWW, ułamki | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |
+| MAT-G04 układ współrzędnych | https://zpe.gov.pl/b/PunqqeZAP · https://zpe.gov.pl/a/dlugosc-odcinka-srodek-odcinka/DKW85YFr9 | Długość i środek odcinka, punkty kratowe | dopasowanie (wyniki wyszukiwania 2026-12-22) | — |

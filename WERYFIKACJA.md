@@ -277,6 +277,10 @@ Zasada: po każdym audycie surowa odpowiedź trafia do `<przedmiot>/plany/audyty
 | matematyka | MAT-L01 | Potęgi i pierwiastki | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-P02 | Proporcje, prędkość, skala i jednostki | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-S01 | Średnia, diagramy i prawdopodobieństwo | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-R02 | Tłumacz zadań: treść, rysunek, rachunek | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-G03 | Kąty, trójkąty i wielokąty | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-L02 | Podzielność, NWD, NWW i ułamki | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-G04 | Układ współrzędnych | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | polski | POL-K00 | Lektury z klas VII–VIII: karty na egzamin | 2026-12-22 (nowa) | rachunki i teksty sprawdzone wewnętrznie; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | polski | POL-K07 | Balladyna | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | polski | POL-K13 | Kamienie na szaniec | 2026-12-22 (nowa) | fakty częściowo sprawdzone wyszukiwaniem; W1 zewnętrzny do zrobienia | log w lekcji | — |

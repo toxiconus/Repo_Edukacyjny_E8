@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (107)
+## Wszystkie klocki (114)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -46,6 +46,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `izotopy` | izotopy.js | Konstruktor atomu: protony, neutrony i elektrony zmieniane przyciskami; wskazuje zmianę pierwiastka, izotopu lub ładunku oraz liczy masę atomową jako średnią ważoną. | {z: 17} | C1c×1, F05×1 |
 | `kalkulator-mola` | kalkulator_mola.js | Kalkulator mola: z masy, liczby moli, masy molowej lub objętości gazu oblicza pozostałe wielkości. | {subst: 0} | C2m×1, LKO×1 |
 | `karta-bhp` | karta_bhp.js | Karta BHP: zasady pracy w pracowni i pierwsza pomoc. | {otwarte: 0} | C1c×1, C2w×1, C4×1, F01×1, F02×1, F03×1, F06×1, J03×1, LKO×8, N01×1, N04×1, X04×1 |
+| `kat-rownolegle` | mat_plaszczyzna.js | Dwie proste równoległe przecięte trzecią: pary kątów i ich miary. | {p: 'od'} | — |
+| `kat-trojkat` | mat_plaszczyzna.js | Trzy rogi trójkąta oderwane i złożone przy jednej prostej: suma kątów 180°. | {} | — |
+| `kat-wielokat` | mat_plaszczyzna.js | Wielokąt foremny podzielony przekątnymi z jednego wierzchołka na trójkąty: suma kątów. | {n: '5'} | — |
 | `konfiguracje` | konfiguracje.js | Konfiguracja elektronowa pierwiastków Z ≤ 36: kolejność podpowłok, pudełka orbitali, powłoki K–N. | {z: 19, max: 36} | C1c×1 |
 | `konstruktor-tlenku` | okresowy_tlenki.js | Konstruktor wzoru tlenku metodą W–K–S–K: wartościowość pierwiastka i tlenu, krzyżowanie, skracanie, kontrola sumy stopni utlenienia; można też sprawdzić własny wzór. | {el: 'Al'} | N02×1 |
 | `krzywe-rozpuszczalnosci` | krzywe_rozpuszczalnosci.js | Krzywe rozpuszczalności z ruchomym punktem i zlewką; tryby: odczyt, chłodzenie (masa osadu), oczyszczanie KNO₃ z NaCl, stężenie roztworu nasyconego. | {tryb: 'odczyt', subst: 'KNO3,NaCl,NH4Cl', T: 60, m: null, strefy: 1} | LKO×4 |
@@ -68,6 +71,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `naw-kwadrat` | mat_nawiasy.js | Kwadrat o boku a + b podzielony na a², dwa prostokąty ab i b² albo kwadrat a − b wycięty z kwadratu a; suwaki i kroki do odrysowania. | {w: 'suma'} | — |
 | `naw-prostokat` | mat_nawiasy.js | Mnożenie dwóch sum jako pole prostokąta pociętego na cztery części; pola odsłaniają się po kolei razem z wyrazami. | {p: 'liczby'} | — |
 | `naw-roznica` | mat_nawiasy.js | Z kwadratu a² wycięto b²; suwak przekłada dolny pasek na bok i powstaje prostokąt (a + b)(a − b). | {} | — |
+| `nwd-plytki` | mat_ulamki.js | Prostokątna podłoga a na b i kwadratowe płytki: największa pasująca płytka to NWD. | {a: '18', b: '12'} | — |
 | `objetosci-gazow` | mol_gazy.js | Objętości gazów w reakcji: kostki po 1 dm³ przed i po, z nadmiarem jednego substratu; suwaki zmieniają objętości substratów. | {r: 'NH3'} | LKO×1 |
 | `osady-dwie-sole` | osady_dwie_sole.js | Dwie probówki z rozpuszczalnymi solami: model łączy jony na krzyż i sprawdza w tabeli, czy powstaje osad i jakiej barwy. | {} | J03×1 |
 | `palenie` | palenie.js | Palenie metalu: płomień i iskry w barwie zależnej od metalu. | {metal: 'Mg', szer: 480, wys: 300} | N02×1 |
@@ -118,9 +122,12 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `trojkat-przeliczen` | trojkat_przeliczen.js | Droga przeliczeń: masa, liczba moli i cząstki (lub objętość gazu); wybierasz „mam” i „szukam”, a rysunek podświetla działania. | {wzor: 'mol'} | C2m×2, LKO×2 |
 | `uklad-okresowy` | uklad_okresowy.js | Tablica Mendelejewa: kafelki litowców i berylowców z opisem i przyciskami prób; pełny układ z przełącznikiem grup. | {grupa: 'oba', wybrany: 'Na'} | P01×1 |
 | `uklad-okresowy-54` | okresowy_tlenki.js | Układ okresowy pierwiastków 1–54: komórki kolorowane wg okresu i grupy, bloku, elektronów walencyjnych, promienia, elektroujemności, energii jonizacji lub charakteru tlen | {tryb: 'adres', wybrany: 'Na', tryby: 'adres,blok,wal,r,en,ie,tlenki'} | F04×1, F06×1, N02×1 |
+| `ulam-pole` | mat_ulamki.js | Mnożenie ułamków jako część prostokąta: ułamek z ułamka. | {a: '2', b: '3', c: '3', d: '4'} | — |
 | `wskazniki-statyw` | kwasy_modele.js | Statyw siedmiu probówek (HCl, ocet, woda, NaCl, soda oczyszczona, woda amoniakalna, NaOH) i wybór wskaźnika (uniwersalny, fenoloftaleina, oranż metylowy); najpierw przewi | {wskaznik: 'uni'} | N03×1, N04×1 |
+| `wsp-odcinek` | mat_plaszczyzna.js | Dwa punkty w układzie współrzędnych: przesunięcie, długość z Pitagorasa i środek odcinka. | {} | — |
 | `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×11, N04×6 |
 | `wzor-z-procentow` | mol_gazy.js | Od procentów masowych do wzoru: masa w 100 g, mole atomów, stosunek liczb, wzór elementarny i wzór rzeczywisty z masy molowej; kroki na przycisk. | {z: 'CH2O'} | LKO×1 |
+| `zad-tlumacz` | mat_tekstowe.js | Tłumacz zadań tekstowych: pytanie, dane, model paskowy, rachunek i sprawdzenie odsłaniane po kolei. | {z: 'ceny'} | — |
 | `zbieranie-gazu` | zbieranie_gazu.js | Zbieranie gazu: kolba z reakcją, rurka i naczynie ustawione wylotem do góry, do dołu albo nad wodą; werdykt zależy od gęstości i rozpuszczalności gazu. | {gaz: 'H2', metoda: 'auto', gazy: 'H2,O2,CO2,NH3,HCl'} | LKO×1, N01×2, N04×1 |
 | `zlewka-predykcja` | chemia_wstep.js | Najpierw wybierasz, czego spodziewasz się w zlewce, potem animacja pokazuje wynik i porównuje go z przewidywaniem. | {tryb: 'oba'} | F01×1 |
 | `zlewka-rx` | zlewka_rx.js | Doświadczenie w zlewce lub probówce: ciało stałe, bąbelki gazu, piana, opary, ogrzewanie i zmiana barwy cieczy; przycisk „powtórz” odtwarza animację. | {k: 'znHcl', dur: 6} | C2w×1, F01×6, F02×3, F03×2, F17×1, N01×1, N02×4, N03×7, N04×4, N05×12 |

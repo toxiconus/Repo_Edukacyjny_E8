@@ -637,6 +637,9 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 .poz-blok{display:block}
 @media print{.poz-bar{display:none}body[data-poz] .poz-roz,body[data-poz] .poz-pon{display:revert!important}}
 
+/* długie adresy w źródłach nie rozpychają strony na telefonie */
+main li,main p{overflow-wrap:anywhere}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;

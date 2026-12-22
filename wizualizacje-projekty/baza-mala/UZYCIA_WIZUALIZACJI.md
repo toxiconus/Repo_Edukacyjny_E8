@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 429 | 272 | 78 | 79 |
+| 436 | 279 | 78 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -318,6 +318,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `k2oH2o` (CHE gfx/reakcje: chemia)
 - `kH2o` (CHE gfx/reakcje: chemia)
 - `ka-pka-table` (CHE model: Ka, pKa, moc — tabela)
+- `kat-rownolegle` (klocek: mat_plaszczyzna.js)
+- `kat-trojkat` (klocek: mat_plaszczyzna.js)
+- `kat-wielokat` (klocek: mat_plaszczyzna.js)
 - `kinetics-v01` (CHE model: Szybkość reakcji: metal + kwas solny (pomiar objętości H₂))
 - `kohHcl` (CHE gfx/reakcje: chemia)
 - `kohHno3` (CHE gfx/reakcje: chemia)
@@ -374,6 +377,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `nh4clCaoh2` (CHE zlewka (lite): lab-dane.json)
 - `nh4clNaoh` (CHE gfx/reakcje: chemia)
 - `niso4Naoh` (CHE gfx/reakcje: chemia)
+- `nwd-plytki` (klocek: mat_ulamki.js)
 - `obtaining-hcl-steps` (CHE model: Otrzymywanie kwasu solnego — etapy)
 - `obtaining-three` (CHE model: Trzy drogi otrzymywania kwasów)
 - `p4o10H2o` (CHE gfx/reakcje: chemia)
@@ -443,8 +447,11 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `tripod` (CHE gfx/naczynia: chemia)
 - `tubeRack` (CHE gfx/naczynia: chemia)
 - `turbidity` (CHE gfx/efekty: chemia)
+- `ulam-pole` (klocek: mat_ulamki.js)
 - `volFlask` (CHE gfx/naczynia: chemia)
 - `watchGlass` (CHE gfx/naczynia: chemia)
+- `wsp-odcinek` (klocek: mat_plaszczyzna.js)
+- `zad-tlumacz` (klocek: mat_tekstowe.js)
 - `zlewkaOdwrocona` (CHE gfx/naczynia: chemia)
 - `znoHcl` (CHE gfx/reakcje: chemia)
 - `znoNaohAq` (CHE gfx/reakcje: chemia)
@@ -638,6 +645,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `ka-pka-table` | CHE model | 0 | — |
 | `kalkulator-mola` | klocek | 2 | C2m_mol_masa_molowa ×1, LKO_ORG08_mol_gazy ×1 |
 | `karta-bhp` | klocek | 19 | C1c_kwasy_zasady_sole ×1, C2w_wzor_elementarny_rzeczywisty ×1, C4 ×1, F01 ×1, F02 ×1, F03 ×1, F06 ×1, J03 ×1, LKO_ORG01_alkany ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1, LKO_ORG07_cukry ×1, LKO_ORG08_mol_gazy ×1, N01 ×1, N04 ×1, X04 ×1 |
+| `kat-rownolegle` | klocek | 0 | — |
+| `kat-trojkat` | klocek | 0 | — |
+| `kat-wielokat` | klocek | 0 | — |
 | `kinetics-v01` | CHE model | 0 | — |
 | `klonowanie-genu` | BIO | 1 | BIO.02.L022.biotechnologia_i_inzynieria_genetyczna ×1 |
 | `klucz-kregowce` | BIO | 1 | BIO.00.REV02.roznorodnosc_zycia ×1 |
@@ -736,6 +746,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `nh4clNaoh` | CHE gfx/reakcje | 0 | — |
 | `niso4Naoh` | CHE gfx/reakcje | 0 | — |
 | `nukleotyd` | BIO | 2 | BIO.02.L010.dna_od_zera ×1, BIO.02.L011.jak_dna_przechowuje_informacje ×1 |
+| `nwd-plytki` | klocek | 0 | — |
 | `objetosci-gazow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `obtaining-hcl-steps` | CHE model | 0 | — |
 | `obtaining-three` | CHE model | 0 | — |
@@ -863,16 +874,19 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `uklad-okresowy` | klocek | 1 | P01 ×1 |
 | `uklad-okresowy-54` | klocek | 3 | F04 ×1, F06 ×1, N02 ×1 |
 | `uklad-rozrodczy` | BIO | 2 | BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.07.U11.rozmnazanie_i_rozwoj ×1 |
+| `ulam-pole` | klocek | 0 | — |
 | `volFlask` | CHE gfx/naczynia | 0 | — |
 | `watchGlass` | CHE gfx/naczynia | 0 | — |
 | `wdech-wydech` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |
 | `wirus-bakteria` | BIO | 1 | BIO.00.REV02.roznorodnosc_zycia ×1 |
 | `wskazniki-statyw` | klocek | 2 | N03 ×1, N04 ×1 |
+| `wsp-odcinek` | klocek | 0 | — |
 | `wykres-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
 | `wykres-zlozonego` | POL | 1 | POL.02.G15.zdania_wspolrzedne ×1 |
 | `wymiana-gazowa` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |
 | `wzor-2d` | klocek | 22 | C1c_kwasy_zasady_sole ×2, C1c_wodorki_typy_reakcji ×3, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×2, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×2, LKO_ORG07_cukry ×1, N04 ×6 |
 | `wzor-z-procentow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
+| `zad-tlumacz` | klocek | 0 | — |
 | `zbieranie-gazu` | klocek | 4 | LKO_ORG08_mol_gazy ×1, N01 ×2, N04 ×1 |
 | `zlewka-predykcja` | klocek | 1 | F01 ×1 |
 | `zlewka-rx` | klocek | 41 | C2w_wzor_elementarny_rzeczywisty ×1, F01 ×6, F02 ×3, F03 ×2, F17 ×1, N01 ×1, N02 ×4, N03 ×7, N04 ×4, N05 ×12 |

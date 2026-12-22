@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1004 KB |
+| `klocki` | kopia folderu | 1037 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -105,6 +105,9 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `pol_pisanie.js` | polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części |
 | `mat_liczby.js` | matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki |
 | `pol_lektury.js` | polski: lek-motyw — lektury VII–VIII dobrane do motywu; lek-os — przebieg lektury krok po kroku (balladyna, kamienie, dziady, zemsta, ksiaze, wigilia, soplica, latarnik, quovadis, syzyfowe, switezianka, reduta) |
+| `mat_plaszczyzna.js` | matematyka: kat-rownolegle, kat-trojkat, kat-wielokat, wsp-odcinek |
+| `mat_ulamki.js` | matematyka: nwd-plytki, ulam-pole |
+| `mat_tekstowe.js` | matematyka: zad-tlumacz — zadanie tekstowe w pięciu krokach |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -178,6 +181,10 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **POL-K10**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 - **POL-K03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 - **POL-K11**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
+- **MAT-G03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_plaszczyzna.js`
+- **MAT-G04**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_plaszczyzna.js`
+- **MAT-L02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_ulamki.js`
+- **MAT-R02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_rownania.js`, `mat_tekstowe.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 
