@@ -198,7 +198,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che  (1 pl., 1 KB)
 - `README.md` 1 KB
 
-## chemia/che-modular  (17 pl., 217 KB)
+## chemia/che-modular  (17 pl., 218 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
 - ⚠`PROGRESS.md` 80 KB
 
@@ -351,7 +351,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (85 pl., 946 KB)
+## chemia/che-modular/engine/src/klocki  (85 pl., 951 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -813,7 +813,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 232 KB)
+## okladki  (8 pl., 233 KB)
 - ⚠`index.html` 114 KB
 - `okladka_angielski.html` 13 KB
 - `okladka_biologia.html` 24 KB
@@ -821,7 +821,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `okladka_lko.html` 9 KB
 - `okladka_matematyka.html` 5 KB
 - `okladka_olimpiada.html` 5 KB
-- `okladka_polski.html` 33 KB
+- `okladka_polski.html` 34 KB
 
 ## okladki/angielski/html  (30 pl., 3.3 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
@@ -907,7 +907,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `OLI.CHE.R07.stechiometria_z_nadmiarem.md` 10 KB
 - `OLI.CHE.X04.szereg_aktywnosci_metali.md` 17 KB
 
-## okladki/polski/html  (81 pl., 9.9 MB)
+## okladki/polski/html  (83 pl., 10.3 MB)
 - (zwinięte; `ls okladki/polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -918,7 +918,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## okladki/polski/md  (81 pl., 1.7 MB)
+## okladki/polski/md  (83 pl., 1.7 MB)
 - (zwinięte; `ls okladki/polski/md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
@@ -1166,7 +1166,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `POL.01.L010.srodki_stylistyczne.md` 23 KB
 - `POL.01.L011.elementy_utworu_moral_puenta.md` 22 KB
 
-## polski/html  (82 pl., 10.0 MB)
+## polski/html  (84 pl., 10.3 MB)
 - (zwinięte; `ls polski/html`) — duże:
 - ⚠`PL_G01_rzeczownik.html` 106 KB
 - ⚠`PL_G02_czasownik.html` 104 KB
@@ -1177,22 +1177,13 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`PL_G07_przyslowek.html` 109 KB
 - ⚠`PL_G08_przyimek.html` 110 KB
 
-## polski/lekcje  (26 pl., 71 KB)
+## polski/lekcje  (24 pl., 68 KB)
 - (zwinięte; `ls polski/lekcje`)
 
-## polski/lekcje_md  (12 pl., 465 KB)
+## polski/lekcje_md  (14 pl., 498 KB)
+- (zwinięte; `ls polski/lekcje_md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
-- `POL.01.L003.narnia_zaimek.md` 50 KB
-- `POL.01.L004.chlopcy_z_placu_broni_przymiotnik_liczebnik.md` 42 KB
-- `POL.01.L005.kajko_i_kokosz_rzeczownik.md` 47 KB
-- `POL.01.L006.akademia_pana_kleksa_czasownik.md` 43 KB
-- `POL.05.K00.lektury_vii_viii_karty.md` 18 KB
-- `POL.05.K04.dziady_cz_ii.md` 16 KB
-- `POL.05.K06.zemsta.md` 16 KB
-- `POL.05.K07.balladyna.md` 17 KB
-- `POL.05.K13.kamienie_na_szaniec.md` 18 KB
-- `POL.08.E01.probny_e8_2026_12.md` 18 KB
 
 ## polski/plany  (3 pl., 61 KB)
 - `POL_KATALOG.md` 17 KB
@@ -1222,12 +1213,14 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
 
-## polski/slowniki  (6 pl., 4 KB)
+## polski/slowniki  (8 pl., 5 KB)
 - `POL-E01_slownik.md` 1 KB
 - `POL-K00_slownik.md` 1 KB
 - `POL-K04_slownik.md` 1 KB
 - `POL-K06_slownik.md` 1 KB
 - `POL-K07_slownik.md` 1 KB
+- `POL-K08_slownik.md` 1 KB
+- `POL-K09_slownik.md` 1 KB
 - `POL-K13_slownik.md` 1 KB
 
 ## polski/szablon  (2 pl., 23 KB)
@@ -1268,7 +1261,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 175 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 176 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
 - `KATALOG_KLOCKOW.md` 40 KB
 - `README.md` 3 KB
@@ -1380,7 +1373,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (85 pl., 946 KB)
+## wizualizacje-projekty/baza-mala/klocki  (85 pl., 951 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

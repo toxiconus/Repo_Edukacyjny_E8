@@ -337,3 +337,4 @@
 - 2026-12-22 (10): POL-K07 Balladyna, POL-K13 Kamienie na szaniec (klocek `lek-os`: nowa lektura = wpis w `OS`); puste szkielety PL_K07 i PL_K13 usunięte. Dalej: K04 Dziady cz. II, K06 Zemsta, K09 Mały Książę, K08 Opowieść wigilijna.
 - 2026-12-22 (11): POL-K04 Dziady cz. II, POL-K06 Zemsta (wpisy `dziady`, `zemsta` w `lek-os`). Nowe lekcje zapisywać też na komputerze: `J:\Repo_Edukacyjny_E8\_nowe_lekcje` (osobny folder, żeby nie kolidował z `git pull`). Dalej: K09 Mały Książę, K08 Opowieść wigilijna.
 - 2026-12-22 (12): POL-K08 Opowieść wigilijna, POL-K09 Mały Książę (wpisy `wigilia`, `ksiaze` w `lek-os`). Wszystkie lektury czytane w całości gotowe. Dalej: K05 Pan Tadeusz, K03, K10, K11, K12, K02.
+- 2026-12-22 (13): POL-K05 Pan Tadeusz, POL-K10 Latarnik i Quo vadis (wpisy `soplica`, `latarnik`, `quovadis` w `lek-os`). Dalej: K11 Syzyfowe prace, K03 Świtezianka i Reduta Ordona, K12 Artysta, K02 Kochanowski, K14 wiersze.

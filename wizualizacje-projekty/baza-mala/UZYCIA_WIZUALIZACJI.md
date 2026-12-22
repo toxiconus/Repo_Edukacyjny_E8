@@ -21,10 +21,10 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | 3 | `zlewki-rx` | klocek | **20** | N04 ×18, F06 ×2 |
 | 4 | `karta-bhp` | klocek | **19** | C1c_kwasy_zasady_sole ×1, C2w_wzor_elementarny_rzeczywisty ×1, C4 ×1, F01 ×1, F02 ×1, F03 ×1, F06 ×1, J03 ×1, LKO_ORG01_alkany ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1, LKO_ORG07_cukry ×1, LKO_ORG08_mol_gazy ×1, N01 ×1, N04 ×1, X04 ×1 |
 | 5 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
-| 6 | `probowki-wybor` | klocek | **8** | N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
-| 7 | `rownania-jonowe` | klocek | **7** | J03 ×2, C1c_kwasy_zasady_sole ×1, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
-| 8 | `lancuch` | BIO | **6** | BIO.01.L004.organizacja_budowy_organizmu_od_komorki ×2, BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.02.L010.dna_od_zera ×1, BIO.02.L015.mejoza ×1 |
-| 9 | `lek-os` | klocek | **6** | POL.05.K04.dziady_cz_ii ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K13.kamienie_na_szaniec ×1 |
+| 6 | `lek-os` | klocek | **9** | POL.05.K10.latarnik_quo_vadis ×2, POL.05.K04.dziady_cz_ii ×1, POL.05.K05.pan_tadeusz ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K13.kamienie_na_szaniec ×1 |
+| 7 | `probowki-wybor` | klocek | **8** | N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
+| 8 | `rownania-jonowe` | klocek | **7** | J03 ×2, C1c_kwasy_zasady_sole ×1, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
+| 9 | `lancuch` | BIO | **6** | BIO.01.L004.organizacja_budowy_organizmu_od_komorki ×2, BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.02.L010.dna_od_zera ×1, BIO.02.L015.mejoza ×1 |
 | 10 | `stechiometria` | klocek | **6** | C2m_mol_masa_molowa ×1, C3 ×1, F17 ×1, N02 ×1, N05 ×1, R07 ×1 |
 | 11 | `tabela-rozpuszczalnosci` | klocek | **6** | J03 ×2, C1c_kwasy_zasady_sole ×1, N03 ×1, N04 ×1, N05 ×1 |
 | 12 | `bilans-rownania` | klocek | **5** | C1c_wodorki_typy_reakcji ×1, C3 ×1, F17 ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1 |
@@ -670,7 +670,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `lancuch-poziomow` | klocek | 1 | F01 ×1 |
 | `lancuch-przemian` | klocek | 4 | N02 ×3, N05 ×1 |
 | `lek-motyw` | klocek | 1 | POL.05.K00.lektury_vii_viii_karty ×1 |
-| `lek-os` | klocek | 6 | POL.05.K04.dziady_cz_ii ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K13.kamienie_na_szaniec ×1 |
+| `lek-os` | klocek | 9 | POL.05.K04.dziady_cz_ii ×1, POL.05.K05.pan_tadeusz ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K10.latarnik_quo_vadis ×2, POL.05.K13.kamienie_na_szaniec ×1 |
 | `li2oH2o` | CHE gfx/reakcje | 0 | — |
 | `liH2o` | CHE gfx/reakcje | 0 | — |
 | `linie-pola` | klocek | 1 | FIZ01 ×1 |
@@ -1194,10 +1194,12 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | polski | POL.04.D13.zadania_przekrojowe_i_pulapki | — |
 | polski | POL.05.K00.lektury_vii_viii_karty | `lek-motyw` ×1 |
 | polski | POL.05.K04.dziady_cz_ii | `lek-os` ×1 |
+| polski | POL.05.K05.pan_tadeusz | `lek-os` ×1 |
 | polski | POL.05.K06.zemsta | `lek-os` ×1 |
 | polski | POL.05.K07.balladyna | `lek-os` ×1 |
 | polski | POL.05.K08.opowiesc_wigilijna | `lek-os` ×1 |
 | polski | POL.05.K09.maly_ksiaze | `lek-os` ×1 |
+| polski | POL.05.K10.latarnik_quo_vadis | `lek-os` ×2 |
 | polski | POL.05.K13.kamienie_na_szaniec | `lek-os` ×1 |
 | polski | POL.08.E01.probny_e8_2026_12 | `pol-budowa` ×2 |
 

@@ -1187,7 +1187,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
     }
   });
 
-  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
+  /* KLOCEK lek-os {l="balladyna"|"kamienie"|"dziady"|"zemsta"|"ksiaze"|"wigilia"|"soplica"|"latarnik"|"quovadis"} — wydarzenia krok po kroku: linia narasta (władza / ryzyko), osoby znikają, pytanie odsłania komentarz.
      Nowa lektura = nowy wpis w OS: os (nazwa linii), pyt (tekst przycisku), kto (osoby), e: [tytuł, poziom 0–5, kogo tracimy, co się dzieje, komentarz]. */
   var OS = {
     balladyna: {os: 'władza', pyt: 'Czy mogła się zatrzymać?', kto: ['Alina', 'Matka', 'Gralon', 'Grabiec', 'Pustelnik', 'Kirkor', 'Kostryn'], e: [
@@ -1243,7 +1243,31 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       ['Dom Cratchitów', 3, [], 'Drugi duch prowadzi go do biednej, ale kochającej się rodziny pracownika. Mały Tim jest ciężko chory.', 'Litość. Pierwszy raz pyta, czy ktoś inny będzie żył.'],
       ['Przyjęcie u Freda', 3, [], 'Goście bawią się i żartują ze Scrooge\'a, ale Fred życzy mu dobrze.', 'Tęsknota. Ma ochotę zostać i bawić się z nimi.'],
       ['Przyszłość', 4, [], 'Trzeci duch milczy. Pokazuje śmierć człowieka, po którym nikt nie płacze, żałobę po Timie i zaniedbany grób z napisem: Ebenezer Scrooge.', 'Przerażenie i nadzieja. Pyta, czy można to jeszcze zmienić.'],
-      ['Poranek', 5, [], 'Budzi się w Boże Narodzenie. Posyła Cratchitom indyka, idzie do Freda, podnosi Bobowi pensję i pomaga Timowi.', 'Radość. Zmiana widoczna jest w czynach, a nie w obietnicach.']]}
+      ['Poranek', 5, [], 'Budzi się w Boże Narodzenie. Posyła Cratchitom indyka, idzie do Freda, podnosi Bobowi pensję i pomaga Timowi.', 'Radość. Zmiana widoczna jest w czynach, a nie w obietnicach.']]},
+    soplica: {os: 'dobro', pyt: 'Dlaczego to ważne?', kto: [], e: [
+      ['Młodość', 3, [], 'Jacek jest zuchwały, lubiany i bywa na zamku Stolnika Horeszki. Kocha jego córkę Ewę, a ona jego.', 'Stolnik traktuje go jak przyjaciela, dopóki potrzebuje jego głosów na sejmikach.'],
+      ['Odmowa', 2, [], 'Stolnik udaje, że nie wie o miłości. Jacek dostaje znak odmowy, a Ewa musi wyjść za innego.', 'Urażona duma rośnie w nim latami. To ona, a nie nienawiść do ojczyzny, jest źródłem zła.'],
+      ['Strzał', 0, [], 'Rosjanie atakują zamek. Jacek stoi z boku, a gdy widzi zwycięskiego Stolnika, strzela i zabija go.', 'Działa w gniewie. Wszyscy uznają go za zdrajcę, choć z Rosjanami się nie umawiał.'],
+      ['Ucieczka', 1, [], 'Znienawidzony, zostawia małego Tadeusza bratu i wyjeżdża. Walczy w wojsku Napoleona.', 'Mógłby się usprawiedliwiać, a wybiera pokutę.'],
+      ['Ksiądz Robak', 3, [], 'Wraca jako zakonnik i tajny wysłannik. Nikomu nie mówi, kim jest, nawet synowi.', 'Przybiera nazwisko Robak na znak pokory. Dawniej chciał być podziwiany.'],
+      ['Ratunek', 4, [], 'Zabija niedźwiedzia, który zagraża Tadeuszowi i Hrabiemu. W bitwie osłania Hrabiego własnym ciałem.', 'Ratuje życie człowieka z rodu Horeszków, czyli rodu swojej ofiary.'],
+      ['Spowiedź', 5, [], 'Umierając, wyznaje wszystko Gerwazemu. Klucznik mówi, że Stolnik przed śmiercią dał znak przebaczenia.', 'Prawda przynosi spokój obu stronom. Gerwazy rezygnuje z zemsty.'],
+      ['Pamięć', 5, [], 'Wiosną 1812 roku ogłoszono, że Jacek odzyskał dobre imię. Tadeusz i Zosia zaręczają się.', 'Miłość dzieci kończy spór, który zaczął się od miłości rodziców.']]},
+    latarnik: {os: 'spokój', pyt: 'Co czuje Skawiński?', kto: [], e: [
+      ['Tułacz', 0, [], 'Ma około siedemdziesięciu lat. Walczył w wielu krajach, imał się różnych zajęć i wszędzie prześladował go pech.', 'Zmęczenie. Pragnie tylko jednego: odpocząć.'],
+      ['Posada', 3, [], 'Konsul Falconbridge przyjmuje go na latarnika w Aspinwall. Warunek: ani jednego zaniedbania.', 'Ogromną radość. Wydaje mu się, że dopłynął do portu.'],
+      ['Wieża', 4, [], 'Żyje sam między morzem i niebem. Karmi mewy i prawie nie schodzi na ląd.', 'Spokój, ale też obojętność. Powoli przestaje myśleć o świecie.'],
+      ['Paczka', 3, [], 'Dostaje polskie książki w podziękowaniu za datek dla Towarzystwa Polskiego. Wśród nich jest „Pan Tadeusz”.', 'Zdziwienie i wzruszenie. Od lat nie słyszał polskiej mowy.'],
+      ['Lektura', 5, [], 'Czyta inwokację na głos, płacze, a potem śni o rodzinnej wsi. Zapada noc.', 'Szczęście i tęsknotę naraz. Myślami jest w domu.'],
+      ['Ranek', 0, [], 'Budzi go Johns. Latarnia nie świeciła, łódź osiadła na mieliźnie. Skawiński traci posadę.', 'Wstrząs. Przez jedną noc stracił to, o czym marzył.'],
+      ['Nowa droga', 2, [], 'Znów rusza w świat, zgarbiony, ale z błyszczącymi oczami. Pod płaszczem ma książkę.', 'Smutek, a jednocześnie siłę. Odzyskał więź z ojczyzną.']]},
+    quovadis: {os: 'zmiana Winicjusza', pyt: 'Kim jest teraz Winicjusz?', kto: [], e: [
+      ['Zachwyt', 0, [], 'Winicjusz widzi Ligię w domu Aulusów. Chce ją mieć i prosi o pomoc wuja, Petroniusza.', 'Rozpieszczonym patrycjuszem. Myśli o Ligii jak o zdobyczy.'],
+      ['Ucieczka Ligii', 0, [], 'Ligia ma trafić do jego domu, ale chrześcijanie ją odbijają. Wściekły Winicjusz karze niewolników.', 'Człowiekiem gwałtownym, który wyładowuje gniew na słabszych.'],
+      ['Ranny', 2, [], 'Próbuje porwać Ligię z pomocą Chilona. Olbrzym Ursus łamie mu rękę, a chrześcijanie, zamiast się zemścić, opiekują się nim.', 'Kimś zdumionym. Pierwszy raz widzi, że można odpowiedzieć dobrem na zło.'],
+      ['Chrzest', 4, [], 'Uczy się od Piotra i Pawła. Łagodnieje, uwalnia niewolników i przyjmuje chrzest.', 'Człowiekiem, który kocha i szanuje, zamiast posiadać.'],
+      ['Pożar i więzienie', 4, [], 'Rzym płonie. Neron zrzuca winę na chrześcijan. Ligia trafia do więzienia, a Winicjusz próbuje ją ratować.', 'Człowiekiem wiernym, gotowym cierpieć razem z ukochaną.'],
+      ['Arena', 5, [], 'Ursus zabija tura, do którego przywiązano Ligię. Winicjusz pokazuje ludowi swoje blizny i prosi o łaskę.', 'Człowiekiem, który dla miłości rezygnuje z dumy.']]}
   };
   KLOCKI.def('lek-os', {
     opis: 'Przebieg lektury krok po kroku: linia władzy albo ryzyka, znikające osoby i pytanie z odsłanianym komentarzem.',

@@ -87,12 +87,12 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | K02 | Jan Kochanowski — fraszki, pieśni, treny VII i VIII | NOWA | `polski/lekcje/PL_K02_jan_kochanowski_fraszki_piesni_treny_vii.md` | 1 | PUSTY | — |
 | K03 | Adam Mickiewicz — „Świtezianka", „Reduta Ordona" | NOWA (sonety krymskie — wykreślone w 202 | `polski/lekcje/PL_K03_adam_mickiewicz_switezianka_reduta_ordon.md` | 1 | PUSTY | — |
 | K04 | Adam Mickiewicz — „Dziady cz. II" | NOWA | `polski/lekcje_md/POL.05.K04.dziady_cz_ii.md` | 15 | NOWA | — |
-| K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje/PL_K05_adam_mickiewicz_pan_tadeusz_ksiegi_i_ii_.md` | 1 | PUSTY | — |
+| K05 | Adam Mickiewicz — „Pan Tadeusz" (księgi I, II, IV, X, XI, XII) | NOWA | `polski/lekcje_md/POL.05.K05.pan_tadeusz.md` | 17 | NOWA | — |
 | K06 | Aleksander Fredro — „Zemsta" | NOWA | `polski/lekcje_md/POL.05.K06.zemsta.md` | 16 | NOWA | — |
 | K07 | Juliusz Słowacki — „Balladyna" | NOWA | `polski/lekcje_md/POL.05.K07.balladyna.md` | 17 | NOWA | — |
 | K08 | Charles Dickens — „Opowieść wigilijna" | NOWA | `polski/lekcje_md/POL.05.K08.opowiesc_wigilijna.md` | 16 | NOWA | — |
 | K09 | Antoine de Saint-Exupéry — „Mały Książę" | NOWA | `polski/lekcje_md/POL.05.K09.maly_ksiaze.md` | 16 | NOWA | — |
-| K10 | Henryk Sienkiewicz — „Latarnik", „Quo vadis" (fragmenty) | NOWA | `polski/lekcje/PL_K10_henryk_sienkiewicz_latarnik_quo_vadis_fr.md` | 1 | PUSTY | — |
+| K10 | Henryk Sienkiewicz — „Latarnik", „Quo vadis" (fragmenty) | NOWA | `polski/lekcje_md/POL.05.K10.latarnik_quo_vadis.md` | 18 | NOWA | — |
 | K11 | Stefan Żeromski — „Syzyfowe prace" (fragmenty) | NOWA | `polski/lekcje/PL_K11_stefan_zeromski_syzyfowe_prace_fragmenty.md` | 1 | PUSTY | — |
 | K12 | Sławomir Mrożek — „Artysta" | NOWA | `polski/lekcje/PL_K12_slawomir_mrozek_artysta.md` | 1 | PUSTY | — |
 | K13 | Aleksander Kamiński — „Kamienie na szaniec" | NOWA | `polski/lekcje_md/POL.05.K13.kamienie_na_szaniec.md` | 18 | NOWA | — |
