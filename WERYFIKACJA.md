@@ -251,6 +251,8 @@ Zasada: po każdym audycie surowa odpowiedź trafia do `<przedmiot>/plany/audyty
 | chemia | LKO-KRZYWE | Krzywe rozpuszczalności | 2026-12-22 (własny, Claude Opus 5.6) | A4 „138 g” → 142 g; karta „dodajemy/odejmujemy”; klucz diagnozy 1; Ca(OH)₂ 20 °C 0,16 → 0,17 (źródło: tabela rozpuszczalności, Wikipedia); nowe części (§0, O1–O5) bez zewnętrznego W1 | log w lekcji | — |
 | matematyka | MAT-G01 | Twierdzenie Pitagorasa | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-P01 | Procenty | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-R01 | Równania i zadania tekstowe | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| chemia | LKO-ORG08 | Mol, objętość molowa, wzory elementarne | 2026-12-22 (rozbudowa) | rachunki i procenty składu sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | chemia | LKO-METALE | Szereg aktywności metali | 2026-12-22 (własny, Claude Opus 5.6) | „metal z grupy 1/2” → K, Na, Ca (magnez wypiera metale); „10 punktów” przy 5; pasywacja; nowe części (§0, §1.3, O1–O5) bez zewnętrznego W1 | log w lekcji | — |
 | chemia | LKO-PUAPKI | Woda wapienna i wapno | 2026-10-14 (zewnętrzny, blok status) | bez zmian — pary pojęć i równanie mętnienia są w lekcji | `chemia/plany/audyty/LKO_blok_status_audyt_2026-10-14.md` | — |
 | chemia | LKO-STECH | Masy i stechiometria | 2026-10-14 (zewnętrzny, blok status) | bez zmian — wydajność świadomie poza zakresem (notatka dla prowadzącego) | `chemia/plany/audyty/LKO_blok_status_audyt_2026-10-14.md` | — |

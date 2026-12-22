@@ -3,6 +3,7 @@
 Użycie: python3 md2html.py md/N05_sole.md [...]   → dist/N05_sole.html (+ dist/index.html)
 Wspólne: engine/src/lekcja/lekcja.css, lekcja.js (wklejane do każdej lekcji), dist/che-viz.js (z modułów: tools/silnik.py)."""
 import os, re, sys, json, html as H
+import random, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MD = os.path.join(ROOT, 'lessons-md', 'gotowe')
@@ -269,6 +270,15 @@ def merge_cls(at, *cls):
 NAZWANE = {'regula': 'div.rule-box', 'checklista': 'div.checklist', 'bilans': 'div.bil',
            'historia': 'figure.hist-card', 'nie-myl': 'div.dont-confuse', 'wskazowki': 'div.tips-box'}
 
+def kolejnosc_odp(q, poprz=-1):
+    """Kolejność odpowiedzi na ekranie: stałe tasowanie zależne od treści pytania (w md poprawna stoi często pierwsza).
+    Bez tasowania: prawda/fałsz, odpowiedzi z literami i takie, które odsyłają do innych („wszystkie”, „żadna”, „obie”)."""
+    o = list(enumerate(q['o']))
+    if len(o) < 3 or any(re.match(r'\s*[a-dA-D][.)]\s', t) or re.search(r'(?i)powyż|poniż|wszystkie (odp|wymien|trzy|cztery)|żadn[ae] z|obie odp|(?-i:\b[A-D] i [A-D]\b)', t) for _, t in o): return o
+    r = random.Random(zlib.crc32(q['q'].encode('utf-8'))); r.shuffle(o)
+    while [j for j, _ in o].index(q['ok']) == poprz: r.shuffle(o)   # nie dwa razy z rzędu to samo miejsce
+    return o
+
 def container(head, body, ctx):
     hs = head.strip()
     for k, v in NAZWANE.items():
@@ -347,8 +357,10 @@ def container(head, body, ctx):
                 cur['o'].append(s[2:])
             elif s.startswith('! ') and cur is not None: cur['fb'] = s[2:]
         o = []
+        poz = 0
         for i, q in enumerate(qs):
-            ops = ''.join('<button type="button" class="quiz-opt" data-a="%d">%s</button>' % (j, inline(t)) for j, t in enumerate(q['o']))
+            kol = kolejnosc_odp(q, poz); poz = [j for j, _ in kol].index(q['ok'])
+            ops = ''.join('<button type="button" class="quiz-opt" data-a="%d">%s</button>' % (j, inline(t)) for j, t in kol)
             fb = ' data-fb="%s"' % H.escape(inline(q['fb']), quote=True) if q['fb'] else ''
             o.append('<div class="quiz-q" data-ok="%d"%s><h5>%d. %s</h5><div class="quiz-opts">%s</div></div>' % (q['ok'], fb, i + 1, inline(q['q']), ops))
         qid = at.get('id', 'quizWrap'); sid = 'quizScore' if qid == 'quizWrap' else qid + 'Score'

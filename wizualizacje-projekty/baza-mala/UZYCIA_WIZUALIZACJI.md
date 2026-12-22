@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 400 | 254 | 71 | 75 |
+| 406 | 257 | 74 | 75 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -122,6 +122,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `mapa-jonow` (klocek) → N05
 - `mapa-mysli` (klocek) → F01
 - `miareczkowanie-biureta` (klocek) → N04
+- `mol-gazu` (klocek) → LKO_ORG08_mol_gazy
 - `n02-doswiadczenia-v01` (CHE model) → N03
 - `n02-dysocjacja-v01` (CHE model) → N03
 - `n02-otrzymywanie-v01` (CHE model) → N03
@@ -133,6 +134,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `n05-trendy-v01` (CHE model) → C1c_wodorki_typy_reakcji
 - `n05-wodorki-v01` (CHE model) → C1c_wodorki_typy_reakcji
 - `nadmiar-substratu` (klocek) → R07
+- `objetosci-gazow` (klocek) → LKO_ORG08_mol_gazy
 - `od-organizmu-do-genu` (BIO) → BIO.02.L010.dna_od_zera
 - `oko-akomodacja` (BIO) → BIO.07.U08.uklad_nerwowy_i_zmysly
 - `osady-dwie-sole` (klocek) → J03
@@ -162,6 +164,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `wirus-bakteria` (BIO) → BIO.00.REV02.roznorodnosc_zycia
 - `wykres-zdania` (POL) → POL.02.G12.czesci_zdania
 - `wykres-zlozonego` (POL) → POL.02.G15.zdania_wspolrzedne
+- `wzor-z-procentow` (klocek) → LKO_ORG08_mol_gazy
 - `zlewka-predykcja` (klocek) → F01
 - `zobojetnianie-jony` (klocek) → N04
 - `zrodla-zmiennosci` (BIO) → BIO.02.L016A.zmiennosc_dlaczego_potomstwo_nie_jest
@@ -383,6 +386,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `ringMark` (CHE gfx/efekty: chemia)
 - `ripples` (CHE gfx/efekty: chemia)
 - `roundFlask` (CHE gfx/naczynia: chemia)
+- `row-pasek` (klocek: mat_rownania.js)
+- `row-ruch` (klocek: mat_rownania.js)
+- `row-waga` (klocek: mat_rownania.js)
 - `rownania-jonowe-v01` (CHE model: Równania jonowe — wszystkie reakcje z silnika)
 - `safety` (CHE model: Bezpieczeństwo — pierwsza pomoc i zasady)
 - `scale` (CHE gfx/efekty: wspolne)
@@ -652,6 +658,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `mikroskop-model` | BIO | 3 | BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L001.komorka ×1, BIO.01.L008.mikroskop_jak_obserwowac_komorke_a ×1 |
 | `mind-map` | CHE model | 0 | — |
 | `mnso4Naoh` | CHE gfx/reakcje | 0 | — |
+| `mol-gazu` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `molTank` | CHE gfx/naczynia | 0 | — |
 | `molecule-2d` | CHE model | 0 | — |
 | `molecule-cv` | CHE model | 0 | — |
@@ -691,6 +698,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `nh4clNaoh` | CHE gfx/reakcje | 0 | — |
 | `niso4Naoh` | CHE gfx/reakcje | 0 | — |
 | `nukleotyd` | BIO | 2 | BIO.02.L010.dna_od_zera ×1, BIO.02.L011.jak_dna_przechowuje_informacje ×1 |
+| `objetosci-gazow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `obtaining-hcl-steps` | CHE model | 0 | — |
 | `obtaining-three` | CHE model | 0 | — |
 | `od-organizmu-do-genu` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
@@ -749,6 +757,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `ringMark` | CHE gfx/efekty | 0 | — |
 | `ripples` | CHE gfx/efekty | 0 | — |
 | `roundFlask` | CHE gfx/naczynia | 0 | — |
+| `row-pasek` | klocek | 0 | — |
+| `row-ruch` | klocek | 0 | — |
+| `row-waga` | klocek | 0 | — |
 | `rownania-jonowe` | klocek | 7 | C1c_kwasy_zasady_sole ×1, J03 ×2, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
 | `rownania-jonowe-v01` | CHE model | 0 | — |
 | `rozbior-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
@@ -815,6 +826,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `wykres-zlozonego` | POL | 1 | POL.02.G15.zdania_wspolrzedne ×1 |
 | `wymiana-gazowa` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |
 | `wzor-2d` | klocek | 22 | C1c_kwasy_zasady_sole ×2, C1c_wodorki_typy_reakcji ×3, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×2, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×2, LKO_ORG07_cukry ×1, N04 ×6 |
+| `wzor-z-procentow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `zbieranie-gazu` | klocek | 4 | LKO_ORG08_mol_gazy ×1, N01 ×2, N04 ×1 |
 | `zlewka-predykcja` | klocek | 1 | F01 ×1 |
 | `zlewka-rx` | klocek | 41 | C2w_wzor_elementarny_rzeczywisty ×1, F01 ×6, F02 ×3, F03 ×2, F17 ×1, N01 ×1, N02 ×4, N03 ×7, N04 ×4, N05 ×12 |
@@ -1000,7 +1012,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | chemia | LKO_ORG05_kwasy | `bilans-rownania` ×1, `karta-bhp` ×1, `probowki-odczyn` ×1, `wzor-2d` ×1 |
 | chemia | LKO_ORG06_estry | `bilans-rownania` ×1, `estryfikacja` ×1, `karta-bhp` ×1, `wzor-2d` ×2 |
 | chemia | LKO_ORG07_cukry | `haworth` ×1, `karta-bhp` ×1, `wzor-2d` ×1 |
-| chemia | LKO_ORG08_mol_gazy | `kalkulator-mola` ×1, `karta-bhp` ×1, `trojkat-przeliczen` ×2, `zbieranie-gazu` ×1 |
+| chemia | LKO_ORG08_mol_gazy | `kalkulator-mola` ×1, `karta-bhp` ×1, `mol-gazu` ×1, `objetosci-gazow` ×1, `trojkat-przeliczen` ×2, `wzor-z-procentow` ×1, `zbieranie-gazu` ×1 |
 | chemia | LKO_STECH_masy_stechiometria | — |
 | chemia | LKO_SYM-A2_symulacja_etap_II | — |
 | chemia | LKO_Z36_konfiguracje_do_z36 | — |

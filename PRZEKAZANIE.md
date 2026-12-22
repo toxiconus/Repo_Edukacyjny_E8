@@ -1,7 +1,7 @@
 # PRZEKAZANIE — całe repo · 2026-10-21 (stan po sesji z 20.10, gałąź `main`)
 
 ## ⚑ 2026-12-22 — wszystko w `main`
-- Nowy przedmiot `mat`: `matematyka/lekcje_md/` → `python3 narzedzia/zbuduj_wszystkie.py mat`; lekcje MAT-G01 Pitagoras, MAT-P01 Procenty. LKO-KRZYWE i LKO-METALE rozbudowane (interaktywne rysunki, zadania olimpijskie). Szczegóły: `chemia/che-modular/PROGRESS.md` (wpis 2026-12-22).
+- Nowy przedmiot `mat`: `matematyka/lekcje_md/` → `python3 narzedzia/zbuduj_wszystkie.py mat`; lekcje MAT-G01 Pitagoras, MAT-P01 Procenty, MAT-R01 Równania. LKO-KRZYWE, LKO-METALE i LKO-ORG08 rozbudowane (interaktywne rysunki, zadania olimpijskie). Szczegóły: `chemia/che-modular/PROGRESS.md` (wpis 2026-12-22).
 - Czeka: odpowiedzi W1 do `eksport/out/W1_PITAGORAS_KRZYWE.md` i `W1_PROCENTY_METALE.md` (odtworzenie: `python3 eksport/w1_lekcje.py PITAGORAS_KRZYWE <oba pliki md>`).
 
 ## ⚑ PRZEKAZANIE DLA NOWEGO WĄTKU (2026-10-21) — AKTUALNE, czytaj najpierw

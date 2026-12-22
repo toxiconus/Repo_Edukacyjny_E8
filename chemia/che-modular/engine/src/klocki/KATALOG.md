@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (78)
+## Wszystkie klocki (84)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -51,7 +51,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `mapa-jonow` | tabela_rozpuszczalnosci.js | Mapa jonów: wybierasz kation lub anion i widzisz jego ładunek, pochodzenie (z jakiego kwasu lub wodorotlenku), sposób wykrywania oraz jony, z którymi tworzy osad (z tabel | {} | N05×1 |
 | `mapa-mysli` | chemia_wstep.js | Mapa myśli: centralne hasło i gałęzie; kliknięcie gałęzi odsłania jej pojęcia (do samodzielnego uzupełniania w pamięci przed odsłonięciem). | {centrum: 'CHEMIA', galezie: 'skład:pierwiastki,wzory;budowa:atomy,wią | F01×1 |
 | `miareczkowanie-biureta` | miareczkowanie_biureta.js | Miareczkowanie 25 cm³ HCl o stężeniu 0,1 mol/dm³ roztworem NaOH z biurety: spadają krople, kolba zmienia barwę wskaźnika, pH-metr pokazuje pH i objętość titrantu; w punkc | {wskaznik: 'phph'} | N04×1 |
+| `mol-gazu` | mol_gazy.js | Trzy gazy w jednakowych sześcianach: ta sama liczba cząsteczek i ta sama objętość, ale różna masa; suwak zmienia liczbę moli, przełącznik temperaturę. | {n: 1} | LKO×1 |
 | `nadmiar-substratu` | nadmiar_substratu.js | Dwa substraty o podanych masach: który jest ograniczający, ile powstaje produktu i ile nadmiaru zostaje. | {reakcja: 'mg-hcl', mA: 0, mB: 0} | R07×1 |
+| `objetosci-gazow` | mol_gazy.js | Objętości gazów w reakcji: kostki po 1 dm³ przed i po, z nadmiarem jednego substratu; suwaki zmieniają objętości substratów. | {r: 'NH3'} | LKO×1 |
 | `osady-dwie-sole` | osady_dwie_sole.js | Dwie probówki z rozpuszczalnymi solami: model łączy jony na krzyż i sprawdza w tabeli, czy powstaje osad i jakiej barwy. | {} | J03×1 |
 | `palenie` | palenie.js | Palenie metalu: płomień i iskry w barwie zależnej od metalu. | {metal: 'Mg', szer: 480, wys: 300} | N02×1 |
 | `palnik-gazowy` | palnik_gazowy.js | Palnik gazowy (metan): płomień pod zlewką odwróconą z kroplami H₂O, zlewka kontrolna i woda wapienna mętniejąca od CO₂. | {etap: 2, szer: 560, wys: 340, anim: 1} | LKO×1, N01×1, N02×1 |
@@ -78,6 +80,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `reakcje-przewidz` | zlewka_rx.js | Przewidź i sprawdź: wybierasz reakcję kwasu (metal, węglan, tlenek, zasada, sól) i przewidywaną obserwację, a zlewka pokazuje, co naprawdę się dzieje, wraz z równaniem i  | {dur: 6} | N04×1 |
 | `reaktor-tlenku` | okresowy_tlenki.js | Reaktor przewidywania: wybierasz tlenek i odczynnik (woda, kwas, zasada), zapisujesz przewidywanie, a model pokazuje, czy reakcja zachodzi, wraz z uzasadnieniem z charakt | {tlenek: 'CaO'} | N02×1 |
 | `regula-krzyzowa` | regula_krzyzowa.js | Reguła krzyżowa i huśtawka mas: dla dwóch roztworów i stężenia docelowego pokazuje różnice po przekątnych, stosunek mas, masy w gramach i kontrolę bilansem. | {} | R03A×1 |
+| `row-pasek` | mat_rownania.js | Zadanie tekstowe rozrysowane paskami: długość x jest wszędzie taka sama; kroki: oznaczenie, równanie, rozwiązanie, sprawdzenie. | {scena: 'osoby'} | — |
+| `row-ruch` | mat_rownania.js | Dwa pojazdy ruszają naprzeciw siebie; suwak czasu przesuwa je po drodze, a równanie v₁t + v₂t = s daje chwilę spotkania. | {s: 210, v1: 80, v2: 60} | — |
+| `row-waga` | mat_rownania.js | Równanie jako waga szalkowa: paczki x i odważniki; zdejmujesz to samo z obu szalek albo psujesz równowagę, zdejmując z jednej. | {r: 0} | — |
 | `rownania-jonowe` | rownania_jonowe.js | Równania jonowe: po wyborze reakcji pokazuje zapis cząsteczkowy, jonowy pełny z jonami obserwatorowymi i jonowy skrócony. | {reakcja: 0} | C1c×1, J03×2, LKO×1, N03×1, N04×1, N05×1 |
 | `schemat-przemian` | schemat_przemian.js | Schemat dróg: kilka sposobów otrzymania tego samego typu substancji, każdy jako substraty → strzałka → produkty. | {} | C1c×1 |
 | `sklad-procentowy` | sklad_procentowy.js | Masa cząsteczkowa i skład procentowy związku wg wzoru; pasek proporcjonalny do mas pierwiastków. | {wzor: 'H2SO4', przyklady: 'H2O,CO2,H2SO4,Fe2O3,Ca(OH)2'} | C1c×1 |
@@ -92,6 +97,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `uklad-okresowy-54` | okresowy_tlenki.js | Układ okresowy pierwiastków 1–54: komórki kolorowane wg okresu i grupy, bloku, elektronów walencyjnych, promienia, elektroujemności, energii jonizacji lub charakteru tlen | {tryb: 'adres', wybrany: 'Na', tryby: 'adres,blok,wal,r,en,ie,tlenki'} | F04×1, F06×1, N02×1 |
 | `wskazniki-statyw` | kwasy_modele.js | Statyw siedmiu probówek (HCl, ocet, woda, NaCl, soda oczyszczona, woda amoniakalna, NaOH) i wybór wskaźnika (uniwersalny, fenoloftaleina, oranż metylowy); najpierw przewi | {wskaznik: 'uni'} | N03×1, N04×1 |
 | `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×11, N04×6 |
+| `wzor-z-procentow` | mol_gazy.js | Od procentów masowych do wzoru: masa w 100 g, mole atomów, stosunek liczb, wzór elementarny i wzór rzeczywisty z masy molowej; kroki na przycisk. | {z: 'CH2O'} | LKO×1 |
 | `zbieranie-gazu` | zbieranie_gazu.js | Zbieranie gazu: kolba z reakcją, rurka i naczynie ustawione wylotem do góry, do dołu albo nad wodą; werdykt zależy od gęstości i rozpuszczalności gazu. | {gaz: 'H2', metoda: 'auto', gazy: 'H2,O2,CO2,NH3,HCl'} | LKO×1, N01×2, N04×1 |
 | `zlewka-predykcja` | chemia_wstep.js | Najpierw wybierasz, czego spodziewasz się w zlewce, potem animacja pokazuje wynik i porównuje go z przewidywaniem. | {tryb: 'oba'} | F01×1 |
 | `zlewka-rx` | zlewka_rx.js | Doświadczenie w zlewce lub probówce: ciało stałe, bąbelki gazu, piana, opary, ogrzewanie i zmiana barwy cieczy; przycisk „powtórz” odtwarza animację. | {k: 'znHcl', dur: 6} | C2w×1, F01×6, F02×3, F03×2, F17×1, N01×1, N02×4, N03×7, N04×4, N05×12 |

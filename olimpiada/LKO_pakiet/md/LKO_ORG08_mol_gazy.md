@@ -10,10 +10,10 @@ poglebia: "LKO-STECH; LKO-B1B2"
 wlasciciel: "chemia olimpijska LKO"
 zrodla: "Zakres olimpiady kuratoryjnej (etap III) + podstawa programowa"
 opis: "Komplet narzędzi ilościowych: mol i liczba Avogadra, masa molowa, objętość molowa gazów (22,4 dm³/mol), stosunki objętościowe, gęstość względna oraz ustalanie wzorów elementarnych i rzeczywistych."
-stan: "pełna struktura — 2026-10-13, bez audytu W1"
+stan: "pełna struktura — 2026-10-13; rozbudowa 2026-12-22 (Claude Opus 5.6), bez audytu W1"
 kicker: "ORG08 · mol i gazy"
 lead: "Cztery wzory, jeden trójkąt konwersji i procedura ustalania wzorów z procentów — narzędzia, na których stoi każdy arkusz wojewódzki."
-plakietki: ["mol", "objętość molowa"]
+plakietki: [[basic:E8]] [[understand:ROZUMIENIE]] [[exam:OLIMPIADA III]]
 stopka: "LKO-ORG08 · pełna struktura"
 ---
 
@@ -33,10 +33,10 @@ stopka: "LKO-ORG08 · pełna struktura"
 :::
 
 ::: warstwy
-e8 | Mol = porcja 6,02·10²³; M z listy; 22,4 dm³/mol dla gazów; M i m — ta sama liczba, inna jednostka.
-understand | Dlaczego objętości behave jak współczynniki (prawo Avogadra) i dlaczego wzór elementarny nie musi być wzorem rzeczywistym.
-contest | Procedura wzoru z procentów, gęstość względna jako źródło M, łańcuchy z wydajnością — pełny arsenał wojewódzki.
-extra | Sześcian molowy 22,4 dm³, liczba Loschmidta, cząsteczki w kropli wody, definicja mola z 2019 r.
+- e8 | Mol = porcja 6,02·10²³; M z listy; 22,4 dm³/mol dla gazów; M i m — ta sama liczba, inna jednostka.
+- understand | Dlaczego objętości gazów zachowują się jak współczynniki (prawo Avogadra) i dlaczego wzór elementarny nie musi być wzorem rzeczywistym.
+- exam | Procedura wzoru z procentów, gęstość względna jako źródło M, łańcuchy z wydajnością — pełny arsenał wojewódzki.
+- extra | Sześcian molowy 22,4 dm³, liczba Loschmidta, cząsteczki w kropli wody, definicja mola z 2019 r.
 :::
 
 ::: rdzen | Rdzeń lekcji — najpierw to
@@ -44,12 +44,12 @@ extra | Sześcian molowy 22,4 dm³, liczba Loschmidta, cząsteczki w kropli wody
 2. [Objętość molowa i stosunki objętościowe](#objestosc) — prawo Avogadra, gaz–gaz bez moli.
 3. [Gęstość względna](#gestosc) — d = M/M(wzorca), odczytywanie M gazów.
 4. [Wzory elementarne i rzeczywiste](#wzory) — pełna procedura procentów.
-5. [Zadania exam](#zadania) i [zadania adv](#zadania-adv).
+5. [Zadania](#zadania), [zadania konkursowe](#zadania-adv) i [olimpijskie](#olimpijskie).
 :::
 
 ## 0.1 | Jak pracować z lekcją {#jak-pracowac}
 
-To lekcja-rachmistrz serii: bez jej narzędzi zadania wojewódzkie z ORG01–ORG07 zatrzymują się w połowie. Fundament masz z R04 (mol, masa molowa) — tu dochodzą dwie nowości: **objętość molowa gazów** i **wzory elementarne**. Każdą procedurę przećwicz na przykładach z lekcji, a potem na zadanach; kontroluj zawsze jednostki (g, mol, dm³) i rząd wielkości. Karty `odp` otwieraj po własnym zapisie — rachunku nie da się zrozumieć czytając klucz.
+To lekcja-rachmistrz serii: bez jej narzędzi zadania wojewódzkie z ORG01–ORG07 zatrzymują się w połowie. Fundament masz z R04 (mol, masa molowa) — tu dochodzą dwie nowości: **objętość molowa gazów** i **wzory elementarne**. Każdą procedurę przećwicz na przykładach z lekcji, a potem na zadaniach; kontroluj zawsze jednostki (g, mol, dm³) i rząd wielkości. Karty z kluczem otwieraj po własnym zapisie — rachunku nie da się zrozumieć czytając klucz.
 
 ## 0.2 | Diagnoza {#diagnoza}
 
@@ -64,9 +64,28 @@ To lekcja-rachmistrz serii: bez jej narzędzi zadania wojewódzkie z ORG01–ORG
 2. V = 2 · 22,4 = **44,8 dm³** (1 pkt).
 3. Względem wzorca (powietrze M ≈ 29, wodór M = 2); d = M(gazu)/M(powietrza) (1 pkt).
 4. Elementarny — najprostszy stosunek atomów; rzeczywisty — rzeczywista liczba atomów w cząsteczce; przykład: CH₂O wspólne dla kwasu octowego C₂H₄O₂ i glukozy C₆H₁₂O₆ (1 pkt).
-5. CH₂O (1 pkt; procedura w sekcji 4).
+5. CH₂O (1 pkt; procedura w sekcji 3).
 
 **Rozliczenie:** 5 pkt — prosto do zadań exam; 3–4 pkt — pełna praca przez rdzeń; 0–2 pkt — najpierw R04 i R09, potem lekcja od początku.
+:::
+
+## 1.0 | Wykład — po co chemikom mol {#wyklad-zero}
+
+W sklepie nikt nie liczy ziarenek ryżu, tylko waży torebkę. Jajka z kolei sprzedaje się na tuziny, a papier na ryzy. Gdy rzeczy są małe albo jest ich dużo, wygodniej używać porcji o ustalonej liczbie sztuk. Atomy i cząsteczki są tak małe, że w łyżce wody jest ich więcej, niż ktokolwiek mógłby policzyć. Dlatego chemicy umówili się na jedną wielką porcję: **mol**.
+
+**Mol** to 6,02 · 10²³ sztuk. Tuzin to 12, ryza to 500, a mol to 6,02 · 10²³. Sztukami mogą być atomy, cząsteczki albo jony.
+
+Skąd tak dziwna liczba? Dobrano ją tak, żeby łatwo było odważać. Atom węgla ma masę 12 u (jednostek masy atomowej), a mol atomów węgla waży 12 gramów. Cząsteczka wody ma masę 18 u, a mol cząsteczek wody waży 18 gramów. Liczba jest ta sama, zmienia się tylko jednostka. Masę jednego mola nazywamy **masą molową** M i podajemy w g/mol.
+
+Dzięki temu waga zamienia się w licznik cząsteczek. Odważasz 36 g wody, dzielisz przez 18 g/mol i wiesz, że masz 2 mole, czyli dwa razy po 6,02 · 10²³ cząsteczek. To ważne, bo równania reakcji mówią o **sztukach**, a nie o gramach. Zapis N₂ + 3H₂ → 2NH₃ znaczy: na jedną cząsteczkę azotu przypadają trzy cząsteczki wodoru. Tak samo na jeden mol azotu przypadają trzy mole wodoru.
+
+Gazy mają jeszcze jedną wygodną własność. Ich cząsteczki są daleko od siebie, więc o objętości decyduje liczba cząsteczek i warunki, a nie rodzaj gazu. Mol wodoru i mol dwutlenku węgla zajmują w tych samych warunkach tyle samo miejsca, choć drugi waży 22 razy więcej.
+
+@klocek mol-gazu {n="1"} | Trzy gazy, ta sama objętość, inna masa
+@opis Trzy jednakowe sześciany z gazem stoją na wagach: wodór H₂, tlen O₂ i dwutlenek węgla CO₂. W każdym porusza się tyle samo cząsteczek (rysunek pokazuje 12 na 1 mol, to tylko umowny znak). Wagi wskazują 2 g, 32 g i 44 g. Suwak zmienia liczbę moli od 0,25 do 2: rosną wszystkie sześciany naraz. Przełącznik 20 °C powiększa objętość 1 mola z 22,4 do ok. 24 dm³. Wniosek: w tych samych warunkach równe objętości gazów zawierają tyle samo cząsteczek (prawo Avogadra), a masy są różne.
+
+::: karta understand | W skrócie — trzy pytania przy każdym zadaniu
+Co mam: gramy, sztuki czy dm³ gazu? Zamieniam to na mole. Czego szukam? Z moli wychodzę do właściwej jednostki. Współczynników z równania używam tylko na molach (a przy samych gazach także na dm³).
 :::
 
 ## 1 | Wykład — trójkąt konwersji: m–n–N–V {#trojkat}
@@ -79,14 +98,14 @@ R04 dało ci trzy wierzchołki: masa **m** (g), liczba moli **n** (mol), liczba 
 | n (mol) | m (g) | **m = n·M** | odwrotność |
 | n (mol) | N (cząstki) | **N = n·N_A** | N_A = 6,02·10²³ mol⁻¹ |
 | N (cząstki) | n (mol) | **n = N/N_A** | odwrotność |
-| n (mol) | V (dm³) | **V = n·Vₘ** | **tylko gazy**; Vₘ = 22,4 dm³/mol |
+| n (mol) | V (dm³) | **V = n·Vₘ** | **tylko gazy**; Vₘ = 22,4 dm³/mol w warunkach normalnych |
 | V (dm³) | n (mol) | **n = V/Vₘ** | tylko gazy, warunki normalne |
 
 Drogi „na przełaj" — m → N i m → V — zawsze przez mol (dwa kroki). Objętość nie działa dla cieczy i ciał stałych (tam jest własnością indywidualną, nie stałą porcji — porównaj 1 mol wody: 18 g, ale tylko ok. 18 cm³!).
 
-**Warunki normalne** to umowny punkt odniesienia: temperatura 0 °C i ciśnienie ≈ 1013 hPa (1 atm). Przy tych warunkach **każdy gaz** zajmuje Vₘ = 22,4 dm³ na mol — niezależnie, czy to metan, CO₂ czy mieszanina. Przy temperaturze pokojowej objętość molowa jest większa (ok. 24 dm³/mol — wartość orientacyjna; w zadaniach konkursowych domyślnie 22,4).
+**Warunki normalne** to umowny punkt odniesienia: temperatura 0 °C i ciśnienie ≈ 1013 hPa (1 atm). Przy tych warunkach **każdy gaz** zajmuje Vₘ = 22,4 dm³ na mol — niezależnie, czy to metan, CO₂ czy mieszanina. W 20 °C objętość molowa jest większa, ok. 24 dm³/mol, a w 25 °C ok. 24,5 dm³/mol. W innych podręcznikach „warunki standardowe” mogą oznaczać ciśnienie 1000 hPa i wtedy w 0 °C wychodzi 22,7 dm³/mol. Dlatego zawsze sprawdź, jakie warunki podaje zadanie; w konkursach domyślnie jest 22,4.
 
-**Liczba Avogadro:** N_A = 6,02·10²³ mol⁻¹ w rachunkach szkolnych; od reformy SI 2019 r. wartość dokładna: **6,02214076·10²³ mol⁻¹** (mol zdefiniowano właśnie przez tę liczbę — bez uzależnienia od masy wzorca).
+**Liczba Avogadra:** N_A = 6,02·10²³ mol⁻¹ w rachunkach szkolnych; od reformy SI 2019 r. wartość dokładna: **6,02214076·10²³ mol⁻¹** (mol zdefiniowano właśnie przez tę liczbę — bez uzależnienia od masy wzorca).
 
 ### Najczęstsze pułapki
 
@@ -102,7 +121,7 @@ Gramy → mole: dziel przez M. Mole → gramy: mnoż przez M. Mole → cząstki:
 :::
 
 ::: karta extra | Sześcian molowy — 22,4 dm³ w rękach
-22,4 dm³ to sześcian o boku ok. 28,2 cm (∛22400 ≈ 28,2) — klasyczna kostka do gry. W takiej przestrzeni, w warunkach normalnych, mieści się dokładnie 6,02·10²³ cząsteczek **dowolnego** gazu. W 1 cm³ tego samego gazu „upchnięto"by ok. 2,7·10¹⁹ cząsteczek (6,02·10²³/22400 ≈ 2,69·10¹⁹ — tzw. liczba Loschmidta; wartość zaokrąglona, do weryfikacji): to rząd wielkości 10¹⁹ cząsteczek.
+22,4 dm³ to sześcian o boku ok. 28,2 cm (∛22400 ≈ 28,2), czyli mniej więcej wielkość małego kartonu na przesyłkę. W takiej przestrzeni, w warunkach normalnych, mieści się około 6,02·10²³ cząsteczek **dowolnego** gazu. W 1 cm³ tego samego gazu mieści się ok. 2,7·10¹⁹ cząsteczek (6,02·10²³/22400 ≈ 2,69·10¹⁹ — tzw. liczba Loschmidta; wartość zaokrąglona, do weryfikacji): to rząd wielkości 10¹⁹ cząsteczek.
 :::
 
 ::: karta extra | Cząsteczki w kropli — rachunek, który robi wrażenie
@@ -116,12 +135,12 @@ Słowo „mol” wprowadził niemiecki chemik fizyczny Wilhelm Ostwald (ok. 1893
 @klocek kalkulator-mola {subst="1"} | Kalkulator mola: m, n, N, V gazu
 @opis Pola masy molowej, masy, liczby moli i objętości gazu dla wybranej substancji (H₂O, CO₂, O₂, CH₄, NaCl): zmiana jednej wartości przelicza pozostałe, a pod polami stoją wzory n = m/M, N = n·N_A i V = n·22,4 dm³/mol; objętość dotyczy gazów w warunkach normalnych (0 °C, 1013 hPa).
 
-@klocek trojkat-przeliczen {wzor="mol"} | Trójkąt: m, n, M
-@opis Trójkąt z trzema polami: masa m u góry, liczba moli n i masa molowa M na dole; zasłonięcie jednej wielkości pokazuje wzór na jej obliczenie.
+@klocek trojkat-przeliczen {wzor="mol"} | Droga m → n → N: wybierz „mam” i „szukam”
+@opis Droga przeliczeń: masa m (g) po lewej, liczba moli n (mol) pośrodku, liczba cząstek N po prawej. Strzałki górne: dzielenie przez M i mnożenie przez liczbę Avogadra; dolne: działania odwrotne. Po wybraniu „Mam” i „Szukam” droga się podświetla, a pod spodem są kroki z przykładem: 36 g wody to 2 mol, czyli 12,04 · 10²³ cząsteczek. Wniosek: każda droga prowadzi przez mole.
 
 ## 2 | Wykład — objętość molowa i stosunki objętościowe {#objestosc}
 
-**Prawo Avogadro:** w równych objętościach różnych gazów (te same T i p) jest **ta sama liczba cząsteczek**. Skąd to wiadomo? Z tysięcy pomiarów reakcji gazowych — i właśnie to prawo wyjaśnia najpraktyczniejszy wniosek olimpijski:
+**Prawo Avogadra:** w równych objętościach różnych gazów (te same T i p) jest **ta sama liczba cząsteczek**. Skąd to wiadomo? Z tysięcy pomiarów reakcji gazowych — i właśnie to prawo wyjaśnia najpraktyczniejszy wniosek olimpijski:
 
 **W reakcji, w której substraty i produkty są gazami, stosunek objętości = stosunek współczynników równania.**
 
@@ -131,9 +150,20 @@ Nie trzeba liczyć moli, mas ani objętości molowych — objętości zachowują
 - synteza amoniaku: N₂ + 3H₂ → 2NH₃ → z 10 dm³ N₂ i 30 dm³ H₂: **20 dm³** NH₃ (spadek objętości 40 → 20 dm³ — typowe pytanie o zmianę objętości);
 - addycja HCl do propenu (ORG02): 1 : 1 — z 5,6 dm³ propenu przy 5,6 dm³ HCl: 5,6 dm³ chloropropanu (1 cząsteczka → 1 cząsteczka).
 
+@klocek objetosci-gazow {r="NH3"} | Zmieszaj gazy: co przereaguje, co zostanie, ile powstanie
+@opis Każda niebieska kostka to 1 dm³ gazu z narysowaną cząsteczką. U góry objętości substratów, u dołu gazy po reakcji; nadmiar ma przerywaną pomarańczową ramkę. Dla startowych 2 dm³ N₂ i 6 dm³ H₂ powstają 4 dm³ NH₃, więc objętość spada z 8 do 4 dm³. Do wyboru synteza amoniaku oraz spalanie wodoru, CO, metanu i propanu; suwaki od 0 do 10 dm³. Woda po ochłodzeniu nie liczy się do gazów. Wniosek: gazy reagują w stosunku objętości równym stosunkowi współczynników, a gdy jednego jest za dużo, nadmiar zostaje.
+
+**Spróbuj:** ustaw 5 dm³ N₂ i 6 dm³ H₂. Czego zabraknie pierwszego i ile gazu zostanie w naczyniu?
+
+::: odp | Odpowiedź
+Na 6 dm³ H₂ potrzeba 2 dm³ N₂, więc pierwszy kończy się wodór. Zostają 3 dm³ N₂ i powstają 4 dm³ NH₃, razem 7 dm³ gazów.
+:::
+
 Kontrola sensu: objętości się **nie zmieniają w stosunku mas** — masa gazu w 22,4 dm³ zależy od M (metan 16 g, CO₂ 44 g); objętość mówi tylko o liczbie cząstek.
 
-**Gęstość względna** — sposób na M nieznanego gazu:
+### Gęstość względna {#gestosc}
+
+To sposób na M nieznanego gazu:
 
 **d = M(gazu) / M(wzorca)** — „ile razy gaz cięższy od wzorca".
 
@@ -146,7 +176,7 @@ Wzorce i ich M: **powietrze ≈ 29 g/mol** (średnia mieszaniny 78% N₂ — 28,
 | propan C₃H₈ | 44 | 1,52 (cięższy) | 22 |
 | CO₂ | 44 | 1,52 | 22 |
 
-Odczyt odwrotny: **M = d · M(wzorca)** — gaz o d = 1,52 względem powietrza ma M = 1,52 · 29 ≈ 44. To brama do wzorów rzeczywistych (sekcja 4).
+Odczyt odwrotny: **M = d · M(wzorca)** — gaz o d = 1,52 względem powietrza ma M = 1,52 · 29 ≈ 44. To brama do wzorów rzeczywistych (sekcja 3).
 
 ::: karta understand | W skrócie — gaz–gaz w trzech krokach bez moli
 (1) Zbilansuj równanie. (2) Objętości gazów przepisz proporcjonalnie do współczynników (dm³ jak mole). (3) Para wodna po ochłodzeniu — ciecz: wyłącz ją z bilansu objętości. Przykład: 10 dm³ butanu (2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O): O₂ = 10·13/2 = 65 dm³; CO₂ = 10·8/2 = 40 dm³; H₂O — pomijamy w objętościach.
@@ -156,8 +186,8 @@ Odczyt odwrotny: **M = d · M(wzorca)** — gaz o d = 1,52 względem powietrza m
 „1 mol wody ma 22,4 dm³" — błąd. Vₘ = 22,4 dm³/mol działa **wyłącznie dla gazów**. 1 mol wody to 18 g i ok. 18 cm³ (gęstość 1 g/cm³); 1 mol glukozy — ok. 120 cm³ (M = 180, gęstość ~1,5 g/cm³ — orientacyjnie). Objętość cieczy/ciała stałego zależy od upakowania cząsteczek; objętość gazu — tylko od ich liczby. W zadaniach: V = n·22,4 piszemy tylko przy symbolu gazu (CO₂(g), H₂(g), NH₃(g)).
 :::
 
-@klocek trojkat-przeliczen {wzor="gaz"} | Trójkąt: V, n, Vm
-@opis Trójkąt dla gazu w warunkach normalnych (0 °C, 1013 hPa): objętość V u góry, liczba moli n i objętość molowa 22,4 dm³/mol na dole; V = n · 22,4 i n = V / 22,4.
+@klocek trojkat-przeliczen {wzor="gaz"} | Droga m → n → V dla gazu
+@opis Droga przeliczeń dla gazu w warunkach normalnych (0 °C, 1013 hPa): masa m po lewej, liczba moli n pośrodku, objętość V (dm³) po prawej; strzałki: dzielenie przez M, mnożenie przez 22,4 dm³/mol i działania odwrotne. Przykład: 88 g CO₂ to 2 mol, czyli 44,8 dm³. Wniosek: od masy do objętości idzie się dwoma krokami, przez mole.
 
 ## 3 | Wykład — wzory elementarne i rzeczywiste: procedura procentów {#wzory}
 
@@ -172,6 +202,9 @@ Procedura z procentów masowych (klasyka wojewódzka — krok po kroku):
 3. Podziel wszystkie wyniki przez **najmniejszy** → stosunek elementarny (zaokrąglaj do bliskich liczb całkowitych; 0,5 lub 0,33/0,67 podpowiedzi mnożenie ×2/×3).
 4. Zapisz **wzór elementarny** i policz M(elementarnego).
 5. Jeśli masz **M rzeczywiste** (z gęstości względnej albo danych) → k = M/M(el.) → **wzór rzeczywisty**.
+
+@klocek wzor-z-procentow {z="CH2O"} | Od procentów do wzoru: pięć kroków na przyciskach
+@opis Paski pierwiastków dla 100 g związku. Najpierw masy: C 40 g, H 6,7 g, O 53,3 g. Po podzieleniu przez masy atomowe paski zmieniają długość: C 3,33 mol, H 6,7 mol, O 3,33 mol. Potem stosunek 1 : 2 : 1, wzór elementarny CH₂O o masie 30 g/mol i na końcu wzór rzeczywisty z masy molowej: dla 60 g/mol k = 2, czyli C₂H₄O₂. Do wyboru też M = 180 (glukoza), węglowodór o M = 56 i związek z azotem o M = 31. Wniosek: procenty masowe mówią o gramach, a wzór o liczbie atomów, dlatego trzeba podzielić przez masy atomowe.
 
 **Przykład 1 — domknięcie ORG05.** Związek: 40,0% C, 6,7% H, 53,3% O; M = 60 g/mol.
 
@@ -303,24 +336,60 @@ Do instalacji wchodzi **11,2 dm³ etenu** (warunki normalne; Vₘ = 22,4 dm³/mo
 (f) Dibromoetan: 0,05 mol · 188 = 9,4 g; razem produkty: 29,0 + 9,4 = **38,4 g**. Wynik ucznia (ok. 45 g) jest zawyżony — błąd w rachunku masy (1 pkt).
 :::
 
+### Zadania olimpijskie {#olimpijskie}
+
+Zadania autorskie. Warunki normalne, Vₘ = 22,4 dm³/mol. Masy atomowe: H 1, C 12, O 16, Ca 40.
+
+::: adv | Zadanie O1 (4 pkt) — mieszanina dwóch gazów | poziom olimpijski
+Mieszanina CO i CO₂ ma gęstość względem wodoru równą 18. Oblicz zawartość obu gazów w procentach objętościowych.
+
+**Rozwiązanie.** Średnia masa molowa: 18 · 2 = 36 g/mol. Niech x oznacza ułamek objętościowy (równy molowemu) CO: 28x + 44(1 − x) = 36, więc 16x = 8, x = 0,5. Mieszanina zawiera **50% CO i 50% CO₂** objętościowo.
+
+**Punktacja:** 1 pkt za masę 36 g/mol, 1 pkt za równanie, 1 pkt za rozwiązanie, 1 pkt za odpowiedź. **Pułapka:** to nie są procenty masowe (CO₂ stanowi 44/72 ≈ 61% masy).
+:::
+
+::: adv | Zadanie O2 (4 pkt) — co zostało po wybuchu | poziom olimpijski
+10 dm³ mieszaniny wodoru i tlenu zapalono. Po ochłodzeniu do warunków początkowych zostało 1 dm³ gazu, w którym żarzące się łuczywko zapłonęło. Podaj skład mieszaniny przed reakcją.
+
+**Rozwiązanie.** Łuczywko wskazuje tlen, więc tlen był w nadmiarze. Przereagowało 10 − 1 = 9 dm³ gazów. 2H₂ + O₂ → 2H₂O, stosunek 2 : 1, czyli 6 dm³ H₂ i 3 dm³ O₂. Tlenu było 3 + 1 = 4 dm³. Mieszanina: **6 dm³ H₂ i 4 dm³ O₂**.
+
+**Punktacja:** 1 pkt za rozpoznanie tlenu, 1 pkt za równanie, 1 pkt za podział 9 dm³, 1 pkt za wynik. **Pułapka:** woda po ochłodzeniu jest cieczą, więc nie wlicza się do pozostałego gazu.
+:::
+
+::: adv | Zadanie O3 (4 pkt) — nieznany węglowodór | poziom olimpijski
+Do spalenia 10 cm³ gazowego węglowodoru zużyto 50 cm³ tlenu i otrzymano 30 cm³ CO₂ (objętości w tych samych warunkach). Ustal wzór węglowodoru.
+
+**Rozwiązanie.** Stosunek objętości to stosunek cząsteczek: 1 cząsteczka węglowodoru, 5 O₂, 3 CO₂. Są więc 3 atomy C. W 5 cząsteczkach O₂ jest 10 atomów O, w 3 CO₂ jest ich 6, zostają 4, czyli powstały 4 cząsteczki H₂O i 8 atomów H. Wzór: **C₃H₈** (propan). Sprawdzenie: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.
+
+**Punktacja:** 1 pkt za stosunek 1 : 5 : 3, 1 pkt za liczbę C, 1 pkt za bilans tlenu, 1 pkt za wzór. **Pułapka:** objętości wody się nie podaje, trzeba ją policzyć z bilansu tlenu.
+:::
+
+::: adv | Zadanie O4 (4 pkt) — skała, kwas i wydajność | poziom olimpijski
+Próbka wapienia o masie 12,5 g zawiera 80% CaCO₃ (reszta nie reaguje z kwasem). Zalano ją nadmiarem kwasu solnego. Jaką objętość CO₂ otrzymano, jeśli zebrano 90% ilości teoretycznej?
+
+**Rozwiązanie.** CaCO₃: 0,8 · 12,5 = 10 g, M = 100 g/mol, n = 0,1 mol. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑, więc teoretycznie 0,1 mol CO₂, czyli 2,24 dm³. Zebrano 0,9 · 2,24 = 2,016 ≈ **2,02 dm³**.
+
+**Punktacja:** 1 pkt za masę CaCO₃, 1 pkt za równanie i mole, 1 pkt za objętość teoretyczną, 1 pkt za wydajność. **Pułapka:** dwa różne procenty: czystość liczy się od masy próbki, a wydajność od wyniku teoretycznego.
+:::
+
 ## 7 | Fiszki
 
 ::: fiszki
-Definicja mola? | porcja 6,02·10²³ cząstek (atomów, cząsteczek, jonów) | definicje
-Liczba Avogadra (szkolna i dokładna)? | 6,02·10²³ mol⁻¹; dokładnie 6,02214076·10²³ (SI 2019) | definicje
-Wzory konwersji m–n? | n = m/M; m = n·M | rachunek
-Wzory konwersji n–N? | N = n·N_A; n = N/N_A | rachunek
-Wzory konwersji n–V (gazy)? | V = n·22,4; n = V/22,4 — tylko gazy! | rachunek
-Vₘ i warunki normalne? | 22,4 dm³/mol przy 0 °C i ≈1013 hPa | gazy
-Stosunki objętościowe gaz–gaz? | równe stosunkom współczynników równania (prawo Avogadro) — bez liczenia moli | gazy
-Gęstość względna — wzory? | d = M/M(wzorca); M = d·29 (powietrze) lub d·2 (wodór) | gazy
-M powietrza (średnia)? | ok. 29 g/mol (78% N₂ + 21% O₂) | gazy
-Wzór elementarny? | najprostszy całkowity stosunek atomów (CH₂O) | wzory
-Wzór rzeczywisty? | rzeczywista liczba atomów; M = k · M(elementarnego) | wzory
-Procedura procentów — krok 2? | przelicz masy na mole atomów: n = m/A, potem dziel przez najmniejsze | wzory
-CH₂O — o którym związku mówi? | o proporcji; rzeczywiście: C₂H₄O₂ (kwas octowy, M = 60) i C₆H₁₂O₆ (glukoza, M = 180) | wzory
-1 mol wody — ile g i ile cm³? | 18 g; ok. 18 cm³ (Vₘ = 22,4 tylko dla gazów!) | pułapki
-Para wodna w spalinach — objętość? | nie liczy się (po ochłodzeniu ciecz) | pułapki
+Definicja mola? | porcja 6,02·10²³ cząstek (atomów, cząsteczek, jonów) | basic:podstawa
+Liczba Avogadra (szkolna i dokładna)? | 6,02·10²³ mol⁻¹; dokładnie 6,02214076·10²³ (SI 2019) | basic:podstawa
+Wzory konwersji m–n? | n = m/M; m = n·M | basic:podstawa
+Wzory konwersji n–N? | N = n·N_A; n = N/N_A | basic:podstawa
+Wzory konwersji n–V (gazy)? | V = n·22,4; n = V/22,4 — tylko gazy! | basic:podstawa
+Vₘ i warunki normalne? | 22,4 dm³/mol przy 0 °C i ≈1013 hPa | exam:gazy
+Stosunki objętościowe gaz–gaz? | równe stosunkom współczynników równania (prawo Avogadra) — bez liczenia moli | exam:gazy
+Gęstość względna — wzory? | d = M/M(wzorca); M = d·29 (powietrze) lub d·2 (wodór) | exam:gazy
+M powietrza (średnia)? | ok. 29 g/mol (78% N₂ + 21% O₂) | exam:gazy
+Wzór elementarny? | najprostszy całkowity stosunek atomów (CH₂O) | understand:wzory
+Wzór rzeczywisty? | rzeczywista liczba atomów; M = k · M(elementarnego) | understand:wzory
+Procedura procentów — krok 2? | przelicz masy na mole atomów: n = m/A, potem dziel przez najmniejsze | understand:wzory
+CH₂O — o którym związku mówi? | o proporcji; rzeczywiście: C₂H₄O₂ (kwas octowy, M = 60) i C₆H₁₂O₆ (glukoza, M = 180) | understand:wzory
+1 mol wody — ile g i ile cm³? | 18 g; ok. 18 cm³ (Vₘ = 22,4 tylko dla gazów!) | warning:pułapki
+Para wodna w spalinach — objętość? | nie liczy się (po ochłodzeniu ciecz) | warning:pułapki
 :::
 
 ## 8 | Test kontrolny
@@ -330,26 +399,36 @@ Para wodna w spalinach — objętość? | nie liczy się (po ochłodzeniu ciecz)
 + 22,4 dm³/mol
 - 22,4 cm³/mol
 - 24 mol/dm³
+- 6,02 dm³/mol
+! 0 °C i 1013 hPa. Zwróć uwagę na jednostkę: dm³ na mol.
 
 ? Z 10 dm³ propanu po spalaniu powstanie (C₃H₈ + 5O₂ → 3CO₂ + 4H₂O):
 + 30 dm³ CO₂
 - 15 dm³ CO₂
 - 50 dm³ CO₂
+- 10 dm³ CO₂
+! Współczynniki 1 : 3, więc 3 · 10 dm³. 50 dm³ to objętość potrzebnego tlenu.
 
 ? Gaz o gęstości względnej d = 0,55 względem powietrza jest:
 + lżejszy od powietrza (możliwy metan)
 - cięższy od powietrza (możliwy propan)
 - niemożliwy do ustalenia bez próby
+- dwa razy cięższy od wodoru
+! d < 1 znaczy lżejszy od powietrza; M = 0,55 · 29 ≈ 16 g/mol.
 
 ? Wzór elementarny CH₂O odpowiada rzeczywistemu:
 + C₂H₄O₂ (kwas octowy) przy M = 60 g/mol
 - wyłącznie formaldehydowi, zawsze
 - C₃H₆O₃ przy M = 60 g/mol
+- C₆H₁₂O₆ przy M = 60 g/mol
+! k = 60 : 30 = 2, czyli C₂H₄O₂. Dla C₃H₆O₃ masa molowa to 90, a dla C₆H₁₂O₆ to 180.
 
 ? Do ustalenia wzoru rzeczywistego oprócz procentów masowych potrzebne jest:
 + masa molowa (np. z gęstości względnej)
 - objętość próbki
 - temperatura topnienia
+- barwa związku
+! Procenty dają tylko stosunek atomów. Dopiero M mówi, ile razy go powtórzyć.
 :::
 
 ## 9 | Słownik
@@ -360,7 +439,7 @@ liczba Avogadra (N_A) :: liczba cząstek w molu; 6,02·10²³ mol⁻¹ (dokładn
 masa molowa (M) :: masa jednego mola w g/mol; liczbowo równa masie cząsteczkowej/atomowej.
 objętość molowa (Vₘ) :: objętość jednego mola gazu: 22,4 dm³/mol w warunkach normalnych — tylko dla gazów.
 warunki normalne :: 0 °C i ciśnienie ≈ 1013 hPa; punkt odniesienia Vₘ = 22,4 dm³/mol.
-prawo Avogadro :: w równych objętościach gazów (te T, p) jest ta sama liczba cząsteczek; stąd stosunki objętościowe = stosunki molowe.
+prawo Avogadra :: w równych objętościach gazów (te T, p) jest ta sama liczba cząsteczek; stąd stosunki objętościowe = stosunki molowe.
 stosunek objętościowy :: proporcja objętości gazów w reakcji, równa proporcji współczynników równania.
 gęstość względna (d) :: stosunek gęstości gazu do gęstości wzorca (powietrze M ≈ 29, wodór M = 2); d = M/M(wzorca), liczba bez jednostki.
 wzór elementarny :: najprostszy całkowity stosunek atomów w związku (CH₂O); niekoniecznie wzór cząsteczki.
@@ -369,6 +448,20 @@ stosunek molowy :: proporcja moli substratów/produktów wynikająca ze współc
 liczba Loschmidta :: liczba cząsteczek gazu w 1 cm³ w warunkach normalnych (ok. 2,7·10¹⁹ — zaokrąglona).
 gęstość absolutna :: masa jednostki objętości gazu: ρ = M/22,4 g/dm³ (warunki normalne) — odróżniać od d.
 :::
+
+## Źródła {#zrodla}
+
+- ZPE, materiał o warunkach normalnych (zpe.gov.pl/a/przeczytaj/DnnHKdhhi): 0 °C i 1013,25 hPa, 22,4 dm³ na mol, uwaga o różnych definicjach w podręcznikach (wynik wyszukiwania 2026-12-22).
+- Pearson, „Molar volume calculator” oraz Alloprof, „The Molar Volume of a Gas”: 22,414 dm³ (1 atm), 22,711 dm³ (1 bar), 24,5 dm³ (25 °C) (wyniki wyszukiwania).
+- Zakres LKO 2026/27, etap III: mol, masa molowa, objętość molowa, wzory elementarne i rzeczywiste.
+
+## LOG ZMIAN — 2026-12-22
+
+**Dodano:** wykład od zera (§1.0), trzy interaktywne rysunki (`mol-gazu`, `objetosci-gazow`, `wzor-z-procentow`), zadania olimpijskie O1–O4, informacje zwrotne i czwartą odpowiedź w teście, źródła.
+
+**Poprawiono:** angielskie słowo „behave” w treści; puste karty warstw (zły zapis); plakietki; „prawo Avogadro” → „prawo Avogadra”; porównanie sześcianu 28 cm do kostki do gry; opisy rysunków niezgodne z nową wersją drogi m–n–V; dopisane inne warunki (24,5 i 22,7 dm³/mol).
+
+**Usunięto:** nic. Poprzednia wersja: `chemia/plany/LKO-ORG08_materialy_robocze_v1.md`.
 
 ## Do weryfikacji
 

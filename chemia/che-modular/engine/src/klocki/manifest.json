@@ -72,7 +72,9 @@
     "zobojetnianie_jony.js": "zobojętnianie w skali jonów: H₃O⁺ + OH⁻ → 2 H₂O, Na⁺ i Cl⁻ bez zmian; porcje kwasu na przycisk",
     "mat_pitagoras.js": "matematyka: twierdzenie Pitagorasa — pit-kwadraty, pit-dowod, pit-znajdz, pit-polowki",
     "szereg_metali.js": "szereg aktywności metali: szereg-metali (metal + roztwór, reguły A–C), plytka-masa, cykl-miedzi",
-    "mat_procenty.js": "matematyka: procenty — proc-setka, proc-zmiany, proc-punkty"
+    "mat_procenty.js": "matematyka: procenty — proc-setka, proc-zmiany, proc-punkty",
+    "mol_gazy.js": "mol i gazy: mol-gazu (prawo Avogadra), objetosci-gazow (z nadmiarem), wzor-z-procentow",
+    "mat_rownania.js": "matematyka: równania — row-waga, row-pasek, row-ruch"
   },
   "lekcje": {
     "P01": [
@@ -169,7 +171,8 @@
       "trojkat_przeliczen.js",
       "kalkulator_mola.js",
       "zbieranie_gazu.js",
-      "karta_bhp.js"
+      "karta_bhp.js",
+      "mol_gazy.js"
     ],
     "LKO-ORG02": [
       "klocki.js",
@@ -586,6 +589,12 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_procenty.js"
+    ],
+    "MAT-R01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_rownania.js"
     ]
   },
   "css": [

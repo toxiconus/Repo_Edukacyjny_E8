@@ -97,3 +97,5 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `pit-kwadraty`, `pit-dowod`, `pit-znajdz`, `pit-polowki` | mat_pitagoras.js | Matematyka: twierdzenie Pitagorasa |
 | `szereg-metali`, `plytka-masa`, `cykl-miedzi` | szereg_metali.js | Szereg aktywności: metal + roztwór, bilans masy płytki, obieg miedzi |
 | `proc-setka`, `proc-zmiany`, `proc-punkty` | mat_procenty.js | Matematyka: procenty |
+| `mol-gazu`, `objetosci-gazow`, `wzor-z-procentow` | mol_gazy.js | Prawo Avogadra, objętości gazów z nadmiarem, wzór z procentów masowych |
+| `row-waga`, `row-pasek`, `row-ruch` | mat_rownania.js | Matematyka: równania i zadania tekstowe |

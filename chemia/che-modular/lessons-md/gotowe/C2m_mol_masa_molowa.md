@@ -89,8 +89,8 @@ $$N = n \cdot N_A$$
 
 $$V = n \cdot 22{,}4\ \text{dm}^3/\text{mol}$$
 
-@klocek trojkat-przeliczen {wzor="mol"} | Trójkąt: m, n, M
-@opis Trójkąt z trzema polami: masa m u góry, liczba moli n i masa molowa M na dole; zasłonięcie jednej wielkości pokazuje, jak ją obliczyć: m = n · M, n = m / M, M = m / n.
+@klocek trojkat-przeliczen {wzor="mol"} | Droga m → n → N: wybierz „mam” i „szukam”
+@opis Droga przeliczeń: masa m (g) po lewej, liczba moli n (mol) pośrodku, liczba cząstek N po prawej. Strzałki górne: dzielenie przez M i mnożenie przez liczbę Avogadra; dolne: działania odwrotne. Po wybraniu „Mam” i „Szukam” droga się podświetla, a pod spodem są kroki z przykładem: 36 g wody to 2 mol, czyli 12,04 · 10²³ cząsteczek. Wniosek: każda droga prowadzi przez mole.
 
 ### 4. Przykłady przeliczeń
 
@@ -152,8 +152,8 @@ Współczynniki w równaniu reakcji określają **stosunek liczby moli** substra
 
 Z prawa Avogadra wynika, że 1 mol dowolnego gazu w warunkach normalnych zajmuje **22,4 dm³** — niezależnie od tego, czy to H₂, O₂, CO₂ czy N₂.
 
-@klocek trojkat-przeliczen {wzor="gaz"} | Trójkąt: V, n, Vm
-@opis Trójkąt dla gazu w warunkach normalnych (0 °C, 1013 hPa): objętość V u góry, liczba moli n i objętość molowa 22,4 dm³/mol na dole; V = n · 22,4, n = V / 22,4.
+@klocek trojkat-przeliczen {wzor="gaz"} | Droga m → n → V dla gazu
+@opis Droga przeliczeń dla gazu w warunkach normalnych (0 °C, 1013 hPa): masa m po lewej, liczba moli n pośrodku, objętość V (dm³) po prawej; strzałki: dzielenie przez M, mnożenie przez 22,4 dm³/mol i działania odwrotne. Przykład: 88 g CO₂ to 2 mol, czyli 44,8 dm³. Wniosek: od masy do objętości idzie się dwoma krokami, przez mole.
 
 ::: ciekawostka
 W warunkach standardowych (25 °C, 1000 hPa) objętość molowa wynosi ok. 24,8 dm³/mol. Według IUPAC z 1982 r. (0 °C, 1 bar) jest to 22,71 dm³/mol, a w tej lekcji stosujemy klasyczne warunki normalne 0 °C, 1013 hPa i wartość 22,4 dm³/mol.

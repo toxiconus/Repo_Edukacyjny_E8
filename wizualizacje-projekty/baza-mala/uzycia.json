@@ -263,6 +263,9 @@
   "gra-klasyfikacja": "klocek",
   "haworth": "klocek",
   "krzyzowka-mendla": "klocek",
+  "mol-gazu": "klocek",
+  "objetosci-gazow": "klocek",
+  "wzor-z-procentow": "klocek",
   "kalkulator-mola": "klocek",
   "plomien": "klocek",
   "szereg-metali": "klocek",
@@ -289,6 +292,9 @@
   "pit-polowki": "klocek",
   "estryfikacja": "klocek",
   "palniki": "klocek",
+  "row-waga": "klocek",
+  "row-pasek": "klocek",
+  "row-ruch": "klocek",
   "proc-setka": "klocek",
   "proc-zmiany": "klocek",
   "proc-punkty": "klocek",
@@ -781,6 +787,15 @@
   "krzyzowka-mendla": {
    "BIO.01.B1b.krzyzowki_mendel": 2
   },
+  "mol-gazu": {
+   "LKO_ORG08_mol_gazy": 1
+  },
+  "objetosci-gazow": {
+   "LKO_ORG08_mol_gazy": 1
+  },
+  "wzor-z-procentow": {
+   "LKO_ORG08_mol_gazy": 1
+  },
   "kalkulator-mola": {
    "C2m_mol_masa_molowa": 1,
    "LKO_ORG08_mol_gazy": 1
@@ -865,6 +880,9 @@
    "F07": 1,
    "P01": 1
   },
+  "row-waga": {},
+  "row-pasek": {},
+  "row-ruch": {},
   "proc-setka": {},
   "proc-zmiany": {},
   "proc-punkty": {},
@@ -1474,6 +1492,9 @@
   "pit-dowod",
   "pit-znajdz",
   "pit-polowki",
+  "row-waga",
+  "row-pasek",
+  "row-ruch",
   "proc-setka",
   "proc-zmiany",
   "proc-punkty",
@@ -1533,6 +1554,9 @@
   "uklad-okresowy",
   "profil-energii",
   "haworth",
+  "mol-gazu",
+  "objetosci-gazow",
+  "wzor-z-procentow",
   "szereg-metali",
   "plytka-masa",
   "cykl-miedzi",
