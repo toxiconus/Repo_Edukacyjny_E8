@@ -1,240 +1,373 @@
 ---
-kod: PL.D13
-przedmiot: język polski
-blok: D
-numer: 13
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: POL-D01–D12
+kod: POL-D13
+tytul: Arkusz ćwiczeniowy nr 1: dwa teksty, 17 zadań, wypracowanie
+lead: Cały egzamin w pigułce. Dwa krótkie teksty o czasie, zadania każdego typu i karta punktów, która powie ci, co powtórzyć.
+plakietki: [[basic:E8]] [[understand:POWTÓRKA]] [[exam:45 PUNKTÓW]]
+typ: test
+zakres: podstawa programowa: czytanie, interpretacja, kształcenie językowe, krótka forma użytkowa, streszczenie, lektura obowiązkowa, wypracowanie; układ punktów jak w arkuszu egzaminu ósmoklasisty
+powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), odpowiedź (D04), rozprawka (D05), opowiadanie (D06), krótkie formy (D09), streszczenie (D10), lektura (D11), korekta (D12), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: lekcje D01–D06 i D09–D12
+opis: Autorski arkusz ćwiczeniowy z dwoma tekstami, 17 zadaniami za 25 punktów i dwoma tematami wypracowania, klucz z punktacją, karta wyników z diagnozą, pułapki w poleceniach
+zrodla: Teksty i zadania własne; układ punktów według próbnego egzaminu z grudnia 2026 (E01) i informatora CKE; wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D13
 ---
 
-# D13. Zadania przekrojowe i pułapki konkursowe
+::: minimum | Zanim zaczniesz — 6 punktów
+1. Weź kartkę i długopis. Odpowiedzi pisz **ręcznie**, tak jak na egzaminie.
+2. Najpierw przeczytaj **cały tekst**, potem zadania do niego.
+3. W każdym poleceniu podkreśl **czasowniki i liczby**.
+4. Klucza nie otwieraj przed ukończeniem całej części.
+5. Punkty wpisz do **karty wyników**. Ona wskaże, co powtórzyć.
+6. Wypracowanie możesz napisać innego dnia.
+:::
 
-## 1. Po co zadania przekrojowe?
+## Pojęcia i oznaczenia {#pojecia}
 
-Zadania przekrojowe łączą kilka umiejętności: czytanie ze zrozumieniem, wnioskowanie, rozpoznawanie stanowisk, argumentację, streszczenie, wykorzystanie lektury i poprawność wypowiedzi. Ich trudność polega na tym, że trzeba samodzielnie wybrać metodę rozwiązania, a nie tylko zastosować jedną wyuczoną regułę.
+| Zapis | Co znaczy |
+|---|---|
+| **(0–2)** | w tym zadaniu można dostać od 0 do 2 punktów |
+| **PF** | pierwsze zdanie prawdziwe, drugie fałszywe |
+| **lektura obowiązkowa** | utwór z listy, na przykład „Zemsta”, „Balladyna”, „Mały Książę”, „Opowieść wigilijna”, „Kamienie na szaniec”, „Dziady” cz. II |
 
-## 2. Najczęstsze pułapki
+## Przypomnienie {#przypomnienie}
 
-- **Zbyt szeroki wniosek:** dane dotyczą jednej grupy, a odpowiedź mówi o wszystkich.
-- **Pomieszanie korelacji i przyczyny:** dwa zjawiska wystąpiły w tym samym czasie, ale związek przyczynowy nie został wykazany.
-- **Zamiana stanowisk:** opinia cytowanej osoby zostaje przypisana autorowi.
-- **Streszczenie zamiast argumentu:** uczeń opowiada fabułę, ale nie wyjaśnia jej znaczenia.
-- **Brak dowodu:** odpowiedź jest przekonująca dla piszącego, ale nie wynika z tekstu.
-- **Pominięcie części polecenia:** poprawna odpowiedź na tylko część pytania.
-- **Niedopasowana forma:** tekst spełnia cel, ale nie wymagania gatunkowe.
+Co trzeba podać, gdy polecenie brzmi „uzasadnij, odwołując się do obu tekstów”?
 
-## 3. Zadanie przekrojowe A — tekst informacyjny
+::: odp | Sprawdź
+Stanowisko i po jednym konkrecie z **każdego** tekstu.
+:::
 
-> Samorząd uczniowski zaproponował ustawienie w korytarzu regału, na którym można zostawiać przeczytane książki i zabierać inne. Część uczniów uznała, że rozwiązanie ułatwi dostęp do lektur, inni obawiali się, że regał szybko się zapełni. Po miesiącu opiekun samorządu sprawdził, że książki były regularnie wymieniane. Nie przeprowadzono jednak ankiety, więc nie wiadomo, jak wszyscy uczniowie oceniali inicjatywę.
+## 1 | Wykład — jak podejść do całego arkusza {#wyklad}
 
-1. Jaki był cel inicjatywy?
-2. Podaj jedną obawę uczniów.
-3. Co wiadomo po miesiącu?
-4. Czego nie można ustalić na podstawie tekstu?
-5. Sformułuj główną myśl.
-6. Czy można stwierdzić, że wszyscy poparli inicjatywę? Uzasadnij.
-7. Zaproponuj tytuł i wyjaśnij jego trafność.
+Arkusz jest jak górska trasa z kilkoma szczytami. Kto całą energię zużyje na pierwszym podejściu, ten nie dojdzie do najwyższego. Najwyższy szczyt to **wypracowanie: 20 z 45 punktów**.
 
-## 4. Zadanie przekrojowe B — porównanie materiałów
+**Przejdź trasę dwa razy.** Za pierwszym razem rozwiązuj to, co umiesz od razu. Przy trudnym zadaniu postaw znak i idź dalej. Za drugim razem wróć do znaków. Często odpowiedź przychodzi sama, bo inne zadanie coś podpowiedziało.
 
-Tekst 1: „W ankiecie 72% uczniów zadeklarowało, że woli przygotowywać projekty w grupie”.  
-Tekst 2: „Podczas obserwacji jednego projektu dwie grupy wykonały zadania sprawnie, a jedna miała trudności z podziałem obowiązków”.
+**Nie zostawiaj pustych miejsc.** Za złą odpowiedź nie ma punktów ujemnych. W zadaniu A, B, C, D wykreśl to, co na pewno odpada, i wybierz z reszty.
 
-1. Co wynika z każdego tekstu?
-2. Czy teksty sobie przeczą? Uzasadnij.
-3. Jakiej informacji brakuje, by ocenić skuteczność pracy grupowej?
-4. Napisz jeden ostrożny wniosek i jeden nieuprawniony wniosek.
+**Pilnuj form.** Zaproszenie, wypracowanie i zadania o lekturze mają swoje listy kontrolne. Znasz je z lekcji D05, D06, D09 i D11.
 
-## 5. Zadanie przekrojowe C — argumentacja
+::: karta understand | W skrócie — kolejność, która działa
+Tekst, łatwe zadania, zaproszenie, wypracowanie, trudne zadania, korekta.
+:::
 
-Temat: „Czy warto angażować się w inicjatywy szkolne?”
+## 2 | Tekst pierwszy {#tekst1}
 
-Przygotuj stanowisko, dwa różne argumenty, przykład do każdego, wyjaśnienie związku i wniosek. Co najmniej jeden przykład powinien odnosić się do konkretnej sytuacji z lektury albo do wyraźnie opisanej sytuacji. Nie wystarczy napisać, że „bohater był pomocny” — pokaż, co zrobił i jak to wspiera argument.
+::: karta understand | Kwadrans po siódmej
+Zegar na wieży stanął w czwartek, kwadrans po siódmej, i miasteczko zgłupiało. Piekarz wyjął chleb za wcześnie, listonosz przyszedł za późno, a dzieci uznały, że skoro nie ma ósmej, to nie ma i szkoły.
 
-## 6. Zadanie przekrojowe D — przekształcenie
+Pan Teofil wspinał się po stu dwunastu schodach powoli, bo schody od dawna nie były już jego przyjaciółmi. Za nim dreptał Janek z torbą narzędzi.
 
-Streść poniższy tekst w dwóch zdaniach, zachowując jego główny sens i ograniczenia:
+— Kółka całe, sprężyna cała — mruknął zegarmistrz, zaglądając do środka. — Zobacz sam.
 
-> W bibliotece wprowadzono nowy system oznaczania półek. W ciągu dwóch tygodni kilku uczniów powiedziało, że łatwiej odnajdują książki. Nie zmierzono jednak czasu wyszukiwania przed zmianą, a bibliotekarz w tym samym okresie częściej pomagał czytelnikom. Zespół postanowił zebrać więcej danych przed uznaniem rozwiązania za skuteczne.
+Janek wsunął głowę między trybiki. Na najmniejszym z nich leżało gniazdo, a w nim pięć jajek, nakrapianych jak kamyki.
 
-## 7. Zadanie przekrojowe E — forma użytkowa
+— Wyrzucimy je? — zapytał.
 
-Napisz krótkie ogłoszenie o pilotażowej wymianie książek. Wymyśl spójne daty, miejsce i zasady. Następnie sprawdź, czy tekst jest kompletny i czy nie zawiera zbędnego wywodu.
+Pan Teofil długo wycierał okulary, choć były czyste.
 
-## 8. Klucz i omówienie
+— Zegar chodził sto lat, to może trzy tygodnie odpocząć — powiedział wreszcie. — Zejdź i ogłoś ludziom, że na razie będzie kwadrans po siódmej.
 
-**A:** 1. Ułatwić wymianę i dostęp do książek. 2. Regał może szybko się zapełnić. 3. Książki były regularnie wymieniane. 4. Nie wiadomo, jak wszyscy uczniowie oceniali inicjatywę. 5. Przykład: regał umożliwiał wymianę książek, ale brak ankiety nie pozwala ocenić opinii całej społeczności. 6. Nie; tekst nie podaje wyników ankiety, a początkowo występowały różne opinie. 7. Dowolny tytuł trafny wobec całości z uzasadnieniem.
+I tak było. Nikt nie pamięta, żeby w miasteczku kiedykolwiek mieli tyle czasu.
+:::
 
-**B:** Tekst 1 przedstawia deklarowaną preferencję większości respondentów; tekst 2 opisuje zachowanie trzech grup podczas jednego projektu. Nie muszą sobie przeczyć, bo deklaracja i obserwacja to różne rodzaje informacji. Brakuje danych z większej liczby projektów, informacji o zadaniach i kryteriów skuteczności. Ostrożny wniosek: większość respondentów deklaruje preferencję pracy w grupie, lecz obserwacja pokazuje, że przebieg pracy może się różnić. Nieuprawniony: wszyscy uczniowie zawsze pracują lepiej w grupie.
+## 3 | Zadania do tekstu pierwszego {#zadania1}
 
-**D:** Przykład: „Biblioteka wprowadziła nowy system oznaczania półek, a część uczniów zadeklarowała, że łatwiej odnajduje książki. Ponieważ nie zmierzono czasu wyszukiwania przed zmianą, a bibliotekarz częściej pomagał czytelnikom, zespół chce zebrać więcej danych przed oceną skuteczności systemu”.
+::: karta exam | Zadania 1–4
+**1. (0–1)** Prawda czy fałsz? A. Zegar stanął, ponieważ pękła sprężyna. B. Wchodzenie po schodach sprawia panu Teofilowi trudność.
 
-Pozostałe odpowiedzi ocenia się według kompletności, trafności i logicznego uzasadnienia.
+**2. (0–1)** Pan Teofil długo wycierał czyste okulary, ponieważ: A. źle widział, B. zastanawiał się, co zrobić, C. pobrudził je przy zegarze, D. czekał, aż Janek zejdzie.
 
-## 9. Test końcowy bloku
+**3. (0–1)** Wyjaśnij sens ostatniego zdania opowiadania.
 
-Wybierz krótki tekst informacyjny i wykonaj kolejno:
-1. określ temat i główną myśl;
-2. wypisz dwie informacje jawne;
-3. sformułuj jeden uzasadniony wniosek i wskaż jego przesłanki;
-4. określ cel i adresata;
-5. oceń jeden argument autora;
-6. streść tekst w dwóch zdaniach;
-7. napisz krótką odpowiedź uzasadniającą własne stanowisko;
-8. skontroluj odpowiedź według listy D12.
+**4. (0–1)** Prawda czy fałsz? A. W tekście występuje narrator trzecioosobowy. B. Od zatrzymania zegara do końca opowiadania mija jeden dzień.
+:::
 
-## 10. Strategia rozwiązywania zadań trudnych
+::: karta exam | Zadanie 5 (0–2)
+Pan Teofil bierze odpowiedzialność za kogoś słabszego. Podaj tytuł lektury obowiązkowej i bohatera, który także troszczy się o drugą istotę. Wyjaśnij, na czym polega jego troska.
+:::
 
-1. Przeczytaj polecenie i rozpisz wymagane elementy.
-2. Wypisz dane tekstowe bez interpretowania ich na tym etapie.
-3. Rozdziel informacje jawne, wnioski i hipotezy.
-4. Zaznacz, czego materiał nie rozstrzyga.
-5. Ułóż odpowiedź od najważniejszej informacji do uzasadnienia.
-6. Sprawdź, czy nie pojawiła się sprzeczność lub nadmierne uogólnienie.
-7. Zrób korektę językową.
+## 4 | Tekst drugi {#tekst2}
 
-## 11. Samoocena końcowa bloku D
+::: karta understand | Puste okienko
+Kiedy ostatnio nie robiłeś nic? Nie w autobusie z telefonem ani przed ekranem, lecz naprawdę nic. Wielu z nas traktuje pustą godzinę jak zgubę: trzeba ją szybko czymś zapełnić, zanim ktoś zauważy.
 
-Potrafię czytać tekst nieliteracki, rozpoznawać jego cel, wyciągać uzasadnione wnioski, oceniać argumenty, odpowiadać precyzyjnie, tworzyć rozprawkę, opowiadanie, przemówienie, list oficjalny i krótkie formy użytkowe, streszczać oraz wykorzystywać lekturę jako dowód. Wiem również, jak sprawdzać własną pracę i kiedy tekst nie daje podstaw do pewnego rozstrzygnięcia.
+A przecież to w takich chwilach przychodzą pomysły. Umysł, który niczego nie musi, zaczyna łączyć rzeczy odległe: zapach deszczu z rozmową sprzed roku, zadanie z fizyki z huśtawką. Nuda jest jak nieobsiane pole. Wygląda na puste, a właśnie odpoczywa.
 
-## 12. Dodatkowy zestaw zadań — samodzielna praca
+Nie namawiam do lenistwa. Kto obiecał, że przyjdzie o czasie, niech przyjdzie. Proponuję tylko, żeby w kalendarzu obok „angielskiego” i „dentysty” znalazło się czasem jedno puste okienko. I żeby bronić go równie dzielnie jak miejsca przy oknie.
+:::
 
-### Zadanie F — fakt, opinia i wniosek
+## 5 | Zadania do tekstu drugiego {#zadania2}
 
-> Po uruchomieniu szkolnej stacji naprawy rowerów skorzystało z niej w pierwszym miesiącu 25 uczniów. Samorząd uważa, że była to jedna z najbardziej potrzebnych inicjatyw roku. Nie zebrano danych o tym, czy uczniowie dzięki stacji częściej dojeżdżali rowerem.
+::: karta exam | Zadania 6–8
+**6. (0–1)** Główna myśl tekstu to: A. Ludzie za często patrzą w telefon. B. Warto zostawiać sobie czas bez zajęć, bo sprzyja on pomysłom. C. Obowiązki przeszkadzają w odpoczynku. D. Nuda jest nieprzyjemna, ale potrzebna rolnikom.
 
-1. Wskaż fakt możliwy do sprawdzenia.
-2. Wskaż opinię.
-3. Podaj wniosek, którego nie można wyciągnąć.
-4. Zaproponuj dane, które pomogłyby ocenić wpływ stacji na sposób dojazdu.
+**7. (0–2)** Nazwij środek stylistyczny w zdaniu „Nuda jest jak nieobsiane pole” i wyjaśnij jego sens w tym tekście.
 
-**Klucz:** 1. Z usługi skorzystało 25 uczniów w pierwszym miesiącu. 2. „Jedna z najbardziej potrzebnych inicjatyw roku”. 3. Nie można stwierdzić, że stacja zwiększyła liczbę uczniów dojeżdżających rowerem. 4. Porównanie sposobu dojazdu przed i po uruchomieniu, liczby użytkowników i okresu obserwacji.
+**8. (0–1)** Prawda czy fałsz? A. Autor radzi rezygnować z obowiązków. B. Autor zwraca się bezpośrednio do czytelnika.
+:::
 
-### Zadanie G — mini-rozprawka
+::: karta exam | Zadanie 9 (0–2)
+Czy oba teksty przedstawiają wolny czas jako coś dobrego? Uzasadnij, odwołując się do obu tekstów.
+:::
 
-Napisz 2–3 akapity na temat „Czy warto angażować się w działania, których efekt nie jest natychmiast widoczny?”. Wymagania: jasne stanowisko, dwa różne argumenty, przykład, wyjaśnienie i zakończenie. Następnie użyj listy D12 do korekty.
+## 6 | Zadania językowe {#jezyk}
 
-### Zadanie H — analiza polecenia
+::: karta exam | Zadania 10–14
+**10. (0–1)** W zdaniu „miasteczko **zgłupiało**” wyróżniony czasownik znaczy: A. straciło rozum na zawsze, B. zaczęło się śmiać, C. straciło orientację, D. obraziło się.
 
-Polecenie: „Wskaż dwa sposoby przedstawienia problemu w obu tekstach, a następnie wyjaśnij jedną istotną różnicę”. Zaznacz liczbę wymaganych elementów i zapisz plan odpowiedzi. Nie zaczynaj od pisania, zanim nie ustalisz, że potrzeba dwóch sposobów i wyjaśnienia różnicy.
+**11. (0–1)** Wyjaśnij, dlaczego w wyrazie *nieobsiane* cząstkę „nie” piszemy łącznie.
 
-## 13. Ocena całego bloku — co powinno już być opanowane?
+**12. (0–1)** Uzasadnij użycie przecinków w zdaniu: *Umysł, który niczego nie musi, zaczyna łączyć rzeczy odległe.*
 
-Uczeń powinien umieć przejść od odczytania informacji do uzasadnionego wniosku, a następnie wykorzystać go w samodzielnej wypowiedzi. Sama znajomość definicji nie wystarcza. Sprawdzian końcowy powinien łączyć tekst źródłowy, polecenia o różnym poziomie trudności, krótką formę użytkową oraz dłuższą wypowiedź, a ocenianie powinno jasno wskazywać, które elementy były wymagane.
+**13. (0–1)** Zapisz w mowie zależnej: *— Wyrzucimy je? — zapytał Janek.*
 
-## 14. Proponowany sprawdzian końcowy bloku D
+**14. (0–1)** W którym wyrażeniu jest przysłówek? A. wspinał się powoli, B. na najmniejszym z nich, C. nakrapianych jak kamyki, D. torba narzędzi.
+:::
 
-Sprawdzian powinien zawierać kilka rodzajów pracy, a nie tylko pytania definicyjne:
-1. krótki tekst nieliteracki z pytaniami o temat, główną myśl i informacje jawne;
-2. zadanie wymagające uzasadnionego wniosku oraz wskazania ograniczeń danych;
-3. porównanie dwóch materiałów;
-4. krótką odpowiedź z dowodem tekstowym;
-5. zadanie argumentacyjne z przykładem;
-6. jedną formę użytkową lub streszczenie;
-7. korektę własnej odpowiedzi.
+## 7 | Krótkie formy i lektura {#formy}
 
-Po sprawdzianie nie zapisuj tylko wyniku. Przyporządkuj każdy błąd do umiejętności: odczytanie informacji, wnioskowanie, polecenie, argumentacja, forma wypowiedzi albo korekta językowa. Dzięki temu powtórka będzie konkretna.
+::: karta exam | Zadanie 15 (0–3)
+Zredaguj zaproszenie na szkolny Dzień bez Zegarka. Zachęć do udziału, używając dwóch argumentów. W ocenie liczy się też poprawność.
+:::
 
-## 15. Mapa naprawcza
+::: karta exam | Zadanie 16 (0–2)
+Uzupełnij streszczenie tekstu pierwszego. Wpisz po jednym słowie lub krótkim wyrażeniu.
 
-- Jeśli gubisz główną myśl — wróć do D01.
-- Jeśli mylisz opinię z faktem lub argumentem — wróć do D02.
-- Jeśli wnioskujesz zbyt szeroko — ćwicz D03.
-- Jeśli odpowiedzi są niepełne — ćwicz D04.
-- Jeśli argumenty są ogólne — wróć do D05 i D11.
-- Jeśli opowiadanie jest chaotyczne — ćwicz plan z D06.
-- Jeśli tekst użytkowy ma braki — użyj checklist D07–D09.
-- Jeśli skracasz tekst, zmieniając sens — wróć do D10.
-- Jeśli praca zawiera błędy zapisu — użyj procedury D12.
+Zatrzymanie się zegara wywołało w miasteczku **(1)** ………. Zegarmistrz odkrył, że przyczyną nie jest **(2)** ………, lecz gniazdo z jajkami. Postanowił **(3)** ……… naprawę, żeby ochronić **(4)** ……….
+:::
 
+::: karta exam | Zadanie 17 (0–3)
+Wybierz lekturę obowiązkową, której bohater zrozumiał, że źle wykorzystał swój czas albo swoje życie. Podaj tytuł i bohatera, przedstaw sytuację, która mu to uświadomiła, i napisz, co się potem zmieniło.
+:::
 
+## 8 | Wypracowanie {#wypracowanie}
 
-## 16. Pełny zestaw przekrojowy — praca na tekście, danych i decyzji
+Wybierz **jeden** temat. Napisz co najmniej 200 wyrazów.
 
-### Materiał 1 — tekst informacyjny
+**Temat 1.** Czy warto poświęcać swój czas innym? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.
 
-> W ramach projektu „Szkoła bliżej książek” uruchomiono w bibliotece półkę rekomendacji. Uczniowie mogą zapisać na kartach tytuły, które polecają innym, i dodać jednozdaniowe uzasadnienie. W pierwszym miesiącu pojawiło się 46 rekomendacji. Bibliotekarka zauważyła, że część uczniów wybierała książki na podstawie kart, lecz nie rejestrowano, ile osób zrobiło to po raz pierwszy. Równolegle rozpoczęto konkurs na recenzję, dlatego nie można przypisać całego wzrostu zainteresowania wyłącznie półce rekomendacji.
+**Temat 2.** Napisz opowiadanie o tym, jak razem z bohaterem wybranej lektury obowiązkowej znaleźliście się w miejscu, w którym zatrzymał się czas. Wspólna przygoda nauczyła Cię czegoś ważnego.
 
-### Materiał 2 — dane
+Możesz pisać w warsztacie z licznikiem wyrazów w lekcji D05 albo D06. Potem zrób korektę według D12 i oceń pracę tabelą z D05.
 
-| Wskaźnik | Przed projektem | W pierwszym miesiącu |
-|---|---:|---:|
-| Karty rekomendacji | 0 | 46 |
-| Wypożyczenia książek z wybranej półki | 28 | 39 |
-| Uczestnicy konkursu recenzenckiego | 0 | 18 |
+## 9 | Klucz {#klucz}
 
-### Polecenia
-1. Podaj temat i główną myśl Materiału 1.
-2. Wskaż dwie informacje jawne.
-3. O ile wzrosła liczba wypożyczeń książek z wybranej półki?
-4. Czy tabela dowodzi, że wzrost spowodowała wyłącznie półka rekomendacji? Uzasadnij.
-5. Wskaż ograniczenie danych dotyczących osób, które wcześniej nie korzystały z półki.
-6. Sformułuj jeden ostrożny wniosek i jeden wniosek nieuprawniony.
-7. Napisz dwuzdaniowe streszczenie Materiału 1.
-8. Zaproponuj jeden sposób zebrania lepszych danych.
+::: odp | Zadania 1–4
+**1.** **FP.** Sprężyna była cała, przeszkadzało gniazdo. Schody „nie były już jego przyjaciółmi”.
 
-### Klucz
-1. Temat: szkolna półka rekomendacji i jej dotychczasowe wykorzystanie. Główna myśl: pojawiły się rekomendacje i wzrosły wypożyczenia z wybranej półki, ale równoległy konkurs i brak danych o nowych użytkownikach ograniczają wnioski o skuteczności.
-2. Np. w pierwszym miesiącu powstało 46 kart; równolegle rozpoczął się konkurs recenzencki.
-3. O 11 wypożyczeń.
-4. Nie. W tym samym czasie rozpoczął się konkurs, a tabela nie pozwala oddzielić wpływu poszczególnych działań.
-5. Nie rejestrowano, ilu uczniów korzystało z półki po raz pierwszy.
-6. Ostrożny: w pierwszym miesiącu wzrosła liczba wypożyczeń z wybranej półki. Nieuprawniony: półka sama spowodowała cały wzrost i każdy uczeń zaczął czytać więcej.
-7. Przykład: „W bibliotece uruchomiono półkę rekomendacji, na której w pierwszym miesiącu pojawiło się 46 kart, a wypożyczenia książek z tej półki wzrosły z 28 do 39. Ponieważ równolegle rozpoczął się konkurs recenzencki i nie sprawdzano, ilu użytkowników było nowych, nie można przypisać całego efektu wyłącznie rekomendacjom”.
-8. Np. zapisać anonimowo, czy użytkownik korzystał wcześniej z półki, oraz obserwować dane przez dłuższy okres; opisać metodę i zachować prywatność.
+**2.** **B.** Okulary były czyste, więc to gest zamyślenia.
 
-## 17. Praca pisemna — wybierz formę zgodnie z celem
+**3.** Na przykład: Gdy zegar przestał poganiać mieszkańców, przestali się spieszyć i mieli poczucie, że czasu jest dużo. **1 pkt** za związek między brakiem zegara a brakiem pośpiechu. Przepisanie zdania: 0 pkt.
 
-Na podstawie materiałów z rozdziału 16 wybierz jedno zadanie:
+**4.** **PF.** Narrator nie jest bohaterem. Mowa o trzech tygodniach.
+:::
 
-**A. Krótka odpowiedź:** wyjaśnij, dlaczego nie można przypisać całego wzrostu jednej inicjatywie. Wymagaj twierdzenia i dwóch przesłanek.
+::: odp | Zadanie 5
+Na przykład: „Mały Książę”, tytułowy bohater. Troszczy się o Różę: podlewa ją, osłania przed wiatrem i przykrywa kloszem. Albo: „Kamienie na szaniec”, Zośka, który organizuje odbicie Rudego z rąk gestapo.
+**1 pkt** za tytuł i bohatera, **1 pkt** za konkretne wyjaśnienie. Błąd rzeczowy: 0 pkt.
+:::
 
-**B. Ogłoszenie:** poinformuj o dalszym zbieraniu rekomendacji. W zadaniu twórczym wymyśl spójny termin i miejsce; jeśli pracujesz wyłącznie na źródle, nie dodawaj niepodanych szczegółów.
+::: odp | Zadania 6–8
+**6.** **B.** A to szczegół, C jest sprzeczne z trzecim akapitem, a D bierze porównanie dosłownie.
 
-**C. Mini-rozprawka:** „Czy rekomendacje innych osób pomagają wybierać książki?”. Zajmij stanowisko, podaj dwa argumenty i wyjaśnij ograniczenie danych z tabeli.
+**7.** Porównanie (**1 pkt**). Nuda, tak jak pole, które odpoczywa przed następnym siewem, wydaje się bezużyteczna, ale przygotowuje umysł na nowe pomysły (**1 pkt**).
 
-**D. Streszczenie:** streść oba materiały w maksymalnie trzech zdaniach, zachowując informację o równoległym konkursie i ograniczeniach wnioskowania.
+**8.** **FP.** Autor pisze: „Nie namawiam do lenistwa”, i pyta: „Kiedy ostatnio nie robiłeś nic?”.
+:::
 
-## 18. Procedura rozwiązywania trudnego zadania
+::: odp | Zadanie 9
+Tak. W opowiadaniu mieszkańcy po zatrzymaniu zegara zyskują spokój i mają „tyle czasu”, a autor drugiego tekstu uważa, że w pustych chwilach rodzą się pomysły.
+**2 pkt** za stanowisko z konkretami z obu tekstów, **1 pkt** z konkretem z jednego.
+:::
 
-1. **Rozdziel źródła:** wypisz, co podaje tekst, co tabela, a co polecenie.
-2. **Ustal jednostkę i okres:** nie porównuj liczb, jeśli nie wiesz, czego dotyczą.
-3. **Oznacz status informacji:** jawna, wniosek, hipoteza, brak podstaw.
-4. **Zaznacz ograniczenia:** mała próba, brak pomiaru przed zmianą, równoległe działania, nieznana metoda.
-5. **Dobierz formę odpowiedzi:** jedno zdanie, lista, streszczenie, forma użytkowa czy dłuższa wypowiedź.
-6. **Sprawdź kompletność:** policz wszystkie obowiązki z polecenia.
-7. **Przeprowadź korektę D12:** najpierw logika, potem język i zapis.
+::: odp | Zadania 10–14
+**10.** **C.** Ludzie nie wiedzieli, która jest godzina, i robili wszystko nie w porę.
 
-## 19. Diagnoza błędów po teście
+**11.** *Nieobsiane* to imiesłów przymiotnikowy (odmienny), a „nie” z takimi imiesłowami piszemy łącznie.
 
-Nie zapisuj wyłącznie liczby punktów. Przyporządkuj każdy błąd do kategorii:
-- odczytanie informacji jawnej;
-- temat a główna myśl;
-- wnioskowanie i granice danych;
-- porównywanie źródeł;
-- argument i dowód;
-- lektura jako przykład;
-- forma użytkowa;
-- streszczenie i parafraza;
-- kompletność odpowiedzi;
-- poprawność językowa.
+**12.** Przecinki wydzielają zdanie podrzędne „który niczego nie musi”, wtrącone w zdanie nadrzędne.
 
-Wybierz dwie najsłabsze kategorie i wróć do właściwych lekcji. Dopiero po poprawie rozwiąż nowe zadanie — nie ucz się samego klucza na pamięć.
+**13.** Janek zapytał, czy je wyrzucą.
 
-## 20. Kontrola po drugim cyklu
+**14.** **A.** *Powoli* odpowiada na pytanie „jak?” i określa czasownik.
+:::
 
-- [x] Dodano zadanie integrujące tekst informacyjny i tabelę.
-- [x] Klucz sprawdza obliczenia oraz ograniczenia wnioskowania.
-- [x] Dodano warianty pracy pisemnej dopasowane do różnych form.
-- [x] Dodano system diagnozy błędów po teście.
-- [ ] Pozostaje niezależna recenzja polonistyczna i porównanie z aktualnymi arkuszami.
+::: odp | Zadanie 15
+**Zaproszenie.** Samorząd Uczniowski zaprasza wszystkich uczniów na Dzień bez Zegarka, który odbędzie się 12 lutego 2027 r. od godziny 9:00 w naszej szkole. Sprawdzisz, czy potrafisz bez telefonu odgadnąć, ile trwa pięć minut. Zagrasz też w gry, na które zwykle brakuje przerwy. *Samorząd Uczniowski*
 
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
+**Treść i forma:** 2 pkt za pięć elementów (kto, kogo, na co, kiedy, gdzie) i dwa argumenty; 1 pkt za cztery elementy i dwa argumenty albo pięć i jeden argument. **Poprawność:** 1 pkt przy najwyżej 2 błędach.
+:::
 
-**Doprecyzowanie kontrolne:** Przy zadaniach przekrojowych najpierw rozpoznaj, czego dokładnie żąda polecenie; unikaj odpowiedzi obok tematu, nieuzasadnionych interpretacji i automatycznych schematów.
+::: odp | Zadanie 16
+(1) zamieszanie, chaos; (2) usterka, awaria; (3) odłożyć, przesunąć; (4) pisklęta, ptaki.
+**2 pkt** za cztery luki, **1 pkt** za dwie lub trzy. Słowo musi pasować także końcówką. W luce (2) „sprężyna” jest zbyt szczegółowa, bo kółka też były całe.
+:::
 
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+::: odp | Zadanie 17
+Na przykład: „Opowieść wigilijna”, Ebenezer Scrooge. Duch pokazał mu przyszłość, w której umiera samotnie i nikt go nie żałuje. Po przebudzeniu Scrooge odwiedził siostrzeńca, podwyższył pensję Bobowi Cratchitowi i zaczął pomagać innym.
+**1 pkt** tytuł i bohater, **1 pkt** sytuacja, **1 pkt** zmiana.
+:::
+
+::: odp | Wypracowanie: pomysły
+**Temat 1.** Teza: warto, bo poświęcony czas tworzy więź. Argumenty: Lis i Mały Książę (oswajanie wymaga codziennych spotkań); drugi utwór, na przykład „Latarnik”: anonimowi rodacy przysłali książki, a ich gest odmienił życie Skawińskiego. Kontrargument: nie każdemu i nie zawsze, granicą są własne obowiązki.
+
+**Temat 2.** Bohater: Scrooge. Miejsce: stacja kolejowa, na której wszystkie zegary pokazują tę samą minutę. Cel: ruszyć dalej. Przeszkoda: czas rusza tylko wtedy, gdy ktoś odda swoją minutę komuś innemu. Decyzja, puenta: czas, który dajemy, nie jest stracony.
+
+Oceń pracę według ośmiu kryteriów z lekcji D05.
+:::
+
+## 10 | Karta wyników {#wynik}
+
+@klocek pis-wynik {} | Wpisz punkty i zobacz, co powtórzyć
+@opis Siedemnaście małych pól z listą punktów, po jednym na każde zadanie, i osobne pole na wypracowanie od 0 do 20. Pod spodem suma części pierwszej, wynik łączny z 45 i procent. Pięć poziomych pasków pokazuje wynik w grupach: czytanie tekstu, porównanie i środki, język i zapis, lektura jako dowód, krótkie formy. Zielony pasek to co najmniej 75 procent, pomarańczowy co najmniej połowa, czerwony mniej. Na końcu dwie najsłabsze grupy i numery lekcji do powtórki. Wyniki zapisują się w tej przeglądarce. Wniosek: ważniejsza od sumy jest informacja, gdzie punkty uciekły.
+
+::: karta basic | Jak pracować z błędem
+Przy każdym straconym punkcie dopisz jedno słowo: **nie wiedziałem**, **nie doczytałem** albo **źle napisałem**. „Nie doczytałem” leczy się podkreślaniem poleceń, a nie nową teorią.
+:::
+
+## 11 | Pułapki tego arkusza {#pulapki}
+
+::: klinika | Pułapka | Gdzie | Jak jej uniknąć?
+| odpowiedź z własnej wiedzy | zad. 1 | Zegary psują się od sprężyn, ale ten nie. Sprawdź tekst. |
+| dosłowne rozumienie | zad. 6 i 10 | Pole i głupienie są tu przenośne. |
+| tylko jeden tekst | zad. 9 | Odhacz: tekst pierwszy, tekst drugi. |
+| nazwa bez wyjaśnienia | zad. 7 | Polecenie ma dwa czasowniki. |
+| brak adresata | zad. 15 | Dopisz: „wszystkich uczniów”. |
+| zbyt szczegółowe słowo | zad. 16 | W streszczeniu uogólniaj. |
+| dwie części z trzech | zad. 17 | Policz: tytuł, sytuacja, zmiana. |
+:::
+
+::: mity
+Trzeba robić zadania po kolei. || Można w dowolnej kolejności, byle nie pomylić numerów.
+Jeden arkusz pokazuje, na ile mnie stać. || Pokazuje, co poprawić. Wynik zmienia się z tygodnia na tydzień.
+Po sprawdzeniu arkusz jest zużyty. || Wróć po dwóch tygodniach do zadań, w których był błąd.
+:::
+
+## 12 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Arkusz: 45 punktów
+  - część pierwsza: 25
+    - czytanie dwóch tekstów
+    - porównanie
+    - język i zapis
+    - lektura
+    - krótka forma, streszczenie
+  - wypracowanie: 20
+    - rozprawka
+    - opowiadanie
+  - po arkuszu
+    - punkty w grupach
+    - przyczyna błędu
+    - lekcja do powtórki
+:::
+
+## 13 | Poziom konkursowy {#konkurs}
+
+::: adv | Zadanie K1 (5 pkt) | konkurs
+W tekście pierwszym zegar jest czymś więcej niż maszyną. Wyjaśnij jego znaczenie symboliczne i wskaż dwa miejsca w tekście, które to potwierdzają. Porównaj z rolą światła latarni w „Latarniku”.
+
+**Przykładowe rozwiązanie.** Zegar symbolizuje porządek i pośpiech, które rządzą ludźmi. Potwierdza to początek (bez zegara wszyscy robią rzeczy nie w porę) i zakończenie (gdy zegar milczy, mieszkańcy odzyskują czas). Światło latarni także oznacza porządek i obowiązek. Skawiński traci pracę, gdy o nim zapomina, natomiast pan Teofil zatrzymuje zegar świadomie, bo ważniejsze jest życie.
+
+**Punktacja:** 1 pkt symbol, 2 pkt dwa miejsca, 2 pkt porównanie z różnicą. **Pułapka:** streszczenie „Latarnika” zamiast porównania.
+:::
+
+::: adv | Zadanie K2 (3 pkt) | konkurs
+Dopisz trzy zdania, które mogłyby zakończyć opowiadanie inaczej: z punktu widzenia piekarza, w pierwszej osobie, z puentą.
+
+**Przykładowe rozwiązanie.** *Pierwszego dnia chleb wyszedł mi blady jak kreda. Trzeciego przestałem patrzeć na wieżę i zacząłem wąchać piec. Od tamtej pory piekę najlepiej w okolicy, choć nadal nie wiem, o której.*
+
+**Punktacja:** po 1 pkt za narrację pierwszoosobową, zgodność z tekstem i puentę. **Pułapka:** piekarz nie może wiedzieć, co dzieje się na wieży, dopóki ktoś mu nie powie.
+:::
+
+## 14 | Test: czy znasz arkusz? {#test}
+
+::: test
+? Ile punktów daje wypracowanie?
++ 20 z 45
+- 10 z 45
+- 25 z 45
+- 45 z 100
+! Prawie połowa wyniku.
+? Nie znasz odpowiedzi w zadaniu A, B, C, D. Najlepiej
++ skreślić złe i wybrać z pozostałych
+- zostawić puste
+- zaznaczyć dwie
+- napisać „nie wiem”
+! Punktów ujemnych nie ma.
+? Polecenie: „Nazwij środek i wyjaśnij jego sens”. Ile to zadań?
++ dwa
+- jedno
+- trzy
+- zależy od tekstu
+! Dwa czasowniki, dwie części odpowiedzi.
+? W zadaniu o lekturze obowiązkowej napisałeś o „Hobbicie”, a polecenie wskazuje listę klas VII–VIII. Co się stanie?
++ możesz stracić punkty, bo utwór nie spełnia polecenia
+- dostaniesz dodatkowy punkt za oryginalność
+- nic, każda książka jest dobra
+- praca zostanie unieważniona
+! Zawsze sprawdź, jakiego utworu wymaga polecenie.
+? Co zrobić najpierw po sprawdzeniu arkusza?
++ ustalić przyczynę każdego błędu
+- od razu rozwiązać następny
+- nauczyć się klucza na pamięć
+- wyrzucić kartkę
+! Dopiero przyczyna mówi, co ćwiczyć.
+:::
+
+## 15 | Słownik {#slownik}
+
+::: slownik
+Arkusz :: zestaw zadań egzaminacyjnych
+Zadanie zamknięte :: zadanie, w którym wybiera się gotową odpowiedź
+Zadanie otwarte :: zadanie, w którym odpowiedź trzeba sformułować samemu
+Klucz :: poprawne odpowiedzi z zasadami przyznawania punktów
+Diagnoza :: ustalenie, które umiejętności wymagają ćwiczenia
+Symbol :: przedmiot lub postać, które oznaczają coś więcej niż siebie
+:::
+
+## 16 | Fiszki {#fiszki}
+
+::: fiszki
+Część pierwsza i wypracowanie | 25 i 20 punktów | exam:egzamin
+Dwa przejścia przez arkusz | najpierw łatwe, potem zaznaczone | exam:egzamin
+Puste miejsce | zawsze strata, nie ma punktów ujemnych | exam:egzamin
+Polecenie z dwoma czasownikami | dwie części odpowiedzi | exam:pułapka
+Pytanie o oba teksty | konkret z każdego | exam:pułapka
+Trzy przyczyny błędu | nie wiedziałem, nie doczytałem, źle napisałem | understand:rozumienie
+Gest w opowiadaniu | zwykle zdradza uczucie lub myśl | understand:rozumienie
+Zdanie z „który” w środku | dwa przecinki | basic:podstawa
+:::
+
+## 17 | Mosty i ciekawostki {#ciekawostki}
+
+**Fizyka:** wahadło zegara wieżowego chodzi równo, bo czas wahnięcia zależy od jego długości. **Biologia:** wiele małych ptaków wysiaduje jajka około dwóch tygodni, a potem przez podobny czas karmi pisklęta w gnieździe. Trzy tygodnie pana Teofila to raczej minimum.
+
+::: karta extra | Ptaki, które zatrzymały zegar
+Zdarza się to naprawdę: ptaki budują gniazda w mechanizmach wieżowych i siadają na wskazówkach. Ich ciężar potrafi opóźnić zegar.
+:::
+
+::: karta extra | Czas w każdym mieście inny
+Zanim pojawiła się kolej, miasta miały własny czas, ustalany według Słońca. Dopiero rozkłady jazdy zmusiły ludzi do przyjęcia wspólnych stref czasowych.
+:::
+
+::: karta extra | Nic nierobienie po włosku
+Włosi mają na to określenie: *dolce far niente*, czyli „słodkie nicnierobienie”.
+:::
+
+## 18 | Źródła {#zrodla}
+
+- Teksty „Kwadrans po siódmej” i „Puste okienko” oraz wszystkie zadania napisane do tej lekcji. To nie jest arkusz CKE.
+- Układ punktów i typy zadań: próbny egzamin z grudnia 2026, omówiony w lekcji POL-E01. Punktacja zaproszenia i wypracowania: CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”.
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`, tam zadania z tabelą danych o półce rekomendacji.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0: zamiast zestawu osobnych poleceń jeden spójny arkusz z punktacją. Przeniesione: lista pułapek, analiza polecenia, diagnoza błędów według umiejętności i mapa lekcji do powtórki (teraz liczy ją klocek), strategia dla trudnych zadań.
+- Nowy klocek `pis-wynik` (`pol_wynik.js`).
+- Do W1: jednoznaczność zadań 2, 6, 10 i 14 oraz dopuszczalne odpowiedzi w zadaniu 16.
+- Stara wersja zachowana w `polski/niewykorzystane/POL.04.D13.zadania_przekrojowe_i_pulapki_v3.0.md`.

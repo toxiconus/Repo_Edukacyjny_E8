@@ -26,7 +26,7 @@ status: mapa kanoniczna; D01–D13 v3.0 po drugim audycie wewnętrznym; niezale�
 | 10 | POL-D10 | Streszczenie i przekształcanie | [Otwórz lekcję](lekcje/POL.04.D10.streszczenie_i_przeksztalcanie.md) | [Audyt](audyty/D10_AUDYT.md) |
 | 11 | POL-D11 | Lektura jako dowód | [Otwórz lekcję](lekcje/POL.04.D11.lektura_jako_dowod.md) | [Audyt](audyty/D11_AUDYT.md) |
 | 12 | POL-D12 | Kontrola języka, ortografii i interpunkcji | [Otwórz lekcję](lekcje/POL.04.D12.kontrola_jezyka_i_zapisu.md) | [Audyt](audyty/D12_AUDYT.md) |
-| 13 | PL.D13 | Zadania przekrojowe i pułapki konkursowe | [Otwórz lekcję](lekcje/POL.04.D13.zadania_przekrojowe_i_pulapki.md) | [Audyt](audyty/D13_AUDYT.md) |
+| 13 | POL-D13 | Zadania przekrojowe i pułapki konkursowe | [Otwórz lekcję](lekcje/POL.04.D13.zadania_przekrojowe_i_pulapki.md) | [Audyt](audyty/D13_AUDYT.md) |
 
 ## Zasady jakości
 

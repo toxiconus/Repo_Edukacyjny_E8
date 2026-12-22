@@ -249,6 +249,7 @@
   "uz-ocen": "klocek",
   "tluszcz-budowa": "klocek",
   "peptyd": "klocek",
+  "pis-wynik": "klocek",
   "nwd-plytki": "klocek",
   "ulam-pole": "klocek",
   "krzywe-rozpuszczalnosci": "klocek",
@@ -770,6 +771,9 @@
   },
   "peptyd": {
    "LKO_ORG10_bialka": 1
+  },
+  "pis-wynik": {
+   "POL.04.D13.zadania_przekrojowe_i_pulapki": 1
   },
   "nwd-plytki": {},
   "ulam-pole": {},
@@ -1791,6 +1795,7 @@
   "destylacja",
   "tluszcz-budowa",
   "peptyd",
+  "pis-wynik",
   "palenie",
   "zobojetnianie-jony",
   "bilans-spalania",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D13 · Zadania przekrojowe i pułapki konkursowe</title>
+<title>POL-D13 · Arkusz ćwiczeniowy nr 1: dwa teksty, 17 zadań, wypracowanie</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,249 +719,521 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D13 Zadania przekrojowe i pułapki konkursowe</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D13 Arkusz ćwiczeniowy nr 1: dwa teksty, 17 zadań, wypracowanie</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D13</div><h1>Zadania przekrojowe i pułapki konkursowe</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Po co zadania przekrojowe?</a><a class="toc-link" href="#s2">2. Najczęstsze pułapki</a><a class="toc-link" href="#s3">3. Zadanie przekrojowe A — tekst informacyjny</a><a class="toc-link" href="#s4">4. Zadanie przekrojowe B — porównanie materiałów</a><a class="toc-link" href="#s5">5. Zadanie przekrojowe C — argumentacja</a><a class="toc-link" href="#s6">6. Zadanie przekrojowe D — przekształcenie</a><a class="toc-link" href="#s7">7. Zadanie przekrojowe E — forma użytkowa</a><a class="toc-link" href="#s8">8. Klucz i omówienie</a><a class="toc-link" href="#s9">9. Test końcowy bloku</a><a class="toc-link" href="#s10">10. Strategia rozwiązywania zadań trudnych</a><a class="toc-link" href="#s11">11. Samoocena końcowa bloku D</a><a class="toc-link" href="#s12">12. Dodatkowy zestaw zadań — samodzielna praca</a><a class="toc-link" href="#s13">13. Ocena całego bloku — co powinno już być opanowane?</a><a class="toc-link" href="#s14">14. Proponowany sprawdzian końcowy bloku D</a><a class="toc-link" href="#s15">15. Mapa naprawcza</a><a class="toc-link" href="#s16">16. Pełny zestaw przekrojowy — praca na tekście, danych i decyzji</a><a class="toc-link" href="#s17">17. Praca pisemna — wybierz formę zgodnie z celem</a><a class="toc-link" href="#s18">18. Procedura rozwiązywania trudnego zadania</a><a class="toc-link" href="#s19">19. Diagnoza błędów po teście</a><a class="toc-link" href="#s20">20. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Po co zadania przekrojowe?</div>
-<p>Zadania przekrojowe łączą kilka umiejętności: czytanie ze zrozumieniem, wnioskowanie, rozpoznawanie stanowisk, argumentację, streszczenie, wykorzystanie lektury i poprawność wypowiedzi. Ich trudność polega na tym, że trzeba samodzielnie wybrać metodę rozwiązania, a nie tylko zastosować jedną wyuczoną regułę.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Najczęstsze pułapki</div>
-<ul>
-<li><strong>Zbyt szeroki wniosek:</strong> dane dotyczą jednej grupy, a odpowiedź mówi o wszystkich.</li>
-<li><strong>Pomieszanie korelacji i przyczyny:</strong> dwa zjawiska wystąpiły w tym samym czasie, ale związek przyczynowy nie został wykazany.</li>
-<li><strong>Zamiana stanowisk:</strong> opinia cytowanej osoby zostaje przypisana autorowi.</li>
-<li><strong>Streszczenie zamiast argumentu:</strong> uczeń opowiada fabułę, ale nie wyjaśnia jej znaczenia.</li>
-<li><strong>Brak dowodu:</strong> odpowiedź jest przekonująca dla piszącego, ale nie wynika z tekstu.</li>
-<li><strong>Pominięcie części polecenia:</strong> poprawna odpowiedź na tylko część pytania.</li>
-<li><strong>Niedopasowana forma:</strong> tekst spełnia cel, ale nie wymagania gatunkowe.</li>
-</ul>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Zadanie przekrojowe A — tekst informacyjny</div>
-<p class="mini-note">Samorząd uczniowski zaproponował ustawienie w korytarzu regału, na którym można zostawiać przeczytane książki i zabierać inne. Część uczniów uznała, że rozwiązanie ułatwi dostęp do lektur, inni obawiali się, że regał szybko się zapełni. Po miesiącu opiekun samorządu sprawdził, że książki były regularnie wymieniane. Nie przeprowadzono jednak ankiety, więc nie wiadomo, jak wszyscy uczniowie oceniali inicjatywę.</p>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D13</div><h1>Arkusz ćwiczeniowy nr 1: dwa teksty, 17 zadań, wypracowanie</h1><p class="lead">Cały egzamin w pigułce. Dwa krótkie teksty o czasie, zadania każdego typu i karta punktów, która powie ci, co powtórzyć.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">POWTÓRKA</span> <span class="level-badge level-exam">45 PUNKTÓW</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: czytanie, interpretacja, kształcenie językowe, krótka forma użytkowa, streszczenie, lektura obowiązkowa, wypracowanie; układ punktów jak w arkuszu egzaminu ósmoklasisty</span><span><b>Powiązania:</b> czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), odpowiedź (D04), rozprawka (D05), opowiadanie (D06), krótkie formy (D09), streszczenie (D10), lektura (D11), korekta (D12), próbny egzamin (E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — jak podejść do całego arkusza</a><a class="toc-link" href="#tekst1">2. Tekst pierwszy</a><a class="toc-link" href="#zadania1">3. Zadania do tekstu pierwszego</a><a class="toc-link" href="#tekst2">4. Tekst drugi</a><a class="toc-link" href="#zadania2">5. Zadania do tekstu drugiego</a><a class="toc-link" href="#jezyk">6. Zadania językowe</a><a class="toc-link" href="#formy">7. Krótkie formy i lektura</a><a class="toc-link" href="#wypracowanie">8. Wypracowanie</a><a class="toc-link" href="#klucz">9. Klucz</a><a class="toc-link" href="#wynik">10. Karta wyników</a><a class="toc-link" href="#pulapki">11. Pułapki tego arkusza</a><a class="toc-link" href="#mapa">12. Mapa pojęć</a><a class="toc-link" href="#konkurs">13. Poziom konkursowy</a><a class="toc-link" href="#test">14. Test: czy znasz arkusz?</a><a class="toc-link" href="#slownik">15. Słownik</a><a class="toc-link" href="#fiszki">16. Fiszki</a><a class="toc-link" href="#ciekawostki">17. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">18. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Zanim zaczniesz — 6 punktów</h3>
 <ol>
-<li>Jaki był cel inicjatywy?</li>
-<li>Podaj jedną obawę uczniów.</li>
-<li>Co wiadomo po miesiącu?</li>
-<li>Czego nie można ustalić na podstawie tekstu?</li>
-<li>Sformułuj główną myśl.</li>
-<li>Czy można stwierdzić, że wszyscy poparli inicjatywę? Uzasadnij.</li>
-<li>Zaproponuj tytuł i wyjaśnij jego trafność.</li>
+<li>Weź kartkę i długopis. Odpowiedzi pisz <strong>ręcznie</strong>, tak jak na egzaminie.</li>
+<li>Najpierw przeczytaj <strong>cały tekst</strong>, potem zadania do niego.</li>
+<li>W każdym poleceniu podkreśl <strong>czasowniki i liczby</strong>.</li>
+<li>Klucza nie otwieraj przed ukończeniem całej części.</li>
+<li>Punkty wpisz do <strong>karty wyników</strong>. Ona wskaże, co powtórzyć.</li>
+<li>Wypracowanie możesz napisać innego dnia.</li>
 </ol>
 </section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Zadanie przekrojowe B — porównanie materiałów</div>
-<p>Tekst 1: „W ankiecie 72% uczniów zadeklarowało, że woli przygotowywać projekty w grupie”.
-Tekst 2: „Podczas obserwacji jednego projektu dwie grupy wykonały zadania sprawnie, a jedna miała trudności z podziałem obowiązków”.</p>
-<ol>
-<li>Co wynika z każdego tekstu?</li>
-<li>Czy teksty sobie przeczą? Uzasadnij.</li>
-<li>Jakiej informacji brakuje, by ocenić skuteczność pracy grupowej?</li>
-<li>Napisz jeden ostrożny wniosek i jeden nieuprawniony wniosek.</li>
-</ol>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Zadanie przekrojowe C — argumentacja</div>
-<p>Temat: „Czy warto angażować się w inicjatywy szkolne?”</p>
-<p>Przygotuj stanowisko, dwa różne argumenty, przykład do każdego, wyjaśnienie związku i wniosek. Co najmniej jeden przykład powinien odnosić się do konkretnej sytuacji z lektury albo do wyraźnie opisanej sytuacji. Nie wystarczy napisać, że „bohater był pomocny” — pokaż, co zrobił i jak to wspiera argument.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Zadanie przekrojowe D — przekształcenie</div>
-<p>Streść poniższy tekst w dwóch zdaniach, zachowując jego główny sens i ograniczenia:</p>
-<p class="mini-note">W bibliotece wprowadzono nowy system oznaczania półek. W ciągu dwóch tygodni kilku uczniów powiedziało, że łatwiej odnajdują książki. Nie zmierzono jednak czasu wyszukiwania przed zmianą, a bibliotekarz w tym samym okresie częściej pomagał czytelnikom. Zespół postanowił zebrać więcej danych przed uznaniem rozwiązania za skuteczne.</p>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Zadanie przekrojowe E — forma użytkowa</div>
-<p>Napisz krótkie ogłoszenie o pilotażowej wymianie książek. Wymyśl spójne daty, miejsce i zasady. Następnie sprawdź, czy tekst jest kompletny i czy nie zawiera zbędnego wywodu.</p>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Klucz i omówienie</div>
-<p><strong>A:</strong> 1. Ułatwić wymianę i dostęp do książek. 2. Regał może szybko się zapełnić. 3. Książki były regularnie wymieniane. 4. Nie wiadomo, jak wszyscy uczniowie oceniali inicjatywę. 5. Przykład: regał umożliwiał wymianę książek, ale brak ankiety nie pozwala ocenić opinii całej społeczności. 6. Nie; tekst nie podaje wyników ankiety, a początkowo występowały różne opinie. 7. Dowolny tytuł trafny wobec całości z uzasadnieniem.</p>
-<p><strong>B:</strong> Tekst 1 przedstawia deklarowaną preferencję większości respondentów; tekst 2 opisuje zachowanie trzech grup podczas jednego projektu. Nie muszą sobie przeczyć, bo deklaracja i obserwacja to różne rodzaje informacji. Brakuje danych z większej liczby projektów, informacji o zadaniach i kryteriów skuteczności. Ostrożny wniosek: większość respondentów deklaruje preferencję pracy w grupie, lecz obserwacja pokazuje, że przebieg pracy może się różnić. Nieuprawniony: wszyscy uczniowie zawsze pracują lepiej w grupie.</p>
-<p><strong>D:</strong> Przykład: „Biblioteka wprowadziła nowy system oznaczania półek, a część uczniów zadeklarowała, że łatwiej odnajduje książki. Ponieważ nie zmierzono czasu wyszukiwania przed zmianą, a bibliotekarz częściej pomagał czytelnikom, zespół chce zebrać więcej danych przed oceną skuteczności systemu”.</p>
-<p>Pozostałe odpowiedzi ocenia się według kompletności, trafności i logicznego uzasadnienia.</p>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Test końcowy bloku</div>
-<p>Wybierz krótki tekst informacyjny i wykonaj kolejno:</p>
-<ol>
-<li>określ temat i główną myśl;</li>
-<li>wypisz dwie informacje jawne;</li>
-<li>sformułuj jeden uzasadniony wniosek i wskaż jego przesłanki;</li>
-<li>określ cel i adresata;</li>
-<li>oceń jeden argument autora;</li>
-<li>streść tekst w dwóch zdaniach;</li>
-<li>napisz krótką odpowiedź uzasadniającą własne stanowisko;</li>
-<li>skontroluj odpowiedź według listy D12.</li>
-</ol>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Strategia rozwiązywania zadań trudnych</div>
-<ol>
-<li>Przeczytaj polecenie i rozpisz wymagane elementy.</li>
-<li>Wypisz dane tekstowe bez interpretowania ich na tym etapie.</li>
-<li>Rozdziel informacje jawne, wnioski i hipotezy.</li>
-<li>Zaznacz, czego materiał nie rozstrzyga.</li>
-<li>Ułóż odpowiedź od najważniejszej informacji do uzasadnienia.</li>
-<li>Sprawdź, czy nie pojawiła się sprzeczność lub nadmierne uogólnienie.</li>
-<li>Zrób korektę językową.</li>
-</ol>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Samoocena końcowa bloku D</div>
-<p>Potrafię czytać tekst nieliteracki, rozpoznawać jego cel, wyciągać uzasadnione wnioski, oceniać argumenty, odpowiadać precyzyjnie, tworzyć rozprawkę, opowiadanie, przemówienie, list oficjalny i krótkie formy użytkowe, streszczać oraz wykorzystywać lekturę jako dowód. Wiem również, jak sprawdzać własną pracę i kiedy tekst nie daje podstaw do pewnego rozstrzygnięcia.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Dodatkowy zestaw zadań — samodzielna praca</div>
-<h3>Zadanie F — fakt, opinia i wniosek</h3>
-<p class="mini-note">Po uruchomieniu szkolnej stacji naprawy rowerów skorzystało z niej w pierwszym miesiącu 25 uczniów. Samorząd uważa, że była to jedna z najbardziej potrzebnych inicjatyw roku. Nie zebrano danych o tym, czy uczniowie dzięki stacji częściej dojeżdżali rowerem.</p>
-<ol>
-<li>Wskaż fakt możliwy do sprawdzenia.</li>
-<li>Wskaż opinię.</li>
-<li>Podaj wniosek, którego nie można wyciągnąć.</li>
-<li>Zaproponuj dane, które pomogłyby ocenić wpływ stacji na sposób dojazdu.</li>
-</ol>
-<p><strong>Klucz:</strong> 1. Z usługi skorzystało 25 uczniów w pierwszym miesiącu. 2. „Jedna z najbardziej potrzebnych inicjatyw roku”. 3. Nie można stwierdzić, że stacja zwiększyła liczbę uczniów dojeżdżających rowerem. 4. Porównanie sposobu dojazdu przed i po uruchomieniu, liczby użytkowników i okresu obserwacji.</p>
-<h3>Zadanie G — mini-rozprawka</h3>
-<p>Napisz 2–3 akapity na temat „Czy warto angażować się w działania, których efekt nie jest natychmiast widoczny?”. Wymagania: jasne stanowisko, dwa różne argumenty, przykład, wyjaśnienie i zakończenie. Następnie użyj listy D12 do korekty.</p>
-<h3>Zadanie H — analiza polecenia</h3>
-<p>Polecenie: „Wskaż dwa sposoby przedstawienia problemu w obu tekstach, a następnie wyjaśnij jedną istotną różnicę”. Zaznacz liczbę wymaganych elementów i zapisz plan odpowiedzi. Nie zaczynaj od pisania, zanim nie ustalisz, że potrzeba dwóch sposobów i wyjaśnienia różnicy.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Ocena całego bloku — co powinno już być opanowane?</div>
-<p>Uczeń powinien umieć przejść od odczytania informacji do uzasadnionego wniosku, a następnie wykorzystać go w samodzielnej wypowiedzi. Sama znajomość definicji nie wystarcza. Sprawdzian końcowy powinien łączyć tekst źródłowy, polecenia o różnym poziomie trudności, krótką formę użytkową oraz dłuższą wypowiedź, a ocenianie powinno jasno wskazywać, które elementy były wymagane.</p>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Proponowany sprawdzian końcowy bloku D</div>
-<p>Sprawdzian powinien zawierać kilka rodzajów pracy, a nie tylko pytania definicyjne:</p>
-<ol>
-<li>krótki tekst nieliteracki z pytaniami o temat, główną myśl i informacje jawne;</li>
-<li>zadanie wymagające uzasadnionego wniosku oraz wskazania ograniczeń danych;</li>
-<li>porównanie dwóch materiałów;</li>
-<li>krótką odpowiedź z dowodem tekstowym;</li>
-<li>zadanie argumentacyjne z przykładem;</li>
-<li>jedną formę użytkową lub streszczenie;</li>
-<li>korektę własnej odpowiedzi.</li>
-</ol>
-<p>Po sprawdzianie nie zapisuj tylko wyniku. Przyporządkuj każdy błąd do umiejętności: odczytanie informacji, wnioskowanie, polecenie, argumentacja, forma wypowiedzi albo korekta językowa. Dzięki temu powtórka będzie konkretna.</p>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Mapa naprawcza</div>
-<ul>
-<li>Jeśli gubisz główną myśl — wróć do D01.</li>
-<li>Jeśli mylisz opinię z faktem lub argumentem — wróć do D02.</li>
-<li>Jeśli wnioskujesz zbyt szeroko — ćwicz D03.</li>
-<li>Jeśli odpowiedzi są niepełne — ćwicz D04.</li>
-<li>Jeśli argumenty są ogólne — wróć do D05 i D11.</li>
-<li>Jeśli opowiadanie jest chaotyczne — ćwicz plan z D06.</li>
-<li>Jeśli tekst użytkowy ma braki — użyj checklist D07–D09.</li>
-<li>Jeśli skracasz tekst, zmieniając sens — wróć do D10.</li>
-<li>Jeśli praca zawiera błędy zapisu — użyj procedury D12.</li>
-</ul>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Pełny zestaw przekrojowy — praca na tekście, danych i decyzji</div>
-<h3>Materiał 1 — tekst informacyjny</h3>
-<p class="mini-note">W ramach projektu „Szkoła bliżej książek” uruchomiono w bibliotece półkę rekomendacji. Uczniowie mogą zapisać na kartach tytuły, które polecają innym, i dodać jednozdaniowe uzasadnienie. W pierwszym miesiącu pojawiło się 46 rekomendacji. Bibliotekarka zauważyła, że część uczniów wybierała książki na podstawie kart, lecz nie rejestrowano, ile osób zrobiło to po raz pierwszy. Równolegle rozpoczęto konkurs na recenzję, dlatego nie można przypisać całego wzrostu zainteresowania wyłącznie półce rekomendacji.</p>
-<h3>Materiał 2 — dane</h3>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Wskaźnik</th><th>Przed projektem</th><th>W pierwszym miesiącu</th></tr></thead>
+<thead><tr><th>Zapis</th><th>Co znaczy</th></tr></thead>
 <tbody>
-<tr><td>Karty rekomendacji</td><td>0</td><td>46</td></tr>
-<tr><td>Wypożyczenia książek z wybranej półki</td><td>28</td><td>39</td></tr>
-<tr><td>Uczestnicy konkursu recenzenckiego</td><td>0</td><td>18</td></tr>
+<tr><td><strong>(0–2)</strong></td><td>w tym zadaniu można dostać od 0 do 2 punktów</td></tr>
+<tr><td><strong>PF</strong></td><td>pierwsze zdanie prawdziwe, drugie fałszywe</td></tr>
+<tr><td><strong>lektura obowiązkowa</strong></td><td>utwór z listy, na przykład „Zemsta”, „Balladyna”, „Mały Książę”, „Opowieść wigilijna”, „Kamienie na szaniec”, „Dziady” cz. II</td></tr>
 </tbody></table></div>
-<h3>Polecenia</h3>
-<ol>
-<li>Podaj temat i główną myśl Materiału 1.</li>
-<li>Wskaż dwie informacje jawne.</li>
-<li>O ile wzrosła liczba wypożyczeń książek z wybranej półki?</li>
-<li>Czy tabela dowodzi, że wzrost spowodowała wyłącznie półka rekomendacji? Uzasadnij.</li>
-<li>Wskaż ograniczenie danych dotyczących osób, które wcześniej nie korzystały z półki.</li>
-<li>Sformułuj jeden ostrożny wniosek i jeden wniosek nieuprawniony.</li>
-<li>Napisz dwuzdaniowe streszczenie Materiału 1.</li>
-<li>Zaproponuj jeden sposób zebrania lepszych danych.</li>
-</ol>
-<h3>Klucz</h3>
-<ol>
-<li>Temat: szkolna półka rekomendacji i jej dotychczasowe wykorzystanie. Główna myśl: pojawiły się rekomendacje i wzrosły wypożyczenia z wybranej półki, ale równoległy konkurs i brak danych o nowych użytkownikach ograniczają wnioski o skuteczności.</li>
-<li>Np. w pierwszym miesiącu powstało 46 kart; równolegle rozpoczął się konkurs recenzencki.</li>
-<li>O 11 wypożyczeń.</li>
-<li>Nie. W tym samym czasie rozpoczął się konkurs, a tabela nie pozwala oddzielić wpływu poszczególnych działań.</li>
-<li>Nie rejestrowano, ilu uczniów korzystało z półki po raz pierwszy.</li>
-<li>Ostrożny: w pierwszym miesiącu wzrosła liczba wypożyczeń z wybranej półki. Nieuprawniony: półka sama spowodowała cały wzrost i każdy uczeń zaczął czytać więcej.</li>
-<li>Przykład: „W bibliotece uruchomiono półkę rekomendacji, na której w pierwszym miesiącu pojawiło się 46 kart, a wypożyczenia książek z tej półki wzrosły z 28 do 39. Ponieważ równolegle rozpoczął się konkurs recenzencki i nie sprawdzano, ilu użytkowników było nowych, nie można przypisać całego efektu wyłącznie rekomendacjom”.</li>
-<li>Np. zapisać anonimowo, czy użytkownik korzystał wcześniej z półki, oraz obserwować dane przez dłuższy okres; opisać metodę i zachować prywatność.</li>
-</ol>
 </section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Praca pisemna — wybierz formę zgodnie z celem</div>
-<p>Na podstawie materiałów z rozdziału 16 wybierz jedno zadanie:</p>
-<p><strong>A. Krótka odpowiedź:</strong> wyjaśnij, dlaczego nie można przypisać całego wzrostu jednej inicjatywie. Wymagaj twierdzenia i dwóch przesłanek.</p>
-<p><strong>B. Ogłoszenie:</strong> poinformuj o dalszym zbieraniu rekomendacji. W zadaniu twórczym wymyśl spójny termin i miejsce; jeśli pracujesz wyłącznie na źródle, nie dodawaj niepodanych szczegółów.</p>
-<p><strong>C. Mini-rozprawka:</strong> „Czy rekomendacje innych osób pomagają wybierać książki?”. Zajmij stanowisko, podaj dwa argumenty i wyjaśnij ograniczenie danych z tabeli.</p>
-<p><strong>D. Streszczenie:</strong> streść oba materiały w maksymalnie trzech zdaniach, zachowując informację o równoległym konkursie i ograniczeniach wnioskowania.</p>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Co trzeba podać, gdy polecenie brzmi „uzasadnij, odwołując się do obu tekstów”?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>Stanowisko i po jednym konkrecie z <strong>każdego</strong> tekstu.</p>
+</details>
 </section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Procedura rozwiązywania trudnego zadania</div>
-<ol>
-<li><strong>Rozdziel źródła:</strong> wypisz, co podaje tekst, co tabela, a co polecenie.</li>
-<li><strong>Ustal jednostkę i okres:</strong> nie porównuj liczb, jeśli nie wiesz, czego dotyczą.</li>
-<li><strong>Oznacz status informacji:</strong> jawna, wniosek, hipoteza, brak podstaw.</li>
-<li><strong>Zaznacz ograniczenia:</strong> mała próba, brak pomiaru przed zmianą, równoległe działania, nieznana metoda.</li>
-<li><strong>Dobierz formę odpowiedzi:</strong> jedno zdanie, lista, streszczenie, forma użytkowa czy dłuższa wypowiedź.</li>
-<li><strong>Sprawdź kompletność:</strong> policz wszystkie obowiązki z polecenia.</li>
-<li><strong>Przeprowadź korektę D12:</strong> najpierw logika, potem język i zapis.</li>
-</ol>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — jak podejść do całego arkusza</div>
+<p>Arkusz jest jak górska trasa z kilkoma szczytami. Kto całą energię zużyje na pierwszym podejściu, ten nie dojdzie do najwyższego. Najwyższy szczyt to <strong>wypracowanie: 20 z 45 punktów</strong>.</p>
+<p><strong>Przejdź trasę dwa razy.</strong> Za pierwszym razem rozwiązuj to, co umiesz od razu. Przy trudnym zadaniu postaw znak i idź dalej. Za drugim razem wróć do znaków. Często odpowiedź przychodzi sama, bo inne zadanie coś podpowiedziało.</p>
+<p><strong>Nie zostawiaj pustych miejsc.</strong> Za złą odpowiedź nie ma punktów ujemnych. W zadaniu A, B, C, D wykreśl to, co na pewno odpada, i wybierz z reszty.</p>
+<p><strong>Pilnuj form.</strong> Zaproszenie, wypracowanie i zadania o lekturze mają swoje listy kontrolne. Znasz je z lekcji D05, D06, D09 i D11.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — kolejność, która działa</span>
+<p>Tekst, łatwe zadania, zaproszenie, wypracowanie, trudne zadania, korekta.</p>
+</div>
 </section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Diagnoza błędów po teście</div>
-<p>Nie zapisuj wyłącznie liczby punktów. Przyporządkuj każdy błąd do kategorii:</p>
+<section id="tekst1">
+<div class="part-heading"><span class="part-num">2</span> Tekst pierwszy</div>
+<div class="card card-understand">
+<span class="card-label">Kwadrans po siódmej</span>
+<p>Zegar na wieży stanął w czwartek, kwadrans po siódmej, i miasteczko zgłupiało. Piekarz wyjął chleb za wcześnie, listonosz przyszedł za późno, a dzieci uznały, że skoro nie ma ósmej, to nie ma i szkoły.</p>
+<p>Pan Teofil wspinał się po stu dwunastu schodach powoli, bo schody od dawna nie były już jego przyjaciółmi. Za nim dreptał Janek z torbą narzędzi.</p>
+<p>— Kółka całe, sprężyna cała — mruknął zegarmistrz, zaglądając do środka. — Zobacz sam.</p>
+<p>Janek wsunął głowę między trybiki. Na najmniejszym z nich leżało gniazdo, a w nim pięć jajek, nakrapianych jak kamyki.</p>
+<p>— Wyrzucimy je? — zapytał.</p>
+<p>Pan Teofil długo wycierał okulary, choć były czyste.</p>
+<p>— Zegar chodził sto lat, to może trzy tygodnie odpocząć — powiedział wreszcie. — Zejdź i ogłoś ludziom, że na razie będzie kwadrans po siódmej.</p>
+<p>I tak było. Nikt nie pamięta, żeby w miasteczku kiedykolwiek mieli tyle czasu.</p>
+</div>
+</section>
+<section id="zadania1">
+<div class="part-heading"><span class="part-num">3</span> Zadania do tekstu pierwszego</div>
+<div class="card card-exam">
+<span class="card-label">Zadania 1–4</span>
+<p><strong>1. (0–1)</strong> Prawda czy fałsz? A. Zegar stanął, ponieważ pękła sprężyna. B. Wchodzenie po schodach sprawia panu Teofilowi trudność.</p>
+<p><strong>2. (0–1)</strong> Pan Teofil długo wycierał czyste okulary, ponieważ: A. źle widział, B. zastanawiał się, co zrobić, C. pobrudził je przy zegarze, D. czekał, aż Janek zejdzie.</p>
+<p><strong>3. (0–1)</strong> Wyjaśnij sens ostatniego zdania opowiadania.</p>
+<p><strong>4. (0–1)</strong> Prawda czy fałsz? A. W tekście występuje narrator trzecioosobowy. B. Od zatrzymania zegara do końca opowiadania mija jeden dzień.</p>
+</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–2)</span>
+<p>Pan Teofil bierze odpowiedzialność za kogoś słabszego. Podaj tytuł lektury obowiązkowej i bohatera, który także troszczy się o drugą istotę. Wyjaśnij, na czym polega jego troska.</p>
+</div>
+</section>
+<section id="tekst2">
+<div class="part-heading"><span class="part-num">4</span> Tekst drugi</div>
+<div class="card card-understand">
+<span class="card-label">Puste okienko</span>
+<p>Kiedy ostatnio nie robiłeś nic? Nie w autobusie z telefonem ani przed ekranem, lecz naprawdę nic. Wielu z nas traktuje pustą godzinę jak zgubę: trzeba ją szybko czymś zapełnić, zanim ktoś zauważy.</p>
+<p>A przecież to w takich chwilach przychodzą pomysły. Umysł, który niczego nie musi, zaczyna łączyć rzeczy odległe: zapach deszczu z rozmową sprzed roku, zadanie z fizyki z huśtawką. Nuda jest jak nieobsiane pole. Wygląda na puste, a właśnie odpoczywa.</p>
+<p>Nie namawiam do lenistwa. Kto obiecał, że przyjdzie o czasie, niech przyjdzie. Proponuję tylko, żeby w kalendarzu obok „angielskiego” i „dentysty” znalazło się czasem jedno puste okienko. I żeby bronić go równie dzielnie jak miejsca przy oknie.</p>
+</div>
+</section>
+<section id="zadania2">
+<div class="part-heading"><span class="part-num">5</span> Zadania do tekstu drugiego</div>
+<div class="card card-exam">
+<span class="card-label">Zadania 6–8</span>
+<p><strong>6. (0–1)</strong> Główna myśl tekstu to: A. Ludzie za często patrzą w telefon. B. Warto zostawiać sobie czas bez zajęć, bo sprzyja on pomysłom. C. Obowiązki przeszkadzają w odpoczynku. D. Nuda jest nieprzyjemna, ale potrzebna rolnikom.</p>
+<p><strong>7. (0–2)</strong> Nazwij środek stylistyczny w zdaniu „Nuda jest jak nieobsiane pole” i wyjaśnij jego sens w tym tekście.</p>
+<p><strong>8. (0–1)</strong> Prawda czy fałsz? A. Autor radzi rezygnować z obowiązków. B. Autor zwraca się bezpośrednio do czytelnika.</p>
+</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 9 (0–2)</span>
+<p>Czy oba teksty przedstawiają wolny czas jako coś dobrego? Uzasadnij, odwołując się do obu tekstów.</p>
+</div>
+</section>
+<section id="jezyk">
+<div class="part-heading"><span class="part-num">6</span> Zadania językowe</div>
+<div class="card card-exam">
+<span class="card-label">Zadania 10–14</span>
+<p><strong>10. (0–1)</strong> W zdaniu „miasteczko <strong>zgłupiało</strong>” wyróżniony czasownik znaczy: A. straciło rozum na zawsze, B. zaczęło się śmiać, C. straciło orientację, D. obraziło się.</p>
+<p><strong>11. (0–1)</strong> Wyjaśnij, dlaczego w wyrazie <em>nieobsiane</em> cząstkę „nie” piszemy łącznie.</p>
+<p><strong>12. (0–1)</strong> Uzasadnij użycie przecinków w zdaniu: <em>Umysł, który niczego nie musi, zaczyna łączyć rzeczy odległe.</em></p>
+<p><strong>13. (0–1)</strong> Zapisz w mowie zależnej: <em>— Wyrzucimy je? — zapytał Janek.</em></p>
+<p><strong>14. (0–1)</strong> W którym wyrażeniu jest przysłówek? A. wspinał się powoli, B. na najmniejszym z nich, C. nakrapianych jak kamyki, D. torba narzędzi.</p>
+</div>
+</section>
+<section id="formy">
+<div class="part-heading"><span class="part-num">7</span> Krótkie formy i lektura</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 15 (0–3)</span>
+<p>Zredaguj zaproszenie na szkolny Dzień bez Zegarka. Zachęć do udziału, używając dwóch argumentów. W ocenie liczy się też poprawność.</p>
+</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 16 (0–2)</span>
+<p>Uzupełnij streszczenie tekstu pierwszego. Wpisz po jednym słowie lub krótkim wyrażeniu.</p>
+<p>Zatrzymanie się zegara wywołało w miasteczku <strong>(1)</strong> ………. Zegarmistrz odkrył, że przyczyną nie jest <strong>(2)</strong> ………, lecz gniazdo z jajkami. Postanowił <strong>(3)</strong> ……… naprawę, żeby ochronić <strong>(4)</strong> ……….</p>
+</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 17 (0–3)</span>
+<p>Wybierz lekturę obowiązkową, której bohater zrozumiał, że źle wykorzystał swój czas albo swoje życie. Podaj tytuł i bohatera, przedstaw sytuację, która mu to uświadomiła, i napisz, co się potem zmieniło.</p>
+</div>
+</section>
+<section id="wypracowanie">
+<div class="part-heading"><span class="part-num">8</span> Wypracowanie</div>
+<p>Wybierz <strong>jeden</strong> temat. Napisz co najmniej 200 wyrazów.</p>
+<p><strong>Temat 1.</strong> Czy warto poświęcać swój czas innym? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.</p>
+<p><strong>Temat 2.</strong> Napisz opowiadanie o tym, jak razem z bohaterem wybranej lektury obowiązkowej znaleźliście się w miejscu, w którym zatrzymał się czas. Wspólna przygoda nauczyła Cię czegoś ważnego.</p>
+<p>Możesz pisać w warsztacie z licznikiem wyrazów w lekcji D05 albo D06. Potem zrób korektę według D12 i oceń pracę tabelą z D05.</p>
+</section>
+<section id="klucz">
+<div class="part-heading"><span class="part-num">9</span> Klucz</div>
+<details class="answer"><summary>Zadania 1–4</summary>
+<p><strong>1.</strong> <strong>FP.</strong> Sprężyna była cała, przeszkadzało gniazdo. Schody „nie były już jego przyjaciółmi”.</p>
+<p><strong>2.</strong> <strong>B.</strong> Okulary były czyste, więc to gest zamyślenia.</p>
+<p><strong>3.</strong> Na przykład: Gdy zegar przestał poganiać mieszkańców, przestali się spieszyć i mieli poczucie, że czasu jest dużo. <strong>1 pkt</strong> za związek między brakiem zegara a brakiem pośpiechu. Przepisanie zdania: 0 pkt.</p>
+<p><strong>4.</strong> <strong>PF.</strong> Narrator nie jest bohaterem. Mowa o trzech tygodniach.</p>
+</details>
+<details class="answer"><summary>Zadanie 5</summary>
+<p>Na przykład: „Mały Książę”, tytułowy bohater. Troszczy się o Różę: podlewa ją, osłania przed wiatrem i przykrywa kloszem. Albo: „Kamienie na szaniec”, Zośka, który organizuje odbicie Rudego z rąk gestapo.
+<strong>1 pkt</strong> za tytuł i bohatera, <strong>1 pkt</strong> za konkretne wyjaśnienie. Błąd rzeczowy: 0 pkt.</p>
+</details>
+<details class="answer"><summary>Zadania 6–8</summary>
+<p><strong>6.</strong> <strong>B.</strong> A to szczegół, C jest sprzeczne z trzecim akapitem, a D bierze porównanie dosłownie.</p>
+<p><strong>7.</strong> Porównanie (<strong>1 pkt</strong>). Nuda, tak jak pole, które odpoczywa przed następnym siewem, wydaje się bezużyteczna, ale przygotowuje umysł na nowe pomysły (<strong>1 pkt</strong>).</p>
+<p><strong>8.</strong> <strong>FP.</strong> Autor pisze: „Nie namawiam do lenistwa”, i pyta: „Kiedy ostatnio nie robiłeś nic?”.</p>
+</details>
+<details class="answer"><summary>Zadanie 9</summary>
+<p>Tak. W opowiadaniu mieszkańcy po zatrzymaniu zegara zyskują spokój i mają „tyle czasu”, a autor drugiego tekstu uważa, że w pustych chwilach rodzą się pomysły.
+<strong>2 pkt</strong> za stanowisko z konkretami z obu tekstów, <strong>1 pkt</strong> z konkretem z jednego.</p>
+</details>
+<details class="answer"><summary>Zadania 10–14</summary>
+<p><strong>10.</strong> <strong>C.</strong> Ludzie nie wiedzieli, która jest godzina, i robili wszystko nie w porę.</p>
+<p><strong>11.</strong> <em>Nieobsiane</em> to imiesłów przymiotnikowy (odmienny), a „nie” z takimi imiesłowami piszemy łącznie.</p>
+<p><strong>12.</strong> Przecinki wydzielają zdanie podrzędne „który niczego nie musi”, wtrącone w zdanie nadrzędne.</p>
+<p><strong>13.</strong> Janek zapytał, czy je wyrzucą.</p>
+<p><strong>14.</strong> <strong>A.</strong> <em>Powoli</em> odpowiada na pytanie „jak?” i określa czasownik.</p>
+</details>
+<details class="answer"><summary>Zadanie 15</summary>
+<p><strong>Zaproszenie.</strong> Samorząd Uczniowski zaprasza wszystkich uczniów na Dzień bez Zegarka, który odbędzie się 12 lutego 2027 r. od godziny 9:00 w naszej szkole. Sprawdzisz, czy potrafisz bez telefonu odgadnąć, ile trwa pięć minut. Zagrasz też w gry, na które zwykle brakuje przerwy. <em>Samorząd Uczniowski</em></p>
+<p><strong>Treść i forma:</strong> 2 pkt za pięć elementów (kto, kogo, na co, kiedy, gdzie) i dwa argumenty; 1 pkt za cztery elementy i dwa argumenty albo pięć i jeden argument. <strong>Poprawność:</strong> 1 pkt przy najwyżej 2 błędach.</p>
+</details>
+<details class="answer"><summary>Zadanie 16</summary>
+<p>(1) zamieszanie, chaos; (2) usterka, awaria; (3) odłożyć, przesunąć; (4) pisklęta, ptaki.
+<strong>2 pkt</strong> za cztery luki, <strong>1 pkt</strong> za dwie lub trzy. Słowo musi pasować także końcówką. W luce (2) „sprężyna” jest zbyt szczegółowa, bo kółka też były całe.</p>
+</details>
+<details class="answer"><summary>Zadanie 17</summary>
+<p>Na przykład: „Opowieść wigilijna”, Ebenezer Scrooge. Duch pokazał mu przyszłość, w której umiera samotnie i nikt go nie żałuje. Po przebudzeniu Scrooge odwiedził siostrzeńca, podwyższył pensję Bobowi Cratchitowi i zaczął pomagać innym.
+<strong>1 pkt</strong> tytuł i bohater, <strong>1 pkt</strong> sytuacja, <strong>1 pkt</strong> zmiana.</p>
+</details>
+<details class="answer"><summary>Wypracowanie: pomysły</summary>
+<p><strong>Temat 1.</strong> Teza: warto, bo poświęcony czas tworzy więź. Argumenty: Lis i Mały Książę (oswajanie wymaga codziennych spotkań); drugi utwór, na przykład „Latarnik”: anonimowi rodacy przysłali książki, a ich gest odmienił życie Skawińskiego. Kontrargument: nie każdemu i nie zawsze, granicą są własne obowiązki.</p>
+<p><strong>Temat 2.</strong> Bohater: Scrooge. Miejsce: stacja kolejowa, na której wszystkie zegary pokazują tę samą minutę. Cel: ruszyć dalej. Przeszkoda: czas rusza tylko wtedy, gdy ktoś odda swoją minutę komuś innemu. Decyzja, puenta: czas, który dajemy, nie jest stracony.</p>
+<p>Oceń pracę według ośmiu kryteriów z lekcji D05.</p>
+</details>
+</section>
+<section id="wynik">
+<div class="part-heading"><span class="part-num">10</span> Karta wyników</div>
+<figure class="lk-fig" data-klocek="pis-wynik" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Wpisz punkty i zobacz, co powtórzyć</figcaption></figure>
+<!-- OPIS: Siedemnaście małych pól z listą punktów, po jednym na każde zadanie, i osobne pole na wypracowanie od 0 do 20. Pod spodem suma części pierwszej, wynik łączny z 45 i procent. Pięć poziomych pasków pokazuje wynik w grupach: czytanie tekstu, porównanie i środki, język i zapis, lektura jako dowód, krótkie formy. Zielony pasek to co najmniej 75 procent, pomarańczowy co najmniej połowa, czerwony mniej. Na końcu dwie najsłabsze grupy i numery lekcji do powtórki. Wyniki zapisują się w tej przeglądarce. Wniosek: ważniejsza od sumy jest informacja, gdzie punkty uciekły. -->
+<div class="card card-basic">
+<span class="card-label">Jak pracować z błędem</span>
+<p>Przy każdym straconym punkcie dopisz jedno słowo: <strong>nie wiedziałem</strong>, <strong>nie doczytałem</strong> albo <strong>źle napisałem</strong>. „Nie doczytałem” leczy się podkreślaniem poleceń, a nie nową teorią.</p>
+</div>
+</section>
+<section id="pulapki">
+<div class="part-heading"><span class="part-num">11</span> Pułapki tego arkusza</div>
+<table class="klinika-table"><thead><tr><th>Pułapka</th><th>Gdzie</th><th>Jak jej uniknąć?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">odpowiedź z własnej wiedzy</td><td class="col-ok" data-label="Poprawa">zad. 1</td><td data-label="Dlaczego">Zegary psują się od sprężyn, ale ten nie. Sprawdź tekst.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">dosłowne rozumienie</td><td class="col-ok" data-label="Poprawa">zad. 6 i 10</td><td data-label="Dlaczego">Pole i głupienie są tu przenośne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">tylko jeden tekst</td><td class="col-ok" data-label="Poprawa">zad. 9</td><td data-label="Dlaczego">Odhacz: tekst pierwszy, tekst drugi.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">nazwa bez wyjaśnienia</td><td class="col-ok" data-label="Poprawa">zad. 7</td><td data-label="Dlaczego">Polecenie ma dwa czasowniki.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">brak adresata</td><td class="col-ok" data-label="Poprawa">zad. 15</td><td data-label="Dlaczego">Dopisz: „wszystkich uczniów”.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">zbyt szczegółowe słowo</td><td class="col-ok" data-label="Poprawa">zad. 16</td><td data-label="Dlaczego">W streszczeniu uogólniaj.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">dwie części z trzech</td><td class="col-ok" data-label="Poprawa">zad. 17</td><td data-label="Dlaczego">Policz: tytuł, sytuacja, zmiana.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba robić zadania po kolei.</p><p class="myth-ok"><span>Poprawnie</span>Można w dowolnej kolejności, byle nie pomylić numerów.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Jeden arkusz pokazuje, na ile mnie stać.</p><p class="myth-ok"><span>Poprawnie</span>Pokazuje, co poprawić. Wynik zmienia się z tygodnia na tydzień.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Po sprawdzeniu arkusz jest zużyty.</p><p class="myth-ok"><span>Poprawnie</span>Wróć po dwóch tygodniach do zadań, w których był błąd.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">12</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Arkusz: 45 punktów</span><ul><li><span>część pierwsza: 25</span><ul><li><span>czytanie dwóch tekstów</span></li><li><span>porównanie</span></li><li><span>język i zapis</span></li><li><span>lektura</span></li><li><span>krótka forma, streszczenie</span></li></ul></li><li><span>wypracowanie: 20</span><ul><li><span>rozprawka</span></li><li><span>opowiadanie</span></li></ul></li><li><span>po arkuszu</span><ul><li><span>punkty w grupach</span></li><li><span>przyczyna błędu</span></li><li><span>lekcja do powtórki</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">13</span> Poziom konkursowy</div>
+<details class="adv"><summary>Zadanie K1 (5 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>W tekście pierwszym zegar jest czymś więcej niż maszyną. Wyjaśnij jego znaczenie symboliczne i wskaż dwa miejsca w tekście, które to potwierdzają. Porównaj z rolą światła latarni w „Latarniku”.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> Zegar symbolizuje porządek i pośpiech, które rządzą ludźmi. Potwierdza to początek (bez zegara wszyscy robią rzeczy nie w porę) i zakończenie (gdy zegar milczy, mieszkańcy odzyskują czas). Światło latarni także oznacza porządek i obowiązek. Skawiński traci pracę, gdy o nim zapomina, natomiast pan Teofil zatrzymuje zegar świadomie, bo ważniejsze jest życie.</p>
+<p><strong>Punktacja:</strong> 1 pkt symbol, 2 pkt dwa miejsca, 2 pkt porównanie z różnicą. <strong>Pułapka:</strong> streszczenie „Latarnika” zamiast porównania.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K2 (3 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Dopisz trzy zdania, które mogłyby zakończyć opowiadanie inaczej: z punktu widzenia piekarza, w pierwszej osobie, z puentą.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> <em>Pierwszego dnia chleb wyszedł mi blady jak kreda. Trzeciego przestałem patrzeć na wieżę i zacząłem wąchać piec. Od tamtej pory piekę najlepiej w okolicy, choć nadal nie wiem, o której.</em></p>
+<p><strong>Punktacja:</strong> po 1 pkt za narrację pierwszoosobową, zgodność z tekstem i puentę. <strong>Pułapka:</strong> piekarz nie może wiedzieć, co dzieje się na wieży, dopóki ktoś mu nie powie.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">14</span> Test: czy znasz arkusz?</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Prawie połowa wyniku."><h5>1. Ile punktów daje wypracowanie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">10 z 45</button><button type="button" class="quiz-opt" data-a="2">25 z 45</button><button type="button" class="quiz-opt" data-a="3">45 z 100</button><button type="button" class="quiz-opt" data-a="0">20 z 45</button></div></div><div class="quiz-q" data-ok="0" data-fb="Punktów ujemnych nie ma."><h5>2. Nie znasz odpowiedzi w zadaniu A, B, C, D. Najlepiej</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">napisać „nie wiem”</button><button type="button" class="quiz-opt" data-a="1">zostawić puste</button><button type="button" class="quiz-opt" data-a="0">skreślić złe i wybrać z pozostałych</button><button type="button" class="quiz-opt" data-a="2">zaznaczyć dwie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dwa czasowniki, dwie części odpowiedzi."><h5>3. Polecenie: „Nazwij środek i wyjaśnij jego sens”. Ile to zadań?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">trzy</button><button type="button" class="quiz-opt" data-a="0">dwa</button><button type="button" class="quiz-opt" data-a="3">zależy od tekstu</button><button type="button" class="quiz-opt" data-a="1">jedno</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zawsze sprawdź, jakiego utworu wymaga polecenie."><h5>4. W zadaniu o lekturze obowiązkowej napisałeś o „Hobbicie”, a polecenie wskazuje listę klas VII–VIII. Co się stanie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">nic, każda książka jest dobra</button><button type="button" class="quiz-opt" data-a="3">praca zostanie unieważniona</button><button type="button" class="quiz-opt" data-a="1">dostaniesz dodatkowy punkt za oryginalność</button><button type="button" class="quiz-opt" data-a="0">możesz stracić punkty, bo utwór nie spełnia polecenia</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dopiero przyczyna mówi, co ćwiczyć."><h5>5. Co zrobić najpierw po sprawdzeniu arkusza?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">wyrzucić kartkę</button><button type="button" class="quiz-opt" data-a="0">ustalić przyczynę każdego błędu</button><button type="button" class="quiz-opt" data-a="2">nauczyć się klucza na pamięć</button><button type="button" class="quiz-opt" data-a="1">od razu rozwiązać następny</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">15</span> Słownik</div>
+<dl><div class="def-item"><dt>Arkusz</dt><dd>zestaw zadań egzaminacyjnych</dd></div><div class="def-item"><dt>Zadanie zamknięte</dt><dd>zadanie, w którym wybiera się gotową odpowiedź</dd></div><div class="def-item"><dt>Zadanie otwarte</dt><dd>zadanie, w którym odpowiedź trzeba sformułować samemu</dd></div><div class="def-item"><dt>Klucz</dt><dd>poprawne odpowiedzi z zasadami przyznawania punktów</dd></div><div class="def-item"><dt>Diagnoza</dt><dd>ustalenie, które umiejętności wymagają ćwiczenia</dd></div><div class="def-item"><dt>Symbol</dt><dd>przedmiot lub postać, które oznaczają coś więcej niż siebie</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">16</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Część pierwsza i wypracowanie</span><span class="back">25 i 20 punktów</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Dwa przejścia przez arkusz</span><span class="back">najpierw łatwe, potem zaznaczone</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Puste miejsce</span><span class="back">zawsze strata, nie ma punktów ujemnych</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Polecenie z dwoma czasownikami</span><span class="back">dwie części odpowiedzi</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Pytanie o oba teksty</span><span class="back">konkret z każdego</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Trzy przyczyny błędu</span><span class="back">nie wiedziałem, nie doczytałem, źle napisałem</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Gest w opowiadaniu</span><span class="back">zwykle zdradza uczucie lub myśl</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Zdanie z „który” w środku</span><span class="back">dwa przecinki</span><span class="card-tag tag-basic">podstawa</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">17</span> Mosty i ciekawostki</div>
+<p><strong>Fizyka:</strong> wahadło zegara wieżowego chodzi równo, bo czas wahnięcia zależy od jego długości. <strong>Biologia:</strong> wiele małych ptaków wysiaduje jajka około dwóch tygodni, a potem przez podobny czas karmi pisklęta w gnieździe. Trzy tygodnie pana Teofila to raczej minimum.</p>
+<div class="card card-extra">
+<span class="card-label">Ptaki, które zatrzymały zegar</span>
+<p>Zdarza się to naprawdę: ptaki budują gniazda w mechanizmach wieżowych i siadają na wskazówkach. Ich ciężar potrafi opóźnić zegar.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Czas w każdym mieście inny</span>
+<p>Zanim pojawiła się kolej, miasta miały własny czas, ustalany według Słońca. Dopiero rozkłady jazdy zmusiły ludzi do przyjęcia wspólnych stref czasowych.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Nic nierobienie po włosku</span>
+<p>Włosi mają na to określenie: <em>dolce far niente</em>, czyli „słodkie nicnierobienie”.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">18</span> Źródła</div>
 <ul>
-<li>odczytanie informacji jawnej;</li>
-<li>temat a główna myśl;</li>
-<li>wnioskowanie i granice danych;</li>
-<li>porównywanie źródeł;</li>
-<li>argument i dowód;</li>
-<li>lektura jako przykład;</li>
-<li>forma użytkowa;</li>
-<li>streszczenie i parafraza;</li>
-<li>kompletność odpowiedzi;</li>
-<li>poprawność językowa.</li>
-</ul>
-<p>Wybierz dwie najsłabsze kategorie i wróć do właściwych lekcji. Dopiero po poprawie rozwiąż nowe zadanie — nie ucz się samego klucza na pamięć.</p>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Kontrola po drugim cyklu</div>
-<ul>
-<li>[x] Dodano zadanie integrujące tekst informacyjny i tabelę.</li>
-<li>[x] Klucz sprawdza obliczenia oraz ograniczenia wnioskowania.</li>
-<li>[x] Dodano warianty pracy pisemnej dopasowane do różnych form.</li>
-<li>[x] Dodano system diagnozy błędów po teście.</li>
-<li>[ ] Pozostaje niezależna recenzja polonistyczna i porównanie z aktualnymi arkuszami.</li>
+<li>Teksty „Kwadrans po siódmej” i „Puste okienko” oraz wszystkie zadania napisane do tej lekcji. To nie jest arkusz CKE.</li>
+<li>Układ punktów i typy zadań: próbny egzamin z grudnia 2026, omówiony w lekcji POL-E01. Punktacja zaproszenia i wypracowania: CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”.</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>, tam zadania z tabelą danych o półce rekomendacji.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Przy zadaniach przekrojowych najpierw rozpoznaj, czego dokładnie żąda polecenie; unikaj odpowiedzi obok tematu, nieuzasadnionych interpretacji i automatycznych schematów.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0: zamiast zestawu osobnych poleceń jeden spójny arkusz z punktacją. Przeniesione: lista pułapek, analiza polecenia, diagnoza błędów według umiejętności i mapa lekcji do powtórki (teraz liczy ją klocek), strategia dla trudnych zadań.</li>
+<li>Nowy klocek <code>pis-wynik</code> (<code>pol_wynik.js</code>).</li>
+<li>Do W1: jednoznaczność zadań 2, 6, 10 i 14 oraz dopuszczalne odpowiedzi w zadaniu 16.</li>
+<li>Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D13.zadania_przekrojowe_i_pulapki_v3.0.md</code>.</li>
 </ul>
 </details>
 </details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D12.kontrola_jezyka_i_zapisu.html"><small>Poprzednia</small>Korekta: jak znaleźć własne błędy</a><a class="lk-nast" href="POL.01.L007.przeglad_czesci_mowy.html"><small>Następna</small>Przegląd części mowy — rozpoznawanie, odmiana i funkcja w zdaniu</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<footer class="footer"><p>Język polski · lekcja D13</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* pis-wynik — karta punktów po arkuszu: suma, procent, wynik w grupach umiejętności i lekcje do powtórki. */
+(function () {
+  var RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.55', OK = '#15803d', ZL = '#b3261e', SR = '#b45309';
+  var G = {c: ['Czytanie tekstu', 'D01 i D03'], p: ['Porównanie i środki', 'D03, D04 i S01'], j: ['Język i zapis', 'P01, P03 i G17'], l: ['Lektura jako dowód', 'D11 i K00'], f: ['Krótkie formy', 'D09 i D10']};
+  var Z = [[1, 'c'], [1, 'c'], [1, 'c'], [1, 'c'], [2, 'l'], [1, 'c'], [2, 'p'], [1, 'c'], [2, 'p'], [1, 'j'], [1, 'j'], [1, 'j'], [1, 'j'], [1, 'j'], [3, 'f'], [2, 'f'], [3, 'l']], KEY = 'pis:arkusz1';
+  KLOCKI.def('pis-wynik', {
+    opis: 'Karta punktów po arkuszu: suma, wynik w grupach i co powtórzyć.', domyslne: {},
+    html: function (host) {
+      var S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; }
+      function zap() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+      host.innerHTML = '<div class="t" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px"></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700">Wypracowanie (0–20) <select class="y" style="font-size:16px;padding:6px;border-radius:8px"></select></label><div class="w" aria-live="polite" style="' + RAMKA + '"></div><div class="b" style="margin:10px 0"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function wyb(s, m, v, f) { s.appendChild(new Option('–', '')); for (var i = 0; i <= m; i++) s.appendChild(new Option(i, i)); s.value = v === undefined ? '' : v; s.addEventListener('change', function () { f(s.value === '' ? undefined : +s.value); zap(); licz(); }); }
+      function bud() {
+        q('t').textContent = ''; q('y').textContent = '';
+        Z.forEach(function (z, i) { var l = document.createElement('label'), s = document.createElement('select'); l.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 8px;border:1px solid var(--border,#cfd6dd);border-radius:8px'; var o = document.createElement('span'); o.style.cssText = 'white-space:nowrap'; o.textContent = 'Zad. ' + (i + 1); l.appendChild(o); s.style.cssText = 'font-size:16px;padding:5px;border-radius:6px'; wyb(s, z[0], S[i], function (v) { S[i] = v; }); l.appendChild(s); var u = document.createElement('small'); u.style.color = 'var(--text-soft,#51606e)'; u.textContent = '/' + z[0]; l.appendChild(u); q('t').appendChild(l); });
+        wyb(q('y'), 20, S.w, function (v) { S.w = v; }); licz();
+      }
+      function licz() {
+        var su = 0, ile = 0, g = {}; Z.forEach(function (z, i) { var r = g[z[1]] = g[z[1]] || [0, 0]; if (S[i] === undefined) return; ile++; su += S[i]; r[0] += S[i]; r[1] += z[0]; });
+        var h = '<b>Część pierwsza: ' + su + ' z 25</b>' + (ile < 17 ? ' (wpisane zadania: ' + ile + ' z 17)' : '') + '<br>', sl = [];
+        if (S.w !== undefined) h += '<b>Razem: ' + (su + S.w) + ' z 45, czyli ' + Math.round((su + S.w) / 45 * 100) + '%</b><br>';
+        Object.keys(G).forEach(function (k) { var r = g[k], p = r[1] ? r[0] / r[1] : 0, k1 = p >= .75 ? OK : p >= .5 ? SR : ZL; h += '<div style="margin-top:8px">' + G[k][0] + ': ' + r[0] + ' z ' + (r[1] || '–') + '<div style="height:10px;border-radius:5px;background:var(--border,#dfe4ea);overflow:hidden"><i style="display:block;height:100%;width:' + p * 100 + '%;background:' + k1 + '"></i></div></div>'; if (r[1] && p < .75) sl.push([p, k]); });
+        sl.sort(function (a, b) { return a[0] - b[0]; });
+        if (ile) h += '<div style="margin-top:10px"><b>Co powtórzyć:</b> ' + (sl.length ? sl.slice(0, 2).map(function (x) { return G[x[1]][0].toLowerCase() + ' (lekcje ' + G[x[1]][1] + ')'; }).join('; ') + '.' : 'na razie nic nie wypada słabo.') + '</div>';
+        q('w').innerHTML = h;
+      }
+      var b = KLOCKI.ui.btn('Wyczyść punkty', function () { S = {}; zap(); bud(); }); b.style.minHeight = '44px'; q('b').appendChild(b); bud();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

@@ -74,7 +74,7 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | D10 | Streszczenie i przekształcanie tekstu | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D10.streszczenie_i_przeksztalcanie.md` (+1) | 16 | PRZEBUDOWANA | — |
 | D11 | Lektura jako dowód w odpowiedzi | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D11.lektura_jako_dowod.md` (+1) | 18 | PRZEBUDOWANA | — |
 | D12 | Kontrola języka, ortografii i interpunkcji | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D12.kontrola_jezyka_i_zapisu.md` (+1) | 17 | PRZEBUDOWANA | — |
-| D13 | Zadania przekrojowe i pułapki | ISTNIEJE | `polski/blok_D/audyty/D13_AUDYT.md` | 1 | ? | — |
+| D13 | Zadania przekrojowe i pułapki | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D13.zadania_przekrojowe_i_pulapki.md` (+1) | 20 | PRZEBUDOWANA | — |
 | D14 | Teksty kultury: plakat, reprodukcja obrazu, film, instrukcja, schemat | NOWA — E8 wprost sprawdza plakat/reprodu | — | — | BRAK | — |
 | D15 | Porównywanie tekstów (właściciel teorii — konsumenci: M04, B05) | NOWA | — | — | BRAK | — |
 | D16 | Opis, charakterystyka i sprawozdanie — formy szkolne | NOWA — formy wymagane na sprawdzianach,  | — | — | BRAK | — |

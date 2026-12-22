@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 469 | 296 | 88 | 85 |
+| 470 | 296 | 89 | 85 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -160,6 +160,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `palenie` (klocek) → N02
 - `peptyd` (klocek) → LKO_ORG10_bialka
 - `pis-elementy` (klocek) → POL.04.D09.krotkie_formy_uzytkowe
+- `pis-wynik` (klocek) → POL.04.D13.zadania_przekrojowe_i_pulapki
 - `plytka-masa` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `pojemnosc` (BIO) → BIO.02.L010.dna_od_zera
 - `proba-kontrolna` (BIO) → BIO.00.REV01.organizacja_i_chemizm_zycia
@@ -823,6 +824,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `pis-ocena` | klocek | 12 | POL.04.D01.czytanie_ze_zrozumieniem ×1, POL.04.D02.fakt_opinia_teza_argument_wniosek ×3, POL.04.D03.wnioskowanie_i_laczenie_informacji ×1, POL.04.D04.odpowiedz_pelna_i_uzasadnienie ×1, POL.04.D05.rozprawka ×1, POL.04.D06.opowiadanie_tworcze ×1, POL.04.D09.krotkie_formy_uzytkowe ×1, POL.04.D11.lektura_jako_dowod ×1, POL.08.P01.ortografia_nie_i_zasady_2026 ×2 |
 | `pis-przecinek` | klocek | 5 | POL.08.P03.przecinek ×5 |
 | `pis-warsztat` | klocek | 2 | POL.04.D05.rozprawka ×1, POL.04.D06.opowiadanie_tworcze ×1 |
+| `pis-wynik` | klocek | 1 | POL.04.D13.zadania_przekrojowe_i_pulapki ×1 |
 | `pit-dowod` | klocek | 0 | — |
 | `pit-kwadraty` | klocek | 0 | — |
 | `pit-polowki` | klocek | 0 | — |
@@ -1244,7 +1246,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | polski | POL.04.D10.streszczenie_i_przeksztalcanie | `czyt-luki` ×1, `czyt-skrot` ×1 |
 | polski | POL.04.D11.lektura_jako_dowod | `lek-motyw` ×1, `lek-scena` ×1, `pis-ocena` ×1 |
 | polski | POL.04.D12.kontrola_jezyka_i_zapisu | `pis-korekta` ×3 |
-| polski | POL.04.D13.zadania_przekrojowe_i_pulapki | — |
+| polski | POL.04.D13.zadania_przekrojowe_i_pulapki | `pis-wynik` ×1 |
 | polski | POL.05.K00.lektury_vii_viii_karty | `lek-motyw` ×1 |
 | polski | POL.05.K02.kochanowski | — |
 | polski | POL.05.K03.switezianka_reduta_ordona | `lek-os` ×2 |
