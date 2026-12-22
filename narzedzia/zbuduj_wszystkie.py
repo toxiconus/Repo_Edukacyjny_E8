@@ -64,13 +64,14 @@ def main():
             rows.append(SP.wpis(p, fn, meta))
         rows = SP.uloz(rows)
         for i, r in enumerate(rows):   # przejścia: poprzednia / spis / następna
-            open(os.path.join(out, r['f']), 'w', encoding='utf-8').write(docs[r['f']].replace('<!--LK-NAV-->', SP.nawigacja(rows, i), 1))
+            open(os.path.join(out, r['f']), 'w', encoding='utf-8').write(SP.pasek(docs[r['f']]).replace('<!--LK-NAV-->', SP.nawigacja(rows, i), 1))
         wygenerowane = {r['f'] for r in rows} | {'index.html'}
         for stary in glob.glob(os.path.join(out, '*.html')):
             if os.path.basename(stary) not in wygenerowane | bledne:   # błąd budowy nie kasuje poprzedniej wersji
                 os.remove(stary)  # nieaktualna nazwa po zmianie wyboru wersji
         open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(SP.strona(p, rows))
         print('%s: %d lekcji → %s/' % (p, len(rows), outrel))
+    import strona_glowna; strona_glowna.zbuduj()
     sys.exit(1 if zle else 0)
 
 if __name__ == '__main__':

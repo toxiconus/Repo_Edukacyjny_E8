@@ -85,7 +85,7 @@ CSS = ('<style>:root{--bg:#fff;--tx:#0f172a;--soft:#64748b;--line:#e2e8f0;--ac:#
        '@media(prefers-color-scheme:dark){:root{--bg:#0f1b1e;--tx:#e8eef2;--soft:#94a3b8;--line:#2b3d42;--ac:#5eead4;--warn:#fbbf24}}'
        'body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;margin:0 auto;max-width:980px;padding:16px}'
        'h1{font-size:24px}h2{font-size:18px;margin-top:28px;color:var(--ac)}a{color:var(--ac)}table{border-collapse:collapse;width:100%;font-size:14px}'
-       'th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}td.n,th.n{text-align:right}.s{color:var(--soft)}.w{color:var(--warn)}'
+       'th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}@media(max-width:700px){table{display:block;overflow-x:auto}}td,code{overflow-wrap:anywhere}td.n,th.n{text-align:right}.s{color:var(--soft)}.w{color:var(--warn)}'
        '.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}</style>')
 TERM = ('<div class="box"><b>Konkursy LKO 2026/27 (oficjalny terminarz):</b> etap szkolny biologia <b>21.10</b>, chemia <b>23.10</b> (9:00, 60 min); '
         'rejonowy biologia 24.11, chemia 26.11 (9:00, 90 min). Zakres: <code>olimpiada/PRIORYTETY.md</code> §1.</div>')
@@ -129,5 +129,5 @@ def strona(tyt, sekcje, baza, kryt):
 for kat, tyt, sek in PRZEDMIOTY:
     open(os.path.join(kat, 'INDEKS.html'), 'w', encoding='utf-8').write(strona('Indeks lekcji — ' + tyt, sek, kat, kat))
 open('INDEKS.html', 'w', encoding='utf-8').write(strona('Indeks lekcji — wszystkie przedmioty', [x for _, _, s in PRZEDMIOTY for x in s], '.', 'wszystkie').replace(
-    '</h1>', '</h1><p style="font-size:17px"><b>Nauka — spisy dla ucznia:</b> ' + ' · '.join('<a href="%s/html/index.html">%s</a>' % x for x in (('matematyka', 'matematyka'), ('polski', 'polski'), ('angielski', 'angielski'), ('chemia', 'chemia'), ('biologia', 'biologia'), ('olimpiada', 'olimpiada'))) + '</p><p class="s">Poniżej spis roboczy (rozmiary, warstwy, etapy). Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="matematyka/INDEKS.html">matematyka</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
+    '</h1>', '</h1><p style="font-size:17px"><a href="index.html"><b>Strona główna dla ucznia</b></a> · ' + ' · '.join('<a href="%s/html/index.html">%s</a>' % x for x in (('matematyka', 'matematyka'), ('polski', 'polski'), ('angielski', 'angielski'), ('chemia', 'chemia'), ('biologia', 'biologia'), ('olimpiada', 'olimpiada'))) + '</p><p class="s">Poniżej spis roboczy (rozmiary, warstwy, etapy). Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="matematyka/INDEKS.html">matematyka</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
 print('INDEKS.html + indeksy przedmiotów')

@@ -165,6 +165,7 @@ def main():
     doc = f"""<!doctype html><html lang="pl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Indeks lekcji — E8</title><style>{CSS}</style></head><body><main>
+<p><a href="../index.html">Strona główna dla ucznia</a></p>
 <h1>Indeks lekcji — E8 i olimpiada</h1>
 <p class="meta">Stan na {dzis}. Zakładki: po jednej dla każdego przedmiotu, LKO i OLI oraz przegląd E8.</p>
 <div class="tabs">{''.join(przyciski)}</div>

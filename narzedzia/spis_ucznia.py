@@ -1,6 +1,6 @@
 """Spis lekcji przedmiotu dla ucznia (<przedmiot>/html/index.html): działy, wyszukiwarka po tytułach i sekcjach, postęp i wyniki testów.
 Używa go zbuduj_wszystkie.py. Postęp zapisuje szablon/lekcja.js w przeglądarce (localStorage „lk:<przedmiot>/<plik>”)."""
-import os, re, json, html as H
+import os, re, json, unicodedata, html as H
 import lekcja_html as L
 
 # działy: (nazwa, wzorzec kodu) — pierwszy pasujący wygrywa, kolejność = kolejność w spisie
@@ -27,19 +27,25 @@ def wpis(p, fn, meta):
     return {'f': fn, 'kod': kod, 't': tyt, 'd': i, 'dn': n, 's': [x for x in meta.get('_sekcje', []) if not re.match(r'(?i)(jak pracować|spis treści|źródła|co dalej)', x[1])],
             'szkic': 'Materiał roboczy' in meta.get('opis', '')}
 
+def kotwica(n): return re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFD', n.lower().replace('ł', 'l')).encode('ascii', 'ignore').decode()).strip('-')
+
 def uloz(rows): return sorted(rows, key=lambda r: (r['d'], r['szkic'], _nat(r['kod']), _nat(r['f'])))
+
+def pasek(doc):
+    """Nazwa przedmiotu w górnym pasku lekcji prowadzi do spisu przedmiotu."""
+    return re.sub(r'<span class="lk-subj">(.*?)</span>', r'<a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu">\1</a>', doc, count=1)
 
 def nawigacja(rows, i):
     def a(k, kl, et):
         if not 0 <= k < len(rows): return '<span></span>'
         r = rows[k]; return '<a class="%s" href="%s"><small>%s</small>%s</a>' % (kl, H.escape(r['f']), et, H.escape(r['t']))
-    return '<div class="lk-dalej">%s%s</div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a>' % (a(i - 1, 'lk-pop', 'Poprzednia'), a(i + 1, 'lk-nast', 'Następna'))
+    return '<div class="lk-dalej">%s%s</div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a>' % (a(i - 1, 'lk-pop', 'Poprzednia'), a(i + 1, 'lk-nast', 'Następna'))
 
 CSS = """:root{--bg:#f6f7f9;--card:#fff;--ink:#1a2332;--mut:#5b6773;--line:#dde2e8;--c:%(acc)s;--soft:color-mix(in srgb,var(--c) 10%%,var(--card))}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#11161c;--card:#19212a;--ink:#e6ebf0;--mut:#a3aeb9;--line:#2f3a46;--c:%(accd)s}}
 :root[data-theme=dark]{--bg:#11161c;--card:#19212a;--ink:#e6ebf0;--mut:#a3aeb9;--line:#2f3a46;--c:%(accd)s}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}main{max-width:860px;margin:0 auto;padding:22px 16px 60px}
-h1{font-size:28px;line-height:1.2;margin:0 0 4px;text-wrap:balance}h2{font-size:17px;margin:30px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}h2 small{font-weight:500;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+h1{font-size:28px;line-height:1.2;margin:0 0 4px;text-wrap:balance}section{scroll-margin-top:130px}h2{font-size:17px;margin:30px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}h2 small{font-weight:500;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
 .przed{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 18px;font-size:14px}.przed a{color:var(--mut)}.przed b{color:var(--c)}.pod{color:var(--mut);margin:0 0 16px}
 .szuk{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin:0 0 4px}
 input{width:100%%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:inherit}input:focus{outline:2px solid var(--c);outline-offset:1px;border-color:transparent}
@@ -80,14 +86,14 @@ def strona(p, rows):
     for r in rows:
         if r['d'] != dz:
             if dz is not None: sek.append('</ul></section>')
-            dz = r['d']; sek.append('<section><h2>%s <small></small></h2><ul class="l">' % H.escape(r['dn']))
+            dz = r['d']; sek.append('<section id="%s"><h2>%s <small></small></h2><ul class="l">' % (kotwica(r['dn']), H.escape(r['dn'])))
         sek.append('<li data-k="%s/%s" data-s="%s"><a class="w" href="%s"><span class="k">%s</span><span class="t">%s%s</span><span class="st"></span><i></i></a></li>' % (
             p, H.escape(r['f'][:-5]), H.escape(json.dumps(r['s'], ensure_ascii=False, separators=(',', ':')), quote=True), H.escape(r['f']), H.escape(r['kod']), H.escape(r['t']),
             ' <span class="szk">(materiał roboczy)</span>' if r['szkic'] else ''))
     sek.append('</ul></section>')
     przed = ''.join('<b>%s</b>' % L.PRZEDMIOTY[k] if k == p else '<a href="../../%s/html/index.html">%s</a>' % (kat, L.PRZEDMIOTY[k]) for k, kat in INNE)
     return ('<!DOCTYPE html>\n<html lang="pl"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>%s: lekcje</title><style>%s</style></head><body><main>'
-            '<nav class="przed" aria-label="Przedmioty">%s</nav><h1>%s</h1><p class="pod">%d %s. Postęp i wyniki testów zapisują się w tej przeglądarce.</p>'
+            '<nav class="przed" aria-label="Przedmioty"><a href="../../index.html">Strona główna</a>%s</nav><h1>%s</h1><p class="pod">%d %s. Postęp i wyniki testów zapisują się w tej przeglądarce.</p>'
             '<a id="wroc" class="wroc" hidden></a><div class="szuk"><input id="q" type="search" placeholder="Szukaj tematu, np. %s" aria-label="Szukaj lekcji i sekcji"/>'
             '<div class="f" role="group" aria-label="Pokaż lekcje"><button type="button" data-f="all" aria-pressed="true">Wszystkie</button><button type="button" data-f="tr" aria-pressed="false">Zaczęte</button><button type="button" data-f="zr" aria-pressed="false">Zrobione</button><button type="button" data-f="nowe" aria-pressed="false">Nowe</button></div></div>'
             '%s<p id="nic" class="nic" hidden>Nic nie pasuje. Spróbuj krótszego słowa albo wybierz „Wszystkie”.</p></main><script>%s</script></body></html>\n') % (

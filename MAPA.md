@@ -3,7 +3,7 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 571 KB)
+## .  (19 pl., 572 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 53 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
@@ -27,7 +27,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
-- ⚠`ANG.01.L002.czasy_terazniejsze_i_przeszle.html` 143 KB
+- ⚠`ANG.01.L002.czasy_terazniejsze_i_przeszle.html` 144 KB
 - ⚠`ANG.01.L003.present_perfect.html` 170 KB
 - ⚠`ANG.01.L004.past_simple_continuous.html` 153 KB
 - ⚠`ANG.01.L005.future_simple.html` 154 KB
@@ -120,11 +120,11 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.00.REV03.organizm_czlowieka_i_homeostaza.html` 143 KB
 - ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 134 KB
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 125 KB
-- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 161 KB
-- ⚠`BIO.01.L001.komorka.html` 233 KB
+- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 162 KB
+- ⚠`BIO.01.L001.komorka.html` 234 KB
 - ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 130 KB
 
-## biologia/niewykorzystane/2026-12-22_porzadki  (29 pl., 336 KB)
+## biologia/niewykorzystane/2026-12-22_porzadki  (30 pl., 374 KB)
 - (zwinięte; `ls biologia/niewykorzystane/2026-12-22_porzadki`) — duże:
 - ⚠`BIO.01.L002.powtorka_czlowiek_wyciete.md` 62 KB
 
@@ -161,11 +161,12 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ULEPSZ_GLM_U10_2026-10-11.md` 68 KB
 - ⚠`ULEPSZ_H01_gpt-6_2026-10-11.md` 52 KB
 
-## biologia/slowniki  (5 pl., 3 KB)
+## biologia/slowniki  (6 pl., 4 KB)
 - `L001A_slownik.md` 0 KB
 - `L013_slownik.md` 1 KB
 - `L016A_slownik.md` 1 KB
 - `L016_slownik.md` 1 KB
+- `L017_slownik.md` 1 KB
 - `L018_slownik.md` 1 KB
 
 ## biologia/wizualizacje  (2 pl., 133 KB)
@@ -362,7 +363,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (91 pl., 1020 KB)
+## chemia/che-modular/engine/src/klocki  (92 pl., 1024 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -784,7 +785,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 145 KB
 - ⚠`MAT.08.E01.probny_e8_2026_12.html` 190 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 152 KB
-- ⚠`MAT.08.G02.pola_i_bryly.html` 147 KB
+- ⚠`MAT.08.G02.pola_i_bryly.html` 148 KB
 - ⚠`MAT.08.G03.katy_i_wielokaty.html` 137 KB
 - ⚠`MAT.08.G04.uklad_wspolrzednych.html` 133 KB
 - ⚠`MAT.08.L01.potegi_i_pierwiastki.html` 134 KB
@@ -823,7 +824,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls okladki/angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
-- ⚠`ANG.01.L002.czasy_terazniejsze_i_przeszle.html` 143 KB
+- ⚠`ANG.01.L002.czasy_terazniejsze_i_przeszle.html` 144 KB
 - ⚠`ANG.01.L003.present_perfect.html` 170 KB
 - ⚠`ANG.01.L004.past_simple_continuous.html` 153 KB
 - ⚠`ANG.01.L005.future_simple.html` 154 KB
@@ -844,8 +845,8 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.00.REV03.organizm_czlowieka_i_homeostaza.html` 143 KB
 - ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 134 KB
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 125 KB
-- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 161 KB
-- ⚠`BIO.01.L001.komorka.html` 233 KB
+- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 162 KB
+- ⚠`BIO.01.L001.komorka.html` 234 KB
 - ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 130 KB
 
 ## okladki/biologia/md  (58 pl., 2.1 MB)
@@ -864,7 +865,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 145 KB
 - ⚠`MAT.08.E01.probny_e8_2026_12.html` 190 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 152 KB
-- ⚠`MAT.08.G02.pola_i_bryly.html` 147 KB
+- ⚠`MAT.08.G02.pola_i_bryly.html` 148 KB
 - ⚠`MAT.08.G03.katy_i_wielokaty.html` 137 KB
 - ⚠`MAT.08.G04.uklad_wspolrzednych.html` 133 KB
 - ⚠`MAT.08.L01.potegi_i_pierwiastki.html` 134 KB
@@ -873,7 +874,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## okladki/matematyka/md  (13 pl., 235 KB)
 - (zwinięte; `ls okladki/matematyka/md`)
 
-## okladki/olimpiada/html  (9 pl., 807 KB)
+## okladki/olimpiada/html  (9 pl., 808 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 89 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 87 KB
 - ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 87 KB
@@ -897,7 +898,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## okladki/polski/html  (62 pl., 9.0 MB)
 - (zwinięte; `ls okladki/polski/html`) — duże:
-- ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 253 KB
+- ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 254 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.html` 196 KB
 - ⚠`POL.01.L003.narnia_zaimek.html` 175 KB
 - ⚠`POL.01.L004.chlopcy_z_placu_broni_przymiotnik_liczebnik.html` 165 KB
@@ -949,7 +950,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## olimpiada/do_uzupelnienia/przeniesione  (1 pl., 12 KB)
 - `OLI.CHE.J03.rownania_jonowe_i_straceanie.md` 12 KB
 
-## olimpiada/html  (10 pl., 821 KB)
+## olimpiada/html  (10 pl., 822 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 89 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 87 KB
 - ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 87 KB
@@ -1151,7 +1152,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## polski/html  (63 pl., 9.1 MB)
 - (zwinięte; `ls polski/html`) — duże:
-- ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 253 KB
+- ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 254 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.html` 196 KB
 - ⚠`POL.01.L003.narnia_zaimek.html` 175 KB
 - ⚠`POL.01.L004.chlopcy_z_placu_broni_przymiotnik_liczebnik.html` 165 KB
@@ -1352,7 +1353,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (91 pl., 1020 KB)
+## wizualizacje-projekty/baza-mala/klocki  (92 pl., 1024 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
