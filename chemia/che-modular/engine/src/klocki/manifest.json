@@ -93,7 +93,8 @@
     "mat_wyrazenia.js": "matematyka: wyrażenia algebraiczne — wyr-plytki, wyr-wzorek",
     "mat_symetrie.js": "matematyka: symetrie — sym-odbicie, sym-osie, sym-rowno",
     "mat_praktyka.js": "matematyka: liczby w praktyce — os-skok, os-zaokr, dzial-klik, rzym-buduj",
-    "mat_zliczanie.js": "matematyka: zliczanie — zl-drzewo, zl-kod, zl-pary"
+    "mat_zliczanie.js": "matematyka: zliczanie — zl-drzewo, zl-kod, zl-pary",
+    "pol_wypracowanie.js": "polski: wypracowanie — pis-model (wzorcowa praca z komentarzami), pis-ocena, pis-warsztat (licznik wyrazów); t = rozprawka | opowiadanie"
   },
   "lekcje": {
     "P01": [
@@ -858,6 +859,20 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_zliczanie.js"
+    ],
+    "POL-D05": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_pisanie.js",
+      "pol_wypracowanie.js"
+    ],
+    "POL-D06": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_pisanie.js",
+      "pol_wypracowanie.js"
     ]
   },
   "css": [

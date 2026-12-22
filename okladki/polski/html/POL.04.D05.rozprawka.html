@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D05 · Rozprawka — stanowisko, argumentacja i kompozycja</title>
+<title>POL-D05 · Rozprawka na egzamin: teza, argumenty, 200 wyrazów</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,245 +719,695 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D05 Rozprawka — stanowisko, argumentacja i kompozycja</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D05 Rozprawka na egzamin: teza, argumenty, 200 wyrazów</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D05</div><h1>Rozprawka — stanowisko, argumentacja i kompozycja</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Czym jest rozprawka?</a><a class="toc-link" href="#s2">2. Teza a hipoteza</a><a class="toc-link" href="#s3">3. Plan rozprawki</a><a class="toc-link" href="#s4">4. Jak zbudować argumentacyjny akapit?</a><a class="toc-link" href="#s5">5. Dobór przykładów z lektur</a><a class="toc-link" href="#s6">6. Spójność i język</a><a class="toc-link" href="#s7">7. Temat modelowy</a><a class="toc-link" href="#s8">8. Ćwiczenia</a><a class="toc-link" href="#s9">9. Samokontrola pracy</a><a class="toc-link" href="#s10">10. Rubryka treningowa</a><a class="toc-link" href="#s11">11. Jak unikać argumentów pozornych</a><a class="toc-link" href="#s12">12. Warsztat redakcyjny — od planu do akapitu</a><a class="toc-link" href="#s13">13. Kontrargument i odpowiedź na niego</a><a class="toc-link" href="#s14">14. Planowanie czasu</a><a class="toc-link" href="#s15">15. Przykładowa konstrukcja rozwinięcia</a><a class="toc-link" href="#s16">16. Ćwiczenie końcowe z autokorektą</a><a class="toc-link" href="#s17">17. Od tematu do planu — procedura przed pisaniem</a><a class="toc-link" href="#s18">18. Modelowy akapit z komentarzem</a><a class="toc-link" href="#s19">19. Modelowa rozprawka — analiza struktury</a><a class="toc-link" href="#s20">20. Zadania naprawcze z kluczem</a><a class="toc-link" href="#s21">21. Rozszerzona rubryka samokontroli</a><a class="toc-link" href="#s22">22. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Czym jest rozprawka?</div>
-<p>Rozprawka to wypowiedź, w której autor rozważa problem i uzasadnia stanowisko. Nie jest streszczeniem lektur ani listą luźnych opinii. Jej siłą jest logiczne przejście od tezy lub hipotezy przez argumenty do wniosku.</p>
-<p>Przed pisaniem dokładnie przeczytaj temat. Ustal, czy wymaga zajęcia stanowiska, rozważenia różnych stron, odwołania do określonej lektury lub wykorzystania wskazanego materiału. Sprawdź również aktualne wymagania polecenia i kryteria oceniania.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Teza a hipoteza</div>
-<p><strong>Teza</strong> — stanowisko wyrażone jasno, np. „Warto przyznawać się do błędu”. W rozwinięciu trzeba je uzasadnić.</p>
-<p><strong>Hipoteza</strong> — przypuszczenie poddawane rozważeniu, np. „Czy przyznanie się do błędu zawsze świadczy o odwadze?”. Wtedy należy rozważyć argumenty i sformułować odpowiedź.</p>
-<p>Nie każda praca musi zaczynać się od słów „Uważam, że”. Ważne, by stanowisko było jasne i zgodne z tematem.</p>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Plan rozprawki</div>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D05</div><h1>Rozprawka na egzamin: teza, argumenty, 200 wyrazów</h1><p class="lead">Rozprawka to rozmowa z kimś, kto pyta „dlaczego tak uważasz?”. Zobaczysz, jak odpowiedzieć tak, żeby zebrać komplet punktów.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">PISANIE</span> <span class="level-badge level-exam">20 PUNKTÓW</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: tworzenie wypowiedzi, elementy retoryki (teza, hipoteza, argument, przykład, wniosek); druga część arkusza, wypracowanie argumentacyjne</span><span><b>Powiązania:</b> opowiadanie twórcze (D06), przemówienie (D07), lektura jako dowód (D11), kontrola języka (D12), karty lektur (K00), próbny egzamin (E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#punkty">1. Za co są punkty</a><a class="toc-link" href="#temat">2. Rozkoduj temat</a><a class="toc-link" href="#teza">3. Wykład — teza, czyli odpowiedź</a><a class="toc-link" href="#argument">4. Wykład — argument z czterech części</a><a class="toc-link" href="#poglebiony">5. Powierzchowny czy pogłębiony?</a><a class="toc-link" href="#lektura">6. Jak używać lektury</a><a class="toc-link" href="#model">7. Wzorcowa rozprawka z komentarzem</a><a class="toc-link" href="#wstep">8. Wstęp, łączniki, zakończenie</a><a class="toc-link" href="#warsztat">9. Twój warsztat</a><a class="toc-link" href="#klinika">10. Klinika błędów</a><a class="toc-link" href="#mapa">11. Mapa pojęć</a><a class="toc-link" href="#zadania">12. Zadania</a><a class="toc-link" href="#konkurs">13. Poziom konkursowy</a><a class="toc-link" href="#test">14. Test</a><a class="toc-link" href="#slownik">15. Słownik</a><a class="toc-link" href="#fiszki">16. Fiszki</a><a class="toc-link" href="#ciekawostki">17. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">18. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 9 punktów</h3>
 <ol>
-<li><strong>Wstęp:</strong> wprowadzenie problemu i stanowisko albo pytanie, które zostanie rozważone.</li>
-<li><strong>Rozwinięcie:</strong> argumenty; każdy rozwinięty przez przykład i wyjaśnienie.</li>
-<li><strong>Zakończenie:</strong> odpowiedź na problem, synteza argumentów, bez wprowadzania zupełnie nowej myśli.</li>
+<li>Podkreślić w temacie: <strong>o co pytają</strong>, <strong>jaka lektura</strong>, <strong>jaki drugi utwór</strong>.</li>
+<li>Napisać <strong>tezę</strong>, czyli odpowiedź na pytanie z tematu, jednym zdaniem.</li>
+<li>Zbudować argument: <strong>racja, przykład, wyjaśnienie, wniosek</strong>.</li>
+<li>Podać autora, tytuł i <strong>konkretną scenę</strong>, a nie streszczenie.</li>
+<li>Napisać <strong>dwa różne</strong> argumenty.</li>
+<li>Podzielić pracę na akapity: wstęp, każdy argument osobno, zakończenie.</li>
+<li>Zakończyć powrotem do tezy, bez nowego wątku.</li>
+<li>Napisać co najmniej <strong>200 wyrazów</strong>, najlepiej około 250–300.</li>
+<li>Zostawić czas na sprawdzenie przecinków i ortografii.</li>
 </ol>
-<p>Liczba akapitów zależy od zadania. Nie traktuj sztywnego schematu jako celu samego w sobie; najważniejsza jest kompletność i logika.</p>
 </section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Jak zbudować argumentacyjny akapit?</div>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>teza</strong></td><td>stanowisko, którego bronisz</td><td>„Człowiek może się zmienić.”</td></tr>
+<tr><td><strong>hipoteza</strong></td><td>przypuszczenie, które dopiero sprawdzasz</td><td>„Być może człowiek potrafi się zmienić.”</td></tr>
+<tr><td><strong>racja</strong></td><td>powód, dla którego teza jest prawdziwa</td><td>„Zmiana zaczyna się od zrozumienia winy.”</td></tr>
+<tr><td><strong>przykład</strong></td><td>konkretna sytuacja</td><td>Scrooge widzi swój grób</td></tr>
+<tr><td><strong>argument</strong></td><td>racja razem z przykładem i wyjaśnieniem</td><td>cały akapit</td></tr>
+<tr><td><strong>kontrargument</strong></td><td>powód przeciwny do twojego</td><td>„Ludzie wracają do nawyków.”</td></tr>
+<tr><td><strong>funkcjonalny</strong></td><td>taki, który do czegoś służy</td><td>scena potrzebna do dowodu</td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>1) Kto napisał „Balladynę”? 2) Kto napisał „Kamienie na szaniec”? 3) Czym różni się opinia od faktu?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>1) Juliusz Słowacki. 2) Aleksander Kamiński. 3) Fakt da się sprawdzić, a opinia to czyjaś ocena.</p>
+</details>
+</section>
+<section id="punkty">
+<div class="part-heading"><span class="part-num">1</span> Za co są punkty</div>
+<p>Wypracowanie daje <strong>20 punktów z 45</strong>. Warto wiedzieć, gdzie one leżą.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Kryterium</th><th>Punkty</th><th>Co daje komplet</th></tr></thead>
+<tbody>
+<tr><td>Realizacja tematu</td><td>2</td><td>właściwa forma, wszystkie elementy polecenia</td></tr>
+<tr><td>Elementy retoryczne</td><td><strong>5</strong></td><td>wnikliwa, uporządkowana argumentacja z trafnymi przykładami</td></tr>
+<tr><td>Znajomość lektury</td><td>2</td><td>lektura służy argumentowi, zero błędów rzeczowych</td></tr>
+<tr><td>Kompozycja</td><td>2</td><td>wstęp, rozwinięcie, zakończenie, akapity</td></tr>
+<tr><td>Styl</td><td>2</td><td>jednolity, odpowiedni do rozprawki</td></tr>
+<tr><td>Język</td><td><strong>4</strong></td><td>bogate słownictwo i najwyżej 4 błędy językowe</td></tr>
+<tr><td>Ortografia</td><td>2</td><td>najwyżej 1 błąd</td></tr>
+<tr><td>Interpunkcja</td><td>1</td><td>najwyżej 9 błędów</td></tr>
+</tbody></table></div>
+<div class="card card-warning">
+<span class="card-label">Trzy rzeczy, które zerują pracę</span>
+<ol>
+<li><strong>Brak lektury obowiązkowej</strong> wskazanej w poleceniu.</li>
+<li>Praca <strong>nie na temat</strong> albo w innej formie, na przykład opowiadanie zamiast rozprawki.</li>
+<li>Sam wstęp bez rozwinięcia.</li>
+</ol>
+</div>
+<div class="card card-warning">
+<span class="card-label">180 wyrazów to granica</span>
+<p>Praca, która ma <strong>180 wyrazów lub mniej</strong>, dostaje punkty tylko za temat, argumentację i lekturę. Za kompozycję, styl, język, ortografię i interpunkcję jest wtedy 0. Przepada aż 11 punktów.</p>
+</div>
+</section>
+<section id="temat">
+<div class="part-heading"><span class="part-num">2</span> Rozkoduj temat</div>
+<p><em>Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.</em></p>
+<p>Podkreśl trzy rzeczy:</p>
+<ol>
+<li><strong>Pytanie:</strong> czy człowiek może się zmienić. Ważne jest też słowo „naprawdę”.</li>
+<li><strong>Lektura obowiązkowa:</strong> jedna z listy, na przykład „Opowieść wigilijna”.</li>
+<li><strong>Inny utwór literacki:</strong> druga książka, wiersz albo ballada. Film, gra ani komiks się nie liczą.</li>
+</ol>
+<div class="card card-warning">
+<span class="card-label">Małe słowa zmieniają temat</span>
+<p>„Czy warto mówić prawdę?” i „Czy warto <strong>zawsze</strong> mówić prawdę?” to dwa różne tematy. W drugim trzeba napisać o sytuacjach granicznych. Szukaj słów: zawsze, każdy, tylko, naprawdę, najważniejszy.</p>
+</div>
+</section>
+<section id="teza">
+<div class="part-heading"><span class="part-num">3</span> Wykład — teza, czyli odpowiedź</div>
+<p>Ktoś cię pyta: „Czy człowiek może się zmienić?”. Odpowiadasz: „Tak, jeśli zobaczy skutki swoich czynów”. To jest teza. Ma dwie zalety: mówi, co myślisz, i podpowiada, o czym będą argumenty.</p>
+<p>Tezę najłatwiej zbudować z trzech klocków: <strong>odpowiedź + warunek albo powód</strong>.</p>
 <ul>
-<li><strong>Twierdzenie cząstkowe:</strong> podaj rację.</li>
-<li><strong>Przykład:</strong> przywołaj konkretne wydarzenie, postać, doświadczenie lub dane.</li>
-<li><strong>Wyjaśnienie:</strong> pokaż, jak przykład potwierdza rację.</li>
-<li><strong>Powiązanie z tematem:</strong> wskaż, co z tego wynika dla głównego problemu.</li>
+<li>„Warto pomagać innym, <strong>ponieważ</strong> pomoc zmienia także tego, kto pomaga.”</li>
+<li>„Człowiek może się zmienić, <strong>jeśli</strong> weźmie odpowiedzialność za swoje czyny.”</li>
 </ul>
-<p>Samo napisanie „dobrym przykładem jest bohater książki…” nie jest pełnym argumentem. Trzeba wskazać konkretną sytuację i wyjaśnić jej znaczenie.</p>
+<p>Czasem nie masz pewności albo widzisz racje obu stron. Wtedy postaw <strong>hipotezę</strong>: „Zastanowię się, czy samotność zawsze jest zła”. Rozważasz argumenty za i przeciw, a odpowiedź podajesz dopiero w zakończeniu. Taka praca jest trudniejsza, bo łatwo zapomnieć o odpowiedzi.</p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — wybierz tezę do przykładów</span>
+<p>Nie szukaj tezy najładniejszej. Najpierw wypisz lektury, które dobrze pamiętasz, a potem wybierz stanowisko, które da się nimi udowodnić.</p>
+</div>
 </section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Dobór przykładów z lektur</div>
-<p>Przykład powinien być:</p>
-<ul>
-<li>zgodny z treścią utworu;</li>
-<li>istotny dla tematu;</li>
-<li>dostatecznie konkretny;</li>
-<li>objaśniony własnymi słowami;</li>
-<li>użyty bez błędnego przypisywania bohaterowi motywów.</li>
-</ul>
-<p>Nie streszczaj całej fabuły. Wybierz wydarzenie, decyzję lub przemianę, która bezpośrednio wspiera argument. Tytuł i nazwisko autora pomagają zidentyfikować utwór, ale nie zastępują analizy.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Spójność i język</div>
-<p>Stosuj łączniki logiczne, ale nie nadużywaj ich: „ponieważ”, „z tego powodu”, „przykładem jest”, „co pokazuje”, „z kolei”, „jednak”, „w rezultacie”. Każdy akapit powinien wnosić nową rację. Unikaj argumentów powtarzających to samo innymi słowami.</p>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Temat modelowy</div>
-<p><strong>Temat:</strong> „Czy warto przyznać się do błędu?”</p>
-<p>Przykładowa teza: „Warto przyznać się do błędu, ponieważ pozwala to naprawić skutki własnych decyzji i odbudować zaufanie”.</p>
-<p>Plan:</p>
+<section id="argument">
+<div class="part-heading"><span class="part-num">4</span> Wykład — argument z czterech części</div>
+<p>Wyobraź sobie młodszego brata, który po każdym zdaniu pyta „no i co z tego?”. Dobry argument odpowiada mu, zanim zdąży zapytać:</p>
 <ol>
-<li>Przyznanie się do błędu jest początkiem naprawy szkody.</li>
-<li>Szczerość może pomóc odbudować relacje, choć nie gwarantuje natychmiastowego przebaczenia.</li>
-<li>Zakończenie: odpowiedzialność za własne działanie jest ważniejsza niż próba ukrywania pomyłki.</li>
+<li><strong>Racja:</strong> dlaczego teza jest prawdziwa.</li>
+<li><strong>Przykład:</strong> kto, w jakim utworze, co dokładnie zrobił.</li>
+<li><strong>Wyjaśnienie:</strong> co ta scena pokazuje. To jest odpowiedź na „no i co z tego?”.</li>
+<li><strong>Wniosek:</strong> jedno zdanie, które wraca do tematu.</li>
 </ol>
-<p>To plan, nie gotowa rozprawka do bezmyślnego zapamiętania. Przykłady z lektur dobierz do faktycznej treści utworu i wyjaśnij ich związek z tematem.</p>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Ćwiczenia</div>
-<h3>Ćwiczenie 1 — stanowisko</h3>
-<p>Do tematu „Czy warto podejmować trudne wyzwania?” zapisz jedną tezę i jedną hipotezę. Wyjaśnij różnicę między nimi.</p>
-<h3>Ćwiczenie 2 — argument czy przykład?</h3>
-<p>Oceń elementy:</p>
-<ol>
-<li>„Warto pomagać innym, ponieważ wspólne działanie może rozwiązać problem, z którym jedna osoba sobie nie radzi”.</li>
-<li>„Bohater pomaga koledze przenieść ciężkie przedmioty”.</li>
-<li>„Ta sytuacja pokazuje, że pomoc może mieć konkretny skutek i nie musi polegać na wielkim czynie”.</li>
-</ol>
-<p>Wskaż argument, przykład i wyjaśnienie.</p>
-<h3>Ćwiczenie 3 — plan</h3>
-<p>Temat: „Czy przyjaźń wymaga odpowiedzialności?” Przygotuj wstęp, dwa różne argumenty, przykłady z lektur lub innych uzasadnionych doświadczeń oraz zakończenie.</p>
-<h3>Ćwiczenie 4 — napraw akapit</h3>
-<p>„Warto czytać książki. Bohater jednej książki dużo czytał. Książki są fajne i uczą. Dlatego każdy powinien czytać te same książki”.</p>
-<p>Wskaż co najmniej trzy problemy i popraw akapit tak, by miał logiczny argument, konkretny przykład i wyjaśnienie. Nie musisz zachowywać wszystkich pierwotnych sformułowań.</p>
-<h3>Ćwiczenie 5 — rozprawka pełna</h3>
-<p>Napisz rozprawkę na temat „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”. Przed pisaniem zrób plan i dobierz dwa przykłady. Po napisaniu podkreśl tezę, argumenty, przykłady i wnioski.</p>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Samokontrola pracy</div>
+<figure class="lk-fig" data-klocek="pol-budowa" data-opt="{&quot;t&quot;: &quot;argument&quot;}"><div class="lk-fig-body"></div><figcaption>Włącz części i zobacz, czego brakuje</figcaption></figure>
+<!-- OPIS: Akapit rozprawki złożony z czterech kolorowych części: racja, przykład z „Latarnika”, wyjaśnienie i wniosek. Przyciski włączają i wyłączają części, a pod spodem pojawia się informacja, co traci tekst bez danej części. Można też zobaczyć ogłoszenie, odpowiedź z uzasadnieniem i plan opowiadania. Wniosek: bez wyjaśnienia przykład staje się streszczeniem. -->
+<p>Najczęściej ginie część trzecia. Uczeń opisuje scenę i zaczyna nowy akapit. Pomaga jedno zdanie, które zawsze możesz dopisać: <strong>„Ta sytuacja pokazuje, że…”</strong>.</p>
+<h3>Dwa argumenty muszą się różnić</h3>
+<p>„Pomaganie jest ważne” i „pomaganie jest potrzebne” to jedno i to samo. Zmień stronę, z której patrzysz:</p>
 <ul>
-<li>Czy odpowiedziałem na temat, a nie tylko napisałem o czymś podobnym?</li>
-<li>Czy moje stanowisko jest jasne?</li>
-<li>Czy argumenty są różne?</li>
-<li>Czy każdy przykład jest trafny i poprawny?</li>
-<li>Czy wyjaśniłem związek przykładu z argumentem?</li>
-<li>Czy zakończenie wynika z rozwinięcia?</li>
-<li>Czy język jest odpowiedni, a akapity logiczne?</li>
-<li>Czy sprawdziłem aktualne wymagania polecenia i objętość, jeśli została określona?</li>
-</ul>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Rubryka treningowa</div>
-<p>Oceń po 0–2 punkty: zgodność z tematem, stanowisko, jakość argumentów, trafność przykładów, wyjaśnienie, kompozycja, spójność językowa i poprawność zapisu. To autorska rubryka ćwiczeniowa, nie oficjalna punktacja egzaminacyjna.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Jak unikać argumentów pozornych</div>
-<p>Nie buduj argumentacji wyłącznie na emocjonalnej ocenie, popularności opinii ani pojedynczym przykładzie. Zdanie „wszyscy tak uważają” wymaga dowodu i nie przesądza o prawdziwości stanowiska. Argument powinien dotyczyć problemu, a przykład ma pokazać, jak dana racja działa w konkretnej sytuacji.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Warsztat redakcyjny — od planu do akapitu</div>
-<p>Temat: „Czy warto pomagać osobom, których dobrze nie znamy?”</p>
-<p><strong>Plan argumentu:</strong> pomoc może rozwiązać pilną trudność; przykład powinien pokazywać realne działanie; wyjaśnienie powinno wykazać, że znaczenie pomocy nie zależy wyłącznie od bliskości relacji.</p>
-<p><strong>Wersja niepełna:</strong> „Warto pomagać, bo to dobre. Bohater pomógł komuś. Dlatego trzeba pomagać”.</p>
-<p><strong>Co trzeba poprawić?</strong> Brakuje konkretnej sytuacji, wyjaśnienia skutku i powiązania z problemem. Nie wystarczy ocenić działania jako „dobre”.</p>
-<p><strong>Ćwiczenie:</strong> napisz nowy akapit w 5–7 zdaniach. Podkreśl twierdzenie, przykład i zdanie wyjaśniające. Każdy element powinien być rozpoznawalny.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Kontrargument i odpowiedź na niego</div>
-<p>Jeśli temat zachęca do rozważenia problemu, możesz przedstawić argument przeciwny i odpowiedzieć na niego. Nie musisz udawać, że druga strona nie ma żadnych racji. Przykład: „Niektórzy obawiają się, że projekty grupowe utrudniają ocenę indywidualnego wkładu. Problem można ograniczyć, jeśli uczniowie opisują podział zadań i oddają również krótką refleksję indywidualną”. Taki zabieg pokazuje, że autor rozumie złożoność zagadnienia.</p>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Planowanie czasu</div>
-<ol>
-<li>Odczytaj dokładnie temat i wymagania.</li>
-<li>Wybierz stanowisko, które potrafisz uzasadnić.</li>
-<li>Zapisz argumenty i dopasuj do nich przykłady.</li>
-<li>Sprawdź, czy argumenty nie są powtórzeniami.</li>
-<li>Napisz pracę, pilnując akapitów.</li>
-<li>Zostaw czas na kontrolę treści i języka.</li>
-</ol>
-<p>Nie poświęcaj większości czasu na ozdobny wstęp. Najważniejsza część rozprawki to rozwinięta, logiczna argumentacja.</p>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Przykładowa konstrukcja rozwinięcia</div>
-<p>Temat: „Czy warto podejmować działania, których efekty pojawiają się dopiero po dłuższym czasie?”</p>
-<p><strong>Teza:</strong> Warto podejmować takie działania, jeśli cel jest ważny, a postęp można obserwować i korygować.</p>
-<p><strong>Akapit 1 — argument:</strong> Długofalowe działanie pozwala stopniowo rozwijać umiejętność. <strong>Przykład:</strong> regularne ćwiczenie czytania lub gry na instrumencie. <strong>Wyjaśnienie:</strong> pojedyncza próba nie daje jeszcze biegłości, ale systematyczna praca przynosi zmianę, którą można zauważyć po czasie. <strong>Powiązanie:</strong> brak natychmiastowego efektu nie oznacza braku wartości.</p>
-<p><strong>Akapit 2 — argument:</strong> Działania długofalowe mogą poprawiać wspólne warunki. <strong>Przykład:</strong> dbanie o szkolny ogródek lub organizowanie bibliotecznej wymiany książek. <strong>Wyjaśnienie:</strong> korzyści kumulują się dzięki regularnemu zaangażowaniu wielu osób. <strong>Zastrzeżenie:</strong> potrzebna jest ocena, czy działania faktycznie prowadzą do celu.</p>
-<p><strong>Zakończenie:</strong> warto podejmować długofalowe działania, lecz trzeba monitorować ich skutki i modyfikować plan, gdy nie przynosi rezultatów.</p>
-<p>To model logiki, a nie jedyna poprawna odpowiedź. Uczeń może zająć inne stanowisko, jeśli argumenty są trafne i spójne.</p>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Ćwiczenie końcowe z autokorektą</div>
-<p>Napisz rozprawkę do powyższego tematu. Po napisaniu oznacz w tekście: T — tezę, A1/A2 — argumenty, P — przykłady, W — wyjaśnienia i Z — zakończenie. Jeśli akapit zawiera przykład bez wyjaśnienia, dopisz zdanie łączące go z argumentem. Jeśli oba argumenty mówią w istocie to samo, zmień jeden z nich.</p>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Od tematu do planu — procedura przed pisaniem</div>
-<h3>Krok 1. Rozkoduj temat</h3>
-<p>Zaznacz słowa ograniczające problem: „zawsze”, „czy”, „w jakim stopniu”, „w życiu człowieka”, „na podstawie lektury”. Nie pomijaj negacji ani warunku. Temat „Czy warto zawsze mówić prawdę?” nie jest tym samym co „Czy warto mówić prawdę?”. Pierwszy wymaga rozważenia sytuacji granicznych.</p>
-<h3>Krok 2. Wybierz stanowisko, które potrafisz obronić</h3>
-<p>Nie wybieraj tezy tylko dlatego, że brzmi efektownie. Wybierz taką, do której potrafisz dobrać co najmniej dwa różne argumenty i konkretne przykłady.</p>
-<h3>Krok 3. Sprawdź różnorodność argumentów</h3>
-<p>Jeśli oba argumenty oznaczają „to jest dobre”, nie są wystarczająco różne. Można rozważyć odrębnie skutek dla jednostki, wpływ na relacje, konsekwencje dla wspólnoty, rozwój umiejętności lub koszt zaniechania — o ile rzeczywiście odpowiadają tematowi.</p>
-<h3>Krok 4. Zabezpiecz poprawność przykładu</h3>
-<p>Przed wykorzystaniem lektury sprawdź: kto działa, co robi, z jakiego powodu (jeśli wynika to z utworu), jakie są konsekwencje i jak wydarzenie łączy się z argumentem. Nie przypisuj postaci motywacji, której utwór nie potwierdza.</p>
-<h3>Krok 5. Zapisz wyjaśnienie przed akapitem</h3>
-<p>Dokończ zdanie: „Ten przykład potwierdza argument, ponieważ…”. Jeśli nie potrafisz tego zrobić, przykład może być nietrafny albo argument jest zbyt ogólny.</p>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Modelowy akapit z komentarzem</div>
-<p><strong>Temat:</strong> „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”</p>
-<p><strong>Akapit modelowy:</strong> „Trudna sytuacja może ujawnić cechy, których człowiek wcześniej u siebie nie dostrzegał. W <em>Opowieści wigilijnej</em> Charlesa Dickensa Ebenezer Scrooge konfrontuje się z obrazami własnej przeszłości, teraźniejszości i możliwej przyszłości. Widzi, jak jego zachowanie wpływało na innych i do czego może doprowadzić dalsze życie skupione wyłącznie na pieniądzach. To doświadczenie skłania go do zmiany postępowania. Przykład pokazuje, że bolesne rozpoznanie konsekwencji własnych decyzji może stać się początkiem samowiedzy, choć sama trudność nie gwarantuje przemiany — potrzebna jest także gotowość do przyjęcia odpowiedzialności”.</p>
-<p><strong>Rozbiór:</strong> zdanie 1 — argument; zdania 2–4 — konkretny przykład i jego rozwinięcie; zdanie 5 — wyjaśnienie związku z tematem oraz zastrzeżenie ograniczające zbyt szeroki wniosek.</p>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Modelowa rozprawka — analiza struktury</div>
-<p><strong>Temat:</strong> „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”</p>
-<p><strong>Przykładowa praca treningowa:</strong></p>
-<p>Trudności zwykle wiążą się z niepewnością i wysiłkiem, dlatego człowiek często chciałby ich uniknąć. Mogą jednak ujawnić jego słabości, wartości oraz gotowość do zmiany. Uważam, że trudne doświadczenia mogą pomóc człowiekowi lepiej poznać samego siebie, jeśli potrafi on uczciwie przyjrzeć się swoim decyzjom i wyciągnąć z nich wnioski.</p>
-<p>Po pierwsze, trudna sytuacja może uświadomić człowiekowi skutki jego wcześniejszego postępowania. W <em>Opowieści wigilijnej</em> Charlesa Dickensa Ebenezer Scrooge zostaje skonfrontowany z obrazami przeszłości, teraźniejszości i możliwej przyszłości. Dzięki temu dostrzega samotność, do której prowadzi jego egoizm, oraz cierpienie ludzi, którym odmawiał pomocy. Przeżycie to nie tylko budzi w nim strach, ale skłania go do oceny własnego życia i zmiany zachowania. Historia Scrooge’a pokazuje, że rozpoznanie konsekwencji własnych wyborów może stać się początkiem przemiany.</p>
-<p>Po drugie, niepowodzenie może ujawnić, nad czym trzeba pracować. Osoba, która nie przygotowała się odpowiednio do ważnego zadania, może odkryć, że przeceniała swoje umiejętności planowania. Jeśli zamiast obwiniać innych przeanalizuje przyczyny porażki, może nauczyć się rozkładać pracę na etapy i wcześniej prosić o pomoc. Taki przykład z życia codziennego nie dowodzi, że każda porażka rozwija człowieka, ale pokazuje, że refleksja nad błędem może prowadzić do lepszego poznania własnych ograniczeń.</p>
-<p>Podsumowując, trudności mogą pomóc człowiekowi lepiej zrozumieć siebie, ponieważ ujawniają skutki jego decyzji i obszary wymagające pracy. Nie dzieje się to automatycznie: potrzebne są szczerość wobec siebie, refleksja i gotowość do zmiany.</p>
-<h3>Dlaczego ta praca działa?</h3>
-<ul>
-<li>Wstęp odpowiada na problem i formułuje stanowisko z warunkiem.</li>
-<li>Każdy akapit rozwinięcia wnosi inną rację.</li>
-<li>Przykład literacki jest związany z argumentem, a nie służy streszczeniu całej fabuły.</li>
-<li>Przykład z życia jest przedstawiony jako ilustracja, nie dowód powszechnej reguły.</li>
-<li>Zakończenie podsumowuje argumenty i nie wprowadza nowego wątku.</li>
-<li>Stanowisko jest niuansowane: trudności mogą pomagać, ale nie gwarantują samopoznania.</li>
+<li>co zyskuje <strong>ten, komu</strong> pomagamy,</li>
+<li>co zyskuje <strong>ten, kto</strong> pomaga,</li>
+<li>co się stanie, <strong>gdy nikt</strong> nie pomoże.</li>
 </ul>
 </section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Zadania naprawcze z kluczem</div>
-<h3>A. Znajdź lukę w argumentacji</h3>
-<p>„Warto podejmować wyzwania. Scrooge zmienił się po niezwykłych doświadczeniach. Dlatego każdy człowiek po trudnej sytuacji staje się lepszy”.</p>
-<p><strong>Co jest nie tak?</strong> Wniosek jest zbyt szeroki; przykład literacki nie dowodzi, że każdy reaguje tak samo. Brakuje wyjaśnienia i uwzględnienia warunków przemiany.</p>
-<p><strong>Możliwa poprawa:</strong> „Trudne doświadczenia mogą skłonić człowieka do zmiany, jeśli prowadzą do refleksji. Przykład Scrooge’a pokazuje, że rozpoznanie skutków własnego postępowania może rozpocząć przemianę, ale nie dowodzi, że każda osoba zareaguje w ten sam sposób”.</p>
-<h3>B. Rozdziel dwa argumenty</h3>
-<p>Temat: „Czy warto działać na rzecz innych?”</p>
-<ol>
-<li>„Pomoc może zmniejszyć czyjąś trudność”.</li>
-<li>„Pomaganie daje człowiekowi satysfakcję”.</li>
-</ol>
-<p>To dwa różne argumenty: pierwszy dotyczy osoby otrzymującej pomoc, drugi osoby pomagającej. Do każdego dopasuj osobny przykład i wyjaśnij jego związek z argumentem.</p>
-<h3>C. Sprawdź zgodność z tematem</h3>
-<p>Temat: „Czy odwaga zawsze wymaga działania?”</p>
-<p>Plan: „Odwaga jest ważna; bohater uratował kolegę; warto być dobrym”.</p>
-<p><strong>Problem:</strong> plan nie odpowiada na słowo „zawsze” i nie rozważa, czy odwaga może polegać również na powstrzymaniu się od działania, przyznaniu do błędu albo poproszeniu o pomoc. Należy wybrać stanowisko odnoszące się do zakresu tematu, a nie tylko do ogólnej wartości odwagi.</p>
+<section id="poglebiony">
+<div class="part-heading"><span class="part-num">5</span> Powierzchowny czy pogłębiony?</div>
+<p>Za powierzchowną argumentację są 3 punkty, za pogłębioną 5. Sprawdź, czy umiesz je odróżnić.</p>
+<figure class="lk-fig" data-klocek="pis-ocena" data-opt="{&quot;t&quot;: &quot;rozprawka&quot;}"><div class="lk-fig-body"></div><figcaption>Zostań egzaminatorem</figcaption></figure>
+<!-- OPIS: Pięć krótkich fragmentów rozprawek na temat pomagania innym. Pod każdym dwa przyciski: powierzchowny i pogłębiony. Po wyborze pojawia się ocena z wyjaśnieniem, na przykład brak konkretnej sceny, samo streszczenie albo trafna racja z wyjaśnieniem. Na końcu liczba trafnych ocen. Wniosek: argument pogłębiony ma rację, konkretną scenę i wyjaśnienie, które wychodzi poza oczywistość. -->
+<div class="card card-understand">
+<span class="card-label">W skrócie — trzy sposoby na pogłębienie</span>
+<p><strong>Kontrast:</strong> kiedyś był taki, teraz jest inny. <strong>Przyczyna:</strong> zrobił to, ponieważ… <strong>Granica:</strong> to działa, ale tylko wtedy, gdy… Jedno takie zdanie w akapicie wystarczy.</p>
+</div>
 </section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">21</span> Rozszerzona rubryka samokontroli</div>
-<p>Przed oddaniem pracy sprawdź każdy obszar:</p>
-<ol>
-<li><strong>Zgodność z tematem:</strong> odpowiadam na dokładnie zadane pytanie, w tym na ograniczenia typu „zawsze”.</li>
-<li><strong>Stanowisko:</strong> jest czytelne i nie zmienia się bez wyjaśnienia.</li>
-<li><strong>Argumenty:</strong> są różne, trafne i odnoszą się do stanowiska.</li>
-<li><strong>Przykłady:</strong> są konkretne i zgodne z lekturą lub opisanym doświadczeniem.</li>
-<li><strong>Wyjaśnienie:</strong> pokazuje, dlaczego przykład wspiera argument.</li>
-<li><strong>Kompozycja:</strong> akapity mają wyraźne funkcje, a zakończenie wynika z rozwinięcia.</li>
-<li><strong>Spójność:</strong> łączniki oddają rzeczywiste relacje, nie zastępują argumentacji.</li>
-<li><strong>Język:</strong> zdania są zrozumiałe, a powtórzenia i błędy zostały skorygowane.</li>
-<li><strong>Samodzielność wniosku:</strong> praca nie opiera się na gotowych formułach bez analizy.</li>
-</ol>
-<p>Punktacja w poprzedniej rubryce pozostaje treningowa. Wymagania formalne, długość pracy i kryteria oceny należy każdorazowo sprawdzać w aktualnym poleceniu oraz informatorze.</p>
+<section id="lektura">
+<div class="part-heading"><span class="part-num">6</span> Jak używać lektury</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Zamiast</th><th>Napisz</th></tr></thead>
+<tbody>
+<tr><td>„W Balladynie jest dużo zła.”</td><td>„Balladyna zabija Alinę w malinowym lesie, bo chce wyjść za Kirkora.”</td></tr>
+<tr><td>„Jak wiemy z lektury…”</td><td>„W «Zemście» Aleksandra Fredry…”</td></tr>
+<tr><td>całej fabuły</td><td>jednej lub dwóch scen</td></tr>
+<tr><td>„autor chciał powiedzieć”</td><td>„ta scena pokazuje”</td></tr>
+</tbody></table></div>
+<p>Tytuły zapisuj w cudzysłowie i odmieniaj nazwiska: Fredry, Mickiewicza, Słowackiego, Kamińskiego, Dickensa, Saint-Exupéry’ego.</p>
+<p><strong>Jedna lektura, wiele tematów.</strong> Przygotuj dobrze trzy lektury i sprawdź, do czego pasują:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Lektura</th><th>Pasuje do tematów o…</th></tr></thead>
+<tbody>
+<tr><td>„Opowieść wigilijna”</td><td>przemianie, samotności, pieniądzach, pomocy</td></tr>
+<tr><td>„Kamienie na szaniec”</td><td>przyjaźni, odwadze, poświęceniu, patriotyzmie</td></tr>
+<tr><td>„Balladyna”</td><td>ambicji, winie i karze, władzy</td></tr>
+<tr><td>„Mały Książę”</td><td>przyjaźni, odpowiedzialności, dorastaniu</td></tr>
+<tr><td>„Zemsta”</td><td>konflikcie, zgodzie, śmieszności</td></tr>
+<tr><td>„Dziady” cz. II</td><td>winie, karze, pamięci, pełni życia</td></tr>
+</tbody></table></div>
 </section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">22</span> Kontrola po drugim cyklu</div>
+<section id="model">
+<div class="part-heading"><span class="part-num">7</span> Wzorcowa rozprawka z komentarzem</div>
+<figure class="lk-fig" data-klocek="pis-model" data-opt="{&quot;t&quot;: &quot;rozprawka&quot;}"><div class="lk-fig-body"></div><figcaption>Znajdź tezę, racje i wyjaśnienia</figcaption></figure>
+<!-- OPIS: Pełna rozprawka na temat „Czy człowiek może się naprawdę zmienić?” w pięciu akapitach: wstęp z tezą, argument ze Scrooge’em z „Opowieści wigilijnej”, argument z Jackiem Soplicą z „Pana Tadeusza”, kontrargument z odpowiedzią i zakończenie. Przyciski teza, racja, przykład, wyjaśnienie, wniosek i łączniki podświetlają odpowiednie zdania różnymi kolorami, a dotknięcie zdania pokazuje komentarz. Wniosek: każdy akapit argumentacyjny ma ten sam układ, a zakończenie wraca do tezy. -->
+<p>Zauważ proporcje. Wstęp i zakończenie mają po trzy zdania. Najdłuższe są argumenty, bo za nie jest najwięcej punktów.</p>
+</section>
+<section id="wstep">
+<div class="part-heading"><span class="part-num">8</span> Wstęp, łączniki, zakończenie</div>
+<p><strong>Trzy wejścia, które działają:</strong></p>
 <ul>
-<li>[x] Dodano pełną procedurę od rozkodowania tematu do kontroli przykładu.</li>
-<li>[x] Dodano modelowy akapit oraz całą przykładową rozprawkę z komentarzem strukturalnym.</li>
-<li>[x] Sprawdzono, że wniosek nie rozszerza przykładu Scrooge’a na wszystkich ludzi.</li>
-<li>[x] Dodano ćwiczenia naprawcze dotyczące uogólnienia, różnorodności argumentów i słowa „zawsze”.</li>
-<li>[ ] Pozostaje niezależna recenzja polonistyczna oraz sprawdzenie wymagań aktualnego egzaminu.</li>
+<li>zdanie, które ludzie często mówią: „on już taki jest”,</li>
+<li>krótka sytuacja: „Każdy z nas złamał kiedyś obietnicę”,</li>
+<li>pytanie, na które od razu odpowiadasz.</li>
+</ul>
+<p>Unikaj: „Od zarania dziejów ludzie zastanawiali się…”. Tak zaczynają się setki prac.</p>
+<p><strong>Łączniki według funkcji:</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Funkcja</th><th>Słowa</th></tr></thead>
+<tbody>
+<tr><td>kolejny argument</td><td>po pierwsze, po drugie, ponadto, co więcej</td></tr>
+<tr><td>przykład</td><td>potwierdza to, świadczy o tym, dowodem jest</td></tr>
+<tr><td>wyjaśnienie</td><td>oznacza to, że; ta sytuacja pokazuje, że</td></tr>
+<tr><td>druga strona</td><td>z drugiej strony, można powiedzieć, że; jednak</td></tr>
+<tr><td>zakończenie</td><td>podsumowując, a zatem, dlatego uważam</td></tr>
+</tbody></table></div>
+<p><strong>Zakończenie</strong> odpowiada na pytanie z tematu innymi słowami i zbiera argumenty. Nie wprowadzaj tam trzeciej lektury.</p>
+</section>
+<section id="warsztat">
+<div class="part-heading"><span class="part-num">9</span> Twój warsztat</div>
+<p>Wybierz temat:</p>
+<ol>
+<li>Czy warto przebaczać tym, którzy nas skrzywdzili?</li>
+<li>Czy odwaga zawsze polega na walce?</li>
+<li>Czy marzenia pomagają w życiu, czy przeszkadzają?</li>
+</ol>
+<p>W każdym odwołaj się do wybranej lektury obowiązkowej i do innego utworu literackiego. Najpierw zrób plan z pięciu linijek: teza, racja 1 i scena, racja 2 i scena, zakończenie.</p>
+<figure class="lk-fig" data-klocek="pis-warsztat" data-opt="{&quot;t&quot;: &quot;rozprawka&quot;}"><div class="lk-fig-body"></div><figcaption>Pisz tutaj, licznik liczy sam</figcaption></figure>
+<!-- OPIS: Pole tekstowe do napisania pracy. Pod nim pasek z kreską przy 200 wyrazach: czerwony do 180, pomarańczowy do 199, zielony od 200. Dalej liczba wyrazów i akapitów, uwagi o długości i słowa powtórzone co najmniej pięć razy. Na dole lista siedmiu punktów do odhaczenia przed oddaniem. Tekst zapisuje się w tej przeglądarce. Wniosek: długość i akapity da się kontrolować na bieżąco, a treść sprawdza się listą. -->
+<div class="card card-basic">
+<span class="card-label">Plan na kartce</span>
+<p><strong>Teza:</strong> … <strong>Racja 1:</strong> … bo w „…” bohater … To pokazuje, że … <strong>Racja 2:</strong> … bo w „…” bohater … To pokazuje, że … <strong>Zakończenie:</strong> …</p>
+</div>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">10</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">streszczenie całej książki</td><td class="col-ok" data-label="Poprawa">jedna scena i wyjaśnienie</td><td data-label="Dlaczego">Punktuje się dowód, a nie fabułę.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Moim zdaniem uważam, że”</td><td class="col-ok" data-label="Poprawa">„Uważam, że”</td><td data-label="Dlaczego">To dwa razy to samo.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Po pierwsze” bez „po drugie”</td><td class="col-ok" data-label="Poprawa">konsekwentna numeracja</td><td data-label="Dlaczego">Czytelnik czeka na ciąg dalszy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„W książce pod tytułem Zemsta”</td><td class="col-ok" data-label="Poprawa">„W «Zemście» Aleksandra Fredry”</td><td data-label="Dlaczego">Krócej, z autorem i cudzysłowem.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">cały tekst w jednym bloku</td><td class="col-ok" data-label="Poprawa">nowy akapit na każdy argument</td><td data-label="Dlaczego">Akapity to osobne punkty za kompozycję.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">film jako drugi utwór</td><td class="col-ok" data-label="Poprawa">książka, wiersz, ballada, mit</td><td data-label="Dlaczego">Temat mówi o utworze literackim.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">nowy argument w zakończeniu</td><td class="col-ok" data-label="Poprawa">powrót do tezy</td><td data-label="Dlaczego">Zakończenie podsumowuje.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Im trudniejsze słowa, tym więcej punktów.</p><p class="myth-ok"><span>Poprawnie</span>Punkty są za słowa trafne. Źle użyte trudne słowo to błąd językowy.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba mieć trzy argumenty.</p><p class="myth-ok"><span>Poprawnie</span>Dwa rozwinięte są lepsze niż trzy hasła.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba napisać to, co podoba się egzaminatorowi.</p><p class="myth-ok"><span>Poprawnie</span>Możesz bronić dowolnego stanowiska, jeśli je uzasadnisz.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">11</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Rozprawka</span><ul><li><span>wstęp</span><ul><li><span>wprowadzenie</span></li><li><span>teza albo hipoteza</span></li></ul></li><li><span>argument (razy dwa)</span><ul><li><span>racja</span></li><li><span>przykład: autor, tytuł, scena</span></li><li><span>wyjaśnienie</span></li><li><span>wniosek</span></li></ul></li><li><span>kontrargument (dla chętnych)</span></li><li><span>zakończenie</span><ul><li><span>powrót do tezy</span></li></ul></li><li><span>kontrola</span><ul><li><span>200 wyrazów</span></li><li><span>akapity, przecinki, ortografia</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">12</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–2)</span>
+<p>Zapisz tezę i hipotezę do tematu: „Czy pieniądze dają szczęście?”.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><strong>Teza:</strong> Pieniądze nie dają szczęścia, jeśli człowiek nie ma z kim się nimi dzielić.
+<strong>Hipoteza:</strong> Zastanowię się, czy pieniądze mogą pomóc człowiekowi być szczęśliwym.
+<strong>1 pkt</strong> za tezę, która odpowiada na pytanie, <strong>1 pkt</strong> za hipotezę, która go nie rozstrzyga.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Nazwij części akapitu: (1) Ambicja bez granic niszczy człowieka. (2) Balladyna z dramatu Juliusza Słowackiego zabija siostrę, żeby zostać żoną Kirkora, a potem usuwa kolejne osoby. (3) Każda zbrodnia wymaga następnej, więc bohaterka traci spokój i zaufanie do wszystkich. (4) Zdobyta władza nie daje jej tego, na co liczyła.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie i punktacja</summary>
+<p>(1) racja, (2) przykład, (3) wyjaśnienie, (4) wniosek.
+<strong>3 pkt</strong> za cztery trafne odpowiedzi, <strong>2 pkt</strong> za trzy, <strong>1 pkt</strong> za dwie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Popraw akapit tak, żeby był pełnym argumentem: „Przyjaźń jest ważna. Mały Książę spotkał lisa. Lis był mądry. Dlatego przyjaźń jest ważna”.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Przyjaźń wymaga czasu i cierpliwości. W „Małym Księciu” Antoine’a de Saint-Exupéry’ego lis prosi chłopca, żeby go oswoił: ma przychodzić codziennie i siadać coraz bliżej. Dzięki temu obaj stają się dla siebie wyjątkowi, choć na świecie są tysiące lisów i chłopców. Ta scena pokazuje, że przyjaciela się nie znajduje, tylko powoli zdobywa.
+<strong>1 pkt</strong> za rację, <strong>1 pkt</strong> za konkretną scenę, <strong>1 pkt</strong> za wyjaśnienie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–2)</span>
+<p>Która para argumentów do tezy „Warto czytać książki” jest lepsza? Uzasadnij.
+A. „Czytanie rozwija” i „czytanie kształci”.
+B. „Czytanie uczy rozumieć innych ludzi” i „czytanie pomaga przetrwać trudny czas”.</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p><strong>B.</strong> Argumenty dotyczą dwóch różnych spraw i do każdego łatwo dobrać scenę, na przykład Skawińskiego z „Latarnika” do drugiego. W A oba zdania znaczą to samo.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–20)</span>
+<p>Napisz w warsztacie całą rozprawkę na jeden z trzech tematów. Potem oceń ją tabelą z §1.</p>
+</div>
+<details class="answer"><summary>Jak ocenić samodzielnie</summary>
+<p>Zaznacz w pracy literami: T (teza), R (racje), P (przykłady), W (wyjaśnienia), Z (zakończenie). Każde P powinno mieć obok W. Policz wyrazy. Przeczytaj tekst na głos od końca, zdanie po zdaniu: łatwiej wtedy zauważyć błędy. Poproś kogoś, żeby po lekturze powiedział jednym zdaniem, co twierdzisz. Jeśli to twoja teza, praca działa.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">13</span> Poziom konkursowy</div>
+<details class="adv"><summary>Kontrargument, który wzmacnia pracę <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Przedstaw rację drugiej strony i odpowiedz na nią. Schemat: <strong>„Można powiedzieć, że… Rzeczywiście… Jednak…”</strong>.</p>
+<p><em>Przykład.</em> Można powiedzieć, że Zośka i Alek ryzykowali zbyt wiele. Rzeczywiście, Alek przypłacił akcję pod Arsenałem życiem. Jednak dla nich pozostawienie Rudego bez pomocy byłoby zaprzeczeniem wszystkiego, w co wierzyli.</p>
+<p><strong>Pułapka:</strong> kontrargument bez odpowiedzi osłabia twoją tezę.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Do tematu „Czy odwaga zawsze wymaga działania?” zapisz tezę, która uwzględnia słowo „zawsze”, i dwie racje.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> Teza: Odwaga nie zawsze polega na działaniu, czasem jest nią przyznanie się do błędu albo odmowa. Racja 1: walka wymaga odwagi, ale fizycznej (Rudy, który milczy w śledztwie, nie walczy, a jest odważny). Racja 2: trudno sprzeciwić się grupie i powiedzieć „nie”.</p>
+<p><strong>Punktacja:</strong> 2 pkt za tezę odnoszącą się do „zawsze”, po 1 pkt za rację. <strong>Pułapka:</strong> teza „odwaga jest ważna” nie odpowiada na pytanie.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">14</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Teza odpowiada na pytanie."><h5>1. Które zdanie jest tezą do tematu „Czy warto dotrzymywać obietnic?”?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Obietnice są w wielu lekturach.</button><button type="button" class="quiz-opt" data-a="3">Czy obietnice są ważne?</button><button type="button" class="quiz-opt" data-a="0">Warto dotrzymywać obietnic, bo na nich opiera się zaufanie.</button><button type="button" class="quiz-opt" data-a="1">W tej pracy napiszę o obietnicach.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Granica to 180 wyrazów, a wymagane minimum 200."><h5>2. Rozprawka ma 175 wyrazów. Egzaminator</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">odejmie 1 punkt</button><button type="button" class="quiz-opt" data-a="3">oceni ją normalnie</button><button type="button" class="quiz-opt" data-a="2">nie oceni jej wcale</button><button type="button" class="quiz-opt" data-a="0">oceni tylko temat, argumentację i lekturę</button></div></div><div class="quiz-q" data-ok="0" data-fb="Po przykładzie dopisz „Ta postawa pokazuje, że…”."><h5>3. Czego brakuje w argumencie: „Warto być odważnym. Rudy z «Kamieni na szaniec» nie wydał przyjaciół w śledztwie”?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">kontrargumentu</button><button type="button" class="quiz-opt" data-a="1">autora przykładu</button><button type="button" class="quiz-opt" data-a="0">wyjaśnienia, co ta postawa pokazuje</button><button type="button" class="quiz-opt" data-a="3">streszczenia całej książki</button></div></div><div class="quiz-q" data-ok="0" data-fb="Liczą się utwory literackie."><h5>4. Temat wymaga „innego utworu literackiego”. Możesz wybrać</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">balladę „Świtezianka”</button><button type="button" class="quiz-opt" data-a="1">film „Akcja pod Arsenałem”</button><button type="button" class="quiz-opt" data-a="3">komiks</button><button type="button" class="quiz-opt" data-a="2">grę komputerową</button></div></div><div class="quiz-q" data-ok="0" data-fb="Nowe przykłady należą do rozwinięcia."><h5>5. Co powinno znaleźć się w zakończeniu?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">streszczenie lektury</button><button type="button" class="quiz-opt" data-a="1">nowy, najmocniejszy przykład</button><button type="button" class="quiz-opt" data-a="0">powrót do tezy innymi słowami</button><button type="button" class="quiz-opt" data-a="2">przeprosiny za krótką pracę</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">15</span> Słownik</div>
+<dl><div class="def-item"><dt>Rozprawka</dt><dd>wypowiedź, w której autor uzasadnia stanowisko albo rozważa problem</dd></div><div class="def-item"><dt>Teza</dt><dd>stanowisko, którego autor broni</dd></div><div class="def-item"><dt>Hipoteza</dt><dd>przypuszczenie rozważane w pracy, rozstrzygane w zakończeniu</dd></div><div class="def-item"><dt>Racja</dt><dd>powód przemawiający za tezą</dd></div><div class="def-item"><dt>Argument</dt><dd>racja poparta przykładem i wyjaśnieniem</dd></div><div class="def-item"><dt>Kontrargument</dt><dd>racja przemawiająca przeciw tezie</dd></div><div class="def-item"><dt>Wniosek</dt><dd>myśl, która wynika z argumentów</dd></div><div class="def-item"><dt>Akapit</dt><dd>część tekstu poświęcona jednej myśli, zaczęta od nowej linii</dd></div><div class="def-item"><dt>Błąd rzeczowy</dt><dd>niezgodność z faktami lub treścią utworu</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">16</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Minimum wyrazów</span><span class="back">200</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Granica, poniżej której liczą się tylko 3 kryteria</span><span class="back">180 lub mniej</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Punkty za wypracowanie</span><span class="back">20 z 45</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Najwięcej punktów w rozprawce</span><span class="back">argumentacja: 5</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Cztery części argumentu</span><span class="back">racja, przykład, wyjaśnienie, wniosek</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Teza a hipoteza</span><span class="back">twierdzę, a zastanawiam się</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Zdanie ratujące wyjaśnienie</span><span class="back">„Ta sytuacja pokazuje, że…”</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Brak lektury obowiązkowej</span><span class="back">0 punktów za całość</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Ortografia: komplet punktów</span><span class="back">najwyżej 1 błąd</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Interpunkcja: punkt</span><span class="back">najwyżej 9 błędów</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Kontrargument: schemat</span><span class="back">można powiedzieć, rzeczywiście, jednak</span><span class="card-tag tag-extra">konkurs</span></button><button class="flashcard" type="button"><span class="front">Zakończenie</span><span class="back">powrót do tezy, nic nowego</span><span class="card-tag tag-basic">podstawa</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">17</span> Mosty i ciekawostki</div>
+<p><strong>Matematyka:</strong> zadanie „uzasadnij” ma tę samą budowę: założenie, rozumowanie, wniosek (MAT-R03). <strong>Biologia i chemia:</strong> hipoteza w doświadczeniu to też przypuszczenie, które się sprawdza. <strong>WOS:</strong> debata to rozprawka na głos, z prawdziwym kontrargumentem.</p>
+<div class="card card-extra">
+<span class="card-label">Retoryka ma ponad dwa tysiące lat</span>
+<p>W starożytnych Atenach obywatel sam przemawiał przed sądem, więc sztuka przekonywania była bardzo potrzebna. Arystoteles opisał trzy drogi do słuchacza: rozum, emocje i wiarygodność mówcy.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Esej znaczy „próba”</span>
+<p>Słowo „esej” pochodzi od francuskiego <em>essai</em>, czyli próba. Tak nazwał swoje teksty Michel de Montaigne w XVI wieku, bo próbował w nich dopiero dojść do tego, co myśli.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Dlaczego czytać na głos</span>
+<p>Oko poprawia błędy samo i widzi to, co powinno być napisane. Ucho jest mniej wyrozumiałe: potknięcie przy czytaniu na głos zwykle oznacza zdanie do poprawki.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">18</span> Źródła</div>
+<ul>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: kryteria, limity wyrazów, lista utworów (oke.krakow.pl; pobrano część dokumentu 2026-12-22).</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Rozprawka ma odpowiadać na dokładny problem; argument to nie samo streszczenie lektury. Przykład literacki powinien być rzeczowo poprawny i wyjaśniony.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0: ćwiczenia bez klucza zastąpione zadaniami z kluczem i punktacją, dodane oficjalne kryteria CKE, wykłady, wzorcowa praca z komentarzem, warsztat, test, fiszki, słownik. Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D05.rozprawka_v3.0.md</code>.</li>
+<li>Przeniesione: rozkodowanie tematu i słowo „zawsze”, różnorodność argumentów, kontrargument, samoocena literami, przykład Scrooge’a.</li>
+<li>Klocki <code>pis-model</code>, <code>pis-ocena</code>, <code>pis-warsztat</code> (plik <code>pol_wypracowanie.js</code>).</li>
+<li>Do W1: progi błędów językowych (informator CKE podaje do 4 błędów przy szerokim zakresie środków; starsze opracowanie szkolne podaje inne progi).</li>
 </ul>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D04.odpowiedz_pelna_i_uzasadnienie.html"><small>Poprzednia</small>Odpowiedź pełnym zdaniem i uzasadnienie</a><a class="lk-nast" href="POL.04.D06.opowiadanie_tworcze.html"><small>Następna</small>Opowiadanie twórcze — planowanie, narracja i spójność</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D04.odpowiedz_pelna_i_uzasadnienie.html"><small>Poprzednia</small>Odpowiedź pełnym zdaniem i uzasadnienie</a><a class="lk-nast" href="POL.04.D06.opowiadanie_tworcze.html"><small>Następna</small>Opowiadanie na egzamin: bohater lektury, akcja, puenta</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język polski · lekcja D05</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK pol-budowa {t="argument"} — wypowiedź z części: włączasz i wyłączasz elementy, widzisz tekst i to, czego brakuje.
+   Zestawy: argument (rozprawka), ogloszenie, uzasadnienie (odpowiedź „tak/nie, bo”), opowiadanie (plan). */
+(function () {
+  var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', KD = 'var(--c-basic,#2e7d4f)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  var Z = {
+    argument: {n: 'Argument', q: 'Temat: czy wszystko, co otrzymujemy od innych, jest cennym darem? Złóż jeden akapit rozprawki.', c: [
+      ['Racja', KA, 'Dar jest cenny, gdy przypomina człowiekowi, kim jest i co kocha.', 'Bez racji czytelnik nie wie, co chcesz udowodnić.'],
+      ['Przykład', KB, 'W „Latarniku” Henryka Sienkiewicza Skawiński, stary emigrant, dostaje paczkę z polskimi książkami, a w niej „Pana Tadeusza”.', 'Bez konkretnej sytuacji z lektury to tylko opinia.'],
+      ['Wyjaśnienie', KC, 'Podczas lektury wzrusza się tak bardzo, że wraca myślami do ojczyzny, której nie widział od czterdziestu lat.', 'Bez wyjaśnienia przykład jest streszczeniem. Napisz, co ta sytuacja zmieniła w bohaterze.'],
+      ['Wniosek', KD, 'Ta książka nie miała dużej ceny, a okazała się dla niego najcenniejszym darem.', 'Bez wniosku akapit nie wraca do tematu.']]},
+    uzasadnienie: {n: 'Odpowiedź z uzasadnieniem', q: 'Polecenie: czy oba teksty tak samo przedstawiają czytanie książek? Uzasadnij, odwołując się do obu tekstów.', c: [
+      ['Stanowisko', KA, 'Nie, teksty przedstawiają czytanie inaczej.', 'Zacznij od jasnego „tak” lub „nie”.'],
+      ['Tekst 1', KB, 'Autor artykułu pisze, że czytanie to przede wszystkim odpoczynek,', 'Polecenie wymaga obu tekstów. Brak jednego oznacza utratę punktu.'],
+      ['Tekst 2', KC, 'a bohaterka wywiadu traktuje je jako sposób zdobywania wiedzy do pracy.', 'Polecenie wymaga obu tekstów. Brak jednego oznacza utratę punktu.']]},
+    ogloszenie: {n: 'Ogłoszenie', q: 'Polecenie: zachęć uczniów do udziału w turnieju gier planszowych. Podaj dwa argumenty.', c: [
+      ['Nagłówek i zaproszenie', KA, 'Ogłoszenie. Samorząd Uczniowski zaprasza na Turniej Gier Planszowych!', 'Trzeba napisać, co się odbędzie i kto zaprasza.'],
+      ['Kiedy i gdzie', KB, 'Spotykamy się w piątek 15 stycznia o godzinie 14:00 w bibliotece szkolnej.', 'Bez daty, godziny i miejsca nikt nie trafi na wydarzenie.'],
+      ['Argument 1', KC, 'Poznasz gry, które uczą planowania i logicznego myślenia,', 'Polecenie wymaga dwóch argumentów.'],
+      ['Argument 2', KC, 'a przy wspólnym stole łatwo zaprzyjaźnić się z kimś z innej klasy.', 'Polecenie wymaga dwóch argumentów.'],
+      ['Podpis', KD, 'Zapisy u przewodniczącej samorządu. Samorząd Uczniowski', 'Ogłoszenie kończy podpis autora lub organizatora.']]},
+    opowiadanie: {n: 'Plan opowiadania', q: 'Temat: spotkanie z bohaterem lektury, którego słowa skłoniły Cię do zmiany postępowania. Sprawdź, czy plan spełnia cały temat.', c: [
+      ['Spotkanie', KA, 'W zimowy wieczór wracam sam do domu i wpadam na starszego pana w cylindrze. To Ebenezer Scrooge.', 'Temat wymaga spotkania z bohaterem lektury obowiązkowej.'],
+      ['Wspólna przygoda', KB, 'Pomagam mu zanieść wielkiego indyka do domu Boba Cratchita. Po drodze gubimy się we mgle.', 'W temacie jest „wspólna przygoda”, a nie sama rozmowa.'],
+      ['Znajomość lektury', KC, 'Scrooge opowiada, że kiedyś liczyły się dla niego tylko pieniądze, dopóki nie odwiedziły go duchy.', 'Trzeba pokazać, że znasz bohatera: jego przeszłość, cechy, przemianę.'],
+      ['Ważne słowa', KA, '„Nie odkładaj przeprosin na jutro, chłopcze” – mówi przy pożegnaniu.', 'Bohater musi wypowiedzieć słowa, które coś zmienią.'],
+      ['Zmiana', KD, 'Myślę o bracie, z którym nie rozmawiam od tygodnia. Pukam do jego pokoju.', 'Bez zmiany postępowania opowiadanie nie realizuje tematu.']]}
+  };
+  KLOCKI.def('pol-budowa', {
+    opis: 'Akapit, ogłoszenie, odpowiedź lub plan opowiadania z części: wyłączasz element i widzisz, czego zabrakło.',
+    domyslne: {t: 'argument'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="pb-t" style="margin-bottom:6px"></div><p class="pb-q" style="margin:6px 0;font-weight:600"></p><div class="pb-c"></div><div class="pb-m" style="' + RAMKA + ';font-size:16px"></div><div class="pb-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.pb-' + z); }, k = Z[opc.t] ? opc.t : 'argument', on = [], cs = Object.keys(Z).map(function (z) { var c = KLOCKI.ui.chip(Z[z].n, z === k, function () { k = z; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === k); }); start(); }); q('t').appendChild(c); return [c, z]; });
+      function start() { on = Z[k].c.map(function (_, i) { return i === 0; }); q('q').textContent = Z[k].q; q('c').innerHTML = ''; Z[k].c.forEach(function (e, i) { var b = KLOCKI.ui.chip('', on[i], function () { on[i] = !on[i]; KLOCKI.ui.zaznacz(b, on[i]); b.textContent = (on[i] ? '✓ ' : '+ ') + e[0]; b.setAttribute('aria-pressed', on[i]); rys(); }); b.textContent = (on[i] ? '✓ ' : '+ ') + e[0]; b.setAttribute('aria-pressed', on[i]); q('c').appendChild(b); }); rys(); }
+      function rys() {
+        var C = Z[k].c, br = C.filter(function (_, i) { return !on[i]; });
+        q('m').innerHTML = C.map(function (e, i) { return on[i] ? '<div style="margin:5px 0;padding-left:9px;border-left:4px solid ' + e[1] + '"><span style="display:block;font-size:13px;font-weight:700;color:' + e[1] + '">' + e[0] + '</span>' + e[2] + '</div>' : ''; }).join('') || 'Włącz pierwszą część.';
+        q('w').innerHTML = br.length ? '<b style="color:var(--c-error,#b83a45)">Czego brakuje:</b>' + br.map(function (e) { return '<div>• <b>' + e[0] + '.</b> ' + e[3] + '</div>'; }).join('') : '<b style="color:var(--c-basic,#2e7d4f)">Komplet ✓</b> Teraz napisz własną wersję z innym przykładem. Gotowego tekstu nie warto uczyć się na pamięć.';
+      }
+      start();
+    }
+  });
+})();
+
+/* KLOCKI: wypracowanie na egzaminie (POL-D05 rozprawka, POL-D06 opowiadanie).
+   pis-model     wzorcowa praca; uczeń wybiera funkcję (teza, racja, przykład… albo opis, dialog, zwrot akcji…) i widzi ją w tekście; dotknięcie fragmentu daje komentarz. Opcja t = rozprawka | opowiadanie
+   pis-ocena     ocenianie fragmentów jak egzaminator, z wyjaśnieniem. Opcja t
+   pis-warsztat  pole do pisania z licznikiem wyrazów i akapitów, progami 180 i 200 oraz listą kontrolną; tekst zostaje w przeglądarce. Opcja t */
+(function () {
+  var RAMKA = 'background:var(--surface-soft,#f5f7f9);border:1px solid var(--border,#dfe4ea);border-radius:10px;padding:10px 12px;line-height:1.6', OK = 'var(--basic,#1d7a4d)', ZL = 'var(--warning,#b3372f)', TS = 'var(--text-soft,#56626f)';
+  var BAR = {a: '37,99,235', b: '217,119,6', c: '22,140,80', d: '147,51,234', e: '219,39,119', f: '13,148,136', g: '120,113,108', h: '220,38,38'};
+  function el(t, st, tx) { var e = document.createElement(t); if (st) e.style.cssText = st; if (tx != null) e.textContent = tx; return e; }
+  function wyrazy(s) { var m = s.replace(/[—–]/g, ' ').match(/[0-9A-Za-zÀ-ž]+(?:[-’'][0-9A-Za-zÀ-ž]+)*/g); return m ? m.length : 0; }
+
+  var MOD = {
+    rozprawka: {
+      temat: 'Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.',
+      f: {teza: ['Teza', 'a'], racja: ['Racja', 'b'], przyklad: ['Przykład', 'c'], wyj: ['Wyjaśnienie', 'd'], wniosek: ['Wniosek', 'e'], lacz: ['Łączniki', 'f']},
+      p: [
+        [['O ludziach, którzy nas zawiedli, często mówimy: „on już taki jest”. Zakładamy, że charakteru nie da się poprawić. ', 0, 'Wprowadzenie: znane zdanie z życia, które od razu stawia problem. Bez ogólników o „dzisiejszych czasach”.'], ['Moim zdaniem człowiek może się zmienić, jeśli zobaczy skutki swoich czynów i weźmie za nie odpowiedzialność.', 'teza', 'Teza odpowiada wprost na pytanie z tematu i podaje warunek. Ten warunek poprowadzi oba argumenty.']],
+        [['Po pierwsze, ', 'lacz', 'Porządkuje argumenty.'], ['do zmiany skłania zrozumienie, jak nasze zachowanie wpływa na innych. ', 'racja', 'Racja: powód, dlaczego teza jest prawdziwa. Jeszcze bez bohatera.'], ['Ebenezer Scrooge z „Opowieści wigilijnej” Charlesa Dickensa przez lata dbał tylko o pieniądze. Duchy pokazują mu biedny, ale kochający się dom Boba Cratchita, chorego Tima i własny grób, nad którym nikt nie płacze. Po przebudzeniu Scrooge wysyła Cratchitom indyka, podnosi pensję swojemu pracownikowi i odwiedza siostrzeńca. ', 'przyklad', 'Przykład: trzy konkretne obrazy i trzy konkretne czyny. To nie jest streszczenie całej książki, tylko sceny potrzebne do racji.'], ['Nie zmienia go sam strach, lecz to, że po raz pierwszy patrzy na swoje życie oczami innych. ', 'wyj', 'Wyjaśnienie: łączy sceny z racją. Bez tego zdania akapit byłby powierzchowny.'], ['Jego przemiana jest więc prawdziwa, bo widać ją w działaniu.', 'wniosek', 'Wniosek cząstkowy: wraca do tezy.']],
+        [['Po drugie, ', 'lacz', 'Zapowiada nowy argument.'], ['prawdziwa zmiana wymaga wysiłku i naprawiania zła. ', 'racja', 'Druga racja jest inna niż pierwsza: tam było zrozumienie, tu jest wysiłek.'], ['Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie ucieka jednak przed winą. Walczy za ojczyznę, zostaje mnichem i jako ksiądz Robak przygotowuje powstanie na Litwie. W bitwie zasłania Hrabiego, krewnego Horeszków. ', 'przyklad', 'Inny utwór literacki, tak jak każe temat. Podane są autor, tytuł i wydarzenia.'], ['Kiedyś kierowała nim duma, a teraz służy innym, ukrywa nazwisko i nie szuka pochwał. ', 'wyj', 'Wyjaśnienie przez kontrast: kiedyś i teraz.'], ['Dawny zabijaka staje się człowiekiem gotowym do poświęcenia.', 'wniosek', 'Wniosek cząstkowy.']],
+        [['Można powiedzieć, ', 'lacz', 'Zapowiada kontrargument.'], ['że to tylko bohaterowie książek, a w życiu ludzie wracają do starych nawyków. Rzeczywiście, zmiana nie następuje w jedną noc i nie każdemu się udaje. ', 0, 'Kontrargument. Nie jest obowiązkowy, ale pogłębia pracę.'], ['Czytelnicy od pokoleń wierzą jednak Scrooge’owi i Soplicy, bo znają podobnych ludzi z własnego otoczenia.', 0, 'Odpowiedź na kontrargument.']],
+        [['Podsumowując, ', 'lacz', 'Zapowiada zakończenie.'], ['człowiek może się zmienić, choć nikt nie zrobi tego za niego. ', 'teza', 'Powrót do tezy innymi słowami.'], ['Potrzebuje chwili, w której zobaczy prawdę o sobie, i odwagi, żeby zacząć naprawiać to, co zepsuł.', 'wniosek', 'Zakończenie zbiera oba argumenty: zrozumienie i naprawianie. Nie wprowadza niczego nowego.']]
+      ]
+    },
+    opowiadanie: {
+      temat: 'Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.',
+      f: {czas: ['Czas akcji', 'a'], miejsce: ['Miejsce akcji', 'b'], opis: ['Opis', 'c'], char: ['Charakterystyka', 'd'], dialog: ['Dialog', 'e'], retro: ['Retrospekcja', 'g'], zwrot: ['Zwrot akcji', 'f'], kulm: ['Punkt kulminacyjny', 'h'], puenta: ['Puenta', 'a']},
+      p: [
+        [['W ostatni piątek przed feriami ', 'czas', 'Czas akcji: jedno określenie wystarczy.'], ['zostałem sam w szkolnej bibliotece. ', 'miejsce', 'Miejsce akcji, potem uzupełnione szczegółami.'], ['Pachniało kurzem i mandarynkami, a za oknem śnieg padał tak gęsto, że latarnie wyglądały jak rozmazane plamy. ', 'opis', 'Krótki opis: zapach i obraz. Buduje nastrój, nie zatrzymuje akcji.'], ['Miałem dwadzieścia minut, żeby skończyć prezentację. Telefon znów zawibrował. Dziadek. Odrzuciłem połączenie.', 0, 'Problem bohatera: pośpiech i odrzucony telefon. To przygotowuje zakończenie.']],
+        [['— Dlaczego nie odbierasz? — zapytał ktoś cicho.', 'dialog', 'Dialog uruchamia akcję.']],
+        [['Na parapecie siedział jasnowłosy chłopiec w długim szaliku. Patrzył uważnie i poważnie, jakby pytanie, które zadał, było najważniejsze na świecie. ', 'char', 'Charakterystyka: wygląd i cecha (powaga, ciekawość) pokazana w zachowaniu.'], ['Od razu go poznałem. Mały Książę nigdy nie rezygnował z raz zadanego pytania.', 0, 'Bohater lektury rozpoznany po cesze z książki, a nie tylko po imieniu.']],
+        [['— Nie mam czasu — mruknąłem.', 'dialog', 'Odpowiedź, która mówi o problemie.']],
+        [['— Znałem kogoś, kto liczył gwiazdy i też nie miał czasu — westchnął. — Był bardzo samotny. ', 'dialog', 'Nawiązanie do Biznesmena. Lektura pracuje w fabule, a nie jest tylko wspomniana.'], ['Ja zostawiłem na planecie różę. Podlewałem ją i osłaniałem przed wiatrem, a jednak odszedłem, bo nie umiałem jej słuchać.', 'retro', 'Retrospekcja: krótki powrót do wydarzeń z książki.']],
+        [['Chciałem odpowiedzieć, lecz ', 0, ''], ['nagle zgasło światło. Komputer umilkł, a moja prezentacja zniknęła razem z nim. ', 'zwrot', 'Zwrot akcji: zmienia położenie bohatera.'], ['W ciemności świecił tylko telefon. Trzecie nieodebrane połączenie.', 0, 'Napięcie rośnie.']],
+        [['Serce waliło mi jak młot. Mogłem biec do informatyka i ratować pracę. Mogłem też zrobić coś innego. Popatrzyłem na chłopca, potem na ekran i nacisnąłem zieloną słuchawkę. ', 'kulm', 'Punkt kulminacyjny: decyzja w chwili największego napięcia.'], ['Dziadek siedział na przystanku. Autobus nie przyjechał, a on nie mógł iść dalej po śliskim chodniku.', 0, 'Stawka okazuje się poważniejsza niż prezentacja.']],
+        [['— Idę po ciebie! — krzyknąłem i chwyciłem kurtkę.', 'dialog', 'Decyzja zamienia się w działanie.']],
+        [['Kiedy się odwróciłem, parapet był pusty. Została na nim tylko mandarynka. Zjedliśmy ją z dziadkiem na pół, idąc powoli przez śnieg. Prezentację napisałem od nowa w niedzielę. ', 0, 'Rozwiązanie: wynika z decyzji, nie z przypadku.'], ['Komputer zapisuje pliki, ale tylko my możemy zapisać komuś swój czas.', 'puenta', 'Puenta: jedno zdanie, które wraca do tematu.']]
+      ]
+    }
+  };
+  KLOCKI.def('pis-model', {
+    opis: 'Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var M = MOD[opc.t] || MOD.rozprawka, akt = '', W = [], ch = []; host.innerHTML = '';
+      host.appendChild(el('p', 'margin:0 0 10px;font-weight:700', 'Temat: ' + M.temat));
+      var g = el('div', 'position:sticky;top:0'), tx = el('div', 'font:16.5px/1.75 Georgia,serif;margin:10px 0'), k = el('div', RAMKA); k.setAttribute('aria-live', 'polite'); host.appendChild(g); g.style.position = 'static';
+      Object.keys(M.f).forEach(function (f) { var c = KLOCKI.ui.chip(M.f[f][0], false, function () { akt = akt === f ? '' : f; ch.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === akt); }); rys(); }); ch.push([c, f]); g.appendChild(c); });
+      host.appendChild(tx); host.appendChild(k); var n = 0;
+      M.p.forEach(function (p) { var a = el('p', 'margin:0 0 .55em'); p.forEach(function (z) { var s = el('span', 'border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone', z[0]); if (z[2]) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { W.forEach(function (w) { w[0].style.outline = 'none'; }); s.style.outline = '2px solid var(--accent,#0b6496)'; k.innerHTML = '<b></b> <span></span>'; k.firstChild.textContent = z[1] ? M.f[z[1]][0] + ':' : 'Komentarz:'; k.lastChild.textContent = z[2]; }); } a.appendChild(s); W.push([s, z[1]]); n += wyrazy(z[0]); }); tx.appendChild(a); });
+      function rys() { W.forEach(function (w) { var t = akt && w[1] === akt; w[0].style.background = t ? 'rgba(' + BAR[M.f[akt][1]] + ',.24)' : 'none'; w[0].style.outline = 'none'; }); var ile = W.filter(function (w) { return w[1] === akt; }).length; k.textContent = akt ? M.f[akt][0] + ': zaznaczone fragmenty: ' + ile + '. Dotknij fragmentu, żeby przeczytać komentarz.' : 'Ta praca ma ' + n + ' wyrazów. Wybierz funkcję u góry albo dotknij zdania.'; }
+      rys();
+    }
+  });
+
+  var OCE = {
+    rozprawka: {op: ['powierzchowny', 'pogłębiony'], pyt: 'Temat: Czy warto pomagać innym? Jaki to argument?', z: [
+      ['Warto pomagać innym, bo to dobre. Na przykład bohaterowie „Kamieni na szaniec” sobie pomagali. Dlatego trzeba pomagać.', 0, 'Nie ma konkretnego wydarzenia ani wyjaśnienia. „Bo to dobre” powtarza tezę innymi słowami.'],
+      ['Pomoc pokazuje, że człowiek nie jest sam nawet w najgorszej chwili. W „Kamieniach na szaniec” przyjaciele nie zostawiają aresztowanego Rudego. Ryzykują życie w akcji pod Arsenałem i odbijają go z rąk gestapo. Rudy umiera, ale wśród swoich. Pomoc miała sens, choć nie uratowała mu życia.', 1, 'Jest racja, konkretna scena, wyjaśnienie i myśl, która wychodzi poza oczywistość: pomoc ma wartość także wtedy, gdy nie kończy się sukcesem.'],
+      ['W „Opowieści wigilijnej” Scrooge był skąpy. Najpierw przyszedł Marley, potem trzy duchy. Pierwszy pokazał przeszłość, drugi teraźniejszość, a trzeci przyszłość. Potem Scrooge się obudził i kupił indyka.', 0, 'To streszczenie. Brakuje racji i odpowiedzi na pytanie, dlaczego warto pomagać.'],
+      ['Pomaganie zmienia także tego, kto pomaga. Scrooge z „Opowieści wigilijnej” był bogaty, ale samotny i ponury. Gdy wysłał Cratchitom indyka i zaczął dbać o Tima, po raz pierwszy od lat się śmiał. Dając, sam odzyskał radość i ludzi wokół siebie.', 1, 'Racja jest nieoczywista, sceny konkretne, a ostatnie zdanie wyjaśnia, co z nich wynika.'],
+      ['Uważam, że warto pomagać. Po pierwsze, pomaganie jest ważne. Po drugie, pomaganie jest potrzebne. Po trzecie, każdy może potrzebować pomocy.', 0, 'Trzy hasła zamiast argumentów. Dwa pierwsze mówią to samo. Lepiej rozwinąć jeden powód niż wyliczyć trzy.']]},
+    opowiadanie: {op: ['streszcza', 'opowiada'], pyt: 'Czy ten fragment tylko streszcza wydarzenia, czy naprawdę opowiada?', z: [
+      ['Poszliśmy do lasu, spotkaliśmy wilka, uciekliśmy i wróciliśmy do domu. Było strasznie, ale fajnie.', 0, 'Cztery zdarzenia w jednym zdaniu i nazwane emocje. Czytelnik niczego nie widzi.'],
+      ['Gałąź trzasnęła za moimi plecami. Zamarłem. Balladyna uniosła palec do ust, a w malinach coś ciężko odetchnęło.', 1, 'Jedna chwila pokazana dźwiękiem, gestem i oddechem. Napięcie rośnie bez słowa „strasznie”.'],
+      ['— Cześć — powiedział Papkin. — Cześć — powiedziałem. — Co słychać? — zapytał. — Dobrze — odpowiedziałem.', 0, 'Jest dialog, ale nic nie wnosi: nie zdradza charakteru ani nie popycha akcji. Element musi być funkcjonalny.'],
+      ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
+      ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
+  };
+  KLOCKI.def('pis-ocena', {
+    opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var O = OCE[opc.t] || OCE.rozprawka, i = 0, dob = 0; host.innerHTML = '<div class="k"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><div class="w" aria-live="polite"></div>';
+      var K = host.querySelector('.k'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', 'Fragment ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        O.op.forEach(function (n, j) { guz(n, function () {
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie, ten fragment jest inny: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
+        }); });
+      }
+      start();
+    }
+  });
+
+  var LIS = {
+    rozprawka: ['Odpowiadam dokładnie na pytanie z tematu', 'Jest teza albo hipoteza', 'Lektura obowiązkowa: autor, tytuł, konkretna scena', 'Drugi utwór, jeśli każe temat', 'Po każdym przykładzie jest wyjaśnienie', 'Zakończenie wraca do tezy', 'Sprawdzone przecinki przed „że”, „który”, „ponieważ”'],
+    opowiadanie: ['Opowiadam dokładnie o tym, co jest w temacie', 'Bohater lektury działa, a nie tylko się pojawia', 'Co najmniej 6 elementów z listy dziesięciu', 'Jest punkt kulminacyjny', 'Dialog zapisany od myślnika, każda osoba w nowej linii', 'Jeden narrator i jeden czas', 'Ostatnie zdanie wraca do tematu']
+  };
+  KLOCKI.def('pis-warsztat', {
+    opis: 'Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var t = LIS[opc.t] ? opc.t : 'rozprawka', key = 'pis:' + t, S = {}; try { S = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { S = {}; } S.l = S.l || [];
+      host.innerHTML = ''; var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:230px;font:16px/1.65 Georgia,serif;padding:12px;border:1.5px solid var(--border,#cfd6dd);border-radius:10px;background:var(--surface,#fff);color:inherit;resize:vertical'); ta.id = 'pis-' + t; ta.setAttribute('aria-label', 'Twoja praca'); ta.placeholder = 'Zacznij tutaj. Nowy akapit: naciśnij Enter.'; ta.value = S.x || '';
+      var pas = el('div', 'position:relative;height:12px;border-radius:6px;background:var(--border,#dfe4ea);margin:12px 0 6px;overflow:hidden'), w = el('i', 'display:block;height:100%;width:0'), pr = el('span', 'position:absolute;top:0;bottom:0;left:' + 100 * 200 / 350 + '%;width:3px;background:var(--text,#17202b)'); pas.appendChild(w); pas.appendChild(pr);
+      var st = el('div', RAMKA), li = el('div', 'margin-top:12px'), cz = 0; st.setAttribute('aria-live', 'polite'); [ta, pas, st, li].forEach(function (x) { host.appendChild(x); });
+      li.appendChild(el('b', '', 'Sprawdź przed oddaniem'));
+      LIS[t].forEach(function (n, i) { var l = el('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.45'), c = el('input', 'width:20px;height:20px;flex:none;margin:1px 0 0'); c.type = 'checkbox'; c.checked = !!S.l[i]; c.addEventListener('change', function () { S.l[i] = c.checked ? 1 : 0; zap(); }); l.appendChild(c); l.appendChild(el('span', '', n)); li.appendChild(l); });
+      function zap() { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} }
+      function licz() {
+        var x = ta.value, n = wyrazy(x), a = x.split(/\n+/).filter(function (z) { return z.trim(); }).length; w.style.width = Math.min(100, 100 * n / 350) + '%'; w.style.background = n > 180 ? (n >= 200 ? OK : '#d97706') : ZL;
+        var m = {}, cz0 = 'jest było bardzo mieć żeby tylko który która które przez jego jest swoje swoją kiedy także również'.split(' '); (x.toLowerCase().match(/[a-zà-ž]{4,}/g) || []).forEach(function (z) { if (cz0.indexOf(z) < 0) m[z] = (m[z] || 0) + 1; });
+        var pow = Object.keys(m).filter(function (z) { return m[z] >= 5; }).sort(function (p, q) { return m[q] - m[p]; }).slice(0, 3).map(function (z) { return '„' + z + '” ' + m[z] + ' razy'; });
+        st.innerHTML = '<b></b><div class="p"></div>'; st.firstChild.textContent = 'Wyrazy: ' + n + ', akapity: ' + a; st.lastChild.textContent = (n === 0 ? 'Kreska na pasku to 200 wyrazów, wymagane minimum.' : n <= 180 ? 'Do 180 wyrazów egzaminator ocenia tylko 3 z 8 kryteriów. Brakuje ' + (200 - n) + ' do minimum.' : n < 200 ? 'Blisko. Jeszcze ' + (200 - n) + ' do minimum.' : 'Minimum osiągnięte. Teraz sprawdź listę poniżej.') + (n >= 60 && a < 3 && t === 'rozprawka' ? ' Podziel tekst na akapity.' : '') + (pow.length ? ' Często powtarzasz: ' + pow.join(', ') + '.' : '');
+      }
+      ta.addEventListener('input', function () { licz(); clearTimeout(cz); cz = setTimeout(function () { S.x = ta.value; zap(); }, 400); });
+      licz();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

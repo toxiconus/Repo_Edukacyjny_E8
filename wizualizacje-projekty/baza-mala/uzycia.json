@@ -276,6 +276,9 @@
   "kolo-toczenie": "klocek",
   "kolo-kawalki": "klocek",
   "kolo-figury": "klocek",
+  "pis-model": "klocek",
+  "pis-ocena": "klocek",
+  "pis-warsztat": "klocek",
   "pol-budowa": "klocek",
   "petla-regulacji": "klocek",
   "profil-energii": "klocek",
@@ -861,7 +864,21 @@
   "kolo-toczenie": {},
   "kolo-kawalki": {},
   "kolo-figury": {},
+  "pis-model": {
+   "POL.04.D05.rozprawka": 1,
+   "POL.04.D06.opowiadanie_tworcze": 1
+  },
+  "pis-ocena": {
+   "POL.04.D05.rozprawka": 1,
+   "POL.04.D06.opowiadanie_tworcze": 1
+  },
+  "pis-warsztat": {
+   "POL.04.D05.rozprawka": 1,
+   "POL.04.D06.opowiadanie_tworcze": 1
+  },
   "pol-budowa": {
+   "POL.04.D05.rozprawka": 1,
+   "POL.04.D06.opowiadanie_tworcze": 1,
    "POL.08.E01.probny_e8_2026_12": 2
   },
   "petla-regulacji": {
@@ -1807,6 +1824,9 @@
   "uklad-okresowy-54",
   "lancuch-przemian",
   "karta-bhp",
+  "pis-model",
+  "pis-ocena",
+  "pis-warsztat",
   "pol-budowa",
   "petla-regulacji",
   "gra-klasyfikacja",

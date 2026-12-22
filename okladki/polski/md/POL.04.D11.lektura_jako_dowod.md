@@ -6,7 +6,7 @@ numer: 11
 wersja: 3.0
 poziom: E8 + rozszerzenie konkursowe
 status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: znajomość omawianych lektur; PL.D05
+wymaga: znajomość omawianych lektur; POL-D05
 ---
 
 # D11. Lektura jako dowód w odpowiedzi argumentacyjnej

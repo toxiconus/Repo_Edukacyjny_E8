@@ -24,23 +24,23 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
-| G01 | Rzeczownik | ISTNIEJE | `polski/podstawy/PL_G01_rzeczownik.md` (+2) | 8 | WYPEŁNIONY | — |
-| G02 | Czasownik | ISTNIEJE | `polski/podstawy/POL.02.G02.czasownik.md` (+3) | 44 | ULEPSZONA | — |
-| G03 | Przymiotnik | ISTNIEJE | `polski/podstawy/PL_G03_przymiotnik.md` (+3) | 6 | WYPEŁNIONY | — |
-| G04 | Liczebnik | ISTNIEJE | `polski/podstawy/POL.02.G04.liczebnik.md` (+3) | 69 | W1 FULL | — |
-| G05 | Zaimek | ISTNIEJE | `polski/podstawy/PL_G05_zaimek.md` (+3) | 12 | WYPEŁNIONY | — |
-| G06 | Imiesłowy | ISTNIEJE | `polski/podstawy/POL.02.G06.imieslowy.md` (+3) | 45 | ULEPSZONA | — |
-| G07 | Przysłówek | ISTNIEJE | `polski/podstawy/PL_G07_przyslowek.md` (+3) | 11 | WYPEŁNIONY | — |
-| G08 | Przyimek | ISTNIEJE | `polski/podstawy/PL_G08_przyimek.md` (+3) | 11 | WYPEŁNIONY | — |
-| G09 | Spójnik | ISTNIEJE | `polski/podstawy/POL.02.G09.spojnik.md` (+3) | 38 | ULEPSZONA | — |
-| G10 | Partykuła | ISTNIEJE | `polski/podstawy/POL.02.G10.partykula.md` (+3) | 32 | W1 FULL | — |
-| G11 | Wykrzyknik | ISTNIEJE | `polski/podstawy/PL_G11_wykrzyknik.md` (+3) | 9 | WYPEŁNIONY | — |
-| G12 | Części zdania | ISTNIEJE | `polski/podstawy/POL.02.G12.czesci_zdania.md` (+5) | 59 | W1 FULL | W1 2026-10-10 |
-| G13 | Związki wyrazowe | ISTNIEJE | `polski/podstawy/PL_G13_zwiazki_wyrazowe.md` (+5) | 5 | WSTĘPNY | — |
-| G14 | Zdanie pojedyncze | ISTNIEJE | `polski/podstawy/POL.02.G14.zdanie_pojedyncze.md` (+5) | 19 | W1 FULL | — |
-| G15 | Zdanie złożone współrzędnie | ISTNIEJE | `polski/podstawy/PL_G15_zdania_wspolrzedne.md` (+5) | 5 | WSTĘPNY | — |
-| G16 | Zdanie złożone podrzędnie | ISTNIEJE | `polski/podstawy/PL_G16_zdania_podrzedne.md` (+5) | 6 | WSTĘPNY | — |
-| G17 | Mowa zależna | ISTNIEJE | `polski/podstawy/POL.02.G17.mowa_zalezna.md` (+5) | 16 | W1 FULL | — |
+| G01 | Rzeczownik | ISTNIEJE | `polski/niewykorzystane/PL_G01_rzeczownik.md` (+1) | 8 | WYPEŁNIONY | — |
+| G02 | Czasownik | ISTNIEJE | `polski/niewykorzystane/PL_G02_czasownik.md` (+2) | 6 | WYPEŁNIONY | — |
+| G03 | Przymiotnik | ISTNIEJE | `polski/niewykorzystane/PL_G03_przymiotnik.md` (+2) | 6 | WYPEŁNIONY | — |
+| G04 | Liczebnik | ISTNIEJE | `polski/niewykorzystane/PL_G04_liczebnik.md` (+2) | 13 | WYPEŁNIONY | — |
+| G05 | Zaimek | ISTNIEJE | `polski/niewykorzystane/PL_G05_zaimek.md` (+2) | 12 | WYPEŁNIONY | — |
+| G06 | Imiesłowy | ISTNIEJE | `polski/niewykorzystane/PL_G06_imieslowy.md` (+2) | 12 | WYPEŁNIONY | — |
+| G07 | Przysłówek | ISTNIEJE | `polski/niewykorzystane/PL_G07_przyslowek.md` (+2) | 11 | WYPEŁNIONY | — |
+| G08 | Przyimek | ISTNIEJE | `polski/niewykorzystane/PL_G08_przyimek.md` (+2) | 11 | WYPEŁNIONY | — |
+| G09 | Spójnik | ISTNIEJE | `polski/niewykorzystane/PL_G09_spojnik.md` (+2) | 10 | WYPEŁNIONY | — |
+| G10 | Partykuła | ISTNIEJE | `polski/niewykorzystane/PL_G10_partykula.md` (+2) | 10 | WYPEŁNIONY | — |
+| G11 | Wykrzyknik | ISTNIEJE | `polski/niewykorzystane/PL_G11_wykrzyknik.md` (+2) | 9 | WYPEŁNIONY | — |
+| G12 | Części zdania | ISTNIEJE | `polski/niewykorzystane/PL_G12_czesci_zdania.md` (+4) | 7 | WSTĘPNY | W1 2026-10-10 |
+| G13 | Związki wyrazowe | ISTNIEJE | `polski/niewykorzystane/PL_G13_zwiazki_wyrazowe.md` (+4) | 5 | WSTĘPNY | — |
+| G14 | Zdanie pojedyncze | ISTNIEJE | `polski/niewykorzystane/PL_G14_zdanie_pojedyncze.md` (+4) | 5 | WSTĘPNY | — |
+| G15 | Zdanie złożone współrzędnie | ISTNIEJE | `polski/niewykorzystane/PL_G15_zdania_wspolrzedne.md` (+4) | 5 | WSTĘPNY | — |
+| G16 | Zdanie złożone podrzędnie | ISTNIEJE | `polski/niewykorzystane/PL_G16_zdania_podrzedne.md` (+4) | 6 | WSTĘPNY | — |
+| G17 | Mowa zależna | ISTNIEJE | `polski/niewykorzystane/PL_G17_mowa_zalezna.md` (+4) | 5 | WSTĘPNY | — |
 | G18 | Zdania wielokrotnie złożone i wykresy | NOWA (treść częściowo w L009 — wydzielić | `polski/lekcje/PL_G18_zdania_wielokrotnie_zlozone_i_wykresy.md` | 5 | WSTĘPNY | — |
 | G19 | Fleksja w zadaniach testowych — typologia pułapek | NOWA | `polski/lekcje/PL_G19_fleksja_w_zadaniach_testowych_typologia_.md` | 3 | WSTĘPNY | — |
 | G20 | Fonetyka: głoska, litera, sylaba, akcent | NOWA (materiał powtórkowy W0–W1) | `polski/lekcje/PL_G20_fonetyka_gloska_litera_sylaba_akcent.md` | 3 | WSTĘPNY | — |
@@ -49,12 +49,12 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
-| S01 | Epitet i porównanie | ISTNIEJE | `polski/podstawy/POL.03.S01.epitet_porownanie.md` (+3) | 13 | W1 FULL | — |
-| S02 | Przenośnia, ożywienie, uosobienie | ISTNIEJE | `polski/podstawy/PL_S02_przenosnia_ozywienie_uosobienie.md` (+3) | 3 | CZĘŚCIOWY | — |
-| S03 | Środki brzmieniowe i retoryczne (onomatopeje, apostrofa, pytanie retor | ISTNIEJE | `polski/podstawy/POL.03.S03.wyrazy_dzwiekonasladowcze_apostrofa.md` (+3) | 12 | W1 FULL | — |
-| S04 | Powtórzenie, anafora, wyliczenie, kontrast | ISTNIEJE | `polski/podstawy/PL_S04_powtorzenie_anafora_wyliczenie.md` (+3) | 2 | CZĘŚCIOWY | — |
-| S05 | Neologizm, zdrobnienie, zgrubienie, archaizm | ISTNIEJE | `polski/podstawy/POL.03.S05.neologizm_zdrobnienie_archaizm.md` (+3) | 12 | W1 FULL | — |
-| S06 | Hiperbola, ironia, symbol, alegoria | ISTNIEJE | `polski/podstawy/PL_S06_hiperbola_ironia_symbol_alegoria.md` (+3) | 3 | CZĘŚCIOWY | — |
+| S01 | Epitet i porównanie | ISTNIEJE | `polski/niewykorzystane/PL_S01_epitet_porownanie.md` (+2) | 3 | CZĘŚCIOWY | — |
+| S02 | Przenośnia, ożywienie, uosobienie | ISTNIEJE | `polski/niewykorzystane/PL_S02_przenosnia_ozywienie_uosobienie.md` (+2) | 3 | CZĘŚCIOWY | — |
+| S03 | Środki brzmieniowe i retoryczne (onomatopeje, apostrofa, pytanie retor | ISTNIEJE | `polski/niewykorzystane/PL_S03_wyrazy_dzwiekonasladowcze_apostrofa.md` (+2) | 3 | CZĘŚCIOWY | — |
+| S04 | Powtórzenie, anafora, wyliczenie, kontrast | ISTNIEJE | `polski/niewykorzystane/PL_S04_powtorzenie_anafora_wyliczenie.md` (+2) | 2 | CZĘŚCIOWY | — |
+| S05 | Neologizm, zdrobnienie, zgrubienie, archaizm | ISTNIEJE | `polski/niewykorzystane/PL_S05_neologizm_zdrobnienie_archaizm.md` (+2) | 2 | CZĘŚCIOWY | — |
+| S06 | Hiperbola, ironia, symbol, alegoria | ISTNIEJE | `polski/niewykorzystane/PL_S06_hiperbola_ironia_symbol_alegoria.md` (+2) | 3 | CZĘŚCIOWY | — |
 | S07 | Środki obrazowania i rytmu: przerzutnia, inwersja, paralelizm, elipsa, | NOWA | `polski/lekcje/PL_S07_srodki_obrazowania_i_rytmu_przerzutnia_i.md` | 1 | PUSTY | — |
 | S08 | Retoryka i perswazja: środki retoryczne, apel, pointa (właściciel teor | NOWA | `polski/lekcje/PL_S08_retoryka_i_perswazja_srodki_retoryczne_a.md` | 1 | PUSTY | — |
 
@@ -66,8 +66,8 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | D02 | Fakt, opinia, teza, argument, przykład, wniosek | ISTNIEJE | `polski/blok_D/audyty/D02_AUDYT.md` | 1 | ? | — |
 | D03 | Wnioskowanie i łączenie informacji | ISTNIEJE | `polski/blok_D/audyty/D03_AUDYT.md` | 1 | ? | — |
 | D04 | Odpowiedź pełnym zdaniem i uzasadnienie | ISTNIEJE | `polski/blok_D/audyty/D04_AUDYT.md` | 0 | ? | — |
-| D05 | Rozprawka — stanowisko, argumentacja, kompozycja | ISTNIEJE | `polski/blok_D/audyty/D05_AUDYT.md` | 1 | ? | — |
-| D06 | Opowiadanie twórcze | ISTNIEJE | `polski/blok_D/audyty/D06_AUDYT.md` | 0 | ? | — |
+| D05 | Rozprawka — stanowisko, argumentacja, kompozycja | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D05.rozprawka.md` (+1) | 21 | PRZEBUDOWANA | — |
+| D06 | Opowiadanie twórcze | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D06.opowiadanie_tworcze.md` (+1) | 20 | PRZEBUDOWANA | — |
 | D07 | Przemówienie | ISTNIEJE | `polski/blok_D/audyty/D07_AUDYT.md` | 0 | ? | — |
 | D08 | List oficjalny | ISTNIEJE | `polski/blok_D/audyty/D08_AUDYT.md` | 0 | ? | — |
 | D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/audyty/D09_AUDYT.md` | 0 | ? | — |
@@ -103,15 +103,15 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
-| L011 | Autor, narrator, podmiot liryczny, bohater · rodzaje literackie · mora | ISTNIEJE — rdzeń bloku | `polski/do_uzupelnienia/PL_L011_elementy_utworu_moral_puenta.md` (+2) | 5 | UZUPEŁNIONY v02 | W1 2026-10-09 |
+| L011 | Autor, narrator, podmiot liryczny, bohater · rodzaje literackie · mora | ISTNIEJE — rdzeń bloku | `polski/niewykorzystane/PL_L011_elementy_utworu_moral_puenta.md` (+1) | 5 | UZUPEŁNIONY v02 | W1 2026-10-09 |
 | T01 | Gatunki epickie: bajka, legenda, mit, opowiadanie, nowela, powieść, ko | NOWA (procedura rozpoznawania już w L011 | `polski/lekcje/PL_T01_gatunki_epickie_bajka_legenda_mit_opowia.md` | 1 | PUSTY | — |
 | T02 | Gatunki liryczne: fraszka, pieśń, tren, sonet, ballada, hymn | NOWA — spójna z K02–K03 | `polski/lekcje/PL_T02_gatunki_liryczne_fraszka_piesn_tren_sone.md` | 1 | PUSTY | — |
 | T03 | Gatunki dramatyczne: komedia, tragedia, dramat romantyczny | NOWA — spójna z K06–K07 | `polski/lekcje/PL_T03_gatunki_dramatyczne_komedia_tragedia_dra.md` | 1 | PUSTY | — |
 | T04 | Kompozycja i narracja: fabuła, punkt kulminacyjny, retardacja, narrato | NOWA (częściowo w L011 — wydzielić) | — | — | BRAK | — |
-| L007 | Przegląd części mowy (synteza) | ISTNIEJE — funkcja POW | `polski/do_uzupelnienia/PL_L007_przeglad_czesci_mowy.md` (+1) | 7 | SZKIELET | W1 2026-10-09 |
-| L008 | Części zdania (synteza) | ISTNIEJE — funkcja POW (po G12–G14) | `polski/do_uzupelnienia/POL.01.L008.czesci_zdania.md` (+2) | 26 | ? | W1 2026-10-09 |
-| L009 | Zdanie pojedyncze i złożone (synteza) | ISTNIEJE — funkcja POW (po G15–G16) | `polski/do_uzupelnienia/POL.01.L009.zdania_zlozone.md` (+2) | 21 | ? | W1 2026-10-09 |
-| L010 | Środki stylistyczne (synteza) | ISTNIEJE — funkcja POW (scalona z S01–S0 | `polski/do_uzupelnienia/PL_L010_srodki_stylistyczne.md` (+2) | 4 | UZUPEŁNIONY v02 | W1 2026-10-09 |
+| L007 | Przegląd części mowy (synteza) | ISTNIEJE — funkcja POW | `polski/niewykorzystane/PL_L007_przeglad_czesci_mowy.md` | 7 | SZKIELET | W1 2026-10-09 |
+| L008 | Części zdania (synteza) | ISTNIEJE — funkcja POW (po G12–G14) | `polski/niewykorzystane/PL_L008_czesci_zdania.md` (+1) | 4 | UZUPEŁNIONY v02 | W1 2026-10-09 |
+| L009 | Zdanie pojedyncze i złożone (synteza) | ISTNIEJE — funkcja POW (po G15–G16) | `polski/niewykorzystane/PL_L009_zdania_zlozone.md` (+1) | 4 | UZUPEŁNIONY v02 | W1 2026-10-09 |
+| L010 | Środki stylistyczne (synteza) | ISTNIEJE — funkcja POW (scalona z S01–S0 | `polski/niewykorzystane/PL_L010_srodki_stylistyczne.md` (+1) | 4 | UZUPEŁNIONY v02 | W1 2026-10-09 |
 
 ## POL.07 JĘZ+ — słowotwórstwo, frazeologia, semantyka, leksyka, komunikacja
 

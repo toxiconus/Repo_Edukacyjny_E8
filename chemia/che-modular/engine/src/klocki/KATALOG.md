@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (136)
+## Wszystkie klocki (139)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -89,6 +89,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `petla-regulacji` | petla_regulacji.js | Pętla regulacji z pięciu elementów (bodziec, receptor, ośrodek, efektor, efekt) z krążącym impulsem. | {zestaw: 'temperatura', szer: 560, wys: 340} | — |
 | `ph-indicators-v03` | ph_panel.js | Panel pH — wskaźniki, roztwory, drabinka · v0.05 | (port; opcje z widoku) | N03×1, N04×1 |
 | `pier-kwadrat` | mat_liczby.js | Pierwiastek kwadratowy jako bok kwadratu o danym polu: między jakimi liczbami całkowitymi leży i jak wyłączyć czynnik. | {n: 40} | — |
+| `pis-model` | pol_wypracowanie.js | Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami. | {t: 'rozprawka'} | — |
+| `pis-ocena` | pol_wypracowanie.js | Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem. | {t: 'rozprawka'} | — |
+| `pis-warsztat` | pol_wypracowanie.js | Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna. | {t: 'rozprawka'} | — |
 | `pit-dowod` | mat_pitagoras.js | Dowód bez rachunków: cztery takie same trójkąty w kwadracie o boku a + b przesuwają się; puste miejsce raz jest kwadratem c², raz kwadratami a² i b². | {} | — |
 | `pit-kwadraty` | mat_pitagoras.js | Trójkąt prostokątny z kwadratami zbudowanymi na bokach; suwakami zmieniasz przyprostokątne, a pola przeliczają się same. | {a: 3, b: 4} | — |
 | `pit-polowki` | mat_pitagoras.js | Przekątna kwadratu i wysokość trójkąta równobocznego: obie figury są przecięte na dwa trójkąty prostokątne; suwak zmienia bok a. | {a: 6} | — |

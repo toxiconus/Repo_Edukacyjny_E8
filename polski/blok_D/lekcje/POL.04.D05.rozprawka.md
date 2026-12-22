@@ -1,268 +1,395 @@
 ---
-kod: PL.D05
-przedmiot: język polski
-blok: D
-numer: 5
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: PL.D01–D04; umiejętność przywoływania lektur
+kod: POL-D05
+tytul: Rozprawka na egzamin: teza, argumenty, 200 wyrazów
+lead: Rozprawka to rozmowa z kimś, kto pyta „dlaczego tak uważasz?”. Zobaczysz, jak odpowiedzieć tak, żeby zebrać komplet punktów.
+plakietki: [[basic:E8]] [[understand:PISANIE]] [[exam:20 PUNKTÓW]]
+zakres: podstawa programowa: tworzenie wypowiedzi, elementy retoryki (teza, hipoteza, argument, przykład, wniosek); druga część arkusza, wypracowanie argumentacyjne
+powiazania: opowiadanie twórcze (D06), przemówienie (D07), lektura jako dowód (D11), kontrola języka (D12), karty lektur (K00), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: znajomość co najmniej dwóch lektur obowiązkowych z klas VII–VIII
+opis: Punktacja wypracowania, rozkodowanie tematu, teza i hipoteza, budowa argumentu, argument powierzchowny i pogłębiony, wzorcowa rozprawka z komentarzem, warsztat pisania z licznikiem wyrazów
+zrodla: Informator CKE o egzaminie z języka polskiego od roku szkolnego 2024/2025, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D05
 ---
 
-# D05. Rozprawka — stanowisko, argumentacja i kompozycja
+::: minimum | Muszę umieć — 9 punktów
+1. Podkreślić w temacie: **o co pytają**, **jaka lektura**, **jaki drugi utwór**.
+2. Napisać **tezę**, czyli odpowiedź na pytanie z tematu, jednym zdaniem.
+3. Zbudować argument: **racja, przykład, wyjaśnienie, wniosek**.
+4. Podać autora, tytuł i **konkretną scenę**, a nie streszczenie.
+5. Napisać **dwa różne** argumenty.
+6. Podzielić pracę na akapity: wstęp, każdy argument osobno, zakończenie.
+7. Zakończyć powrotem do tezy, bez nowego wątku.
+8. Napisać co najmniej **200 wyrazów**, najlepiej około 250–300.
+9. Zostawić czas na sprawdzenie przecinków i ortografii.
+:::
 
-## 1. Czym jest rozprawka?
+## Pojęcia i oznaczenia {#pojecia}
 
-Rozprawka to wypowiedź, w której autor rozważa problem i uzasadnia stanowisko. Nie jest streszczeniem lektur ani listą luźnych opinii. Jej siłą jest logiczne przejście od tezy lub hipotezy przez argumenty do wniosku.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **teza** | stanowisko, którego bronisz | „Człowiek może się zmienić.” |
+| **hipoteza** | przypuszczenie, które dopiero sprawdzasz | „Być może człowiek potrafi się zmienić.” |
+| **racja** | powód, dla którego teza jest prawdziwa | „Zmiana zaczyna się od zrozumienia winy.” |
+| **przykład** | konkretna sytuacja | Scrooge widzi swój grób |
+| **argument** | racja razem z przykładem i wyjaśnieniem | cały akapit |
+| **kontrargument** | powód przeciwny do twojego | „Ludzie wracają do nawyków.” |
+| **funkcjonalny** | taki, który do czegoś służy | scena potrzebna do dowodu |
 
-Przed pisaniem dokładnie przeczytaj temat. Ustal, czy wymaga zajęcia stanowiska, rozważenia różnych stron, odwołania do określonej lektury lub wykorzystania wskazanego materiału. Sprawdź również aktualne wymagania polecenia i kryteria oceniania.
+## Przypomnienie {#przypomnienie}
 
-## 2. Teza a hipoteza
+1) Kto napisał „Balladynę”? 2) Kto napisał „Kamienie na szaniec”? 3) Czym różni się opinia od faktu?
 
-**Teza** — stanowisko wyrażone jasno, np. „Warto przyznawać się do błędu”. W rozwinięciu trzeba je uzasadnić.
+::: odp | Sprawdź
+1) Juliusz Słowacki. 2) Aleksander Kamiński. 3) Fakt da się sprawdzić, a opinia to czyjaś ocena.
+:::
 
-**Hipoteza** — przypuszczenie poddawane rozważeniu, np. „Czy przyznanie się do błędu zawsze świadczy o odwadze?”. Wtedy należy rozważyć argumenty i sformułować odpowiedź.
+## 1 | Za co są punkty {#punkty}
 
-Nie każda praca musi zaczynać się od słów „Uważam, że”. Ważne, by stanowisko było jasne i zgodne z tematem.
+Wypracowanie daje **20 punktów z 45**. Warto wiedzieć, gdzie one leżą.
 
-## 3. Plan rozprawki
+| Kryterium | Punkty | Co daje komplet |
+|---|---|---|
+| Realizacja tematu | 2 | właściwa forma, wszystkie elementy polecenia |
+| Elementy retoryczne | **5** | wnikliwa, uporządkowana argumentacja z trafnymi przykładami |
+| Znajomość lektury | 2 | lektura służy argumentowi, zero błędów rzeczowych |
+| Kompozycja | 2 | wstęp, rozwinięcie, zakończenie, akapity |
+| Styl | 2 | jednolity, odpowiedni do rozprawki |
+| Język | **4** | bogate słownictwo i najwyżej 4 błędy językowe |
+| Ortografia | 2 | najwyżej 1 błąd |
+| Interpunkcja | 1 | najwyżej 9 błędów |
 
-1. **Wstęp:** wprowadzenie problemu i stanowisko albo pytanie, które zostanie rozważone.
-2. **Rozwinięcie:** argumenty; każdy rozwinięty przez przykład i wyjaśnienie.
-3. **Zakończenie:** odpowiedź na problem, synteza argumentów, bez wprowadzania zupełnie nowej myśli.
+::: karta warning | Trzy rzeczy, które zerują pracę
+1. **Brak lektury obowiązkowej** wskazanej w poleceniu.
+2. Praca **nie na temat** albo w innej formie, na przykład opowiadanie zamiast rozprawki.
+3. Sam wstęp bez rozwinięcia.
+:::
 
-Liczba akapitów zależy od zadania. Nie traktuj sztywnego schematu jako celu samego w sobie; najważniejsza jest kompletność i logika.
+::: karta warning | 180 wyrazów to granica
+Praca, która ma **180 wyrazów lub mniej**, dostaje punkty tylko za temat, argumentację i lekturę. Za kompozycję, styl, język, ortografię i interpunkcję jest wtedy 0. Przepada aż 11 punktów.
+:::
 
-## 4. Jak zbudować argumentacyjny akapit?
+## 2 | Rozkoduj temat {#temat}
 
-- **Twierdzenie cząstkowe:** podaj rację.
-- **Przykład:** przywołaj konkretne wydarzenie, postać, doświadczenie lub dane.
-- **Wyjaśnienie:** pokaż, jak przykład potwierdza rację.
-- **Powiązanie z tematem:** wskaż, co z tego wynika dla głównego problemu.
+*Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.*
 
-Samo napisanie „dobrym przykładem jest bohater książki…” nie jest pełnym argumentem. Trzeba wskazać konkretną sytuację i wyjaśnić jej znaczenie.
+Podkreśl trzy rzeczy:
 
-## 5. Dobór przykładów z lektur
+1. **Pytanie:** czy człowiek może się zmienić. Ważne jest też słowo „naprawdę”.
+2. **Lektura obowiązkowa:** jedna z listy, na przykład „Opowieść wigilijna”.
+3. **Inny utwór literacki:** druga książka, wiersz albo ballada. Film, gra ani komiks się nie liczą.
 
-Przykład powinien być:
-- zgodny z treścią utworu;
-- istotny dla tematu;
-- dostatecznie konkretny;
-- objaśniony własnymi słowami;
-- użyty bez błędnego przypisywania bohaterowi motywów.
+::: karta warning | Małe słowa zmieniają temat
+„Czy warto mówić prawdę?” i „Czy warto **zawsze** mówić prawdę?” to dwa różne tematy. W drugim trzeba napisać o sytuacjach granicznych. Szukaj słów: zawsze, każdy, tylko, naprawdę, najważniejszy.
+:::
 
-Nie streszczaj całej fabuły. Wybierz wydarzenie, decyzję lub przemianę, która bezpośrednio wspiera argument. Tytuł i nazwisko autora pomagają zidentyfikować utwór, ale nie zastępują analizy.
+## 3 | Wykład — teza, czyli odpowiedź {#teza}
 
-## 6. Spójność i język
+Ktoś cię pyta: „Czy człowiek może się zmienić?”. Odpowiadasz: „Tak, jeśli zobaczy skutki swoich czynów”. To jest teza. Ma dwie zalety: mówi, co myślisz, i podpowiada, o czym będą argumenty.
 
-Stosuj łączniki logiczne, ale nie nadużywaj ich: „ponieważ”, „z tego powodu”, „przykładem jest”, „co pokazuje”, „z kolei”, „jednak”, „w rezultacie”. Każdy akapit powinien wnosić nową rację. Unikaj argumentów powtarzających to samo innymi słowami.
+Tezę najłatwiej zbudować z trzech klocków: **odpowiedź + warunek albo powód**.
 
-## 7. Temat modelowy
+- „Warto pomagać innym, **ponieważ** pomoc zmienia także tego, kto pomaga.”
+- „Człowiek może się zmienić, **jeśli** weźmie odpowiedzialność za swoje czyny.”
 
-**Temat:** „Czy warto przyznać się do błędu?”
+Czasem nie masz pewności albo widzisz racje obu stron. Wtedy postaw **hipotezę**: „Zastanowię się, czy samotność zawsze jest zła”. Rozważasz argumenty za i przeciw, a odpowiedź podajesz dopiero w zakończeniu. Taka praca jest trudniejsza, bo łatwo zapomnieć o odpowiedzi.
 
-Przykładowa teza: „Warto przyznać się do błędu, ponieważ pozwala to naprawić skutki własnych decyzji i odbudować zaufanie”.
+::: karta understand | W skrócie — wybierz tezę do przykładów
+Nie szukaj tezy najładniejszej. Najpierw wypisz lektury, które dobrze pamiętasz, a potem wybierz stanowisko, które da się nimi udowodnić.
+:::
 
-Plan:
-1. Przyznanie się do błędu jest początkiem naprawy szkody.
-2. Szczerość może pomóc odbudować relacje, choć nie gwarantuje natychmiastowego przebaczenia.
-3. Zakończenie: odpowiedzialność za własne działanie jest ważniejsza niż próba ukrywania pomyłki.
+## 4 | Wykład — argument z czterech części {#argument}
 
-To plan, nie gotowa rozprawka do bezmyślnego zapamiętania. Przykłady z lektur dobierz do faktycznej treści utworu i wyjaśnij ich związek z tematem.
+Wyobraź sobie młodszego brata, który po każdym zdaniu pyta „no i co z tego?”. Dobry argument odpowiada mu, zanim zdąży zapytać:
 
-## 8. Ćwiczenia
+1. **Racja:** dlaczego teza jest prawdziwa.
+2. **Przykład:** kto, w jakim utworze, co dokładnie zrobił.
+3. **Wyjaśnienie:** co ta scena pokazuje. To jest odpowiedź na „no i co z tego?”.
+4. **Wniosek:** jedno zdanie, które wraca do tematu.
 
-### Ćwiczenie 1 — stanowisko
+@klocek pol-budowa {t="argument"} | Włącz części i zobacz, czego brakuje
+@opis Akapit rozprawki złożony z czterech kolorowych części: racja, przykład z „Latarnika”, wyjaśnienie i wniosek. Przyciski włączają i wyłączają części, a pod spodem pojawia się informacja, co traci tekst bez danej części. Można też zobaczyć ogłoszenie, odpowiedź z uzasadnieniem i plan opowiadania. Wniosek: bez wyjaśnienia przykład staje się streszczeniem.
 
-Do tematu „Czy warto podejmować trudne wyzwania?” zapisz jedną tezę i jedną hipotezę. Wyjaśnij różnicę między nimi.
+Najczęściej ginie część trzecia. Uczeń opisuje scenę i zaczyna nowy akapit. Pomaga jedno zdanie, które zawsze możesz dopisać: **„Ta sytuacja pokazuje, że…”**.
 
-### Ćwiczenie 2 — argument czy przykład?
+### Dwa argumenty muszą się różnić
 
-Oceń elementy:
-1. „Warto pomagać innym, ponieważ wspólne działanie może rozwiązać problem, z którym jedna osoba sobie nie radzi”.
-2. „Bohater pomaga koledze przenieść ciężkie przedmioty”.
-3. „Ta sytuacja pokazuje, że pomoc może mieć konkretny skutek i nie musi polegać na wielkim czynie”.
+„Pomaganie jest ważne” i „pomaganie jest potrzebne” to jedno i to samo. Zmień stronę, z której patrzysz:
 
-Wskaż argument, przykład i wyjaśnienie.
+- co zyskuje **ten, komu** pomagamy,
+- co zyskuje **ten, kto** pomaga,
+- co się stanie, **gdy nikt** nie pomoże.
 
-### Ćwiczenie 3 — plan
+## 5 | Powierzchowny czy pogłębiony? {#poglebiony}
 
-Temat: „Czy przyjaźń wymaga odpowiedzialności?” Przygotuj wstęp, dwa różne argumenty, przykłady z lektur lub innych uzasadnionych doświadczeń oraz zakończenie.
+Za powierzchowną argumentację są 3 punkty, za pogłębioną 5. Sprawdź, czy umiesz je odróżnić.
 
-### Ćwiczenie 4 — napraw akapit
+@klocek pis-ocena {t="rozprawka"} | Zostań egzaminatorem
+@opis Pięć krótkich fragmentów rozprawek na temat pomagania innym. Pod każdym dwa przyciski: powierzchowny i pogłębiony. Po wyborze pojawia się ocena z wyjaśnieniem, na przykład brak konkretnej sceny, samo streszczenie albo trafna racja z wyjaśnieniem. Na końcu liczba trafnych ocen. Wniosek: argument pogłębiony ma rację, konkretną scenę i wyjaśnienie, które wychodzi poza oczywistość.
 
-„Warto czytać książki. Bohater jednej książki dużo czytał. Książki są fajne i uczą. Dlatego każdy powinien czytać te same książki”.
+::: karta understand | W skrócie — trzy sposoby na pogłębienie
+**Kontrast:** kiedyś był taki, teraz jest inny. **Przyczyna:** zrobił to, ponieważ… **Granica:** to działa, ale tylko wtedy, gdy… Jedno takie zdanie w akapicie wystarczy.
+:::
 
-Wskaż co najmniej trzy problemy i popraw akapit tak, by miał logiczny argument, konkretny przykład i wyjaśnienie. Nie musisz zachowywać wszystkich pierwotnych sformułowań.
+## 6 | Jak używać lektury {#lektura}
 
-### Ćwiczenie 5 — rozprawka pełna
+| Zamiast | Napisz |
+|---|---|
+| „W Balladynie jest dużo zła.” | „Balladyna zabija Alinę w malinowym lesie, bo chce wyjść za Kirkora.” |
+| „Jak wiemy z lektury…” | „W «Zemście» Aleksandra Fredry…” |
+| całej fabuły | jednej lub dwóch scen |
+| „autor chciał powiedzieć” | „ta scena pokazuje” |
 
-Napisz rozprawkę na temat „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”. Przed pisaniem zrób plan i dobierz dwa przykłady. Po napisaniu podkreśl tezę, argumenty, przykłady i wnioski.
+Tytuły zapisuj w cudzysłowie i odmieniaj nazwiska: Fredry, Mickiewicza, Słowackiego, Kamińskiego, Dickensa, Saint-Exupéry’ego.
 
-## 9. Samokontrola pracy
+**Jedna lektura, wiele tematów.** Przygotuj dobrze trzy lektury i sprawdź, do czego pasują:
 
-- Czy odpowiedziałem na temat, a nie tylko napisałem o czymś podobnym?
-- Czy moje stanowisko jest jasne?
-- Czy argumenty są różne?
-- Czy każdy przykład jest trafny i poprawny?
-- Czy wyjaśniłem związek przykładu z argumentem?
-- Czy zakończenie wynika z rozwinięcia?
-- Czy język jest odpowiedni, a akapity logiczne?
-- Czy sprawdziłem aktualne wymagania polecenia i objętość, jeśli została określona?
+| Lektura | Pasuje do tematów o… |
+|---|---|
+| „Opowieść wigilijna” | przemianie, samotności, pieniądzach, pomocy |
+| „Kamienie na szaniec” | przyjaźni, odwadze, poświęceniu, patriotyzmie |
+| „Balladyna” | ambicji, winie i karze, władzy |
+| „Mały Książę” | przyjaźni, odpowiedzialności, dorastaniu |
+| „Zemsta” | konflikcie, zgodzie, śmieszności |
+| „Dziady” cz. II | winie, karze, pamięci, pełni życia |
 
-## 10. Rubryka treningowa
+## 7 | Wzorcowa rozprawka z komentarzem {#model}
+
+@klocek pis-model {t="rozprawka"} | Znajdź tezę, racje i wyjaśnienia
+@opis Pełna rozprawka na temat „Czy człowiek może się naprawdę zmienić?” w pięciu akapitach: wstęp z tezą, argument ze Scrooge’em z „Opowieści wigilijnej”, argument z Jackiem Soplicą z „Pana Tadeusza”, kontrargument z odpowiedzią i zakończenie. Przyciski teza, racja, przykład, wyjaśnienie, wniosek i łączniki podświetlają odpowiednie zdania różnymi kolorami, a dotknięcie zdania pokazuje komentarz. Wniosek: każdy akapit argumentacyjny ma ten sam układ, a zakończenie wraca do tezy.
+
+Zauważ proporcje. Wstęp i zakończenie mają po trzy zdania. Najdłuższe są argumenty, bo za nie jest najwięcej punktów.
+
+## 8 | Wstęp, łączniki, zakończenie {#wstep}
+
+**Trzy wejścia, które działają:**
+
+- zdanie, które ludzie często mówią: „on już taki jest”,
+- krótka sytuacja: „Każdy z nas złamał kiedyś obietnicę”,
+- pytanie, na które od razu odpowiadasz.
+
+Unikaj: „Od zarania dziejów ludzie zastanawiali się…”. Tak zaczynają się setki prac.
+
+**Łączniki według funkcji:**
+
+| Funkcja | Słowa |
+|---|---|
+| kolejny argument | po pierwsze, po drugie, ponadto, co więcej |
+| przykład | potwierdza to, świadczy o tym, dowodem jest |
+| wyjaśnienie | oznacza to, że; ta sytuacja pokazuje, że |
+| druga strona | z drugiej strony, można powiedzieć, że; jednak |
+| zakończenie | podsumowując, a zatem, dlatego uważam |
+
+**Zakończenie** odpowiada na pytanie z tematu innymi słowami i zbiera argumenty. Nie wprowadzaj tam trzeciej lektury.
+
+## 9 | Twój warsztat {#warsztat}
+
+Wybierz temat:
+
+1. Czy warto przebaczać tym, którzy nas skrzywdzili?
+2. Czy odwaga zawsze polega na walce?
+3. Czy marzenia pomagają w życiu, czy przeszkadzają?
+
+W każdym odwołaj się do wybranej lektury obowiązkowej i do innego utworu literackiego. Najpierw zrób plan z pięciu linijek: teza, racja 1 i scena, racja 2 i scena, zakończenie.
+
+@klocek pis-warsztat {t="rozprawka"} | Pisz tutaj, licznik liczy sam
+@opis Pole tekstowe do napisania pracy. Pod nim pasek z kreską przy 200 wyrazach: czerwony do 180, pomarańczowy do 199, zielony od 200. Dalej liczba wyrazów i akapitów, uwagi o długości i słowa powtórzone co najmniej pięć razy. Na dole lista siedmiu punktów do odhaczenia przed oddaniem. Tekst zapisuje się w tej przeglądarce. Wniosek: długość i akapity da się kontrolować na bieżąco, a treść sprawdza się listą.
+
+::: karta basic | Plan na kartce
+**Teza:** … **Racja 1:** … bo w „…” bohater … To pokazuje, że … **Racja 2:** … bo w „…” bohater … To pokazuje, że … **Zakończenie:** …
+:::
+
+## 10 | Klinika błędów {#klinika}
 
-Oceń po 0–2 punkty: zgodność z tematem, stanowisko, jakość argumentów, trafność przykładów, wyjaśnienie, kompozycja, spójność językowa i poprawność zapisu. To autorska rubryka ćwiczeniowa, nie oficjalna punktacja egzaminacyjna.
-
-## 11. Jak unikać argumentów pozornych
-
-Nie buduj argumentacji wyłącznie na emocjonalnej ocenie, popularności opinii ani pojedynczym przykładzie. Zdanie „wszyscy tak uważają” wymaga dowodu i nie przesądza o prawdziwości stanowiska. Argument powinien dotyczyć problemu, a przykład ma pokazać, jak dana racja działa w konkretnej sytuacji.
-
-## 12. Warsztat redakcyjny — od planu do akapitu
-
-Temat: „Czy warto pomagać osobom, których dobrze nie znamy?”
-
-**Plan argumentu:** pomoc może rozwiązać pilną trudność; przykład powinien pokazywać realne działanie; wyjaśnienie powinno wykazać, że znaczenie pomocy nie zależy wyłącznie od bliskości relacji.
-
-**Wersja niepełna:** „Warto pomagać, bo to dobre. Bohater pomógł komuś. Dlatego trzeba pomagać”.
-
-**Co trzeba poprawić?** Brakuje konkretnej sytuacji, wyjaśnienia skutku i powiązania z problemem. Nie wystarczy ocenić działania jako „dobre”.
-
-**Ćwiczenie:** napisz nowy akapit w 5–7 zdaniach. Podkreśl twierdzenie, przykład i zdanie wyjaśniające. Każdy element powinien być rozpoznawalny.
-
-## 13. Kontrargument i odpowiedź na niego
-
-Jeśli temat zachęca do rozważenia problemu, możesz przedstawić argument przeciwny i odpowiedzieć na niego. Nie musisz udawać, że druga strona nie ma żadnych racji. Przykład: „Niektórzy obawiają się, że projekty grupowe utrudniają ocenę indywidualnego wkładu. Problem można ograniczyć, jeśli uczniowie opisują podział zadań i oddają również krótką refleksję indywidualną”. Taki zabieg pokazuje, że autor rozumie złożoność zagadnienia.
-
-## 14. Planowanie czasu
-
-1. Odczytaj dokładnie temat i wymagania.
-2. Wybierz stanowisko, które potrafisz uzasadnić.
-3. Zapisz argumenty i dopasuj do nich przykłady.
-4. Sprawdź, czy argumenty nie są powtórzeniami.
-5. Napisz pracę, pilnując akapitów.
-6. Zostaw czas na kontrolę treści i języka.
-
-Nie poświęcaj większości czasu na ozdobny wstęp. Najważniejsza część rozprawki to rozwinięta, logiczna argumentacja.
-
-## 15. Przykładowa konstrukcja rozwinięcia
-
-Temat: „Czy warto podejmować działania, których efekty pojawiają się dopiero po dłuższym czasie?”
-
-**Teza:** Warto podejmować takie działania, jeśli cel jest ważny, a postęp można obserwować i korygować.
-
-**Akapit 1 — argument:** Długofalowe działanie pozwala stopniowo rozwijać umiejętność. **Przykład:** regularne ćwiczenie czytania lub gry na instrumencie. **Wyjaśnienie:** pojedyncza próba nie daje jeszcze biegłości, ale systematyczna praca przynosi zmianę, którą można zauważyć po czasie. **Powiązanie:** brak natychmiastowego efektu nie oznacza braku wartości.
-
-**Akapit 2 — argument:** Działania długofalowe mogą poprawiać wspólne warunki. **Przykład:** dbanie o szkolny ogródek lub organizowanie bibliotecznej wymiany książek. **Wyjaśnienie:** korzyści kumulują się dzięki regularnemu zaangażowaniu wielu osób. **Zastrzeżenie:** potrzebna jest ocena, czy działania faktycznie prowadzą do celu.
-
-**Zakończenie:** warto podejmować długofalowe działania, lecz trzeba monitorować ich skutki i modyfikować plan, gdy nie przynosi rezultatów.
-
-To model logiki, a nie jedyna poprawna odpowiedź. Uczeń może zająć inne stanowisko, jeśli argumenty są trafne i spójne.
-
-## 16. Ćwiczenie końcowe z autokorektą
-
-Napisz rozprawkę do powyższego tematu. Po napisaniu oznacz w tekście: T — tezę, A1/A2 — argumenty, P — przykłady, W — wyjaśnienia i Z — zakończenie. Jeśli akapit zawiera przykład bez wyjaśnienia, dopisz zdanie łączące go z argumentem. Jeśli oba argumenty mówią w istocie to samo, zmień jeden z nich.
-
-
-
-## 17. Od tematu do planu — procedura przed pisaniem
-
-### Krok 1. Rozkoduj temat
-Zaznacz słowa ograniczające problem: „zawsze”, „czy”, „w jakim stopniu”, „w życiu człowieka”, „na podstawie lektury”. Nie pomijaj negacji ani warunku. Temat „Czy warto zawsze mówić prawdę?” nie jest tym samym co „Czy warto mówić prawdę?”. Pierwszy wymaga rozważenia sytuacji granicznych.
-
-### Krok 2. Wybierz stanowisko, które potrafisz obronić
-Nie wybieraj tezy tylko dlatego, że brzmi efektownie. Wybierz taką, do której potrafisz dobrać co najmniej dwa różne argumenty i konkretne przykłady.
-
-### Krok 3. Sprawdź różnorodność argumentów
-Jeśli oba argumenty oznaczają „to jest dobre”, nie są wystarczająco różne. Można rozważyć odrębnie skutek dla jednostki, wpływ na relacje, konsekwencje dla wspólnoty, rozwój umiejętności lub koszt zaniechania — o ile rzeczywiście odpowiadają tematowi.
-
-### Krok 4. Zabezpiecz poprawność przykładu
-Przed wykorzystaniem lektury sprawdź: kto działa, co robi, z jakiego powodu (jeśli wynika to z utworu), jakie są konsekwencje i jak wydarzenie łączy się z argumentem. Nie przypisuj postaci motywacji, której utwór nie potwierdza.
-
-### Krok 5. Zapisz wyjaśnienie przed akapitem
-Dokończ zdanie: „Ten przykład potwierdza argument, ponieważ…”. Jeśli nie potrafisz tego zrobić, przykład może być nietrafny albo argument jest zbyt ogólny.
-
-## 18. Modelowy akapit z komentarzem
-
-**Temat:** „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”
-
-**Akapit modelowy:** „Trudna sytuacja może ujawnić cechy, których człowiek wcześniej u siebie nie dostrzegał. W *Opowieści wigilijnej* Charlesa Dickensa Ebenezer Scrooge konfrontuje się z obrazami własnej przeszłości, teraźniejszości i możliwej przyszłości. Widzi, jak jego zachowanie wpływało na innych i do czego może doprowadzić dalsze życie skupione wyłącznie na pieniądzach. To doświadczenie skłania go do zmiany postępowania. Przykład pokazuje, że bolesne rozpoznanie konsekwencji własnych decyzji może stać się początkiem samowiedzy, choć sama trudność nie gwarantuje przemiany — potrzebna jest także gotowość do przyjęcia odpowiedzialności”.
-
-**Rozbiór:** zdanie 1 — argument; zdania 2–4 — konkretny przykład i jego rozwinięcie; zdanie 5 — wyjaśnienie związku z tematem oraz zastrzeżenie ograniczające zbyt szeroki wniosek.
-
-## 19. Modelowa rozprawka — analiza struktury
-
-**Temat:** „Czy trudności mogą pomóc człowiekowi lepiej poznać samego siebie?”
-
-**Przykładowa praca treningowa:**
-
-Trudności zwykle wiążą się z niepewnością i wysiłkiem, dlatego człowiek często chciałby ich uniknąć. Mogą jednak ujawnić jego słabości, wartości oraz gotowość do zmiany. Uważam, że trudne doświadczenia mogą pomóc człowiekowi lepiej poznać samego siebie, jeśli potrafi on uczciwie przyjrzeć się swoim decyzjom i wyciągnąć z nich wnioski.
-
-Po pierwsze, trudna sytuacja może uświadomić człowiekowi skutki jego wcześniejszego postępowania. W *Opowieści wigilijnej* Charlesa Dickensa Ebenezer Scrooge zostaje skonfrontowany z obrazami przeszłości, teraźniejszości i możliwej przyszłości. Dzięki temu dostrzega samotność, do której prowadzi jego egoizm, oraz cierpienie ludzi, którym odmawiał pomocy. Przeżycie to nie tylko budzi w nim strach, ale skłania go do oceny własnego życia i zmiany zachowania. Historia Scrooge’a pokazuje, że rozpoznanie konsekwencji własnych wyborów może stać się początkiem przemiany.
-
-Po drugie, niepowodzenie może ujawnić, nad czym trzeba pracować. Osoba, która nie przygotowała się odpowiednio do ważnego zadania, może odkryć, że przeceniała swoje umiejętności planowania. Jeśli zamiast obwiniać innych przeanalizuje przyczyny porażki, może nauczyć się rozkładać pracę na etapy i wcześniej prosić o pomoc. Taki przykład z życia codziennego nie dowodzi, że każda porażka rozwija człowieka, ale pokazuje, że refleksja nad błędem może prowadzić do lepszego poznania własnych ograniczeń.
-
-Podsumowując, trudności mogą pomóc człowiekowi lepiej zrozumieć siebie, ponieważ ujawniają skutki jego decyzji i obszary wymagające pracy. Nie dzieje się to automatycznie: potrzebne są szczerość wobec siebie, refleksja i gotowość do zmiany.
-
-### Dlaczego ta praca działa?
-- Wstęp odpowiada na problem i formułuje stanowisko z warunkiem.
-- Każdy akapit rozwinięcia wnosi inną rację.
-- Przykład literacki jest związany z argumentem, a nie służy streszczeniu całej fabuły.
-- Przykład z życia jest przedstawiony jako ilustracja, nie dowód powszechnej reguły.
-- Zakończenie podsumowuje argumenty i nie wprowadza nowego wątku.
-- Stanowisko jest niuansowane: trudności mogą pomagać, ale nie gwarantują samopoznania.
-
-## 20. Zadania naprawcze z kluczem
-
-### A. Znajdź lukę w argumentacji
-„Warto podejmować wyzwania. Scrooge zmienił się po niezwykłych doświadczeniach. Dlatego każdy człowiek po trudnej sytuacji staje się lepszy”.
-
-**Co jest nie tak?** Wniosek jest zbyt szeroki; przykład literacki nie dowodzi, że każdy reaguje tak samo. Brakuje wyjaśnienia i uwzględnienia warunków przemiany.
-
-**Możliwa poprawa:** „Trudne doświadczenia mogą skłonić człowieka do zmiany, jeśli prowadzą do refleksji. Przykład Scrooge’a pokazuje, że rozpoznanie skutków własnego postępowania może rozpocząć przemianę, ale nie dowodzi, że każda osoba zareaguje w ten sam sposób”.
-
-### B. Rozdziel dwa argumenty
-Temat: „Czy warto działać na rzecz innych?”
-
-1. „Pomoc może zmniejszyć czyjąś trudność”.
-2. „Pomaganie daje człowiekowi satysfakcję”.
-
-To dwa różne argumenty: pierwszy dotyczy osoby otrzymującej pomoc, drugi osoby pomagającej. Do każdego dopasuj osobny przykład i wyjaśnij jego związek z argumentem.
-
-### C. Sprawdź zgodność z tematem
-Temat: „Czy odwaga zawsze wymaga działania?”
-
-Plan: „Odwaga jest ważna; bohater uratował kolegę; warto być dobrym”.
-
-**Problem:** plan nie odpowiada na słowo „zawsze” i nie rozważa, czy odwaga może polegać również na powstrzymaniu się od działania, przyznaniu do błędu albo poproszeniu o pomoc. Należy wybrać stanowisko odnoszące się do zakresu tematu, a nie tylko do ogólnej wartości odwagi.
-
-## 21. Rozszerzona rubryka samokontroli
-
-Przed oddaniem pracy sprawdź każdy obszar:
-1. **Zgodność z tematem:** odpowiadam na dokładnie zadane pytanie, w tym na ograniczenia typu „zawsze”.
-2. **Stanowisko:** jest czytelne i nie zmienia się bez wyjaśnienia.
-3. **Argumenty:** są różne, trafne i odnoszą się do stanowiska.
-4. **Przykłady:** są konkretne i zgodne z lekturą lub opisanym doświadczeniem.
-5. **Wyjaśnienie:** pokazuje, dlaczego przykład wspiera argument.
-6. **Kompozycja:** akapity mają wyraźne funkcje, a zakończenie wynika z rozwinięcia.
-7. **Spójność:** łączniki oddają rzeczywiste relacje, nie zastępują argumentacji.
-8. **Język:** zdania są zrozumiałe, a powtórzenia i błędy zostały skorygowane.
-9. **Samodzielność wniosku:** praca nie opiera się na gotowych formułach bez analizy.
-
-Punktacja w poprzedniej rubryce pozostaje treningowa. Wymagania formalne, długość pracy i kryteria oceny należy każdorazowo sprawdzać w aktualnym poleceniu oraz informatorze.
-
-## 22. Kontrola po drugim cyklu
-
-- [x] Dodano pełną procedurę od rozkodowania tematu do kontroli przykładu.
-- [x] Dodano modelowy akapit oraz całą przykładową rozprawkę z komentarzem strukturalnym.
-- [x] Sprawdzono, że wniosek nie rozszerza przykładu Scrooge’a na wszystkich ludzi.
-- [x] Dodano ćwiczenia naprawcze dotyczące uogólnienia, różnorodności argumentów i słowa „zawsze”.
-- [ ] Pozostaje niezależna recenzja polonistyczna oraz sprawdzenie wymagań aktualnego egzaminu.
-
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
-
-**Doprecyzowanie kontrolne:** Rozprawka ma odpowiadać na dokładny problem; argument to nie samo streszczenie lektury. Przykład literacki powinien być rzeczowo poprawny i wyjaśniony.
-
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| streszczenie całej książki | jedna scena i wyjaśnienie | Punktuje się dowód, a nie fabułę. |
+| „Moim zdaniem uważam, że” | „Uważam, że” | To dwa razy to samo. |
+| „Po pierwsze” bez „po drugie” | konsekwentna numeracja | Czytelnik czeka na ciąg dalszy. |
+| „W książce pod tytułem Zemsta” | „W «Zemście» Aleksandra Fredry” | Krócej, z autorem i cudzysłowem. |
+| cały tekst w jednym bloku | nowy akapit na każdy argument | Akapity to osobne punkty za kompozycję. |
+| film jako drugi utwór | książka, wiersz, ballada, mit | Temat mówi o utworze literackim. |
+| nowy argument w zakończeniu | powrót do tezy | Zakończenie podsumowuje. |
+:::
+
+::: mity
+Im trudniejsze słowa, tym więcej punktów. || Punkty są za słowa trafne. Źle użyte trudne słowo to błąd językowy.
+Trzeba mieć trzy argumenty. || Dwa rozwinięte są lepsze niż trzy hasła.
+Trzeba napisać to, co podoba się egzaminatorowi. || Możesz bronić dowolnego stanowiska, jeśli je uzasadnisz.
+:::
+
+## 11 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Rozprawka
+  - wstęp
+    - wprowadzenie
+    - teza albo hipoteza
+  - argument (razy dwa)
+    - racja
+    - przykład: autor, tytuł, scena
+    - wyjaśnienie
+    - wniosek
+  - kontrargument (dla chętnych)
+  - zakończenie
+    - powrót do tezy
+  - kontrola
+    - 200 wyrazów
+    - akapity, przecinki, ortografia
+:::
+
+## 12 | Zadania {#zadania}
+
+::: karta exam | Zadanie 1 (0–2)
+Zapisz tezę i hipotezę do tematu: „Czy pieniądze dają szczęście?”.
+:::
+::: odp | Przykładowe rozwiązanie
+**Teza:** Pieniądze nie dają szczęścia, jeśli człowiek nie ma z kim się nimi dzielić.
+**Hipoteza:** Zastanowię się, czy pieniądze mogą pomóc człowiekowi być szczęśliwym.
+**1 pkt** za tezę, która odpowiada na pytanie, **1 pkt** za hipotezę, która go nie rozstrzyga.
+:::
+
+::: karta exam | Zadanie 2 (0–3)
+Nazwij części akapitu: (1) Ambicja bez granic niszczy człowieka. (2) Balladyna z dramatu Juliusza Słowackiego zabija siostrę, żeby zostać żoną Kirkora, a potem usuwa kolejne osoby. (3) Każda zbrodnia wymaga następnej, więc bohaterka traci spokój i zaufanie do wszystkich. (4) Zdobyta władza nie daje jej tego, na co liczyła.
+:::
+::: odp | Rozwiązanie i punktacja
+(1) racja, (2) przykład, (3) wyjaśnienie, (4) wniosek.
+**3 pkt** za cztery trafne odpowiedzi, **2 pkt** za trzy, **1 pkt** za dwie.
+:::
+
+::: karta exam | Zadanie 3 (0–3)
+Popraw akapit tak, żeby był pełnym argumentem: „Przyjaźń jest ważna. Mały Książę spotkał lisa. Lis był mądry. Dlatego przyjaźń jest ważna”.
+:::
+::: odp | Przykładowe rozwiązanie
+Przyjaźń wymaga czasu i cierpliwości. W „Małym Księciu” Antoine’a de Saint-Exupéry’ego lis prosi chłopca, żeby go oswoił: ma przychodzić codziennie i siadać coraz bliżej. Dzięki temu obaj stają się dla siebie wyjątkowi, choć na świecie są tysiące lisów i chłopców. Ta scena pokazuje, że przyjaciela się nie znajduje, tylko powoli zdobywa.
+**1 pkt** za rację, **1 pkt** za konkretną scenę, **1 pkt** za wyjaśnienie.
+:::
+
+::: karta exam | Zadanie 4 (0–2)
+Która para argumentów do tezy „Warto czytać książki” jest lepsza? Uzasadnij.
+A. „Czytanie rozwija” i „czytanie kształci”.
+B. „Czytanie uczy rozumieć innych ludzi” i „czytanie pomaga przetrwać trudny czas”.
+:::
+::: odp | Rozwiązanie
+**B.** Argumenty dotyczą dwóch różnych spraw i do każdego łatwo dobrać scenę, na przykład Skawińskiego z „Latarnika” do drugiego. W A oba zdania znaczą to samo.
+:::
+
+::: karta exam | Zadanie 5 (0–20)
+Napisz w warsztacie całą rozprawkę na jeden z trzech tematów. Potem oceń ją tabelą z §1.
+:::
+::: odp | Jak ocenić samodzielnie
+Zaznacz w pracy literami: T (teza), R (racje), P (przykłady), W (wyjaśnienia), Z (zakończenie). Każde P powinno mieć obok W. Policz wyrazy. Przeczytaj tekst na głos od końca, zdanie po zdaniu: łatwiej wtedy zauważyć błędy. Poproś kogoś, żeby po lekturze powiedział jednym zdaniem, co twierdzisz. Jeśli to twoja teza, praca działa.
+:::
+
+## 13 | Poziom konkursowy {#konkurs}
+
+::: adv | Kontrargument, który wzmacnia pracę | konkurs
+Przedstaw rację drugiej strony i odpowiedz na nią. Schemat: **„Można powiedzieć, że… Rzeczywiście… Jednak…”**.
+
+*Przykład.* Można powiedzieć, że Zośka i Alek ryzykowali zbyt wiele. Rzeczywiście, Alek przypłacił akcję pod Arsenałem życiem. Jednak dla nich pozostawienie Rudego bez pomocy byłoby zaprzeczeniem wszystkiego, w co wierzyli.
+
+**Pułapka:** kontrargument bez odpowiedzi osłabia twoją tezę.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Do tematu „Czy odwaga zawsze wymaga działania?” zapisz tezę, która uwzględnia słowo „zawsze”, i dwie racje.
+
+**Przykładowe rozwiązanie.** Teza: Odwaga nie zawsze polega na działaniu, czasem jest nią przyznanie się do błędu albo odmowa. Racja 1: walka wymaga odwagi, ale fizycznej (Rudy, który milczy w śledztwie, nie walczy, a jest odważny). Racja 2: trudno sprzeciwić się grupie i powiedzieć „nie”.
+
+**Punktacja:** 2 pkt za tezę odnoszącą się do „zawsze”, po 1 pkt za rację. **Pułapka:** teza „odwaga jest ważna” nie odpowiada na pytanie.
+:::
+
+## 14 | Test {#test}
+
+::: test
+? Które zdanie jest tezą do tematu „Czy warto dotrzymywać obietnic?”?
++ Warto dotrzymywać obietnic, bo na nich opiera się zaufanie.
+- W tej pracy napiszę o obietnicach.
+- Obietnice są w wielu lekturach.
+- Czy obietnice są ważne?
+! Teza odpowiada na pytanie.
+? Rozprawka ma 175 wyrazów. Egzaminator
++ oceni tylko temat, argumentację i lekturę
+- odejmie 1 punkt
+- nie oceni jej wcale
+- oceni ją normalnie
+! Granica to 180 wyrazów, a wymagane minimum 200.
+? Czego brakuje w argumencie: „Warto być odważnym. Rudy z «Kamieni na szaniec» nie wydał przyjaciół w śledztwie”?
++ wyjaśnienia, co ta postawa pokazuje
+- autora przykładu
+- kontrargumentu
+- streszczenia całej książki
+! Po przykładzie dopisz „Ta postawa pokazuje, że…”.
+? Temat wymaga „innego utworu literackiego”. Możesz wybrać
++ balladę „Świtezianka”
+- film „Akcja pod Arsenałem”
+- grę komputerową
+- komiks
+! Liczą się utwory literackie.
+? Co powinno znaleźć się w zakończeniu?
++ powrót do tezy innymi słowami
+- nowy, najmocniejszy przykład
+- przeprosiny za krótką pracę
+- streszczenie lektury
+! Nowe przykłady należą do rozwinięcia.
+:::
+
+## 15 | Słownik {#slownik}
+
+::: slownik
+Rozprawka :: wypowiedź, w której autor uzasadnia stanowisko albo rozważa problem
+Teza :: stanowisko, którego autor broni
+Hipoteza :: przypuszczenie rozważane w pracy, rozstrzygane w zakończeniu
+Racja :: powód przemawiający za tezą
+Argument :: racja poparta przykładem i wyjaśnieniem
+Kontrargument :: racja przemawiająca przeciw tezie
+Wniosek :: myśl, która wynika z argumentów
+Akapit :: część tekstu poświęcona jednej myśli, zaczęta od nowej linii
+Błąd rzeczowy :: niezgodność z faktami lub treścią utworu
+:::
+
+## 16 | Fiszki {#fiszki}
+
+::: fiszki
+Minimum wyrazów | 200 | exam:egzamin
+Granica, poniżej której liczą się tylko 3 kryteria | 180 lub mniej | exam:pułapka
+Punkty za wypracowanie | 20 z 45 | exam:egzamin
+Najwięcej punktów w rozprawce | argumentacja: 5 | exam:egzamin
+Cztery części argumentu | racja, przykład, wyjaśnienie, wniosek | basic:podstawa
+Teza a hipoteza | twierdzę, a zastanawiam się | basic:podstawa
+Zdanie ratujące wyjaśnienie | „Ta sytuacja pokazuje, że…” | understand:rozumienie
+Brak lektury obowiązkowej | 0 punktów za całość | exam:pułapka
+Ortografia: komplet punktów | najwyżej 1 błąd | exam:egzamin
+Interpunkcja: punkt | najwyżej 9 błędów | exam:egzamin
+Kontrargument: schemat | można powiedzieć, rzeczywiście, jednak | extra:konkurs
+Zakończenie | powrót do tezy, nic nowego | basic:podstawa
+:::
+
+## 17 | Mosty i ciekawostki {#ciekawostki}
+
+**Matematyka:** zadanie „uzasadnij” ma tę samą budowę: założenie, rozumowanie, wniosek (MAT-R03). **Biologia i chemia:** hipoteza w doświadczeniu to też przypuszczenie, które się sprawdza. **WOS:** debata to rozprawka na głos, z prawdziwym kontrargumentem.
+
+::: karta extra | Retoryka ma ponad dwa tysiące lat
+W starożytnych Atenach obywatel sam przemawiał przed sądem, więc sztuka przekonywania była bardzo potrzebna. Arystoteles opisał trzy drogi do słuchacza: rozum, emocje i wiarygodność mówcy.
+:::
+
+::: karta extra | Esej znaczy „próba”
+Słowo „esej” pochodzi od francuskiego *essai*, czyli próba. Tak nazwał swoje teksty Michel de Montaigne w XVI wieku, bo próbował w nich dopiero dojść do tego, co myśli.
+:::
+
+::: karta extra | Dlaczego czytać na głos
+Oko poprawia błędy samo i widzi to, co powinno być napisane. Ucho jest mniej wyrozumiałe: potknięcie przy czytaniu na głos zwykle oznacza zdanie do poprawki.
+:::
+
+## 18 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: kryteria, limity wyrazów, lista utworów (oke.krakow.pl; pobrano część dokumentu 2026-12-22).
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0: ćwiczenia bez klucza zastąpione zadaniami z kluczem i punktacją, dodane oficjalne kryteria CKE, wykłady, wzorcowa praca z komentarzem, warsztat, test, fiszki, słownik. Stara wersja zachowana w `polski/niewykorzystane/POL.04.D05.rozprawka_v3.0.md`.
+- Przeniesione: rozkodowanie tematu i słowo „zawsze”, różnorodność argumentów, kontrargument, samoocena literami, przykład Scrooge’a.
+- Klocki `pis-model`, `pis-ocena`, `pis-warsztat` (plik `pol_wypracowanie.js`).
+- Do W1: progi błędów językowych (informator CKE podaje do 4 błędów przy szerokim zakresie środków; starsze opracowanie szkolne podaje inne progi).

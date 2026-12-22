@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PL.D06 · Opowiadanie twórcze — planowanie, narracja i spójność</title>
+<title>POL-D06 · Opowiadanie na egzamin: bohater lektury, akcja, puenta</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -719,228 +719,688 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">PL.D06 Opowiadanie twórcze — planowanie, narracja i spójność</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język polski</a><span class="lk-title">POL-D06 Opowiadanie na egzamin: bohater lektury, akcja, puenta</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja PL.D06</div><h1>Opowiadanie twórcze — planowanie, narracja i spójność</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Co sprawia, że opowiadanie działa?</a><a class="toc-link" href="#s2">2. Elementy planu</a><a class="toc-link" href="#s3">3. Narrator i punkt widzenia</a><a class="toc-link" href="#s4">4. Opis, dialog i wydarzenie</a><a class="toc-link" href="#s5">5. Czas i logika</a><a class="toc-link" href="#s6">6. Ćwiczenie modelowe</a><a class="toc-link" href="#s7">7. Ćwiczenia</a><a class="toc-link" href="#s8">8. Lista kontroli</a><a class="toc-link" href="#s9">9. Samoocena</a><a class="toc-link" href="#s10">10. Jak budować napięcie bez chaosu?</a><a class="toc-link" href="#s11">11. Dialog i zapis</a><a class="toc-link" href="#s12">12. Ćwiczenie naprawcze</a><a class="toc-link" href="#s13">13. Pełne ćwiczenie z planem i kryteriami</a><a class="toc-link" href="#s14">14. Kryteria oceny pracy</a><a class="toc-link" href="#s15">15. Pełna procedura planowania opowiadania</a><a class="toc-link" href="#s16">16. Plan scen — prosty sposób kontroli przyczynowości</a><a class="toc-link" href="#s17">17. Modelowe opowiadanie — przykład pełnego przebiegu</a><a class="toc-link" href="#s18">18. Jak rozwijać scenę, a nie streszczać wydarzenia</a><a class="toc-link" href="#s19">19. Pułapki kompozycyjne i językowe</a><a class="toc-link" href="#s20">20. Kontrola po drugim cyklu</a></nav></details>
-<section id="s1">
-<div class="part-heading"><span class="part-num">1</span> Co sprawia, że opowiadanie działa?</div>
-<p>Opowiadanie przedstawia wydarzenia w określonym porządku i prowadzi czytelnika przez zmianę sytuacji bohatera. Nie wystarczy wymienić zdarzeń. Czytelnik powinien rozumieć, kto działa, czego chce, co utrudnia osiągnięcie celu i jakie skutki mają decyzje.</p>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">2</span> Elementy planu</div>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja POL-D06</div><h1>Opowiadanie na egzamin: bohater lektury, akcja, puenta</h1><p class="lead">Dobre opowiadanie nie potrzebuje smoków ani wybuchów. Potrzebuje bohatera, który czegoś chce, przeszkody i decyzji. Reszta to sześć elementów z listy.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">PISANIE</span> <span class="level-badge level-exam">20 PUNKTÓW</span></div><div class="lk-meta"><span><b>Zakres:</b> podstawa programowa: tworzenie wypowiedzi (opowiadanie twórcze), narrator, akcja, elementy świata przedstawionego; druga część arkusza, wypracowanie twórcze</span><span><b>Powiązania:</b> rozprawka (D05), kontrola języka (D12), karty lektur (K00), Mały Książę (K09), Zemsta (K06), próbny egzamin (E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#punkty">1. Za co są punkty</a><a class="toc-link" href="#temat">2. Rozkoduj temat</a><a class="toc-link" href="#wyklad">3. Wykład — z czego robi się historia</a><a class="toc-link" href="#pokaz">4. Wykład — pokaż, zamiast nazywać</a><a class="toc-link" href="#bohater">5. Bohater lektury w twojej historii</a><a class="toc-link" href="#narrator">6. Narrator i czas</a><a class="toc-link" href="#dialog">7. Zapis dialogu</a><a class="toc-link" href="#model">8. Wzorcowe opowiadanie z komentarzem</a><a class="toc-link" href="#poczatek">9. Początek i puenta</a><a class="toc-link" href="#warsztat">10. Twój warsztat</a><a class="toc-link" href="#klinika">11. Klinika błędów</a><a class="toc-link" href="#mapa">12. Mapa pojęć</a><a class="toc-link" href="#zadania">13. Zadania</a><a class="toc-link" href="#konkurs">14. Poziom konkursowy</a><a class="toc-link" href="#test">15. Test</a><a class="toc-link" href="#slownik">16. Słownik</a><a class="toc-link" href="#fiszki">17. Fiszki</a><a class="toc-link" href="#ciekawostki">18. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">19. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 9 punktów</h3>
 <ol>
-<li>Bohater i jego cel lub potrzeba.</li>
-<li>Miejsce i czas wydarzeń.</li>
-<li>Sytuacja początkowa.</li>
-<li>Zdarzenie, które zakłóca zwykły bieg rzeczy.</li>
-<li>Narastanie problemu i decyzje bohatera.</li>
-<li>Punkt kulminacyjny — moment największego napięcia lub rozstrzygnięcia.</li>
-<li>Rozwiązanie konfliktu.</li>
-<li>Zakończenie wynikające z wydarzeń.</li>
-</ol>
-<p>Nie każdy tekst musi mieć identyczną konstrukcję. Ważne, aby wymagane elementy z polecenia były obecne i sensownie włączone w historię.</p>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">3</span> Narrator i punkt widzenia</div>
-<p>Narrator pierwszoosobowy opowiada z perspektywy „ja”; jego wiedza może być ograniczona do własnych obserwacji i wspomnień. Narrator trzecioosobowy mówi o bohaterach w trzeciej osobie, ale nie zawsze wie wszystko — może śledzić perspektywę jednej postaci albo znać myśli wielu bohaterów.</p>
-<p>Nie zmieniaj bez powodu osoby narracji ani zakresu wiedzy narratora. Jeśli bohater nie widział wydarzenia i nikt mu o nim nie opowiedział, nie może relacjonować go jak bezpośredni świadek.</p>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">4</span> Opis, dialog i wydarzenie</div>
-<ul>
-<li><strong>Opis</strong> buduje obraz miejsca, postaci lub atmosfery.</li>
-<li><strong>Dialog</strong> pokazuje relację, konflikt, informację lub decyzję.</li>
-<li><strong>Narracja zdarzeń</strong> przesuwa akcję do przodu.</li>
-<li><strong>Refleksja</strong> pokazuje, jak bohater rozumie doświadczenie.</li>
-</ul>
-<p>Każdy element powinien pełnić funkcję. Długi opis nie zastąpi akcji, a dialog nie powinien służyć wyłącznie przekazaniu czytelnikowi informacji, którą postacie już znają.</p>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">5</span> Czas i logika</div>
-<p>Utrzymuj czytelny porządek zdarzeń. Możesz użyć retrospekcji, ale zaznacz przejście do przeszłości. Sprawdzaj zgodność czasów, następstwo przyczyn i skutków oraz motywacje bohaterów. Zakończenie nie powinno pojawiać się bez przygotowania ani rozwiązywać konfliktu przypadkowym wydarzeniem, które nie ma związku z historią.</p>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenie modelowe</div>
-<p>Początek: „Kiedy otworzyłam zeszyt, zauważyłam, że ktoś dopisał na ostatniej stronie krótką wiadomość”.</p>
-<p>Przygotuj plan zawierający: miejsce i sytuację początkową, treść wiadomości, problem, dwie decyzje bohaterki, punkt kulminacyjny i zakończenie wynikające z wcześniejszych zdarzeń.</p>
-<h3>Przykładowy szkielet</h3>
-<ul>
-<li>Bohaterka przygotowuje się do prezentacji i znajduje wiadomość.</li>
-<li>Wiadomość wskazuje na zagubiony przedmiot potrzebny całej klasie.</li>
-<li>Bohaterka zastanawia się, czy powiedzieć nauczycielowi, czy najpierw sprawdzić wskazówkę.</li>
-<li>Pierwsza decyzja prowadzi do nowego tropu; druga — do konfrontacji z osobą, która zostawiła notatkę.</li>
-<li>W punkcie kulminacyjnym okazuje się, że wiadomość była próbą naprawienia wcześniejszego błędu.</li>
-<li>Zakończenie pokazuje konsekwencję decyzji i zmianę w relacji bohaterów.</li>
-</ul>
-<p>To tylko jedna możliwość; inne rozwiązania są poprawne, jeśli są logiczne i spełniają polecenie.</p>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">7</span> Ćwiczenia</div>
-<ol>
-<li>Napisz trzy różne pomysły na zdarzenie zakłócające sytuację początkową.</li>
-<li>Ułóż sześć wydarzeń w logicznej kolejności i wskaż punkt kulminacyjny.</li>
-<li>Napisz dialog, w którym konflikt jest widoczny bez bezpośredniego nazwania emocji.</li>
-<li>Przeredaguj zakończenie, które rozwiązuje problem przypadkowym pojawieniem się nieznanej wcześniej postaci.</li>
-<li>Napisz opowiadanie do podanego początku, pamiętając o wszystkich wymaganiach polecenia.</li>
+<li>Znaleźć w temacie <strong>wszystkie</strong> wymagania: bohatera, przygodę i to, co ma z niej wyniknąć.</li>
+<li>Zaplanować: cel bohatera, przeszkoda, decyzja, skutek.</li>
+<li>Użyć <strong>co najmniej 6 z 10</strong> elementów twórczych i to tak, żeby coś wnosiły.</li>
+<li>Zbudować <strong>punkt kulminacyjny</strong>, czyli chwilę największego napięcia.</li>
+<li>Pokazać bohatera lektury w działaniu, zgodnie z książką.</li>
+<li>Poprawnie zapisać <strong>dialog</strong>.</li>
+<li>Trzymać się jednego narratora i jednego czasu.</li>
+<li>Zakończyć zdaniem, które wraca do tematu.</li>
+<li>Napisać co najmniej <strong>200 wyrazów</strong>, podzielić je na akapity i sprawdzić.</li>
 </ol>
 </section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">8</span> Lista kontroli</div>
-<ul>
-<li>[ ] Spełniłem wszystkie elementy polecenia.</li>
-<li>[ ] Bohater ma cel, problem lub motywację.</li>
-<li>[ ] Wydarzenia wynikają z siebie.</li>
-<li>[ ] Narrator zachowuje spójny punkt widzenia.</li>
-<li>[ ] Dialogi brzmią naturalnie i pełnią funkcję.</li>
-<li>[ ] Opisy wspierają akcję.</li>
-<li>[ ] Punkt kulminacyjny jest przygotowany.</li>
-<li>[ ] Zakończenie wynika z historii.</li>
-<li>[ ] Sprawdziłem czasy, formy gramatyczne, akapity i interpunkcję.</li>
-</ul>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">9</span> Samoocena</div>
-<p>Zaznacz, czy potrafisz samodzielnie zaplanować konflikt, utrzymać punkt widzenia narratora, budować napięcie, wykorzystywać dialog i opis oraz napisać zakończenie wynikające z działań bohaterów. Punktacja ćwiczeń może być dostosowana do polecenia; nie jest oficjalną punktacją CKE.</p>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">10</span> Jak budować napięcie bez chaosu?</div>
-<p>Napięcie rośnie, gdy czytelnik rozumie, czego bohater chce, co może stracić i dlaczego rozwiązanie nie jest natychmiastowe. Możesz stopniowo ujawniać informacje, ale nie ukrywaj podstawowych faktów tylko po to, by historia była zagadkowa. Zaskoczenie powinno wynikać z wcześniejszych wskazówek.</p>
-<h3>Ćwiczenie: trzy wersje tego samego zdarzenia</h3>
-<p>Zdarzenie: bohater otrzymuje nieoczekiwaną wiadomość.</p>
-<ol>
-<li>Wersja realistyczna — wiadomość zmienia plan dnia.</li>
-<li>Wersja przygodowa — wiadomość prowadzi do poszukiwania zaginionego przedmiotu.</li>
-<li>Wersja obyczajowa — wiadomość zmusza bohatera do przyznania się do błędu.</li>
-</ol>
-<p>W każdej wersji zaplanuj przyczynę, decyzję i skutek. Niech konflikt wynika z sytuacji, a nie z przypadkowego nieszczęścia.</p>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">11</span> Dialog i zapis</div>
-<p>Dialog powinien zmieniać sytuację: ujawniać konflikt, dostarczać informacji, pokazywać relację lub prowadzić do decyzji. Unikaj rozmów, w których postacie mówią sobie nawzajem rzeczy, które obie już wiedzą, wyłącznie po to, by poinformować czytelnika.</p>
-<p>Po napisaniu dialogu sprawdź zapis wypowiedzi, myślniki, akapity oraz rozróżnienie wypowiedzi bohatera od komentarza narratora. Przy dłuższym opowiadaniu skontroluj także, czy wiadomo, kto mówi.</p>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">12</span> Ćwiczenie naprawcze</div>
-<p>Zakończenie: „Wtedy nagle pojawił się nieznajomy, który miał klucz do wszystkich drzwi, otworzył je i problem zniknął”.</p>
-<p>Popraw zakończenie tak, by rozwiązanie wynikało z wcześniejszych działań bohatera. Możesz wprowadzić wcześniej wskazówkę, wykorzystać decyzję postaci albo sprawić, że bohater sam rozwiąże problem. Uzasadnij, dlaczego nowa wersja jest bardziej wiarygodna.</p>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">13</span> Pełne ćwiczenie z planem i kryteriami</div>
-<p>Napisz opowiadanie, w którym bohater musi zdecydować, czy powiedzieć prawdę, choć może ponieść konsekwencje. Ustal przed pisaniem:</p>
-<ul>
-<li>czego bohater się obawia;</li>
-<li>co się stanie, jeśli przemilczy sprawę;</li>
-<li>co się stanie, jeśli ją ujawni;</li>
-<li>kto lub co utrudnia decyzję;</li>
-<li>jaki moment będzie punktem kulminacyjnym;</li>
-<li>jak zakończenie pokaże skutki wyboru.</li>
-</ul>
-<p>Po napisaniu odpowiedz: czy decyzja bohatera wynika z jego charakteru i sytuacji? Czy czytelnik rozumie, dlaczego wybór jest trudny? Czy zakończenie nie usuwa problemu bez konsekwencji? Jeśli odpowiedź na któreś pytanie brzmi „nie”, popraw plan i odpowiedni fragment.</p>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">14</span> Kryteria oceny pracy</div>
-<p>Przy ocenie treningowej sprawdź zgodność z poleceniem, logikę fabuły, spójność narracji, wykorzystanie opisu/dialogu, wiarygodność motywacji, kompozycję i poprawność językową. Nie oceniaj opowiadania wyłącznie według liczby wydarzeń lub długości dialogu. Rubryka jest autorska; wymagania konkretnego zadania mają pierwszeństwo.</p>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">15</span> Pełna procedura planowania opowiadania</div>
-<p>Przed pisaniem nie musisz znać każdego zdania, ale powinieneś znać logikę historii. Zapisz w punktach:</p>
-<ol>
-<li><strong>Bohater:</strong> czego chce, czego się obawia, co wie na początku?</li>
-<li><strong>Cel:</strong> co bohater próbuje osiągnąć?</li>
-<li><strong>Przeszkoda:</strong> co utrudnia osiągnięcie celu i dlaczego nie da się tego natychmiast ominąć?</li>
-<li><strong>Stawka:</strong> co bohater może stracić lub zyskać?</li>
-<li><strong>Decyzje:</strong> jakie działania podejmie i jakie przyniosą skutki?</li>
-<li><strong>Punkt zwrotny:</strong> jaka informacja lub decyzja zmienia bieg wydarzeń?</li>
-<li><strong>Kulminacja:</strong> w którym momencie konflikt osiąga najwyższe napięcie?</li>
-<li><strong>Rozwiązanie:</strong> co kończy konflikt i jak wynika z wcześniejszych zdarzeń?</li>
-<li><strong>Zmiana:</strong> czego bohater się dowiaduje lub czego się uczy?</li>
-</ol>
-<p>Jeśli nie umiesz odpowiedzieć na pytania 2–4, historia może nie mieć wyraźnego konfliktu. Jeśli rozwiązanie nie wynika z decyzji bohatera ani z wcześniej zapowiedzianych okoliczności, zakończenie może wyglądać na przypadkowe.</p>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">16</span> Plan scen — prosty sposób kontroli przyczynowości</div>
-<p>Dla każdej sceny wypełnij cztery pola:</p>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Pole</th><th>Pytanie</th></tr></thead>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>Cel sceny</td><td>Co bohater chce osiągnąć w tej scenie?</td></tr>
-<tr><td>Przeszkoda</td><td>Co mu to utrudnia?</td></tr>
-<tr><td>Zmiana</td><td>Co jest inne po zakończeniu sceny?</td></tr>
-<tr><td>Następstwo</td><td>Dlaczego kolejna scena wynika z tej?</td></tr>
+<tr><td><strong>narrator</strong></td><td>ten, kto opowiada</td><td>„zostałem sam w bibliotece”</td></tr>
+<tr><td><strong>akcja</strong></td><td>ciąg wydarzeń</td><td>zgasło światło, zadzwonił telefon</td></tr>
+<tr><td><strong>zwrot akcji</strong></td><td>nagła zmiana położenia bohatera</td><td>znika prezentacja</td></tr>
+<tr><td><strong>punkt kulminacyjny</strong></td><td>chwila największego napięcia</td><td>decyzja: odebrać czy nie</td></tr>
+<tr><td><strong>retrospekcja</strong></td><td>powrót do wcześniejszych wydarzeń</td><td>„Rok wcześniej…”</td></tr>
+<tr><td><strong>monolog</strong></td><td>dłuższa wypowiedź jednej osoby, także w myślach</td><td>„Co ja najlepszego zrobiłem?”</td></tr>
+<tr><td><strong>puenta</strong></td><td>celne zakończenie, które nadaje sens</td><td>ostatnie zdanie</td></tr>
 </tbody></table></div>
-<p>Jeśli scena nie wnosi nowej informacji, nie zmienia relacji ani nie przesuwa akcji, skróć ją lub połącz z inną. Nie każda scena musi być dynamiczna; spokojny opis może budować nastrój, jeśli ma funkcję.</p>
 </section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">17</span> Modelowe opowiadanie — przykład pełnego przebiegu</div>
-<p><strong>Temat treningowy:</strong> „Napisz opowiadanie o sytuacji, w której bohater musiał zdecydować, czy powiedzieć prawdę”.</p>
-<h3>Ostatnia strona zeszytu</h3>
-<p>Kiedy otworzyłam zeszyt, zauważyłam, że ktoś dopisał na ostatniej stronie krótką wiadomość: „Sprawdź pudełko pod mapą. Zanim będzie za późno”. Pismo było nierówne, jakby autor spieszył się albo pisał w niewygodnej pozycji. Przez chwilę pomyślałam, że to żart, ale przypomniałam sobie o zaginionym pendrivie z prezentacją naszej grupy.</p>
-<p>Prezentację mieliśmy pokazać następnego dnia. Od rana wszyscy szukali pliku, a Kuba — który odpowiadał za zapisanie końcowej wersji — powtarzał, że oddał pendrive nauczycielce. Nie byłam pewna, czy mówi prawdę. Poprzedniego dnia widziałam, jak chował coś do kieszeni, kiedy po lekcji zostaliśmy sami w sali. Wtedy nie zwróciłam na to uwagi.</p>
-<p>Po zajęciach wróciłam do klasy. Pod ścienną mapą stało kartonowe pudełko z materiałami do geografii. W środku leżały kredki, stare karty i pendrive. Obok znalazłam kartkę z krótkim zdaniem: „Przepraszam. Chciałem tylko poprawić jeden slajd, a potem bałem się przyznać, że zabrałem go do domu”. Rozpoznałam pismo Kuby.</p>
-<p>Mogłam zabrać pendrive i udawać, że sprawa sama się rozwiązała. Wiedziałam jednak, że grupa spędziła pół dnia na poszukiwaniach, a Kuba nadal nie powiedział prawdy. Z drugiej strony bałam się, że jeśli zgłoszę sprawę, stracimy do siebie zaufanie. W końcu schowałam pendrive do kieszeni i poszłam do biblioteki, gdzie czekał na mnie Kuba.</p>
-<p>— Znalazłam go — powiedziałam, kładąc urządzenie na stole. — Ale musimy powiedzieć grupie, co się stało.</p>
-<p>Kuba spuścił wzrok. Przez chwilę milczał, a potem przyznał, że zabrał pendrive, żeby poprawić prezentację, i zapomniał go oddać. Nie próbowałam go usprawiedliwiać, ale zaproponowałam, żeby sam wyjaśnił to pozostałym. Zgodził się, choć wiedział, że będą źli.</p>
-<p>Następnego dnia prezentacja odbyła się bez problemów. Kuba przeprosił grupę i od razu zaproponował, że po wystąpieniu prześle wszystkim kopię pliku. Nie wszyscy od razu mu wybaczyli, ale przynajmniej nie musieli już zgadywać, co się stało. Zrozumiałam, że powiedzenie prawdy nie zawsze usuwa konsekwencje. Czasem jednak pozwala przestać je powiększać.</p>
-<h3>Analiza modelu</h3>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>1) Kto mówi „ja” w opowiadaniu z narratorem pierwszoosobowym? 2) Jakim znakiem zaczyna się wypowiedź w dialogu? 3) Wymień dwie cechy Papkina z „Zemsty”.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>1) Uczestnik wydarzeń. 2) Myślnikiem. 3) Na przykład tchórzliwy i chełpliwy.</p>
+</details>
+</section>
+<section id="punkty">
+<div class="part-heading"><span class="part-num">1</span> Za co są punkty</div>
+<p>Za język, ortografię, interpunkcję, styl i kompozycję punkty są takie same jak w rozprawce (tabela w lekcji D05). Różnica jest w jednym, najważniejszym kryterium: <strong>elementy twórcze, 5 punktów</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Punkty</th><th>Czego potrzeba</th></tr></thead>
+<tbody>
+<tr><td><strong>5</strong></td><td>funkcjonalna narracja, logiczny ciąg zdarzeń, urozmaicona fabuła i <strong>co najmniej 6</strong> elementów z listy</td></tr>
+<tr><td>3</td><td>logiczny ciąg zdarzeń, prosta fabuła i <strong>co najmniej 4</strong> elementy</td></tr>
+<tr><td>1</td><td>drobne usterki logiczne, bardzo prosta fabuła</td></tr>
+</tbody></table></div>
+<p><strong>Lista dziesięciu elementów:</strong></p>
+<ol>
+<li>opis</li>
+<li>charakterystyka bohatera</li>
+<li>czas akcji</li>
+<li>miejsce akcji</li>
+<li>zwrot akcji</li>
+<li>punkt kulminacyjny</li>
+<li>dialog</li>
+<li>monolog</li>
+<li>retrospekcja</li>
+<li>puenta</li>
+</ol>
+<p>Cztery masz prawie za darmo: czas, miejsce, dialog i opis. Dołóż punkt kulminacyjny i puentę, a jest sześć.</p>
+<div class="card card-warning">
+<span class="card-label">Element musi być funkcjonalny</span>
+<p>Dialog „— Cześć. — Cześć. — Co słychać?” nie liczy się tylko dlatego, że jest. Funkcjonalny znaczy: popycha akcję, buduje nastrój albo pokazuje charakter.</p>
+</div>
+<div class="card card-warning">
+<span class="card-label">Lektura obowiązkowa jest konieczna</span>
+<p>Praca bez bohatera albo wydarzeń z lektury wskazanej w poleceniu dostaje <strong>0 punktów za całość</strong>. Samo imię nie wystarczy. Pokaż, że znasz książkę.</p>
+</div>
+</section>
+<section id="temat">
+<div class="part-heading"><span class="part-num">2</span> Rozkoduj temat</div>
+<p><em>Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.</em></p>
+<p>Tu są <strong>trzy</strong> wymagania i każde musi się pojawić:</p>
+<ol>
+<li>spotkanie z bohaterem lektury obowiązkowej,</li>
+<li><strong>wspólna przygoda</strong>, a nie tylko rozmowa,</li>
+<li>przekonanie, że warto mieć czas dla innych: to jest twoja puenta.</li>
+</ol>
+<p>Zacznij od punktu trzeciego. Gdy wiesz, dokąd historia ma dojść, łatwiej wymyślić drogę.</p>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">3</span> Wykład — z czego robi się historia</div>
+<p>„Poszedłem do sklepu, kupiłem chleb i wróciłem.” To ciąg zdarzeń, ale nie historia. Dodaj jedną rzecz: „Poszedłem po chleb, a w sklepie zorientowałem się, że nie mam pieniędzy, które mama dała na lekarstwa”. Teraz czytelnik chce wiedzieć, co dalej. Pojawiła się <strong>przeszkoda</strong> i <strong>stawka</strong>, czyli to, co można stracić.</p>
+<p>Każda historia odpowiada na cztery pytania:</p>
+<ol>
+<li>Czego bohater <strong>chce</strong>?</li>
+<li>Co mu <strong>przeszkadza</strong>?</li>
+<li>Jaką <strong>decyzję</strong> podejmuje?</li>
+<li>Co się przez to <strong>zmienia</strong>?</li>
+</ol>
+<p>Wydarzenia łącz słowem <strong>„więc”</strong> albo <strong>„ale”</strong>, a nie „a potem”. <em>Chciałem skończyć prezentację, <strong>ale</strong> zgasło światło, <strong>więc</strong> zauważyłem telefon.</em> Gdy między zdarzeniami pasuje tylko „a potem”, to znaczy, że nie wynikają z siebie.</p>
+<figure class="lk-fig" data-klocek="pol-budowa" data-opt="{&quot;t&quot;: &quot;opowiadanie&quot;}"><div class="lk-fig-body"></div><figcaption>Sprawdź, czy plan spełnia temat</figcaption></figure>
+<!-- OPIS: Plan opowiadania o spotkaniu ze Scrooge’em złożony z pięciu części: spotkanie, wspólna przygoda, znajomość lektury, ważne słowa i zmiana. Przyciski włączają i wyłączają części, a pod spodem widać, którego wymagania z tematu brakuje. Wniosek: plan musi odpowiadać każdemu elementowi polecenia. -->
+<div class="card card-understand">
+<span class="card-label">W skrócie — mała historia wystarczy</span>
+<p>Masz około 250 wyrazów. To jedno miejsce, dwie lub trzy osoby i jedna noc albo jedno popołudnie. Podróż przez pięć krain zamieni się w streszczenie.</p>
+</div>
+</section>
+<section id="pokaz">
+<div class="part-heading"><span class="part-num">4</span> Wykład — pokaż, zamiast nazywać</div>
+<p>„Bałem się” to informacja. „Klucz trzy razy wypadł mi z ręki” to obraz. W pierwszym zdaniu czytelnik dowiaduje się o strachu, w drugim sam go zauważa. I właśnie wtedy zaczyna mu zależeć.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nazwane</th><th>Pokazane</th></tr></thead>
+<tbody>
+<tr><td>Był zły.</td><td>Zatrzasnął zeszyt tak, że podskoczył kubek.</td></tr>
+<tr><td>Było zimno.</td><td>Oddech zamieniał się w parę.</td></tr>
+<tr><td>Papkin był tchórzem.</td><td>Gdy drzwi skrzypnęły, siedział już pod stołem.</td></tr>
+<tr><td>Zrobiło mi się głupio.</td><td>Nagle zaczęły mnie interesować własne buty.</td></tr>
+</tbody></table></div>
+<p>Nie rób tego w każdym zdaniu. Wybierz dwie, trzy najważniejsze chwile, przede wszystkim punkt kulminacyjny. Resztę opowiedz krótko.</p>
+<figure class="lk-fig" data-klocek="pis-ocena" data-opt="{&quot;t&quot;: &quot;opowiadanie&quot;}"><div class="lk-fig-body"></div><figcaption>Streszcza czy opowiada?</figcaption></figure>
+<!-- OPIS: Pięć krótkich fragmentów opowiadań, między innymi ucieczka przed wilkiem, scena w malinach z Balladyną i przechwałki Papkina. Pod każdym dwa przyciski: streszcza i opowiada. Po wyborze pojawia się ocena z wyjaśnieniem, na przykład pusty dialog albo przypadkowe rozwiązanie. Na końcu liczba trafnych ocen. Wniosek: dobry fragment pokazuje jedną chwilę dźwiękiem, gestem lub ważną wypowiedzią. -->
+</section>
+<section id="bohater">
+<div class="part-heading"><span class="part-num">5</span> Bohater lektury w twojej historii</div>
+<p>Bohater ma być <strong>rozpoznawalny bez imienia</strong>. Zanim zaczniesz, wypisz trzy rzeczy: cechę, przedmiot albo zwyczaj i wydarzenie z książki.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Bohater</th><th>Cecha</th><th>Szczegół</th><th>Wydarzenie, do którego możesz nawiązać</th></tr></thead>
+<tbody>
+<tr><td>Mały Książę</td><td>dociekliwy, wrażliwy</td><td>nie porzuca zadanego pytania</td><td>róża, lis, biznesmen</td></tr>
+<tr><td>Scrooge</td><td>skąpy, potem hojny</td><td>liczenie pieniędzy</td><td>trzy duchy, indyk</td></tr>
+<tr><td>Papkin</td><td>chełpliwy tchórz</td><td>opowieści o wyczynach</td><td>testament, wizyta u Rejenta</td></tr>
+<tr><td>Balladyna</td><td>ambitna, bezwzględna</td><td>plama na czole</td><td>malinowy las</td></tr>
+<tr><td>Zośka</td><td>opanowany, odpowiedzialny</td><td>plan każdej akcji</td><td>akcja pod Arsenałem</td></tr>
+</tbody></table></div>
+<div class="card card-warning">
+<span class="card-label">Zgodnie z książką</span>
+<p>Nie zmieniaj faktów z lektury: Alina ginie z ręki Balladyny, a nie Kirkora. Jeden lub dwa błędy rzeczowe zabierają punkt za znajomość lektury. Możesz natomiast wymyślić <strong>nową</strong> przygodę, jeśli bohater zachowuje się w niej tak, jak w książce.</p>
+</div>
+</section>
+<section id="narrator">
+<div class="part-heading"><span class="part-num">6</span> Narrator i czas</div>
+<p>Na egzaminie najwygodniejszy jest narrator <strong>pierwszoosobowy</strong> i czas <strong>przeszły</strong>: „zauważyłam”, „pobiegliśmy”. Taki narrator zna tylko swoje myśli. Nie napisze: „Scrooge pomyślał, że…”, ale może napisać: „Scrooge zmarszczył brwi, jakby coś sobie przypomniał”.</p>
+<p>Typowy błąd to przeskok: „Wszedłem do sali i <strong>widzę</strong> duży stół”. Wybierz jeden czas i trzymaj się go do końca.</p>
+</section>
+<section id="dialog">
+<div class="part-heading"><span class="part-num">7</span> Zapis dialogu</div>
+<p>Każda wypowiedź zaczyna się od <strong>nowej linii i myślnika</strong>. O kropce i wielkiej literze decyduje to, co stoi po drugim myślniku.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sytuacja</th><th>Zapis</th></tr></thead>
+<tbody>
+<tr><td>słowo o mówieniu</td><td>— Chodź ze mną — szepnął lis.</td></tr>
+<tr><td>pytanie lub wykrzyknik</td><td>— Kto tam? — zapytała cicho.</td></tr>
+<tr><td>inna czynność</td><td>— Nie wiem. — Wzruszył ramionami.</td></tr>
+<tr><td>wypowiedź przerwana</td><td>— Znam to miejsce — powiedział. — Byłem tu kiedyś.</td></tr>
+</tbody></table></div>
 <ul>
-<li><strong>Sytuacja początkowa:</strong> pojawia się tajemnicza wiadomość i problem z pendrivem.</li>
-<li><strong>Cel bohaterki:</strong> odnaleźć przedmiot i zdecydować, co zrobić z prawdą.</li>
-<li><strong>Przeszkoda:</strong> obawa przed konfliktem i niepewność co do roli Kuby.</li>
-<li><strong>Punkt zwrotny:</strong> odnalezienie pendrive’a i przyznanie się w wiadomości.</li>
-<li><strong>Kulminacja:</strong> decyzja bohaterki, by porozmawiać z Kubą i ujawnić sytuację grupie.</li>
-<li><strong>Rozwiązanie:</strong> Kuba przyznaje się i przeprasza; relacja nie zostaje magicznie naprawiona, lecz problem przestaje być ukrywany.</li>
-<li><strong>Narracja:</strong> pierwszoosobowa, ograniczona do wiedzy narratorki; nie opisuje ona bezpośrednio myśli Kuby, dopóki ten ich nie ujawnia.</li>
-<li><strong>Zakończenie:</strong> wynika z decyzji postaci i podsumowuje doświadczenie.</li>
+<li>Po <strong>powiedział, szepnął, zapytał</strong>: przed myślnikiem bez kropki, dalej mała litera.</li>
+<li>Gdy narrator opisuje <strong>inną czynność</strong>: przed myślnikiem kropka, dalej wielka litera.</li>
 </ul>
+<div class="card card-understand">
+<span class="card-label">W skrócie — czym zastąpić „powiedział”</span>
+<p>odparł, szepnął, mruknął, zawołał, westchnął, przyznał, zaprotestował, dodał. Nie w każdej linijce: przy krótkiej wymianie zdań często wystarczą same myślniki.</p>
+</div>
 </section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">18</span> Jak rozwijać scenę, a nie streszczać wydarzenia</div>
-<p>Streszczenie: „Poszłam do klasy, znalazłam pendrive, porozmawiałam z Kubą i wszystko się wyjaśniło”.</p>
-<p>Scena: pokazuje miejsce, konkretną czynność, przeszkodę, reakcję bohatera i decyzję. Nie oznacza to, że każde wydarzenie należy opisywać szczegółowo. Najważniejsze sceny — punkt zwrotny, decyzja i kulminacja — zwykle zasługują na większe rozwinięcie niż przejścia między miejscami.</p>
-<p><strong>Ćwiczenie:</strong> wybierz jedno zdanie streszczenia ze swojego opowiadania i rozwiń je w 5–8 zdaniach. Dodaj tylko te szczegóły, które budują napięcie, ujawniają charakter lub zmieniają sytuację.</p>
+<section id="model">
+<div class="part-heading"><span class="part-num">8</span> Wzorcowe opowiadanie z komentarzem</div>
+<figure class="lk-fig" data-klocek="pis-model" data-opt="{&quot;t&quot;: &quot;opowiadanie&quot;}"><div class="lk-fig-body"></div><figcaption>Znajdź dziesięć elementów</figcaption></figure>
+<!-- OPIS: Pełne opowiadanie o spotkaniu z Małym Księciem w szkolnej bibliotece: narrator odrzuca telefon dziadka, bo spieszy się z prezentacją, chłopiec pyta, dlaczego nie odbiera, gaśnie światło, prezentacja znika, a narrator w końcu odbiera i idzie po dziadka stojącego na przystanku. Przyciski podświetlają czas, miejsce, opis, charakterystykę, dialog, retrospekcję, zwrot akcji, punkt kulminacyjny i puentę. Dotknięcie zdania pokazuje komentarz. Wniosek: w krótkiej historii mieści się dziewięć elementów i każdy coś wnosi. -->
+<p>Spróbuj odpowiedzieć: gdzie jest przeszkoda? Jaka jest stawka? Które zdanie wraca do tematu? W tym tekście nie ma monologu, a mimo to elementów jest dość.</p>
 </section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Pułapki kompozycyjne i językowe</div>
+<section id="poczatek">
+<div class="part-heading"><span class="part-num">9</span> Początek i puenta</div>
+<p><strong>Zacznij w środku sytuacji</strong>, a nie od pobudki rano. „Trzecie nieodebrane połączenie” wciąga szybciej niż „Pewnego dnia wstałem i umyłem zęby”.</p>
+<p><strong>Puenta</strong> to jedno, dwa zdania. Dobre sposoby:</p>
 <ul>
-<li><strong>Nadmierny wstęp:</strong> kilka akapitów o pogodzie, zanim pojawi się problem. Rozpocznij od szczegółu, który ma znaczenie.</li>
-<li><strong>Bohater bez celu:</strong> wydarzenia przydarzają się postaci, ale nie wiadomo, czego chce.</li>
-<li><strong>Przypadkowy ratunek:</strong> nieznana postać lub przedmiot rozwiązuje konflikt bez wcześniejszego przygotowania.</li>
-<li><strong>Niewiarygodna zmiana:</strong> bohater podejmuje skrajnie inną decyzję bez pokazania przyczyny.</li>
-<li><strong>Zmiana narratora:</strong> tekst zaczyna się od „ja”, a następnie bez uzasadnienia opisuje myśli wszystkich postaci.</li>
-<li><strong>Dialog informacyjny:</strong> postacie wyjaśniają sobie oczywistości tylko po to, by czytelnik poznał tło.</li>
-<li><strong>Nagłe zakończenie:</strong> konflikt zostaje zamknięty, ale nie widać skutków decyzji.</li>
-<li><strong>Nadużywanie przysłówków i przymiotników:</strong> emocje są nazywane, ale nie pokazuje się zachowania, które je ujawnia.</li>
+<li>wróć do przedmiotu z początku: telefon, zeszyt, mandarynka,</li>
+<li>powiedz, co się zmieniło w twoim zachowaniu,</li>
+<li>odwróć zdanie, które padło wcześniej.</li>
 </ul>
+<p>Unikaj zakończenia „i wtedy się obudziłem”. Kasuje ono całą historię, a z nią przekonanie, o które pyta temat.</p>
 </section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">20</span> Kontrola po drugim cyklu</div>
+<section id="warsztat">
+<div class="part-heading"><span class="part-num">10</span> Twój warsztat</div>
+<p>Wybierz temat:</p>
+<ol>
+<li>Spotykasz bohatera lektury obowiązkowej, który potrzebuje twojej pomocy. Wspólna przygoda uczy cię odwagi.</li>
+<li>Znajdujesz przedmiot należący do bohatera lektury obowiązkowej. Oddanie go okazuje się trudniejsze, niż myślisz.</li>
+<li>Razem z bohaterem lektury obowiązkowej musisz pogodzić dwie skłócone osoby.</li>
+</ol>
+<p>Plan na kartce: <strong>chcę, ale, więc, zmiana</strong>. Dopiero potem pisz.</p>
+<figure class="lk-fig" data-klocek="pis-warsztat" data-opt="{&quot;t&quot;: &quot;opowiadanie&quot;}"><div class="lk-fig-body"></div><figcaption>Pisz tutaj, licznik liczy sam</figcaption></figure>
+<!-- OPIS: Pole tekstowe do napisania opowiadania. Pod nim pasek z kreską przy 200 wyrazach: czerwony do 180, pomarańczowy do 199, zielony od 200. Dalej liczba wyrazów i akapitów, uwagi o długości i słowa powtórzone co najmniej pięć razy. Na dole lista siedmiu punktów do odhaczenia, między innymi sześć elementów, punkt kulminacyjny i zapis dialogu. Tekst zapisuje się w tej przeglądarce. Wniosek: długość kontroluje licznik, a treść lista. -->
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">11</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">wstęp na pół strony o pogodzie</td><td class="col-ok" data-label="Poprawa">jedno zdanie opisu i akcja</td><td data-label="Dlaczego">Zabraknie miejsca na punkt kulminacyjny.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">bohater lektury tylko się wita</td><td class="col-ok" data-label="Poprawa">bohater coś robi i mówi po swojemu</td><td data-label="Dlaczego">Lektura ma pracować w fabule.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Wszedłem i widzę”</td><td class="col-ok" data-label="Poprawa">„Wszedłem i zobaczyłem”</td><td data-label="Dlaczego">Jeden czas.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„— Idę. — powiedział.”</td><td class="col-ok" data-label="Poprawa">„— Idę — powiedział.”</td><td data-label="Dlaczego">Przed słowem o mówieniu nie ma kropki.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">ratunek z nieba</td><td class="col-ok" data-label="Poprawa">ratunek przygotowany wcześniej</td><td data-label="Dlaczego">Rozwiązanie ma wynikać z decyzji.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Było super i fajnie”</td><td class="col-ok" data-label="Poprawa">konkretny obraz</td><td data-label="Dlaczego">Styl opowiadania to nie wiadomość do kolegi.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">brak wspólnej przygody</td><td class="col-ok" data-label="Poprawa">wydarzenie, w którym działacie razem</td><td data-label="Dlaczego">To element tematu.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Opowiadanie jest łatwiejsze niż rozprawka.</p><p class="myth-ok"><span>Poprawnie</span>Jest inne. Trzeba pilnować planu i lektury tak samo.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Musi się dużo dziać.</p><p class="myth-ok"><span>Poprawnie</span>Jedna dobrze pokazana chwila daje więcej niż pięć pościgów.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>W opowiadaniu nie trzeba znać lektury.</p><p class="myth-ok"><span>Poprawnie</span>Bez niej praca dostaje zero.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">12</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Opowiadanie</span><ul><li><span>plan</span><ul><li><span>czego chce bohater</span></li><li><span>przeszkoda i stawka</span></li><li><span>decyzja</span></li><li><span>zmiana</span></li></ul></li><li><span>elementy (co najmniej 6)</span><ul><li><span>czas, miejsce, opis</span></li><li><span>charakterystyka, dialog, monolog</span></li><li><span>zwrot akcji, punkt kulminacyjny</span></li><li><span>retrospekcja, puenta</span></li></ul></li><li><span>lektura</span><ul><li><span>cecha, szczegół, wydarzenie</span></li></ul></li><li><span>zapis</span><ul><li><span>jeden narrator, jeden czas</span></li><li><span>dialog od myślnika</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">13</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–3)</span>
+<p>Nazwij elementy: (a) „Dwa dni wcześniej sam schowałem ten klucz.” (b) „Nagle podłoga się zapadła.” (c) „Od tamtej pory zawsze pukam, zanim ocenię.”</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>(a) retrospekcja, (b) zwrot akcji, (c) puenta. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Zapisz poprawnie dialog: Chodź szybciej zawołał Papkin nie bój się on też się bał.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>— Chodź szybciej! — zawołał Papkin. — Nie bój się!
+On też się bał.
+<strong>1 pkt</strong> za myślniki, <strong>1 pkt</strong> za wielkie i małe litery, <strong>1 pkt</strong> za oddzielenie słów narratora.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–2)</span>
+<p>Pokaż, zamiast nazywać: „Byłam zdenerwowana przed występem”. Napisz jedno lub dwa zdania.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Po raz czwarty sprawdziłam, czy mam kartkę. Miałam, w drugiej ręce, zgniecioną w kulkę.
+<strong>1 pkt</strong> za konkret (gest, dźwięk, przedmiot), <strong>1 pkt</strong> za brak nazwanej emocji.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Popraw zakończenie: „Wtedy pojawił się nieznajomy, który miał klucz do wszystkich drzwi, i problem zniknął”.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>Przypomniałem sobie klucz, który rano znalazłem przy furtce i wsunąłem do kieszeni. Drżącą ręką włożyłem go do zamka. Pasował.
+Klucz trzeba wcześniej wspomnieć, na przykład w pierwszym akapicie.
+<strong>1 pkt</strong> za rozwiązanie zależne od bohatera, <strong>1 pkt</strong> za wcześniejsze przygotowanie, <strong>1 pkt</strong> za napięcie.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–20)</span>
+<p>Napisz w warsztacie całe opowiadanie na jeden z trzech tematów.</p>
+</div>
+<details class="answer"><summary>Jak ocenić samodzielnie</summary>
+<p>Na marginesie wpisz nazwę każdego użytego elementu: potrzebujesz sześciu. Podkreśl zdania, z których widać, że znasz lekturę: powinny być co najmniej trzy. Zakreśl czasowniki i sprawdź, czy są w jednym czasie. Porównaj ostatnie zdanie z tematem.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">14</span> Poziom konkursowy</div>
+<details class="adv"><summary>Przedmiot, który prowadzi historię <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Wprowadź na początku drobny przedmiot i użyj go trzy razy: najpierw jako szczegół, potem jako przeszkodę lub pomoc, a na końcu jako znak zmiany. W tekście wzorcowym pracują tak telefon i mandarynka.</p>
+<p><strong>Pułapka:</strong> przedmiot, który pojawia się raz i znika, tylko odwraca uwagę.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Napisz tę samą chwilę (Mały Książę opuszcza swoją planetę) z dwóch punktów widzenia: Księcia i róży. Po trzy zdania.</p>
+<p><strong>Przykładowe rozwiązanie.</strong> <em>Książę:</em> Podlałem ją ostatni raz. Klosz stał obok, ale powiedziała, że już go nie potrzebuje. Nie odwróciłem się, bo wtedy bym został. <em>Róża:</em> Kaszlnęłam, żeby nie zauważył, że płaczę. Tyle razy prosiłam o klosz, a teraz nie umiałam poprosić, żeby nie odchodził. Patrzyłam na cztery kolce i po raz pierwszy wydały mi się śmieszne.</p>
+<p><strong>Punktacja:</strong> po 1 pkt za spójny punkt widzenia, 1 pkt za zgodność z lekturą, 1 pkt za emocje pokazane, a nie nazwane. <strong>Pułapka:</strong> narrator pierwszoosobowy nie zna myśli drugiej postaci.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">15</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Cztery wystarczają na poziom 3 punktów."><h5>1. Ile elementów twórczych potrzeba, żeby walczyć o 5 punktów?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">co najmniej 4</button><button type="button" class="quiz-opt" data-a="2">wszystkie 10</button><button type="button" class="quiz-opt" data-a="3">3</button><button type="button" class="quiz-opt" data-a="0">co najmniej 6</button></div></div><div class="quiz-q" data-ok="0" data-fb="Przed słowem o mówieniu nie stawia się kropki, a dalej jest mała litera."><h5>2. Który zapis jest poprawny?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">— Poczekaj na mnie. — poprosiła Alina.</button><button type="button" class="quiz-opt" data-a="2">— Poczekaj na mnie — Poprosiła Alina.</button><button type="button" class="quiz-opt" data-a="0">— Poczekaj na mnie — poprosiła Alina.</button><button type="button" class="quiz-opt" data-a="3">Poczekaj na mnie, poprosiła Alina.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Ostatnie zdanie to puenta."><h5>3. Punkt kulminacyjny to</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">pierwsze zdanie</button><button type="button" class="quiz-opt" data-a="0">chwila największego napięcia, zwykle decyzja</button><button type="button" class="quiz-opt" data-a="3">ostatnie zdanie z morałem</button><button type="button" class="quiz-opt" data-a="2">opis miejsca</button></div></div><div class="quiz-q" data-ok="0" data-fb="Pominął element polecenia."><h5>4. Temat wymaga wspólnej przygody z bohaterem lektury. Uczeń opisał rozmowę na ławce. Co się stanie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">praca nie będzie oceniona za język</button><button type="button" class="quiz-opt" data-a="1">nic, rozmowa też jest przygodą</button><button type="button" class="quiz-opt" data-a="0">straci punkty za realizację tematu</button><button type="button" class="quiz-opt" data-a="2">dostanie więcej punktów za dialog</button></div></div><div class="quiz-q" data-ok="0" data-fb="Czytelnik sam widzi drżące ręce."><h5>5. Które zdanie pokazuje emocję, zamiast ją nazywać?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Bardzo się bałem.</button><button type="button" class="quiz-opt" data-a="1">Byłem przerażony.</button><button type="button" class="quiz-opt" data-a="3">To było straszne.</button><button type="button" class="quiz-opt" data-a="0">Kubek zadzwonił o zęby.</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">16</span> Słownik</div>
+<dl><div class="def-item"><dt>Opowiadanie twórcze</dt><dd>wymyślona historia o wydarzeniach ułożonych w logiczny ciąg</dd></div><div class="def-item"><dt>Narrator pierwszoosobowy</dt><dd>opowiada jako „ja”, zna tylko własne myśli</dd></div><div class="def-item"><dt>Zwrot akcji</dt><dd>nagłe wydarzenie zmieniające położenie bohatera</dd></div><div class="def-item"><dt>Punkt kulminacyjny</dt><dd>moment największego napięcia</dd></div><div class="def-item"><dt>Retrospekcja</dt><dd>powrót do wydarzeń wcześniejszych</dd></div><div class="def-item"><dt>Monolog</dt><dd>dłuższa wypowiedź jednej postaci, także w myślach</dd></div><div class="def-item"><dt>Puenta</dt><dd>celne zakończenie nadające sens całości</dd></div><div class="def-item"><dt>Stawka</dt><dd>to, co bohater może stracić lub zyskać</dd></div><div class="def-item"><dt>Element funkcjonalny</dt><dd>taki, który popycha akcję, buduje nastrój lub pokazuje postać</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">17</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Elementy na 5 punktów</span><span class="back">co najmniej 6 z 10</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Elementy na 3 punkty</span><span class="back">co najmniej 4</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Cztery pytania planu</span><span class="back">chce, przeszkoda, decyzja, zmiana</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Łączniki zdarzeń</span><span class="back">„ale” i „więc”, nie „a potem”</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Kropka przed „— powiedział”</span><span class="back">nie</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Kropka przed „— Wstał.”</span><span class="back">tak, i wielka litera</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Trzy rzeczy o bohaterze lektury</span><span class="back">cecha, szczegół, wydarzenie</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Najwygodniejszy narrator</span><span class="back">pierwszoosobowy, czas przeszły</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">„I wtedy się obudziłem”</span><span class="back">kasuje historię</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Pokaż, nie nazywaj</span><span class="back">gest, dźwięk, przedmiot</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Brak lektury obowiązkowej</span><span class="back">0 punktów za całość</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Puenta</span><span class="back">wraca do tematu</span><span class="card-tag tag-basic">podstawa</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">18</span> Mosty i ciekawostki</div>
+<p><strong>Angielski:</strong> wpis na blogu o przygodzie ma ten sam plan: problem, działanie, wniosek (L029). <strong>Film:</strong> scenariusz też buduje się ze scen z celem i przeszkodą. <strong>Historia:</strong> wspomnienie świadka to narracja pierwszoosobowa, więc pokazuje tylko to, co ta osoba widziała.</p>
+<div class="card card-extra">
+<span class="card-label">Strzelba na ścianie</span>
+<p>Rosyjski pisarz Antoni Czechow radził: jeśli w pierwszym akcie na ścianie wisi strzelba, to później musi wystrzelić. Chodziło mu o to, żeby usuwać wszystko, co niczemu nie służy.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">„Zemsta” wzięła się z papierów</span>
+<p>Fredro znalazł w dokumentach zamku w Odrzykoniu ślady dawnego sporu dwóch właścicieli. Z prawdziwej kłótni sąsiadów zrobił komedię.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Pisarze też skreślają</span>
+<p>Zachowane rękopisy pokazują, że nawet najsłynniejsi autorzy zmieniali zdania po kilka razy. Skreślenie w brudnopisie nie jest błędem, tylko pracą.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">19</span> Źródła</div>
 <ul>
-<li>[x] Dodano planowanie celu, przeszkody, stawki, decyzji, kulminacji i zmiany bohatera.</li>
-<li>[x] Dodano pełne opowiadanie modelowe oraz analizę narratora i przyczynowości.</li>
-<li>[x] Zakończenie nie usuwa konsekwencji i wynika z decyzji postaci.</li>
-<li>[x] Dodano narzędzie do sprawdzania funkcji każdej sceny.</li>
-<li>[ ] Pozostaje niezależna recenzja polonistyczna i sprawdzenie wymagań aktualnego egzaminu.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: elementy twórcze, progi 4 i 6 elementów, warunki 0 punktów (oke.krakow.pl; pobrano część dokumentu 2026-12-22).</li>
+<li>Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): <code>polski/niewykorzystane/</code>, tam także drugie wzorcowe opowiadanie „Ostatnia strona zeszytu”.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
 <details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
-<details class="lk-log"><summary>AUDYT W2 — wynik (GPT-6, 2026-10-09)</summary>
-<p><strong>Doprecyzowanie kontrolne:</strong> Opowiadanie twórcze powinno spełniać wszystkie elementy polecenia; fabuła, dialog, opis i puenta mają być funkcjonalne, a nie dodane mechanicznie.</p>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-22</summary>
 <ul>
-<li>Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.</li>
-<li>Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.</li>
-<li>Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.</li>
+<li>Przebudowa wersji 3.0: dodane oficjalne kryteria i lista dziesięciu elementów, bohater lektury obowiązkowej (stary model go nie miał, więc na egzaminie dostałby 0 punktów), zapis dialogu, wykłady, zadania z kluczem, warsztat, test, fiszki, słownik. Stara wersja zachowana w <code>polski/niewykorzystane/POL.04.D06.opowiadanie_tworcze_v3.0.md</code>.</li>
+<li>Przeniesione: cel, przeszkoda, stawka i decyzja, przypadkowy ratunek jako błąd, funkcja dialogu, punkt widzenia narratora.</li>
+<li>Klocki <code>pis-model</code>, <code>pis-ocena</code>, <code>pis-warsztat</code> (plik <code>pol_wypracowanie.js</code>).</li>
 </ul>
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D05.rozprawka.html"><small>Poprzednia</small>Rozprawka — stanowisko, argumentacja i kompozycja</a><a class="lk-nast" href="POL.04.D07.przemowienie.html"><small>Następna</small>Przemówienie — cel, odbiorca i perswazja</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.04.D05.rozprawka.html"><small>Poprzednia</small>Rozprawka na egzamin: teza, argumenty, 200 wyrazów</a><a class="lk-nast" href="POL.04.D07.przemowienie.html"><small>Następna</small>Przemówienie — cel, odbiorca i perswazja</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język polski · lekcja D06</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* KLOCEK pol-budowa {t="argument"} — wypowiedź z części: włączasz i wyłączasz elementy, widzisz tekst i to, czego brakuje.
+   Zestawy: argument (rozprawka), ogloszenie, uzasadnienie (odpowiedź „tak/nie, bo”), opowiadanie (plan). */
+(function () {
+  var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', KD = 'var(--c-basic,#2e7d4f)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
+  var Z = {
+    argument: {n: 'Argument', q: 'Temat: czy wszystko, co otrzymujemy od innych, jest cennym darem? Złóż jeden akapit rozprawki.', c: [
+      ['Racja', KA, 'Dar jest cenny, gdy przypomina człowiekowi, kim jest i co kocha.', 'Bez racji czytelnik nie wie, co chcesz udowodnić.'],
+      ['Przykład', KB, 'W „Latarniku” Henryka Sienkiewicza Skawiński, stary emigrant, dostaje paczkę z polskimi książkami, a w niej „Pana Tadeusza”.', 'Bez konkretnej sytuacji z lektury to tylko opinia.'],
+      ['Wyjaśnienie', KC, 'Podczas lektury wzrusza się tak bardzo, że wraca myślami do ojczyzny, której nie widział od czterdziestu lat.', 'Bez wyjaśnienia przykład jest streszczeniem. Napisz, co ta sytuacja zmieniła w bohaterze.'],
+      ['Wniosek', KD, 'Ta książka nie miała dużej ceny, a okazała się dla niego najcenniejszym darem.', 'Bez wniosku akapit nie wraca do tematu.']]},
+    uzasadnienie: {n: 'Odpowiedź z uzasadnieniem', q: 'Polecenie: czy oba teksty tak samo przedstawiają czytanie książek? Uzasadnij, odwołując się do obu tekstów.', c: [
+      ['Stanowisko', KA, 'Nie, teksty przedstawiają czytanie inaczej.', 'Zacznij od jasnego „tak” lub „nie”.'],
+      ['Tekst 1', KB, 'Autor artykułu pisze, że czytanie to przede wszystkim odpoczynek,', 'Polecenie wymaga obu tekstów. Brak jednego oznacza utratę punktu.'],
+      ['Tekst 2', KC, 'a bohaterka wywiadu traktuje je jako sposób zdobywania wiedzy do pracy.', 'Polecenie wymaga obu tekstów. Brak jednego oznacza utratę punktu.']]},
+    ogloszenie: {n: 'Ogłoszenie', q: 'Polecenie: zachęć uczniów do udziału w turnieju gier planszowych. Podaj dwa argumenty.', c: [
+      ['Nagłówek i zaproszenie', KA, 'Ogłoszenie. Samorząd Uczniowski zaprasza na Turniej Gier Planszowych!', 'Trzeba napisać, co się odbędzie i kto zaprasza.'],
+      ['Kiedy i gdzie', KB, 'Spotykamy się w piątek 15 stycznia o godzinie 14:00 w bibliotece szkolnej.', 'Bez daty, godziny i miejsca nikt nie trafi na wydarzenie.'],
+      ['Argument 1', KC, 'Poznasz gry, które uczą planowania i logicznego myślenia,', 'Polecenie wymaga dwóch argumentów.'],
+      ['Argument 2', KC, 'a przy wspólnym stole łatwo zaprzyjaźnić się z kimś z innej klasy.', 'Polecenie wymaga dwóch argumentów.'],
+      ['Podpis', KD, 'Zapisy u przewodniczącej samorządu. Samorząd Uczniowski', 'Ogłoszenie kończy podpis autora lub organizatora.']]},
+    opowiadanie: {n: 'Plan opowiadania', q: 'Temat: spotkanie z bohaterem lektury, którego słowa skłoniły Cię do zmiany postępowania. Sprawdź, czy plan spełnia cały temat.', c: [
+      ['Spotkanie', KA, 'W zimowy wieczór wracam sam do domu i wpadam na starszego pana w cylindrze. To Ebenezer Scrooge.', 'Temat wymaga spotkania z bohaterem lektury obowiązkowej.'],
+      ['Wspólna przygoda', KB, 'Pomagam mu zanieść wielkiego indyka do domu Boba Cratchita. Po drodze gubimy się we mgle.', 'W temacie jest „wspólna przygoda”, a nie sama rozmowa.'],
+      ['Znajomość lektury', KC, 'Scrooge opowiada, że kiedyś liczyły się dla niego tylko pieniądze, dopóki nie odwiedziły go duchy.', 'Trzeba pokazać, że znasz bohatera: jego przeszłość, cechy, przemianę.'],
+      ['Ważne słowa', KA, '„Nie odkładaj przeprosin na jutro, chłopcze” – mówi przy pożegnaniu.', 'Bohater musi wypowiedzieć słowa, które coś zmienią.'],
+      ['Zmiana', KD, 'Myślę o bracie, z którym nie rozmawiam od tygodnia. Pukam do jego pokoju.', 'Bez zmiany postępowania opowiadanie nie realizuje tematu.']]}
+  };
+  KLOCKI.def('pol-budowa', {
+    opis: 'Akapit, ogłoszenie, odpowiedź lub plan opowiadania z części: wyłączasz element i widzisz, czego zabrakło.',
+    domyslne: {t: 'argument'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="pb-t" style="margin-bottom:6px"></div><p class="pb-q" style="margin:6px 0;font-weight:600"></p><div class="pb-c"></div><div class="pb-m" style="' + RAMKA + ';font-size:16px"></div><div class="pb-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.pb-' + z); }, k = Z[opc.t] ? opc.t : 'argument', on = [], cs = Object.keys(Z).map(function (z) { var c = KLOCKI.ui.chip(Z[z].n, z === k, function () { k = z; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === k); }); start(); }); q('t').appendChild(c); return [c, z]; });
+      function start() { on = Z[k].c.map(function (_, i) { return i === 0; }); q('q').textContent = Z[k].q; q('c').innerHTML = ''; Z[k].c.forEach(function (e, i) { var b = KLOCKI.ui.chip('', on[i], function () { on[i] = !on[i]; KLOCKI.ui.zaznacz(b, on[i]); b.textContent = (on[i] ? '✓ ' : '+ ') + e[0]; b.setAttribute('aria-pressed', on[i]); rys(); }); b.textContent = (on[i] ? '✓ ' : '+ ') + e[0]; b.setAttribute('aria-pressed', on[i]); q('c').appendChild(b); }); rys(); }
+      function rys() {
+        var C = Z[k].c, br = C.filter(function (_, i) { return !on[i]; });
+        q('m').innerHTML = C.map(function (e, i) { return on[i] ? '<div style="margin:5px 0;padding-left:9px;border-left:4px solid ' + e[1] + '"><span style="display:block;font-size:13px;font-weight:700;color:' + e[1] + '">' + e[0] + '</span>' + e[2] + '</div>' : ''; }).join('') || 'Włącz pierwszą część.';
+        q('w').innerHTML = br.length ? '<b style="color:var(--c-error,#b83a45)">Czego brakuje:</b>' + br.map(function (e) { return '<div>• <b>' + e[0] + '.</b> ' + e[3] + '</div>'; }).join('') : '<b style="color:var(--c-basic,#2e7d4f)">Komplet ✓</b> Teraz napisz własną wersję z innym przykładem. Gotowego tekstu nie warto uczyć się na pamięć.';
+      }
+      start();
+    }
+  });
+})();
+
+/* KLOCKI: wypracowanie na egzaminie (POL-D05 rozprawka, POL-D06 opowiadanie).
+   pis-model     wzorcowa praca; uczeń wybiera funkcję (teza, racja, przykład… albo opis, dialog, zwrot akcji…) i widzi ją w tekście; dotknięcie fragmentu daje komentarz. Opcja t = rozprawka | opowiadanie
+   pis-ocena     ocenianie fragmentów jak egzaminator, z wyjaśnieniem. Opcja t
+   pis-warsztat  pole do pisania z licznikiem wyrazów i akapitów, progami 180 i 200 oraz listą kontrolną; tekst zostaje w przeglądarce. Opcja t */
+(function () {
+  var RAMKA = 'background:var(--surface-soft,#f5f7f9);border:1px solid var(--border,#dfe4ea);border-radius:10px;padding:10px 12px;line-height:1.6', OK = 'var(--basic,#1d7a4d)', ZL = 'var(--warning,#b3372f)', TS = 'var(--text-soft,#56626f)';
+  var BAR = {a: '37,99,235', b: '217,119,6', c: '22,140,80', d: '147,51,234', e: '219,39,119', f: '13,148,136', g: '120,113,108', h: '220,38,38'};
+  function el(t, st, tx) { var e = document.createElement(t); if (st) e.style.cssText = st; if (tx != null) e.textContent = tx; return e; }
+  function wyrazy(s) { var m = s.replace(/[—–]/g, ' ').match(/[0-9A-Za-zÀ-ž]+(?:[-’'][0-9A-Za-zÀ-ž]+)*/g); return m ? m.length : 0; }
+
+  var MOD = {
+    rozprawka: {
+      temat: 'Czy człowiek może się naprawdę zmienić? Napisz rozprawkę. W argumentacji odwołaj się do wybranej lektury obowiązkowej oraz do innego utworu literackiego.',
+      f: {teza: ['Teza', 'a'], racja: ['Racja', 'b'], przyklad: ['Przykład', 'c'], wyj: ['Wyjaśnienie', 'd'], wniosek: ['Wniosek', 'e'], lacz: ['Łączniki', 'f']},
+      p: [
+        [['O ludziach, którzy nas zawiedli, często mówimy: „on już taki jest”. Zakładamy, że charakteru nie da się poprawić. ', 0, 'Wprowadzenie: znane zdanie z życia, które od razu stawia problem. Bez ogólników o „dzisiejszych czasach”.'], ['Moim zdaniem człowiek może się zmienić, jeśli zobaczy skutki swoich czynów i weźmie za nie odpowiedzialność.', 'teza', 'Teza odpowiada wprost na pytanie z tematu i podaje warunek. Ten warunek poprowadzi oba argumenty.']],
+        [['Po pierwsze, ', 'lacz', 'Porządkuje argumenty.'], ['do zmiany skłania zrozumienie, jak nasze zachowanie wpływa na innych. ', 'racja', 'Racja: powód, dlaczego teza jest prawdziwa. Jeszcze bez bohatera.'], ['Ebenezer Scrooge z „Opowieści wigilijnej” Charlesa Dickensa przez lata dbał tylko o pieniądze. Duchy pokazują mu biedny, ale kochający się dom Boba Cratchita, chorego Tima i własny grób, nad którym nikt nie płacze. Po przebudzeniu Scrooge wysyła Cratchitom indyka, podnosi pensję swojemu pracownikowi i odwiedza siostrzeńca. ', 'przyklad', 'Przykład: trzy konkretne obrazy i trzy konkretne czyny. To nie jest streszczenie całej książki, tylko sceny potrzebne do racji.'], ['Nie zmienia go sam strach, lecz to, że po raz pierwszy patrzy na swoje życie oczami innych. ', 'wyj', 'Wyjaśnienie: łączy sceny z racją. Bez tego zdania akapit byłby powierzchowny.'], ['Jego przemiana jest więc prawdziwa, bo widać ją w działaniu.', 'wniosek', 'Wniosek cząstkowy: wraca do tezy.']],
+        [['Po drugie, ', 'lacz', 'Zapowiada nowy argument.'], ['prawdziwa zmiana wymaga wysiłku i naprawiania zła. ', 'racja', 'Druga racja jest inna niż pierwsza: tam było zrozumienie, tu jest wysiłek.'], ['Jacek Soplica z „Pana Tadeusza” Adama Mickiewicza w gniewie zabija Stolnika Horeszkę. Nie ucieka jednak przed winą. Walczy za ojczyznę, zostaje mnichem i jako ksiądz Robak przygotowuje powstanie na Litwie. W bitwie zasłania Hrabiego, krewnego Horeszków. ', 'przyklad', 'Inny utwór literacki, tak jak każe temat. Podane są autor, tytuł i wydarzenia.'], ['Kiedyś kierowała nim duma, a teraz służy innym, ukrywa nazwisko i nie szuka pochwał. ', 'wyj', 'Wyjaśnienie przez kontrast: kiedyś i teraz.'], ['Dawny zabijaka staje się człowiekiem gotowym do poświęcenia.', 'wniosek', 'Wniosek cząstkowy.']],
+        [['Można powiedzieć, ', 'lacz', 'Zapowiada kontrargument.'], ['że to tylko bohaterowie książek, a w życiu ludzie wracają do starych nawyków. Rzeczywiście, zmiana nie następuje w jedną noc i nie każdemu się udaje. ', 0, 'Kontrargument. Nie jest obowiązkowy, ale pogłębia pracę.'], ['Czytelnicy od pokoleń wierzą jednak Scrooge’owi i Soplicy, bo znają podobnych ludzi z własnego otoczenia.', 0, 'Odpowiedź na kontrargument.']],
+        [['Podsumowując, ', 'lacz', 'Zapowiada zakończenie.'], ['człowiek może się zmienić, choć nikt nie zrobi tego za niego. ', 'teza', 'Powrót do tezy innymi słowami.'], ['Potrzebuje chwili, w której zobaczy prawdę o sobie, i odwagi, żeby zacząć naprawiać to, co zepsuł.', 'wniosek', 'Zakończenie zbiera oba argumenty: zrozumienie i naprawianie. Nie wprowadza niczego nowego.']]
+      ]
+    },
+    opowiadanie: {
+      temat: 'Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.',
+      f: {czas: ['Czas akcji', 'a'], miejsce: ['Miejsce akcji', 'b'], opis: ['Opis', 'c'], char: ['Charakterystyka', 'd'], dialog: ['Dialog', 'e'], retro: ['Retrospekcja', 'g'], zwrot: ['Zwrot akcji', 'f'], kulm: ['Punkt kulminacyjny', 'h'], puenta: ['Puenta', 'a']},
+      p: [
+        [['W ostatni piątek przed feriami ', 'czas', 'Czas akcji: jedno określenie wystarczy.'], ['zostałem sam w szkolnej bibliotece. ', 'miejsce', 'Miejsce akcji, potem uzupełnione szczegółami.'], ['Pachniało kurzem i mandarynkami, a za oknem śnieg padał tak gęsto, że latarnie wyglądały jak rozmazane plamy. ', 'opis', 'Krótki opis: zapach i obraz. Buduje nastrój, nie zatrzymuje akcji.'], ['Miałem dwadzieścia minut, żeby skończyć prezentację. Telefon znów zawibrował. Dziadek. Odrzuciłem połączenie.', 0, 'Problem bohatera: pośpiech i odrzucony telefon. To przygotowuje zakończenie.']],
+        [['— Dlaczego nie odbierasz? — zapytał ktoś cicho.', 'dialog', 'Dialog uruchamia akcję.']],
+        [['Na parapecie siedział jasnowłosy chłopiec w długim szaliku. Patrzył uważnie i poważnie, jakby pytanie, które zadał, było najważniejsze na świecie. ', 'char', 'Charakterystyka: wygląd i cecha (powaga, ciekawość) pokazana w zachowaniu.'], ['Od razu go poznałem. Mały Książę nigdy nie rezygnował z raz zadanego pytania.', 0, 'Bohater lektury rozpoznany po cesze z książki, a nie tylko po imieniu.']],
+        [['— Nie mam czasu — mruknąłem.', 'dialog', 'Odpowiedź, która mówi o problemie.']],
+        [['— Znałem kogoś, kto liczył gwiazdy i też nie miał czasu — westchnął. — Był bardzo samotny. ', 'dialog', 'Nawiązanie do Biznesmena. Lektura pracuje w fabule, a nie jest tylko wspomniana.'], ['Ja zostawiłem na planecie różę. Podlewałem ją i osłaniałem przed wiatrem, a jednak odszedłem, bo nie umiałem jej słuchać.', 'retro', 'Retrospekcja: krótki powrót do wydarzeń z książki.']],
+        [['Chciałem odpowiedzieć, lecz ', 0, ''], ['nagle zgasło światło. Komputer umilkł, a moja prezentacja zniknęła razem z nim. ', 'zwrot', 'Zwrot akcji: zmienia położenie bohatera.'], ['W ciemności świecił tylko telefon. Trzecie nieodebrane połączenie.', 0, 'Napięcie rośnie.']],
+        [['Serce waliło mi jak młot. Mogłem biec do informatyka i ratować pracę. Mogłem też zrobić coś innego. Popatrzyłem na chłopca, potem na ekran i nacisnąłem zieloną słuchawkę. ', 'kulm', 'Punkt kulminacyjny: decyzja w chwili największego napięcia.'], ['Dziadek siedział na przystanku. Autobus nie przyjechał, a on nie mógł iść dalej po śliskim chodniku.', 0, 'Stawka okazuje się poważniejsza niż prezentacja.']],
+        [['— Idę po ciebie! — krzyknąłem i chwyciłem kurtkę.', 'dialog', 'Decyzja zamienia się w działanie.']],
+        [['Kiedy się odwróciłem, parapet był pusty. Została na nim tylko mandarynka. Zjedliśmy ją z dziadkiem na pół, idąc powoli przez śnieg. Prezentację napisałem od nowa w niedzielę. ', 0, 'Rozwiązanie: wynika z decyzji, nie z przypadku.'], ['Komputer zapisuje pliki, ale tylko my możemy zapisać komuś swój czas.', 'puenta', 'Puenta: jedno zdanie, które wraca do tematu.']]
+      ]
+    }
+  };
+  KLOCKI.def('pis-model', {
+    opis: 'Wzorcowe wypracowanie z podświetlaniem funkcji fragmentów i komentarzami.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var M = MOD[opc.t] || MOD.rozprawka, akt = '', W = [], ch = []; host.innerHTML = '';
+      host.appendChild(el('p', 'margin:0 0 10px;font-weight:700', 'Temat: ' + M.temat));
+      var g = el('div', 'position:sticky;top:0'), tx = el('div', 'font:16.5px/1.75 Georgia,serif;margin:10px 0'), k = el('div', RAMKA); k.setAttribute('aria-live', 'polite'); host.appendChild(g); g.style.position = 'static';
+      Object.keys(M.f).forEach(function (f) { var c = KLOCKI.ui.chip(M.f[f][0], false, function () { akt = akt === f ? '' : f; ch.forEach(function (x) { KLOCKI.ui.zaznacz(x[0], x[1] === akt); }); rys(); }); ch.push([c, f]); g.appendChild(c); });
+      host.appendChild(tx); host.appendChild(k); var n = 0;
+      M.p.forEach(function (p) { var a = el('p', 'margin:0 0 .55em'); p.forEach(function (z) { var s = el('span', 'border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone', z[0]); if (z[2]) { s.style.cursor = 'pointer'; s.addEventListener('click', function () { W.forEach(function (w) { w[0].style.outline = 'none'; }); s.style.outline = '2px solid var(--accent,#0b6496)'; k.innerHTML = '<b></b> <span></span>'; k.firstChild.textContent = z[1] ? M.f[z[1]][0] + ':' : 'Komentarz:'; k.lastChild.textContent = z[2]; }); } a.appendChild(s); W.push([s, z[1]]); n += wyrazy(z[0]); }); tx.appendChild(a); });
+      function rys() { W.forEach(function (w) { var t = akt && w[1] === akt; w[0].style.background = t ? 'rgba(' + BAR[M.f[akt][1]] + ',.24)' : 'none'; w[0].style.outline = 'none'; }); var ile = W.filter(function (w) { return w[1] === akt; }).length; k.textContent = akt ? M.f[akt][0] + ': zaznaczone fragmenty: ' + ile + '. Dotknij fragmentu, żeby przeczytać komentarz.' : 'Ta praca ma ' + n + ' wyrazów. Wybierz funkcję u góry albo dotknij zdania.'; }
+      rys();
+    }
+  });
+
+  var OCE = {
+    rozprawka: {op: ['powierzchowny', 'pogłębiony'], pyt: 'Temat: Czy warto pomagać innym? Jaki to argument?', z: [
+      ['Warto pomagać innym, bo to dobre. Na przykład bohaterowie „Kamieni na szaniec” sobie pomagali. Dlatego trzeba pomagać.', 0, 'Nie ma konkretnego wydarzenia ani wyjaśnienia. „Bo to dobre” powtarza tezę innymi słowami.'],
+      ['Pomoc pokazuje, że człowiek nie jest sam nawet w najgorszej chwili. W „Kamieniach na szaniec” przyjaciele nie zostawiają aresztowanego Rudego. Ryzykują życie w akcji pod Arsenałem i odbijają go z rąk gestapo. Rudy umiera, ale wśród swoich. Pomoc miała sens, choć nie uratowała mu życia.', 1, 'Jest racja, konkretna scena, wyjaśnienie i myśl, która wychodzi poza oczywistość: pomoc ma wartość także wtedy, gdy nie kończy się sukcesem.'],
+      ['W „Opowieści wigilijnej” Scrooge był skąpy. Najpierw przyszedł Marley, potem trzy duchy. Pierwszy pokazał przeszłość, drugi teraźniejszość, a trzeci przyszłość. Potem Scrooge się obudził i kupił indyka.', 0, 'To streszczenie. Brakuje racji i odpowiedzi na pytanie, dlaczego warto pomagać.'],
+      ['Pomaganie zmienia także tego, kto pomaga. Scrooge z „Opowieści wigilijnej” był bogaty, ale samotny i ponury. Gdy wysłał Cratchitom indyka i zaczął dbać o Tima, po raz pierwszy od lat się śmiał. Dając, sam odzyskał radość i ludzi wokół siebie.', 1, 'Racja jest nieoczywista, sceny konkretne, a ostatnie zdanie wyjaśnia, co z nich wynika.'],
+      ['Uważam, że warto pomagać. Po pierwsze, pomaganie jest ważne. Po drugie, pomaganie jest potrzebne. Po trzecie, każdy może potrzebować pomocy.', 0, 'Trzy hasła zamiast argumentów. Dwa pierwsze mówią to samo. Lepiej rozwinąć jeden powód niż wyliczyć trzy.']]},
+    opowiadanie: {op: ['streszcza', 'opowiada'], pyt: 'Czy ten fragment tylko streszcza wydarzenia, czy naprawdę opowiada?', z: [
+      ['Poszliśmy do lasu, spotkaliśmy wilka, uciekliśmy i wróciliśmy do domu. Było strasznie, ale fajnie.', 0, 'Cztery zdarzenia w jednym zdaniu i nazwane emocje. Czytelnik niczego nie widzi.'],
+      ['Gałąź trzasnęła za moimi plecami. Zamarłem. Balladyna uniosła palec do ust, a w malinach coś ciężko odetchnęło.', 1, 'Jedna chwila pokazana dźwiękiem, gestem i oddechem. Napięcie rośnie bez słowa „strasznie”.'],
+      ['— Cześć — powiedział Papkin. — Cześć — powiedziałem. — Co słychać? — zapytał. — Dobrze — odpowiedziałem.', 0, 'Jest dialog, ale nic nie wnosi: nie zdradza charakteru ani nie popycha akcji. Element musi być funkcjonalny.'],
+      ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
+      ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
+  };
+  KLOCKI.def('pis-ocena', {
+    opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var O = OCE[opc.t] || OCE.rozprawka, i = 0, dob = 0; host.innerHTML = '<div class="k"></div><div class="b" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div><div class="w" aria-live="polite"></div>';
+      var K = host.querySelector('.k'), B = host.querySelector('.b'), W = host.querySelector('.w');
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
+      function start() {
+        var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', 'Fragment ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        O.op.forEach(function (n, j) { guz(n, function () {
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie, ten fragment jest inny: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
+        }); });
+      }
+      start();
+    }
+  });
+
+  var LIS = {
+    rozprawka: ['Odpowiadam dokładnie na pytanie z tematu', 'Jest teza albo hipoteza', 'Lektura obowiązkowa: autor, tytuł, konkretna scena', 'Drugi utwór, jeśli każe temat', 'Po każdym przykładzie jest wyjaśnienie', 'Zakończenie wraca do tezy', 'Sprawdzone przecinki przed „że”, „który”, „ponieważ”'],
+    opowiadanie: ['Opowiadam dokładnie o tym, co jest w temacie', 'Bohater lektury działa, a nie tylko się pojawia', 'Co najmniej 6 elementów z listy dziesięciu', 'Jest punkt kulminacyjny', 'Dialog zapisany od myślnika, każda osoba w nowej linii', 'Jeden narrator i jeden czas', 'Ostatnie zdanie wraca do tematu']
+  };
+  KLOCKI.def('pis-warsztat', {
+    opis: 'Miejsce do pisania: licznik wyrazów i akapitów, progi egzaminacyjne i lista kontrolna.', domyslne: {t: 'rozprawka'},
+    html: function (host, opc) {
+      var t = LIS[opc.t] ? opc.t : 'rozprawka', key = 'pis:' + t, S = {}; try { S = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { S = {}; } S.l = S.l || [];
+      host.innerHTML = ''; var ta = el('textarea', 'width:100%;box-sizing:border-box;min-height:230px;font:16px/1.65 Georgia,serif;padding:12px;border:1.5px solid var(--border,#cfd6dd);border-radius:10px;background:var(--surface,#fff);color:inherit;resize:vertical'); ta.id = 'pis-' + t; ta.setAttribute('aria-label', 'Twoja praca'); ta.placeholder = 'Zacznij tutaj. Nowy akapit: naciśnij Enter.'; ta.value = S.x || '';
+      var pas = el('div', 'position:relative;height:12px;border-radius:6px;background:var(--border,#dfe4ea);margin:12px 0 6px;overflow:hidden'), w = el('i', 'display:block;height:100%;width:0'), pr = el('span', 'position:absolute;top:0;bottom:0;left:' + 100 * 200 / 350 + '%;width:3px;background:var(--text,#17202b)'); pas.appendChild(w); pas.appendChild(pr);
+      var st = el('div', RAMKA), li = el('div', 'margin-top:12px'), cz = 0; st.setAttribute('aria-live', 'polite'); [ta, pas, st, li].forEach(function (x) { host.appendChild(x); });
+      li.appendChild(el('b', '', 'Sprawdź przed oddaniem'));
+      LIS[t].forEach(function (n, i) { var l = el('label', 'display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;line-height:1.45'), c = el('input', 'width:20px;height:20px;flex:none;margin:1px 0 0'); c.type = 'checkbox'; c.checked = !!S.l[i]; c.addEventListener('change', function () { S.l[i] = c.checked ? 1 : 0; zap(); }); l.appendChild(c); l.appendChild(el('span', '', n)); li.appendChild(l); });
+      function zap() { try { localStorage.setItem(key, JSON.stringify(S)); } catch (e) {} }
+      function licz() {
+        var x = ta.value, n = wyrazy(x), a = x.split(/\n+/).filter(function (z) { return z.trim(); }).length; w.style.width = Math.min(100, 100 * n / 350) + '%'; w.style.background = n > 180 ? (n >= 200 ? OK : '#d97706') : ZL;
+        var m = {}, cz0 = 'jest było bardzo mieć żeby tylko który która które przez jego jest swoje swoją kiedy także również'.split(' '); (x.toLowerCase().match(/[a-zà-ž]{4,}/g) || []).forEach(function (z) { if (cz0.indexOf(z) < 0) m[z] = (m[z] || 0) + 1; });
+        var pow = Object.keys(m).filter(function (z) { return m[z] >= 5; }).sort(function (p, q) { return m[q] - m[p]; }).slice(0, 3).map(function (z) { return '„' + z + '” ' + m[z] + ' razy'; });
+        st.innerHTML = '<b></b><div class="p"></div>'; st.firstChild.textContent = 'Wyrazy: ' + n + ', akapity: ' + a; st.lastChild.textContent = (n === 0 ? 'Kreska na pasku to 200 wyrazów, wymagane minimum.' : n <= 180 ? 'Do 180 wyrazów egzaminator ocenia tylko 3 z 8 kryteriów. Brakuje ' + (200 - n) + ' do minimum.' : n < 200 ? 'Blisko. Jeszcze ' + (200 - n) + ' do minimum.' : 'Minimum osiągnięte. Teraz sprawdź listę poniżej.') + (n >= 60 && a < 3 && t === 'rozprawka' ? ' Podziel tekst na akapity.' : '') + (pow.length ? ' Często powtarzasz: ' + pow.join(', ') + '.' : '');
+      }
+      ta.addEventListener('input', function () { licz(); clearTimeout(cz); cz = setTimeout(function () { S.x = ta.value; zap(); }, 400); });
+      licz();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* pol-viz.js — grafiki interaktywne lekcji języka polskiego (wklejane przez narzedzia/lekcja_html.py -p pol).
    Użycie w md:  @viz <id> {opcja="wartość"} | Tytuł | podpis   + obowiązkowa linia @opis.
    Katalog: polski/szablon/POL_KATALOG_GRAFIK.md. Nowa grafika: POL.define('id',{opis,mount(el,opt)}).

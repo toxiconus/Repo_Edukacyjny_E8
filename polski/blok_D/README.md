@@ -18,8 +18,8 @@ status: mapa kanoniczna; D01–D13 v3.0 po drugim audycie wewnętrznym; niezale�
 | 02 | PL.D02 | Fakt, opinia, teza, argument, przykład i wniosek | [Otwórz lekcję](lekcje/POL.04.D02.fakt_opinia_teza_argument_wniosek.md) | [Audyt](audyty/D02_AUDYT.md) |
 | 03 | PL.D03 | Wnioskowanie i łączenie informacji | [Otwórz lekcję](lekcje/POL.04.D03.wnioskowanie_i_laczenie_informacji.md) | [Audyt](audyty/D03_AUDYT.md) |
 | 04 | PL.D04 | Odpowiedź pełnym zdaniem i uzasadnienie | [Otwórz lekcję](lekcje/POL.04.D04.odpowiedz_pelna_i_uzasadnienie.md) | [Audyt](audyty/D04_AUDYT.md) |
-| 05 | PL.D05 | Rozprawka | [Otwórz lekcję](lekcje/POL.04.D05.rozprawka.md) | [Audyt](audyty/D05_AUDYT.md) |
-| 06 | PL.D06 | Opowiadanie twórcze | [Otwórz lekcję](lekcje/POL.04.D06.opowiadanie_tworcze.md) | [Audyt](audyty/D06_AUDYT.md) |
+| 05 | POL-D05 | Rozprawka | [Otwórz lekcję](lekcje/POL.04.D05.rozprawka.md) | [Audyt](audyty/D05_AUDYT.md) |
+| 06 | POL-D06 | Opowiadanie twórcze | [Otwórz lekcję](lekcje/POL.04.D06.opowiadanie_tworcze.md) | [Audyt](audyty/D06_AUDYT.md) |
 | 07 | PL.D07 | Przemówienie | [Otwórz lekcję](lekcje/POL.04.D07.przemowienie.md) | [Audyt](audyty/D07_AUDYT.md) |
 | 08 | PL.D08 | List oficjalny | [Otwórz lekcję](lekcje/POL.04.D08.list_oficjalny.md) | [Audyt](audyty/D08_AUDYT.md) |
 | 09 | PL.D09 | Krótkie formy użytkowe | [Otwórz lekcję](lekcje/POL.04.D09.krotkie_formy_uzytkowe.md) | [Audyt](audyty/D09_AUDYT.md) |

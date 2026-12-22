@@ -1,225 +1,390 @@
 ---
-kod: PL.D06
-przedmiot: język polski
-blok: D
-numer: 6
-wersja: 3.0
-poziom: E8 + rozszerzenie konkursowe
-status: W2 — GPT-6, 2026-10-09; audyt kontrolny i doprecyzowanie zapisane; niezależna recenzja zewnętrzna niepotwierdzona
-wymaga: rozpoznawanie narratora, czasu, miejsca i następstwa wydarzeń
+kod: POL-D06
+tytul: Opowiadanie na egzamin: bohater lektury, akcja, puenta
+lead: Dobre opowiadanie nie potrzebuje smoków ani wybuchów. Potrzebuje bohatera, który czegoś chce, przeszkody i decyzji. Reszta to sześć elementów z listy.
+plakietki: [[basic:E8]] [[understand:PISANIE]] [[exam:20 PUNKTÓW]]
+zakres: podstawa programowa: tworzenie wypowiedzi (opowiadanie twórcze), narrator, akcja, elementy świata przedstawionego; druga część arkusza, wypracowanie twórcze
+powiazania: rozprawka (D05), kontrola języka (D12), karty lektur (K00), Mały Książę (K09), Zemsta (K06), próbny egzamin (E01)
+poziom: E8 + konkurs
+wymaga: znajomość co najmniej dwóch lektur obowiązkowych z klas VII–VIII
+opis: Punktacja opowiadania, dziesięć elementów twórczych, plan akcji, narrator, dialog i jego zapis, bohater lektury w fabule, wzorcowe opowiadanie z komentarzem, warsztat pisania
+zrodla: Informator CKE o egzaminie z języka polskiego od roku szkolnego 2024/2025, wersja 3.0 tej lekcji
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-22; W1 zewnętrzny do zrobienia
+stopka: Język polski · lekcja D06
 ---
 
-# D06. Opowiadanie twórcze — planowanie, narracja i spójność
+::: minimum | Muszę umieć — 9 punktów
+1. Znaleźć w temacie **wszystkie** wymagania: bohatera, przygodę i to, co ma z niej wyniknąć.
+2. Zaplanować: cel bohatera, przeszkoda, decyzja, skutek.
+3. Użyć **co najmniej 6 z 10** elementów twórczych i to tak, żeby coś wnosiły.
+4. Zbudować **punkt kulminacyjny**, czyli chwilę największego napięcia.
+5. Pokazać bohatera lektury w działaniu, zgodnie z książką.
+6. Poprawnie zapisać **dialog**.
+7. Trzymać się jednego narratora i jednego czasu.
+8. Zakończyć zdaniem, które wraca do tematu.
+9. Napisać co najmniej **200 wyrazów**, podzielić je na akapity i sprawdzić.
+:::
 
-## 1. Co sprawia, że opowiadanie działa?
+## Pojęcia i oznaczenia {#pojecia}
 
-Opowiadanie przedstawia wydarzenia w określonym porządku i prowadzi czytelnika przez zmianę sytuacji bohatera. Nie wystarczy wymienić zdarzeń. Czytelnik powinien rozumieć, kto działa, czego chce, co utrudnia osiągnięcie celu i jakie skutki mają decyzje.
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **narrator** | ten, kto opowiada | „zostałem sam w bibliotece” |
+| **akcja** | ciąg wydarzeń | zgasło światło, zadzwonił telefon |
+| **zwrot akcji** | nagła zmiana położenia bohatera | znika prezentacja |
+| **punkt kulminacyjny** | chwila największego napięcia | decyzja: odebrać czy nie |
+| **retrospekcja** | powrót do wcześniejszych wydarzeń | „Rok wcześniej…” |
+| **monolog** | dłuższa wypowiedź jednej osoby, także w myślach | „Co ja najlepszego zrobiłem?” |
+| **puenta** | celne zakończenie, które nadaje sens | ostatnie zdanie |
 
-## 2. Elementy planu
+## Przypomnienie {#przypomnienie}
 
-1. Bohater i jego cel lub potrzeba.
-2. Miejsce i czas wydarzeń.
-3. Sytuacja początkowa.
-4. Zdarzenie, które zakłóca zwykły bieg rzeczy.
-5. Narastanie problemu i decyzje bohatera.
-6. Punkt kulminacyjny — moment największego napięcia lub rozstrzygnięcia.
-7. Rozwiązanie konfliktu.
-8. Zakończenie wynikające z wydarzeń.
+1) Kto mówi „ja” w opowiadaniu z narratorem pierwszoosobowym? 2) Jakim znakiem zaczyna się wypowiedź w dialogu? 3) Wymień dwie cechy Papkina z „Zemsty”.
 
-Nie każdy tekst musi mieć identyczną konstrukcję. Ważne, aby wymagane elementy z polecenia były obecne i sensownie włączone w historię.
+::: odp | Sprawdź
+1) Uczestnik wydarzeń. 2) Myślnikiem. 3) Na przykład tchórzliwy i chełpliwy.
+:::
 
-## 3. Narrator i punkt widzenia
+## 1 | Za co są punkty {#punkty}
 
-Narrator pierwszoosobowy opowiada z perspektywy „ja”; jego wiedza może być ograniczona do własnych obserwacji i wspomnień. Narrator trzecioosobowy mówi o bohaterach w trzeciej osobie, ale nie zawsze wie wszystko — może śledzić perspektywę jednej postaci albo znać myśli wielu bohaterów.
+Za język, ortografię, interpunkcję, styl i kompozycję punkty są takie same jak w rozprawce (tabela w lekcji D05). Różnica jest w jednym, najważniejszym kryterium: **elementy twórcze, 5 punktów**.
 
-Nie zmieniaj bez powodu osoby narracji ani zakresu wiedzy narratora. Jeśli bohater nie widział wydarzenia i nikt mu o nim nie opowiedział, nie może relacjonować go jak bezpośredni świadek.
-
-## 4. Opis, dialog i wydarzenie
-
-- **Opis** buduje obraz miejsca, postaci lub atmosfery.
-- **Dialog** pokazuje relację, konflikt, informację lub decyzję.
-- **Narracja zdarzeń** przesuwa akcję do przodu.
-- **Refleksja** pokazuje, jak bohater rozumie doświadczenie.
-
-Każdy element powinien pełnić funkcję. Długi opis nie zastąpi akcji, a dialog nie powinien służyć wyłącznie przekazaniu czytelnikowi informacji, którą postacie już znają.
-
-## 5. Czas i logika
-
-Utrzymuj czytelny porządek zdarzeń. Możesz użyć retrospekcji, ale zaznacz przejście do przeszłości. Sprawdzaj zgodność czasów, następstwo przyczyn i skutków oraz motywacje bohaterów. Zakończenie nie powinno pojawiać się bez przygotowania ani rozwiązywać konfliktu przypadkowym wydarzeniem, które nie ma związku z historią.
-
-## 6. Ćwiczenie modelowe
-
-Początek: „Kiedy otworzyłam zeszyt, zauważyłam, że ktoś dopisał na ostatniej stronie krótką wiadomość”.
-
-Przygotuj plan zawierający: miejsce i sytuację początkową, treść wiadomości, problem, dwie decyzje bohaterki, punkt kulminacyjny i zakończenie wynikające z wcześniejszych zdarzeń.
-
-### Przykładowy szkielet
-- Bohaterka przygotowuje się do prezentacji i znajduje wiadomość.
-- Wiadomość wskazuje na zagubiony przedmiot potrzebny całej klasie.
-- Bohaterka zastanawia się, czy powiedzieć nauczycielowi, czy najpierw sprawdzić wskazówkę.
-- Pierwsza decyzja prowadzi do nowego tropu; druga — do konfrontacji z osobą, która zostawiła notatkę.
-- W punkcie kulminacyjnym okazuje się, że wiadomość była próbą naprawienia wcześniejszego błędu.
-- Zakończenie pokazuje konsekwencję decyzji i zmianę w relacji bohaterów.
-
-To tylko jedna możliwość; inne rozwiązania są poprawne, jeśli są logiczne i spełniają polecenie.
-
-## 7. Ćwiczenia
-
-1. Napisz trzy różne pomysły na zdarzenie zakłócające sytuację początkową.
-2. Ułóż sześć wydarzeń w logicznej kolejności i wskaż punkt kulminacyjny.
-3. Napisz dialog, w którym konflikt jest widoczny bez bezpośredniego nazwania emocji.
-4. Przeredaguj zakończenie, które rozwiązuje problem przypadkowym pojawieniem się nieznanej wcześniej postaci.
-5. Napisz opowiadanie do podanego początku, pamiętając o wszystkich wymaganiach polecenia.
-
-## 8. Lista kontroli
-
-- [ ] Spełniłem wszystkie elementy polecenia.
-- [ ] Bohater ma cel, problem lub motywację.
-- [ ] Wydarzenia wynikają z siebie.
-- [ ] Narrator zachowuje spójny punkt widzenia.
-- [ ] Dialogi brzmią naturalnie i pełnią funkcję.
-- [ ] Opisy wspierają akcję.
-- [ ] Punkt kulminacyjny jest przygotowany.
-- [ ] Zakończenie wynika z historii.
-- [ ] Sprawdziłem czasy, formy gramatyczne, akapity i interpunkcję.
-
-## 9. Samoocena
-
-Zaznacz, czy potrafisz samodzielnie zaplanować konflikt, utrzymać punkt widzenia narratora, budować napięcie, wykorzystywać dialog i opis oraz napisać zakończenie wynikające z działań bohaterów. Punktacja ćwiczeń może być dostosowana do polecenia; nie jest oficjalną punktacją CKE.
-
-## 10. Jak budować napięcie bez chaosu?
-
-Napięcie rośnie, gdy czytelnik rozumie, czego bohater chce, co może stracić i dlaczego rozwiązanie nie jest natychmiastowe. Możesz stopniowo ujawniać informacje, ale nie ukrywaj podstawowych faktów tylko po to, by historia była zagadkowa. Zaskoczenie powinno wynikać z wcześniejszych wskazówek.
-
-### Ćwiczenie: trzy wersje tego samego zdarzenia
-
-Zdarzenie: bohater otrzymuje nieoczekiwaną wiadomość.
-1. Wersja realistyczna — wiadomość zmienia plan dnia.
-2. Wersja przygodowa — wiadomość prowadzi do poszukiwania zaginionego przedmiotu.
-3. Wersja obyczajowa — wiadomość zmusza bohatera do przyznania się do błędu.
-
-W każdej wersji zaplanuj przyczynę, decyzję i skutek. Niech konflikt wynika z sytuacji, a nie z przypadkowego nieszczęścia.
-
-## 11. Dialog i zapis
-
-Dialog powinien zmieniać sytuację: ujawniać konflikt, dostarczać informacji, pokazywać relację lub prowadzić do decyzji. Unikaj rozmów, w których postacie mówią sobie nawzajem rzeczy, które obie już wiedzą, wyłącznie po to, by poinformować czytelnika.
-
-Po napisaniu dialogu sprawdź zapis wypowiedzi, myślniki, akapity oraz rozróżnienie wypowiedzi bohatera od komentarza narratora. Przy dłuższym opowiadaniu skontroluj także, czy wiadomo, kto mówi.
-
-## 12. Ćwiczenie naprawcze
-
-Zakończenie: „Wtedy nagle pojawił się nieznajomy, który miał klucz do wszystkich drzwi, otworzył je i problem zniknął”.
-
-Popraw zakończenie tak, by rozwiązanie wynikało z wcześniejszych działań bohatera. Możesz wprowadzić wcześniej wskazówkę, wykorzystać decyzję postaci albo sprawić, że bohater sam rozwiąże problem. Uzasadnij, dlaczego nowa wersja jest bardziej wiarygodna.
-
-## 13. Pełne ćwiczenie z planem i kryteriami
-
-Napisz opowiadanie, w którym bohater musi zdecydować, czy powiedzieć prawdę, choć może ponieść konsekwencje. Ustal przed pisaniem:
-- czego bohater się obawia;
-- co się stanie, jeśli przemilczy sprawę;
-- co się stanie, jeśli ją ujawni;
-- kto lub co utrudnia decyzję;
-- jaki moment będzie punktem kulminacyjnym;
-- jak zakończenie pokaże skutki wyboru.
-
-Po napisaniu odpowiedz: czy decyzja bohatera wynika z jego charakteru i sytuacji? Czy czytelnik rozumie, dlaczego wybór jest trudny? Czy zakończenie nie usuwa problemu bez konsekwencji? Jeśli odpowiedź na któreś pytanie brzmi „nie”, popraw plan i odpowiedni fragment.
-
-## 14. Kryteria oceny pracy
-
-Przy ocenie treningowej sprawdź zgodność z poleceniem, logikę fabuły, spójność narracji, wykorzystanie opisu/dialogu, wiarygodność motywacji, kompozycję i poprawność językową. Nie oceniaj opowiadania wyłącznie według liczby wydarzeń lub długości dialogu. Rubryka jest autorska; wymagania konkretnego zadania mają pierwszeństwo.
-
-
-
-## 15. Pełna procedura planowania opowiadania
-
-Przed pisaniem nie musisz znać każdego zdania, ale powinieneś znać logikę historii. Zapisz w punktach:
-
-1. **Bohater:** czego chce, czego się obawia, co wie na początku?
-2. **Cel:** co bohater próbuje osiągnąć?
-3. **Przeszkoda:** co utrudnia osiągnięcie celu i dlaczego nie da się tego natychmiast ominąć?
-4. **Stawka:** co bohater może stracić lub zyskać?
-5. **Decyzje:** jakie działania podejmie i jakie przyniosą skutki?
-6. **Punkt zwrotny:** jaka informacja lub decyzja zmienia bieg wydarzeń?
-7. **Kulminacja:** w którym momencie konflikt osiąga najwyższe napięcie?
-8. **Rozwiązanie:** co kończy konflikt i jak wynika z wcześniejszych zdarzeń?
-9. **Zmiana:** czego bohater się dowiaduje lub czego się uczy?
-
-Jeśli nie umiesz odpowiedzieć na pytania 2–4, historia może nie mieć wyraźnego konfliktu. Jeśli rozwiązanie nie wynika z decyzji bohatera ani z wcześniej zapowiedzianych okoliczności, zakończenie może wyglądać na przypadkowe.
-
-## 16. Plan scen — prosty sposób kontroli przyczynowości
-
-Dla każdej sceny wypełnij cztery pola:
-
-| Pole | Pytanie |
+| Punkty | Czego potrzeba |
 |---|---|
-| Cel sceny | Co bohater chce osiągnąć w tej scenie? |
-| Przeszkoda | Co mu to utrudnia? |
-| Zmiana | Co jest inne po zakończeniu sceny? |
-| Następstwo | Dlaczego kolejna scena wynika z tej? |
+| **5** | funkcjonalna narracja, logiczny ciąg zdarzeń, urozmaicona fabuła i **co najmniej 6** elementów z listy |
+| 3 | logiczny ciąg zdarzeń, prosta fabuła i **co najmniej 4** elementy |
+| 1 | drobne usterki logiczne, bardzo prosta fabuła |
 
-Jeśli scena nie wnosi nowej informacji, nie zmienia relacji ani nie przesuwa akcji, skróć ją lub połącz z inną. Nie każda scena musi być dynamiczna; spokojny opis może budować nastrój, jeśli ma funkcję.
+**Lista dziesięciu elementów:**
 
-## 17. Modelowe opowiadanie — przykład pełnego przebiegu
+1. opis
+2. charakterystyka bohatera
+3. czas akcji
+4. miejsce akcji
+5. zwrot akcji
+6. punkt kulminacyjny
+7. dialog
+8. monolog
+9. retrospekcja
+10. puenta
 
-**Temat treningowy:** „Napisz opowiadanie o sytuacji, w której bohater musiał zdecydować, czy powiedzieć prawdę”.
+Cztery masz prawie za darmo: czas, miejsce, dialog i opis. Dołóż punkt kulminacyjny i puentę, a jest sześć.
 
-### Ostatnia strona zeszytu
+::: karta warning | Element musi być funkcjonalny
+Dialog „— Cześć. — Cześć. — Co słychać?” nie liczy się tylko dlatego, że jest. Funkcjonalny znaczy: popycha akcję, buduje nastrój albo pokazuje charakter.
+:::
 
-Kiedy otworzyłam zeszyt, zauważyłam, że ktoś dopisał na ostatniej stronie krótką wiadomość: „Sprawdź pudełko pod mapą. Zanim będzie za późno”. Pismo było nierówne, jakby autor spieszył się albo pisał w niewygodnej pozycji. Przez chwilę pomyślałam, że to żart, ale przypomniałam sobie o zaginionym pendrivie z prezentacją naszej grupy.
+::: karta warning | Lektura obowiązkowa jest konieczna
+Praca bez bohatera albo wydarzeń z lektury wskazanej w poleceniu dostaje **0 punktów za całość**. Samo imię nie wystarczy. Pokaż, że znasz książkę.
+:::
 
-Prezentację mieliśmy pokazać następnego dnia. Od rana wszyscy szukali pliku, a Kuba — który odpowiadał za zapisanie końcowej wersji — powtarzał, że oddał pendrive nauczycielce. Nie byłam pewna, czy mówi prawdę. Poprzedniego dnia widziałam, jak chował coś do kieszeni, kiedy po lekcji zostaliśmy sami w sali. Wtedy nie zwróciłam na to uwagi.
+## 2 | Rozkoduj temat {#temat}
 
-Po zajęciach wróciłam do klasy. Pod ścienną mapą stało kartonowe pudełko z materiałami do geografii. W środku leżały kredki, stare karty i pendrive. Obok znalazłam kartkę z krótkim zdaniem: „Przepraszam. Chciałem tylko poprawić jeden slajd, a potem bałem się przyznać, że zabrałem go do domu”. Rozpoznałam pismo Kuby.
+*Napisz opowiadanie o spotkaniu z bohaterem wybranej lektury obowiązkowej. Wspólna przygoda przekonała Cię, że warto mieć czas dla innych.*
 
-Mogłam zabrać pendrive i udawać, że sprawa sama się rozwiązała. Wiedziałam jednak, że grupa spędziła pół dnia na poszukiwaniach, a Kuba nadal nie powiedział prawdy. Z drugiej strony bałam się, że jeśli zgłoszę sprawę, stracimy do siebie zaufanie. W końcu schowałam pendrive do kieszeni i poszłam do biblioteki, gdzie czekał na mnie Kuba.
+Tu są **trzy** wymagania i każde musi się pojawić:
 
-— Znalazłam go — powiedziałam, kładąc urządzenie na stole. — Ale musimy powiedzieć grupie, co się stało.
+1. spotkanie z bohaterem lektury obowiązkowej,
+2. **wspólna przygoda**, a nie tylko rozmowa,
+3. przekonanie, że warto mieć czas dla innych: to jest twoja puenta.
 
-Kuba spuścił wzrok. Przez chwilę milczał, a potem przyznał, że zabrał pendrive, żeby poprawić prezentację, i zapomniał go oddać. Nie próbowałam go usprawiedliwiać, ale zaproponowałam, żeby sam wyjaśnił to pozostałym. Zgodził się, choć wiedział, że będą źli.
+Zacznij od punktu trzeciego. Gdy wiesz, dokąd historia ma dojść, łatwiej wymyślić drogę.
 
-Następnego dnia prezentacja odbyła się bez problemów. Kuba przeprosił grupę i od razu zaproponował, że po wystąpieniu prześle wszystkim kopię pliku. Nie wszyscy od razu mu wybaczyli, ale przynajmniej nie musieli już zgadywać, co się stało. Zrozumiałam, że powiedzenie prawdy nie zawsze usuwa konsekwencje. Czasem jednak pozwala przestać je powiększać.
+## 3 | Wykład — z czego robi się historia {#wyklad}
 
-### Analiza modelu
-- **Sytuacja początkowa:** pojawia się tajemnicza wiadomość i problem z pendrivem.
-- **Cel bohaterki:** odnaleźć przedmiot i zdecydować, co zrobić z prawdą.
-- **Przeszkoda:** obawa przed konfliktem i niepewność co do roli Kuby.
-- **Punkt zwrotny:** odnalezienie pendrive’a i przyznanie się w wiadomości.
-- **Kulminacja:** decyzja bohaterki, by porozmawiać z Kubą i ujawnić sytuację grupie.
-- **Rozwiązanie:** Kuba przyznaje się i przeprasza; relacja nie zostaje magicznie naprawiona, lecz problem przestaje być ukrywany.
-- **Narracja:** pierwszoosobowa, ograniczona do wiedzy narratorki; nie opisuje ona bezpośrednio myśli Kuby, dopóki ten ich nie ujawnia.
-- **Zakończenie:** wynika z decyzji postaci i podsumowuje doświadczenie.
+„Poszedłem do sklepu, kupiłem chleb i wróciłem.” To ciąg zdarzeń, ale nie historia. Dodaj jedną rzecz: „Poszedłem po chleb, a w sklepie zorientowałem się, że nie mam pieniędzy, które mama dała na lekarstwa”. Teraz czytelnik chce wiedzieć, co dalej. Pojawiła się **przeszkoda** i **stawka**, czyli to, co można stracić.
 
-## 18. Jak rozwijać scenę, a nie streszczać wydarzenia
+Każda historia odpowiada na cztery pytania:
 
-Streszczenie: „Poszłam do klasy, znalazłam pendrive, porozmawiałam z Kubą i wszystko się wyjaśniło”.
+1. Czego bohater **chce**?
+2. Co mu **przeszkadza**?
+3. Jaką **decyzję** podejmuje?
+4. Co się przez to **zmienia**?
 
-Scena: pokazuje miejsce, konkretną czynność, przeszkodę, reakcję bohatera i decyzję. Nie oznacza to, że każde wydarzenie należy opisywać szczegółowo. Najważniejsze sceny — punkt zwrotny, decyzja i kulminacja — zwykle zasługują na większe rozwinięcie niż przejścia między miejscami.
+Wydarzenia łącz słowem **„więc”** albo **„ale”**, a nie „a potem”. *Chciałem skończyć prezentację, **ale** zgasło światło, **więc** zauważyłem telefon.* Gdy między zdarzeniami pasuje tylko „a potem”, to znaczy, że nie wynikają z siebie.
 
-**Ćwiczenie:** wybierz jedno zdanie streszczenia ze swojego opowiadania i rozwiń je w 5–8 zdaniach. Dodaj tylko te szczegóły, które budują napięcie, ujawniają charakter lub zmieniają sytuację.
+@klocek pol-budowa {t="opowiadanie"} | Sprawdź, czy plan spełnia temat
+@opis Plan opowiadania o spotkaniu ze Scrooge’em złożony z pięciu części: spotkanie, wspólna przygoda, znajomość lektury, ważne słowa i zmiana. Przyciski włączają i wyłączają części, a pod spodem widać, którego wymagania z tematu brakuje. Wniosek: plan musi odpowiadać każdemu elementowi polecenia.
 
-## 19. Pułapki kompozycyjne i językowe
+::: karta understand | W skrócie — mała historia wystarczy
+Masz około 250 wyrazów. To jedno miejsce, dwie lub trzy osoby i jedna noc albo jedno popołudnie. Podróż przez pięć krain zamieni się w streszczenie.
+:::
 
-- **Nadmierny wstęp:** kilka akapitów o pogodzie, zanim pojawi się problem. Rozpocznij od szczegółu, który ma znaczenie.
-- **Bohater bez celu:** wydarzenia przydarzają się postaci, ale nie wiadomo, czego chce.
-- **Przypadkowy ratunek:** nieznana postać lub przedmiot rozwiązuje konflikt bez wcześniejszego przygotowania.
-- **Niewiarygodna zmiana:** bohater podejmuje skrajnie inną decyzję bez pokazania przyczyny.
-- **Zmiana narratora:** tekst zaczyna się od „ja”, a następnie bez uzasadnienia opisuje myśli wszystkich postaci.
-- **Dialog informacyjny:** postacie wyjaśniają sobie oczywistości tylko po to, by czytelnik poznał tło.
-- **Nagłe zakończenie:** konflikt zostaje zamknięty, ale nie widać skutków decyzji.
-- **Nadużywanie przysłówków i przymiotników:** emocje są nazywane, ale nie pokazuje się zachowania, które je ujawnia.
+## 4 | Wykład — pokaż, zamiast nazywać {#pokaz}
 
-## 20. Kontrola po drugim cyklu
+„Bałem się” to informacja. „Klucz trzy razy wypadł mi z ręki” to obraz. W pierwszym zdaniu czytelnik dowiaduje się o strachu, w drugim sam go zauważa. I właśnie wtedy zaczyna mu zależeć.
 
-- [x] Dodano planowanie celu, przeszkody, stawki, decyzji, kulminacji i zmiany bohatera.
-- [x] Dodano pełne opowiadanie modelowe oraz analizę narratora i przyczynowości.
-- [x] Zakończenie nie usuwa konsekwencji i wynika z decyzji postaci.
-- [x] Dodano narzędzie do sprawdzania funkcji każdej sceny.
-- [ ] Pozostaje niezależna recenzja polonistyczna i sprawdzenie wymagań aktualnego egzaminu.
+| Nazwane | Pokazane |
+|---|---|
+| Był zły. | Zatrzasnął zeszyt tak, że podskoczył kubek. |
+| Było zimno. | Oddech zamieniał się w parę. |
+| Papkin był tchórzem. | Gdy drzwi skrzypnęły, siedział już pod stołem. |
+| Zrobiło mi się głupio. | Nagle zaczęły mnie interesować własne buty. |
 
-## AUDYT W2 — wynik (GPT-6, 2026-10-09)
+Nie rób tego w każdym zdaniu. Wybierz dwie, trzy najważniejsze chwile, przede wszystkim punkt kulminacyjny. Resztę opowiedz krótko.
 
-**Doprecyzowanie kontrolne:** Opowiadanie twórcze powinno spełniać wszystkie elementy polecenia; fabuła, dialog, opis i puenta mają być funkcjonalne, a nie dodane mechanicznie.
+@klocek pis-ocena {t="opowiadanie"} | Streszcza czy opowiada?
+@opis Pięć krótkich fragmentów opowiadań, między innymi ucieczka przed wilkiem, scena w malinach z Balladyną i przechwałki Papkina. Pod każdym dwa przyciski: streszcza i opowiada. Po wyborze pojawia się ocena z wyjaśnieniem, na przykład pusty dialog albo przypadkowe rozwiązanie. Na końcu liczba trafnych ocen. Wniosek: dobry fragment pokazuje jedną chwilę dźwiękiem, gestem lub ważną wypowiedzią.
 
-- Kontrola zakresu: zadanie należy rozwiązywać zgodnie z konkretnym poleceniem; szablon nie zastępuje realizacji tematu.
-- Kryteria i punktacje w ćwiczeniach są treningowe, chyba że plik wyraźnie cytuje oficjalny dokument. Nie przedstawiać ich jako oficjalnej punktacji CKE.
-- Źródło do kontroli aktualnych wymagań: https://egzaminy.gov.pl/cke/egzamin-osmoklasisty/informatory; informator język polski: https://bip.cke.gov.pl/attachments/download/9824.
+## 5 | Bohater lektury w twojej historii {#bohater}
+
+Bohater ma być **rozpoznawalny bez imienia**. Zanim zaczniesz, wypisz trzy rzeczy: cechę, przedmiot albo zwyczaj i wydarzenie z książki.
+
+| Bohater | Cecha | Szczegół | Wydarzenie, do którego możesz nawiązać |
+|---|---|---|---|
+| Mały Książę | dociekliwy, wrażliwy | nie porzuca zadanego pytania | róża, lis, biznesmen |
+| Scrooge | skąpy, potem hojny | liczenie pieniędzy | trzy duchy, indyk |
+| Papkin | chełpliwy tchórz | opowieści o wyczynach | testament, wizyta u Rejenta |
+| Balladyna | ambitna, bezwzględna | plama na czole | malinowy las |
+| Zośka | opanowany, odpowiedzialny | plan każdej akcji | akcja pod Arsenałem |
+
+::: karta warning | Zgodnie z książką
+Nie zmieniaj faktów z lektury: Alina ginie z ręki Balladyny, a nie Kirkora. Jeden lub dwa błędy rzeczowe zabierają punkt za znajomość lektury. Możesz natomiast wymyślić **nową** przygodę, jeśli bohater zachowuje się w niej tak, jak w książce.
+:::
+
+## 6 | Narrator i czas {#narrator}
+
+Na egzaminie najwygodniejszy jest narrator **pierwszoosobowy** i czas **przeszły**: „zauważyłam”, „pobiegliśmy”. Taki narrator zna tylko swoje myśli. Nie napisze: „Scrooge pomyślał, że…”, ale może napisać: „Scrooge zmarszczył brwi, jakby coś sobie przypomniał”.
+
+Typowy błąd to przeskok: „Wszedłem do sali i **widzę** duży stół”. Wybierz jeden czas i trzymaj się go do końca.
+
+## 7 | Zapis dialogu {#dialog}
+
+Każda wypowiedź zaczyna się od **nowej linii i myślnika**. O kropce i wielkiej literze decyduje to, co stoi po drugim myślniku.
+
+| Sytuacja | Zapis |
+|---|---|
+| słowo o mówieniu | — Chodź ze mną — szepnął lis. |
+| pytanie lub wykrzyknik | — Kto tam? — zapytała cicho. |
+| inna czynność | — Nie wiem. — Wzruszył ramionami. |
+| wypowiedź przerwana | — Znam to miejsce — powiedział. — Byłem tu kiedyś. |
+
+- Po **powiedział, szepnął, zapytał**: przed myślnikiem bez kropki, dalej mała litera.
+- Gdy narrator opisuje **inną czynność**: przed myślnikiem kropka, dalej wielka litera.
+
+::: karta understand | W skrócie — czym zastąpić „powiedział”
+odparł, szepnął, mruknął, zawołał, westchnął, przyznał, zaprotestował, dodał. Nie w każdej linijce: przy krótkiej wymianie zdań często wystarczą same myślniki.
+:::
+
+## 8 | Wzorcowe opowiadanie z komentarzem {#model}
+
+@klocek pis-model {t="opowiadanie"} | Znajdź dziesięć elementów
+@opis Pełne opowiadanie o spotkaniu z Małym Księciem w szkolnej bibliotece: narrator odrzuca telefon dziadka, bo spieszy się z prezentacją, chłopiec pyta, dlaczego nie odbiera, gaśnie światło, prezentacja znika, a narrator w końcu odbiera i idzie po dziadka stojącego na przystanku. Przyciski podświetlają czas, miejsce, opis, charakterystykę, dialog, retrospekcję, zwrot akcji, punkt kulminacyjny i puentę. Dotknięcie zdania pokazuje komentarz. Wniosek: w krótkiej historii mieści się dziewięć elementów i każdy coś wnosi.
+
+Spróbuj odpowiedzieć: gdzie jest przeszkoda? Jaka jest stawka? Które zdanie wraca do tematu? W tym tekście nie ma monologu, a mimo to elementów jest dość.
+
+## 9 | Początek i puenta {#poczatek}
+
+**Zacznij w środku sytuacji**, a nie od pobudki rano. „Trzecie nieodebrane połączenie” wciąga szybciej niż „Pewnego dnia wstałem i umyłem zęby”.
+
+**Puenta** to jedno, dwa zdania. Dobre sposoby:
+
+- wróć do przedmiotu z początku: telefon, zeszyt, mandarynka,
+- powiedz, co się zmieniło w twoim zachowaniu,
+- odwróć zdanie, które padło wcześniej.
+
+Unikaj zakończenia „i wtedy się obudziłem”. Kasuje ono całą historię, a z nią przekonanie, o które pyta temat.
+
+## 10 | Twój warsztat {#warsztat}
+
+Wybierz temat:
+
+1. Spotykasz bohatera lektury obowiązkowej, który potrzebuje twojej pomocy. Wspólna przygoda uczy cię odwagi.
+2. Znajdujesz przedmiot należący do bohatera lektury obowiązkowej. Oddanie go okazuje się trudniejsze, niż myślisz.
+3. Razem z bohaterem lektury obowiązkowej musisz pogodzić dwie skłócone osoby.
+
+Plan na kartce: **chcę, ale, więc, zmiana**. Dopiero potem pisz.
+
+@klocek pis-warsztat {t="opowiadanie"} | Pisz tutaj, licznik liczy sam
+@opis Pole tekstowe do napisania opowiadania. Pod nim pasek z kreską przy 200 wyrazach: czerwony do 180, pomarańczowy do 199, zielony od 200. Dalej liczba wyrazów i akapitów, uwagi o długości i słowa powtórzone co najmniej pięć razy. Na dole lista siedmiu punktów do odhaczenia, między innymi sześć elementów, punkt kulminacyjny i zapis dialogu. Tekst zapisuje się w tej przeglądarce. Wniosek: długość kontroluje licznik, a treść lista.
+
+## 11 | Klinika błędów {#klinika}
+
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| wstęp na pół strony o pogodzie | jedno zdanie opisu i akcja | Zabraknie miejsca na punkt kulminacyjny. |
+| bohater lektury tylko się wita | bohater coś robi i mówi po swojemu | Lektura ma pracować w fabule. |
+| „Wszedłem i widzę” | „Wszedłem i zobaczyłem” | Jeden czas. |
+| „— Idę. — powiedział.” | „— Idę — powiedział.” | Przed słowem o mówieniu nie ma kropki. |
+| ratunek z nieba | ratunek przygotowany wcześniej | Rozwiązanie ma wynikać z decyzji. |
+| „Było super i fajnie” | konkretny obraz | Styl opowiadania to nie wiadomość do kolegi. |
+| brak wspólnej przygody | wydarzenie, w którym działacie razem | To element tematu. |
+:::
+
+::: mity
+Opowiadanie jest łatwiejsze niż rozprawka. || Jest inne. Trzeba pilnować planu i lektury tak samo.
+Musi się dużo dziać. || Jedna dobrze pokazana chwila daje więcej niż pięć pościgów.
+W opowiadaniu nie trzeba znać lektury. || Bez niej praca dostaje zero.
+:::
+
+## 12 | Mapa pojęć {#mapa}
+
+::: drzewo
+- Opowiadanie
+  - plan
+    - czego chce bohater
+    - przeszkoda i stawka
+    - decyzja
+    - zmiana
+  - elementy (co najmniej 6)
+    - czas, miejsce, opis
+    - charakterystyka, dialog, monolog
+    - zwrot akcji, punkt kulminacyjny
+    - retrospekcja, puenta
+  - lektura
+    - cecha, szczegół, wydarzenie
+  - zapis
+    - jeden narrator, jeden czas
+    - dialog od myślnika
+:::
+
+## 13 | Zadania {#zadania}
+
+::: karta exam | Zadanie 1 (0–3)
+Nazwij elementy: (a) „Dwa dni wcześniej sam schowałem ten klucz.” (b) „Nagle podłoga się zapadła.” (c) „Od tamtej pory zawsze pukam, zanim ocenię.”
+:::
+::: odp | Rozwiązanie
+(a) retrospekcja, (b) zwrot akcji, (c) puenta. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 2 (0–3)
+Zapisz poprawnie dialog: Chodź szybciej zawołał Papkin nie bój się on też się bał.
+:::
+::: odp | Przykładowe rozwiązanie
+— Chodź szybciej! — zawołał Papkin. — Nie bój się!
+On też się bał.
+**1 pkt** za myślniki, **1 pkt** za wielkie i małe litery, **1 pkt** za oddzielenie słów narratora.
+:::
+
+::: karta exam | Zadanie 3 (0–2)
+Pokaż, zamiast nazywać: „Byłam zdenerwowana przed występem”. Napisz jedno lub dwa zdania.
+:::
+::: odp | Przykładowe rozwiązanie
+Po raz czwarty sprawdziłam, czy mam kartkę. Miałam, w drugiej ręce, zgniecioną w kulkę.
+**1 pkt** za konkret (gest, dźwięk, przedmiot), **1 pkt** za brak nazwanej emocji.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+Popraw zakończenie: „Wtedy pojawił się nieznajomy, który miał klucz do wszystkich drzwi, i problem zniknął”.
+:::
+::: odp | Przykładowe rozwiązanie
+Przypomniałem sobie klucz, który rano znalazłem przy furtce i wsunąłem do kieszeni. Drżącą ręką włożyłem go do zamka. Pasował.
+Klucz trzeba wcześniej wspomnieć, na przykład w pierwszym akapicie.
+**1 pkt** za rozwiązanie zależne od bohatera, **1 pkt** za wcześniejsze przygotowanie, **1 pkt** za napięcie.
+:::
+
+::: karta exam | Zadanie 5 (0–20)
+Napisz w warsztacie całe opowiadanie na jeden z trzech tematów.
+:::
+::: odp | Jak ocenić samodzielnie
+Na marginesie wpisz nazwę każdego użytego elementu: potrzebujesz sześciu. Podkreśl zdania, z których widać, że znasz lekturę: powinny być co najmniej trzy. Zakreśl czasowniki i sprawdź, czy są w jednym czasie. Porównaj ostatnie zdanie z tematem.
+:::
+
+## 14 | Poziom konkursowy {#konkurs}
+
+::: adv | Przedmiot, który prowadzi historię | konkurs
+Wprowadź na początku drobny przedmiot i użyj go trzy razy: najpierw jako szczegół, potem jako przeszkodę lub pomoc, a na końcu jako znak zmiany. W tekście wzorcowym pracują tak telefon i mandarynka.
+
+**Pułapka:** przedmiot, który pojawia się raz i znika, tylko odwraca uwagę.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Napisz tę samą chwilę (Mały Książę opuszcza swoją planetę) z dwóch punktów widzenia: Księcia i róży. Po trzy zdania.
+
+**Przykładowe rozwiązanie.** *Książę:* Podlałem ją ostatni raz. Klosz stał obok, ale powiedziała, że już go nie potrzebuje. Nie odwróciłem się, bo wtedy bym został. *Róża:* Kaszlnęłam, żeby nie zauważył, że płaczę. Tyle razy prosiłam o klosz, a teraz nie umiałam poprosić, żeby nie odchodził. Patrzyłam na cztery kolce i po raz pierwszy wydały mi się śmieszne.
+
+**Punktacja:** po 1 pkt za spójny punkt widzenia, 1 pkt za zgodność z lekturą, 1 pkt za emocje pokazane, a nie nazwane. **Pułapka:** narrator pierwszoosobowy nie zna myśli drugiej postaci.
+:::
+
+## 15 | Test {#test}
+
+::: test
+? Ile elementów twórczych potrzeba, żeby walczyć o 5 punktów?
++ co najmniej 6
+- co najmniej 4
+- wszystkie 10
+- 3
+! Cztery wystarczają na poziom 3 punktów.
+? Który zapis jest poprawny?
++ — Poczekaj na mnie — poprosiła Alina.
+- — Poczekaj na mnie. — poprosiła Alina.
+- — Poczekaj na mnie — Poprosiła Alina.
+- Poczekaj na mnie, poprosiła Alina.
+! Przed słowem o mówieniu nie stawia się kropki, a dalej jest mała litera.
+? Punkt kulminacyjny to
++ chwila największego napięcia, zwykle decyzja
+- pierwsze zdanie
+- opis miejsca
+- ostatnie zdanie z morałem
+! Ostatnie zdanie to puenta.
+? Temat wymaga wspólnej przygody z bohaterem lektury. Uczeń opisał rozmowę na ławce. Co się stanie?
++ straci punkty za realizację tematu
+- nic, rozmowa też jest przygodą
+- dostanie więcej punktów za dialog
+- praca nie będzie oceniona za język
+! Pominął element polecenia.
+? Które zdanie pokazuje emocję, zamiast ją nazywać?
++ Kubek zadzwonił o zęby.
+- Byłem przerażony.
+- Bardzo się bałem.
+- To było straszne.
+! Czytelnik sam widzi drżące ręce.
+:::
+
+## 16 | Słownik {#slownik}
+
+::: slownik
+Opowiadanie twórcze :: wymyślona historia o wydarzeniach ułożonych w logiczny ciąg
+Narrator pierwszoosobowy :: opowiada jako „ja”, zna tylko własne myśli
+Zwrot akcji :: nagłe wydarzenie zmieniające położenie bohatera
+Punkt kulminacyjny :: moment największego napięcia
+Retrospekcja :: powrót do wydarzeń wcześniejszych
+Monolog :: dłuższa wypowiedź jednej postaci, także w myślach
+Puenta :: celne zakończenie nadające sens całości
+Stawka :: to, co bohater może stracić lub zyskać
+Element funkcjonalny :: taki, który popycha akcję, buduje nastrój lub pokazuje postać
+:::
+
+## 17 | Fiszki {#fiszki}
+
+::: fiszki
+Elementy na 5 punktów | co najmniej 6 z 10 | exam:egzamin
+Elementy na 3 punkty | co najmniej 4 | exam:egzamin
+Cztery pytania planu | chce, przeszkoda, decyzja, zmiana | basic:podstawa
+Łączniki zdarzeń | „ale” i „więc”, nie „a potem” | understand:rozumienie
+Kropka przed „— powiedział” | nie | exam:pułapka
+Kropka przed „— Wstał.” | tak, i wielka litera | exam:pułapka
+Trzy rzeczy o bohaterze lektury | cecha, szczegół, wydarzenie | exam:egzamin
+Najwygodniejszy narrator | pierwszoosobowy, czas przeszły | basic:podstawa
+„I wtedy się obudziłem” | kasuje historię | exam:pułapka
+Pokaż, nie nazywaj | gest, dźwięk, przedmiot | understand:rozumienie
+Brak lektury obowiązkowej | 0 punktów za całość | exam:pułapka
+Puenta | wraca do tematu | basic:podstawa
+:::
+
+## 18 | Mosty i ciekawostki {#ciekawostki}
+
+**Angielski:** wpis na blogu o przygodzie ma ten sam plan: problem, działanie, wniosek (L029). **Film:** scenariusz też buduje się ze scen z celem i przeszkodą. **Historia:** wspomnienie świadka to narracja pierwszoosobowa, więc pokazuje tylko to, co ta osoba widziała.
+
+::: karta extra | Strzelba na ścianie
+Rosyjski pisarz Antoni Czechow radził: jeśli w pierwszym akcie na ścianie wisi strzelba, to później musi wystrzelić. Chodziło mu o to, żeby usuwać wszystko, co niczemu nie służy.
+:::
+
+::: karta extra | „Zemsta” wzięła się z papierów
+Fredro znalazł w dokumentach zamku w Odrzykoniu ślady dawnego sporu dwóch właścicieli. Z prawdziwej kłótni sąsiadów zrobił komedię.
+:::
+
+::: karta extra | Pisarze też skreślają
+Zachowane rękopisy pokazują, że nawet najsłynniejsi autorzy zmieniali zdania po kilka razy. Skreślenie w brudnopisie nie jest błędem, tylko pracą.
+:::
+
+## 19 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025”: elementy twórcze, progi 4 i 6 elementów, warunki 0 punktów (oke.krakow.pl; pobrano część dokumentu 2026-12-22).
+- Ta sama lekcja w wersji 3.0 (GPT-6, 2026-10-09): `polski/niewykorzystane/`, tam także drugie wzorcowe opowiadanie „Ostatnia strona zeszytu”.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-22
+
+- Przebudowa wersji 3.0: dodane oficjalne kryteria i lista dziesięciu elementów, bohater lektury obowiązkowej (stary model go nie miał, więc na egzaminie dostałby 0 punktów), zapis dialogu, wykłady, zadania z kluczem, warsztat, test, fiszki, słownik. Stara wersja zachowana w `polski/niewykorzystane/POL.04.D06.opowiadanie_tworcze_v3.0.md`.
+- Przeniesione: cel, przeszkoda, stawka i decyzja, przypadkowy ratunek jako błąd, funkcja dialogu, punkt widzenia narratora.
+- Klocki `pis-model`, `pis-ocena`, `pis-warsztat` (plik `pol_wypracowanie.js`).
