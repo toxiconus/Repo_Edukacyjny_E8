@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 436 | 279 | 78 | 79 |
+| 438 | 279 | 80 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -28,18 +28,18 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | 10 | `stechiometria` | klocek | **6** | C2m_mol_masa_molowa ×1, C3 ×1, F17 ×1, N02 ×1, N05 ×1, R07 ×1 |
 | 11 | `tabela-rozpuszczalnosci` | klocek | **6** | J03 ×2, C1c_kwasy_zasady_sole ×1, N03 ×1, N04 ×1, N05 ×1 |
 | 12 | `bilans-rownania` | klocek | **5** | C1c_wodorki_typy_reakcji ×1, C3 ×1, F17 ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1 |
-| 13 | `podzial-komorki` | BIO | **5** | BIO.01.L009.podzial_komorki_wzrost_regeneracja_i ×1, BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.02.L014.jak_komorki_ciala_powstaja_i ×1, BIO.02.L015.mejoza ×1, BIO.05.L050.powtorka_roczna ×1 |
-| 14 | `punnett` | BIO | **5** | BIO.01.B1b.krzyzowki_mendel ×1, BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy ×1, BIO.02.L018.jak_dziedziczy_sie_plec_i ×1, BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja ×1, BIO.02.L021.powtorka_genetyki ×1 |
-| 15 | `doswiadczenie` | klocek | **4** | C4 ×2, C1c_kwasy_zasady_sole ×1, X04 ×1 |
-| 16 | `fotosynteza-oddychanie` | BIO | **4** | BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L006.fotosynteza_skad_roslina_bierze_materie ×1, BIO.01.L007.oddychanie_komorkowe_skad_komorka_bierze ×1, BIO.06.L091.atp_jak_komorka_magazynuje_energie ×1 |
-| 17 | `glukoza-wykres` | BIO | **4** | BIO.02.B2e.uklad_dokrewny ×1, BIO.02.B2g.homeostaza ×1, BIO.07.H01.homeostaza ×1, BIO.07.U10.uklad_dokrewny ×1 |
-| 18 | `kod-genetyczny` | BIO | **4** | BIO.02.L011.jak_dna_przechowuje_informacje ×1, BIO.02.L020.czym_sa_mutacje_i_jakie ×1, BIO.02.L021.powtorka_genetyki ×1, BIO.06.L090.extra_olimpijska ×1 |
-| 19 | `krzywe-rozpuszczalnosci` | klocek | **4** | LKO_KRZYWE_krzywe_rozpuszczalnosci ×4 |
-| 20 | `lancuch-przemian` | klocek | **4** | N02 ×3, N05 ×1 |
-| 21 | `sprzezenie-zwrotne` | BIO | **4** | BIO.02.B2e.uklad_dokrewny ×1, BIO.02.B2g.homeostaza ×1, BIO.07.H01.homeostaza ×1, BIO.07.U10.uklad_dokrewny ×1 |
-| 22 | `trojkat-przeliczen` | klocek | **4** | C2m_mol_masa_molowa ×2, LKO_ORG08_mol_gazy ×2 |
-| 23 | `zbieranie-gazu` | klocek | **4** | N01 ×2, LKO_ORG08_mol_gazy ×1, N04 ×1 |
-| 24 | `diagram-bohra` | klocek | **3** | C1c_konfiguracje_elektronowe ×1, F04 ×1, F06 ×1 |
+| 13 | `diagram-bohra` | klocek | **5** | REV03 ×2, C1c_konfiguracje_elektronowe ×1, F04 ×1, F06 ×1 |
+| 14 | `krzywe-rozpuszczalnosci` | klocek | **5** | LKO_KRZYWE_krzywe_rozpuszczalnosci ×4, REV03 ×1 |
+| 15 | `podzial-komorki` | BIO | **5** | BIO.01.L009.podzial_komorki_wzrost_regeneracja_i ×1, BIO.02.B2f.rozmnazanie_rozwoj ×1, BIO.02.L014.jak_komorki_ciala_powstaja_i ×1, BIO.02.L015.mejoza ×1, BIO.05.L050.powtorka_roczna ×1 |
+| 16 | `punnett` | BIO | **5** | BIO.01.B1b.krzyzowki_mendel ×1, BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy ×1, BIO.02.L018.jak_dziedziczy_sie_plec_i ×1, BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja ×1, BIO.02.L021.powtorka_genetyki ×1 |
+| 17 | `trojkat-przeliczen` | klocek | **5** | C2m_mol_masa_molowa ×2, LKO_ORG08_mol_gazy ×2, REV03 ×1 |
+| 18 | `doswiadczenie` | klocek | **4** | C4 ×2, C1c_kwasy_zasady_sole ×1, X04 ×1 |
+| 19 | `fotosynteza-oddychanie` | BIO | **4** | BIO.00.REV01.organizacja_i_chemizm_zycia ×1, BIO.01.L006.fotosynteza_skad_roslina_bierze_materie ×1, BIO.01.L007.oddychanie_komorkowe_skad_komorka_bierze ×1, BIO.06.L091.atp_jak_komorka_magazynuje_energie ×1 |
+| 20 | `glukoza-wykres` | BIO | **4** | BIO.02.B2e.uklad_dokrewny ×1, BIO.02.B2g.homeostaza ×1, BIO.07.H01.homeostaza ×1, BIO.07.U10.uklad_dokrewny ×1 |
+| 21 | `kod-genetyczny` | BIO | **4** | BIO.02.L011.jak_dna_przechowuje_informacje ×1, BIO.02.L020.czym_sa_mutacje_i_jakie ×1, BIO.02.L021.powtorka_genetyki ×1, BIO.06.L090.extra_olimpijska ×1 |
+| 22 | `lancuch-przemian` | klocek | **4** | N02 ×3, N05 ×1 |
+| 23 | `sprzezenie-zwrotne` | BIO | **4** | BIO.02.B2e.uklad_dokrewny ×1, BIO.02.B2g.homeostaza ×1, BIO.07.H01.homeostaza ×1, BIO.07.U10.uklad_dokrewny ×1 |
+| 24 | `zbieranie-gazu` | klocek | **4** | N01 ×2, LKO_ORG08_mol_gazy ×1, N04 ×1 |
 | 25 | `elektroskop` | klocek | **3** | FIZ01 ×3 |
 | 26 | `elektryzowanie` | klocek | **3** | FIZ01 ×3 |
 | 27 | `kule-ladunek` | klocek | **3** | FIZ01 ×3 |
@@ -106,6 +106,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `cykl-miedzi` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
 - `destylacja` (klocek) → F03
 - `detektor-tlenku` (klocek) → N02
+- `elektroliza-wody` (klocek) → REV03
 - `endosymbioza` (BIO) → BIO.01.L001A.dodatek_ambitny_od_komorki_do
 - `enzym-warunki` (BIO) → BIO.07.U03.uklad_pokarmowy_i_odzywianie
 - `estryfikacja` (klocek) → LKO_ORG06_estry
@@ -161,6 +162,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `roztwor-prostokat` (klocek) → R03A_mieszanie_roztworow_regula_krzyzowa
 - `schemat-przemian` (klocek) → C1c_kwasy_zasady_sole
 - `sekwencje` (BIO) → BIO.02.L010.dna_od_zera
+- `skala-ph` (klocek) → REV03
 - `sklad-procentowy` (klocek) → C1c_masy_sklad_procentowy
 - `sole-doswiadczenia-v01` (CHE model) → N05
 - `szereg-metali` (klocek) → LKO_METALE_szereg_jonowe_otrzymywanie
@@ -527,7 +529,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `czasteczki-3d` | klocek | 2 | F02 ×1, N02 ×1 |
 | `destylacja` | klocek | 1 | F03 ×1 |
 | `detektor-tlenku` | klocek | 1 | N02 ×1 |
-| `diagram-bohra` | klocek | 3 | C1c_konfiguracje_elektronowe ×1, F04 ×1, F06 ×1 |
+| `diagram-bohra` | klocek | 5 | C1c_konfiguracje_elektronowe ×1, F04 ×1, F06 ×1, REV03 ×2 |
 | `dilution` | CHE gfx/sceny | 0 | — |
 | `discharge` | CHE gfx/efekty | 0 | — |
 | `diss-three-levels` | CHE model | 0 | — |
@@ -541,6 +543,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `dropper` | CHE gfx/naczynia | 0 | — |
 | `dysocjacja-vs-jonizacja` | klocek | 2 | J03 ×1, N04 ×1 |
 | `electroscope` | CHE gfx/naczynia | 0 | — |
+| `elektroliza-wody` | klocek | 1 | REV03 ×1 |
 | `elektroskop` | klocek | 3 | FIZ01 ×3 |
 | `elektryzowanie` | klocek | 3 | FIZ01 ×3 |
 | `endosymbioza` | BIO | 1 | BIO.01.L001A.dodatek_ambitny_od_komorki_do ×1 |
@@ -661,7 +664,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `kontrola-podzialow` | BIO | 2 | BIO.01.L009.podzial_komorki_wzrost_regeneracja_i ×1, BIO.02.L016.co_sie_dzieje_gdy_podzialy ×1 |
 | `kosmek-jelitowy` | BIO | 2 | BIO.02.B2b.uklad_pokarmowy ×1, BIO.07.U03.uklad_pokarmowy_i_odzywianie ×1 |
 | `krazenie-obiegi` | BIO | 2 | BIO.02.B10.powtorka_uklady_czlowieka ×1, BIO.07.U04.krazenie_krew_odpornosc ×1 |
-| `krzywe-rozpuszczalnosci` | klocek | 4 | LKO_KRZYWE_krzywe_rozpuszczalnosci ×4 |
+| `krzywe-rozpuszczalnosci` | klocek | 5 | LKO_KRZYWE_krzywe_rozpuszczalnosci ×4, REV03 ×1 |
 | `krzyzowka-mendla` | klocek | 2 | BIO.01.B1b.krzyzowki_mendel ×2 |
 | `kule-ladunek` | klocek | 3 | FIZ01 ×3 |
 | `kw-bufor-v01` | CHE model | 0 | — |
@@ -826,6 +829,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `sekwencje` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
 | `siec-troficzna` | BIO | 2 | BIO.04.L041.jak_zapisac_lancuchy_i_sieci ×1, BIO.05.L050.powtorka_roczna ×1 |
 | `sio2Naoh` | CHE gfx/reakcje | 0 | — |
+| `skala-ph` | klocek | 1 | REV03 ×1 |
 | `sklad-procentowy` | klocek | 1 | C1c_masy_sklad_procentowy ×1 |
 | `skora-przekroj` | BIO | 2 | BIO.02.B2a.skora_uklad_ruchu ×1, BIO.07.U01.skora_i_uklad_ruchu ×1 |
 | `so2H2o` | CHE gfx/reakcje | 0 | — |
@@ -867,7 +871,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `trend-tlenkow` | klocek | 1 | N02 ×1 |
 | `trener-nici` | BIO | 2 | BIO.02.L010.dna_od_zera ×1, BIO.02.L013.jak_komorka_kopiuje_dna ×1 |
 | `tripod` | CHE gfx/naczynia | 0 | — |
-| `trojkat-przeliczen` | klocek | 4 | C2m_mol_masa_molowa ×2, LKO_ORG08_mol_gazy ×2 |
+| `trojkat-przeliczen` | klocek | 5 | C2m_mol_masa_molowa ×2, LKO_ORG08_mol_gazy ×2, REV03 ×1 |
 | `tubeRack` | CHE gfx/naczynia | 0 | — |
 | `turbidity` | CHE gfx/efekty | 0 | — |
 | `ucho-droga` | BIO | 1 | BIO.07.U08.uklad_nerwowy_i_zmysly ×1 |
@@ -1114,8 +1118,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | chemia | R09 | — |
 | chemia | REV01 | — |
 | chemia | REV02 | — |
-| chemia | REV03 | — |
-| chemia | REV04 | — |
+| chemia | REV03 | `diagram-bohra` ×2, `elektroliza-wody` ×1, `krzywe-rozpuszczalnosci` ×1, `skala-ph` ×1, `trojkat-przeliczen` ×1 |
 | chemia | REV05 | — |
 | chemia | REV06 | — |
 | chemia | S00 | — |
@@ -1131,34 +1134,6 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | olimpiada | OLI.BIO.B2f.rozmnazanie_i_rozwoj | — |
 | olimpiada | OLI.CHE.R07.stechiometria_z_nadmiarem | — |
 | olimpiada | OLI.CHE.X04.szereg_aktywnosci_metali | — |
-| polski | PL_G01_rzeczownik | — |
-| polski | PL_G02_czasownik | — |
-| polski | PL_G03_przymiotnik | — |
-| polski | PL_G04_liczebnik | — |
-| polski | PL_G05_zaimek | — |
-| polski | PL_G06_imieslowy | — |
-| polski | PL_G07_przyslowek | — |
-| polski | PL_G08_przyimek | — |
-| polski | PL_G09_spojnik | — |
-| polski | PL_G10_partykula | — |
-| polski | PL_G11_wykrzyknik | — |
-| polski | PL_G12_czesci_zdania | — |
-| polski | PL_G13_zwiazki_wyrazowe | — |
-| polski | PL_G14_zdanie_pojedyncze | — |
-| polski | PL_G15_zdania_wspolrzedne | — |
-| polski | PL_G16_zdania_podrzedne | — |
-| polski | PL_G17_mowa_zalezna | — |
-| polski | PL_L007_przeglad_czesci_mowy | — |
-| polski | PL_L008_czesci_zdania | — |
-| polski | PL_L009_zdania_zlozone | — |
-| polski | PL_L010_srodki_stylistyczne | — |
-| polski | PL_L011_elementy_utworu_moral_puenta | — |
-| polski | PL_S01_epitet_porownanie | — |
-| polski | PL_S02_przenosnia_ozywienie_uosobienie | — |
-| polski | PL_S03_wyrazy_dzwiekonasladowcze_apostrofa | — |
-| polski | PL_S04_powtorzenie_anafora_wyliczenie | — |
-| polski | PL_S05_neologizm_zdrobnienie_archaizm | — |
-| polski | PL_S06_hiperbola_ironia_symbol_alegoria | — |
 | polski | POL.01.L001.lektury_iv_vi_imieslowy | — |
 | polski | POL.01.L002.hobbit_nieodmienne_czesci_mowy | — |
 | polski | POL.01.L003.narnia_zaimek | — |

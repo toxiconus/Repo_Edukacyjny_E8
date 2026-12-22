@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/K05_czynniki_szybkosci">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>K05 · </title>
+<title>K05 · Czynniki wpływające na szybkość</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -710,22 +767,10 @@ section[id],h2[id]{scroll-margin-top:72px}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">K05 </span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">K05 Czynniki wpływające na szybkość</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Chemia, lekcja K05</div><h1></h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#s1">0.5. Przypomnienie z poprzedniej lekcji</a><a class="toc-link" href="#s2">Natura reagentów i kontrola zmiennych</a><a class="toc-link" href="#s3">Ćwiczenia — dodatkowe</a><a class="toc-link" href="#s4">Fiszki</a><a class="toc-link" href="#s5">Ciekawostki — z poprzedniej wersji</a><a class="toc-link" href="#s6">Test uzupełniający</a><a class="toc-link" href="#s7">Mosty</a></nav></details>
-<hr class="lk-hr"/>
-<p>kod: K05
-tytul: Czynniki wpływające na szybkość
-opis: stężenie · temperatura · rozdrobnienie · powierzchnia kontaktu · katalizator · inhibitor · ciśnienie gazu · teoria zderzeń · energia aktywacji · projektowanie doświadczenia · cynk i kwas solny · rozkład nadtlenku wodoru
-uid: CHE.07.K05.czynniki_szybkosci
-kicker: K05 · CHEMIA · Kinetyka · NOWA LEKCJA · SZKOŁA / KONKURS
-lead: Dlaczego ten sam cynk reaguje z kwasem w kilka sekund, a innym razem ledwo widać pęcherzyki? Odpowiedź leży w czynnikach sterujących szybkością: stężeniu, temperaturze, stopniu rozdrobnienia i katalizatorze. Ta lekcja pokazuje każdy z nich i uczy zaplanować własne doświadczenie.
-plakietki: <span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">LO</span>
-uwaga: Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. Doświadczenia z kwasami, nadtlenkiem wodoru i katalizatorami należy wykonywać wyłącznie w odpowiednio przygotowanym laboratorium, pod nadzorem osoby kompetentnej. Zwiększenie temperatury zwiększa szybkość reakcji, ale nie obniża energii aktywacji. Katalizator obniża energię aktywacji, ale nie zmienia położenia równowagi ani bilansu energetycznego reakcji.
-stopka: CHEMIA K05 · Czynniki wpływające na szybkość · Materiał do samodzielnej nauki · 2026
-stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
-<hr class="lk-hr"/>
+<section class="hero card"><div class="hero-kicker">K05 · CHEMIA · Kinetyka · NOWA LEKCJA · SZKOŁA / KONKURS</div><h1>Czynniki wpływające na szybkość</h1><p class="lead">Dlaczego ten sam cynk reaguje z kwasem w kilka sekund, a innym razem ledwo widać pęcherzyki? Odpowiedź leży w czynnikach sterujących szybkością: stężeniu, temperaturze, stopniu rozdrobnienia i katalizatorze. Ta lekcja pokazuje każdy z nich i uczy zaplanować własne doświadczenie.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">LO</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. Doświadczenia z kwasami, nadtlenkiem wodoru i katalizatorami należy wykonywać wyłącznie w odpowiednio przygotowanym laboratorium, pod nadzorem osoby kompetentnej. Zwiększenie temperatury zwiększa szybkość reakcji, ale nie obniża energii aktywacji. Katalizator obniża energię aktywacji, ale nie zmienia położenia równowagi ani bilansu energetycznego reakcji.</p></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#s1">0.5. Przypomnienie z poprzedniej lekcji</a><a class="toc-link" href="#wyklad">1. Wykład — dlaczego szybkość w ogóle się zmienia?</a><a class="toc-link" href="#czynniki">2. Czynniki wpływające na szybkość</a><a class="toc-link" href="#doswiadczenia">3. Jak zaplanować doświadczenie</a><a class="toc-link" href="#s2">Natura reagentów i kontrola zmiennych</a><a class="toc-link" href="#klinika">4. Klinika błędów</a><a class="toc-link" href="#cwiczenia">5. Ćwiczenia z kluczem</a><a class="toc-link" href="#s3">Ćwiczenia — dodatkowe</a><a class="toc-link" href="#s4">Fiszki</a><a class="toc-link" href="#ciekawostki">6. Ciekawostki</a><a class="toc-link" href="#s5">Ciekawostki — z poprzedniej wersji</a><a class="toc-link" href="#slownik">7. Słownik</a><a class="toc-link" href="#test">8. Test</a><a class="toc-link" href="#s6">Test uzupełniający</a><a class="toc-link" href="#s7">Mosty</a><a class="toc-link" href="#checklista">9. Checklista</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
 <li>Wymieniam główne czynniki wpływające na szybkość reakcji: stężenie lub ciśnienie gazu, temperaturę, stopień rozdrobnienia reagentów oraz katalizator.</li>
@@ -814,16 +859,16 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <ol>
 <li>(1 pkt) Stężenie lub ciśnienie gazu, temperatura, stopień rozdrobnienia oraz katalizator.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>(1 pkt) Większe stężenie oznacza więcej cząsteczek w tej samej objętości, więc zderzenia występują częściej.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>(1 pkt) Wyższa temperatura zwiększa energię cząsteczek, więc większa liczba zderzeń ma energię co najmniej równą energii aktywacji.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>(1 pkt) Rozdrobnienie zwiększa powierzchnię kontaktu ciała stałego z drugim substratem.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>(1 pkt) Katalizator obniża energię aktywacji, dzięki czemu więcej zderzeń prowadzi do reakcji.</li>
 </ol>
 <p>Interpretacja wyniku: 5 pkt — przejdź do projektowania doświadczeń; 3–4 pkt — przeczytaj punkty 1 i 2; 0–2 pkt — zacznij od rdzenia.</p>
@@ -843,7 +888,7 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <li>Obu, pamiętając o znaku: substrat ubywa (Δc &lt; 0), produkt przybywa (Δc > 0), więc do szybkości bierzemy moduł.</li>
 </ol>
 </div>
-<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
+<section id="minimum-2" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
 <li>Główne czynniki szybkości: stężenie (lub ciśnienie gazu), temperatura, stopień rozdrobnienia reagentów i katalizator.</li>
 <li>Wzrost stężenia i wzrost ciśnienia gazu przyspieszają reakcję, bo rośnie liczba zderzeń.</li>
@@ -855,8 +900,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 </ol>
 </section>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Wykład — dlaczego szybkość w ogóle się zmienia? {#wyklad} <span class="level-badge level-basic">E8</span></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — dlaczego szybkość w ogóle się zmienia? <span class="level-badge level-basic">E8</span></div>
 <p>Wyobraź sobie szkolny korytarz w przerwie. Im więcej uczniów naraz, tym częściej na siebie wpadają. Chemia działa podobnie: aby reakcja zaszedła, cząsteczki muszą się zderzyć.</p>
 <p>Nie każde zderzenie prowadzi do reakcji. Cząsteczki muszą mieć odpowiednią energię oraz odpowiednią orientację. Zderzenie spełniające oba warunki nazywamy zderzeniem skutecznym.</p>
 <p>Wszystko, co zwiększa liczbę zderzeń albo ich skuteczność, przyspiesza reakcję.</p>
@@ -885,8 +930,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Czynniki szybkości zmieniają tempo dochodzenia do produktu, a nie koniecznie ilość produktu w stanie końcowym. Reakcja przyspieszona katalizatorem może dać tyle samo produktu co bez niego, tylko szybciej.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Czynniki wpływające na szybkość {#czynniki} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="czynniki">
+<div class="part-heading"><span class="part-num">2</span> Czynniki wpływające na szybkość <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Czynnik</th><th>Co się zmienia?</th><th>Efekt na szybkość</th><th>Przykład</th></tr></thead>
 <tbody>
@@ -925,8 +970,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Jak zaplanować doświadczenie {#doswiadczenia} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="doswiadczenia">
+<div class="part-heading"><span class="part-num">3</span> Jak zaplanować doświadczenie <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <p>Aby zbadać wpływ jednego czynnika na szybkość reakcji, należy zmieniać tylko ten czynnik. Pozostałe warunki muszą pozostać takie same. To zasada jednej zmiennej.</p>
 <p>Przykład: badanie wpływu stężenia kwasu na reakcję cynku z kwasem solnym.</p>
 <ul>
@@ -988,13 +1033,13 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 4. Wniosek: porównaj wyniki i sformułuj zależność; jeśli różnica jest duża, a warunki stałe, to temperatura jest przyczyną.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Klinika błędów {#klinika} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">4</span> Klinika błędów <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Wyższa temperatura obniża energię aktywacji.”</td><td class="col-ok" data-label="Poprawa">Wyższa temperatura zwiększa energię cząsteczek.</td><td data-label="Dlaczego">Katalizator obniża barierę energetyczną, a temperatura zwiększa liczbę zderzeń o wystarczającej energii.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zwiększa ilość produktu w równowadze.”</td><td class="col-ok" data-label="Poprawa">Katalizator przyspiesza osiąganie równowagi, ale nie zmienia jej położenia.</td><td data-label="Dlaczego">Katalizator wpływa na szybkość reakcji, nie na bilans równowagi.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Rozdrobnienie zwiększa liczbę cząsteczek.”</td><td class="col-ok" data-label="Poprawa">Rozdrobnienie zwiększa powierzchnię kontaktu.</td><td data-label="Dlaczego">Ta sama masa proszku ma większą powierzchnię niż granulki.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Większe ciśnienie zawsze przyspiesza każdą reakcję.”</td><td class="col-ok" data-label="Poprawa">Wpływ ciśnienia jest szczególnie istotny dla reakcji gazowych.</td><td data-label="Dlaczego">W roztworach czynnikiem podstawowym jest zwykle stężenie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Inhibitor działa tak samo jak katalizator.”</td><td class="col-ok" data-label="Poprawa">Inhibitor spowalnia reakcję.</td><td data-label="Dlaczego">Katalizator przyspiesza reakcję, a inhibitor ją hamuje lub spowalnia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Zmiana temperatury nie wpływa na szybkość.”</td><td class="col-ok" data-label="Poprawa">Wzrost temperatury zwykle zwiększa szybkość reakcji.</td><td data-label="Dlaczego">Wyższa temperatura zwiększa energię cząsteczek i liczbę zderzeń skutecznych.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Można badać wpływ stężenia i temperatury jednocześnie.”</td><td class="col-ok" data-label="Poprawa">Zmieniaj jeden czynnik naraz.</td><td data-label="Dlaczego">W przeciwnym razie nie wiadomo, który czynnik spowodował zmianę wyniku.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Szybsza reakcja zawsze daje więcej produktu.”</td><td class="col-ok" data-label="Poprawa">Szybkość i wydajność to różne wielkości.</td><td data-label="Dlaczego">Szybka reakcja może mieć małą wydajność, a wolna — wysoką.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zużywa się w reakcji.”</td><td class="col-ok" data-label="Poprawa">Katalizator nie ulega trwałemu zużyciu w przebiegu reakcji.</td><td data-label="Dlaczego">Po reakcji wraca do postaci, w której może działać ponownie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Wystarczy zmierzyć czas, aby wnioskować o szybkości.”</td><td class="col-ok" data-label="Poprawa">Należy porównywać jednakową ilość produktu lub substratu i kontrolować pozostałe warunki.</td><td data-label="Dlaczego">Czas bez określenia miary przemiany nie pozwala porównać szybkości.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zmienia ΔH reakcji.”</td><td class="col-ok" data-label="Poprawa">Katalizator obniża E_a, ΔH pozostaje takie samo.</td><td data-label="Dlaczego">Zmienia się droga reakcji, nie poziomy substratów i produktów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Rozdrobnienie zmienia masę substancji.”</td><td class="col-ok" data-label="Poprawa">Rozdrobnienie zmienia powierzchnię, a masa pozostaje taka sama.</td><td data-label="Dlaczego">Szybkość zależy od powierzchni zetknięcia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Więcej reagentów zawsze oznacza dwukrotnie szybszą reakcję.”</td><td class="col-ok" data-label="Poprawa">Wpływ stężenia zależy od reakcji i nie zawsze jest proporcjonalny.</td><td data-label="Dlaczego">Nie każda reakcja zależy od stężenia w ten sam sposób.</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Wyższa temperatura zawsze oznacza większą wydajność.”</p><p class="myth-ok"><span>Poprawnie</span>Temperatura może zwiększać szybkość, ale jej wpływ na równowagę zależy od rodzaju reakcji.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Katalizator jest źródłem energii.”</p><p class="myth-ok"><span>Poprawnie</span>Katalizator obniża barierę energetyczną, ale nie dostarcza energii reakcji.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Rozdrobnienie zwiększa liczbę cząsteczek.”</p><p class="myth-ok"><span>Poprawnie</span>Rozdrobnienie zwiększa powierzchnię kontaktu, a nie liczbę cząsteczek w danej masie.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Inhibitor działa identycznie jak katalizator.”</p><p class="myth-ok"><span>Poprawnie</span>Katalizator przyspiesza reakcję, a inhibitor ją spowalnia.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Większe ciśnienie zawsze przyspiesza reakcję w roztworze.”</p><p class="myth-ok"><span>Poprawnie</span>Ciśnienie jest szczególnie istotne dla gazów. W roztworach czynnikiem podstawowym jest zwykle stężenie.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Szybkość reakcji można zmierzyć tylko po objętości gazu.”</p><p class="myth-ok"><span>Poprawnie</span>Można mierzyć między innymi zmianę masy, barwy, przewodnictwa albo stężenia w czasie.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Ćwiczenia z kluczem {#cwiczenia} <span class="level-badge level-extra">LO</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">5</span> Ćwiczenia z kluczem <span class="level-badge level-extra">LO</span></div>
 <p><strong>Ćwiczenie 1.</strong> Podaj dwa sposoby przyspieszenia reakcji cynku z kwasem solnym.</p>
 <details class="answer"><summary>Klucz</summary>
 <p>Można zwiększyć stężenie kwasu, podnieść temperaturę, użyć cynku w postaci proszku albo dodać odpowiedni katalizator.</p>
@@ -1055,8 +1100,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <div class="part-heading"><span class="part-num">5b</span> Fiszki</div>
 <div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Jakie są cztery główne czynniki szybkości?</span><span class="back">Stężenie (ciśnienie gazu), temperatura, rozdrobnienie, katalizator</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego wzrost stężenia przyspiesza reakcję?</span><span class="back">Rośnie liczba zderzeń w jednostce czasu</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Dlaczego wzrost temperatury przyspiesza reakcję?</span><span class="back">Rośnie udział cząsteczek o energii co najmniej E_a</span><span class="card-tag tag-understand">temperatura</span></button><button class="flashcard" type="button"><span class="front">Dlaczego rozdrobnienie przyspiesza reakcję?</span><span class="back">Rośnie powierzchnia zetknięcia reagentów</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co robi katalizator z E_a?</span><span class="back">Obniża ją</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czy katalizator się zużywa?</span><span class="back">Nie, występuje w niezmienionej ilości po reakcji</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czy katalizator zmienia ΔH?</span><span class="back">Nie</span><span class="card-tag tag-understand">kataliza</span></button><button class="flashcard" type="button"><span class="front">Co robi inhibitor?</span><span class="back">Spowalnia reakcję</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czy katalizator zmienia położenie równowagi?</span><span class="back">Nie, tylko przyspiesza dojście do niej</span><span class="card-tag tag-understand">kataliza</span></button><button class="flashcard" type="button"><span class="front">Jak nazywamy zmienianie jednego czynnika naraz?</span><span class="back">Kontrola zmiennych</span><span class="card-tag tag-understand">plan</span></button><button class="flashcard" type="button"><span class="front">Który metal reaguje szybciej z HCl: magnez czy żelazo?</span><span class="back">Magnez</span><span class="card-tag tag-extra">szereg</span></button></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Ciekawostki {#ciekawostki} <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">6</span> Ciekawostki <span class="level-badge level-extra">AMBITNE</span></div>
 <div class="card card-extra">
 <span class="card-label">Reakcja zegarowa</span>
 <p>W reakcji jodowego zegara roztwór po chwili nagle zmienia barwę z bezbarwnej na granatową. Przyczyną jest powstały jod, który reaguje ze skrobią. Dodanie tiosiarczanu sodu opóźnia moment zmiany barwy o czas zależny od ilości użytego reagenta. Szkolny pokaz zamienia się w pomiar szybkości.</p>
@@ -1093,17 +1138,17 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Tłuszcze z czasem jełczeją, bo tlen z powietrza reaguje z nimi. Dodatek przeciwutleniaczy (inhibitorów) spowalnia ten proces, dzięki czemu produkt dłużej zachowuje smak i zapach. To przykład celowego sterowania szybkością, a nie tylko jej obserwacji.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Słownik {#slownik} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">7</span> Słownik <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <dl><div class="def-item"><dt>Szybkość reakcji</dt><dd>zmiana stężenia substratu lub produktu w jednostce czasu.</dd></div><div class="def-item"><dt>Stężenie</dt><dd>ilość substancji w określonej objętości roztworu lub gazu.</dd></div><div class="def-item"><dt>Temperatura</dt><dd>miara średniej energii ruchu cząsteczek.</dd></div><div class="def-item"><dt>Rozdrobnienie</dt><dd>zmniejszenie rozmiarów cząstek ciała stałego.</dd></div><div class="def-item"><dt>Powierzchnia kontaktu</dt><dd>powierzchnia, na której mogą zderzać się substraty.</dd></div><div class="def-item"><dt>Katalizator</dt><dd>substancja zwiększająca szybkość reakcji przez obniżenie energii aktywacji.</dd></div><div class="def-item"><dt>Inhibitor</dt><dd>substancja spowalniająca reakcję.</dd></div><div class="def-item"><dt>Energia aktywacji</dt><dd>minimalna energia potrzebna do rozpoczęcia reakcji.</dd></div><div class="def-item"><dt>Zderzenie skuteczne</dt><dd>zderzenie cząsteczek prowadzące do reakcji.</dd></div><div class="def-item"><dt>Teoria zderzeń</dt><dd>model wyjaśniający reakcję przez zderzenia cząsteczek o odpowiedniej energii i orientacji.</dd></div><div class="def-item"><dt>Ciśnienie</dt><dd>siła wywierana przez gaz na jednostkę powierzchni.</dd></div><div class="def-item"><dt>Wydajność</dt><dd>stosunek ilości otrzymanego produktu do ilości możliwej do otrzymania.</dd></div><div class="def-item"><dt>Równowaga</dt><dd>stan, w którym szybkości reakcji przeciwnych są równe.</dd></div><div class="def-item"><dt>Zmienna niezależna</dt><dd>czynnik zmieniany celowo w doświadczeniu.</dd></div><div class="def-item"><dt>Czynnik szybkości</dt><dd>wielkość, która zmienia tempo reakcji, np. stężenie, temperatura, rozdrobnienie, katalizator</dd></div><div class="def-item"><dt>Kontrola zmiennych</dt><dd>zasada zmieniania jednego czynnika naraz przy stałych pozostałych</dd></div><div class="def-item"><dt>Zmienna zależna</dt><dd>wynik, który mierzymy w doświadczeniu</dd></div></dl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Test {#test} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">8</span> Test <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Katalizator obniża barierę energetyczną. Temperatura zwiększa energię cząsteczek."><h5>1. Który czynnik obniża energię aktywacji?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">większe stężenie</button><button type="button" class="quiz-opt" data-a="3">większa masa substratu</button><button type="button" class="quiz-opt" data-a="1">wyższa temperatura</button><button type="button" class="quiz-opt" data-a="0">katalizator</button></div></div><div class="quiz-q" data-ok="0" data-fb="Proszek ma większą powierzchnię, na której mogą zachodzić zderzenia z cząsteczkami kwasu."><h5>2. Dlaczego rozdrobnienie cynku przyspiesza jego reakcję z kwasem?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">zwiększa liczbę cząsteczek cynku</button><button type="button" class="quiz-opt" data-a="0">zwiększa powierzchnię kontaktu</button><button type="button" class="quiz-opt" data-a="3">zmienia równanie reakcji</button><button type="button" class="quiz-opt" data-a="2">obniża energię aktywacji</button></div></div><div class="quiz-q" data-ok="0" data-fb="Więcej cząsteczek w tej samej objętości oznacza częstsze zderzenia."><h5>3. Co się dzieje po zwiększeniu stężenia substratu?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">reakcja zawsze zachodzi wolniej</button><button type="button" class="quiz-opt" data-a="2">energia aktywacji maleje</button><button type="button" class="quiz-opt" data-a="1">zderzenia występują rzadziej</button><button type="button" class="quiz-opt" data-a="0">zderzenia występują częściej, więc szybkość zwykle rośnie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Inhibitor hamuje lub spowalnia reakcję."><h5>4. Które zdanie o inhibitorze jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">inhibitor obniża energię aktywacji</button><button type="button" class="quiz-opt" data-a="0">inhibitor spowalnia reakcję</button><button type="button" class="quiz-opt" data-a="3">inhibitor zawsze zwiększa wydajność</button><button type="button" class="quiz-opt" data-a="1">inhibitor przyspiesza reakcję</button></div></div><div class="quiz-q" data-ok="0" data-fb="Temperatura zwiększa energię cząsteczek, więc więcej zderzeń ma wystarczającą energię."><h5>5. Które zdanie o temperaturze jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">wyższa temperatura obniża energię aktywacji</button><button type="button" class="quiz-opt" data-a="3">temperatura nie wpływa na szybkość reakcji</button><button type="button" class="quiz-opt" data-a="0">wyższa temperatura zwiększa energię cząsteczek i liczbę zderzeń skutecznych</button><button type="button" class="quiz-opt" data-a="2">wyższa temperatura zawsze zmniejsza szybkość reakcji</button></div></div><div class="quiz-q" data-ok="0" data-fb="Szybkość opisuje tempo przemiany, a wydajność ilość otrzymanego produktu."><h5>6. Które zdanie o szybkości i wydajności jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">szybka reakcja może mieć małą wydajność</button><button type="button" class="quiz-opt" data-a="3">szybkość i wydajność to to samo</button><button type="button" class="quiz-opt" data-a="2">wydajność zależy wyłącznie od katalizatora</button><button type="button" class="quiz-opt" data-a="1">szybka reakcja zawsze ma dużą wydajność</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
 <section id="s6">
 <div class="part-heading"><span class="part-num">8a</span> Test uzupełniający</div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Więcej cząsteczek w tej samej objętości oznacza więcej zderzeń."><h5>1. Który czynnik zwiększa liczbę zderzeń cząsteczek w tej samej objętości?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">obniżenie temperatury</button><button type="button" class="quiz-opt" data-a="1">dodanie inhibitora</button><button type="button" class="quiz-opt" data-a="0">wzrost stężenia reagentów</button><button type="button" class="quiz-opt" data-a="2">zmniejszenie powierzchni ciała stałego</button></div></div><div class="quiz-q" data-ok="0" data-fb="Katalizator zmienia drogę reakcji, nie poziomy substratów i produktów."><h5>2. Katalizator:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">zmienia ΔH reakcji</button><button type="button" class="quiz-opt" data-a="3">zwiększa wydajność równowagi</button><button type="button" class="quiz-opt" data-a="2">zużywa się, reagując z substratami</button><button type="button" class="quiz-opt" data-a="0">obniża energię aktywacji i nie zużywa się w bilansie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Szybkość zależy od powierzchni, a masa jest taka sama."><h5>3. Dlaczego proszek cynku reaguje z kwasem szybciej niż granulki o tej samej masie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">ma większą powierzchnię zetknięcia z kwasem</button><button type="button" class="quiz-opt" data-a="3">wydziela więcej wodoru</button><button type="button" class="quiz-opt" data-a="1">ma większą masę</button><button type="button" class="quiz-opt" data-a="2">ma niższą energię aktywacji</button></div></div><div class="quiz-q" data-ok="0" data-fb="Tylko przy jednej zmiennej niezależnej wynik można przypisać jej działaniu."><h5>4. Który zapis najlepiej opisuje doświadczenie z kontrolą zmiennych?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">porównuję różne reakcje z różnymi reagentami</button><button type="button" class="quiz-opt" data-a="1">zmieniam wszystkie czynniki naraz</button><button type="button" class="quiz-opt" data-a="0">zmieniam jeden czynnik, pozostałe trzymam stałe</button><button type="button" class="quiz-opt" data-a="2">nie mierzę wyniku, tylko zapisuję wrażenia</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="0" data-fb="Więcej cząsteczek w tej samej objętości oznacza więcej zderzeń."><h5>1. Który czynnik zwiększa liczbę zderzeń cząsteczek w tej samej objętości?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">obniżenie temperatury</button><button type="button" class="quiz-opt" data-a="1">dodanie inhibitora</button><button type="button" class="quiz-opt" data-a="0">wzrost stężenia reagentów</button><button type="button" class="quiz-opt" data-a="2">zmniejszenie powierzchni ciała stałego</button></div></div><div class="quiz-q" data-ok="0" data-fb="Katalizator zmienia drogę reakcji, nie poziomy substratów i produktów."><h5>2. Katalizator:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">zmienia ΔH reakcji</button><button type="button" class="quiz-opt" data-a="3">zwiększa wydajność równowagi</button><button type="button" class="quiz-opt" data-a="2">zużywa się, reagując z substratami</button><button type="button" class="quiz-opt" data-a="0">obniża energię aktywacji i nie zużywa się w bilansie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Szybkość zależy od powierzchni, a masa jest taka sama."><h5>3. Dlaczego proszek cynku reaguje z kwasem szybciej niż granulki o tej samej masie?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">ma większą powierzchnię zetknięcia z kwasem</button><button type="button" class="quiz-opt" data-a="3">wydziela więcej wodoru</button><button type="button" class="quiz-opt" data-a="1">ma większą masę</button><button type="button" class="quiz-opt" data-a="2">ma niższą energię aktywacji</button></div></div><div class="quiz-q" data-ok="0" data-fb="Tylko przy jednej zmiennej niezależnej wynik można przypisać jej działaniu."><h5>4. Który zapis najlepiej opisuje doświadczenie z kontrolą zmiennych?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">porównuję różne reakcje z różnymi reagentami</button><button type="button" class="quiz-opt" data-a="1">zmieniam wszystkie czynniki naraz</button><button type="button" class="quiz-opt" data-a="0">zmieniam jeden czynnik, pozostałe trzymam stałe</button><button type="button" class="quiz-opt" data-a="2">nie mierzę wyniku, tylko zapisuję wrażenia</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
 <section id="s7">
 <div class="part-heading"><span class="part-num">8b</span> Mosty</div>
@@ -1112,8 +1157,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <li>Dalej: K07 (kataliza i mechanizmy), K08 (równowaga dynamiczna — tu zobaczysz, czym różni się wpływ na szybkość od wpływu na równowagę).</li>
 </ul>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Checklista {#checklista} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="checklista">
+<div class="part-heading"><span class="part-num">9</span> Checklista <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <checklista>
 <ul>
 <li>[ ] umiem wymienić główne czynniki wpływające na szybkość reakcji</li>
@@ -1128,7 +1173,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <li>[ ] umiem rozróżnić wpływ czynników na szybkość i równowagę</li>
 </ul>
 </checklista>
-<h3 id="audyt-ulepsz">AUDYT — Perplexity, 2026-10-13</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Perplexity, 2026-10-13</summary>
 <p><strong>Poprawione:</strong>
 - Frontmatter: dodano uid, uzupełniono kicker, opis, plakietki i stopkę; zmieniono stan na „ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia”.
 - Minimum: „główne czynniki” → doprecyzowano, że wpływ ciśnienia dotyczy przede wszystkim reakcji gazowych.
@@ -1179,8 +1225,11 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 - Sformułowanie „roztworze podstawowym” poprawiono na „roztworach czynnikiem podstawowym”.</p>
 <p><strong>Nieprzyjęte:</strong>
 - Stare wykłady 2–5 (stężenie i ciśnienie, temperatura, rozdrobnienie, katalizator i inhibitor) zastąpiono krótszymi sekcjami §1–§2 nowej wersji; treść pojęć jest w niej obecna.</p>
+</details>
+</details>
 </section>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><!--LK-NAV--></nav>
+<footer class="footer"><p>CHEMIA K05 · Czynniki wpływające na szybkość · Materiał do samodzielnej nauki · 2026</p></footer>
 </main>
 <script>
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
@@ -1192,16 +1241,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1221,17 +1282,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1240,7 +1318,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1252,7 +1330,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);
@@ -1284,7 +1362,7 @@ CHE.LITE_MOUNT();
 /* nawigacja.js — hamburger ze spisem treści + zakładka czytania (wspólne: lekcje CHE z silnikiem i lekcje „lite”). */
 /* pływający hamburger (lewy górny róg): wysuwany spis treści z linków .toc-links lekcji, podświetla bieżącą sekcję (2026-10-11) */
 (function(){
-function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab'))return;
+function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab')||document.querySelector('.lk-bar'))return;   /* wspólny szablon ma „Spis” w pasku */
  var fab=document.createElement('button');fab.id='che-toc-fab';fab.type='button';fab.className='che-toc-fab';fab.setAttribute('aria-label','Spis treści');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','che-toc-drawer');fab.innerHTML='<span></span><span></span><span></span>';
  var ov=document.createElement('div');ov.className='che-toc-ov';
  var dr=document.createElement('aside');dr.id='che-toc-drawer';dr.className='che-toc-drawer';dr.setAttribute('aria-label','Spis treści');dr.setAttribute('aria-hidden','true');

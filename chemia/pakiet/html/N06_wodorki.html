@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/N06_wodorki">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -902,8 +959,8 @@ CaH₂ + 2H₂O → Ca(OH)₂ + 2H₂↑
 </section>
 <section id="s7">
 <div class="part-heading"><span class="part-num">6</span> Wykład [LKO-II] — Chlorowodór HCl i kwas solny</div>
-<p>**Ten wykład realizuje rozszerzenie 1 etapu II LKO (wodorki niemetali) i domyka
-zasadę z WYKŁADU 4 (kwasy a sole).**</p>
+<p><strong>Ten wykład realizuje rozszerzenie 1 etapu II LKO (wodorki niemetali) i domyka
+zasadę z WYKŁADU 4 (kwasy a sole).</strong></p>
 <h3>6.1 Otrzymywanie</h3>
 <p><strong>W laboratorium — sól + trudnolotny kwas:</strong></p>
 <p>NaCl(s) + H₂SO₄(stęż.) →(t) NaHSO₄ + HCl↑</p>
@@ -942,8 +999,8 @@ celowa pułapka słowna — rozstrzyga STAN skupienia drobin.</p>
 <tr><td>odczyn</td><td>— (bez wody brak odczynu)</td><td>kwaśny: lakmus czerwienieje, fenoloftaleina bezbarwna</td></tr>
 <tr><td>dysocjacja</td><td>—</td><td>HCl → H⁺ + Cl⁻ — <strong>elektrolit mocny</strong> (dysocjacja praktycznie całkowita)</td></tr>
 </tbody></table></div>
-<p>**Reakcje kwasu solnego (łańcuch kwasu — cztery typy, wszystkie już znane z
-innych ról, teraz w jednym systemie):**</p>
+<p><strong>Reakcje kwasu solnego (łańcuch kwasu — cztery typy, wszystkie już znane z
+innych ról, teraz w jednym systemie):</strong></p>
 <div class="table-wrap"><table>
 <thead><tr><th>Z kim</th><th>Równanie</th><th>Obserwacja</th></tr></thead>
 <tbody>
@@ -1097,10 +1154,10 @@ prawie zawsze są pionowe („dany gaz: jak zbierasz? co zobaczysz?").</p>
 <ol>
 <li>Zapisz równanie reakcji cynku z kwasem solnym. Wskaż objawy i uzasadnij, dlaczego gaz zbieramy przez wypieranie wody, a nie powietrza.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>Wyjaśnij, na czym polega próba czystości wodoru. Co słyszysz, gdy gaz jest czysty, a co — gdy zawiera powietrze? Dlaczego ten test jest obowiązkowy?</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>Wymień trzy właściwości fizyczne amoniaku i wyprowadź z nich DWA wnioski praktyczne: jak go zbierać i czego nie wolno robić przy zbieraniu.</li>
 </ol>
 </div>
@@ -1113,33 +1170,33 @@ prawie zawsze są pionowe („dany gaz: jak zbierasz? co zobaczysz?").</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">B. Poziom E8 — zadania 4–5 (4 pkt)</span>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>Uzupełnij: NH₃ + H₂O ⇌ ____ + ____. Jak zabarwi się fenoloftaleina w tym roztworze i jak nazywa się taki roztwór?</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>Zapisz wzory i nazwy soli amonowych powstałych z NH₄⁺ oraz: Cl⁻, SO₄²⁻, NO₃⁻, PO₄³⁻, CO₃²⁻.</li>
 </ol>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>NH₄⁺ + OH⁻; malinowa; woda amoniakalna (odczyn zasadowy).</li>
 <li>NH₄Cl chlorek amonu; (NH₄)₂SO₄ siarczan(VI) amonu; NH₄NO₃ azotan(V) amonu; (NH₄)₃PO₄ fosforan(V) amonu; (NH₄)₂CO₃ węglan amonu.</li>
 </ol>
 </details>
 <div class="card card-exam">
 <span class="card-label">C. Poziom OCJ — zadania 6–8 (6 pkt)</span>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Masz próbkę nawozu. Zaprojektuj doświadczenie potwierdzające obecność kationu amonu (zapisy, obserwacje) i zapisz równanie, przyjmując że nawóz to (NH₄)₂SO₄.</li>
 </ol>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li>Dwa patyczki zbliżono — pojawiła się ściana białych dymów. Co to za substancja? Zapisz równanie i wyjaśnij, czym „dym" różni się od „mgiełki".</li>
 </ol>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li>Napisz trzy równania: (a) otrzymywanie NH₃ w laboratorium z chlorku amonu, (b) metoda Habera, (c) rozkład termiczny węglanu amonu.</li>
 </ol>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>próbka + NaOH, podgrzać; zapach amoniaku; mokry czerwony lakmus sinieje; (NH₄)₂SO₄ + 2NaOH → Na₂SO₄ + 2NH₃↑ + 2H₂O.</li>
 <li>chlorek amonu NH₄Cl (ciało stałe); NH₃ + HCl → NH₄Cl; dym = drobinki STAŁE, mgiełka = kropelki cieczy.</li>
 <li>(a) 2NH₄Cl + Ca(OH)₂ →(t) CaCl₂ + 2NH₃↑ + 2H₂O; (b) N₂ + 3H₂ ⇌ 2NH₃; (c) (NH₄)₂CO₃ → 2NH₃↑ + H₂O + CO₂↑.</li>
@@ -1147,36 +1204,36 @@ prawie zawsze są pionowe („dany gaz: jak zbierasz? co zobaczysz?").</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">D. Poziom OCJ — zadania 9–11 (6 pkt)</span>
-<ol start="9">
+<ol start="9" style="--od:9">
 <li><strong>Detektyw:</strong> trzy nieopisane probówki: rozcieńczony HCl, woda amoniakalna, woda destylowana. Masz cynk, fenoloftaleinę i papiery lakmusowe. Ułóż kolejność testów, podaj obserwacje i równanie reakcji z cynkiem.</li>
 </ol>
-<ol start="10">
+<ol start="10" style="--od:10">
 <li>Do 10,7 g chlorku amonu dodano nadmiar NaOH i podgrzano. Oblicz masę wydzielonego amoniaku (M: NH₄Cl = 53,5; NH₃ = 17).</li>
 </ol>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>Uzasadnij, dlaczego NH₃ zbieramy w zlewce dnem do góry, a H₂ — nad wodą. Jakie dodatkowe ryzyko bywało związane ze zbieraniem H₂ przez wypieranie powietrza?</li>
 </ol>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="9">
+<ol start="9" style="--od:9">
 <li>Kolejność: najpierw fenoloftaleina — malinowe zabarwienie oznacza woda amoniakalna (zasada). Następnie cynk do próbki z HCl: bąbelki H₂ → rozcieńczony kwas solny; Zn + 2HCl → ZnCl₂ + H₂↑. Trzecia probówka (woda destylowana) nie reaguje z cynkiem ani nie zabarwia fenoloftaleiny. Papier lakmusowy potwierdza wynik: HCl czerwieni niebieski lakmus.</li>
 <li>n(NH₄Cl) = 10,7 g ÷ 53,5 g/mol = 0,2 mol (1 pkt). Z równania 1 : 1 powstaje 0,2 mol NH₃; m(NH₃) = 0,2 mol · 17 g/mol = <strong>3,4 g</strong> (1 pkt).</li>
 <li>NH₃ (M = 17) jest lżejszy od powietrza → zbieramy dnem do góry (1 pkt). H₂ nie rozpuszcza się w wodzie → zbieramy nad wodą (1 pkt). Ryzyko przy wypieraniu powietrza: w naczyniu zostaje powietrze, a mieszanina H₂ z powietrzem wybucha od płomienia lub iskry (1 pkt).</li>
 </ol>
 </details>
 <details class="adv"><summary>E. Poziom LO/OL — zadania 12–14 (6 pkt) <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
-<ol start="12">
+<ol start="12" style="--od:12">
 <li>Sklasyfikuj wodorki: PH₃, CaH₂, H₂S, SiH₄, NaH, NH₃ (jonowe/lotne; obojętne/zasadowe/kwasowe).</li>
 </ol>
-<ol start="13">
+<ol start="13" style="--od:13">
 <li>Uzupełnij: CaH₂ + H₂O → ____. Do czego praktycznego służy ta reakcja?</li>
 </ol>
-<ol start="14">
+<ol start="14" style="--od:14">
 <li>Metoda Habera: wyjaśnij jakościowo, po co wysokie ciśnienie i po co katalizator żelazowy.</li>
 </ol>
 </div></details>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="12">
+<ol start="12" style="--od:12">
 <li>Jonowe: NaH, CaH₂. Lotne (kowalencyjne): PH₃, SiH₄, H₂S, NH₃. Zasadowe: NH₃ (wyraźnie), PH₃ (słabo), NaH i CaH₂ (po reakcji z wodą dają zasadę). Kwasowe: H₂S. Obojętne: SiH₄.</li>
 <li>CaH₂ + 2H₂O → Ca(OH)₂ + 2H₂↑. Praktycznie: „suche źródło wodoru” — wystarczy woda, bez butli z gazem.</li>
 <li>Wysokie ciśnienie przesuwa równowagę w stronę NH₃ (4 cząsteczki gazów po lewej, 2 po prawej). Katalizator żelazowy przyspiesza osiągnięcie równowagi i nie zmienia jej położenia. Temperatura jest kompromisem: wyższa przyspiesza reakcję, ale przesuwa równowagę w stronę substratów.</li>
@@ -1184,22 +1241,22 @@ prawie zawsze są pionowe („dany gaz: jak zbierasz? co zobaczysz?").</p>
 </details>
 <div class="card card-exam">
 <span class="card-label">F. LKO II — zadania 15–17 (6 pkt)</span>
-<ol start="15">
+<ol start="15" style="--od:15">
 <li>Zapisz równanie otrzymywania chlorowodoru z chlorku sodu. Uzasadnij
 dwoma wnioskami z właściwości fizycznych, dlaczego gaz zbiera się przez
 wypieranie powietrza z zlewki dnem do dołu, a nie nad wodą.</li>
 </ol>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Masz dwa bezbarwne roztwory kwasów: solny i siarkowodorowy. Zaproponuj
 JEDEN odczynnik pozwalający je rozróżnić; podaj obie obserwacje i wzory osadów.</li>
 </ol>
-<ol start="17">
+<ol start="17" style="--od:17">
 <li>Zapisz oba warianty spalania siarkowodoru (całkowite i niecałkowite) oraz
 obserwację różnicującą te dwa przypadki.</li>
 </ol>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="15">
+<ol start="15" style="--od:15">
 <li>NaCl(s) + H₂SO₄(stęż.) →(t) NaHSO₄ + HCl↑; HCl jest cięższy od powietrza
 (1,25×) → wypieranie powietrza dnem do dołu; bardzo dobrze rozpuszczalny →
 nad wodą niemożliwe.</li>
@@ -1212,18 +1269,18 @@ niecałkowitym.</li>
 </details>
 <div class="card card-exam">
 <span class="card-label">G. LKO II — zadania 18–19 (4 pkt)</span>
-<ol start="18">
+<ol start="18" style="--od:18">
 <li>Z 8,8 g siarczku żelaza(II) FeS otrzymano siarkowodór w reakcji z kwasem
 solnym. Oblicz masę otrzymanego H₂S (M: FeS = 88; H₂S = 34). Pokaż obliczenie.</li>
 </ol>
-<ol start="19">
+<ol start="19" style="--od:19">
 <li><strong>Detektyw:</strong> trzy butle z bezbarwnymi gazami: NH₃, HCl, H₂S. Masz mokre
 papiery: czerwony lakmus, niebieski lakmus, papier ołowiowy. Ułóż plan
 rozróżnienia (bez wąchania bezpośredniego!) z przewidywanymi obserwacjami.</li>
 </ol>
 </div>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="18">
+<ol start="18" style="--od:18">
 <li>proporcja: 88 g FeS → 34 g H₂S; 8,8 g → x = 8,8 × 34/88 = <strong>3,4 g</strong>
 (◇ OLIMP: liczność mola — pojęcie z zakresu OCJ).</li>
 <li>1) czerwony lakmus <strong>sinieje</strong> → NH₃ (jeden zasadowy); 2) papier ołowiowy
@@ -1233,14 +1290,14 @@ obserwacje jednoznaczne: siń/czerń/czerwień.</li>
 </ol>
 </details>
 <details class="adv"><summary>H. LO/OL, LKO II — zadanie 20 (4 pkt) <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
-<ol start="20">
+<ol start="20" style="--od:20">
 <li>[LO/OL] a) Dlaczego ciekły czysty HCl nie przewodzi prądu, a jego roztwór
 wodny tak? b) Dlaczego kwas solny jest kwasem mocnym, a siarkowodorowy — słabym?
 (Jakościowo.)</li>
 </ol>
 </div></details>
 <details class="answer"><summary>Pokaż klucz</summary>
-<ol start="20">
+<ol start="20" style="--od:20">
 <li>a) w czystym HCl brak jonów (cząsteczki kowalencyjne); roztwór zawiera
 jony H⁺ i Cl⁻ → przewodzi. b) kwas solny dysocjuje praktycznie całkowicie
 (elektrolit mocny), siarkowodorowy — tylko częściowo (elektrolit słaby).</li>
@@ -1303,6 +1360,7 @@ Test papierowy (ołowiowy) zamiast nosa.</li>
 - §19 Karta szybkiego powtórzenia i mapa myśli; §A Mosty i co dalej;
 - pozostałe pytania testowe (archiwum ma 14, ta lekcja 5) i fiszki (archiwum 26, ta lekcja 10).</p>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><!--LK-NAV--></nav>
 <footer class="footer"><p><strong>CHEMIA N06</strong> · Wodorki · 2026</p></footer>
 </main>
 <script>
@@ -1315,16 +1373,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1344,17 +1414,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1363,7 +1450,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1375,7 +1462,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);
@@ -1407,7 +1494,7 @@ CHE.LITE_MOUNT();
 /* nawigacja.js — hamburger ze spisem treści + zakładka czytania (wspólne: lekcje CHE z silnikiem i lekcje „lite”). */
 /* pływający hamburger (lewy górny róg): wysuwany spis treści z linków .toc-links lekcji, podświetla bieżącą sekcję (2026-10-11) */
 (function(){
-function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab'))return;
+function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab')||document.querySelector('.lk-bar'))return;   /* wspólny szablon ma „Spis” w pasku */
  var fab=document.createElement('button');fab.id='che-toc-fab';fab.type='button';fab.className='che-toc-fab';fab.setAttribute('aria-label','Spis treści');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','che-toc-drawer');fab.innerHTML='<span></span><span></span><span></span>';
  var ov=document.createElement('div');ov.className='che-toc-ov';
  var dr=document.createElement('aside');dr.id='che-toc-drawer';dr.className='che-toc-drawer';dr.setAttribute('aria-label','Spis treści');dr.setAttribute('aria-hidden','true');

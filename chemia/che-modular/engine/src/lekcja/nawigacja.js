@@ -1,7 +1,7 @@
 /* nawigacja.js — hamburger ze spisem treści + zakładka czytania (wspólne: lekcje CHE z silnikiem i lekcje „lite”). */
 /* pływający hamburger (lewy górny róg): wysuwany spis treści z linków .toc-links lekcji, podświetla bieżącą sekcję (2026-10-11) */
 (function(){
-function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab'))return;
+function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab')||document.querySelector('.lk-bar'))return;   /* wspólny szablon ma „Spis” w pasku */
  var fab=document.createElement('button');fab.id='che-toc-fab';fab.type='button';fab.className='che-toc-fab';fab.setAttribute('aria-label','Spis treści');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','che-toc-drawer');fab.innerHTML='<span></span><span></span><span></span>';
  var ov=document.createElement('div');ov.className='che-toc-ov';
  var dr=document.createElement('aside');dr.id='che-toc-drawer';dr.className='che-toc-drawer';dr.setAttribute('aria-label','Spis treści');dr.setAttribute('aria-hidden','true');

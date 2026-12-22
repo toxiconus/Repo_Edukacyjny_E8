@@ -570,7 +570,7 @@ Te 22 pytania celowo przeskakują między tematami — przeplatanie (interleavin
 22. Kilka kodonów koduje ten sam aminokwas — zmiana jednej zasady często nie zmienia białka.
 :::
 
-## 11 | Test przekrojowy z kluczem {#test-przekrojowy} [[basic:E8]
+## 11 | Test przekrojowy z kluczem {#test-przekrojowy} [[basic:E8]]
 
 **A. Podstawa**
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="bio">
+<html lang="pl" data-przedmiot="bio" data-lekcja="bio/BIO.02.L016A.zmiennosc_dlaczego_potomstwo_nie_jest">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;
@@ -780,42 +837,15 @@ animation:bio-drift 60s linear infinite}
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L016A Zmienność: dlaczego potomstwo nie jest kopią rodziców?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Biologia, lekcja L016A</div><h1>Zmienność: dlaczego potomstwo nie jest kopią rodziców?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L016A — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</a><a class="toc-link" href="#s2">KARTA LEKCJI L016A</a><a class="toc-link" href="#s3">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</a><a class="toc-link" href="#s4">MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</a><a class="toc-link" href="#s5">1. Pytanie przewodnie</a><a class="toc-link" href="#s6">2. Podstawa</a><a class="toc-link" href="#s7">3. Genotyp, środowisko i fenotyp</a><a class="toc-link" href="#s8">4. Przykład</a><a class="toc-link" href="#s9">5. Klinika błędów</a><a class="toc-link" href="#s10">6. Ćwiczenia</a><a class="toc-link" href="#s11">7. Odpowiedzi</a><a class="toc-link" href="#s12">8. Most do kolejnych lekcji</a><a class="toc-link" href="#s13">9. Słownik</a><a class="toc-link" href="#s14">LEKCJA KANONICZNA — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</a><a class="toc-link" href="#s15">1. Pytanie przewodnie</a><a class="toc-link" href="#s16">2. Cele lekcji (+ 80/20)</a><a class="toc-link" href="#s17">3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</a><a class="toc-link" href="#s18">4. Zacznij od problemu (hipoteza ucznia)</a><a class="toc-link" href="#s19">5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</a><a class="toc-link" href="#s20">6. Wyjaśnienie od podstaw — [PODSTAWA E8]</a><a class="toc-link" href="#s21">7. Poziom ambitny — [MASTER]</a><a class="toc-link" href="#s22">8. Poziom zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s23">9. Klinika błędów — [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s24">10. Obserwacja / model</a><a class="toc-link" href="#s25">11. Ćwiczenia (11A–11D) — [TRENING]</a><a class="toc-link" href="#s26">12. Odpowiedzi i sposób oceniania</a><a class="toc-link" href="#s27">13. Fiszki — [POWTÓRKA]</a><a class="toc-link" href="#s28">14. Test końcowy (3+2+2+1) — [TRENING]</a><a class="toc-link" href="#s29">15. Checklista</a><a class="toc-link" href="#s30">16. Mapa pojęć</a><a class="toc-link" href="#s31">17. Co dalej?</a><a class="toc-link" href="#s32">18. Słownik</a><a class="toc-link" href="#s33">19. Dodatek zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s34">20. Jak się uczyć tej lekcji?</a><a class="toc-link" href="#s35">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s36">22. Zadania z życia codziennego</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L016A — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</a><a class="toc-link" href="#s2">1. Pytanie przewodnie</a><a class="toc-link" href="#s3">2. Podstawa</a><a class="toc-link" href="#s4">3. Genotyp, środowisko i fenotyp</a><a class="toc-link" href="#s5">4. Przykład</a><a class="toc-link" href="#s6">5. Klinika błędów</a><a class="toc-link" href="#s7">6. Ćwiczenia</a><a class="toc-link" href="#s8">7. Odpowiedzi</a><a class="toc-link" href="#s9">8. Most do kolejnych lekcji</a><a class="toc-link" href="#s10">9. Słownik</a><a class="toc-link" href="#s11">LEKCJA KANONICZNA — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</a><a class="toc-link" href="#s12">1. Pytanie przewodnie</a><a class="toc-link" href="#s13">2. Cele lekcji (+ 80/20)</a><a class="toc-link" href="#s14">3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</a><a class="toc-link" href="#s15">4. Zacznij od problemu (hipoteza ucznia)</a><a class="toc-link" href="#s16">5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</a><a class="toc-link" href="#s17">6. Wyjaśnienie od podstaw — [PODSTAWA E8]</a><a class="toc-link" href="#s18">7. Poziom ambitny — [MASTER]</a><a class="toc-link" href="#s19">8. Poziom zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s20">9. Klinika błędów — [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s21">10. Obserwacja / model</a><a class="toc-link" href="#s22">11. Ćwiczenia (11A–11D) — [TRENING]</a><a class="toc-link" href="#s23">12. Odpowiedzi i sposób oceniania</a><a class="toc-link" href="#s24">13. Fiszki — [POWTÓRKA]</a><a class="toc-link" href="#s25">14. Test końcowy (3+2+2+1) — [TRENING]</a><a class="toc-link" href="#s26">15. Checklista</a><a class="toc-link" href="#s27">16. Mapa pojęć</a><a class="toc-link" href="#s28">17. Co dalej?</a><a class="toc-link" href="#s29">18. Słownik</a><a class="toc-link" href="#s30">19. Dodatek zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s31">20. Jak się uczyć tej lekcji?</a><a class="toc-link" href="#s32">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s33">22. Zadania z życia codziennego</a><a class="toc-link" href="#s34">Pogłębienie: skąd bierze się różnorodność?</a></nav></details>
 <section id="s1">
 <div class="part-heading">L016A — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</div>
 </section>
 <section id="s2">
-<div class="part-heading">KARTA LEKCJI L016A</div>
-<ul>
-<li>Numer: L016A</li>
-<li>Tytuł roboczy: Zmienność (szkic)</li>
-<li>Dział: Genetyka</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L015 / L016 · Następna: L017</li>
-<li>Status treści: rozwinięta wersja robocza — wymaga niezależnej recenzji merytorycznej</li>
-<li>Status HTML: brak HTML</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
-<p><strong>Typ:</strong> GENETYKA / MOST</p>
-</section>
-<section id="s3">
-<div class="part-heading">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</div>
-<p><code>[BIO: DIAGRAM type=FLOW]</code>
-<code>rodzice → mejoza → różne gamety → zapłodnienie → różne genotypy potomstwa</code>
-<code>genotyp + środowisko → fenotyp</code>
-<code>[/BIO: DIAGRAM]</code></p>
-<p><strong>Co uczeń ma zauważyć:</strong> zmienność nie ma jednego źródła. Część różnic wynika z kombinacji alleli, część ze zmian DNA, a fenotyp może zależeć również od środowiska.</p>
-</section>
-<section id="s4">
-<div class="part-heading">MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</div>
-<p>Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.</p>
-</section>
-<section id="s5">
 <div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
 <p>Dlaczego rodzeństwo może mieć tych samych rodziców, a mimo to różnić się wieloma cechami?</p>
 </section>
-<section id="s6">
+<section id="s3">
 <div class="part-heading"><span class="part-num">2</span> Podstawa</div>
 <p><strong>Zmienność</strong> to różnice między osobnikami. W szkolnym ujęciu warto odróżnić:</p>
 <ul>
@@ -827,17 +857,17 @@ animation:bio-drift 60s linear infinite}
 <h3>Ważne rozróżnienie</h3>
 <p><strong>Rekombinacja nie tworzy nowego allelu przez zmianę DNA.</strong> Tworzy nowe kombinacje alleli. Nowe warianty sekwencji mogą powstawać wskutek mutacji.</p>
 </section>
-<section id="s7">
+<section id="s4">
 <div class="part-heading"><span class="part-num">3</span> Genotyp, środowisko i fenotyp</div>
 <p>Uproszczony model szkolny:</p>
 <p><code>genotyp + środowisko + rozwój → fenotyp</code></p>
 <p>Nie oznacza to prostego dodawania. Czynniki mogą na siebie wzajemnie wpływać.</p>
 </section>
-<section id="s8">
+<section id="s5">
 <div class="part-heading"><span class="part-num">4</span> Przykład</div>
 <p>Dwoje rodzeństwa otrzymuje od rodziców różne kombinacje alleli. Dodatkowo może mieć inny poziom aktywności, odżywianie, warunki życia lub przebieg rozwoju. Dlatego obserwowana cecha może się różnić nawet wtedy, gdy część materiału genetycznego jest wspólna.</p>
 </section>
-<section id="s9">
+<section id="s6">
 <div class="part-heading"><span class="part-num">5</span> Klinika błędów</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Błędne zdanie</th><th>Poprawa</th></tr></thead>
@@ -848,7 +878,7 @@ animation:bio-drift 60s linear infinite}
 <tr><td>„Gen decyduje o cesze w 100%.”</td><td>To często zbyt proste. Wiele cech zależy od wielu genów i środowiska.</td></tr>
 </tbody></table></div>
 </section>
-<section id="s10">
+<section id="s7">
 <div class="part-heading"><span class="part-num">6</span> Ćwiczenia</div>
 <ol>
 <li>Podaj dwa źródła zmienności genetycznej.</li>
@@ -857,7 +887,7 @@ animation:bio-drift 60s linear infinite}
 <li>Uzasadnij zdanie: „Podobieństwo do rodziców nie oznacza identyczności”.</li>
 </ol>
 </section>
-<section id="s11">
+<section id="s8">
 <div class="part-heading"><span class="part-num">7</span> Odpowiedzi</div>
 <ol>
 <li>Mutacje i rekombinacja.</li>
@@ -866,7 +896,7 @@ animation:bio-drift 60s linear infinite}
 <li>Potomek otrzymuje kombinację alleli, a nie kopię całego genotypu jednego z rodziców.</li>
 </ol>
 </section>
-<section id="s12">
+<section id="s9">
 <div class="part-heading"><span class="part-num">8</span> Most do kolejnych lekcji</div>
 <ul>
 <li>L015 pokazuje, <strong>jak mejoza tworzy różnorodne gamety</strong>.</li>
@@ -874,21 +904,21 @@ animation:bio-drift 60s linear infinite}
 <li>L020 pokazuje, <strong>jak zmiany DNA mogą prowadzić do mutacji i ich skutków</strong>.</li>
 </ul>
 </section>
-<section id="s13">
+<section id="s10">
 <div class="part-heading"><span class="part-num">9</span> Słownik</div>
 <p><strong>Zmienność, rekombinacja, crossing-over, mutacja, genotyp, fenotyp, środowisko.</strong></p>
 <!-- ==================== END L016A ==================== -->
 <!-- ==================== BEGIN L017 ==================== -->
 <hr class="lk-hr"/>
 </section>
-<section id="s14">
+<section id="s11">
 <div class="part-heading">LEKCJA KANONICZNA — Zmienność: dlaczego potomstwo nie jest kopią rodziców?</div>
 </section>
-<section id="s15">
+<section id="s12">
 <div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
 <p>Dlaczego rodzeństwo może różnić się wyglądem i cechami, mimo że ma tych samych rodziców?</p>
 </section>
-<section id="s16">
+<section id="s13">
 <div class="part-heading"><span class="part-num">2</span> Cele lekcji (+ 80/20)</div>
 <p>Po lekcji uczeń potrafi:
 - odróżnisz zmienność genetyczną od środowiskowej;
@@ -897,32 +927,32 @@ animation:bio-drift 60s linear infinite}
 - unikniesz wnioskowania o genotypie wyłącznie z wyglądu.</p>
 <p><strong>Zasada 80/20:</strong> najpierw opanuj definicje, kierunki zależności i umiejętność wyjaśnienia procesu własnymi słowami; dopiero potem szczegóły rozszerzone.</p>
 </section>
-<section id="s17">
+<section id="s14">
 <div class="part-heading"><span class="part-num">3</span> Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</div>
 <p>Przypomnij sobie budowę komórki, rolę DNA i białek oraz zasadę, że struktura biologiczna jest związana z funkcją. Jeśli pojęcie nie jest znane, wróć do odpowiedniej lekcji bazowej zamiast zgadywać.</p>
 </section>
-<section id="s18">
+<section id="s15">
 <div class="part-heading"><span class="part-num">4</span> Zacznij od problemu (hipoteza ucznia)</div>
 <p><strong>Problem:</strong> Dlaczego rodzeństwo może różnić się wyglądem i cechami, mimo że ma tych samych rodziców?</p>
 <p>Zapisz hipotezę w jednym lub dwóch zdaniach. Po lekcji sprawdź, które jej elementy potwierdza materiał, a które trzeba poprawić.</p>
 </section>
-<section id="s19">
+<section id="s16">
 <div class="part-heading"><span class="part-num">5</span> Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</div>
 <p>Zmienność to różnice między osobnikami. Może wynikać z różnic genetycznych, wpływu środowiska lub współdziałania obu czynników. W rozmnażaniu płciowym nowe kombinacje alleli powstają m.in. dzięki crossing-over, niezależnemu rozchodzeniu się chromosomów homologicznych i losowemu połączeniu gamet.</p>
 </section>
-<section id="s20">
+<section id="s17">
 <div class="part-heading"><span class="part-num">6</span> Wyjaśnienie od podstaw — [PODSTAWA E8]</div>
 <p>Geny są odcinkami DNA, a różne wersje tego samego genu nazywa się allelami. Mejoza i zapłodnienie tworzą różne kombinacje alleli u potomstwa. Mutacja to zmiana materiału genetycznego; może nie mieć zauważalnego skutku, wpływać na cechę lub — rzadziej — być korzystna w określonym środowisku. Cechy ilościowe, takie jak wzrost, często zależą od wielu genów i środowiska. Przykładowo odżywianie, sen i stan zdrowia mogą wpływać na rozwój, ale nie zmieniają automatycznie sekwencji DNA w każdej komórce.</p>
 </section>
-<section id="s21">
+<section id="s18">
 <div class="part-heading"><span class="part-num">7</span> Poziom ambitny — [MASTER]</div>
 <p>Zmienność dziedziczna może być przekazywana potomstwu, jeśli dotyczy materiału genetycznego komórek, z których powstają gamety. Zmiana nabyta w komórce skóry zwykle nie zostanie przekazana potomstwu. Nie należy jednak upraszczać, że wszystkie mutacje są szkodliwe: ich skutki zależą od miejsca, rodzaju zmiany i warunków.</p>
 </section>
-<section id="s22">
+<section id="s19">
 <div class="part-heading"><span class="part-num">8</span> Poziom zaawansowany — [ZAAWANSOWANY]</div>
 <p><span class="level-badge level-exam">KONKURS</span> Rekombinacja nie tworzy nowych alleli sama z siebie, lecz tworzy nowe kombinacje już istniejących alleli; mutacja może wytworzyć nowy wariant sekwencji. Zmienność jest materiałem, na który może działać dobór naturalny, ale dobór nie przewiduje potrzeb organizmu i nie kieruje mutacjami.</p>
 </section>
-<section id="s23">
+<section id="s20">
 <div class="part-heading"><span class="part-num">9</span> Klinika błędów — [PODSTAWA E8] / [TRENING]</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Błąd</th><th>Korekta</th></tr></thead>
@@ -932,7 +962,7 @@ animation:bio-drift 60s linear infinite}
 <tr><td>Każda cecha zależy wyłącznie od genów.</td><td>Wiele cech zależy od genów i środowiska.</td></tr>
 </tbody></table></div>
 </section>
-<section id="s24">
+<section id="s21">
 <div class="part-heading"><span class="part-num">10</span> Obserwacja / model</div>
 <p><code>mejoza + rekombinacja + losowe zapłodnienie → nowe kombinacje alleli</code>
 <code>genotyp + środowisko + rozwój → obserwowana cecha</code></p>
@@ -941,14 +971,14 @@ animation:bio-drift 60s linear infinite}
 <!-- OPIS: U góry komórki matki i ojca, każda z trzema parami chromosomów różnej długości (u matki ciemno- i jasnoczerwone, u ojca ciemno- i jasnoniebieskie — od dziadków). Przycisk „losuj dziecko” losuje gametę matki i gametę ojca (z każdej pary jeden chromosom, 2³ = 8 rodzajów gamet) i łączy je w zygotę na dole (para: chromosom czerwony + niebieski). Licznik pokazuje, ile różnych dzieci już wylosowano z 64 możliwych. Po włączeniu crossing-over chromosomy w gametach mają odcinki w drugim odcieniu (wymiana fragmentów), a liczba możliwych kombinacji rośnie praktycznie bez ograniczeń. Kliknięcie gamety lub zygoty pokazuje opis; dla człowieka: 2²³ ≈ 8,4 mln rodzajów gamet jednego rodzica i ok. 70 bilionów kombinacji dla pary. Wniosek: rodzeństwo różni się dzięki niezależnej segregacji chromosomów w mejozie, crossing-over i losowemu połączeniu gamet; mutacje dokładają nowe allele, a środowisko — zmienność niedziedziczną. -->
 <p><strong>Zasada pracy z modelem:</strong> model upraszcza rzeczywistość. Należy sprawdzić, co pokazuje, co pomija i jakiego wniosku nie wolno z niego wyciągać.</p>
 </section>
-<section id="s25">
+<section id="s22">
 <div class="part-heading"><span class="part-num">11</span> Ćwiczenia (11A–11D) — [TRENING]</div>
 <p>A. Podaj przykład zmienności środowiskowej.
 B. Wymień dwa źródła nowych kombinacji alleli w rozmnażaniu płciowym.
 C. Czy każda mutacja jest dziedziczona? Uzasadnij.
 D. <span class="level-badge level-exam">KONKURS</span> Wyjaśnij różnicę między mutacją a rekombinacją.</p>
 </section>
-<section id="s26">
+<section id="s23">
 <div class="part-heading"><span class="part-num">12</span> Odpowiedzi i sposób oceniania</div>
 <p>A. Np. różnice w opaleniźnie, masie ciała zależnej od diety lub rozwoju mięśni pod wpływem treningu.
 B. Crossing-over i niezależna segregacja chromosomów; także losowe łączenie gamet.
@@ -956,7 +986,7 @@ C. Nie; mutacja w komórce somatycznej zwykle nie jest przekazywana potomstwu.
 D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje istniejących wariantów.</p>
 <p><strong>Ocenianie:</strong> przyznaj punkt za poprawną zależność biologiczną i osobny punkt za uzasadnienie, jeżeli polecenie wymaga wyjaśnienia. W zadaniu doświadczeniowym uwzględnij zmienną badaną, próbę kontrolną i warunki stałe.</p>
 </section>
-<section id="s27">
+<section id="s24">
 <div class="part-heading"><span class="part-num">13</span> Fiszki — [POWTÓRKA]</div>
 <ul>
 <li><strong>Zmienność:</strong> różnice między osobnikami.</li>
@@ -965,14 +995,14 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li><strong>Rekombinacja:</strong> powstawanie nowych kombinacji alleli.</li>
 </ul>
 </section>
-<section id="s28">
+<section id="s25">
 <div class="part-heading"><span class="part-num">14</span> Test końcowy (3+2+2+1) — [TRENING]</div>
 <ol>
 <li>Co to jest allel? 2. Podaj dwa źródła zmienności genetycznej. 3. Czy środowisko może wpływać na cechy? 4. Czym różni się mutacja od rekombinacji? 5. Czy dobór naturalny wywołuje mutacje zgodnie z potrzebami organizmu?
 <strong>Klucz:</strong> 1. Wersja genu. 2. Mutacje, rekombinacja/mejoza, losowe zapłodnienie. 3. Tak. 4. Mutacja zmienia DNA; rekombinacja miesza warianty. 5. Nie.</li>
 </ol>
 </section>
-<section id="s29">
+<section id="s26">
 <div class="part-heading"><span class="part-num">15</span> Checklista</div>
 <ul>
 <li>[ ] Potrafię wyjaśnić temat bez przepisywania definicji.</li>
@@ -982,16 +1012,16 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li>[ ] Wiem, które zagadnienia są rozszerzeniem ponad E8.</li>
 </ul>
 </section>
-<section id="s30">
+<section id="s27">
 <div class="part-heading"><span class="part-num">16</span> Mapa pojęć</div>
 <p><strong>Pojęcie centralne:</strong> Zmienność: dlaczego potomstwo nie jest kopią rodziców?.</p>
 <p>Połącz je z: strukturą → funkcją → procesem → skutkiem dla komórki lub organizmu. Przy każdej strzałce dopisz czasownik opisujący zależność (np. umożliwia, reguluje, dostarcza, przekształca).</p>
 </section>
-<section id="s31">
+<section id="s28">
 <div class="part-heading"><span class="part-num">17</span> Co dalej?</div>
 <p>Następna lekcja rozwija ten temat o kolejny poziom organizacji lub proces. Wróć do tej lekcji, gdy w kolejnych zadaniach pojawi się błąd wynikający z nieodróżniania pojęć podstawowych.</p>
 </section>
-<section id="s32">
+<section id="s29">
 <div class="part-heading"><span class="part-num">18</span> Słownik</div>
 <ul>
 <li><strong>Zmienność:</strong> różnice między osobnikami.</li>
@@ -1000,12 +1030,12 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li><strong>Rekombinacja:</strong> powstawanie nowych kombinacji alleli.</li>
 </ul>
 </section>
-<section id="s33">
+<section id="s30">
 <div class="part-heading"><span class="part-num">19</span> Dodatek zaawansowany — [ZAAWANSOWANY]</div>
 <p><span class="level-badge level-exam">KONKURS</span> Rekombinacja nie tworzy nowych alleli sama z siebie, lecz tworzy nowe kombinacje już istniejących alleli; mutacja może wytworzyć nowy wariant sekwencji. Zmienność jest materiałem, na który może działać dobór naturalny, ale dobór nie przewiduje potrzeb organizmu i nie kieruje mutacjami.</p>
 <p>Jeśli zadanie wymaga danych liczbowych lub warunków doświadczenia, podaj je jawnie. Nie traktuj schematu dydaktycznego jako pełnego opisu mechanizmu molekularnego.</p>
 </section>
-<section id="s34">
+<section id="s31">
 <div class="part-heading"><span class="part-num">20</span> Jak się uczyć tej lekcji?</div>
 <ol>
 <li>Przeczytaj sekcję 5 i zamknij materiał.</li>
@@ -1015,7 +1045,7 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li>Wróć do fiszek po 1, 3 i 7 dniach.</li>
 </ol>
 </section>
-<section id="s35">
+<section id="s32">
 <div class="part-heading"><span class="part-num">21</span> Połączenia międzyprzedmiotowe</div>
 <ul>
 <li><strong>Chemia:</strong> cząsteczki, wiązania, stężenia i reakcje są podstawą procesów komórkowych.</li>
@@ -1024,20 +1054,12 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li><strong>Język polski:</strong> precyzyjne wyjaśnienie, odróżnianie obserwacji od wniosku.</li>
 </ul>
 </section>
-<section id="s36">
+<section id="s33">
 <div class="part-heading"><span class="part-num">22</span> Zadania z życia codziennego</div>
 <p>Różnice między osobnikami mają znaczenie w medycynie, hodowli i ochronie przyrody. Nie należy jednak wyciągać wniosków o zdrowiu ani możliwościach konkretnej osoby wyłącznie z pojedynczej cechy lub informacji rodzinnej.</p>
-<details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W1 — wynik (2026-10-09, GPT-6)</h3>
-<ul>
-<li>Szkic zachowano w pliku jako materiał archiwalny; dopisano pełną strukturę lekcji 1–22.</li>
-<li>Treść sprawdzono roboczo pod kątem spójności pojęć, odpowiedzi do zadań i oznaczeń poziomu.</li>
-<li>Każdy schemat tekstowy ma linię <code>@opis</code> opisującą zawartość i główny wniosek.</li>
-<li><strong>Ograniczenie:</strong> to redakcyjno-merytoryczna kontrola robocza, nie niezależna recenzja nauczyciela biologii. Dane liczbowe lub mechanizmy wykraczające poza E8 należy weryfikować osobno przed publikacją.</li>
-</ul>
-</details>
-<details class="lk-log"><summary>AUDYT GENETYKI — pogłębienie: skąd bierze się różnorodność? (2026-10-09)</summary>
-<h3>AUDYT GENETYKI — pogłębienie: skąd bierze się różnorodność? (2026-10-09)</h3>
+</section>
+<section id="s34">
+<div class="part-heading">Pogłębienie: skąd bierze się różnorodność?</div>
 <h3>Trzy mechanizmy, których nie należy ze sobą mylić</h3>
 <p><strong>Mutacja</strong> zmienia sekwencję DNA i może wytworzyć nowy allel. <strong>Rekombinacja</strong> przestawia istniejące warianty w nowe kombinacje, m.in. podczas crossing-over i niezależnego rozchodzenia się chromosomów w mejozie. <strong>Losowe zapłodnienie</strong> łączy jedną z wielu możliwych gamet jednego rodzica z jedną z wielu możliwych gamet drugiego. Te procesy są powiązane, ale nie są synonimami.</p>
 <h3>Zmienność genetyczna a środowiskowa</h3>
@@ -1063,7 +1085,40 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <tr><td>„Mutacja zawsze powoduje chorobę”</td><td>Błędne</td><td>Skutki mutacji są różne i zależą od kontekstu.</td></tr>
 <tr><td>„Jeśli cecha jest dziedziczna, środowisko nie ma znaczenia”</td><td>Błędne</td><td>Wiele cech zależy od genów i warunków rozwoju.</td></tr>
 </tbody></table></div>
-<h3>Audyt końcowy L016A</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>5 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>KARTA LEKCJI L016A</summary>
+<ul>
+<li>Numer: L016A</li>
+<li>Tytuł roboczy: Zmienność (szkic)</li>
+<li>Dział: Genetyka</li>
+<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
+<li>Poprzednia: L015 / L016 · Następna: L017</li>
+<li>Status treści: rozwinięta wersja robocza — wymaga niezależnej recenzji merytorycznej</li>
+<li>Status HTML: brak HTML</li>
+<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
+<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
+</ul>
+<p><strong>Typ:</strong> GENETYKA / MOST</p>
+</details>
+<details class="lk-log"><summary>WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</summary>
+<p><code>[BIO: DIAGRAM type=FLOW]</code>
+<code>rodzice → mejoza → różne gamety → zapłodnienie → różne genotypy potomstwa</code>
+<code>genotyp + środowisko → fenotyp</code>
+<code>[/BIO: DIAGRAM]</code></p>
+<p><strong>Co uczeń ma zauważyć:</strong> zmienność nie ma jednego źródła. Część różnic wynika z kombinacji alleli, część ze zmian DNA, a fenotyp może zależeć również od środowiska.</p>
+</details>
+<details class="lk-log"><summary>MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</summary>
+<p>Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.</p>
+</details>
+<details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
+<ul>
+<li>Szkic zachowano w pliku jako materiał archiwalny; dopisano pełną strukturę lekcji 1–22.</li>
+<li>Treść sprawdzono roboczo pod kątem spójności pojęć, odpowiedzi do zadań i oznaczeń poziomu.</li>
+<li>Każdy schemat tekstowy ma linię <code>@opis</code> opisującą zawartość i główny wniosek.</li>
+<li><strong>Ograniczenie:</strong> to redakcyjno-merytoryczna kontrola robocza, nie niezależna recenzja nauczyciela biologii. Dane liczbowe lub mechanizmy wykraczające poza E8 należy weryfikować osobno przed publikacją.</li>
+</ul>
+</details>
+<details class="lk-log"><summary>Audyt końcowy L016A</summary>
 <ul>
 <li>Rozdzielono pojęcia mutacji, rekombinacji i losowego zapłodnienia.</li>
 <li>Dodano rozróżnienie mutacji w komórkach ciała i w linii prowadzącej do gamet.</li>
@@ -1071,7 +1126,9 @@ D. Mutacja zmienia materiał genetyczny, rekombinacja tworzy nowe kombinacje ist
 <li>Dodano zadania transferowe z kluczem i tabelę typowych błędów.</li>
 </ul>
 </details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.02.L016.co_sie_dzieje_gdy_podzialy.html"><small>Poprzednia</small>Co się dzieje, gdy podziały komórkowe wymykają się spod kontroli?</a><a class="lk-nast" href="BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy.html"><small>Następna</small>Jak przewidywać dziedziczenie jednej cechy?</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -1288,16 +1345,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1317,17 +1386,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1336,7 +1422,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1348,7 +1434,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

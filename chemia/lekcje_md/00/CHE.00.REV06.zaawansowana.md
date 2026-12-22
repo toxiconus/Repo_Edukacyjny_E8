@@ -1,6 +1,6 @@
 ---
 kod: REV06
-tytul: "WYKŁAD Z HTML L013"
+tytul: Zagadnienia zaawansowane: od konfiguracji do równowagi
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.00.REV06.zaawansowana.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 ---

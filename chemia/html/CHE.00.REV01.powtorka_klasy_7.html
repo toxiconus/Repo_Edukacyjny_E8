@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.00.REV01.powtorka_klasy_7">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -656,7 +713,7 @@ main li,main p{overflow-wrap:anywhere}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">REV01 Powtórka fundamentów z klasy 7 (start klasy 8)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Chemia, lekcja REV01</div><h1>Powtórka fundamentów z klasy 7 (start klasy 8)</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L001 — POWTÓRKA FUNDAMENTÓW Z KLASY 7</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">MATERIAŁ Z ARCHIWUM — do redakcji (akapity, których nie ma w treści głównej)</a><a class="toc-link" href="#s4">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s5">CHEMIA: PODSTAWA PLUS</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L001 — POWTÓRKA FUNDAMENTÓW Z KLASY 7</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s4">CHEMIA: PODSTAWA PLUS</a></nav></details>
 <!-- ==================== BEGIN L001 ==================== -->
 <section id="s1">
 <div class="part-heading">LEKCJA L001 — POWTÓRKA FUNDAMENTÓW Z KLASY 7</div>
@@ -754,20 +811,6 @@ Wizualizacja: HTML bez paska postępu, bez emoji, praca we własnym tempie</p>
 4. Współczynniki tak, indeksy nie
 5. Kwas do wody</p>
 <p>Reszta skojarzeń (w tym żarty) jest <strong>opcjonalna</strong> — nie ucz się ich wszystkich.</p>
-<hr class="lk-hr"/>
-<h3>FILOZOFIA (STAŁA)</h3>
-<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić”&#10;ROZSZERZENIE    →  „rozumiem dlaczego”&#10;DLA AMBITNYCH   →  „potrafię połączyć”&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić”</code></pre>
-<p><strong>Tempo pracy:</strong> dowolne. Uczeń sam wybiera, ile czasu poświęca na daną część. Nie narzucamy sztywnych ram czasowych ani paska postępu.</p>
-<p><strong>Zasada zwiększania trudności:</strong>
-rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
-<p><strong>Stała warstwa „KLINIKA BŁĘDÓW”:</strong>
-Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
-(Realizacja: sekcja 6.5.)</p>
-<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
-· fakt chemiczny
-· uproszczenie szkolne
-· wskazówka egzaminacyjna
-· uwaga (pułapka)</p>
 <hr class="lk-hr"/>
 <h3>GLOBALNY SCHEMAT LEKCJI (CHEMIA)</h3>
 <pre class="lk-pre" data-jezyk="text"><code>0. MAPA LEKCJI + ORIENTACJA&#10;0.5. WIELKA MAPA SKOJARZEŃ&#10;1. CEL LEKCJI (czasowniki obserwowalne)&#10;2. ŚCIĄGA Z NOTATEK&#10;3. SPIS TREŚCI&#10;4. DIAGNOZA (test wstępny)&#10;5. TREŚĆ MERYTORYCZNA&#10;   5.1. BHP&#10;   5.2. Budowa atomu, izotopy, jony&#10;   5.3. Układ okresowy + trendy&#10;   5.4. Wartościowość (kluczowy temat)&#10;   5.5. Wzory sumaryczne + grupy atomów + wzory strukturalne&#10;   5.6. Wiązania chemiczne (jonowe, kowalencyjne, metaliczne)&#10;   5.7. Równania reakcji – podstawy + egzo/endotermiczne&#10;   5.8. JAK WYBRAĆ STRATEGIĘ? (ramka decyzyjna)&#10;6. PUŁAPKI + STOP przed oddaniem&#10;6.5. KLINIKA BŁĘDÓW (realna sekcja z ćwiczeniami)&#10;7. ĆWICZENIA (podstawowy / egzaminacyjny / ambitny / interleaving)&#10;8. ROZSZERZENIE&#10;9. DLA AMBITNYCH (ukryte z przyciskiem)&#10;10. ŚCIĄGA PRZED TESTEM&#10;11. FISZKI&#10;12. TEST KOŃCOWY&#10;13. PODSUMOWANIE / CHECKLISTA&#10;14. SYSTEM POWTÓREK&#10;15. MAPY MYŚLI I SKOJARZENIA&#10;16. CO DALEJ? — zapowiedź klasy 8</code></pre>
@@ -1590,12 +1633,12 @@ b) Al + HCl → AlCl₃ + H₂</li>
 <tr><td>AlCl₃</td><td>Al(III), Cl(I)</td></tr>
 <tr><td>Na₂O</td><td>Na(I), O(II)</td></tr>
 </tbody></table></div>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>CaO, AlCl₃, Na₂S, Fe₂O₃, Ca(OH)₂</li>
 <li>a) 4Fe + 3O₂ → 2Fe₂O₃ b) 2Al + 6HCl → 2AlCl₃ + 3H₂</li>
 </ol>
 <h4>Poziom egzaminacyjny [DO UTRWALENIA]</h4>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>Atom fosforu P ma 15 protonów i 16 neutronów.
 a) Podaj symbol pierwiastka oraz liczbę masową.
 b) Zapisz wzór tlenku tego pierwiastka, zakładając wartościowość V.
@@ -1605,10 +1648,10 @@ c) Ustal, ile atomów fosforu i tlenu zawiera wzór P₂O₅.</li>
 · W zadaniach szkolnych zapisujemy zwykle <strong>P₂O₅</strong> — najprostszy stosunek atomów 2:5, ułatwia obliczanie wartościowości.
 · Rzeczywista cząsteczka tlenku fosforu(V) ma wzór <strong>P₄O₁₀</strong>.
 Na sprawdzianie stosuj zapis wymagany przez nauczyciela lub podręcznik.</p>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Ułóż wzory sumaryczne i nazwij: a) glin + tlen, b) magnez + chlor, c) węgiel + tlen (tlenek), d) żelazo(II) + siarka.</li>
 </ol>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li>Zbilansuj i określ <strong>typ</strong> reakcji:
 a) K + H₂O → KOH + H₂
 b) CaCO₃ → CaO + CO₂
@@ -1622,7 +1665,7 @@ c) Zn + CuSO₄ → ZnSO₄ + Cu</li>
 b) <strong>CaCO₃ → CaO + CO₂</strong> — analiza (rozkład).
 c) <strong>Zn + CuSO₄ → ZnSO₄ + Cu</strong> — wypieranie.</p>
 <h4>Poziom ambitny [DLA CHĘTNYCH]</h4>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li>Dlaczego w nazwie tlenku żelaza podajemy wartościowość, a w tlenku wapnia zwykle nie?</li>
 <li>Zapisz wzory tlenków siarki odpowiadające wartościowościom, które siarka przyjmuje w H₂S, SO₂ i SO₃. Podaj też nazwy systematyczne tych tlenków.</li>
 <li>Zbilansuj:
@@ -1932,77 +1975,6 @@ c) Cl₂ + 2KI → 2KCl + I₂ — wypieranie (lub wymiana jednokrotna).
 </ul>
 <p>To daje uczniowi orientację, po co uczy się podstaw.</p>
 <hr class="lk-hr"/>
-<h3>ZASADY WIZUALIZACJI HTML</h3>
-<ul>
-<li>Bez paska postępu, bez emoji.</li>
-<li>Nagłówek: kicker + tytuł + podtytuł + opis.</li>
-<li>Orientacja (flow) + reguła kluczowa.</li>
-<li>Szybkie panele (Musisz umieć, Ściąga).</li>
-<li>Karty: ok / rem / trap / hint / amb / gray.</li>
-<li>Odpowiedzi ukryte — „Pokaż / Ukryj”.</li>
-<li>Fiszki listowe.</li>
-<li>Warstwy ambitne — opcjonalnie ukryte.</li>
-<li>STOP-box przed oddaniem zadania.</li>
-<li>Sekcja „Wielka mapa skojarzeń” na początku.</li>
-<li>Trening interleaving w ćwiczeniach.</li>
-<li>System powtórek (sekcja 14).</li>
-<li>Mapy myśli (sekcja 15).</li>
-<li>Ramka decyzyjna „JAK WYBRAĆ STRATEGIĘ?” (sekcja 5.8).</li>
-<li>Ramka „Wartościowość i ładunek — podobne, ale różne” (sekcja 2 — ŚCIĄGA).</li>
-<li>Standardowy zapis warunków reakcji nad strzałką (np. Δ, MnO₂).</li>
-<li><strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja (6.5) z ćwiczeniami.</li>
-<li><strong>Wiązanie metaliczne</strong> w sekcji 5.6.</li>
-<li><strong>Elektroujemność</strong> w sekcji 5.6.</li>
-<li><strong>Wzory strukturalne i elektronowe</strong> w sekcji 5.5.</li>
-<li><strong>Reakcje egzo/endotermiczne</strong> w sekcji 5.7.</li>
-<li><strong>Masa cząsteczkowa</strong> w sekcji 5.5.</li>
-<li><strong>Tabela rozpuszczalności</strong> w sekcji 5.7.</li>
-<li><strong>Trendy w układzie okresowym</strong> w sekcji 5.3.</li>
-<li><strong>Alotropia</strong> w sekcji 8.</li>
-<li><strong>Zapis jonowy równań</strong> w sekcji 5.7.</li>
-<li><strong>Mapy myśli</strong> dla wiązań, typów reakcji, układu okresowego i kliniki błędów.</li>
-<li><strong>Sekcja „Co dalej?”</strong> (16).</li>
-</ul>
-<p>HTML referencyjny: aktualizowany <code>L001-CHEMIA-Powtorka-Klasy7.html</code>.</p>
-<hr class="lk-hr"/>
-<h3>STATUS</h3>
-<ul>
-<li>Wersja 2.7 — ideał egzaminacyjny (trzecia runda: Cl/P, maks. wartościowość, sieć jonowa, indeks–współczynnik–nawias, cele ucznia, W–K–S–K z ideą) (po pełnej korekcie terminologicznej i dydaktycznej):
-· masa cząsteczkowa vs masa jednostki wzoru
-· tabela „pięć rzeczy, których nie wolno mieszać”
-· model wartościowości „liczby rąk” + test równowagi
-· algorytm liczenia elektronów w jonie
-· poprawiona definicja jonu (wieloatomowy)
-· osłabiona reguła elektroujemności
-· powód „kwas do wody”
-· usunięte pytanie o nietrwały SO
-· zadania o siarce oparte na konkretnych związkach
-· diagnostyka fundamentów
-· ulepszone sformułowania wiązań i NaCl jako jednostka sieci</li>
-<li>Wersja 2.3 — rozszerzona po analizie redakcyjno-merytorycznej:
-· <strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja 6.5 z tabelą błędów i ćwiczeniami.
-· <strong>Wiązanie metaliczne</strong> — trzecie podstawowe wiązanie (sekcja 5.6 + mapa myśli).
-· <strong>Elektroujemność</strong> — definicja, zastosowanie, ćwiczenia, fiszki.
-· <strong>Wzory strukturalne i elektronowe</strong> — z przykładami i ćwiczeniami (sekcja 5.5).
-· <strong>Reakcje egzo/endotermiczne</strong> — tabela, mnemonic, przykłady (sekcja 5.7).
-· <strong>Masa cząsteczkowa</strong> — definicja, przykłady obliczeń, porównanie z A i masą atomową (sekcja 5.5).
-· <strong>Tabela rozpuszczalności</strong> — uproszczona (sekcja 5.7).
-· <strong>Rozszerzone tabele</strong> — Sn, Pb, Mn, Cr; HCO₃, CH₃COO, MnO₄, CrO₄, Cr₂O₇.
-· <strong>Trendy w układzie okresowym</strong> — promień, elektroujemność, charakter metaliczny (sekcja 5.3).
-· <strong>Alotropia</strong> — definicja i przykłady (sekcja 8).
-· <strong>Zapis jonowy równań</strong> — jony widzowe (sekcja 5.7).
-· <strong>Nowe mapy myśli</strong> — wiązania, typy reakcji, układ okresowy, klinika błędów.
-· <strong>Sekcja „Co dalej?”</strong> — zapowiedź klasy 8 (sekcja 16).
-· <strong>Uzupełnione BHP</strong> — dodatkowe zasady bezpieczeństwa.
-· <strong>Uzupełnione szkło laboratoryjne</strong> — parownica, tygiel, moździerz, eksykator, chłodnica.
-· <strong>Nowe fiszki</strong> — elektroujemność, wiązanie metaliczne, egzo/endotermiczne, masa cząsteczkowa, alotropia, jony widzowe, wzory strukturalne, reguła oktetu, dublet, elektrony walencyjne.
-· <strong>Nowe ćwiczenia</strong> — elektroujemność, wzory strukturalne, masa cząsteczkowa, klinika błędów.
-· <strong>Uściślenia</strong> — wartościowość jonów, reguła oktetu z wyjątkami, definicja wiązania jonowego, okres dla atomu obojętnego.
-· <strong>Ujednolicone oznaczenia</strong> — <code>·</code> w listach, <code>—</code> w definicjach.</li>
-<li>Ten plik MD jest <strong>bazą</strong> pod kolejne lekcje chemii.</li>
-</ul>
-<p><strong>Kolejny naturalny krok:</strong> L002 — Tlenki (pełne rozwinięcie pod program klasy 8).</p>
-<hr class="lk-hr"/>
 <h3>Definicje jednym zdaniem (do szybkiego powtórzenia)</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Pojęcie</th><th>Definicja</th></tr></thead>
@@ -2126,9 +2098,6 @@ Następna: L002 Tlenki (v2.1 — do podniesienia)</p>
 <li>W–K–S–K na Ca i Cl.</li>
 </ol>
 <p>Szkic: 1 Al₂O₃. 2 4 Fe + 3 O₂ → 2 Fe₂O₃. 3 18. 5 współczynnik. 6 CaCl₂.</p>
-<h4>Status</h4>
-<p>2026-09-12 · L001 MASTER nietknięty · plik roboczy CHEMIA_PODSTAWA_PLUS_v1.1.md.</p>
-<hr class="lk-hr"/>
 <h3>UZUPEŁNIENIE wizualne L001 (audyt plus.md — doklejone)</h3>
 <h4>Diagram atomu (ASCII)</h4>
 <pre class="lk-pre" data-jezyk="tekst"><code>        ┌──────────────┐&#10;        │    JĄDRO     │&#10;        │  p⁺  n⁰  n⁰  │&#10;        │  p⁺  n⁰      │&#10;        └──────────────┘&#10;       ╱ ╲    ╱ ╲    ╱ ╲&#10;      e⁻    e⁻     e⁻  ← powłoki (przykład)</code></pre>
@@ -2198,10 +2167,6 @@ Klucz diagnozy: ²³Na 11p 12n 11e; Ca(OH)₂ nawias na OH; 4Fe+3O₂→2Fe₂O�
 <hr class="lk-hr"/>
 </section>
 <section id="s3">
-<div class="part-heading">MATERIAŁ Z ARCHIWUM — do redakcji (akapity, których nie ma w treści głównej)</div>
-<h3>z: CHEMIA_PODSTAWA_PLUS_L002 (2).md</h3>
-</section>
-<section id="s4">
 <div class="part-heading">CHEMIA: PODSTAWA PLUS</div>
 <h3>L002 — Powtórka fundamentów z klasy 7 (start klasy 8)</h3>
 <p>Wersja 2.3 · superlekcja rozszerzona · 2026-09-11
@@ -2419,7 +2384,7 @@ Spalanie to gwałtowna reakcja substancji z tlenem, <strong>zwykle</strong> poł
 </tbody></table></div>
 <h3>7. ĆWICZENIA</h3>
 <h4>Poziom egzaminacyjny [DO UTRWALENIA]</h4>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>Atom fosforu P ma 15 protonów i 16 neutronów.
 a) Podaj symbol pierwiastka oraz liczbę masową.
 b) Zapisz wzór tlenku tego pierwiastka, zakładając wartościowość V.
@@ -2427,7 +2392,7 @@ c) Ustal, ile atomów fosforu i tlenu zawiera wzór P₂O₅.
 <em>(W zadaniach szkolnych zwykle zapisujemy P₂O₅ — wzór empiryczny; cząsteczka ma wzór P₄O₁₀ — dla chętnych.)</em></li>
 </ol>
 <h4>Poziom ambitny [DLA CHĘTNYCH]</h4>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li>Dlaczego w nazwie tlenku żelaza podajemy wartościowość, a w tlenku wapnia zwykle nie?</li>
 <li>Zapisz wzory tlenków siarki, zakładając wartościowości II, IV i VI. Następnie sprawdź informację: który z nich jest nietrwały? <em>(poza podstawą — ciekawostka)</em></li>
 <li>Zbilansuj:
@@ -2490,48 +2455,18 @@ c) Cl₂ + 2KI → 2KCl + I₂ — wypieranie (lub wymiana jednokrotna).
 <li><strong>Stechiometria</strong> — obliczenia z równań.</li>
 <li><strong>Roztwory</strong> — stężenia procentowe i molowe.</li>
 </ul>
-<h3>ZASADY WIZUALIZACJI HTML</h3>
-<p>HTML referencyjny: aktualizowany <code>L002-CHEMIA-Powtorka-Klasy7.html</code>.</p>
-<h3>STATUS</h3>
-<ul>
-<li>Wersja 2.3 — rozszerzona po analizie redakcyjno-merytorycznej:
-· <strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja 6.5 z tabelą błędów i ćwiczeniami.
-· <strong>Wiązanie metaliczne</strong> — trzecie podstawowe wiązanie (sekcja 5.6 + mapa myśli).
-· <strong>Elektroujemność</strong> — definicja, zastosowanie, ćwiczenia, fiszki.
-· <strong>Wzory strukturalne i elektronowe</strong> — z przykładami i ćwiczeniami (sekcja 5.5).
-· <strong>Reakcje egzo/endotermiczne</strong> — tabela, mnemonic, przykłady (sekcja 5.7).
-· <strong>Masa cząsteczkowa</strong> — definicja, przykłady obliczeń, porównanie z A i masą atomową (sekcja 5.5).
-· <strong>Tabela rozpuszczalności</strong> — uproszczona (sekcja 5.7).
-· <strong>Rozszerzone tabele</strong> — Sn, Pb, Mn, Cr; HCO₃, CH₃COO, MnO₄, CrO₄, Cr₂O₇.
-· <strong>Trendy w układzie okresowym</strong> — promień, elektroujemność, charakter metaliczny (sekcja 5.3).
-· <strong>Alotropia</strong> — definicja i przykłady (sekcja 8).
-· <strong>Zapis jonowy równań</strong> — jony widzowe (sekcja 5.7).
-· <strong>Nowe mapy myśli</strong> — wiązania, typy reakcji, układ okresowy, klinika błędów.
-· <strong>Sekcja „Co dalej?”</strong> — zapowiedź klasy 8 (sekcja 16).
-· <strong>Uzupełnione BHP</strong> — dodatkowe zasady bezpieczeństwa.
-· <strong>Uzupełnione szkło laboratoryjne</strong> — parownica, tygiel, moździerz, eksykator, chłodnica.
-· <strong>Nowe fiszki</strong> — elektroujemność, wiązanie metaliczne, egzo/endotermiczne, masa cząsteczkowa, alotropia, jony widzowe, wzory strukturalne, reguła oktetu, dublet, elektrony walencyjne.
-· <strong>Nowe ćwiczenia</strong> — elektroujemność, wzory strukturalne, masa cząsteczkowa, klinika błędów.
-· <strong>Uściślenia</strong> — wartościowość jonów, reguła oktetu z wyjątkami, definicja wiązania jonowego, okres dla atomu obojętnego.
-· <strong>Ujednolicone oznaczenia</strong> — <code>·</code> w listach, <code>—</code> w definicjach.</li>
-<li>Ten plik MD jest <strong>bazą</strong> pod kolejne lekcje chemii.</li>
-</ul>
-<p><strong>Kolejny naturalny krok:</strong> L003 — Tlenki (pełne rozwinięcie pod program klasy 8).</p>
 <h3>DODATEK B: SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</h3>
 <pre class="lk-pre" data-jezyk="tekst"><code>WARTOŚCIOWOŚCI:&#10;H I | O II | Na K I | Mg Ca II | Al III | C IV&#10;N P III/V | S II/IV/VI | Cl I | Fe II/III | Cu I/II&#10;Sn II/IV | Pb II/IV | Mn II/IV/VII | Cr II/III/VI&#10;&#10;WZORY:&#10;W–K–S–K: Wartościowości → Krzyżowanie → Skracanie → Kontrola&#10;Sumaryczny | Strukturalny | Elektronowy (kropkowy)&#10;&#10;ATOM:&#10;Z = p⁺ | A = p⁺ + n⁰ | n⁰ = A − Z&#10;Protony definiują pierwiastek.&#10;Atom: p⁺ = e⁻ | Jon: p⁺ ≠ e⁻&#10;&#10;JONY:&#10;Kation oddał (+) | Anion przyjął (−)&#10;&#10;WARTOŚCIOWOŚĆ vs ŁADUNEK:&#10;Wartościowość = liczba wiązań (np. Ca(II), Cl(I))&#10;Ładunek = nadmiar/niedobór elektronów (np. Ca²⁺, Cl⁻)&#10;To pokrewne, ale RÓŻNE pojęcia.&#10;&#10;WIĄZANIA:&#10;Jonowe | Kowalencyjne | Metaliczne&#10;Metal oddaje, niemetal bierze; niemetale się dzielą;&#10;metale tworzą morze elektronów.&#10;&#10;ELEKTROUJEMNOŚĆ:&#10;Rośnie w prawo i w górę. F &gt; O &gt; N &gt; Cl.&#10;&#10;TYPY REAKCJI:&#10;Synteza | Analiza | Wypieranie | Podwójna wymiana | Spalanie&#10;&#10;REAKCJE:&#10;Egzotermiczne (wydzielają ciepło) | Endotermiczne (pochłaniają ciepło)&#10;&#10;BILANS:&#10;Współczynniki tak, indeksy nie!&#10;Prawo zachowania masy.&#10;Warunki reakcji nad strzałką: Δ (ogrzewanie), katalizator.&#10;&#10;MASA:&#10;A (izotop, całkowita) ≠ masa atomowa (średnia, dziesiętna)&#10;≠ masa cząsteczkowa (suma)&#10;&#10;ALOTROPIA:&#10;O₂ / O₃; diament / grafit; fosfor biały / czerwony&#10;&#10;BHP:&#10;Kwas → do wody.&#10;Zapach → wachluj.&#10;Kontakt → płucz wodą.</code></pre>
 <p><strong>Koniec lekcji L002 (wersja 2.3 — superlekcja rozszerzona).</strong></p>
 <h3>z: CHEMIA_PODSTAWA_PLUS_L002.md</h3>
 </section>
-<section id="s5">
+<section id="s4">
 <div class="part-heading">CHEMIA: PODSTAWA PLUS</div>
 <h3>L002 — Powtórka fundamentów z klasy 7 (start klasy 8)</h3>
 <p><strong>Wartościowość · budowa atomu · układ okresowy · wiązania · wzory · równania</strong></p>
 <p>Wersja bazowa pod HTML · 2026-09-11
 Wzorzec struktury: POLSKI: PODSTAWA PLUS v7 (GLOBALNY SCHEMAT + warstwy)
 Wizualizacja referencyjna: HTML L002 (styl bez paska postępu, bez emoji, praca we własnym tempie)</p>
-<h3>FILOZOFIA (STAŁA)</h3>
-<p><strong>Stała warstwa „KLINIKA BŁĘDÓW”:</strong>
-Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.</p>
 <h3>GLOBALNY SCHEMAT LEKCJI (CHEMIA)</h3>
 <pre class="lk-pre" data-jezyk="text"><code>0. MAPA LEKCJI + ORIENTACJA&#10;1. CEL LEKCJI (czasowniki obserwowalne)&#10;2. ŚCIĄGA Z NOTATEK&#10;3. SPIS TREŚCI&#10;4. DIAGNOZA (test wstępny)&#10;5. TREŚĆ MERYTORYCZNA&#10;   5.1. BHP&#10;   5.2. Budowa atomu + izotopy&#10;   5.3. Układ okresowy&#10;   5.4. Wartościowość (kluczowy temat)&#10;   5.5. Wzory sumaryczne&#10;   5.6. Wiązania chemiczne&#10;   5.7. Równania reakcji – podstawy&#10;6. PUŁAPKI&#10;7. ĆWICZENIA (podstawowy / egzaminacyjny / ambitny)&#10;8. ROZSZERZENIE (opcjonalne pogłębienie)&#10;9. DLA AMBITNYCH (ukryte z przyciskiem)&#10;10. ŚCIĄGA PRZED TESTEM&#10;11. FISZKI&#10;12. TEST KOŃCOWY&#10;13. PODSUMOWANIE / CHECKLISTA&#10;14. ŹRÓDŁA (jeśli potrzebne)</code></pre>
 <h3>METADANE LEKCJI</h3>
@@ -2734,7 +2669,7 @@ b) Al + HCl → AlCl₃ + H₂</li>
 3. CaO, AlCl₃, Na₂S, Fe₂O₃
 4. a) 4Fe + 3O₂ → 2Fe₂O₃ b) 2Al + 6HCl → 2AlCl₃ + 3H₂</p>
 <h4>Poziom egzaminacyjny [DO UTRWALENIA]</h4>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>Atom X: 15 p⁺, 16 n⁰. Symbol, liczba masowa, wartościowość wobec tlenu?</li>
 <li>Wzory i nazwy: a) glin + tlen, b) magnez + chlor, c) węgiel + tlen (tlenek), d) żelazo(II) + siarka.</li>
 <li>Zbilansuj i określ typ:
@@ -2749,7 +2684,7 @@ c) Zn + CuSO₄ → ZnSO₄ + Cu</li>
 b) analiza
 c) wymiana</p>
 <h4>Poziom ambitny [DLA CHĘTNYCH]</h4>
-<ol start="8">
+<ol start="8" style="--od:8">
 <li>Dlaczego w nazwie tlenku żelaza podajemy wartościowość, a w tlenku wapnia zwykle nie?</li>
 <li>Możliwe tlenki siarki (wart. II, IV, VI).</li>
 <li>Zbilansuj:
@@ -2835,7 +2770,136 @@ c) Cl₂ + 2KI → 2KCl + I₂</li>
 <tr><td>Wiązania</td><td>jonowe vs kowalencyjne</td></tr>
 <tr><td>Równania</td><td>zapis, bilans, typy</td></tr>
 </tbody></table></div>
-<h3>ZASADY WIZUALIZACJI HTML (dla tej i kolejnych lekcji)</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>10 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>FILOZOFIA (STAŁA)</summary>
+<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić”&#10;ROZSZERZENIE    →  „rozumiem dlaczego”&#10;DLA AMBITNYCH   →  „potrafię połączyć”&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić”</code></pre>
+<p><strong>Tempo pracy:</strong> dowolne. Uczeń sam wybiera, ile czasu poświęca na daną część. Nie narzucamy sztywnych ram czasowych ani paska postępu.</p>
+<p><strong>Zasada zwiększania trudności:</strong>
+rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
+<p><strong>Stała warstwa „KLINIKA BŁĘDÓW”:</strong>
+Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
+(Realizacja: sekcja 6.5.)</p>
+<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
+· fakt chemiczny
+· uproszczenie szkolne
+· wskazówka egzaminacyjna
+· uwaga (pułapka)</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>ZASADY WIZUALIZACJI HTML</summary>
+<ul>
+<li>Bez paska postępu, bez emoji.</li>
+<li>Nagłówek: kicker + tytuł + podtytuł + opis.</li>
+<li>Orientacja (flow) + reguła kluczowa.</li>
+<li>Szybkie panele (Musisz umieć, Ściąga).</li>
+<li>Karty: ok / rem / trap / hint / amb / gray.</li>
+<li>Odpowiedzi ukryte — „Pokaż / Ukryj”.</li>
+<li>Fiszki listowe.</li>
+<li>Warstwy ambitne — opcjonalnie ukryte.</li>
+<li>STOP-box przed oddaniem zadania.</li>
+<li>Sekcja „Wielka mapa skojarzeń” na początku.</li>
+<li>Trening interleaving w ćwiczeniach.</li>
+<li>System powtórek (sekcja 14).</li>
+<li>Mapy myśli (sekcja 15).</li>
+<li>Ramka decyzyjna „JAK WYBRAĆ STRATEGIĘ?” (sekcja 5.8).</li>
+<li>Ramka „Wartościowość i ładunek — podobne, ale różne” (sekcja 2 — ŚCIĄGA).</li>
+<li>Standardowy zapis warunków reakcji nad strzałką (np. Δ, MnO₂).</li>
+<li><strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja (6.5) z ćwiczeniami.</li>
+<li><strong>Wiązanie metaliczne</strong> w sekcji 5.6.</li>
+<li><strong>Elektroujemność</strong> w sekcji 5.6.</li>
+<li><strong>Wzory strukturalne i elektronowe</strong> w sekcji 5.5.</li>
+<li><strong>Reakcje egzo/endotermiczne</strong> w sekcji 5.7.</li>
+<li><strong>Masa cząsteczkowa</strong> w sekcji 5.5.</li>
+<li><strong>Tabela rozpuszczalności</strong> w sekcji 5.7.</li>
+<li><strong>Trendy w układzie okresowym</strong> w sekcji 5.3.</li>
+<li><strong>Alotropia</strong> w sekcji 8.</li>
+<li><strong>Zapis jonowy równań</strong> w sekcji 5.7.</li>
+<li><strong>Mapy myśli</strong> dla wiązań, typów reakcji, układu okresowego i kliniki błędów.</li>
+<li><strong>Sekcja „Co dalej?”</strong> (16).</li>
+</ul>
+<p>HTML referencyjny: aktualizowany <code>L001-CHEMIA-Powtorka-Klasy7.html</code>.</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>STATUS</summary>
+<ul>
+<li>Wersja 2.7 — ideał egzaminacyjny (trzecia runda: Cl/P, maks. wartościowość, sieć jonowa, indeks–współczynnik–nawias, cele ucznia, W–K–S–K z ideą) (po pełnej korekcie terminologicznej i dydaktycznej):
+· masa cząsteczkowa vs masa jednostki wzoru
+· tabela „pięć rzeczy, których nie wolno mieszać”
+· model wartościowości „liczby rąk” + test równowagi
+· algorytm liczenia elektronów w jonie
+· poprawiona definicja jonu (wieloatomowy)
+· osłabiona reguła elektroujemności
+· powód „kwas do wody”
+· usunięte pytanie o nietrwały SO
+· zadania o siarce oparte na konkretnych związkach
+· diagnostyka fundamentów
+· ulepszone sformułowania wiązań i NaCl jako jednostka sieci</li>
+<li>Wersja 2.3 — rozszerzona po analizie redakcyjno-merytorycznej:
+· <strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja 6.5 z tabelą błędów i ćwiczeniami.
+· <strong>Wiązanie metaliczne</strong> — trzecie podstawowe wiązanie (sekcja 5.6 + mapa myśli).
+· <strong>Elektroujemność</strong> — definicja, zastosowanie, ćwiczenia, fiszki.
+· <strong>Wzory strukturalne i elektronowe</strong> — z przykładami i ćwiczeniami (sekcja 5.5).
+· <strong>Reakcje egzo/endotermiczne</strong> — tabela, mnemonic, przykłady (sekcja 5.7).
+· <strong>Masa cząsteczkowa</strong> — definicja, przykłady obliczeń, porównanie z A i masą atomową (sekcja 5.5).
+· <strong>Tabela rozpuszczalności</strong> — uproszczona (sekcja 5.7).
+· <strong>Rozszerzone tabele</strong> — Sn, Pb, Mn, Cr; HCO₃, CH₃COO, MnO₄, CrO₄, Cr₂O₇.
+· <strong>Trendy w układzie okresowym</strong> — promień, elektroujemność, charakter metaliczny (sekcja 5.3).
+· <strong>Alotropia</strong> — definicja i przykłady (sekcja 8).
+· <strong>Zapis jonowy równań</strong> — jony widzowe (sekcja 5.7).
+· <strong>Nowe mapy myśli</strong> — wiązania, typy reakcji, układ okresowy, klinika błędów.
+· <strong>Sekcja „Co dalej?”</strong> — zapowiedź klasy 8 (sekcja 16).
+· <strong>Uzupełnione BHP</strong> — dodatkowe zasady bezpieczeństwa.
+· <strong>Uzupełnione szkło laboratoryjne</strong> — parownica, tygiel, moździerz, eksykator, chłodnica.
+· <strong>Nowe fiszki</strong> — elektroujemność, wiązanie metaliczne, egzo/endotermiczne, masa cząsteczkowa, alotropia, jony widzowe, wzory strukturalne, reguła oktetu, dublet, elektrony walencyjne.
+· <strong>Nowe ćwiczenia</strong> — elektroujemność, wzory strukturalne, masa cząsteczkowa, klinika błędów.
+· <strong>Uściślenia</strong> — wartościowość jonów, reguła oktetu z wyjątkami, definicja wiązania jonowego, okres dla atomu obojętnego.
+· <strong>Ujednolicone oznaczenia</strong> — <code>·</code> w listach, <code>—</code> w definicjach.</li>
+<li>Ten plik MD jest <strong>bazą</strong> pod kolejne lekcje chemii.</li>
+</ul>
+<p><strong>Kolejny naturalny krok:</strong> L002 — Tlenki (pełne rozwinięcie pod program klasy 8).</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>Status</summary>
+<p>2026-09-12 · L001 MASTER nietknięty · plik roboczy CHEMIA_PODSTAWA_PLUS_v1.1.md.</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>MATERIAŁ Z ARCHIWUM — do redakcji (akapity, których nie ma w treści głównej)</summary>
+<h4>z: CHEMIA_PODSTAWA_PLUS_L002 (2).md</h4>
+</details>
+<details class="lk-log"><summary>ZASADY WIZUALIZACJI HTML</summary>
+<p>HTML referencyjny: aktualizowany <code>L002-CHEMIA-Powtorka-Klasy7.html</code>.</p>
+</details>
+<details class="lk-log"><summary>STATUS</summary>
+<ul>
+<li>Wersja 2.3 — rozszerzona po analizie redakcyjno-merytorycznej:
+· <strong>KLINIKA BŁĘDÓW</strong> jako realna sekcja 6.5 z tabelą błędów i ćwiczeniami.
+· <strong>Wiązanie metaliczne</strong> — trzecie podstawowe wiązanie (sekcja 5.6 + mapa myśli).
+· <strong>Elektroujemność</strong> — definicja, zastosowanie, ćwiczenia, fiszki.
+· <strong>Wzory strukturalne i elektronowe</strong> — z przykładami i ćwiczeniami (sekcja 5.5).
+· <strong>Reakcje egzo/endotermiczne</strong> — tabela, mnemonic, przykłady (sekcja 5.7).
+· <strong>Masa cząsteczkowa</strong> — definicja, przykłady obliczeń, porównanie z A i masą atomową (sekcja 5.5).
+· <strong>Tabela rozpuszczalności</strong> — uproszczona (sekcja 5.7).
+· <strong>Rozszerzone tabele</strong> — Sn, Pb, Mn, Cr; HCO₃, CH₃COO, MnO₄, CrO₄, Cr₂O₇.
+· <strong>Trendy w układzie okresowym</strong> — promień, elektroujemność, charakter metaliczny (sekcja 5.3).
+· <strong>Alotropia</strong> — definicja i przykłady (sekcja 8).
+· <strong>Zapis jonowy równań</strong> — jony widzowe (sekcja 5.7).
+· <strong>Nowe mapy myśli</strong> — wiązania, typy reakcji, układ okresowy, klinika błędów.
+· <strong>Sekcja „Co dalej?”</strong> — zapowiedź klasy 8 (sekcja 16).
+· <strong>Uzupełnione BHP</strong> — dodatkowe zasady bezpieczeństwa.
+· <strong>Uzupełnione szkło laboratoryjne</strong> — parownica, tygiel, moździerz, eksykator, chłodnica.
+· <strong>Nowe fiszki</strong> — elektroujemność, wiązanie metaliczne, egzo/endotermiczne, masa cząsteczkowa, alotropia, jony widzowe, wzory strukturalne, reguła oktetu, dublet, elektrony walencyjne.
+· <strong>Nowe ćwiczenia</strong> — elektroujemność, wzory strukturalne, masa cząsteczkowa, klinika błędów.
+· <strong>Uściślenia</strong> — wartościowość jonów, reguła oktetu z wyjątkami, definicja wiązania jonowego, okres dla atomu obojętnego.
+· <strong>Ujednolicone oznaczenia</strong> — <code>·</code> w listach, <code>—</code> w definicjach.</li>
+<li>Ten plik MD jest <strong>bazą</strong> pod kolejne lekcje chemii.</li>
+</ul>
+<p><strong>Kolejny naturalny krok:</strong> L003 — Tlenki (pełne rozwinięcie pod program klasy 8).</p>
+</details>
+<details class="lk-log"><summary>FILOZOFIA (STAŁA)</summary>
+<p><strong>Stała warstwa „KLINIKA BŁĘDÓW”:</strong>
+Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.</p>
+</details>
+<details class="lk-log"><summary>ZASADY WIZUALIZACJI HTML (dla tej i kolejnych lekcji)</summary>
 <p>Na podstawie gotowej wizualizacji (styl lekcji polskiego L002):</p>
 <ul>
 <li><strong>Bez paska postępu</strong> i bez wymuszania kolejności czasowej.</li>
@@ -2852,7 +2916,8 @@ c) Cl₂ + 2KI → 2KCl + I₂</li>
 <li>Stopka z identyfikatorem lekcji i informacją o tempie własnym.</li>
 </ul>
 <p>HTML referencyjny tej lekcji: <code>L002-CHEMIA-Powtorka-Klasy7.html</code> (katalog artifacts).</p>
-<h3>STATUS</h3>
+</details>
+<details class="lk-log"><summary>STATUS</summary>
 <ul>
 <li>Treść merytoryczna: powtórka fundamentów klasy 7 pod start klasy 8.</li>
 <li>Struktura: GLOBALNY SCHEMAT + warstwy PODSTAWA / ROZSZERZENIE / DLA AMBITNYCH.</li>
@@ -2860,7 +2925,10 @@ c) Cl₂ + 2KI → 2KCl + I₂</li>
 <li>Ten plik MD jest <strong>bazą</strong> pod kolejne lekcje chemii (tlenki, wodorotlenki, kwasy, sole itd.).</li>
 </ul>
 <p><strong>Kolejny naturalny krok:</strong> L003 — Tlenki (pełne rozwinięcie pod program klasy 8), w tym samym schemacie MD + HTML.</p>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="REV05_fundamenty_v32_proba.html"><small>Poprzednia</small>Fundamenty na start klasy 8: atom, wartościowość, wzory, równania</a><a class="lk-nast" href="CHE.00.REV02.powtorka_klasy_8.html"><small>Następna</small>Powtórka klasy 8</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -2873,16 +2941,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2902,17 +2982,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2921,7 +3018,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2933,7 +3030,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

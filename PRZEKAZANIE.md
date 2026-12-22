@@ -1,5 +1,12 @@
 # PRZEKAZANIE — całe repo · 2026-10-21 (stan po sesji z 20.10, gałąź `main`)
 
+## ⚑ 2026-12-22 (sesja „przegląd narzędzi i wyglądu”)
+- **Naprawione we wszystkich przedmiotach:** surowy LaTeX (→ `narzedzia/wzory.py`), wyjaśnienia i wynik testów były ukryte przez CSS, plakietka za `{#id}` psuła kotwice, powtórzone id, front matter bez `---` w 10 lekcjach, notatki robocze widoczne dla ucznia (→ szuflada na końcu, opis w `szablon/README.md`).
+- **Wróciły do spisu chemii:** C1c kwasy/zasady/sole, masy i skład procentowy, wodorki oraz REV03 pułapki (ginęły przez wspólny kod). Nowe klocki: `skala-ph`, `elektroliza-wody`, `czastki_sim.js`.
+- **Duble:** 28 lekcji `PL_*` → `polski/niewykorzystane/`; REV03 fundamenty i REV04 → `chemia/plany/niewykorzystane/` (zostaje REV05). Do zrobienia: przejrzeć stare wersje i dopisać do nowych to, czego w nich brakuje (najwięcej: G01–G03, G08, G12–G17).
+- **Nowe dla ucznia:** spis przedmiotu z wyszukiwarką i postępem, przejścia między lekcjami, „wróć tam, gdzie skończyłeś”, powtórka błędnych pytań, panel „Spis”.
+- **Kontrola:** `narzedzia/audyt_html.js`.
+
 ## ⚑ 2026-12-22 — wszystko w `main`
 - Nowy przedmiot `mat`: `matematyka/lekcje_md/` → `python3 narzedzia/zbuduj_wszystkie.py mat`; lekcje MAT-G01 Pitagoras, MAT-P01 Procenty, MAT-R01 Równania, MAT-A01 Mnożenie nawiasów, MAT-E01 Próbny E8 XII 2026, MAT-G02 Pola i bryły, MAT-L01 Potęgi i pierwiastki, MAT-P02 Proporcje i jednostki, MAT-S01 Średnia i prawdopodobieństwo, MAT-R02 Tłumacz zadań, MAT-G03 Kąty i wielokąty, MAT-L02 Podzielność i ułamki, MAT-G04 Układ współrzędnych. Angielski: ANG-E01 Próbny E8 XII 2026, L026 Pisanie (e-mail i blog), L028 wzory e-maili, L029 wzory wpisów. Polski: POL-E01 Próbny E8 XII 2026, POL-K00 karty lektur VII–VIII POL-K07 Balladyna, POL-K13 Kamienie na szaniec , POL-K04 Dziady cz. II, POL-K06 Zemsta, POL-K08 Opowieść wigilijna, POL-K09 Mały Książę, POL-K05 Pan Tadeusz, POL-K10 Latarnik i Quo vadis, POL-K03 Świtezianka i Reduta Ordona, POL-K11 Syzyfowe prace, POL-K12 Artysta, POL-K02 Kochanowski, POL-K14 Jak czytać wiersz (lektury VII–VIII komplet, czekają na W1). LKO-KRZYWE, LKO-METALE i LKO-ORG08 rozbudowane (interaktywne rysunki, zadania olimpijskie). Szczegóły: `chemia/che-modular/PROGRESS.md` (wpis 2026-12-22).
 - **„Narysuj sam” (pomysł użytkownika, 2026-12-22):** gdy wzór lub zadanie da się wyprowadzić z rysunku, który uczeń zrobi na kartce w kratkę, lekcja daje najpierw kartę „Narysuj sam” z odpowiedzią, a dopiero potem model z krokami. Wzorce: MAT-A01, R03A §2.1.

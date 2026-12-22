@@ -157,6 +157,7 @@ def preprocess(text, p):
     if L and L[0].strip() == '---':   # front matter zostaje bez zmian
         fm = next((k for k in range(1, len(L)) if L[k].strip() == '---'), 0) + 1
     out = L[:fm]; L = log_bloki(poziomy(bloki_kodu(L[fm:]))); i = 0; nsec = 0
+    zajete = set(re.findall(r'\{[^{}\n]*#([\w-]+)', text)) | set(re.findall(r'\bid="([^"]+)"', text))   # kotwice nadane ręcznie
     while i < len(L):
         st = L[i].strip()
         if st.startswith('@klocek '):
@@ -178,6 +179,7 @@ def preprocess(text, p):
             out += ['::: html', h, ':::']; i = j + 1; continue
         if st.startswith('## ') and '{#' not in st:   # automatyczna kotwica + numer
             nsec += 1; t = st[3:].strip()
+            while 's%d' % nsec in zajete: nsec += 1
             if ' | ' not in t:
                 mn = re.match(r'(\d+[A-Za-z]?(?:\.\d+)*)\.?\s+(.*)$', t)
                 t = '%s | %s' % (mn.group(1), mn.group(2)) if mn else t
@@ -186,6 +188,17 @@ def preprocess(text, p):
             out += [L[i], '']; i += 1; continue
         if re.fullmatch(r'(-{3,}|\*{3,}|_{3,})', st):   # linia pozioma
             out += ['::: html', '<hr class="lk-hr"/>', ':::']; i += 1; continue
+        if re.match(r'[^|#<>:].* \|\| .+ — .+', st) and not st.startswith((':::', '@', '? ', '- ')):   # „a || b — test: …” = para „nie myl”
+            w = []
+            while i < len(L) and (' || ' in L[i] and ' — ' in L[i]):
+                a, r = L[i].strip().split(' || ', 1); b, c = r.split(' — ', 1); w.append((a, b, c)); i += 1
+                if i + 1 < len(L) and not L[i].strip() and ' || ' in L[i + 1] and ' — ' in L[i + 1]: i += 1
+            out += ['', '| Nie myl | z tym | Jak odróżnić |', '|---|---|---|'] + ['| %s |' % ' | '.join(re.sub(r'(?<!\\)\|', '\\|', x) for x in y) for y in w] + ['']; continue
+        mm = re.match(r'\[MEMORY ANCHOR:\s*(.+?)\]$', st)   # „kotwica pamięci” z lekcji angielskiego → karta
+        if mm:
+            j = i + 1
+            while j < len(L) and not re.match(r'(#{1,4} |<!--|---|:::)', L[j].strip()): j += 1
+            out += ['', '::: karta understand | Zapamiętaj: ' + mm.group(1)] + L[i + 1:j] + [':::', '']; i = j; continue
         out.append(L[i]); i += 1
     s = '\n'.join(out)
     return re.sub(r'\[\[([^\]:\[]+)\]\]', r'[[contest:\1]]', s)   # [[LKO]] → plakietka
@@ -207,42 +220,97 @@ def bio_js(main):
     lib = [i for i in ids if os.path.exists(os.path.join(BIO_SZ, 'wizualizacje', i + '.js'))]
     return rd(os.path.join(BIO_SZ, 'bio-core.js')) + '\n' + ''.join(rd(os.path.join(BIO_SZ, 'wizualizacje', i + '.js')) + '\n' for i in lib) + (rys + '\n' if any(i in w_rys for i in ids) else '')
 
-AUDYT_H = re.compile(r'^##\s+((?:AUDYT|LOG)\b.*)$')
+# Sekcje robocze (nie dla ucznia): karta lekcji, specyfikacja grafik, statusy, audyty, logi, archiwum szkicu.
+# Zostają w md, a w HTML trafiają do jednej zwiniętej szuflady na samym końcu lekcji.
+NOTATKA_H = re.compile(r"""(?ix)^(?:
+    KARTA\s+LEKCJI | (?:MAPA\s+LEKCJI\s+I\s+)?WARSTWA\s+WIZUALNA | ZASADY\s+WIZUALIZACJI | ZNACZNIKI\s+POD | GRAFIKI\s+W\s+TEJ\s+LEKCJI
+  | (?:LOG|AUDYT|OGRANICZENIE\s+AUDYTU)\b | STATUS(?:\s+(?:LEKCJI|KONTROLI|DOKLEJKI|TRE[ŚS]CI|HTML|W\d+).*|\s*(?:\(.*)?)$
+  | DO\s+(?:POTWIERDZENIA|WERYFIKACJI)\b | DO\s+UZUPE[ŁL]NIENIA(?:\s+DANYMI.*)?$ | POCHODZENIE\s+I\s+SPRAWDZENIE | PRZEGL[ĄA]D\s+REDAKCYJNY
+  | ARCHIWUM\b | MATERIA[ŁL]\s+(?:Z\s+ARCHIWUM|[ŹZ]R[ÓO]D[ŁL]OWY\s+I\s+HISTORIA|ZACHOWANY|WCZE[ŚS]NIEJSZY) | ZARYS\s+OD | Z\s+KANONU\s+MD
+  | (?:FILOZOFIA|POZIOMY)\s+\(STA[ŁL][AEY] | ALIGN\s+HTML | ZASADA\s+HTML | UWAGA\s+REDAKCYJNA
+  | CELE(?:\s+LEKCJI)?\s+\(WERSJA | NOTATKA\s+DLA\s+PROWADZ | PODSUMOWANIE\s+—\s+POR[ÓO]WNANIE\s+Z\s+POPRZEDNI[ĄA] | PROPOZYCJA\s+WERSJI )""")
+# audyty, które są zwykłą treścią do nauki — zostają na miejscu, bez słowa „audyt” w tytule
+AUDYT_TRESC = re.compile(r'(?i)^AUDYT GENETYKI\s*[—–-]\s*')
+
+def _tytul_sekcji(t):
+    t = re.sub(r'\s*\{[^{}]*\}', '', re.sub(r'\[\[[^\]]*\]\]?', '', t)).strip()
+    return re.sub(r'^(?:[\d✓]+[A-Za-z+]?(?:\.\d+)*\.?\s*(?:\|\s*)?|✓\s*\|\s*)', '', t).strip()
 
 def log_bloki(L):
-    """Zasada budowy (szablon/README.md): zwijane są
-    1) bloki ::: log | Tytuł ... ::: (znacznik logu analizy zmian) — domyślnie zamknięte,
-    2) sekcje „## AUDYT …” i „## LOG …” — od nagłówka do następnego „## ” (nagłówek staje się ###).
-    Wszystko to trafia do <details class="lk-log">; logi_zmian.py wycina bloki ::: log."""
-    out = []; i = 0
-    while i < len(L):
-        ma = AUDYT_H.match(L[i].strip()) if L[i].startswith('## ') else None
-        if ma:
-            tytul = H.escape(ma.group(1).strip())
-            j = i + 1
-            while j < len(L) and not L[j].startswith('## '): j += 1
-            out += ['::: html', '<details class="lk-log"><summary>%s</summary>' % tytul, ':::', '', '### ' + ma.group(1).strip(), '']
-            out += L[i + 1:j]
-            out += ['::: html', '</details>', ':::', '']
-            i = j; continue
-        m = re.match(r'\s*:::\s*log\b\s*\|?\s*(.*)$', L[i])
-        if not m:
-            out.append(L[i]); i += 1; continue
-        tytul = H.escape(m.group(1).strip() or 'Analiza zmian')
-        out += ['::: html', '<details class="lk-log"><summary>%s</summary>' % tytul, ':::']
-        depth = 1; i += 1
-        while i < len(L):
-            t = L[i].strip()
-            if t == ':::':
-                depth -= 1
-                if depth == 0: break
-            elif t.startswith(':::'):
-                depth += 1
-            out.append(L[i]); i += 1
-        if i >= len(L): raise SyntaxError('niezamknięty ::: log')
-        out += ['::: html', '</details>', ':::']; i += 1
-    return out
+    """Wycina z lekcji sekcje robocze (NOTATKA_H, dowolny poziom nagłówka) i bloki ::: log | Tytuł … :::
+    i zwraca je w jednym zwiniętym <details class="lk-notatki"> na końcu. ARCHIWUM MATERIAŁU obejmuje wszystko do następnej notatki."""
+    out = []; notatki = []; i = 0; gl = 0; n = len(L)
+    glowa = lambda x: re.match(r'(#{2,4}) (\S.*)$', x)
+    while i < n:
+        st = L[i].strip()
+        ml = re.match(r':::\s*log\b\s*\|?\s*(.*)$', st) if gl == 0 else None
+        if ml:
+            j = i + 1; d = 1
+            while j < n:
+                t = L[j].strip()
+                if t == ':::': d -= 1
+                elif t.startswith(':::'): d += 1
+                if d == 0: break
+                j += 1
+            if j >= n: raise SyntaxError('niezamknięty ::: log')
+            notatki.append((ml.group(1).strip() or 'Analiza zmian', L[i + 1:j])); i = j + 1; continue
+        if st == ':::': gl = max(0, gl - 1)
+        elif st.startswith(':::'): gl += 1
+        h = glowa(L[i]) if gl == 0 else None
+        if h:
+            t = _tytul_sekcji(h.group(2))
+            if AUDYT_TRESC.match(t):
+                r = AUDYT_TRESC.sub('', t); r = re.sub(r'\s*\(\d{4}-\d\d-\d\d[^)]*\)', '', r)
+                out.append('%s %s' % (h.group(1), r[:1].upper() + r[1:])); i += 1; continue
+            if NOTATKA_H.match(t):
+                lv = len(h.group(1)); arch = re.match(r'(?i)ARCHIWUM MATERIA', t); j = i + 1; d = 0
+                while j < n:
+                    x = L[j].strip()
+                    if x == ':::': d = max(0, d - 1)
+                    elif x.startswith(':::'): d += 1
+                    k = glowa(L[j]) if d == 0 else None
+                    if k and ((not arch and len(k.group(1)) <= lv) or (arch and re.match(r'(?i)AUDYT', _tytul_sekcji(k.group(2))))): break
+                    j += 1
+                cialo = L[i + 1:j]
+                if re.match(r'(?i)MAPA LEKCJI', t):   # pytanie centralne jest dla ucznia
+                    py = [x for x in cialo if x.startswith('**Pytanie centralne:**')]
+                    if py: out += ['', '::: karta understand | Pytanie lekcji', py[0][len('**Pytanie centralne:**'):].strip(), ':::', '']; cialo = [x for x in cialo if x not in py]
+                if any(x.strip() for x in cialo): notatki.append((t, cialo))
+                i = j; continue
+        out.append(L[i]); i += 1
+    while out and (not out[-1].strip() or re.fullmatch(r'\s*-{3,}\s*', out[-1])): out.pop()
+    if not notatki: return out
+    out += ['', '::: html', '<details class="lk-notatki"><summary>Notatki redakcyjne <span>%d · dla autora, nie do nauki</span></summary>' % len(notatki), ':::', '']
+    for t, c in notatki:
+        out += ['::: html', '<details class="lk-log"><summary>%s</summary>' % H.escape(t), ':::', '']
+        out += [re.sub(r'^#{2,4} ', '#### ', x) for x in c]
+        out += ['', '::: html', '</details>', ':::', '']
+    return out + ['::: html', '</details>', ':::', '']
 
+def jedyne_id(h):
+    """Powtórzone id (dwa testy, dwie talie fiszek, dwa „minimum”) → x, x-2, x-3… Skrypty i style bez zmian."""
+    ile = {}
+    def zm(mm):
+        k = mm.group(2); ile[k] = ile.get(k, 0) + 1
+        return mm.group(0) if ile[k] == 1 else '%s%s-%d"' % (mm.group(1), k, ile[k])
+    cz = re.split(r'(?s)(<(script|style)\b.*?</\2>|<!--.*?-->)', h)
+    # split z dwiema grupami: tekst, blok, nazwa, tekst…
+    return ''.join(re.sub(r'(<[a-zA-Z][^<>]*?\sid=")([^"]+)"', zm, x) if i % 3 == 0 else (x or '') if i % 3 == 1 else '' for i, x in enumerate(cz))
+
+# koniec lekcji: „zrobione” (lekcja.js zapisuje w przeglądarce); <!--LK-NAV--> podmienia zbuduj_wszystkie.py na poprzednia/następna
+KONIEC = ('<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><!--LK-NAV--></nav>')
+
+def sprawdz_grafiki(main, p, kod):
+    """Grafika, której nikt nie narysuje, zostawiłaby w lekcji pustą ramkę — wtedy błąd budowy."""
+    viz = set(re.findall(r'data-viz="([\w-]+)"', main))
+    if viz:
+        lib = rd(VIZ[p]) if p in VIZ else ''
+        brak = [v for v in sorted(viz) if not re.search(r"""['"]?%s['"]?\s*[:,(]""" % re.escape(v), lib)]
+        if brak: raise SyntaxError('brak grafik @viz: %s (użyj @klocek z KATALOG.md)' % ', '.join(brak))
+    kl = set(re.findall(r'data-klocek="([\w-]+)"', main))
+    if kl:
+        js = klocki_js(kod); brak = [k for k in sorted(kl) if not re.search(r"""['"]%s['"]""" % re.escape(k), js)]
+        if brak: raise SyntaxError('klocki spoza manifestu lekcji %s: %s' % (kod, ', '.join(brak)))
 
 def render(path, p):
     surowy = rd(path)
@@ -257,9 +325,10 @@ def render(path, p):
         t = pierwszy.group(1).strip()
         mm = re.match(r'(?:%s\s*[—–-]\s*)(.+)$' % re.escape(meta['kod']), t) if meta['kod'] else None
         meta['tytul'] = mm.group(1) if mm else t
+    if meta.get('kod') and meta.get('tytul'): meta['tytul'] = re.sub(r'^%s\s*[.|—–-]\s*' % re.escape(meta['kod'].split('.')[-1]), '', meta['tytul'])   # kod jest obok tytułu, nie w nim
     lines = body.split('\n')
     ctx = m.Ctx(meta)
-    main = m.parse_blocks(lines, ctx)
+    main = jedyne_id(m.parse_blocks(lines, ctx))
     kod, tyt = meta.get('kod', ''), m.inline(meta.get('tytul', ''))
     czysty = re.sub(r'<[^>]+>', '', tyt)
     kicker = meta.get('kicker') or ('%s, lekcja %s' % (PRZEDMIOTY[p], kod) if kod else PRZEDMIOTY[p])
@@ -290,6 +359,7 @@ def render(path, p):
     foot = '<footer class="footer"><p>%s</p></footer>' % m.inline(meta['stopka']) if meta.get('stopka') else ''
     css = '\n'.join(rd(os.path.join(SZ, f)) for f in ('baza.css', 'ulepszenia.css', os.path.join('motywy', p + '.css')))
     own = '\n'.join(m.collect('styl', lines))
+    sprawdz_grafiki(main, p, kod)
     js = (bio_js(main) if p == 'bio' else (rd(VIZ[p]) + '\n' if p in VIZ else '')) + rd(os.path.join(SZ, 'lekcja.js'))
     if 'data-klocek=' in main: js = klocki_js(kod) + js
     if 'data-klocek=' in main: css = css + '\n' + klocki_css()
@@ -298,11 +368,12 @@ def render(path, p):
            '<button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>'
            '<a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>') % (
         H.escape(PRZEDMIOTY[p]), H.escape((kod + ' ' if kod else '') + czysty))
-    doc = ('<!DOCTYPE html>\n<html lang="pl" data-przedmiot="%s">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
+    doc = ('<!DOCTYPE html>\n<html lang="pl" data-przedmiot="%s" data-lekcja="%s">\n<head>\n<meta charset="utf-8"/>\n<meta name="viewport" content="width=device-width,initial-scale=1"/>\n'
            '<title>%s · %s</title>\n<style id="lekcja-css">\n%s\n</style>\n%s</head>\n<body>\n<a class="skip-link" href="#main">Przejdź do treści</a>\n%s\n'
-           '<main class="page" id="main">\n%s\n%s\n%s\n</main>\n<script>\n%s\n</script>\n</body>\n</html>\n') % (
-        p, H.escape(kod), H.escape(czysty), css, ('<style id="lekcja-wlasne">\n%s\n</style>\n' % own) if own else '',
-        bar, hero, main, foot, js)
+           '<main class="page" id="main">\n%s\n%s\n%s\n%s\n</main>\n<script>\n%s\n</script>\n</body>\n</html>\n') % (
+        p, H.escape(p + '/' + os.path.splitext(os.path.basename(path))[0], quote=True), H.escape(kod), H.escape(czysty), css, ('<style id="lekcja-wlasne">\n%s\n</style>\n' % own) if own else '',
+        bar, hero, main, KONIEC, foot, js)
+    meta['_sekcje'] = [(sid, re.sub(r'<[^>]+>', '', m.inline(t))) for sid, num, t in ctx.toc if sid]
     return meta, doc
 
 def main():

@@ -1,3 +1,4 @@
+---
 kod: L009
 przedmiot: angielski
 tytul: Przedimki
@@ -5,6 +6,7 @@ lead: A/an, the, zero article; stałe połączenia; nazwy geograficzne.
 stopka: Lekcja 9 – Przedimki • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 8 – PRZEDIMKI”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 [MEMORY ANCHOR: Przedimki — A/AN vs THE]
 A/AN = nieoznaczony (nie wiadomo który, pierwszy raz)
@@ -13,7 +15,7 @@ A/AN = nieoznaczony (nie wiadomo który, pierwszy raz)
 THE = oznaczony (wiemy który, drugi raz)
 - The cat is black. (ten konkretny kot)
 
-ZERO = bez przedimka (nazwy własne, pluśnie ogółem)
+ZERO = bez przedimka (nazwy własne, rzeczy ogólnie)
 - Paris, Monday / I like cats
 
 <!-- UI: PROGRESS -->

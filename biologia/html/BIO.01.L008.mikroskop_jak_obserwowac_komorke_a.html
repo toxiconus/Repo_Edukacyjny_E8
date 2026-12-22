@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="bio">
+<html lang="pl" data-przedmiot="bio" data-lekcja="bio/BIO.01.L008.mikroskop_jak_obserwowac_komorke_a">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;
@@ -780,31 +837,11 @@ animation:bio-drift 60s linear infinite}
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L008 Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Biologia, lekcja L008</div><h1>Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L008 — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</a><a class="toc-link" href="#s2">KARTA LEKCJI L008</a><a class="toc-link" href="#s3">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</a><a class="toc-link" href="#s4">1. Procedura obserwacji</a><a class="toc-link" href="#s5">2. Powiększenie a rozdzielczość</a><a class="toc-link" href="#s6">3. Zasada interpretacji</a><a class="toc-link" href="#s7">4. Rysunek biologiczny</a><a class="toc-link" href="#s8">5. Zadanie</a><a class="toc-link" href="#s9">6. MINI-CHECK</a><a class="toc-link" href="#s10">7. Budowa mikroskopu świetlnego — co robi każda część?</a><a class="toc-link" href="#s11">8. Powiększenie całkowite — rachunek krok po kroku</a><a class="toc-link" href="#s12">9. Pole widzenia i orientacja obrazu</a><a class="toc-link" href="#s13">10. Preparat mikroskopowy — od próbki do obrazu</a><a class="toc-link" href="#s14">11. Powiększenie a rozdzielczość — różnica kluczowa</a><a class="toc-link" href="#s15">12. Jak wykonać rysunek biologiczny</a><a class="toc-link" href="#s16">13. Obserwacja, interpretacja i wniosek</a><a class="toc-link" href="#s17">14. Klinika błędów — rozszerzona</a><a class="toc-link" href="#s18">15. Doświadczenie / ćwiczenie praktyczne</a><a class="toc-link" href="#s19">16. Zadania — od podstawy do transferu</a><a class="toc-link" href="#s20">17. Fiszki</a><a class="toc-link" href="#s21">18. Transfer — gdzie ta wiedza się przydaje?</a><a class="toc-link" href="#s22">19. Podsumowanie lekcji</a><a class="toc-link" href="#s23">20. Test końcowy</a><a class="toc-link" href="#s24">21. Status opanowania</a><a class="toc-link" href="#s25">22. Audyt redakcyjno-merytoryczny L008</a><a class="toc-link" href="#s26">MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</a><a class="toc-link" href="#s27">LEKCJA KANONICZNA — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</a><a class="toc-link" href="#s28">1. Pytanie przewodnie</a><a class="toc-link" href="#s29">2. Cele lekcji (+ 80/20)</a><a class="toc-link" href="#s30">3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</a><a class="toc-link" href="#s31">4. Zacznij od problemu (hipoteza ucznia)</a><a class="toc-link" href="#s32">5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</a><a class="toc-link" href="#s33">6. Wyjaśnienie od podstaw — [PODSTAWA E8]</a><a class="toc-link" href="#s34">7. Poziom ambitny — [MASTER]</a><a class="toc-link" href="#s35">8. Poziom zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s36">9. Klinika błędów — [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s37">10. Obserwacja / model</a><a class="toc-link" href="#s38">11. Ćwiczenia (11A–11D) — [TRENING]</a><a class="toc-link" href="#s39">12. Odpowiedzi i sposób oceniania</a><a class="toc-link" href="#s40">13. Fiszki — [POWTÓRKA]</a><a class="toc-link" href="#s41">14. Test końcowy (3+2+2+1) — [TRENING]</a><a class="toc-link" href="#s42">15. Checklista</a><a class="toc-link" href="#s43">16. Mapa pojęć</a><a class="toc-link" href="#s44">17. Co dalej?</a><a class="toc-link" href="#s45">18. Słownik</a><a class="toc-link" href="#s46">19. Dodatek zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s47">20. Jak się uczyć tej lekcji?</a><a class="toc-link" href="#s48">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s49">22. Zadania z życia codziennego</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L008 — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</a><a class="toc-link" href="#s2">1. Procedura obserwacji</a><a class="toc-link" href="#s3">2. Powiększenie a rozdzielczość</a><a class="toc-link" href="#s4">3. Zasada interpretacji</a><a class="toc-link" href="#s5">4. Rysunek biologiczny</a><a class="toc-link" href="#s6">5. Zadanie</a><a class="toc-link" href="#s7">6. MINI-CHECK</a><a class="toc-link" href="#s8">7. Budowa mikroskopu świetlnego — co robi każda część?</a><a class="toc-link" href="#s9">8. Powiększenie całkowite — rachunek krok po kroku</a><a class="toc-link" href="#s10">9. Pole widzenia i orientacja obrazu</a><a class="toc-link" href="#s11">10. Preparat mikroskopowy — od próbki do obrazu</a><a class="toc-link" href="#s12">11. Powiększenie a rozdzielczość — różnica kluczowa</a><a class="toc-link" href="#s13">12. Jak wykonać rysunek biologiczny</a><a class="toc-link" href="#s14">13. Obserwacja, interpretacja i wniosek</a><a class="toc-link" href="#s15">14. Klinika błędów — rozszerzona</a><a class="toc-link" href="#s16">15. Doświadczenie / ćwiczenie praktyczne</a><a class="toc-link" href="#s17">16. Zadania — od podstawy do transferu</a><a class="toc-link" href="#s18">17. Fiszki</a><a class="toc-link" href="#s19">18. Transfer — gdzie ta wiedza się przydaje?</a><a class="toc-link" href="#s20">19. Podsumowanie lekcji</a><a class="toc-link" href="#s21">20. Test końcowy</a><a class="toc-link" href="#s22">21. Status opanowania</a><a class="toc-link" href="#s23">LEKCJA KANONICZNA — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</a><a class="toc-link" href="#s24">1. Pytanie przewodnie</a><a class="toc-link" href="#s25">2. Cele lekcji (+ 80/20)</a><a class="toc-link" href="#s26">3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</a><a class="toc-link" href="#s27">4. Zacznij od problemu (hipoteza ucznia)</a><a class="toc-link" href="#s28">5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</a><a class="toc-link" href="#s29">6. Wyjaśnienie od podstaw — [PODSTAWA E8]</a><a class="toc-link" href="#s30">7. Poziom ambitny — [MASTER]</a><a class="toc-link" href="#s31">8. Poziom zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s32">9. Klinika błędów — [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s33">10. Obserwacja / model</a><a class="toc-link" href="#s34">11. Ćwiczenia (11A–11D) — [TRENING]</a><a class="toc-link" href="#s35">12. Odpowiedzi i sposób oceniania</a><a class="toc-link" href="#s36">13. Fiszki — [POWTÓRKA]</a><a class="toc-link" href="#s37">14. Test końcowy (3+2+2+1) — [TRENING]</a><a class="toc-link" href="#s38">15. Checklista</a><a class="toc-link" href="#s39">16. Mapa pojęć</a><a class="toc-link" href="#s40">17. Co dalej?</a><a class="toc-link" href="#s41">18. Słownik</a><a class="toc-link" href="#s42">19. Dodatek zaawansowany — [ZAAWANSOWANY]</a><a class="toc-link" href="#s43">20. Jak się uczyć tej lekcji?</a><a class="toc-link" href="#s44">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s45">22. Zadania z życia codziennego</a></nav></details>
 <section id="s1">
 <div class="part-heading">L008 — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</div>
 </section>
 <section id="s2">
-<div class="part-heading">KARTA LEKCJI L008</div>
-<ul>
-<li>Numer: L008</li>
-<li>Tytuł roboczy: Mikroskop (szkic)</li>
-<li>Dział: Metoda</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L007 · Następna: L009</li>
-<li>Status treści: rozwinięta wersja robocza — wymaga niezależnej recenzji merytorycznej</li>
-<li>Status HTML: brak HTML</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
-</section>
-<section id="s3">
-<div class="part-heading">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</div>
-<p><strong>Interaktywny mikroskop:</strong> przełącznik małe/duże powiększenie, ustawianie ostrości, podpisy struktur.
-<strong>Osobny panel:</strong> powiększenie ≠ rozdzielczość.
-<strong>Ćwiczenie:</strong> uczeń wykonuje schematyczny rysunek biologiczny.</p>
-</section>
-<section id="s4">
 <div class="part-heading"><span class="part-num">1</span> Procedura obserwacji</div>
 <ol>
 <li>Przygotuj preparat.</li>
@@ -819,7 +856,7 @@ animation:bio-drift 60s linear infinite}
 </ol>
 <p><strong>Mnemotechnika: „Najpierw małe, potem większe”</strong> — od najmniejszego powiększenia łatwiej znaleźć obiekt, wycentrować go i nie uszkodzić preparatu.</p>
 </section>
-<section id="s5">
+<section id="s3">
 <div class="part-heading"><span class="part-num">2</span> Powiększenie a rozdzielczość</div>
 <p><strong>Powiększenie</strong> mówi, jak duży wydaje się obraz.
 <strong>Rozdzielczość</strong> określa zdolność rozróżniania dwóch blisko położonych szczegółów.</p>
@@ -827,18 +864,18 @@ animation:bio-drift 60s linear infinite}
 <p><strong>Przykład:</strong> dwa bardzo blisko leżące punkty po powiększeniu mogą nadal wyglądać jak jedna, tylko większa plamka. Obraz jest większy, ale szczegółów nie przybyło — potrzebna jest lepsza rozdzielczość, a nie samo większe powiększenie.</p>
 <p><strong>Ciekawostka:</strong> najlepsze mikroskopy świetlne rozróżniają szczegóły od ok. <strong>0,2 µm</strong>. Większość wirusów jest mniejsza — do ich obserwacji trzeba mikroskopu elektronowego. Czasem nie pomaga większe powiększenie, tylko inna metoda obrazowania.</p>
 </section>
-<section id="s6">
+<section id="s4">
 <div class="part-heading"><span class="part-num">3</span> Zasada interpretacji</div>
 <p class="mini-note"><strong>Brak widoczności struktury pod mikroskopem nie oznacza, że struktura nie istnieje.</strong></p>
 <p>Może być zbyt mała, niewidoczna w danym preparacie, poza płaszczyzną ostrości albo niewybarwiona.</p>
 <figure class="lk-fig bio-fig" data-bio-viz="mikroskop-model" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Obraz z mikroskopu a model szkolny</b> <span>ta sama komórka liścia moczarki</span></figcaption></figure>
 <!-- OPIS: Okrągłe pole widzenia mikroskopu świetlnego (ok. ×400, bez barwienia): jedna prostokątna komórka liścia moczarki z grubą ścianą komórkową, zielone owalne chloroplasty rozmieszczone przy ścianach, jasny pusty środek — wakuola; jądro słabo widoczne. Przyciski: „model szkolny” pokazuje tę samą komórkę jako uproszczony schemat z podpisami (ściana, błona, cytoplazma, jądro, chloroplasty, wakuola), „zabarw preparat” — jądro po barwieniu (np. błękitem metylenowym; dobór barwnika zależy od preparatu) staje się ciemniejszą plamką. Panel pod obrazem mówi, czego w mikroskopie świetlnym nie widać (rybosomy, szczegóły mitochondriów, błona obok ściany). Wniosek: w mikroskopie świetlnym widać tylko część struktur (ściana, chloroplasty, czasem jądro); model szkolny jest uproszczeniem, a nie zdjęciem — nie wszystko, co jest na modelu, zobaczysz w preparacie. -->
 </section>
-<section id="s7">
+<section id="s5">
 <div class="part-heading"><span class="part-num">4</span> Rysunek biologiczny</div>
 <p>Dobry rysunek biologiczny powinien być czytelny, uproszczony, proporcjonalny i opatrzony podpisami. Nie jest artystycznym portretem preparatu.</p>
 </section>
-<section id="s8">
+<section id="s6">
 <div class="part-heading"><span class="part-num">5</span> Zadanie</div>
 <p>Uczeń obserwuje preparat i nie widzi jądra. Czy może od razu stwierdzić, że komórka nie ma jądra?</p>
 <h3>Odpowiedź</h3>
@@ -850,7 +887,7 @@ animation:bio-drift 60s linear infinite}
 </ol>
 </details>
 </section>
-<section id="s9">
+<section id="s7">
 <div class="part-heading"><span class="part-num">6</span> MINI-CHECK</div>
 <ol>
 <li>Od jakiego powiększenia rozpoczynamy obserwację?</li>
@@ -861,7 +898,7 @@ animation:bio-drift 60s linear infinite}
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s10">
+<section id="s8">
 <div class="part-heading"><span class="part-num">7</span> Budowa mikroskopu świetlnego — co robi każda część?</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Element</th><th>Funkcja</th><th>Częsty błąd</th></tr></thead>
@@ -880,20 +917,20 @@ animation:bio-drift 60s linear infinite}
 <p><strong>Mikroskop świetlny a elektronowy.</strong> Szkolny mikroskop świetlny pozwala oglądać żywe komórki, ich granice, chloroplasty, czasem jądro. <strong>Mikroskop elektronowy</strong> zamiast światła używa wiązki elektronów — pokazuje dużo mniejsze struktury (rybosomy, budowę mitochondriów, wirusy), ale preparaty są specjalnie utrwalane, więc nie obserwuje się w nim żywych komórek.</p>
 <p><strong>Mnemotechnika: „Okular patrzy, obiektyw pracuje”</strong> — okular: przez niego patrzysz; obiektyw: przy preparacie, tworzy pierwszy obraz; rewolwer: zmienia obiektywy; stolik: trzyma preparat; śruby: ustawiają ostrość.</p>
 </section>
-<section id="s11">
+<section id="s9">
 <div class="part-heading"><span class="part-num">8</span> Powiększenie całkowite — rachunek krok po kroku</div>
 <p><strong>Mnemotechnika: „Okular RAZY obiektyw”</strong> — nie dodawaj, mnóż: 10× i 40× → 400×.</p>
 <p><strong>Wzór:</strong> powiększenie całkowite = powiększenie okularu × powiększenie obiektywu.</p>
 <p>Przykład: okular 10× i obiektyw 4× dają 40×; okular 10× i obiektyw 10× dają 100×; okular 10× i obiektyw 40× dają 400×. Znak „×” oznacza „razy”, a nie jednostkę długości.</p>
 <p><strong>Uwaga:</strong> nie dodajemy powiększeń. Działanie 10× + 40× = 50× jest błędne. Wartość na obiektywie należy odczytać z jego oznaczenia, a nie zgadywać.</p>
 </section>
-<section id="s12">
+<section id="s10">
 <div class="part-heading"><span class="part-num">9</span> Pole widzenia i orientacja obrazu</div>
 <p>Przy większym powiększeniu zwykle widzimy mniejszy obszar preparatu. Dlatego obiekt łatwiej odnaleźć przy małym powiększeniu, a dopiero potem obejrzeć jego fragment dokładniej. W typowym mikroskopie złożonym obraz jest <strong>odwrócony</strong>: gdy przesuwasz szkiełko w prawo, obiekt na obrazie przesuwa się w lewo; gdy przesuwasz je ku sobie — obiekt idzie w przeciwną stronę. Żeby doprowadzić obiekt do środka pola widzenia, przesuwaj preparat w stronę, w której obiekt widzisz (przeciwnie do jego pozornego ruchu). Niektóre mikroskopy mają układ prostujący obraz — sprawdź na bezpiecznym preparacie.</p>
 <p><strong>Ciekawostka:</strong> gdy zwiększasz powiększenie 4 razy (100× → 400×), średnica pola widzenia maleje ok. 4 razy, a jego powierzchnia — ok. <strong>16 razy</strong>. Dlatego przy dużym powiększeniu tak łatwo „zgubić” obiekt.</p>
 <p><strong>Szacowanie rzeczywistej wielkości:</strong> jeśli znasz średnicę pola widzenia (np. 0,5 mm przy 100×), a komórka zajmuje jego część, mnożysz: komórka na ¼ średnicy → ok. 0,125 mm = 125 µm (wartość szacunkowa).</p>
 </section>
-<section id="s13">
+<section id="s11">
 <div class="part-heading"><span class="part-num">10</span> Preparat mikroskopowy — od próbki do obrazu</div>
 <figure class="lk-fig bio-fig" data-bio-viz="preparat-mikroskopowy" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Preparat ze skórki cebuli — elementy</b> <span>poznaj, znajdź, podpisz</span></figcaption></figure>
 <!-- OPIS: Przekrój boczny preparatu: na dole szkiełko podstawowe, na nim kropla wody ze skórką cebuli, nad nią cienkie szkiełko nakrywkowe; obok zakraplacz. Wniosek: obiekt leży w kropli wody między dwoma szkiełkami, a nakrywkowe przykłada się pod kątem, by uniknąć pęcherzyków powietrza. -->
@@ -911,12 +948,12 @@ animation:bio-drift 60s linear infinite}
 <p><strong>Uwaga na artefakty.</strong> Pęcherzyk powietrza ma zwykle okrągły kształt i wyraźną, ciemną obwódkę — nie jest komórką ani organellum. Kurz, porysowane szkiełko albo nierówna kropla wody też mogą udawać strukturę biologiczną. Jeśli podejrzewasz artefakt: zmień ostrość, przesuń preparat i porównaj z innymi polami widzenia.</p>
 <p>Nie każdy preparat powinien być mokry. Gotowe preparaty trwałe obserwuje się zgodnie z instrukcją.</p>
 </section>
-<section id="s14">
+<section id="s12">
 <div class="part-heading"><span class="part-num">11</span> Powiększenie a rozdzielczość — różnica kluczowa</div>
 <p>Powiększenie zwiększa pozorny rozmiar obrazu. Zdolność rozdzielcza mówi, jak blisko mogą leżeć dwa punkty, aby nadal były widoczne jako dwa osobne szczegóły. Gdy obraz jest rozmyty, dalsze powiększanie może jedynie powiększyć rozmycie. Na jakość wpływają między innymi optyka, oświetlenie, czystość soczewek, preparat i technika obserwacji.</p>
 <p><strong>Analogia:</strong> powiększenie rozciąga mapę na większy arkusz; nie dodaje automatycznie ulic, których nie naniesiono lub których nie da się rozróżnić.</p>
 </section>
-<section id="s15">
+<section id="s13">
 <div class="part-heading"><span class="part-num">12</span> Jak wykonać rysunek biologiczny</div>
 <p><strong>Mnemotechnika: „Rysuję to, co widzę, nie to, co wiem”</strong> — rysunek dokumentuje obserwację; wiedzę z podręcznika wykorzystujesz do interpretacji, ale nie dorysowujesz jej do preparatu.</p>
 <ul>
@@ -929,7 +966,7 @@ animation:bio-drift 60s linear infinite}
 </ul>
 <p>Rysunek dokumentuje obserwację, a nie wyobrażenie o tym, jak preparat powinien wyglądać.</p>
 </section>
-<section id="s16">
+<section id="s14">
 <div class="part-heading"><span class="part-num">13</span> Obserwacja, interpretacja i wniosek</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Etap</th><th>Przykład</th></tr></thead>
@@ -940,7 +977,7 @@ animation:bio-drift 60s linear infinite}
 </tbody></table></div>
 <p>Wniosek powinien wynikać z danych. Nie zapisuj jako obserwacji tego, co tylko przypuszczasz.</p>
 </section>
-<section id="s17">
+<section id="s15">
 <div class="part-heading"><span class="part-num">14</span> Klinika błędów — rozszerzona</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Błędne stwierdzenie</th><th>Poprawa</th><th>Uzasadnienie</th></tr></thead>
@@ -952,7 +989,7 @@ animation:bio-drift 60s linear infinite}
 <tr><td>„Im większy obiekt na kartce, tym lepszy rysunek”.</td><td>Liczy się czytelność, proporcje i poprawne podpisy.</td><td>Sam rozmiar nie gwarantuje jakości.</td></tr>
 </tbody></table></div>
 </section>
-<section id="s18">
+<section id="s16">
 <div class="part-heading"><span class="part-num">15</span> Doświadczenie / ćwiczenie praktyczne</div>
 <p><strong>Pytanie:</strong> Jak zmienia się pole widzenia przy zmianie obiektywu?</p>
 <p><strong>Sprzęt:</strong> mikroskop, gotowy bezpieczny preparat lub preparat z podziałką, karta obserwacji.</p>
@@ -962,7 +999,7 @@ animation:bio-drift 60s linear infinite}
 <p><strong>Zmienne:</strong> badana — powiększenie obiektywu; kontrolowane — ten sam preparat, oświetlenie, sposób liczenia i miejsce obserwacji. <strong>Porównanie:</strong> ten sam obszar przy najmniejszym, a potem większym powiększeniu. <strong>Ograniczenie:</strong> liczba elementów zależy też od ich rozmieszczenia — wynik orientacyjny.</p>
 <p><strong>BHP:</strong> przenoś mikroskop oburącz, nie używaj uszkodzonego przewodu ani urządzenia, nie obserwuj materiału nieznanego pochodzenia bez zgody nauczyciela.</p>
 </section>
-<section id="s19">
+<section id="s17">
 <div class="part-heading"><span class="part-num">16</span> Zadania — od podstawy do transferu</div>
 <p><strong>A. Podstawa</strong>
 1. Okular ma 10×, a obiektyw 20×. Oblicz powiększenie całkowite.
@@ -989,7 +1026,7 @@ animation:bio-drift 60s linear infinite}
 <li>Pęcherzyk powietrza, zanieczyszczenie, rysa na szkiełku; zmienić ostrość, przesunąć preparat, obejrzeć inne pola widzenia i porównać z wyglądem pęcherzyka.</li>
 </ol>
 </section>
-<section id="s20">
+<section id="s18">
 <div class="part-heading"><span class="part-num">17</span> Fiszki</div>
 <ul>
 <li><strong>Mikroskop świetlny:</strong> urządzenie wykorzystujące światło i układ soczewek do obserwowania małych obiektów.</li>
@@ -1005,11 +1042,11 @@ animation:bio-drift 60s linear infinite}
 <li><strong>Barwienie:</strong> zwiększa kontrast struktur, ale może zmienić wygląd komórki.</li>
 </ul>
 </section>
-<section id="s21">
+<section id="s19">
 <div class="part-heading"><span class="part-num">18</span> Transfer — gdzie ta wiedza się przydaje?</div>
 <p>Podobne zasady stosuje się w diagnostyce laboratoryjnej, kontroli jakości żywności, badaniach materiałów i pracy terenowej. W każdym przypadku trzeba rozróżniać jakość obrazu od interpretacji oraz pamiętać, że narzędzie ma określone ograniczenia.</p>
 </section>
-<section id="s22">
+<section id="s20">
 <div class="part-heading"><span class="part-num">19</span> Podsumowanie lekcji</div>
 <ol>
 <li>Zacznij zwykle od najmniejszego powiększenia.</li>
@@ -1023,7 +1060,7 @@ animation:bio-drift 60s linear infinite}
 <li>Przy znanej średnicy pola widzenia można oszacować rzeczywisty rozmiar obiektu.</li>
 </ol>
 </section>
-<section id="s23">
+<section id="s21">
 <div class="part-heading"><span class="part-num">20</span> Test końcowy</div>
 <ol>
 <li>Okular 15× i obiektyw 10× dają: A) 25× B) 150× C) 1500×.</li>
@@ -1033,7 +1070,7 @@ animation:bio-drift 60s linear infinite}
 </ol>
 <p><strong>Odpowiedzi:</strong> 1. B; 2. B; 3. Pole widzenia maleje i obiekt łatwiej stracić z pola; 4. Nie, rysunek musi odpowiadać obserwacji, a przypuszczenia należy odróżnić od danych.</p>
 </section>
-<section id="s24">
+<section id="s22">
 <div class="part-heading"><span class="part-num">21</span> Status opanowania</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Umiejętność</th><th>Samoocena</th></tr></thead>
@@ -1046,31 +1083,14 @@ animation:bio-drift 60s linear infinite}
 <tr><td>Wykonuję czytelny rysunek biologiczny</td><td>[ ]</td></tr>
 </tbody></table></div>
 </section>
-<section id="s25">
-<div class="part-heading"><span class="part-num">22</span> Audyt redakcyjno-merytoryczny L008</div>
-<ul>
-<li><strong>Uzupełniono:</strong> funkcje części mikroskopu, rachunek powiększenia, pole widzenia, przygotowanie preparatu, rysunek, obserwację i wniosek, doświadczenie z tabelą, zadania z kluczem, fiszki i test.</li>
-<li><strong>Doprecyzowano:</strong> większe powiększenie nie gwarantuje lepszej rozdzielczości; niewidoczność nie jest dowodem nieobecności; konstrukcje mikroskopów mogą się różnić.</li>
-<li><strong>Kontrola spójności:</strong> klucz odpowiada numerom zadań; powiększenia obliczane są przez mnożenie; praktyka uwzględnia BHP.</li>
-<li><strong>Do sprawdzenia przy generowaniu HTML:</strong> czy wzory, tabele, znaczniki warstw i pola samooceny są renderowane prawidłowo; czy grafika interaktywna odróżnia powiększenie od rozdzielczości.</li>
-<li><strong>Ograniczenie:</strong> ten audyt tekstowy nie zastępuje niezależnej recenzji nauczyciela ani testu na konkretnym modelu mikroskopu.</li>
-</ul>
-<!-- ==================== END L008 ==================== -->
-<!-- ==================== BEGIN L009 ==================== -->
-</section>
-<section id="s26">
-<div class="part-heading">MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</div>
-<p>Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s27">
+<section id="s23">
 <div class="part-heading">LEKCJA KANONICZNA — Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</div>
 </section>
-<section id="s28">
+<section id="s24">
 <div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
 <p>Jak uzyskać wiarygodny obraz bardzo małego obiektu?</p>
 </section>
-<section id="s29">
+<section id="s25">
 <div class="part-heading"><span class="part-num">2</span> Cele lekcji (+ 80/20)</div>
 <p>Po lekcji uczeń potrafi:
 - nazwiesz podstawowe części mikroskopu świetlnego;
@@ -1079,32 +1099,32 @@ animation:bio-drift 60s linear infinite}
 - odróżnisz powiększenie od zdolności rozdzielczej.</p>
 <p><strong>Zasada 80/20:</strong> najpierw opanuj definicje, kierunki zależności i umiejętność wyjaśnienia procesu własnymi słowami; dopiero potem szczegóły rozszerzone.</p>
 </section>
-<section id="s30">
+<section id="s26">
 <div class="part-heading"><span class="part-num">3</span> Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</div>
 <p>Przypomnij sobie budowę komórki, rolę DNA i białek oraz zasadę, że struktura biologiczna jest związana z funkcją. Jeśli pojęcie nie jest znane, wróć do odpowiedniej lekcji bazowej zamiast zgadywać.</p>
 </section>
-<section id="s31">
+<section id="s27">
 <div class="part-heading"><span class="part-num">4</span> Zacznij od problemu (hipoteza ucznia)</div>
 <p><strong>Problem:</strong> Jak uzyskać wiarygodny obraz bardzo małego obiektu?</p>
 <p>Zapisz hipotezę w jednym lub dwóch zdaniach. Po lekcji sprawdź, które jej elementy potwierdza materiał, a które trzeba poprawić.</p>
 </section>
-<section id="s32">
+<section id="s28">
 <div class="part-heading"><span class="part-num">5</span> Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</div>
 <p>W mikroskopie świetlnym powiększenie całkowite obliczamy zwykle jako <strong>powiększenie okularu × powiększenie obiektywu</strong>. Okular 10× i obiektyw 40× dają 400×. Większe powiększenie nie zawsze oznacza więcej szczegółów — ważna jest także zdolność rozdzielcza i jakość preparatu.</p>
 </section>
-<section id="s33">
+<section id="s29">
 <div class="part-heading"><span class="part-num">6</span> Wyjaśnienie od podstaw — [PODSTAWA E8]</div>
 <p>Obserwację zaczyna się zwykle od najmniejszego obiektywu, ustawienia preparatu i oświetlenia, a następnie ostrożnego ustawiania ostrości. Preparat powinien być cienki i odpowiednio zabezpieczony. Przy większym powiększeniu pole widzenia jest mniejsze, a ostrość trudniej ustawić. Śrubą makrometryczną należy posługiwać się zgodnie z konstrukcją mikroskopu; przy dużym powiększeniu często używa się śruby mikrometrycznej. Nie dotykaj soczewek palcami i nie dociskaj obiektywu do szkiełka.</p>
 </section>
-<section id="s34">
+<section id="s30">
 <div class="part-heading"><span class="part-num">7</span> Poziom ambitny — [MASTER]</div>
 <p>Zdolność rozdzielcza określa możliwość rozróżnienia dwóch blisko położonych punktów jako osobnych. Zależy m.in. od długości fali i apertury układu optycznego. Mikroskop świetlny nie pokazuje dowolnie małych struktur; do innych skal stosuje się inne techniki obrazowania.</p>
 </section>
-<section id="s35">
+<section id="s31">
 <div class="part-heading"><span class="part-num">8</span> Poziom zaawansowany — [ZAAWANSOWANY]</div>
 <p><span class="level-badge level-exam">KONKURS</span> Rysunek biologiczny powinien być duży, czytelny, wykonany prostymi liniami, bez cieniowania, z podpisami prowadzonymi linijką. Podaj powiększenie lub skalę, jeżeli wymaga tego polecenie; nie dopisuj struktur, których nie zaobserwowano.</p>
 </section>
-<section id="s36">
+<section id="s32">
 <div class="part-heading"><span class="part-num">9</span> Klinika błędów — [PODSTAWA E8] / [TRENING]</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Błąd</th><th>Korekta</th></tr></thead>
@@ -1114,20 +1134,20 @@ animation:bio-drift 60s linear infinite}
 <tr><td>Rysunek powinien być artystyczny.</td><td>Ma być schematyczny, czytelny i wierny obserwacji.</td></tr>
 </tbody></table></div>
 </section>
-<section id="s37">
+<section id="s33">
 <div class="part-heading"><span class="part-num">10</span> Obserwacja / model</div>
 <p><code>powiększenie całkowite = powiększenie okularu × powiększenie obiektywu</code></p>
 <!-- OPIS: Schemat pokazuje okular i obiektyw jako dwa elementy układu powiększającego; wartości na schemacie są przykładowe i służą do obliczenia powiększenia całkowitego. -->
 <p><strong>Zasada pracy z modelem:</strong> model upraszcza rzeczywistość. Należy sprawdzić, co pokazuje, co pomija i jakiego wniosku nie wolno z niego wyciągać.</p>
 </section>
-<section id="s38">
+<section id="s34">
 <div class="part-heading"><span class="part-num">11</span> Ćwiczenia (11A–11D) — [TRENING]</div>
 <p>A. Oblicz powiększenie dla okularu 10× i obiektywu 20×.
 B. Dlaczego obserwację zaczyna się zwykle od najmniejszego obiektywu?
 C. Wyjaśnij różnicę między powiększeniem a rozdzielczością.
 D. <span class="level-badge level-exam">KONKURS</span> Wymień trzy zasady dobrego rysunku biologicznego.</p>
 </section>
-<section id="s39">
+<section id="s35">
 <div class="part-heading"><span class="part-num">12</span> Odpowiedzi i sposób oceniania</div>
 <p>A. 200×.
 B. Łatwiej znaleźć obiekt, uzyskać ostrość i uniknąć uszkodzenia preparatu.
@@ -1135,7 +1155,7 @@ C. Powiększenie zwiększa rozmiar obrazu, a rozdzielczość decyduje, czy blisk
 D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko obserwowane struktury.</p>
 <p><strong>Ocenianie:</strong> przyznaj punkt za poprawną zależność biologiczną i osobny punkt za uzasadnienie, jeżeli polecenie wymaga wyjaśnienia. W zadaniu doświadczeniowym uwzględnij zmienną badaną, próbę kontrolną i warunki stałe.</p>
 </section>
-<section id="s40">
+<section id="s36">
 <div class="part-heading"><span class="part-num">13</span> Fiszki — [POWTÓRKA]</div>
 <ul>
 <li><strong>Okular:</strong> część, przez którą patrzymy.</li>
@@ -1144,14 +1164,14 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 <li><strong>Zdolność rozdzielcza:</strong> możliwość rozróżnienia bliskich szczegółów.</li>
 </ul>
 </section>
-<section id="s41">
+<section id="s37">
 <div class="part-heading"><span class="part-num">14</span> Test końcowy (3+2+2+1) — [TRENING]</div>
 <ol>
 <li>Jak obliczyć powiększenie całkowite? 2. 10× i 4× daje ile? 3. Co to jest rozdzielczość? 4. Od jakiego obiektywu zwykle zaczynamy? 5. Czy wolno dotykać soczewek palcami?
 <strong>Klucz:</strong> 1. Pomnożyć powiększenia. 2. 40×. 3. Zdolność rozróżniania bliskich punktów. 4. Od najmniejszego. 5. Nie.</li>
 </ol>
 </section>
-<section id="s42">
+<section id="s38">
 <div class="part-heading"><span class="part-num">15</span> Checklista</div>
 <ul>
 <li>[ ] Potrafię wyjaśnić temat bez przepisywania definicji.</li>
@@ -1161,16 +1181,16 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 <li>[ ] Wiem, które zagadnienia są rozszerzeniem ponad E8.</li>
 </ul>
 </section>
-<section id="s43">
+<section id="s39">
 <div class="part-heading"><span class="part-num">16</span> Mapa pojęć</div>
 <p><strong>Pojęcie centralne:</strong> Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?.</p>
 <p>Połącz je z: strukturą → funkcją → procesem → skutkiem dla komórki lub organizmu. Przy każdej strzałce dopisz czasownik opisujący zależność (np. umożliwia, reguluje, dostarcza, przekształca).</p>
 </section>
-<section id="s44">
+<section id="s40">
 <div class="part-heading"><span class="part-num">17</span> Co dalej?</div>
 <p>Następna lekcja rozwija ten temat o kolejny poziom organizacji lub proces. Wróć do tej lekcji, gdy w kolejnych zadaniach pojawi się błąd wynikający z nieodróżniania pojęć podstawowych.</p>
 </section>
-<section id="s45">
+<section id="s41">
 <div class="part-heading"><span class="part-num">18</span> Słownik</div>
 <ul>
 <li><strong>Okular:</strong> część, przez którą patrzymy.</li>
@@ -1179,12 +1199,12 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 <li><strong>Zdolność rozdzielcza:</strong> możliwość rozróżnienia bliskich szczegółów.</li>
 </ul>
 </section>
-<section id="s46">
+<section id="s42">
 <div class="part-heading"><span class="part-num">19</span> Dodatek zaawansowany — [ZAAWANSOWANY]</div>
 <p><span class="level-badge level-exam">KONKURS</span> Rysunek biologiczny powinien być duży, czytelny, wykonany prostymi liniami, bez cieniowania, z podpisami prowadzonymi linijką. Podaj powiększenie lub skalę, jeżeli wymaga tego polecenie; nie dopisuj struktur, których nie zaobserwowano.</p>
 <p>Jeśli zadanie wymaga danych liczbowych lub warunków doświadczenia, podaj je jawnie. Nie traktuj schematu dydaktycznego jako pełnego opisu mechanizmu molekularnego.</p>
 </section>
-<section id="s47">
+<section id="s43">
 <div class="part-heading"><span class="part-num">20</span> Jak się uczyć tej lekcji?</div>
 <ol>
 <li>Przeczytaj sekcję 5 i zamknij materiał.</li>
@@ -1194,7 +1214,7 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 <li>Wróć do fiszek po 1, 3 i 7 dniach.</li>
 </ol>
 </section>
-<section id="s48">
+<section id="s44">
 <div class="part-heading"><span class="part-num">21</span> Połączenia międzyprzedmiotowe</div>
 <ul>
 <li><strong>Chemia:</strong> cząsteczki, wiązania, stężenia i reakcje są podstawą procesów komórkowych.</li>
@@ -1203,11 +1223,44 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 <li><strong>Język polski:</strong> precyzyjne wyjaśnienie, odróżnianie obserwacji od wniosku.</li>
 </ul>
 </section>
-<section id="s49">
+<section id="s45">
 <div class="part-heading"><span class="part-num">22</span> Zadania z życia codziennego</div>
 <p>Mikroskop wymaga krytycznej interpretacji: artefakt preparatu, zabrudzenie lub pęcherzyk powietrza mogą wyglądać jak struktura biologiczna. Powtórzenie obserwacji i porównanie z wiarygodnym opisem pomaga uniknąć błędów.</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>6 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>KARTA LEKCJI L008</summary>
+<ul>
+<li>Numer: L008</li>
+<li>Tytuł roboczy: Mikroskop (szkic)</li>
+<li>Dział: Metoda</li>
+<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
+<li>Poprzednia: L007 · Następna: L009</li>
+<li>Status treści: rozwinięta wersja robocza — wymaga niezależnej recenzji merytorycznej</li>
+<li>Status HTML: brak HTML</li>
+<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
+<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
+</ul>
+</details>
+<details class="lk-log"><summary>WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</summary>
+<p><strong>Interaktywny mikroskop:</strong> przełącznik małe/duże powiększenie, ustawianie ostrości, podpisy struktur.
+<strong>Osobny panel:</strong> powiększenie ≠ rozdzielczość.
+<strong>Ćwiczenie:</strong> uczeń wykonuje schematyczny rysunek biologiczny.</p>
+</details>
+<details class="lk-log"><summary>Audyt redakcyjno-merytoryczny L008</summary>
+<ul>
+<li><strong>Uzupełniono:</strong> funkcje części mikroskopu, rachunek powiększenia, pole widzenia, przygotowanie preparatu, rysunek, obserwację i wniosek, doświadczenie z tabelą, zadania z kluczem, fiszki i test.</li>
+<li><strong>Doprecyzowano:</strong> większe powiększenie nie gwarantuje lepszej rozdzielczości; niewidoczność nie jest dowodem nieobecności; konstrukcje mikroskopów mogą się różnić.</li>
+<li><strong>Kontrola spójności:</strong> klucz odpowiada numerom zadań; powiększenia obliczane są przez mnożenie; praktyka uwzględnia BHP.</li>
+<li><strong>Do sprawdzenia przy generowaniu HTML:</strong> czy wzory, tabele, znaczniki warstw i pola samooceny są renderowane prawidłowo; czy grafika interaktywna odróżnia powiększenie od rozdzielczości.</li>
+<li><strong>Ograniczenie:</strong> ten audyt tekstowy nie zastępuje niezależnej recenzji nauczyciela ani testu na konkretnym modelu mikroskopu.</li>
+</ul>
+<!-- ==================== END L008 ==================== -->
+<!-- ==================== BEGIN L009 ==================== -->
+</details>
+<details class="lk-log"><summary>MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</summary>
+<p>Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.</p>
+<hr class="lk-hr"/>
+</details>
 <details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W1 — wynik (2026-10-09, GPT-6)</h3>
 <ul>
 <li>Szkic zachowano w pliku jako materiał archiwalny; dopisano pełną strukturę lekcji 1–22.</li>
 <li>Treść sprawdzono roboczo pod kątem spójności pojęć, odpowiedzi do zadań i oznaczeń poziomu.</li>
@@ -1216,12 +1269,13 @@ D. Np. duży i czytelny, proste linie bez cieniowania, podpisy linijką, tylko o
 </ul>
 </details>
 <details class="lk-log"><summary>AUDYT W1 + ulepszenia — Perplexity (2026-10-10)</summary>
-<h3>AUDYT W1 + ulepszenia — Perplexity (2026-10-10)</h3>
 <ul>
 <li>Wprowadzone: barwnik jądra (np. błękit metylenowy, nie Lugol jako standard), rola obiektywu i okularu, statyw, mikroskop świetlny a elektronowy, obraz odwrócony (fakt, nie „może”), szacowanie wielkości z pola widzenia, preparat świeży i trwały, barwienie, artefakty, zmienne w ćwiczeniu, zadania 8–9 z kluczem, klucz 5, fiszki, podsumowanie 7–9.</li>
 </ul>
 </details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.01.L007.oddychanie_komorkowe_skad_komorka_bierze.html"><small>Poprzednia</small>Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</a><a class="lk-nast" href="BIO.01.L009.podzial_komorki_wzrost_regeneracja_i.html"><small>Następna</small>Podział komórki: wzrost, regeneracja i powstawanie gamet</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -2481,16 +2535,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2510,17 +2576,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2529,7 +2612,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2541,7 +2624,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

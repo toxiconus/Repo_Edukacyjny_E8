@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.01.F07.konfiguracja_elektronowa">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -733,7 +790,7 @@ main li,main p{overflow-wrap:anywhere}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">F07 Konfiguracja elektronowa</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Chemia, lekcja F07</div><h1>Konfiguracja elektronowa</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s2">KARTA STARTOWA E8 — 10 rzeczy, które muszę umieć</a><a class="toc-link" href="#s3">Definicje</a><a class="toc-link" href="#s4">Zasady obsadzania</a><a class="toc-link" href="#s5">Przykłady</a><a class="toc-link" href="#s6">Metale przejściowe</a><a class="toc-link" href="#s7">Wizualizacja V006v001</a><a class="toc-link" href="#s8">Ćwiczenie</a><a class="toc-link" href="#s9">Doświadczenie v16 — barwienie płomienia</a><a class="toc-link" href="#s10">Most</a><a class="toc-link" href="#s11">JAK PRACOWAĆ Z TĄ LEKCJĄ</a><a class="toc-link" href="#s12">FILOZOFIA (STAŁA)</a><a class="toc-link" href="#s13">POZIOMY (STAŁE)</a><a class="toc-link" href="#s14">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s15">1. CEL LEKCJI</a><a class="toc-link" href="#s16">2. PYTANIE PRZEWODNIE</a><a class="toc-link" href="#s17">3. MAPA POJĘĆ TEJ LEKCJI</a><a class="toc-link" href="#s18">4. DIAGNOZA STARTOWA</a><a class="toc-link" href="#s19">WARSTWOWANIE WYKŁADU</a><a class="toc-link" href="#s20">5. ŚCIĄGA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s21">6. DOŚWIADCZENIA MODELOWE</a><a class="toc-link" href="#s22">7. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s23">8. ĆWICZENIA</a><a class="toc-link" href="#s24">9. ODPOWIEDZI</a><a class="toc-link" href="#s25">10. FISZKI — tylko jeśli potrzebne</a><a class="toc-link" href="#s26">11. SPRAWDZENIE DIAGNOSTYCZNE</a><a class="toc-link" href="#s27">12. CHECKLISTA</a><a class="toc-link" href="#s28">13. SYSTEM POWTÓREK</a><a class="toc-link" href="#s29">14. MAPA MYŚLI</a><a class="toc-link" href="#s30">WARSTWA ULEPSZENIA — KONFIGURACJA OD POWŁOKI DO ORBITALU</a><a class="toc-link" href="#s31">SŁOWNIK</a><a class="toc-link" href="#s32">TEST JEDNOKROTNEGO WYBORU</a><a class="toc-link" href="#s33">MOST</a><a class="toc-link" href="#s34">z: MASTER v14.0</a><a class="toc-link" href="#s35">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s36">10. FISZKI — tylko jeśli potrzebne</a><a class="toc-link" href="#s37">14. MAPA MYŚLI</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s2">KARTA STARTOWA E8 — 10 rzeczy, które muszę umieć</a><a class="toc-link" href="#s3">Definicje</a><a class="toc-link" href="#s4">Zasady obsadzania</a><a class="toc-link" href="#s5">Przykłady</a><a class="toc-link" href="#s6">Metale przejściowe</a><a class="toc-link" href="#s7">Wizualizacja V006v001</a><a class="toc-link" href="#s8">Ćwiczenie</a><a class="toc-link" href="#s9">Doświadczenie v16 — barwienie płomienia</a><a class="toc-link" href="#s10">Most</a><a class="toc-link" href="#s11">JAK PRACOWAĆ Z TĄ LEKCJĄ</a><a class="toc-link" href="#s12">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s13">1. CEL LEKCJI</a><a class="toc-link" href="#s14">2. PYTANIE PRZEWODNIE</a><a class="toc-link" href="#s15">3. MAPA POJĘĆ TEJ LEKCJI</a><a class="toc-link" href="#s16">4. DIAGNOZA STARTOWA</a><a class="toc-link" href="#s17">WARSTWOWANIE WYKŁADU</a><a class="toc-link" href="#s18">5. ŚCIĄGA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s19">6. DOŚWIADCZENIA MODELOWE</a><a class="toc-link" href="#s20">7. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s21">8. ĆWICZENIA</a><a class="toc-link" href="#s22">9. ODPOWIEDZI</a><a class="toc-link" href="#s23">10. FISZKI — tylko jeśli potrzebne</a><a class="toc-link" href="#s24">11. SPRAWDZENIE DIAGNOSTYCZNE</a><a class="toc-link" href="#s25">12. CHECKLISTA</a><a class="toc-link" href="#s26">13. SYSTEM POWTÓREK</a><a class="toc-link" href="#s27">14. MAPA MYŚLI</a><a class="toc-link" href="#s28">WARSTWA ULEPSZENIA — KONFIGURACJA OD POWŁOKI DO ORBITALU</a><a class="toc-link" href="#s29">SŁOWNIK</a><a class="toc-link" href="#s30">TEST JEDNOKROTNEGO WYBORU</a><a class="toc-link" href="#s31">MOST</a><a class="toc-link" href="#s32">z: MASTER v14.0</a><a class="toc-link" href="#s33">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</a><a class="toc-link" href="#s34">10. FISZKI — tylko jeśli potrzebne</a><a class="toc-link" href="#s35">14. MAPA MYŚLI</a></nav></details>
 <section id="s1">
 <div class="part-heading">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</div>
 </section>
@@ -858,23 +915,6 @@ main li,main p{overflow-wrap:anywhere}
 <hr class="lk-hr"/>
 </section>
 <section id="s12">
-<div class="part-heading">FILOZOFIA (STAŁA)</div>
-<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA → „umiem zrobić&quot;&#10;ROZSZERZENIE → „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH → „potrafię połączyć&quot;&#10;ZAAWANSOWANY → „potrafię zakwestionować i uzasadnić&quot;</code></pre>
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading">POZIOMY (STAŁE)</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Co uczeń robi w</th></tr></thead>
-<tbody>
-<tr><td><strong>E7/E8 — RDZEŃ KURSU</strong></td><td>rozumie powłokę i podpowłokę, zna pojemności s/p/d/f, zapisuje podstawowe konfiguracje i widzi związek z układem okresowym; poznaje pierwszy sygnał, że prosta reguła obsadzania ma wyjątki</td></tr>
-<tr><td><strong>LO PODSTAWOWE</strong></td><td>utrwala zapis podpowłokowy i wykorzystuje konfigurację do interpretacji budowy atomu</td></tr>
-<tr><td><strong>LO ROZSZERZONE</strong></td><td>stosuje orbitale, Pauliego, Hunda, konfiguracje jonów i bardziej formalny opis</td></tr>
-<tr><td><strong>POMOST AKADEMICKI</strong></td><td>analizuje rzeczywiste energie, oddziaływania elektron–elektron i ograniczenia reguł szkolnych</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
 <div class="part-heading">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</div>
 <p>Z :
 - atom, Z, A, p⁺, n⁰, e⁻,
@@ -886,7 +926,7 @@ main li,main p{overflow-wrap:anywhere}
 - elektrony walencyjne.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s15">
+<section id="s13">
 <div class="part-heading"><span class="part-num">1</span> CEL LEKCJI</div>
 <h3>E7/E8 — co trzeba umieć</h3>
 <p>Uczeń:
@@ -901,18 +941,18 @@ main li,main p{overflow-wrap:anywhere}
 <p>Uczeń może sprawdzić, dlaczego energie orbitali nie tworzą jednej stałej drabiny oraz dlaczego wyjątki nie dają się wyjaśnić wyłącznie hasłem „półpełna lub pełna podpowłoka”.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s16">
+<section id="s14">
 <div class="part-heading"><span class="part-num">2</span> PYTANIE PRZEWODNIE</div>
 <p><strong>Jak zapisać rozmieszczenie elektronów i dlaczego szkolna kolejność obsadzania jest tylko modelem?</strong></p>
 <p>W rdzeniu E7/E8 interesuje nas przede wszystkim poprawny zapis i umiejętność sprawdzenia liczby elektronów. Pytanie o rzeczywiste energie orbitali zostawiamy jako rozwinięcie LO rozszerzonego i pomostu akademickiego.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s17">
+<section id="s15">
 <div class="part-heading"><span class="part-num">3</span> MAPA POJĘĆ TEJ LEKCJI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>ATOM&#10;├── POWŁOKA (n = 1, 2, 3, 4...)&#10;│ │&#10;│ └── PODPOWŁOKA&#10;│ ├── s (1 orbital, 2 e⁻)&#10;│ ├── p (3 orbitale, 6 e⁻)&#10;│ ├── d (5 orbitali, 10 e⁻)&#10;│ └── f (7 orbitali, 14 e⁻)&#10;│&#10;└── ORBITAL&#10; └── maksymalnie 2 e⁻ (przeciwne spiny)&#10;&#10;KOLEJNOŚĆ AUFBAU (Madelunga):&#10;1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p ...&#10;&#10;REGUŁY:&#10;- Aufbau: od najniższej energii&#10;- Hund: najpierw pojedynczo, potem parowanie&#10;- Pauli: max 2 e⁻ na orbitalu (przeciwne spiny)</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s18">
+<section id="s16">
 <div class="part-heading"><span class="part-num">4</span> DIAGNOZA STARTOWA</div>
 <ol>
 <li>Co to orbital?</li>
@@ -936,7 +976,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <p><strong>Ważne rozróżnienie:</strong> kolejność zapisu/zapełniania podpowłok nie jest tym samym co kolejność usuwania elektronów przy jonizacji. Ten punkt ma zostać zachowany także w późniejszym .</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s19">
+<section id="s17">
 <div class="part-heading">WARSTWOWANIE WYKŁADU</div>
 <p>W tej lekcji nie rozdzielamy „podstawy” od prawdziwej chemii przez podanie dwóch sprzecznych modeli. Rdzeń E7/E8 korzysta z uproszczonego modelu, ale od razu zaznacza jego granice.</p>
 <ul>
@@ -948,7 +988,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <p><strong>Rozwiń:</strong> — położenie pierwiastka w układzie okresowym i elektrony zewnętrzne.</p>
 <p><strong>Zajrzyj wyżej:</strong> , sekcje 5.8–5.10 oraz pomost akademicki — orbitale, liczby kwantowe i ograniczenia modelu.</p>
 </section>
-<section id="s20">
+<section id="s18">
 <div class="part-heading"><span class="part-num">5</span> ŚCIĄGA — KONFIGURACJA ELEKTRONOWA</div>
 <h3>5.1. Powłoka vs podpowłoka — E7/E8</h3>
 <p><strong>Powłoka</strong> — poziom energetyczny (n = 1, 2, 3, 4; historycznie K, L, M, N).</p>
@@ -1074,7 +1114,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 - suma: 2.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s21">
+<section id="s19">
 <div class="part-heading"><span class="part-num">6</span> DOŚWIADCZENIA MODELOWE</div>
 <h3>Doświadczenie 1: Model orbitali s, p, d</h3>
 <p><strong>Problem:</strong> Jak wyobrazić sobie kształty orbitali?
@@ -1088,7 +1128,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <strong>Wniosek:</strong> węzły to obszary zerowego prawdopodobieństwa.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s22">
+<section id="s20">
 <div class="part-heading"><span class="part-num">7</span> KLINIKA BŁĘDÓW (KLINIKA 2.0)</div>
 <h3>Tabela błędów</h3>
 <div class="table-wrap"><table>
@@ -1136,7 +1176,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s23">
+<section id="s21">
 <div class="part-heading"><span class="part-num">8</span> ĆWICZENIA</div>
 <h3>8.1. Mini-check (5 pytań)</h3>
 <ol>
@@ -1163,7 +1203,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>Co mówi zakaz Pauliego?</li>
 </ol>
 <p><strong>B. Trening</strong></p>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Zapisz konfigurację dla: Na, Mg, Al, Cl, Ar.</li>
 <li>Zapisz konfigurację skróconą [Ne] dla Na.</li>
 <li>Narysuj diagram orbitali dla azotu (2p³).</li>
@@ -1171,7 +1211,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>Popraw: „4s wyżej niż 3d".</li>
 </ol>
 <p><strong>C. Ambitne</strong></p>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>Zapisz konfigurację dla: K, Ca, Sc, Fe.</li>
 <li>Zapisz konfigurację dla Cu (wyjątek).</li>
 <li>Dlaczego Cr ma inną konfigurację?</li>
@@ -1179,7 +1219,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>Co to reguła Madelunga?</li>
 </ol>
 <p><strong>D. Zaawansowane</strong></p>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Co to liczby kwantowe? Wymień je.</li>
 <li>Ile węzłów ma orbital 3p?</li>
 <li>Zapisz konfigurację dla Br (Z=35).</li>
@@ -1196,7 +1236,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s24">
+<section id="s22">
 <div class="part-heading"><span class="part-num">9</span> ODPOWIEDZI</div>
 <h3>Mini-check</h3>
 <ol>
@@ -1215,7 +1255,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>Max 2 e⁻ na orbitalu (przeciwne spiny).</li>
 </ol>
 <h3>Ćwiczenia B</h3>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Na: [Ne] 3s¹; Mg: [Ne] 3s²; Al: [Ne] 3s² 3p¹; Cl: [Ne] 3s² 3p⁵; Ar: [Ne] 3s² 3p⁶.</li>
 <li>[Ne] 3s¹.</li>
 <li>2p: ↑ ↑ ↑.</li>
@@ -1223,7 +1263,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>W K, Ca: 4s ma niższą energię niż 3d.</li>
 </ol>
 <h3>Ćwiczenia C</h3>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>K: [Ar] 4s¹; Ca: [Ar] 4s²; Sc: [Ar] 3d¹ 4s²; Fe: [Ar] 3d⁶ 4s².</li>
 <li>Cu: [Ar] 3d¹⁰ 4s¹.</li>
 <li>Półpełna d⁵ jest korzystna energetycznie.</li>
@@ -1231,7 +1271,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 <li>Orbitale zapełniają się według rosnącej sumy (n+l); przy równych sumach decyduje mniejsze n.</li>
 </ol>
 <h3>Ćwiczenia D</h3>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Liczby kwantowe: n, l, mₗ, mₛ.</li>
 <li>3p: l=1 → 1 węzeł kątowy; n−l−1=1 węzeł radialny; suma 2.</li>
 <li>Br: [Ar] 3d¹⁰ 4s² 4p⁵.</li>
@@ -1240,7 +1280,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s25">
+<section id="s23">
 <div class="part-heading"><span class="part-num">10</span> FISZKI — tylko jeśli potrzebne</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
@@ -1273,7 +1313,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s26">
+<section id="s24">
 <div class="part-heading"><span class="part-num">11</span> SPRAWDZENIE DIAGNOSTYCZNE</div>
 <p>Test nie jest celem lekcji. Wybierz tylko te zadania, które pokazują, czy uczeń opanował definicję, procedurę i kontrolę wyniku.</p>
 <ol>
@@ -1289,7 +1329,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s27">
+<section id="s25">
 <div class="part-heading"><span class="part-num">12</span> CHECKLISTA</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Temat</th><th>Musisz umieć</th></tr></thead>
@@ -1307,7 +1347,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s28">
+<section id="s26">
 <div class="part-heading"><span class="part-num">13</span> SYSTEM POWTÓREK</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Kiedy</th><th>Co powtarzać</th><th>Jak długo</th></tr></thead>
@@ -1319,7 +1359,7 @@ Dla <code>Na</code>, <code>Cl</code>, <code>Ca²⁺</code> i <code>Fe³⁺</code
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s29">
+<section id="s27">
 <div class="part-heading"><span class="part-num">14</span> MAPA MYŚLI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>KONFIGURACJA ELEKTRONOWA&#10;├── POWŁOKI (n)&#10;│ └── K, L, M, N&#10;├── PODPOWŁOKI&#10;│ ├── s (1 orbital, 2 e⁻)&#10;│ ├── p (3 orbitale, 6 e⁻)&#10;│ ├── d (5 orbitali, 10 e⁻)&#10;│ └── f (7 orbitali, 14 e⁻)&#10;├── ORBITALE&#10;│ └── max 2 e⁻ (zakaz Pauliego)&#10;├── KOLEJNOŚĆ AUFBAU&#10;│ └── 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p&#10;├── REGUŁY&#10;│ ├── Aufbau (Madelunga)&#10;│ ├── Hund&#10;│ └── Pauli&#10;&#10;---&#10;&#10;---&#10;&#10;## WARSTWA v0.2x — dopisane do F07 (nowe względem v16)&#10;</code></pre>
 <p>kod: F07
@@ -1347,7 +1387,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 │ └── Pauli</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s30">
+<section id="s28">
 <div class="part-heading">WARSTWA ULEPSZENIA — KONFIGURACJA OD POWŁOKI DO ORBITALU</div>
 <h3>Hierarchia</h3>
 <p><strong>powłoka n → podpowłoka s/p/d/f → orbitale → elektrony.</strong> Podpowłoka s ma 1 orbital, p — 3, d — 5, f — 7; pojedynczy orbital może zawierać najwyżej 2 elektrony o przeciwnych spinach.</p>
@@ -1356,25 +1396,25 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <h3>Przejście atom → jon</h3>
 <p>Dla prostych kationów głównych grup konfigurację jonu można otrzymać przez odpowiednie usunięcie elektronów; dla metali przejściowych kolejność usuwania elektronów może wymagać osobnego modelu. Wyjątki konfiguracji, np. Cr i Cu, powinny być przedstawiane jako wyjątki od szkolnego schematu, a nie jako błąd reguły.</p>
 </section>
-<section id="s31">
+<section id="s29">
 <div class="part-heading">SŁOWNIK</div>
 <p><strong>Powłoka</strong> — poziom głównej liczby kwantowej. <strong>Podpowłoka</strong> — część powłoki typu s, p, d lub f. <strong>Orbital</strong> — stan/obszar opisany funkcją orbitalną, mieszczący maksymalnie dwa elektrony o przeciwnych spinach. <strong>Reguła Hunda</strong> — w zdegenerowanych orbitalach elektrony zajmują najpierw osobne orbitale z równoległymi spinach.</p>
 </section>
-<section id="s32">
+<section id="s30">
 <div class="part-heading">TEST JEDNOKROTNEGO WYBORU</div>
 <p><strong>Ile elektronów maksymalnie mieści podpowłoka p?</strong> A. 2; B. 6; C. 10; D. 14. <strong>Odp.: B.</strong></p>
 </section>
-<section id="s33">
+<section id="s31">
 <div class="part-heading">MOST</div>
 <p>F08 uczy, jak z konfiguracji wyciągnąć położenie i walencyjność zamiast tylko odtwarzać zapis.</p>
 </section>
-<section id="s34">
+<section id="s32">
 <div class="part-heading">z: MASTER v14.0</div>
 </section>
-<section id="s35">
+<section id="s33">
 <div class="part-heading">CHE.01F.07-KONFIGURACJA — KONFIGURACJA ELEKTRONOWA</div>
 </section>
-<section id="s36">
+<section id="s34">
 <div class="part-heading"><span class="part-num">10</span> FISZKI — tylko jeśli potrzebne</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
@@ -1406,7 +1446,7 @@ granice: "elastyczne; kontrolowane nakładanie dozwolone"</p>
 <tr><td>Kolejność usuwania e⁻ z Fe?</td><td>Najpierw 4s, potem 3d</td></tr>
 </tbody></table></div>
 </section>
-<section id="s37">
+<section id="s35">
 <div class="part-heading"><span class="part-num">14</span> MAPA MYŚLI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>KONFIGURACJA ELEKTRONOWA&#10;├── POWŁOKI (n)&#10;│ └── K, L, M, N&#10;├── PODPOWŁOKI&#10;│ ├── s (1 orbital, 2 e⁻)&#10;│ ├── p (3 orbitale, 6 e⁻)&#10;│ ├── d (5 orbitali, 10 e⁻)&#10;│ └── f (7 orbitali, 14 e⁻)&#10;├── ORBITALE&#10;│ └── max 2 e⁻ (zakaz Pauliego)&#10;├── KOLEJNOŚĆ AUFBAU&#10;│ └── 1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p&#10;├── REGUŁY&#10;│ ├── Aufbau (Madelunga)&#10;│ ├── Hund&#10;│ └── Pauli&#10;&#10;---&#10;&#10;&#10;&#10;## WARSTWA ULEPSZENIA — KONFIGURACJA OD POWŁOKI DO ORBITALU&#10;&#10;### Hierarchia&#10;**powłoka n → podpowłoka s/p/d/f → orbitale → elektrony.** Podpowłoka s ma 1 orbital, p — 3, d — 5, f — 7; pojedynczy orbital może zawierać najwyżej 2 elektrony o przeciwnych spinach.&#10;&#10;### Trzy zasady modelu&#10;Reguła obsadzania najniższych dostępnych energii, zakaz Pauliego i reguła Hunda tworzą szkolny model zapisu konfiguracji. Kolejność energetyczna jest ważna, ale nie należy przedstawiać jej jako prostego „numerowania orbitali” niezależnego od atomu.&#10;&#10;### Przejście atom → jon&#10;Dla prostych kationów głównych grup konfigurację jonu można otrzymać przez odpowiednie usunięcie elektronów; dla metali przejściowych kolejność usuwania elektronów może wymagać osobnego modelu. Wyjątki konfiguracji, np. Cr i Cu, powinny być przedstawiane jako wyjątki od szkolnego schematu, a nie jako błąd reguły.&#10;&#10;&#10;&#10;## z: stary kanon F00–F09 (v4.1/v5.0)&#10;&#10;# F04 — KONFIGURACJA ELEKTRONOWA (Fundamenty)&#10;&#10;### WARSTWA INTEGRACYJNA MASTER 3.0 — F04&#10;&#10;**Wersja:** 1.4 · 2026-09-28&#10;**Poziom:** E7/E8 — rdzeń kursowy → LO podstawowe → LO rozszerzone → pomost akademicki&#10;**Poprzednia:** F03 · **Następna:** F05 Wartościowość&#10;**Plik źródłowy:** CHE.all.v01.00.md (blok L013, fragment F04)&#10;**Status zakresu:** w MASTER-ze F04 ma obowiązkową warstwę kursową E7/E8; formalne wymagania podstawy programowej i wymagania LO są śledzone osobno. Dzięki temu uczeń E7/E8 może nauczyć się konfiguracji jako prawdziwego, uproszczonego modelu bez przenoszenia całego formalizmu LO rozszerzonego do podstawy.&#10;&#10;## POZIOMY (STAŁE)&#10;&#10;| Poziom | Co uczeń robi w F04 |&#10;|--------|----------------------|&#10;| **E7/E8 — RDZEŃ KURSU** | rozumie powłokę i podpowłokę, zna pojemności s/p/d/f, zapisuje podstawowe konfiguracje i widzi związek z układem okresowym; poznaje pierwszy sygnał, że prosta reguła obsadzania ma wyjątki |&#10;| **LO PODSTAWOWE** | utrwala zapis podpowłokowy i wykorzystuje konfigurację do interpretacji budowy atomu |&#10;| **LO ROZSZERZONE** | stosuje orbitale, Pauliego, Hunda, konfiguracje jonów i bardziej formalny opis |&#10;| **POMOST AKADEMICKI** | analizuje rzeczywiste energie, oddziaływania elektron–elektron i ograniczenia reguł szkolnych |&#10;&#10;## CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)&#10;&#10;Z F03:&#10;- układ okresowy,&#10;- grupy i okresy,&#10;- elektrony walencyjne.&#10;&#10;## 4. DIAGNOZA STARTOWA&#10;&#10;### 4A. PROCEDURA ZAPISU KONFIGURACJI&#10;&#10;**Ważne rozróżnienie:** kolejność zapisu/zapełniania podpowłok nie jest tym samym co kolejność usuwania elektronów przy jonizacji. Ten punkt ma zostać zachowany także w późniejszym F05.&#10;&#10;## WARSTWOWANIE WYKŁADU F04&#10;&#10;**Rozwiń:** F03 — położenie pierwiastka w układzie okresowym i elektrony zewnętrzne.&#10;&#10;**Zajrzyj wyżej:** F04, sekcje 5.8–5.10 oraz pomost akademicki — orbitale, liczby kwantowe i ograniczenia modelu.&#10;&#10;## 8. ĆWICZENIA&#10;&#10;### 8.4. Interleaving (przeplatany)&#10;&#10;1. Co to elektrony walencyjne? (F03)&#10;2. Ile powłok ma sód? (F02)&#10;3. Ile orbitali ma podpowłoka p? (F04)&#10;4. Co to reguła Hunda? (F04)&#10;5. Dlaczego 4s przed 3d? (F04)&#10;&#10;## 11. SPRAWDZENIE DIAGNOSTYCZNE&#10;&#10;Test nie jest celem lekcji. Wybierz tylko te zadania, które pokazują, czy uczeń opanował definicję, procedurę i kontrolę wyniku. (F04)&#10;&#10;## 14. MAPA MYŚLI&#10;</code></pre>
 <p>KONFIGURACJA ELEKTRONOWA
@@ -1517,7 +1557,25 @@ Cu → [Ar] 3d¹⁰ 4s¹
 Mo → [Kr] 4d⁵ 5s¹
 Ag → [Kr] 4d¹⁰ 5s¹</p>
 <pre class="lk-pre" data-jezyk="tekst"><code>&#10;Rozszerzenie może obejmować Nb i Au, ale powinno być oznaczone jako warstwa zaawansowana.&#10;&#10;### G. Model 3D orbitali&#10;&#10;Jeżeli HTML pokazuje orbitale:&#10;&#10;- musi wyraźnie mówić, że są to funkcje / obszary prawdopodobieństwa;&#10;- `s`, `p`, `d`, `f` nie są torami elektronu;&#10;- kształt jest wizualizacją matematycznego opisu, nie fotografią elektronu.&#10;&#10;## 9. DLA AMBITNYCH&#10;&#10;- Konfiguracja podpowłokowa (1s, 2s, 2p…) — dla pierwszych ~20 pierwiastków.  &#10;- Izobary.  &#10;- P₄O₁₀ vs P₂O₅.  &#10;- Wyjątki od reguły oktetu / dubletu.  &#10;- Nietrwały SO.  &#10;- Spalanie niecałkowite (przy niedoborze tlenu mogą powstawać CO i C).  &#10;- Zadania łączące atom + jon + wartościowość + równanie.  &#10;- Zapis jonowy równań.  &#10;- Alotropia.&#10;&#10;**Kolejność zapełniania podpowłok:**  &#10;**Dla pierwszych 20 pierwiastków:** 1s → 2s → 2p → 3s → 3p → 4s.  &#10;**Dalej (ambitnie):** 3d → 4p → 5s itd.&#10;&#10;**Skojarzenie podpowłok:**  &#10;s — 1 orbital (2 elektrony); p — 3 orbitale (6 elektronów); d — 5 orbitali (10 elektronów); f — 7 orbitali (14 elektronów).&#10;&#10;&lt;!-- źródłowy fragment: ## 9. DLA AMBITNYCH; dopasowanie: F04:4, O07:1, LAB20:1, J03:1 --&gt;&#10;&#10;## 12. TEST KOŃCOWY&#10;&#10;1. Zapisz rozmieszczenie elektronów **na powłokach** (K, L, M…): atom P (Z=15) oraz jon S²⁻.  &#10;   *(Dla chętnych: konfiguracja podpowłokowa.)*  &#10;2. Ustal wartościowości i napisz wzory: a) tlenek azotu(V), b) chlorek żelaza(III), c) siarczek wapnia, d) wodorotlenek sodu.  &#10;3. Zbilansuj i określ typ reakcji:  &#10;   a) Mg + N₂ → Mg₃N₂  &#10;   b) 2KClO₃ →(Δ, MnO₂) 2KCl + 3O₂  &#10;   c) Cl₂ + 2KI → 2KCl + I₂  &#10;4. Wskaż, jaką wartościowość ma siarka w każdym z poniższych związków i podaj nazwę systematyczną tlenku (jeśli dotyczy): H₂S, SO₂, SO₃.  &#10;5. Różnica: izotopy vs izobary (jeśli znasz — dla chętnych).  &#10;6. Co to elektroujemność? Który pierwiastek ma największą?  &#10;7. Jakie znasz rodzaje wiązań chemicznych? Podaj po jednym przykładzie.  &#10;8. Co to reakcja egzotermiczna? Podaj przykład.  &#10;9. Oblicz masę cząsteczkową H₂SO₄.  &#10;10. Narysuj wzór strukturalny CO₂.  &#10;11. Co to alotropia? Podaj przykład.  &#10;12. Wyjaśnij różnicę między A, masą atomową a masą cząsteczkową.&#10;&#10;**Odpowiedzi:**  &#10;1. P: K2 L8 M5; S²⁻: K2 L8 M8  &#10;2. N₂O₅; FeCl₃; CaS; NaOH  &#10;3. a) 3Mg + N₂ → Mg₃N₂ (synteza);  &#10;   b) 2KClO₃ —(Δ, MnO₂)→ 2KCl + 3O₂ — analiza (rozkład).  &#10;   · Δ oznacza ogrzewanie,  &#10;   · MnO₂ jest katalizatorem: przyspiesza reakcję, ale nie zużywa się w jej równaniu.  &#10;   c) Cl₂ + 2KI → 2KCl + I₂ — wypieranie (lub wymiana jednokrotna).  &#10;4. H₂S — S(II); SO₂ — S(IV), tlenek siarki(IV); SO₃ — S(VI), tlenek siarki(VI).  &#10;5. Izotopy: ten sam Z, różny A; izobary: ten sam A, różny Z.  &#10;6. Zdolność do przyciągania elektronów; F.  &#10;7. Jonowe (NaCl), kowalencyjne (H₂O), metaliczne (Fe).  &#10;8. Wydziela ciepło, np. spalanie CH₄.  &#10;9. 2·1 + 32 + 4·16 = 98 u.  &#10;10. O=C=O.  &#10;11. Ten sam pierwiastek w różnych postaciach, np. O₂ i O₃.  &#10;12. A — liczba całkowita dla izotopu; masa atomowa — średnia ważona (dziesiętna); masa cząsteczkowa — suma mas atomowych.&#10;&#10;**Samoocena:**  &#10;- 10–12/12 — jesteś gotowy na klasę 8.  &#10;- 7–9/12 — wróć do sekcji, w których się pomyliłeś.  &#10;- 0–6/12 — przejdź lekcję jeszcze raz, spokojnie, z fiszkami.&#10;&#10;&lt;!-- źródłowy fragment: ## 12. TEST KOŃCOWY; dopasowanie: F04:3, F02:2, O07:1, N02:1 --&gt;&#10;&#10;#### E.9. Most do L013&#10;&#10;Kiedy przejść do L013 (zaawansowana): gdy opanujesz podstawę (12/12) i chcesz iść dalej. L013 zawiera:&#10;- Konfiguracja podpowłokowa (1s, 2s, 2p, 3s, 3p, 4s, 3d)&#10;- Zasady Aufbau, Hunda, Pauliego&#10;- Stopnie utlenienia, pełny redoks, bilans elektronowy&#10;- Stechiometria z nadmiarem, wydajnością&#10;- Kinetyka, równowaga, stała K, Le Chatelier&#10;&#10;**Ale nie musisz.** L013 jest zawsze dostępna. Ciekawość wystarczy.&#10;&#10;Data: 2026-09-11  &#10;Poprzednia: L000 Indeks v4.1  &#10;Następna: L002 Tlenki (v2.1 — do podniesienia)&#10;&#10;&lt;!-- źródłowy fragment: ### E.9. Most do L013; dopasowanie: F04:3, X03:1, X02:1, R08:1 --&gt;&#10;&#10;# LEKCJA L001e — WARTOŚCIOWOŚCI ZAAWANSOWANE (extra)&#10;&#10;HTML: `CHE.001e.v01.00.html` (v1.5 mer). Nie zastępuje L001. Warstwa [ZAAWANSOWANY] / konkurs. Widgety tylko w HTML.&#10;&#10;**Po tej lekcji (extra, nie E8 obowiązek tygodnia 1):**&#10;- elektrony walencyjne pomagają przewidywać typowe zachowanie, ale **nie wyznaczają automatycznie** wartościowości w każdym związku;&#10;- wartościowość (szkolna liczba połączeń) ≠ stopień utlenienia (umowna księgowość e⁻);&#10;- grupy główne: e⁻ walencyjne ≈ zewnętrzna powłoka; metale przejściowe: ns i często (n−1)d — nie „numer grupy = e⁻ walencyjne”;&#10;- dublet = powłoka K (H, He, Li⁺). Hel **nie** ma oktetu;&#10;- pojemność powłoki 2n² to maksimum, nie kolejność zapełniania. Sc: [Ar] 3d¹ 4s² → powłoki 2, 8, 9, 2;&#10;- w jonach Fe najpierw ubywa 4s (w jonie 4s wyżej niż 3d);&#10;- Cr/Cu: konfiguracja rzeczywista bywa inna niż prosty Aufbau; „elektron przeskakuje” to skrót, nie film procesu;&#10;- HNO₃: do nazwy kwas azotowy(V) liczy się stopień N +V, **nie** „wartościowość IV = 3σ+1π”;&#10;- NO₂⁻ = azotyn(III); SO₃²⁻ = siarczyn(IV); NO₃⁻ = azotan(V); SO₄²⁻ = siarczan(VI);&#10;- Ca(OH)₂ = Ca²⁺ + 2 OH⁻ (obojętność ładunku), nie dwa wiązania kowalencyjne Ca–OH; CaO vs nawias;&#10;- HCl czysta substancja: kowalencyjne spolaryzowane; HCl(aq): jony;&#10;- kowalencyjne ≠ zawsze cząsteczka (diament, SiO₂ — sieć);&#10;- rozszerzony oktet (PCl₅, SF₆): bywa &gt;8 e⁻ wokół atomu od 3. okresu; udział orbitali d to **model historyczny**;&#10;- Δχ ~1,7 w szkole jest orientacyjna, nie ostra granica;&#10;- redoks szkolnie: zmiana stopnia; półreakcja Fe → Fe²⁺ + 2e⁻ nie jest pełnym równaniem.&#10;&#10;**Widgety HTML (nie kopiować do MD):** suwak walencyjny, drabina energii, podpowłoki, mini-układ, kalkulator wzoru.&#10;&#10;&lt;!-- źródłowy fragment: # LEKCJA L001e — WARTOŚCIOWOŚCI ZAAWANSOWANE (extra); dopasowanie: F04:4, J09:2, F05:2, F03:2 --&gt;&#10;&#10;&lt;!-- ŹRÓDŁO: kanon CHE.core.md (archiwum v0_57), blok główny w. 4149–4909 --&gt;&#10;&#10;## z: stary podział CHE.01.F04.konfiguracja_elektronowa.md&#10;&#10;&lt;!-- ŹRÓDŁO: kanon CHE.core.md (archiwum v0_57), blok główny w. 3280–4149 --&gt;&#10;# F04 — KONFIGURACJA ELEKTRONOWA (Fundamenty)&#10;&#10;## UZUPEŁNIENIE KANONICZNE — konfiguracja elektronowa (W1, 2026-10-09)&#10;&#10;### Powłoka, podpowłoka i orbital — trzy różne poziomy opisu&#10;&#10;- **Powłoka** jest opisana główną liczbą kwantową `n`. Jej maksymalna pojemność w modelu atomowym wynosi `2n²`.&#10;- **Podpowłoki** oznacza się literami `s`, `p`, `d`, `f`. Ich maksymalna pojemność wynosi odpowiednio 2, 6, 10 i 14 elektronów.&#10;- **Orbital** to stan/obszar opisu prawdopodobieństwa znalezienia elektronu; jeden orbital może zawierać najwyżej dwa elektrony o przeciwnych spinach. Nie jest to tor podobny do orbity planety.&#10;- Podpowłoka `s` ma 1 orbital, `p` — 3, `d` — 5, a `f` — 7.&#10;&#10;Zasada Pauliego ogranicza obsadę jednego orbitalu do dwóch elektronów o przeciwnych spinach. Zgodnie z regułą Hunda orbitale o tej samej energii są najpierw obsadzane pojedynczo elektronami o równoległych spinach. Zapis według rosnącej energii jest szkolnym schematem; dla części atomów występują wyjątki.&#10;&#10;### Pojemność powłok i przykłady&#10;&#10;| Powłoka | n | Maksymalna pojemność 2n² |&#10;|---|---:|---:|&#10;| K | 1 | 2 |&#10;| L | 2 | 8 |&#10;| M | 3 | 18 |&#10;| N | 4 | 32 |&#10;&#10;Nie należy utożsamiać pełnej pojemności powłoki z uproszczonym rozkładem elektronów używanym w pierwszych przykładach szkolnych.&#10;&#10;- Na (Z = 11): `1s² 2s² 2p⁶ 3s¹`, powłokowo: `2, 8, 1`.&#10;- Cl (Z = 17): `1s² 2s² 2p⁶ 3s² 3p⁵`, powłokowo: `2, 8, 7`.&#10;- Ca (Z = 20): `1s² 2s² 2p⁶ 3s² 3p⁶ 4s²`, powłokowo: `2, 8, 8, 2`.&#10;&#10;### Jony: najpierw sprawdź liczbę elektronów&#10;&#10;- `Na⁺` ma 10 elektronów: `1s² 2s² 2p⁶`.&#10;- `Cl⁻` ma 18 elektronów: `1s² 2s² 2p⁶ 3s² 3p⁶`.&#10;- `Mg²⁺` ma 10 elektronów: `1s² 2s² 2p⁶`.&#10;&#10;Dla metali przejściowych kolejność zapełniania podpowłok nie może być mechanicznie utożsamiana z kolejnością usuwania elektronów. Przy tworzeniu typowych kationów metali przejściowych elektrony z podpowłoki `4s` usuwa się przed elektronami `3d`.&#10;&#10;### Ćwiczenia kontrolne&#10;&#10;1. Zapisz konfigurację podpowłokową Al (Z = 13).&#10;2. Podaj rozkład powłokowy O (Z = 8).&#10;3. Zapisz konfigurację `Mg²⁺`.&#10;4. Wskaż błąd w `1s² 2s² 2p⁷`.&#10;5. Wyjaśnij, dlaczego Na i `Na⁺` mają różną liczbę elektronów.&#10;&#10;**Klucz:** 1. `1s² 2s² 2p⁶ 3s² 3p¹`; 2. `2, 6`; 3. `1s² 2s² 2p⁶`; 4. podpowłoka `p` mieści najwyżej 6 elektronów; 5. atom sodu oddał jeden elektron, a liczba protonów się nie zmieniła.&#10;&#10;## AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)&#10;&#10;&gt; Źródło: `chemia/plany/audyty/W1_perplexity_F07-F14₂026-10-09.md`. Weryfikacja treści wysłanego zapisu, nie zakresu.&#10;&#10;### Poprawki&#10;&#10;- Elektrony zajmują powłoki, podpowłoki i orbitale. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Powłoka elektronowa jest określana główną liczbą kwantową n. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Podpowłoki oznacza się symbolami s, p, d i f. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Maksymalna liczba elektronów na podpowłoce wynosi: — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - s: 2; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - p: 6; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - d: 10; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - f: 14. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Orbital może pomieścić najwyżej dwa elektrony o przeciwnych spinach. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Nie zapisuj, że elektrony „krążą po powłokach jak planety”. To wyłącznie uproszczony model. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Zasada obsadzania orbitali według rosnącej energii jest przybliżeniem używanym do zapisu konfiguracji elektronowej. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Zasada Pauliego: w jednym orbitalu mogą znajdować się najwyżej dwa elektrony o przeciwnych spinach. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Reguła Hunda: orbitale o tej samej energii są najpierw obsadzane pojedynczo elektronami o równoległych spinach. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- W zapisie szkolnym należy rozróżniać: — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - powłokę, na przykład n=3; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - podpowłokę, na przykład 3p; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;  - orbital, na przykład jeden z trzech orbitali podpowłoki 3p. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Kolejność zapisu podpowłok nie jest tym samym co kolejność powłok w układzie okresowym. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Dla atomów metali przejściowych elektrony są zwykle zapisywane najpierw na podpowłoce 4s, a następnie na 3d, ale podczas tworzenia kationów elektrony 4s usuwa się przed elektronami 3d. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- Nie przedstawiaj konfiguracji 4s i 3d jako bezwyjątkowej reguły dla wszystkich atomów. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;### Uzupełnienia&#10;&#10;#### Maksymalna liczba elektronów&#10;&#10;Dla powłoki o numerze n maksymalna liczba elektronów wynosi:&#10;&#10; 2n²&#10;&#10;W szkolnym modelu:&#10;&#10;- pierwsza powłoka: maksymalnie 2 elektrony; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- druga powłoka: maksymalnie 8 elektronów; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- trzecia powłoka: w podstawowych przykładach często zapisywana jako 8 elektronów na zewnętrznej części, ale pełna pojemność powłoki wynosi 18; — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;- czwarta powłoka: pełna pojemność wynosi 32 elektrony. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10;#### Przykłady&#10;&#10;Sód, Z=11:&#10;&#10; 1s² 2s² 2p⁶ 3s¹&#10;&#10;Zapis powłokowy:&#10;&#10; K²L⁸M¹&#10;&#10;Chlor, Z=17:&#10;&#10; 1s² 2s² 2p⁶ 3s² 3p⁵&#10;&#10;Zapis powłokowy:&#10;&#10; K²L⁸M⁷&#10;&#10;Wapń, Z=20:&#10;&#10; 1s² 2s² 2p⁶ 3s² 3p⁶ 4s²&#10;&#10;Zapis powłokowy:&#10;&#10; K²L⁸M⁸N²&#10;&#10;#### Konfiguracja jonu&#10;&#10;Dla Na⁺:&#10;&#10; Na: 1s² 2s² 2p⁶ 3s¹&#10;&#10; Na⁺: 1s² 2s² 2p⁶&#10;&#10;Dla Cl⁻:&#10;&#10; Cl: 1s² 2s² 2p⁶ 3s² 3p⁵&#10;&#10; Cl⁻: 1s² 2s² 2p⁶ 3s² 3p⁶&#10;&#10;#### Poprawki do zadań&#10;&#10;1. Nie pytaj wyłącznie o „liczbę powłok” bez określenia, czy chodzi o atom czy jon. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;2. Przy zapisie jonu zawsze sprawdzaj liczbę elektronów.&#10;3. Nie dopuszczaj konfiguracji, w której orbital s zawiera więcej niż 2 elektrony.&#10;4. Nie dopuszczaj konfiguracji, w której podpowłoka p zawiera więcej niż 6 elektronów.&#10;5. W zadaniach rozszerzonych zaznacz, że kolejność energetyczna i kolejność usuwania elektronów mogą być różne.&#10;&#10;#### Zadania&#10;&#10;1. Zapisz konfigurację elektronową atomu glinu. — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;2. Zapisz konfigurację powłokową atomu tlenu.&#10;3. Zapisz konfigurację elektronową jonu Mg²⁺.&#10;4. Wskaż błąd w zapisie 1s² 2s² 2p⁷.&#10;5. Wyjaśnij, dlaczego Na i Na⁺ mają różną liczbę elektronów.&#10;&#10;#### Klucz&#10;&#10;1. Al: — ✔ wprowadzone (sekcja UZUPEŁNIENIE KANONICZNE)&#10;&#10; 1s² 2s² 2p⁶ 3s² 3p¹&#10;&#10;2. O: K²L⁶.&#10;3. Mg²⁺:&#10;&#10; 1s² 2s² 2p⁶&#10;&#10;4. Podpowłoka p może zawierać najwyżej 6 elektronów.&#10;5. Atom sodu oddał jeden elektron, tworząc kation Na⁺.&#10;&#10;**Status audytu:** poprawki i uzupełnienia zostały przeniesione do sekcji „UZUPEŁNIENIE KANONICZNE”; ćwiczenia i klucze dodano do treści lekcji.&#10;</code></pre>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>2 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>FILOZOFIA (STAŁA)</summary>
+<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA → „umiem zrobić&quot;&#10;ROZSZERZENIE → „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH → „potrafię połączyć&quot;&#10;ZAAWANSOWANY → „potrafię zakwestionować i uzasadnić&quot;</code></pre>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>POZIOMY (STAŁE)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Poziom</th><th>Co uczeń robi w</th></tr></thead>
+<tbody>
+<tr><td><strong>E7/E8 — RDZEŃ KURSU</strong></td><td>rozumie powłokę i podpowłokę, zna pojemności s/p/d/f, zapisuje podstawowe konfiguracje i widzi związek z układem okresowym; poznaje pierwszy sygnał, że prosta reguła obsadzania ma wyjątki</td></tr>
+<tr><td><strong>LO PODSTAWOWE</strong></td><td>utrwala zapis podpowłokowy i wykorzystuje konfigurację do interpretacji budowy atomu</td></tr>
+<tr><td><strong>LO ROZSZERZONE</strong></td><td>stosuje orbitale, Pauliego, Hunda, konfiguracje jonów i bardziej formalny opis</td></tr>
+<tr><td><strong>POMOST AKADEMICKI</strong></td><td>analizuje rzeczywiste energie, oddziaływania elektron–elektron i ograniczenia reguł szkolnych</td></tr>
+</tbody></table></div>
+<hr class="lk-hr"/>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="FIZ01_elektrostatyka.html"><small>Poprzednia</small>Elektrostatyka</a><a class="lk-nast" href="CHE.01.F08.konfiguracja_uklad_okresowy.html"><small>Następna</small>Konfiguracja ↔ układ okresowy</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -2384,16 +2442,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2413,17 +2483,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2432,7 +2519,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2444,7 +2531,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

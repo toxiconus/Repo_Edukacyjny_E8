@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="pol">
+<html lang="pl" data-przedmiot="pol" data-lekcja="pol/POL.02.G07.przyslowek">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>G07 · G07 | Przysłówek</title>
+<title>G07 · Przysłówek</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw pol (Język polski) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#7a2848;--accent-dark:#561a32;--accent-soft:#f6e9ee;--accent-line:#e2c3cf;--accent-glow:rgba(122,40,72,.15);--hl-key:#7a2848;--hl-key-bg:#f3dfe7;--hl-formula:#561a32;--hl-formula-bg:#f6e9ee;--bg:#fbfafa;--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 140 200%27%3E%3Ctext x=%276%27 y=%27120%27 font-family=%27Georgia,serif%27 font-size=%27150%27 fill=%27%237a2848%27%3E%E2%80%9E%3C/text%3E%3Ctext x=%2760%27 y=%27190%27 font-family=%27Georgia,serif%27 font-size=%2770%27 font-style=%27italic%27 fill=%27%237a2848%27%3EAa%3C/text%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#e58aa8;--accent-dark:#f4bcd0;--accent-soft:#2e1a22;--accent-line:#5a3242;--accent-glow:rgba(229,138,168,.2);--hl-key:#f0a3bd;--hl-key-bg:#38202a;--hl-formula:#f4bcd0;--hl-formula-bg:#2e1a22;}}
@@ -666,22 +723,10 @@ main li,main p{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Język polski</span><span class="lk-title">G07 G07 | Przysłówek</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Język polski</span><span class="lk-title">G07 Przysłówek</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język polski, lekcja G07</div><h1>G07 | Przysłówek</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel i kryterium gotowości</a><a class="toc-link" href="#s2">1. Definicja i pytania</a><a class="toc-link" href="#s3">2. Wykład — przysłówek od zera</a><a class="toc-link" href="#s4">3. Jak rozpoznać — procedura krok po kroku</a><a class="toc-link" href="#s5">4. Formy i stopniowanie</a><a class="toc-link" href="#s6">5. Funkcja w zdaniu</a><a class="toc-link" href="#s7">6. Pisownia i interpunkcja</a><a class="toc-link" href="#s8">7. Przykłady z lektur</a><a class="toc-link" href="#s9">8. Klinika błędów</a><a class="toc-link" href="#s10">9. Ćwiczenia A — podstawa</a><a class="toc-link" href="#s11">10. Ćwiczenia B i C</a><a class="toc-link" href="#s12">11. Zadania w stylu CKE</a><a class="toc-link" href="#s13">13. Fiszki</a><a class="toc-link" href="#s14">14. Test sprawdzający</a><a class="toc-link" href="#s15">15. Słownik</a><a class="toc-link" href="#s16">16. Mnemotechniki</a><a class="toc-link" href="#s17">17. Wizualizacja</a><a class="toc-link" href="#s18">18. Uzupełnienie po audycie braków — wersja 2.0</a><a class="toc-link" href="#s19">19. Audyt po uzupełnieniu</a><a class="toc-link" href="#s20">20. Drugi cykl opracowania: przysłówek w analizie zdania v3.0</a></nav></details>
-<hr class="lk-hr"/>
-<p>kod: G07
-przedmiot: polski
-tytul: Przysłówek
-lead: Jak? Gdzie? Kiedy? W jakim stopniu? — nieodmienny, ale stopniowany; szybki czy szybko, „po polsku” czy „popolsku”.
-plakietki: <span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span>
-zakres: gramatyka — części mowy i składnia; powiązania: L002, G03, G12
-stan: W1 FULL — model AI (paczka ULEPSZ --olimpiada POL_OLI1), 2026-10-11; wcześniej W1 GPT-6, 2026-10-09; scalenie i sprawdzenie Claude
-utworzono: 2026-10-09
-wersja: 4.0
-poziom: <span class="level-badge level-poziom">SP</span> <span class="level-badge level-contest">LKO</span></p>
-<hr class="lk-hr"/>
+<section class="hero card"><div class="hero-kicker">Język polski, lekcja G07</div><h1>Przysłówek</h1><p class="lead">Jak? Gdzie? Kiedy? W jakim stopniu? — nieodmienny, ale stopniowany; szybki czy szybko, „po polsku” czy „popolsku”.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span></div><div class="lk-meta"><span><b>Zakres:</b> gramatyka — części mowy i składnia; powiązania: L002, G03, G12</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel i kryterium gotowości</a><a class="toc-link" href="#s2">1. Definicja i pytania</a><a class="toc-link" href="#s3">2. Wykład — przysłówek od zera</a><a class="toc-link" href="#s4">3. Jak rozpoznać — procedura krok po kroku</a><a class="toc-link" href="#s5">4. Formy i stopniowanie</a><a class="toc-link" href="#s6">5. Funkcja w zdaniu</a><a class="toc-link" href="#s7">6. Pisownia i interpunkcja</a><a class="toc-link" href="#s8">7. Przykłady z lektur</a><a class="toc-link" href="#s9">8. Klinika błędów</a><a class="toc-link" href="#s10">9. Ćwiczenia A — podstawa</a><a class="toc-link" href="#s11">10. Ćwiczenia B i C</a><a class="toc-link" href="#s12">11. Zadania w stylu CKE</a><a class="toc-link" href="#olimpijska">12. Warstwa olimpijska — przysłówek na granicach</a><a class="toc-link" href="#s13">13. Fiszki</a><a class="toc-link" href="#s14">14. Test sprawdzający</a><a class="toc-link" href="#s15">15. Słownik</a><a class="toc-link" href="#s16">16. Mnemotechniki</a><a class="toc-link" href="#s17">17. Wizualizacja</a><a class="toc-link" href="#s18">18. Uzupełnienie po audycie braków — wersja 2.0</a><a class="toc-link" href="#s19">20. Drugi cykl opracowania: przysłówek w analizie zdania v3.0</a></nav></details>
 <section id="s1">
 <div class="part-heading"><span class="part-num">0</span> Cel i kryterium gotowości <span class="level-badge level-basic">E8</span></div>
 <p>Potrafię rozpoznać przysłówek i odróżnić go od przymiotnika (<em>szybki — szybko</em>).
@@ -929,8 +974,8 @@ A. nie najgorzej  B. nienajgorzej</p>
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">12</span> Warstwa olimpijska — przysłówek na granicach {#olimpijska} <span class="level-badge level-exam">KONKURS</span></div>
+<section id="olimpijska">
+<div class="part-heading"><span class="part-num">12</span> Warstwa olimpijska — przysłówek na granicach <span class="level-badge level-exam">KONKURS</span></div>
 <div class="card card-understand">
 <span class="card-label">Dla olimpijczyka — gdzie kończy się przysłówek</span>
 <p>Przysłówek to klasa podzielona na dwie warstwy: <strong>otwartą</strong> (odprzymiotnikowe, produktywne: od każdego przymiotnika utworzysz przysłówek) i <strong>zamkniętą</strong> (przysłówki zaimkowe: <em>gdzie, kiedy, stąd, tędy</em>). Na granicach klasy stoją trzy grupy wyrazów. Po pierwsze, <strong>homonimia z przyimkami</strong>: <em>blisko, naprzeciwko, dokoła</em> — same są przysłówkami, ale z rzeczownikiem w dopełniaczu tworzą wyrażenie przyimkowe (<em>mieszkam blisko</em> / <em>blisko dworca</em>). Po drugie, <strong>partykuły stopniujące</strong>: <em>coraz, jeszcze</em> współtworzą formę stopnia wyższego (<em>coraz ciszej, jeszcze lepiej</em>), lecz same nie odpowiadają na pytania o okoliczność — nowe słowniki kwalifikują je jako partykuły (m.in. WSJP). Po trzecie, <strong>dużo / wiele / mało</strong>: z rzeczownikiem w dopełniaczu zachowują się jak liczebniki nieokreślone (<em>dużo ludzi przyszło</em>), przy czasowniku są przysłówkami (<em>dużo pracował</em>). W zadaniach konkursowych nie zgaduj klasy — <strong>zapisz funkcję w konkretnym zdaniu i nazwij przyjętą konwencję</strong>. (Źródła: WSJP, gramatyki akademickie, np. Grzegorczykowa i in.; szczegóły kwalifikacji „niestety”, „coraz” — do weryfikacji.)</p>
@@ -1110,12 +1155,6 @@ Cztery drzwi przysłówka: J–G–K–B: Jak? Gdzie? Kiedy? jak Bardzo?</p>
 </checklista>
 </section>
 <section id="s19">
-<div class="part-heading"><span class="part-num">19</span> Audyt po uzupełnieniu</div>
-<p>Wersja 2.0 dodaje rozpoznawanie przez funkcję, tabelę rodzajów, stopniowanie nieregularne i opisowe, pułapki pisowni oraz zadania z kluczem. Zachowano treść bazową.</p>
-<p>Wersja 4.0 (ULEPSZONA) dodaje ponadto wykład, trzy mini-wykłady „W skrócie”, warstwę olimpijską z sześcioma zadaniami, test, słownik, mnemotechniki i ciekawostki; poprawiono znaczenie <em>nieraz</em>, kwalifikację <em>coraz</em> i <em>niestety</em> oraz duplikat numeracji sekcji.</p>
-<p><strong>Do kontroli niezależnej:</strong> granice kategorii znaczeniowych przysłówków oraz klasyfikacja wyrazów typu <em>blisko, dlatego, celowo, coraz, niestety</em> mogą różnić się w opisach szkolnych. Odpowiedź powinna być oceniana według funkcji w konkretnym zdaniu.</p>
-</section>
-<section id="s20">
 <div class="part-heading"><span class="part-num">20</span> Drugi cykl opracowania: przysłówek w analizie zdania v3.0</div>
 <h3>20.1. Co przysłówek określa?</h3>
 <p>Przysłówek jest najczęściej nieodmienną częścią mowy określającą czasownik (<em>biegnie szybko</em>), przymiotnik (<em>bardzo miły</em>) lub inny przysłówek (<em>wyjątkowo cicho</em>). Odpowiada m.in. na pytania: jak? gdzie? dokąd? skąd? kiedy? odkąd? jak długo? w jakim stopniu? Nie każdy wyraz odpowiadający na „jak?” jest przysłówkiem: <em>ładnie</em> w „ładnie śpiewa” to przysłówek, ale <em>ładna</em> w „ładna piosenka” to przymiotnik. Niektóre wyrazy komentują całe zdanie (np. <em>niestety</em>), ale nie są przysłówkami — to wtrącenia wyrażane wyrazami modalnymi (patrz 20.5).</p>
@@ -1194,8 +1233,13 @@ Cztery drzwi przysłówka: J–G–K–B: Jak? Gdzie? Kiedy? jak Bardzo?</p>
 <li>[ ] Poprawnie zapisuję <em>naprawdę, na pewno, po polsku, niedobrze</em> i odróżniam <em>bynajmniej</em> od <em>przynajmniej</em>.</li>
 </ul>
 </checklista>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>2 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>Audyt po uzupełnieniu</summary>
+<p>Wersja 2.0 dodaje rozpoznawanie przez funkcję, tabelę rodzajów, stopniowanie nieregularne i opisowe, pułapki pisowni oraz zadania z kluczem. Zachowano treść bazową.</p>
+<p>Wersja 4.0 (ULEPSZONA) dodaje ponadto wykład, trzy mini-wykłady „W skrócie”, warstwę olimpijską z sześcioma zadaniami, test, słownik, mnemotechniki i ciekawostki; poprawiono znaczenie <em>nieraz</em>, kwalifikację <em>coraz</em> i <em>niestety</em> oraz duplikat numeracji sekcji.</p>
+<p><strong>Do kontroli niezależnej:</strong> granice kategorii znaczeniowych przysłówków oraz klasyfikacja wyrazów typu <em>blisko, dlatego, celowo, coraz, niestety</em> mogą różnić się w opisach szkolnych. Odpowiedź powinna być oceniana według funkcji w konkretnym zdaniu.</p>
+</details>
 <details class="lk-log"><summary>AUDYT W1 — wynik (GPT-6, 2026-10-09)</summary>
-<h3>AUDYT W1 — wynik (GPT-6, 2026-10-09)</h3>
 <ul>
 <li>Poprawiono błędną/niepotrzebną formę „dalejże” w szeregu stopniowania: pozostawiono <em>dalej — najdalej</em>.</li>
 <li>Doprecyzowano różnicę między <em>bynajmniej</em> („wcale”) a <em>przynajmniej</em> („co najmniej”).</li>
@@ -1203,13 +1247,15 @@ Cztery drzwi przysłówka: J–G–K–B: Jak? Gdzie? Kiedy? jak Bardzo?</p>
 <li>Klucze ćwiczeń i pozostałe przykłady: kontrola wykonana; zadania autorskie pozostają materiałem autorskim.</li>
 </ul>
 <p><strong>Źródła normatywne:</strong> Rada Języka Polskiego PAN, „Zasady pisowni i interpunkcji polskiej” (https://rjp.pan.pl/zasady-pisowni-i-interpunkcji-polskiej-2/); CKE, informacja z 20.08.2025 r. — w latach 2026–2030 na egzaminach akceptowane są zasady dotychczasowe i nowe (https://bip.cke.gov.pl/attachments/download/10293).</p>
-<h3>AUDYT W1 — ULEPSZ z warstwą olimpijską (2026-10-11)</h3>
+<h4>AUDYT W1 — ULEPSZ z warstwą olimpijską (2026-10-11)</h4>
 <p>Surowa odpowiedź: <code>polski/plany/audyty/ULEPSZ_OLI_G07_G12_2026-10-11.md</code> (model AI z paczki <code>AI_ULEPSZ_POL_OLI1_G07_G12</code>; odpowiedź objęła G07 w całości, G12 tylko do §5 — model nie przeczytał dalszej części pliku).</p>
 <p><strong>Przyjęte:</strong> wykład „przysłówek od zera”, trzy mini-wykłady „W skrócie”, warstwa olimpijska (§12, zadania K1–K6, „Dla olimpijczyka”), test (8 pytań), słownik (10 haseł), mnemotechniki, 4 ciekawostki, 2 nowe błędy w klinice, 5 fiszek olimpijskich; zamiana fiszek, kliniki, ćwiczeń i checklist na bloki składni kursu (treść i klucze zachowane — sprawdzone skryptem); renumeracja zdublowanej sekcji 14 → 20; kwalifikacja <em>niestety</em> jako wyrazu modalnego (wtrącenie), nie przysłówka; <em>coraz</em> jako partykuła stopniująca z zaznaczeniem konwencji szkolnej (przysłówek stopnia); doprecyzowanie <em>dalej/dalejże</em>; propozycje grafik 3–4 (oś stopniowania, mapa „nie”) — z opisami.</p>
 <p><strong>Poprawione względem propozycji:</strong> <em>nieraz</em> — model zmienił „(= często)” na „(= niekiedy, czasami)”; słowniki podają przede wszystkim „wiele razy, niejednokrotnie”, więc zapisano to znaczenie (pierwotne „często” było bliskie, „niekiedy” — mylące). Opisy grafik 1–2 przywrócone jako linie <code>@opis</code> (model zamienił je na zwykły tekst „Opis:”).</p>
 <p><strong>Nieprzyjęte:</strong> scalenie §18.4 z §20.4 (pułapki pisowni) — zasada „nic nie usuwamy”; zostaje do decyzji przy przebudowie. Linia <code>stan:</code> z odpowiedzi („ULEPSZONA — Claude, 2026-10-10”) — nieprawdziwa, zastąpiona.</p>
 </details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="POL.02.G06.imieslowy.html"><small>Poprzednia</small>Imiesłowy</a><a class="lk-nast" href="POL.02.G08.przyimek.html"><small>Następna</small>Przyimek</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -1368,16 +1414,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1397,17 +1455,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1416,7 +1491,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1428,7 +1503,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

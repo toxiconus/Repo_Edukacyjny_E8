@@ -1,4 +1,4 @@
-# L002 — Powtórka: człowiek (wybrane, v3.7 + v3.9.1)
+# L002 — Powtórka: człowiek
 
 
 

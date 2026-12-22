@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="bio">
+<html lang="pl" data-przedmiot="bio" data-lekcja="bio/BIO.07.U11.rozmnazanie_i_rozwoj">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;
@@ -780,7 +837,7 @@ animation:bio-drift 60s linear infinite}
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">U11 Rozmnażanie i rozwój człowieka</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">U11 · BIOLOGIA · Człowiek — rozmnażanie i rozwój · E8 / KONKURS</div><h1>Rozmnażanie i rozwój człowieka</h1><p class="lead">Każdy z nas zaczął życie od spotkania dwóch komórek wielkości ułamka milimetra. Ta lekcja prowadzi przez całą drogę: budowę układów rozrodczych, rytm cyklu miesiączkowego, zapłodnienie i dziewięć miesięcy pod sercem matki, aż po życie po urodzeniu.</p><p class="lead">Nauczysz się nazywać narządy układów rozrodczych i podawać ich funkcje, porównywać gamety, porządkować fazy cyklu miesiączkowego i etapy rozwoju, a także rozumieć zasady profilaktyki zdrowia reprodukcyjnego na poziomie egzaminu ósmoklasisty i konkursu.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span><span class="level-badge level-extra">AMBITNE</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Podstawa odpowiada wymaganiom egzaminu ósmoklasisty; warstwa konkursowa (FSH i LH, hCG, granice pojęć, analiza danych) wykracza poza arkusz E8. Wszystkie liczby — długość cyklu, moment owulacji, ramy wiekowe okresów życia, czas trwania ciąży — są orientacyjne i różnią się między osobami.</p></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a><a class="toc-link" href="#wyklad">1. Wykład — sztafeta życia: od dwóch komórek do noworodka</a><a class="toc-link" href="#uklady">2. Układy rozrodcze — mapa narządów</a><a class="toc-link" href="#gamety">3. Gamety — dwa podejścia do tego samego celu</a><a class="toc-link" href="#cykl">4. Cykl miesiączkowy — rytm organizmu</a><a class="toc-link" href="#ciaza">5. Zapłodnienie i rozwój prenatalny — pierwsze tygodnie</a><a class="toc-link" href="#lozysko">6. Łożysko i pępowina — stacja przesyłowa ciąży</a><a class="toc-link" href="#etapy">7. Etapy życia po urodzeniu</a><a class="toc-link" href="#dojrzewanie">8. Dojrzewanie — czas wielkiej przemiany</a><a class="toc-link" href="#zdrowie">9. Zdrowie reprodukcyjne — choroby i profilaktyka</a><a class="toc-link" href="#doswiadczenia">10. Doświadczenia</a><a class="toc-link" href="#zadania-konkurs">11. Zadania konkursowe</a><a class="toc-link" href="#olimpijczyk">12. Dla olimpijczyka — pogłębienie</a><a class="toc-link" href="#klinika">13. Klinika błędów</a><a class="toc-link" href="#cwiczenia">14. Ćwiczenia utrwalające</a><a class="toc-link" href="#ciekawostki">15. Ciekawostki</a><a class="toc-link" href="#mnemo">16. Sposoby pamięciowe</a><a class="toc-link" href="#test">17. Test końcowy</a><a class="toc-link" href="#fiszki">18. Fiszki</a><a class="toc-link" href="#slownik">19. Słownik</a><a class="toc-link" href="#mapa">20. Mapa pojęć</a><a class="toc-link" href="#sciaga">21. Ściąga</a><a class="toc-link" href="#dalej">22. Co dalej?</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Nazywam narządy męskiego układu rozrodczego (jądra, najądrza, nasieniowody, gruczoły: pęcherzyki nasienne i prostata, prącie) i podaję funkcję każdego z nich.</li>
@@ -859,8 +916,8 @@ animation:bio-drift 60s linear infinite}
 </details>
 <p>Rozliczenie: 5–6 pkt — możesz szybciej przejść przez sekcje 2–3 i skupić się na cyklu oraz ciążie; 3–4 pkt — przerabiaj lekcję po kolei; 0–2 pkt — zacznij od wykładu i czytaj uważnie każdą sekcję, lekcja wszystko wytłumaczy.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Wykład — sztafeta życia: od dwóch komórek do noworodka {#wyklad} <span class="level-badge level-basic">E8</span></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — sztafeta życia: od dwóch komórek do noworodka <span class="level-badge level-basic">E8</span></div>
 <p>Każdy organizm, jaki znamy, daje potomstwo — to jedna z podstawowych cech życia. Człowiek rozmnaża się płciowo: potrzebne są <strong>dwie komórki płciowe</strong>, czyli <strong>gamety</strong>, pochodzące od dwóch rodziców. Dlaczego właśnie tak? Bo w połączeniu dwóch różniących się od siebie zestawów informacji rodzi się nowość: potomek podobny do rodziców, ale nigdy do któregoś z nich identyczny. Ta zmienność jest cichym bohaterem całej tej lekcji — zapamiętaj ją, wrócimy do niej przy zadanich konkursowych.</p>
 <p>Komórki twojego ciała mają po <strong>46 chromosomów</strong>, czyli <strong>2n = 46</strong> — zestaw pochodzi po połowie od mamy i od taty. Gamety są wyjątkowe: powstają w podziale redukcyjnym zwanym <strong>mejozą</strong> i mają tylko <strong>23 chromosomy (n)</strong> — połowę kompletu. Gdy gameta męska — <strong>plemnik</strong> — spotyka gametę żeńską — <strong>komórkę jajową</strong> — komplet się składa i powstaje <strong>zygota</strong>: pierwsza komórka nowego człowieka, znów 2n = 46. Cały twój organizm powstał z jednej takiej komórki przez niezliczone podziały mitotyczne. To najkrótsze podsumowanie lekcji: <strong>dwa razy 23 daje 46, a jedna komórka daje triliony</strong>.</p>
 <p>Zacznijmy od strony męskiej. Fabryką plemników i testosteronu są <strong>jądra</strong> — pracują od okresu dojrzewania i nie przestają niemal do końca życia (orientacyjnie miliony plemników dziennie). Świeży plemnik nie jest jednak gotów do pracy: płynie do <strong>jądra</strong>, a następnie do <strong>najądrza</strong>, gdzie dojrzewa i czeka w magazynie. Gdy jest potrzebny, rusza <strong>nasieniowodem</strong> w stronę <strong>cewki moczowej</strong>. Po drodze gruczoły — <strong>pęcherzyki nasienne</strong> i <strong>prostata</strong> — dolewają wydzielinę bogatą w substancje odżywcze; wraz z plemnikami tworzy ona <strong>nasienie</strong>. Całość to taśma produkcyjna: wytworzyć, dojrzeć, przechować, dostarczyć.</p>
@@ -873,8 +930,8 @@ animation:bio-drift 60s linear infinite}
 <p>Z dojrzałością płciową wiąże się też odpowiedzialność. Niektóre choroby przenoszą się drogą płciową: bakteryjne — <strong>kiła, rzeżączka, chlamydioza</strong> — i wirusowe — <strong>HIV</strong> (uszkadza odporność, prowadzi do AIDS) oraz <strong>HPV</strong> (może wywołać raka szyjki macicy). Ochrona to prezerwatywa, szczepienie przeciwko HPV, ograniczanie ryzykownych zachowań i badania kontrolne. Warto znać także nowotwory tego obszaru: raka szyjki macicy (profilaktyka: cytologia), piersi (samobadanie, badania obrazowe), prostaty (badanie PSA) i jąder (samobadanie). Wiele par spotyka <strong>niepłodność</strong> — jej przyczyny dotyczą obojga partnerów, a medycyna zna sposoby pomocy, w tym zapłodnienie pozaustrojowe. Wiedza w tym temacie to nie tabu i nie wstyd — to narzędzie odpowiedzialności za siebie i innych.</p>
 <p>Masz przed sobą całą mapę. Teraz przejdźmy przez nią jeszcze raz, krok po kroku, z tabelami, zadaniami i pułapkami, które przygotowują na egzamin i konkurs.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Układy rozrodcze — mapa narządów {#uklady} <span class="level-badge level-basic">E8</span></div>
+<section id="uklady">
+<div class="part-heading"><span class="part-num">2</span> Układy rozrodcze — mapa narządów <span class="level-badge level-basic">E8</span></div>
 <p>Układ rozrodczy to zespół narządów, których wspólnym celem jest wytworzenie gamet, doprowadzenie do ich spotkania i wydanie na świat potomstwa. W przeciwieństwie do układu pokarmowego czy oddechowego „uruchamia się” on w pełni dopiero w okresie dojrzewania — ale jego plan istnieje od urodzenia.</p>
 <p><strong>Męski układ rozrodczy:</strong></p>
 <div class="table-wrap"><table>
@@ -942,8 +999,8 @@ c) (1 pkt) Zapłodnienie zachodzi w jajowodzie, a nie w jajniku; jeśli ktoś po
 <figure class="lk-fig bio-fig" data-bio-viz="uklad-rozrodczy" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Układy rozrodczy męski i żeński</b> <span>kliknij narząd; przyciskami zmień układ</span></figcaption></figure>
 <!-- OPIS: Uproszczony schemat z przełącznikiem „układ męski / układ żeński”. Męski: pęcherz moczowy (dla orientacji), gruczoł krokowy, cewka moczowa, prącie, moszna z jądrami, najądrza, nasieniowody i pęcherzyki nasienne. Żeński: jajniki, jajowody z lejkami, macica z błoną śluzową, szyjka macicy i pochwa; czerwony okrąg na jajowodzie oznacza typowe miejsce zapłodnienia. Kliknięcie narządu lub podpisu pokazuje jego funkcję — każdy narząd ma określoną rolę, zapłodnienie zachodzi w jajowodzie, a rozwój dziecka w macicy. -->
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Gamety — dwa podejścia do tego samego celu {#gamety} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="gamety">
+<div class="part-heading"><span class="part-num">3</span> Gamety — dwa podejścia do tego samego celu <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Gamety to komórki płciowe — jedyna komórka w całym organizmie, która w ogóle jest przeznaczona do opuszczenia go i połączenia z inną. Męska gameta to <strong>plemnik</strong>, żeńska — <strong>komórka jajowa</strong>. Obie mają po <strong>n = 23 chromosomy</strong>, bo powstały przez mejozę. Po ich połączeniu powstaje <strong>zygota</strong> — pierwsza komórka nowego organizmu, <strong>2n = 46</strong>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Cecha</th><th>Plemnik</th><th>Komórka jajowa</th></tr></thead>
@@ -993,8 +1050,8 @@ c) (1 pkt) Mitoza zachowuje liczbę chromosomów; gdyby gamety powstawały z kom
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Cykl miesiączkowy — rytm organizmu {#cykl} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="cykl">
+<div class="part-heading"><span class="part-num">4</span> Cykl miesiączkowy — rytm organizmu <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Od okresu dojrzewania do menopauzy organizm kobiety pracuje w rytmie <strong>cyklu miesiączkowego</strong> — sekwencji zmian w jajnikach i macicy, która przygotowuje organizm na ewentualną ciążę. Średnia długość cyklu to ok. 28 dni, ale norma to zakres orientacyjnie 21–35 dni; cykle każdej osoby bywają różne i to normalne.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Faza</th><th>Dni (orientacyjnie, dla cyklu 28-dniowego)</th><th>Co dzieje się w jajnikach</th><th>Co dzieje się w macicy</th><th>Główny hormon</th></tr></thead>
@@ -1051,8 +1108,8 @@ c) (1 pkt) Bo długość cyklu różni się między osobami i między kolejnymi 
 <figure class="lk-fig bio-fig" data-bio-viz="cykl-miesiaczkowy" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Cykl miesiączkowy dzień po dniu</b> <span>przesuń suwak dnia cyklu</span></figcaption></figure>
 <!-- OPIS: Trzy pasy jeden pod drugim z osią dni 1–28 (dane przykładowe): u góry fazy cyklu (miesiączka 1–5, rozwój pęcherzyka 6–13, owulacja ok. 14. dnia, faza ciałka żółtego), niżej jajnik z rosnącym pęcherzykiem, pękającym przy owulacji i zamieniającym się w ciałko żółte, dalej słupki grubości błony śluzowej macicy, na dole krzywe estrogenów (ciągła, szczyt przed owulacją) i progesteronu (przerywana, szczyt w drugiej połowie). Suwak przesuwa pionową linię „dziś” i opisuje fazę — cykl to zsynchronizowane zmiany w jajniku i macicy sterowane hormonami. -->
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Zapłodnienie i rozwój prenatalny — pierwsze tygodnie {#ciaza} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="ciaza">
+<div class="part-heading"><span class="part-num">5</span> Zapłodnienie i rozwój prenatalny — pierwsze tygodnie <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Zapłodnienie to połączenie plemnika z komórką jajową. Podczas zbliżenia nasienie zostaje wprowadzone do pochwy; plemniki ruszają w górę — przez szyjkę macicy, macicę — aż do jajowodu. Droga jest brutalna: z setek milionów plemników na start tylko część przeżywa, a w pobliżu komórki jajowej zostają ich setki, nie miliony. Pierwszy plemnik, który przebije otoczki komórki jajowej (pomagają sobie enzymami z <strong>akrosoma</strong>), wnika do środka — i natychmiast komórka zamyka się przed kolejnymi, by żaden drugi plemnik nie dodał swojego materiału. Jądro plemnika łączy się z jądrem komórki jajowej: <strong>powstaje zygota, 2n = 46</strong>. Zapłodnienie zachodzi zwykle w <strong>jajowodzie</strong> (w jego szerszej, końcowej części).</p>
 <p>Warto zapamiętać okno czasowe (orientacyjnie): komórka jajowa po owulacji żyje ok. 12–24 godziny, a plemniki w drogach rodnych kobiety przeżywają do ok. 3–5 dni. Dlatego ciąża może rozpocząć się także po zbliżeniu kilka dni przed owulacją — plemniki po prostu czekają.</p>
 <div class="table-wrap"><table>
@@ -1103,8 +1160,8 @@ c) (1 pkt) Bo właśnie wtedy formują się narządy; zaburzenie podziałów i m
 <figure class="lk-fig bio-fig" data-bio-viz="droga-zarodka" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Od owulacji do zagnieżdżenia</b> <span>animacja krok po kroku</span></figcaption></figure>
 <!-- OPIS: Schemat jajnika, jajowodu i macicy z błoną śluzową; znacznik przesuwa się wzdłuż jajowodu w 10 etapach: owulacja, komórka jajowa w jajowodzie, plemniki, zapłodnienie, zygota, 2, 4 i 8 komórek, kulka komórek i zagnieżdżenie w błonie śluzowej macicy (czasy orientacyjne). W kółku „powiększenie” widać, jak komórka dzieli się na coraz mniejsze komórki. Animacja leci do przodu i od początku; przyciski krok i numery etapów pozwalają przejść ręcznie — rozwój zaczyna się w jajowodzie, a kończy zagnieżdżeniem w macicy. -->
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Łożysko i pępowina — stacja przesyłowa ciąży {#lozysko} <span class="level-badge level-basic">E8</span></div>
+<section id="lozysko">
+<div class="part-heading"><span class="part-num">6</span> Łożysko i pępowina — stacja przesyłowa ciąży <span class="level-badge level-basic">E8</span></div>
 <p>Rozwijający się płód nie może oddychać płucami, jeść ani wydalać — a jednak rośnie w tempie najszybszym z całego życia. Robi to dzięki <strong>łożysku</strong>: organowi, który powstaje z tkanek zarówno zarodka/płodu, jak i matki i jest doklejony do ściany macicy. Z płodem łączy go <strong>pępowina</strong> — sznur zawierający naczynia krwionośne (dwie tętnice odprowadzające krew od płodu do łożyska i jedna żyła przywożąca krew z łożyska do płodu; detal konkursowy, orientacyjnie).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Funkcja łożyska</th><th>Na czym polega</th></tr></thead>
@@ -1142,8 +1199,8 @@ c) (1 pkt) CO₂ dyfunduje z krwi płodu do krwi matki w łożysku, zostaje wydy
 <figure class="lk-fig bio-fig" data-bio-viz="lozysko-wymiana" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Łożysko — wymiana substancji</b> <span>kliknij element schematu</span></figcaption></figure>
 <!-- OPIS: Przekrój ściany macicy z łożyskiem: po lewej krew matki (tętnica czerwona, żyła niebieska) opływa trzy kosmki płodu z naczyniami; czerwone strzałki (tlen i składniki odżywcze) biegną od krwi matki do kosmków, niebieskie (CO₂ i produkty przemiany materii) — w przeciwną stronę. Pępowina łączy łożysko z płodem w worku owodniowym; w przekroju pępowiny widać dwie tętnice i jedną żyłę. Napis u góry: krew matki i płodu się nie miesza — wymiana zachodzi przez cienką barierę. -->
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Etapy życia po urodzeniu {#etapy} <span class="level-badge level-basic">E8</span></div>
+<section id="etapy">
+<div class="part-heading"><span class="part-num">7</span> Etapy życia po urodzeniu <span class="level-badge level-basic">E8</span></div>
 <p>Rozwój człowieka nie kończy się na porodzie. Wyróżniamy kolejne etapy życia — ramy wiekowe są orientacyjne i różnią się między źródłami, ale kolejność i cechy musisz znać na pewniaka.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Okres</th><th>Orientacyjne ramy</th><th>Cechy charakterystyczne</th></tr></thead>
@@ -1169,8 +1226,8 @@ b) (1 pkt) Przykłady: najszybszy wzrost w całym życiu; nauka podstaw ruchu (s
 <figure class="lk-fig bio-fig" data-bio-viz="etapy-zycia" data-opt="{}"><div class="lk-fig-body bio-fig-body"></div><figcaption><b>Etapy życia człowieka</b> <span>kliknij etap na osi</span></figcaption></figure>
 <!-- OPIS: Pionowa oś czasu z dziesięcioma kolorowymi polami: okres zarodkowy i płodowy (fiolet, prenatalny), noworodkowy, niemowlęcy, poniemowlęcy, przedszkolny i szkolny (niebieski, dzieciństwo), dojrzewanie (pomarańczowy), dojrzałość (zielony) i starość; przy każdym orientacyjny wiek i rosnąca sylwetka. Kliknięcie pola pokazuje najważniejsze cechy okresu — życie człowieka to uporządkowana sekwencja okresów, a granice wieku są orientacyjne. -->
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Dojrzewanie — czas wielkiej przemiany {#dojrzewanie} <span class="level-badge level-basic">E8</span></div>
+<section id="dojrzewanie">
+<div class="part-heading"><span class="part-num">8</span> Dojrzewanie — czas wielkiej przemiany <span class="level-badge level-basic">E8</span></div>
 <p>Dojrzewanie (pokwitanie) to okres, w którym organizm przechodzi z etapu dzieciństwa do dojrzałości płciowej. Steruje nim układ hormonalny: przysadka mózgowa wysyła sygnały do gonad (jajników i jąder), a te zaczynają produkować na dużą skalę hormony płciowe — u dziewcząt <strong>estrogeny</strong>, u chłopców <strong>testosteron</strong>. Dziewczęta zaczynają dojrzewać zwykle ok. 10.–12. roku życia, chłopcy ok. 12.–14. (orientacyjnie) — dziewczęta są więc „o dobę dwa lata do przodu”.</p>
 <p>Co się zmienia:</p>
 <div class="table-wrap"><table>
@@ -1201,8 +1258,8 @@ b) (2 pkt po 0,5 pkt za poprawną klasyfikację) Mutacja głosu — drugorzędow
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Zdrowie reprodukcyjne — choroby i profilaktyka {#zdrowie} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="zdrowie">
+<div class="part-heading"><span class="part-num">9</span> Zdrowie reprodukcyjne — choroby i profilaktyka <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Niektóre choroby przenoszą się głównie drogą płciową, podczas kontaktów seksualnych. Ich sprawcami są bakterie albo wirusy — i ta różnica ma znaczenie dla profilaktyki i leczenia.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Choroba</th><th>Czynnik</th><th>Co trzeba o niej wiedzieć</th><th>Profilaktyka</th></tr></thead>
@@ -1243,14 +1300,14 @@ c) (1 pkt) Bo wiele zmian przednowotworowych i infekcji (np. chlamydioza, wczesn
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">10</span> Doświadczenia {#doswiadczenia} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="doswiadczenia">
+<div class="part-heading"><span class="part-num">10</span> Doświadczenia <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Obydwa doświadczenia są modelami — pokazują mechanizmy, których nie zobaczysz bezpośrednio w ciele człowieka. Modele mają ograniczenia; umiesz je wskazać, wygrywasz połowę punktów na konkursie.</p>
 <div class="exp-card"><h5>Doświadczenie 1 — Model bariery łożyska</h5><div class="exp-grid"><b>Problem</b><span>Czy błona może przepuszczać jedne substancje, a zatrzymywać inne — tak jak łożysko wymienia substancje między krwią matki a krwią płodu?</span><b>Hipoteza</b><span>Błona półprzepuszczalna przepuści małe cząsteczki (jodu i glukozy), a zatrzyma duże cząsteczki skrobi.</span><b>Sprzęt</b><span>woreczek z błony półprzepuszczalnej (worek do dializy), roztwór skrobi z dodatkiem glukozy, roztwór jodu w wodzie (płyn Lugola), odczynnik do wykrywania glukozy (np. płyn Fehlinga), szklanka, gumka recepturka, probówki.</span><b>Przebieg</b><span>1) Do woreczka wlej roztwór skrobi z glukozą i szczelnie go zamknij. 2) Zanurz woreczek w szklance z roztworem jodu i odczekaj ok. 20–30 minut. 3) Obserwuj barwę wnętrza woreczka i roztworu w szklance. 4) Pobierz próbkę płynu ze szklanki i sprawdź obecność glukozy odczynnikiem Fehlinga.</span><b>Próba kontrolna</b><span>drugi woreczek z samą wodą destylowaną zanurzony równocześnie w roztworze jodu — porównanie pokazuje, że barwienie nie pochodzi od samego woreczka; dodatkowo szklanka z czystą wodą (bez jodu) z woreczkiem ze skrobią i glukozą pozwala sprawdzić, czy glukoza wychodzi wyłącznie pod wpływem gradientu stężeń.</span><b>Obserwacja</b><span>wnętrze woreczka sinieje (jod wszedł do środka i wykrył skrobię), ale roztwór w szklance nie przyjmuje granatowej barwy (skroba nie wyszła na zewnątrz); próba glukozy w płynie ze szklanki jest dodatnia (glukoza wyszła z woreczka).</span><b>Wniosek</b><span>Błona działa selektywnie — przepuszcza cząsteczki małe, a zatrzymuje duże. Łożysko działa podobnie: jest barierą, przez którą przechodzą wybrane substancje (tlen, glukoza, CO₂), ale komórki krwi matki i płodu oraz wiele innych dużych struktur nie przenikają — dlatego krew matki i płodu nie miesza się.</span><b>BHP</b><span>Płyn Lugola i odczynnik Fehlinga drażnią skórę i oczy — pracuj w okularach i rękawicach; podgrzewanie próby Fehlinga wykonuj tylko pod opieką osoby dorosłej; nie pij roztworów; po pracy umyj ręce i opróżnij naczynia zgodnie z instrukcjami.</span></div></div>
 <div class="exp-card"><h5>Doświadczenie 2 — Skąd bierze się dwutlenek węgla usuwany przez łożysko</h5><div class="exp-grid"><b>Problem</b><span>Czy wydychane powietrze zawiera więcej dwutlenku węgla niż powietrze atmosferyczne — to ten CO₂, który u płodu przechodzi przez łożysko do krwi matki i jest przez nią wydychany?</span><b>Hipoteza</b><span>Wydychane powietrze zawiera więcej CO₂, więc woda wapienna zmętnieje od wydechu szybciej niż od powietrza atmosferycznego.</span><b>Sprzęt</b><span>dwie zlewki z jednakową ilością świeżej wody wapiennej, dwie czyste słomki (każda do osobnej zlewki), gruszka do przedmuchiwania powietrza (lub druga słomka i dmuchanie powietrzem atmosferycznym bez wydechu przez słomkę zanurzoną w płynie).</span><b>Przebieg</b><span>1) Do zlewki 1 dmuchaj wydychanym powietrzem przez słomkę, aż zauważysz zmianę. 2) Do zlewki 2 wprowadzaj powietrze atmosferyczne (gruszką) przez tę samą ilość czasu. 3) Porównaj stopień zmętnienia obu zlewek.</span><b>Próba kontrolna</b><span>zlewka 2 z powietrzem atmosferycznym — pokazuje, że samo powietrze zawiera tylko śladowe ilości CO₂ i porównanie ma sens.</span><b>Obserwacja</b><span>woda wapienna w zlewce 1 mętnieje szybko i wyraźnie, w zlewce 2 pozostaje prawie przezroczysta.</span><b>Wniosek</b><span>Wydychane powietrze jest znacznie bogatsze w dwutlenek węgla niż powietrze atmosferyczne. U kobiety w ciąży to ona „oddycha za dwoje”: CO₂ płodu przechodzi przez łożysko do jej krwi, dociera do jej płuc i jest przez nią wydychany.</span><b>BHP</b><span>Każdy używa własnej, czystej słomki — nie dziel się słomką z nikim; woda wapienna drażni oczy i skórę — pracuj w okularach; nie pij płynów doświadczalnych; po pracy umyj ręce.</span></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">11</span> Zadania konkursowe {#zadania-konkurs} <span class="level-badge level-exam">KONKURS</span></div>
+<section id="zadania-konkurs">
+<div class="part-heading"><span class="part-num">11</span> Zadania konkursowe <span class="level-badge level-exam">KONKURS</span></div>
 <p>Te zadania są trudniejsze niż arkusz ósmoklasisty — odpowiadają poziomowi konkursów przedmiotowych. Każde ma klucz z uzasadnieniem: bez uzasadnienia odpowiedź na konkursie nie liczy się w pełni. Próbuj rozwiązywać na kartce, mierz czas dopiero przy powtórkach.</p>
 <details class="adv"><summary>Zadanie 13 (5 pkt) — Odczytaj tabelę hormonalną <span class="adv-tag">poziom ambitny</span></summary><div class="adv-body">
 <p>W tabele wpisano orientacyjne stężenia hormonów (w umownych jednostkach) u osoby z cyklem 28-dniowym:</p>
@@ -1351,8 +1408,8 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">12</span> Dla olimpijczyka — pogłębienie {#olimpijczyk} <span class="level-badge level-exam">KONKURS</span> <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="olimpijczyk">
+<div class="part-heading"><span class="part-num">12</span> Dla olimpijczyka — pogłębienie <span class="level-badge level-exam">KONKURS</span> <span class="level-badge level-extra">AMBITNE</span></div>
 <p>To, czego nie ma w podręczniku klasy 8, a co regularnie pojawia się w zadaniach konkursowych — przedstawione krótko i uczciwie, z zaznaczeniem tego, co warto zweryfikować u źródła.</p>
 <p><strong>Mejoza jako fabryka różnorodności.</strong> Gamety nie są kopiami: w mejozie chromosomy homologiczne wymieniają się fragmentami (<strong>crossing-over</strong>), a ich rozdział do komórek potomnych jest losowy. Efekt: każda gameta ma unikalny zestaw 23 chromosomów — mieszankę informacji po obojgu dziadkach. Stąd bliźnięta dwujajowe i zwykłe rodzeństwo są różne, a jednojajowe — niemal identyczne. Na konkursie pytanie „dlaczego rodzeństwo nie jest identyczne” rozwiązuje się właśnie mejozą, nie mitozą.</p>
 <p><strong>Hormony cyklu w pełnym zestawie.</strong> Przysadka mózgowa wydziela <strong>FSH</strong> (stymuluje wzrost pęcherzyka) i <strong>LH</strong>; gwałtowny wzrost LH („fala LH”) wyzwala owulację ok. 24–36 godzin później (orientacyjnie, do weryfikacji). Pęcherzyk produkuje <strong>estrogeny</strong> (budowa błony śluzowej macicy i sprzężenie zwrotne działające na przysadkę), a ciałko żółte — <strong>progesteron</strong> (utrzymanie błony śluzowej; hamuje dalsze owulacje w trakcie cyklu). Ten układ sprzężeń zwrotnych to ładny most do lekcji o homeostazie (BIO-B2).</p>
@@ -1372,13 +1429,13 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 </ul>
 </nie-myl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">13</span> Klinika błędów {#klinika} <span class="level-badge level-basic">E8</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">13</span> Klinika błędów <span class="level-badge level-basic">E8</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Zapłodnienie zachodzi w jajniku.”</td><td class="col-ok" data-label="Poprawa">Zapłodnienie zachodzi zwykle w jajowodzie.</td><td data-label="Dlaczego">Jajnik tylko uwalnia komórkę jajową (owulacja); spotkanie z plemnikiem odbywa się dalej — w jajowodzie, skąd zarodek wędruje do macicy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Krew matki miesza się z krwią płodu w łożysku.”</td><td class="col-ok" data-label="Poprawa">Krew matki i płodu płynie osobno, a substancje przenikają przez ścianki naczyń w łożysku.</td><td data-label="Dlaczego">Dlatego grupa krwi dziecka może być inna niż matki; wymiana następuje przez barierę, nie przez mieszanie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Zygota ma 23 chromosomy.”</td><td class="col-ok" data-label="Poprawa">Zygota ma 46 chromosomów (2n = 46).</td><td data-label="Dlaczego">23 ma każda z gamet; zapłodnienie składa dwa kompleksy — komplet 46.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Komórka jajowa porusza się własną wicią.”</td><td class="col-ok" data-label="Poprawa">Komórka jajowa jest nieruchoma; transportuje ją jajowód (rzęski i skurcze ściany).</td><td data-label="Dlaczego">Wici porusza się plemnik — to on pokonuje drogę do komórki jajowej.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Łożysko łączy się z płodem jajowodem.”</td><td class="col-ok" data-label="Poprawa">Łożysko łączy się z płodem pępowiną.</td><td data-label="Dlaczego">Jajowód to droga komórki jajowej i miejsce zapłodnienia; pępowina zawiera naczynia krwionośne płodu.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Estrogeny i progesteron produkuje przysadka mózgowa.”</td><td class="col-ok" data-label="Poprawa">Estrogeny i progesteron produkuje jajnik (pęcherzyk, potem ciałko żółte).</td><td data-label="Dlaczego">Przysadka produkuje FSH i LH — hormony sterujące jajnikami, nie same hormony płciowe (rozróżnienie konkursowe).</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„U chłopców dojrzewanie zaczyna się wcześniej niż u dziewcząt.”</td><td class="col-ok" data-label="Poprawa">Dziewczęta zaczynają dojrzewać zwykle wcześniej — ok. 10.–12. roku życia, chłopcy ok. 12.–14. (orientacyjnie).</td><td data-label="Dlaczego">To odwrócona prawda; na arkuszach służy do budowania zadań o czasie dojrzewania.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Szczepienie przeciwko HPV chroni przed wszystkimi chorobami przenoszonymi drogą płciową.”</td><td class="col-ok" data-label="Poprawa">Szczepienie chroni tylko przed zakażeniem wirusem HPV.</td><td data-label="Dlaczego">Przed bakteriami (kiła, rzeżączka, chlamydioza) i wirusem HIV szczepienie HPV nie chroni — potrzebne są inne zasady profilaktyki.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Płód oddycha płucami już w macicy.”</td><td class="col-ok" data-label="Poprawa">Tlen płód otrzymuje przez łożysko z krwi matki; płuca zaczynają pracować po porodzie.</td><td data-label="Dlaczego">W macicy płuca nie są wypełnione powietrzem — wymiana gazowa odbywa się w łożysku.</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Cykl miesiączkowy u każdej kobiety trwa dokładnie 28 dni.”</p><p class="myth-ok"><span>Poprawnie</span>Średnia wynosi ok. 28 dni, ale norma to orientacyjnie 21–35 dni, a długość cyklu bywa różna nawet u tej samej osoby — dlatego dni owulacji nie da się wskazać raz na zawsze.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Owulacja zawsze wypada 14. dnia cyklu.”</p><p class="myth-ok"><span>Poprawnie</span>Owulacja wypada ok. 14 dni <strong>przed następną miesiączką</strong>; przy cyklu 24-dniowym to ok. 10. dzień, a przy 34-dniowym — ok. 20. (orientacyjnie).</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Krew matki i dziecka mieszka się, więc grupy krwi muszą być zgodne.”</p><p class="myth-ok"><span>Poprawnie</span>Krew nie miesza się; wymiana substancji zachodzi przez barierę łożyska, a grupy krwi matki i dziecka mogą być różne.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Plemniki powstają u chłopca od urodzenia, a komórki jajowe dojrzewają wszystkie przed urodzeniem.”</p><p class="myth-ok"><span>Poprawnie</span>To podwójna pułapka: produkcja plemników zaczyna się dopiero w okresie dojrzewania, natomiast zapas komórek jajowych rzeczywiście tworzy się przed urodzeniem — a dojrzewa po jednej (orientacyjnie) na cykl.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Ciąża trwa dokładnie 9 miesięcy od poczęcia.”</p><p class="myth-ok"><span>Poprawnie</span>Ok. 40 tygodni liczy się od pierwszego dnia ostatniej miesiączki, co daje ok. 9 miesięcy kalendarzowych, ale od samego zapłodnienia jest to ok. 38 tygodni; i oba te wskazania są orientacyjne.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Antykoncepcja hormonalna chroni przed chorobami przenoszonymi drogą płciową.”</p><p class="myth-ok"><span>Poprawnie</span>Nie — na infekcje (HIV, HPV, bakterie) chroni głównie bariera mechaniczna (prezerwatywa) oraz zachowania; hormonalne metody zapobiegają ciąży, nie zakażeniom.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Alkohol i dym tytoniowy szkodzą tylko matce, a nie dziecku w jej brzuchu.”</p><p class="myth-ok"><span>Poprawnie</span>Substancje zawarte w alkoholu i dymie przechodzą przez łożysko do krwi płodu; okres zarodkowy (budowa narządów) jest szczególnie wrażliwy.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">14</span> Ćwiczenia utrwalające {#cwiczenia} <span class="level-badge level-basic">E8</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">14</span> Ćwiczenia utrwalające <span class="level-badge level-basic">E8</span></div>
 <p>Krótkie treningi bez punktacji — traktuj je jak rozgrzewkę przed zadaniami egzaminacyjnymi i konkursowymi.</p>
 <p><strong>Ćwiczenie 1.</strong> Narysuj z pamięci dwie ścieżki strzałek: (a) drogę plemnika od jądra na zewnątrz, (b) drogę komórki jajowej od jajnika do pochwy (gdy nie było zapłodnienia).</p>
 <details class="answer"><summary>Klucz</summary>
@@ -1397,8 +1454,8 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 <p>Nie — wiek pierwszej miesiączki jest orientacyjny i waha się u zdrowych dziewcząt (orientacyjnie ok. 11–14 lat, granice indywidualne); różnice między osobami są normalne, a jedynie znaczne odstępstwa ocenia lekarz w kontekście całego rozwoju, nie jednej liczby.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">15</span> Ciekawostki {#ciekawostki} <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">15</span> Ciekawostki <span class="level-badge level-extra">AMBITNE</span></div>
 <div class="card card-extra">
 <span class="card-label">Ciekawostka 1 — największa i najmniejsza</span>
 <p>Komórka jajowa człowieka to największa komórka ciała — orientacyjnie 0,1–0,2 mm średnicy, więc teoretycznie widoczna gołym okiem jako malutka kropka. Plemnik jest jednym z najmniejszych — ok. 0,05 mm długości. Różnica w objętości jest gigantyczna: orientacyjnie komórka jajowa jest tysiące razy większa objętościowo od plemnika.</p>
@@ -1420,8 +1477,8 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 <p>Łożysko to jedyny organ, który powstaje na zamówienie — rośnie z ciąży i jest wydalany po porodzie (potocznie zwany „połogiem” łożyska? — poprawnie: płodem). Ma własną budowę, produkuje hormony i jest badane przez patologów jak każdy organ. W wielu kulturach obchodzono jego narodziny z szacunkiem. (źródło: podręczniki położnictwa, orientacyjnie)</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">16</span> Sposoby pamięciowe {#mnemo} <span class="level-badge level-basic">E8</span></div>
+<section id="mnemo">
+<div class="part-heading"><span class="part-num">16</span> Sposoby pamięciowe <span class="level-badge level-basic">E8</span></div>
 <wskazowki>
 <ul>
 <li>Droga plemnika — pierwsze litery: <strong>J–N–N–C</strong> (jądro, najądrze, nasieniowód, cewka moczowa): „<strong>J</strong>eśli <strong>N</strong>ie <strong>N</strong>auczysz się, <strong>C</strong>ofasz się”.</li>
@@ -1434,26 +1491,26 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 </ul>
 </wskazowki>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">17</span> Test końcowy {#test} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">17</span> Test końcowy <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
 <p>Rozwiąż bez zaglądania do lekcji. Każde pytanie ma dokładnie jedną poprawną odpowiedź. Klucze i wyjaśnienia są pod spodem w samej karcie testu — sprawdź dopiero po rozwiązaniu całości.</p>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Zapłodnienie to spotkanie plemnika z komórką jajową — odbywa się zwykle w jajowodzie, skąd zarodek wędruje do macicy."><h5>1. Gdzie zwykle zachodzi zapłodnienie u człowieka?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">w macicy</button><button type="button" class="quiz-opt" data-a="0">w jajowodzie</button><button type="button" class="quiz-opt" data-a="1">w jajniku</button><button type="button" class="quiz-opt" data-a="3">w pochwie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jądra to fabryka gamet męskich i głównego męskiego hormonu; najądrze tylko przechowuje i dojrzewa plemniki."><h5>2. Który narząd produkuje plemniki i testosteron?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">nasieniowód</button><button type="button" class="quiz-opt" data-a="1">najądrze</button><button type="button" class="quiz-opt" data-a="2">prostata</button><button type="button" class="quiz-opt" data-a="0">jądra</button></div></div><div class="quiz-q" data-ok="0" data-fb="Gamety mają n = 23 chromosomy, bo powstają przez mejozę; komplet 46 (2n) odtwarza się w zapłodnieniu."><h5>3. Ile chromosomów ma komórka jajowa człowieka?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">46</button><button type="button" class="quiz-opt" data-a="0">23</button><button type="button" class="quiz-opt" data-a="3">22</button><button type="button" class="quiz-opt" data-a="2">44</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zapłodnienie = połączenie dwóch gamet (n + n) → zygota 2n; to pierwsza komórka nowego organizmu."><h5>4. Zygota powstaje w wyniku:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">połączenia plemnika z komórką jajową</button><button type="button" class="quiz-opt" data-a="3">podziału meiotycznego plemnika</button><button type="button" class="quiz-opt" data-a="1">podziału mitotycznego komórki jajowej</button><button type="button" class="quiz-opt" data-a="2">połączenia dwóch komórek jajowych</button></div></div><div class="quiz-q" data-ok="0" data-fb="Najpierw rośnie pęcherzyk (faza folikularna, estrogeny), dopiero potem pęka — owulacja; faza lutealna następuje po niej."><h5>5. Która faza cyklu poprzedza owulację?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">połowa fazy lutealnej</button><button type="button" class="quiz-opt" data-a="0">faza folikularna</button><button type="button" class="quiz-opt" data-a="2">miesiączka</button><button type="button" class="quiz-opt" data-a="1">faza lutealna</button></div></div><div class="quiz-q" data-ok="0" data-fb="Po owulacji z pękniętego pęcherzyka powstaje ciałko żółte, którego progesteron utrzymuje błonę śluzową macicy."><h5>6. Ciałko żółte produkuje głównie:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">insulinę</button><button type="button" class="quiz-opt" data-a="2">adrenalinę</button><button type="button" class="quiz-opt" data-a="0">progesteron</button><button type="button" class="quiz-opt" data-a="1">testosteron</button></div></div><div class="quiz-q" data-ok="0" data-fb="Łożysko jest barierą selektywną: krew płynie osobno, a substancje przechodzą przez ścianki naczyń; nie zatrzymuje jednak wszystkiego (np. alkohol, nikotyna przechodzą)."><h5>7. Które zdanie o łożysku jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">chroni płód przed wszystkimi substancjami dostającymi się do organizmu matki</button><button type="button" class="quiz-opt" data-a="3">rozwija się w jajowodzie obok komórki jajowej</button><button type="button" class="quiz-opt" data-a="1">miesza krew matki i płodu, aby dzieci miały tę samą grupę krwi co matka</button><button type="button" class="quiz-opt" data-a="0">umożliwia wymianę substancji między matką a płodem bez mieszania ich krwi</button></div></div><div class="quiz-q" data-ok="0" data-fb="Granica szkolna: okres zarodkowy kończy się z 8. tygodniem; od 9. tygodnia do porodu rozwija się płód."><h5>8. Od którego tygodnia ciąży mówi się o płodzie, a nie o zarodku?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">od 40. tygodnia</button><button type="button" class="quiz-opt" data-a="0">od 9. tygodnia</button><button type="button" class="quiz-opt" data-a="2">od 20. tygodnia</button><button type="button" class="quiz-opt" data-a="1">od 1. tygodnia</button></div></div><div class="quiz-q" data-ok="0" data-fb="Pępowina zawiera naczynia krwionośne (dwie tętnice i jedną żyłę — orientacyjnie), którymi krew płodu dociera do łożyska i wraca."><h5>9. Pępowina łączy płód z łożyskiem za pomocą:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">tchawicy</button><button type="button" class="quiz-opt" data-a="3">nerek płodu</button><button type="button" class="quiz-opt" data-a="1">przewodu pokarmowego</button><button type="button" class="quiz-opt" data-a="0">naczyń krwionośnych</button></div></div><div class="quiz-q" data-ok="0" data-fb="Cechy drugorzędowe to zmiany ciała niezwiązane wprost z narządami płciowymi; głos, zarost i sylwetka to właśnie one."><h5>10. Która z cech jest cechą drugorzędową u chłopców?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">początek produkcji plemników</button><button type="button" class="quiz-opt" data-a="0">mutacja (pogłębienie) głosu</button><button type="button" class="quiz-opt" data-a="3">produkcja testosteronu</button><button type="button" class="quiz-opt" data-a="1">dojrzewanie jąder</button></div></div><div class="quiz-q" data-ok="0" data-fb="Orientacyjnie dziewczęta: ok. 10.–12. rok życia, chłopcy: ok. 12.–14. — stąd klasyczne „dziewczynki dojrzewają wcześniej”."><h5>11. Dojrzewanie (pokwitanie) u dziewcząt zaczyna się zwykle:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">dopiero po 16. roku życia</button><button type="button" class="quiz-opt" data-a="1">później niż u chłopców</button><button type="button" class="quiz-opt" data-a="0">wcześniej niż u chłopców</button><button type="button" class="quiz-opt" data-a="2">dokładnie w tym samym wieku u wszystkich</button></div></div><div class="quiz-q" data-ok="0" data-fb="HIV to wirus uszkadzający odporność; kiła, rzeżączka i chlamydioza są bakteryjne (leczone antybiotykami)."><h5>12. Która z wymienionych chorób przenoszonych drogą płciową jest wywoływana przez wirusa?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">chlamydioza</button><button type="button" class="quiz-opt" data-a="2">rzeżączka</button><button type="button" class="quiz-opt" data-a="1">kiła</button><button type="button" class="quiz-opt" data-a="0">HIV</button></div></div><div class="quiz-q" data-ok="0" data-fb="Niektóre typy HPV są główną przyczyną raka szyjki macicy, więc szczepienie jest jego profilaktyką; kiłę wywołuje bakteria, nie HPV."><h5>13. Szczepienie przeciwko HPV ogranicza ryzyko:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">raka prostaty</button><button type="button" class="quiz-opt" data-a="3">kiły</button><button type="button" class="quiz-opt" data-a="0">raka szyjki macicy</button><button type="button" class="quiz-opt" data-a="1">raka piersi</button></div></div><div class="quiz-q" data-ok="0" data-fb="Najpierw komórka jajowa opuszcza jajnik, potem jest zapłodniona w jajowodzie, dzieli się (bruzdkowanie) w drodze do macicy, zagnieżdża się (implantacja) i rozwija się płód."><h5>14. Która kolejność etapów jest poprawna?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">owulacja → implantacja → zapłodnienie → rozwój płodu → bruzdkowanie</button><button type="button" class="quiz-opt" data-a="1">zapłodnienie → owulacja → implantacja → bruzdkowanie → rozwój płodu</button><button type="button" class="quiz-opt" data-a="3">bruzdkowanie → owulacja → zapłodnienie → implantacja → rozwój płodu</button><button type="button" class="quiz-opt" data-a="0">owulacja → zapłodnienie → bruzdkowanie → implantacja → rozwój płodu</button></div></div><div class="quiz-q" data-ok="0" data-fb="Faza lutealna trwa względnie stałe ok. 14 dni, więc owulacja ≈ 34 − 14 = 20. dzień; „14. dnia” dotyczy tylko cyklu 28-dniowego (orientacyjnie)."><h5>15. (poziom konkursowy) U osoby z cyklem 34-dniowym owulacja wypadnie orientacyjnie około:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">28. dnia cyklu</button><button type="button" class="quiz-opt" data-a="2">17. dnia cyklu</button><button type="button" class="quiz-opt" data-a="0">20. dnia cyklu</button><button type="button" class="quiz-opt" data-a="1">14. dnia cyklu</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">18</span> Fiszki {#fiszki} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">18</span> Fiszki <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
 <p>Powtarzaj partiami: najpierw basic, potem understand i extra, na końcu olimpijskie.</p>
 <div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Jądra</span><span class="back">produkcja plemników i testosteronu</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Najądrze</span><span class="back">dojrzewanie i przechowywanie plemników</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Nasieniowód</span><span class="back">transport plemników z najądrza w stronę cewki moczowej</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Pęcherzyki nasienne i prostata</span><span class="back">wytwarzają wydzielinę, która wraz z plemnikami tworzy nasienie</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Jajniki</span><span class="back">produkcja komórek jajowych, estrogenów i progesteronu</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Jajowód</span><span class="back">transport komórki jajowej; typowe miejsce zapłodnienia</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Macica</span><span class="back">miejsce implantacji i rozwoju zarodka oraz płodu</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Pochwa</span><span class="back">droga rodna łącząca macicę z zewnętrzem</span><span class="card-tag tag-basic">uklady</span></button><button class="flashcard" type="button"><span class="front">Plemnik</span><span class="back">mała ruchliwa gameta męska z wicią, n = 23</span><span class="card-tag tag-basic">gamety</span></button><button class="flashcard" type="button"><span class="front">Komórka jajowa</span><span class="back">duża nieruchoma gameta żeńska z zapasem substancji odżywczych, n = 23</span><span class="card-tag tag-basic">gamety</span></button><button class="flashcard" type="button"><span class="front">Zygota</span><span class="back">pierwsza komórka nowego organizmu, 2n = 46</span><span class="card-tag tag-basic">gamety</span></button><button class="flashcard" type="button"><span class="front">Miesiączka</span><span class="back">złuszczanie błony śluzowej macicy na początku cyklu</span><span class="card-tag tag-basic">cykl</span></button><button class="flashcard" type="button"><span class="front">Owulacja</span><span class="back">pęknięcie pęcherzyka i uwolnienie komórki jajowej</span><span class="card-tag tag-basic">cykl</span></button><button class="flashcard" type="button"><span class="front">Estrogeny</span><span class="back">hormony jajnika budujące błonę śluzową macicy</span><span class="card-tag tag-basic">hormony</span></button><button class="flashcard" type="button"><span class="front">Progesteron</span><span class="back">hormon utrzymujący błonę śluzową macicy i ciążę</span><span class="card-tag tag-basic">hormony</span></button><button class="flashcard" type="button"><span class="front">Testosteron</span><span class="back">główny męski hormon płciowy</span><span class="card-tag tag-basic">hormony</span></button><button class="flashcard" type="button"><span class="front">Zapłodnienie</span><span class="back">połączenie gamet, zwykle w jajowodzie; powstaje zygota</span><span class="card-tag tag-basic">ciaza</span></button><button class="flashcard" type="button"><span class="front">Implantacja</span><span class="back">zagnieżdżenie zarodka w błonie śluzowej macicy, ok. 6.–7. doby</span><span class="card-tag tag-basic">ciaza</span></button><button class="flashcard" type="button"><span class="front">Zarodek</span><span class="back">stadium rozwoju do końca 8. tygodnia — budowa narządów</span><span class="card-tag tag-basic">ciaza</span></button><button class="flashcard" type="button"><span class="front">Płód</span><span class="back">stadium od 9. tygodnia do porodu — wzrost i dojrzewanie</span><span class="card-tag tag-basic">ciaza</span></button><button class="flashcard" type="button"><span class="front">Pępowina</span><span class="back">sznur naczyń krwionośnych łączący płód z łożyskiem</span><span class="card-tag tag-basic">lozysko</span></button><button class="flashcard" type="button"><span class="front">Cechy drugorzędowe</span><span class="back">zmiany pokwitania niezwiązane wprost z narządami płciowymi (głos, zarost, piersi)</span><span class="card-tag tag-basic">dojrzewanie</span></button><button class="flashcard" type="button"><span class="front">Okres prenatalny</span><span class="back">rozwój od zapłodnienia do porodu: zarodkowy i płodowy</span><span class="card-tag tag-basic">etapy</span></button><button class="flashcard" type="button"><span class="front">HIV</span><span class="back">wirus uszkadzający układ odpornościowy; przenosi się m.in. drogą płciową</span><span class="card-tag tag-basic">choroby</span></button><button class="flashcard" type="button"><span class="front">HPV</span><span class="back">wirus brodawczaka; niektóre typy wywołują raka szyjki macicy; szczepienie</span><span class="card-tag tag-basic">choroby</span></button><button class="flashcard" type="button"><span class="front">Cytologia</span><span class="back">badanie przesiewowe komórek szyjki macicy</span><span class="card-tag tag-basic">profilaktyka</span></button><button class="flashcard" type="button"><span class="front">Mejoza</span><span class="back">podział redukcyjny dający gamety o połowie chromosomów</span><span class="card-tag tag-understand">gamety</span></button><button class="flashcard" type="button"><span class="front">Faza folikularna</span><span class="back">wzrost pęcherzyka i stężenia estrogenów; odbudowa błony śluzowej</span><span class="card-tag tag-understand">cykl</span></button><button class="flashcard" type="button"><span class="front">Faza lutealna</span><span class="back">ciałko żółte produkuje progesteron; utrzymanie błony śluzowej</span><span class="card-tag tag-understand">cykl</span></button><button class="flashcard" type="button"><span class="front">Bruzdkowanie</span><span class="back">seria podziałów zygoty w drodze do macicy, bez wzrostu</span><span class="card-tag tag-understand">ciaza</span></button><button class="flashcard" type="button"><span class="front">Łożysko</span><span class="back">organ wymiany substancji między matką a płodem bez mieszania krwi; produkuje hormony</span><span class="card-tag tag-understand">lozysko</span></button><button class="flashcard" type="button"><span class="front">Crossing-over</span><span class="back">wymiana fragmentów chromosomów homologicznych w mejozie — źródło zmienności</span><span class="card-tag tag-olimpijski">mejoza</span></button><button class="flashcard" type="button"><span class="front">Blok polispermii</span><span class="back">zamknięcie komórki jajowej po wejściu pierwszego plemnika</span><span class="card-tag tag-olimpijski">ciaza</span></button><button class="flashcard" type="button"><span class="front">Fala LH</span><span class="back">gwałtowny wzrost LH wyzwalający owulację (orientacyjnie 24–36 h później)</span><span class="card-tag tag-olimpijski">hormony</span></button><button class="flashcard" type="button"><span class="front">hCG</span><span class="back">hormon wczesnej ciąży utrzymujący ciałko żółte; wykrywany w testach ciążowych</span><span class="card-tag tag-extra">hormony</span></button><button class="flashcard" type="button"><span class="front">Niepłodność</span><span class="back">brak poczęcia mimo starań; przyczyny mogą dotyczyć obojga partnerów</span><span class="card-tag tag-extra">choroby</span></button></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">19</span> Słownik {#slownik} <span class="level-badge level-basic">E8</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">19</span> Słownik <span class="level-badge level-basic">E8</span></div>
 <dl><div class="def-item"><dt>Gameta</dt><dd>komórka płciowa o połowie liczby chromosomów (n = 23); plemnik lub komórka jajowa.</dd></div><div class="def-item"><dt>Zygota</dt><dd>pierwsza komórka nowego organizmu, powstała z połączenia gamet; 2n = 46.</dd></div><div class="def-item"><dt>Gonada</dt><dd>gruczoł płciowy — jajnik (żeński) lub jądro (męski); produkuje gamety i hormony płciowe.</dd></div><div class="def-item"><dt>Owulacja</dt><dd>uwolnienie dojrzałej komórki jajowej z pękającego pęcherzyka w jajniku.</dd></div><div class="def-item"><dt>Miesiączka</dt><dd>złuszczanie błony śluzowej macicy wraz z krwią na początku cyklu miesiączkowego.</dd></div><div class="def-item"><dt>Cykl miesiączkowy</dt><dd>powtarzający się (orientacyjnie ok. 21–35 dni) ciąg zmian w jajnikach i macicy przygotowujący organizm na ciążę.</dd></div><div class="def-item"><dt>Pęcherzyk (follikul)</dt><dd>struktura w jajniku zawierająca rozwijającą się komórkę jajową; produkuje estrogeny.</dd></div><div class="def-item"><dt>Ciałko żółte</dt><dd>struktura powstała z pękniętego pęcherzyka; produkuje progesteron.</dd></div><div class="def-item"><dt>Błona śluzowa macicy (endometrium)</dt><dd>warstwa wyścielająca macicę; odbudowywana w cyklu, przygotowuje miejsce na implantację.</dd></div><div class="def-item"><dt>Estrogeny</dt><dd>żeńskie hormony płciowe budujące błonę śluzową macicy i odpowiadające za cechy drugorzędowe.</dd></div><div class="def-item"><dt>Progesteron</dt><dd>hormon utrzymujący błonę śluzową macicy i podtrzymujący wczesną ciążę.</dd></div><div class="def-item"><dt>Testosteron</dt><dd>główny męski hormon płciowy; odpowiada za produkcję plemników i cechy drugorzędowe.</dd></div><div class="def-item"><dt>Zapłodnienie</dt><dd>połączenie plemnika z komórką jajową, zwykle w jajowodzie; powstaje zygota.</dd></div><div class="def-item"><dt>Bruzdkowanie</dt><dd>początkowe etapy rozwoju — seria podziałów zygoty bez wzrostu całej struktury.</dd></div><div class="def-item"><dt>Implantacja</dt><dd>zagnieżdżenie zarodka w błonie śluzowej macicy (orientacyjnie ok. 6.–7. doby).</dd></div><div class="def-item"><dt>Zarodek</dt><dd>stadium rozwoju od zapłodnienia do ok. 8. tygodnia ciąży; czas powstawania zawiązków narządów.</dd></div><div class="def-item"><dt>Płód</dt><dd>stadium rozwoju od 9. tygodnia ciąży do porodu; czas wzrostu i dojrzewania.</dd></div><div class="def-item"><dt>Łożysko</dt><dd>organ z tkanek matki i płodu umożliwiający wymianę substancji bez mieszania krwi; produkuje hormony.</dd></div><div class="def-item"><dt>Pępowina</dt><dd>sznur łączący płód z łożyskiem, zawierający naczynia krwionośne.</dd></div><div class="def-item"><dt>Okres prenatalny</dt><dd>cały okres rozwoju przed urodzeniem — zarodkowy i płodowy.</dd></div><div class="def-item"><dt>Pokwitanie (dojrzewanie)</dt><dd>okres przejścia z dzieciństwa do dojrzałości płciowej, sterowany hormonami płciowymi.</dd></div><div class="def-item"><dt>Cechy drugorzędowe</dt><dd>zmiany ciała w okresie dojrzewania niezwiązane wprost z narządami płciowymi.</dd></div><div class="def-item"><dt>Choroby przenoszone drogą płciową</dt><dd>infekcje przekazywane głównie podczas kontaktów seksualnych (kiła, rzeżączka, chlamydioza, HIV, HPV).</dd></div><div class="def-item"><dt>Profilaktyka</dt><dd>działania zmniejszające ryzyko choroby: prezerwatywa, szczepienia, badania przesiewowe, samobadanie.</dd></div><div class="def-item"><dt>Niepłodność</dt><dd>brak możliwości poczęcia dziecka mimo regularnych starań; przyczyny mogą dotyczyć obojga partnerów.</dd></div></dl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">20</span> Mapa pojęć {#mapa} <span class="level-badge level-basic">E8</span></div>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">20</span> Mapa pojęć <span class="level-badge level-basic">E8</span></div>
 <div class="lk-tree"><ul><li><span>Rozmnażanie i rozwój człowieka</span><ul><li><span>Układ rozrodczy męski</span><ul><li><span>Jądra</span><ul><li><span>Plemniki</span></li><li><span>Testosteron</span></li></ul></li><li><span>Drogi wyprowadzające</span><ul><li><span>Najądrze</span></li><li><span>Nasieniowód</span></li><li><span>Cewka moczowa</span></li></ul></li><li><span>Gruczoły dodatkowe</span><ul><li><span>Pęcherzyki nasienne</span></li><li><span>Prostata</span></li></ul></li></ul></li><li><span>Układ rozrodczy żeński</span><ul><li><span>Jajniki</span><ul><li><span>Komórki jajowe</span></li><li><span>Estrogeny i progesteron</span></li></ul></li><li><span>Jajowód</span><ul><li><span>Miejsce zapłodnienia</span></li></ul></li><li><span>Macica</span><ul><li><span>Błona śluzowa (endometrium)</span></li></ul></li><li><span>Pochwa</span></li></ul></li><li><span>Gamety i zygota</span><ul><li><span>Plemnik (n = 23)</span></li><li><span>Komórka jajowa (n = 23)</span></li><li><span>Zapłodnienie</span><ul><li><span>Zygota (2n = 46)</span></li></ul></li></ul></li><li><span>Cykl miesiączkowy</span><ul><li><span>Miesiączka</span></li><li><span>Faza folikularna</span></li><li><span>Owulacja</span></li><li><span>Faza lutealna</span><ul><li><span>Ciałko żółte</span></li></ul></li></ul></li><li><span>Rozwój prenatalny</span><ul><li><span>Bruzdkowanie</span></li><li><span>Implantacja</span></li><li><span>Okres zarodkowy</span></li><li><span>Okres płodowy</span><ul><li><span>Łożysko</span></li><li><span>Pępowina</span></li></ul></li></ul></li><li><span>Etapy życia</span><ul><li><span>Noworodek</span></li><li><span>Niemowlę</span></li><li><span>Dzieciństwo</span></li><li><span>Dojrzewanie</span><ul><li><span>Cechy pierwszorzędne</span></li><li><span>Cechy drugorzędne</span></li></ul></li><li><span>Dojrzałość</span></li><li><span>Starość</span></li></ul></li><li><span>Zdrowie reprodukcyjne</span><ul><li><span>Choroby przenoszone drogą płciową</span><ul><li><span>Kiła</span></li><li><span>Rzeżączka</span></li><li><span>Chlamydioza</span></li><li><span>HIV</span></li><li><span>HPV</span></li></ul></li><li><span>Nowotwory</span><ul><li><span>Szyjki macicy</span></li><li><span>Piersi</span></li><li><span>Prostaty</span></li><li><span>Jąder</span></li></ul></li><li><span>Profilaktyka</span></li></ul></li></ul></li></ul></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">21</span> Ściąga {#sciaga} <span class="level-badge level-basic">E8</span></div>
+<section id="sciaga">
+<div class="part-heading"><span class="part-num">21</span> Ściąga <span class="level-badge level-basic">E8</span></div>
 <p>Najkrótsza wersja całej lekcji — czytaj, gdy zostało pięć minut przed sprawdzianem:</p>
 <ul>
 <li><strong>Męski układ:</strong> jądra (plemniki + testosteron) → najądrze (dojrzewanie, magazyn) → nasieniowód → cewka moczowa; gruczoły (pęcherzyki nasienne, prostata) tworzą płyn nasienia.</li>
@@ -1480,8 +1537,8 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 </ul>
 </checklista>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">22</span> Co dalej? {#dalej} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="dalej">
+<div class="part-heading"><span class="part-num">22</span> Co dalej? <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">AMBITNE</span></div>
 <p>Po opanowaniu tej lekcji naturalne kierunki:</p>
 <ul>
 <li><strong>BIO-B2e — Układ dokrewny:</strong> stąd wziął się cały język hormonów — estrogeny, progesteron, testosteron, a na konkursie FSH, LH i hCG. Tam zobaczysz mechanizm sprzężeń zwrotnych, który steruje cyklem.</li>
@@ -1491,7 +1548,8 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 <li><strong>Dla konkursowców:</strong> przepracuj <a href="#zadania-konkurs">§11</a> i <a href="#olimpijczyk">§12</a> drugi raz po tygodniu — zadania z pułapką (owulacja „od końca”, granice pojęć) najdłużej trzymają się dokładnie wtedy, gdy rozwiążesz je ponownie po przerwie.</li>
 </ul>
 <p>A jeśli któryś wątek budzi pytania osobiste — właściwym miejscem na odpowiedzi jest lekarz, pielęniarka szkolna lub zaufany dorosły. Wiedza z tej lekcji jest po to, żebyś te rozmowy wiedział/a prowadzić spokojnie i rzeczowo.</p>
-<h3 id="audyt-ulepsz">AUDYT — Claude, 2026-10-12</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Claude, 2026-10-12</summary>
 <p><strong>Poprawione:</strong>
 - §4 (cykl): „owulacja ok. 14. dnia” — utrzymano liczbę z materiału roboczego, ale w całej lekcji oznaczono jako orientacyjną i dodano wyjaśnienie, że owulacja wyznacza się względnie stałą fazą lutealną liczona wstecz od następnej miesiączki (zgodnie z zastrzeżeniem audytu W1: „nie przedstawiać 14. dnia jako reguły”).
 - §12: „zbyt szczegółowe opisy hormonów cyklu (ponad wymagania)” z listy „najczęstsze błędy” — przeniesione z poziomu podstawy do wyraźnie oznaczonej warstwy konkursowej (FSH, LH, hCG) z kartą rozdzielającą poziom egzaminacyjny od konkursowego.
@@ -1532,7 +1590,10 @@ d) (1 pkt) Przykłady (dowolne sensowne): „Jakie warunki laboratoryjne zwięks
 <tr><td>§7, nad tabelą okresów</td><td>oś czasu</td><td>etapy życia: prenatalny (zarodkowy, płodowy), noworodek, niemowlę, dzieciństwo, dojrzewanie, dojrzałość, starość z orientacyjnymi ramami wiekowymi</td><td>życie człowieka to uporządkowana sekwencja okresów z charakterystycznymi zmianami</td><td>Pozioma oś czasu od zapłodnienia do starości; segmenty oznaczone etapami, przy dojrzewaniu zaznaczone wcześniejsze dojrzewanie dziewcząt. Wniosek: kolejność etapów jest stała, a ramy wiekowe orientacyjne.</td></tr>
 </tbody></table></div>
 <p><strong>Grafiki wykonane (2026-10-12, z odpowiedzi na <code>eksport/GRAFIKI_PROMPT.md</code>, wczytane <code>wczytaj_grafiki.py</code>):</strong> uklad-rozrodczy, cykl-miesiaczkowy, droga-zarodka, lozysko-wymiana, etapy-zycia.</p>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.07.U10.uklad_dokrewny.html"><small>Poprzednia</small>Układ dokrewny — hormony</a><a class="lk-nast" href="BIO.02.B2a.skora_uklad_ruchu.html"><small>Następna</small>Skóra i układ ruchu — etap rejonowy</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 <footer class="footer"><p><strong>BIOLOGIA U11 v1.0</strong> · Rozmnażanie i rozwój człowieka · 2026</p></footer>
 </main>
 <script>
@@ -2067,16 +2128,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2096,17 +2169,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2115,7 +2205,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2127,7 +2217,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

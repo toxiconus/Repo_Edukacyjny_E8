@@ -1,3 +1,4 @@
+---
 kod: L012
 przedmiot: angielski
 tytul: Zaimki
@@ -5,6 +6,7 @@ lead: Zaimki osobowe, dzierżawcze, zwrotne, nieokreślone i wskazujące; diagra
 stopka: Lekcja 12 – Zaimki • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 11 – ZAIMKI”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 [MEMORY ANCHOR: Zaimki — 4 typy]
 OSOBOWE: I, you, he, she, it, we, they

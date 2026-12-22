@@ -16,7 +16,7 @@ KATALOGI = [
     # md lekcji
     'chemia/che-modular/lessons-md/gotowe', 'biologia/bio/md', 'polski', 'olimpiada/LKO_pakiet/md', 'angielski', 'matematyka',
     # html lekcji (wygenerowane — do podglądu i przekazania)
-    'chemia/html', 'biologia/html', 'polski/html', 'olimpiada/html', 'olimpiada/LKO_pakiet/html', 'angielski/html',
+    'chemia/html', 'biologia/html', 'polski/html', 'matematyka', 'olimpiada/html', 'olimpiada/LKO_pakiet/html', 'angielski/html',
     # małe silniki i narzędzia
     'chemia/che-modular/engine', 'chemia/che-modular/tools', 'biologia/bio/narzedzia', 'szablon', 'narzedzia',
     # olimpiada: ZAWSZE w ZIP (źródła, plany, zestawy, terminy, html) — decyzja Rafała

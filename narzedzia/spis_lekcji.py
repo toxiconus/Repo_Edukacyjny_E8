@@ -76,9 +76,9 @@ print('SPIS_LEKCJI.md', tot, 'KB')
 # ---- indeksy HTML: ogólny (INDEKS.html) i per przedmiot (chemia/, biologia/, polski/INDEKS.html)
 import html as H
 PRZEDMIOTY = [  # (katalog indeksu, tytuł, [(nazwa sekcji, wzorzec md, katalog html względem repo lub None)])
-    ('chemia', 'Chemia', [('chemia (che-modular)', 'chemia/che-modular/lessons-md/gotowe/*.md', 'chemia/che-modular/dist')]),
-    ('biologia', 'Biologia', [('biologia', 'biologia/bio/md/*.md', 'biologia/bio/dist')]),
-    ('polski', 'Język polski', [('polski (lekcje)', 'polski/lekcje/*.md', None), ('polski (podstawy)', 'polski/podstawy/*.md', None)]),
+    ('chemia', 'Chemia', [('chemia (gotowe)', 'chemia/che-modular/lessons-md/gotowe/*.md', 'chemia/pakiet/html')]),
+    ('biologia', 'Biologia', [('biologia', 'biologia/bio/md/*.md', 'biologia/html')]),
+    ('polski', 'Język polski', [('polski (lekcje)', 'polski/lekcje/*.md', None), ('polski (podstawy)', 'polski/podstawy/*.md', 'polski/html'), ('polski (lektury, próbny E8)', 'polski/lekcje_md/*.md', 'polski/html')]),
     ('matematyka', 'Matematyka', [('matematyka', 'matematyka/lekcje_md/*.md', 'matematyka/html')]),
 ]
 CSS = ('<style>:root{--bg:#fff;--tx:#0f172a;--soft:#64748b;--line:#e2e8f0;--ac:#0d6868;--warn:#b45309}'
@@ -116,7 +116,7 @@ def arch_html(przedmioty, baza):
 def strona(tyt, sekcje, baza, kryt):
     h = ['<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s</title>%s</head><body><h1>%s</h1>' % (H.escape(tyt), CSS, H.escape(tyt)), TERM]
     h.append('<div class="box s">%s</div>' % H.escape(LEGENDA.replace('**', '')))
-    h.append('<p class="s">Generowane: <code>python3 narzedzia/spis_lekcji.py</code> (%s). Linki do html działają po zbudowaniu lekcji (katalogi dist/ nie są w repo).</p>' % datetime.date.today())
+    h.append('<p class="s">Generowane: <code>python3 narzedzia/spis_lekcji.py</code> (%s). Linki prowadzą do gotowych stron HTML.</p>' % datetime.date.today())
     for naz, wz, dist in sekcje:
         rw = wiersze(wz, dist, baza)
         if not rw: continue
@@ -129,5 +129,5 @@ def strona(tyt, sekcje, baza, kryt):
 for kat, tyt, sek in PRZEDMIOTY:
     open(os.path.join(kat, 'INDEKS.html'), 'w', encoding='utf-8').write(strona('Indeks lekcji — ' + tyt, sek, kat, kat))
 open('INDEKS.html', 'w', encoding='utf-8').write(strona('Indeks lekcji — wszystkie przedmioty', [x for _, _, s in PRZEDMIOTY for x in s], '.', 'wszystkie').replace(
-    '</h1>', '</h1><p>Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="matematyka/INDEKS.html">matematyka</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
+    '</h1>', '</h1><p style="font-size:17px"><b>Nauka — spisy dla ucznia:</b> ' + ' · '.join('<a href="%s/html/index.html">%s</a>' % x for x in (('matematyka', 'matematyka'), ('polski', 'polski'), ('angielski', 'angielski'), ('chemia', 'chemia'), ('biologia', 'biologia'), ('olimpiada', 'olimpiada'))) + '</p><p class="s">Poniżej spis roboczy (rozmiary, warstwy, etapy). Indeksy przedmiotów: <a href="chemia/INDEKS.html">chemia</a> · <a href="biologia/INDEKS.html">biologia</a> · <a href="polski/INDEKS.html">polski</a> · <a href="matematyka/INDEKS.html">matematyka</a> · <a href="SPIS_LEKCJI.md">spis md</a></p>', 1))
 print('INDEKS.html + indeksy przedmiotów')

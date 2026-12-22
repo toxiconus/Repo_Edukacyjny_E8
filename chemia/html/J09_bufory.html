@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/J09_bufory">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -656,7 +713,7 @@ main li,main p{overflow-wrap:anywhere}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">J09 Bufory</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">J09 · CHEMIA · Jony w roztworach · POZIOM ROZSZERZONY / KONKURS</div><h1>Bufory</h1><p class="lead">Krew ma pH bliskie 7,4 i utrzymuje je mimo ciągłego napływu kwasów i zasad z pożywienia oraz przemiany materii. Odpowiedzią są bufory — układy, które ograniczają zmiany pH.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">LO</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. Bufory należą do poziomu rozszerzonego. Bufor nie utrzymuje pH absolutnie stałego, lecz ogranicza jego zmianę po dodaniu niewielkiej ilości kwasu lub zasady. Równanie Hendersona-Hasselbalcha stosuje się dla układów zawierających sprzężoną parę kwas–zasada.</p></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.3. Diagnoza startowa</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#ciekawostki">10. Ciekawostki</a><a class="toc-link" href="#wyklad">11. Wykład — stabilność, która ma swoją granicę</a><a class="toc-link" href="#checklista">12. Checklista — umiem…</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.3. Diagnoza startowa</a><a class="toc-link" href="#wyklad">1. Wykład — bufor jako magazyn protonów</a><a class="toc-link" href="#sklad-regula">Skład buforu — reguła</a><a class="toc-link" href="#mechanizm">2. Mechanizm działania buforu</a><a class="toc-link" href="#mechanizm-karty">Mechanizm — karty skrócone</a><a class="toc-link" href="#sklad">3. Skład buforu i warunek pary sprzężonej</a><a class="toc-link" href="#przyklady-skrot">Przykłady — bufor octanowy, amoniakalny i krwi</a><a class="toc-link" href="#przyklady">4. Przykłady prowadzone</a><a class="toc-link" href="#hh">LO — wzór Hendersona-Hasselbalcha</a><a class="toc-link" href="#klinika">5. Klinika błędów</a><a class="toc-link" href="#cwiczenia">6. Ćwiczenia z kluczem</a><a class="toc-link" href="#slownik">7. Słownik</a><a class="toc-link" href="#test">8. Test</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#test-uzupelnienie">Test — pytania uzupełniające</a><a class="toc-link" href="#checklista">9. Checklista</a><a class="toc-link" href="#ciekawostki">10. Ciekawostki</a><a class="toc-link" href="#wyklad">11. Wykład — stabilność, która ma swoją granicę</a><a class="toc-link" href="#checklista">12. Checklista — umiem…</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Wyjaśniam, że bufor to układ ograniczający zmianę pH po dodaniu niewielkiej ilości mocnego kwasu lub mocnej zasady.</li>
@@ -745,23 +802,23 @@ main li,main p{overflow-wrap:anywhere}
 <ol>
 <li>(1 pkt) Bufor to układ ograniczający zmianę pH po dodaniu niewielkiej ilości mocnego kwasu lub mocnej zasady.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>(1 pkt) CH₃COOH/CH₃COONa, czyli kwas octowy i octan sodu.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>(1 pkt) H₃O⁺ reaguje z CH₃COO⁻ i powstaje CH₃COOH oraz H₂O. pH zmienia się niewiele.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>(1 pkt) Nie. Po zużyciu jednego ze składników bufor przestaje skutecznie działać.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>(1 pkt) We krwi działa bufor wodorowęglanowy, utrzymujący pH bliskie 7,4.</li>
 </ol>
 <p>Interpretacja wyniku: 5 pkt — przejdź do mechanizmu; 3–4 pkt — przeczytaj punkt 2; 0–2 pkt — zacznij od rdzenia.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Wykład — bufor jako magazyn protonów {#wyklad} <span class="level-badge level-basic">E8</span></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — bufor jako magazyn protonów <span class="level-badge level-basic">E8</span></div>
 <p>Wyobraź sobie zbiornik z dwoma składnikami. Jeden potrafi związać nadmiar kwasu, drugi — nadmiar zasady. Dopóki oba składniki są dostępne, pH roztworu zmienia się tylko nieznacznie. Gdy jeden z nich się wyczerpie, ochrona znika. Taki układ nazywamy buforem.</p>
 <p><strong>Bufor</strong> to roztwór zawierający sprzężoną parę kwas–zasada w porównywalnych ilościach. Jego zadaniem nie jest utrzymanie pH dokładnie stałego, lecz ograniczenie zmiany pH po dodaniu niewielkiej ilości mocnego kwasu lub mocnej zasady.</p>
 <p>Typowy bufor kwasowy składa się ze słabego kwasu HA oraz jego sprzężonej zasady A⁻. Przykładem jest bufor octanowy:</p>
@@ -799,8 +856,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Po dodaniu kwasu lub zasady pH bufora zmienia się, choć mniej niż w roztworze niezbuforowanym. Bufor ogranicza zmianę, ale nie eliminuje jej całkowicie.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1a</span> Skład buforu — reguła {#sklad-regula} <span class="level-badge level-basic">E8</span></div>
+<section id="sklad-regula">
+<div class="part-heading"><span class="part-num">1a</span> Skład buforu — reguła <span class="level-badge level-basic">E8</span></div>
 <p>Bufor musi zawierać parę sprzężoną, czyli kwas i jego sprzężoną zasadę w porównywalnych ilościach:</p>
 <ul>
 <li><strong>kwasowy:</strong> CH₃COOH (kwas) + CH₃COONa (sól, źródło CH₃COO⁻);</li>
@@ -810,8 +867,8 @@ main li,main p{overflow-wrap:anywhere}
 <p><strong>Bufor = słaby elektrolit + jego sól z tym samym jonem wspólnym.</strong> Sól dostarcza zapas sprzężonej zasady lub kwasu.</p>
 </regula>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Mechanizm działania buforu {#mechanizm} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="mechanizm">
+<div class="part-heading"><span class="part-num">2</span> Mechanizm działania buforu <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Rozpatrz bufor octanowy:</p>
 <p>CH₃COOH/CH₃COO⁻</p>
 <p>W roztworze ustala się równowaga:</p>
@@ -849,8 +906,8 @@ main li,main p{overflow-wrap:anywhere}
 </ul>
 </nie-myl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2a</span> Mechanizm — karty skrócone {#mechanizm-karty} <span class="level-badge level-basic">E8</span></div>
+<section id="mechanizm-karty">
+<div class="part-heading"><span class="part-num">2a</span> Mechanizm — karty skrócone <span class="level-badge level-basic">E8</span></div>
 <div class="card card-core">
 <span class="card-label">Dodatek mocnego kwasu</span>
 <p>H₃O⁺ + A⁻ → HA + H₂O. Jony H₃O⁺ zostają związane przez zasadę buforu (A⁻) i zamienione w słaby kwas. Stężenie H₃O⁺ rośnie tylko nieznacznie.</p>
@@ -864,8 +921,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Bufor działa jak zbiornik z dwoma składnikami, które „zjadają” nadmiar kwasu lub zasady. Dopóki składniki są, pH się trzyma. Gdy któryś się wyczerpie, bufor przestaje działać.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Skład buforu i warunek pary sprzężonej {#sklad} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="sklad">
+<div class="part-heading"><span class="part-num">3</span> Skład buforu i warunek pary sprzężonej <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Bufor musi zawierać parę sprzężoną kwas–zasada. Nie wystarczy dodać do wody dowolnej soli albo dowolnego kwasu.</p>
 <p><strong>Bufor kwasowy:</strong></p>
 <p>słaby kwas HA + sól zawierająca A⁻</p>
@@ -890,8 +947,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Dowolna sól z dowolnym kwasem nie tworzy buforu. Potrzebna jest para sprzężona. Mocny kwas i jego sól, na przykład HCl i NaCl, nie tworzą buforu, ponieważ brakuje sprzężonej zasady wiążącej H₃O⁺.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4a</span> Przykłady — bufor octanowy, amoniakalny i krwi {#przyklady-skrot} <span class="level-badge level-basic">E8</span></div>
+<section id="przyklady-skrot">
+<div class="part-heading"><span class="part-num">4a</span> Przykłady — bufor octanowy, amoniakalny i krwi <span class="level-badge level-basic">E8</span></div>
 <details class="answer"><summary>Przykład 1: bufor octanowy</summary>
 <p>CH₃COOH / CH₃COO⁻ ma pKa ≈ 4,76, więc działa najlepiej wokół pH 4–5.
 Po dodaniu HCl: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O. Po dodaniu NaOH: CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O.</p>
@@ -907,8 +964,8 @@ Po dodaniu HCl: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O. Po dodaniu NaOH: C
 <p>Dowolna sól z dowolnym kwasem nie tworzy buforu. Potrzebna jest para sprzężona. Mocny kwas i jego sól (np. HCl + NaCl) nie tworzą buforu — brak sprzężonej zasady, która wiąże H₃O⁺.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Przykłady prowadzone {#przyklady} <span class="level-badge level-extra">LO</span></div>
+<section id="przyklady">
+<div class="part-heading"><span class="part-num">4</span> Przykłady prowadzone <span class="level-badge level-extra">LO</span></div>
 <p><strong>Przykład 1 — zaprojektuj bufor o pH około 5.</strong></p>
 <p>Wybierz słaby kwas o pKa bliskim 5. Kwas octowy ma pKa ≈ 4,76, więc pasuje.</p>
 <p>Bufor:</p>
@@ -969,8 +1026,8 @@ Po dodaniu HCl: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O. Po dodaniu NaOH: C
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4b</span> LO — wzór Hendersona-Hasselbalcha {#hh} <span class="level-badge level-extra">LO</span></div>
+<section id="hh">
+<div class="part-heading"><span class="part-num">4b</span> LO — wzór Hendersona-Hasselbalcha <span class="level-badge level-extra">LO</span></div>
 <details class="adv"><summary>Wzór <span class="adv-tag">poziom rozszerzony</span></summary><div class="adv-body">
 <p>Dla buforu słaby kwas / sól: pH ≈ pKa + log([A⁻] / [HA]).</p>
 <p>Gdy [A⁻] = [HA], logarytm wynosi 0 i pH = pKa. Gdy stosunek zmienia się o 10 razy, pH zmienia się o 1 jednostkę.</p>
@@ -980,13 +1037,13 @@ Po dodaniu HCl: CH₃COO⁻ + H₃O⁺ → CH₃COOH + H₂O. Po dodaniu NaOH: C
 pH = 4,76 + log(0,1 / 0,1) = 4,76 + 0 = 4,76.</p>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Klinika błędów {#klinika} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">5</span> Klinika błędów <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Bufor utrzymuje pH dokładnie stałe.”</td><td class="col-ok" data-label="Poprawa">Bufor ogranicza zmianę pH.</td><td data-label="Dlaczego">Po dodaniu kwasu lub zasady pH zmienia się, ale mniej niż w roztworze niezbuforowanym.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Każda sól z kwasem tworzy bufor.”</td><td class="col-ok" data-label="Poprawa">Bufor tworzy sprzężona para kwas–zasada.</td><td data-label="Dlaczego">Potrzebne są oba składniki pary sprzężonej w porównywalnych ilościach.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„HCl i NaCl tworzą bufor.”</td><td class="col-ok" data-label="Poprawa">HCl i NaCl nie tworzą buforu.</td><td data-label="Dlaczego">Cl⁻ jest bardzo słabą zasadą i nie wiąże istotnie H₃O⁺.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Bufor octanowy to sama sól CH₃COONa.”</td><td class="col-ok" data-label="Poprawa">Bufor octanowy to CH₃COOH/CH₃COO⁻.</td><td data-label="Dlaczego">Potrzebny jest zarówno kwas, jak i jego sprzężona zasada.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Po dodaniu NaOH do bufora octanowego zużywa się CH₃COO⁻.”</td><td class="col-ok" data-label="Poprawa">Zużywa się CH₃COOH.</td><td data-label="Dlaczego">OH⁻ reaguje z kwasowym składnikiem buforu: OH⁻ + CH₃COOH → CH₃COO⁻ + H₂O.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Po dodaniu HCl do bufora octanowego zużywa się CH₃COOH.”</td><td class="col-ok" data-label="Poprawa">Zużywa się CH₃COO⁻.</td><td data-label="Dlaczego">H₃O⁺ reaguje z zasadowym składnikiem buforu: H₃O⁺ + CH₃COO⁻ → CH₃COOH + H₂O.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Bufor ma nieograniczoną pojemność.”</td><td class="col-ok" data-label="Poprawa">Pojemność buforu jest ograniczona.</td><td data-label="Dlaczego">Po zużyciu jednego ze składników bufor przestaje skutecznie stabilizować pH.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Bufor działa najlepiej, gdy pH jest dowolne.”</td><td class="col-ok" data-label="Poprawa">Bufor działa najlepiej, gdy pH jest bliskie pKa.</td><td data-label="Dlaczego">Wtedy stężenia kwasu i sprzężonej zasady są zbliżone.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Równanie Hendersona-Hasselbalcha stosuje się do każdego roztworu.”</td><td class="col-ok" data-label="Poprawa">Stosuje się je do układów zawierających sprzężoną parę kwas–zasada.</td><td data-label="Dlaczego">Bez pary sprzężonej nie ma sensownego stosunku [zasada]/[kwas].</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Bufor wodorowęglanowy utrzymuje pH krwi dokładnie 7,4.”</td><td class="col-ok" data-label="Poprawa">Bufor pomaga utrzymywać pH krwi bliskie 7,4.</td><td data-label="Dlaczego">Organizm reguluje pH wieloma mechanizmami; bufor jest jednym z nich.</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Bufor to po prostu mocna zasada dodana do mocnego kwasu.”</p><p class="myth-ok"><span>Poprawnie</span>Bufor zawiera słaby kwas i jego sprzężoną zasadę albo słabą zasadę i jej sprzężony kwas. Mocny kwas z mocną zasadą tworzy sól i wodę, a nie bufor.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Bufor eliminuje dodany kwas lub zasadę.”</p><p class="myth-ok"><span>Poprawnie</span>Bufor przekształca je w składniki pary sprzężonej. Nie usuwa ich całkowicie z układu.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Bufor działa tak samo dobrze przy każdym pH.”</p><p class="myth-ok"><span>Poprawnie</span>Skuteczność buforu jest największa w okolicy pKa jego kwasu.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Bufor wodorowęglanowy działa tylko w laboratorium.”</p><p class="myth-ok"><span>Poprawnie</span>Jest ważnym układem regulującym pH krwi.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Po dodaniu zasady do bufora pH nie rośnie wcale.”</p><p class="myth-ok"><span>Poprawnie</span>pH rośnie, ale zmiana jest ograniczona, dopóki bufor ma dostępny kwasowy składnik.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem {#cwiczenia} <span class="level-badge level-extra">LO</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem <span class="level-badge level-extra">LO</span></div>
 <p><strong>Ćwiczenie 1.</strong> Podaj skład bufora amoniakalnego.</p>
 <details class="answer"><summary>Klucz</summary>
 <p>NH₃/NH₄⁺. W praktyce można go przygotować z NH₃ i NH₄Cl.</p>
@@ -1005,24 +1062,24 @@ pH = 4,76 + log(0,1 / 0,1) = 4,76 + 0 = 4,76.</p>
 </details>
 <p><strong>Ćwiczenie 5 — mini-test samodzielny.</strong> Odpowiedz bez zaglądania do lekcji: 1) Co to jest bufor? 2) Podaj przykład bufora octanowego. 3) Co się dzieje po dodaniu HCl do bufora CH₃COOH/CH₃COO⁻? 4) Czy bufor ma nieograniczoną pojemność? 5) Gdzie w organizmie działa ważny bufor? Potem sprawdź odpowiedzi w diagnozie.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Słownik {#slownik} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">7</span> Słownik <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <dl><div class="def-item"><dt>Bufor</dt><dd>układ ograniczający zmianę pH po dodaniu niewielkiej ilości mocnego kwasu lub mocnej zasady.</dd></div><div class="def-item"><dt>Bufor kwasowy</dt><dd>układ słabego kwasu i jego sprzężonej zasady.</dd></div><div class="def-item"><dt>Bufor zasadowy</dt><dd>układ słabej zasady i jej sprzężonego kwasu.</dd></div><div class="def-item"><dt>Pojemność buforu</dt><dd>ilość kwasu lub zasady, którą bufor może związać, zanim przestanie skutecznie działać.</dd></div><div class="def-item"><dt>Para sprzężona</dt><dd>kwas i zasada różniące się jednym protonem.</dd></div><div class="def-item"><dt>Składnik kwasowy bufora</dt><dd>słaby kwas HA wiążący OH⁻.</dd></div><div class="def-item"><dt>Składnik zasadowy bufora</dt><dd>sprzężona zasada A⁻ wiążąca H₃O⁺.</dd></div><div class="def-item"><dt>Równanie Hendersona-Hasselbalcha</dt><dd>pH = pKa + log([zasada sprzężona]/[kwas]).</dd></div><div class="def-item"><dt>Bufor octanowy</dt><dd>układ CH₃COOH/CH₃COO⁻.</dd></div><div class="def-item"><dt>Bufor amoniakalny</dt><dd>układ NH₃/NH₄⁺.</dd></div><div class="def-item"><dt>Bufor wodorowęglanowy</dt><dd>układ H₂CO₃/HCO₃⁻ ważny dla pH krwi.</dd></div><div class="def-item"><dt>Bufor fosforanowy</dt><dd>układ związany z jonami fosforanowymi(V), ważny między innymi w organizmie.</dd></div><div class="def-item"><dt>pKa</dt><dd>ujemny logarytm stałej dysocjacji kwasu Ka.</dd></div><div class="def-item"><dt>pH</dt><dd>ujemny logarytm stężenia jonów H₃O⁺.</dd></div><div class="def-item"><dt>Zasada Brønsteda</dt><dd>substancja zdolna przyjmować proton.</dd></div><div class="def-item"><dt>Kwas Brønsteda</dt><dd>substancja zdolna oddawać proton.</dd></div><div class="def-item"><dt>Pojemność buforowa</dt><dd>ilość kwasu lub zasady, jaką bufor może zneutralizować bez dużej zmiany pH.</dd></div></dl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Test {#test} <span class="level-badge level-extra">LO</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">8</span> Test <span class="level-badge level-extra">LO</span></div>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Bufor zawiera sprzężoną parę kwas–zasada i stabilizuje pH."><h5>1. Co to jest bufor?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">każda sól rozpuszczona w wodzie</button><button type="button" class="quiz-opt" data-a="3">mocny kwas zmieszany z mocną zasadą</button><button type="button" class="quiz-opt" data-a="0">układ ograniczający zmianę pH po dodaniu niewielkiej ilości mocnego kwasu lub zasady</button><button type="button" class="quiz-opt" data-a="1">roztwór o pH dokładnie równym 7</button></div></div><div class="quiz-q" data-ok="0" data-fb="Bufor octanowy zawiera słaby kwas octowy i jego sprzężoną zasadę CH₃COO⁻."><h5>2. Który układ jest buforem octanowym?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">CH₃COOH/CH₃COO⁻</button><button type="button" class="quiz-opt" data-a="1">HCl/NaCl</button><button type="button" class="quiz-opt" data-a="3">H₂O/NaCl</button><button type="button" class="quiz-opt" data-a="2">NaOH/NaCl</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zasadowy składnik buforu wiąże dodany H₃O⁺."><h5>3. Co się dzieje po dodaniu H₃O⁺ do bufora octanowego?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">H₃O⁺ reaguje z CH₃COOH, tworząc CH₃COO⁻</button><button type="button" class="quiz-opt" data-a="3">pH rośnie bardzo gwałtownie</button><button type="button" class="quiz-opt" data-a="2">CH₃COO⁻ znika całkowicie</button><button type="button" class="quiz-opt" data-a="0">H₃O⁺ reaguje z CH₃COO⁻, tworząc CH₃COOH i H₂O</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kwasowy składnik buforu wiąże dodane OH⁻."><h5>4. Co się dzieje po dodaniu OH⁻ do bufora octanowego?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">OH⁻ reaguje z CH₃COOH, tworząc CH₃COO⁻ i H₂O</button><button type="button" class="quiz-opt" data-a="1">OH⁻ reaguje z CH₃COO⁻, tworząc CH₃COOH</button><button type="button" class="quiz-opt" data-a="2">CH₃COOH znika całkowicie</button><button type="button" class="quiz-opt" data-a="3">pH spada bardzo gwałtownie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Największa skuteczność występuje przy pH bliskim pKa, gdy oba składniki są dostępne w zbliżonych ilościach."><h5>5. Kiedy bufor działa najlepiej?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">gdy bufor zawiera tylko sól</button><button type="button" class="quiz-opt" data-a="2">gdy pH jest bardzo odległe od pKa</button><button type="button" class="quiz-opt" data-a="0">gdy stężenia kwasu i sprzężonej zasady są zbliżone</button><button type="button" class="quiz-opt" data-a="1">gdy kwasowy składnik został całkowicie zużyty</button></div></div><div class="quiz-q" data-ok="0" data-fb="Równanie Hendersona-Hasselbalcha łączy pH bufora z pKa i stosunkiem stężeń składników pary sprzężonej."><h5>6. Które równanie opisuje pH buforu?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">pH = pKa + log([zasada sprzężona]/[kwas])</button><button type="button" class="quiz-opt" data-a="3">pH = pKa · [zasada sprzężona]/[kwas]</button><button type="button" class="quiz-opt" data-a="1">pH = pKa − log([zasada sprzężona]/[kwas])</button><button type="button" class="quiz-opt" data-a="2">pH = pKa + [zasada sprzężona]/[kwas]</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
 <section id="fiszki">
 <div class="part-heading"><span class="part-num">8a</span> Fiszki</div>
 <div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Co to bufor?</span><span class="back">układ ograniczający zmianę pH po dodaniu kwasu lub zasady</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Podaj skład buforu octanowego.</span><span class="back">CH₃COOH i CH₃COONa</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Co wiąże dodany H₃O⁺ w buforze?</span><span class="back">sprzężona zasada (np. CH₃COO⁻)</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Kiedy pojemność buforu jest największa?</span><span class="back">gdy [HA] ≈ [A⁻]</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Wzór Henderson-Hasselbalcha?</span><span class="back">pH ≈ pKa + log([A⁻]/[HA])</span><span class="card-tag tag-extra">LO</span></button><button class="flashcard" type="button"><span class="front">Jaki bufor działa we krwi?</span><span class="back">wodorowęglanowy</span><span class="card-tag tag-basic">podstawa</span></button></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8b</span> Test — pytania uzupełniające {#test-uzupelnienie} <span class="level-badge level-extra">LO</span></div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="1" data-fb="Słaby kwas i jego sól tworzą bufor."><h5>1. Który roztwór jest buforem?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">sama woda</button><button type="button" class="quiz-opt" data-a="1">CH₃COOH z CH₃COONa</button><button type="button" class="quiz-opt" data-a="2">HCl z NaCl</button><button type="button" class="quiz-opt" data-a="0">NaCl w wodzie</button></div></div><div class="quiz-q" data-ok="1" data-fb="Anion CH₃COO⁻ wiąże dodany H₃O⁺."><h5>2. Po dodaniu HCl do buforu octanowego zachodzi reakcja:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">H₃O⁺ + CH₃COO⁻ → CH₃COOH + H₂O</button><button type="button" class="quiz-opt" data-a="3">nie zachodzi żadna reakcja</button><button type="button" class="quiz-opt" data-a="2">H₃O⁺ + Na⁺ → NaOH</button><button type="button" class="quiz-opt" data-a="0">H₃O⁺ + Cl⁻ → HCl + H₂O</button></div></div><div class="quiz-q" data-ok="1" data-fb="Wtedy pH ≈ pKa."><h5>3. Najlepsza pojemność buforu występuje, gdy:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">[A⁻] = 0</button><button type="button" class="quiz-opt" data-a="1">[HA] ≈ [A⁻]</button><button type="button" class="quiz-opt" data-a="0">[HA] = 0</button><button type="button" class="quiz-opt" data-a="3">pH = 14</button></div></div><div class="quiz-q" data-ok="1" data-fb="Układ H₂CO₃ / HCO₃⁻ utrzymuje pH krwi."><h5>4. Który bufor działa we krwi?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">wodorowęglanowy</button><button type="button" class="quiz-opt" data-a="0">chlorkowy</button><button type="button" class="quiz-opt" data-a="3">azotanowy</button><button type="button" class="quiz-opt" data-a="2">siarczanowy</button></div></div><div class="quiz-q" data-ok="1" data-fb="Bufor działa do wyczerpania składników."><h5>5. Które zdanie jest prawdziwe?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Bufor utrzymuje pH absolutnie stałe.</button><button type="button" class="quiz-opt" data-a="2">Bufor nie reaguje z kwasami.</button><button type="button" class="quiz-opt" data-a="1">Bufor ogranicza zmianę pH, a jego pojemność jest ograniczona.</button><button type="button" class="quiz-opt" data-a="3">Każda sól z kwasem tworzy bufor.</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<section id="test-uzupelnienie">
+<div class="part-heading"><span class="part-num">8b</span> Test — pytania uzupełniające <span class="level-badge level-extra">LO</span></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="1" data-fb="Słaby kwas i jego sól tworzą bufor."><h5>1. Który roztwór jest buforem?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">sama woda</button><button type="button" class="quiz-opt" data-a="1">CH₃COOH z CH₃COONa</button><button type="button" class="quiz-opt" data-a="2">HCl z NaCl</button><button type="button" class="quiz-opt" data-a="0">NaCl w wodzie</button></div></div><div class="quiz-q" data-ok="1" data-fb="Anion CH₃COO⁻ wiąże dodany H₃O⁺."><h5>2. Po dodaniu HCl do buforu octanowego zachodzi reakcja:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">H₃O⁺ + CH₃COO⁻ → CH₃COOH + H₂O</button><button type="button" class="quiz-opt" data-a="3">nie zachodzi żadna reakcja</button><button type="button" class="quiz-opt" data-a="2">H₃O⁺ + Na⁺ → NaOH</button><button type="button" class="quiz-opt" data-a="0">H₃O⁺ + Cl⁻ → HCl + H₂O</button></div></div><div class="quiz-q" data-ok="1" data-fb="Wtedy pH ≈ pKa."><h5>3. Najlepsza pojemność buforu występuje, gdy:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">[A⁻] = 0</button><button type="button" class="quiz-opt" data-a="1">[HA] ≈ [A⁻]</button><button type="button" class="quiz-opt" data-a="0">[HA] = 0</button><button type="button" class="quiz-opt" data-a="3">pH = 14</button></div></div><div class="quiz-q" data-ok="1" data-fb="Układ H₂CO₃ / HCO₃⁻ utrzymuje pH krwi."><h5>4. Który bufor działa we krwi?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">wodorowęglanowy</button><button type="button" class="quiz-opt" data-a="0">chlorkowy</button><button type="button" class="quiz-opt" data-a="3">azotanowy</button><button type="button" class="quiz-opt" data-a="2">siarczanowy</button></div></div><div class="quiz-q" data-ok="1" data-fb="Bufor działa do wyczerpania składników."><h5>5. Które zdanie jest prawdziwe?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Bufor utrzymuje pH absolutnie stałe.</button><button type="button" class="quiz-opt" data-a="2">Bufor nie reaguje z kwasami.</button><button type="button" class="quiz-opt" data-a="1">Bufor ogranicza zmianę pH, a jego pojemność jest ograniczona.</button><button type="button" class="quiz-opt" data-a="3">Każda sól z kwasem tworzy bufor.</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Checklista {#checklista} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="checklista">
+<div class="part-heading"><span class="part-num">9</span> Checklista <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <checklista>
 <ul>
 <li>[ ] umiem wyjaśnić, czym jest bufor</li>
@@ -1037,7 +1094,45 @@ pH = 4,76 + log(0,1 / 0,1) = 4,76 + 0 = 4,76.</p>
 <li>[ ] umiem obliczyć pH buforu</li>
 </ul>
 </checklista>
-<h3 id="audyt-ulepsz">AUDYT — Perplexity, 2026-10-13</h3>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">10</span> Ciekawostki</div>
+<div class="card card-extra">
+<span class="card-label">Dlaczego pH krwi nie może się bardzo zmienić?</span>
+<p>Prawidłowe pH krwi mieści się w wąskim zakresie ok. 7,35–7,45. Odchylenia poza ten zakres są groźne dla zdrowia, dlatego organizm ma kilka buforów oraz płuca, które usuwają nadmiar CO₂.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Bufory w akwarium i basenie</span>
+<p>Akwaryści i baseniarze dodają preparaty buforujące, by pH wody nie skakało po dodaniu nawozów lub środków dezynfekcyjnych. Działają one na tej samej zasadzie co bufor w laboratorium.</p>
+</div>
+</section>
+<section id="wyklad-2">
+<div class="part-heading"><span class="part-num">11</span> Wykład — stabilność, która ma swoją granicę</div>
+<div class="card card-understand">
+<span class="card-label">Wykład — od zera: dlaczego bufor „amortyzuje”</span>
+<p>Wyobraź sobie sprężynę w samochodzie: przyjmuje uderzenia i nie pozwala, by wstrząs przeszedł na pasażera. Bufor robi coś podobnego z pH. Dodawany kwas nie od razu zmienia pH, bo najpierw reaguje z zasadą buforu. Podobnie z zasadą.</p>
+<p>Ta amortyzacja ma jednak limit. Sprężyna może się ugiąć tylko do pewnego punktu, a bufor ma tylko określoną ilość składników. Po ich wyczerpaniu pH zaczyna gwałtownie się zmieniać.</p>
+<p><strong>Mini-wykład: dlaczego połowa na połowę.</strong> Najlepiej amortyzuje bufor, który ma tyle samo kwasu i jego soli. Wtedy zarówno zasada, jak i kwas buforu są w zapasie, więc można „zjeść” dodany kwas albo zasadę w podobnym stopniu. Stąd warunek pH ≈ pKa.</p>
+<p><strong>Mini-wykład: bufor a woda.</strong> Woda nie jest buforem. Dodany kwas czy zasada zmieni w niej pH znacznie bardziej, bo nie ma składnika wiążącego jony H₃O⁺ lub OH⁻.</p>
+</div>
+<div class="card card-core">
+<span class="card-label">W skrócie — bufor w jednym zdaniu</span>
+<p>Bufor to para sprzężona kwasu i zasady, która zużywa dodany kwas lub zasadę, dzięki czemu pH zmienia się mało, dopóki składniki nie zostaną zużyte.</p>
+</div>
+</section>
+<section id="checklista-2">
+<div class="part-heading"><span class="part-num">12</span> Checklista — umiem…</div>
+<checklista>
+<ul>
+<li>[ ] wskazać skład buforu (słaby kwas + sól lub słaba zasada + sól);</li>
+<li>[ ] opisać, co dzieje się po dodaniu kwasu i po dodaniu zasady;</li>
+<li>[ ] wyjaśnić, dlaczego pojemność buforu jest ograniczona;</li>
+<li>[ ] podać przykład buforu w organizmie;</li>
+<li>[ ] (LO) obliczyć pH buforu z równania Henderson-Hasselbalcha.</li>
+</ul>
+</checklista>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Perplexity, 2026-10-13</summary>
 <p><strong>Poprawione:</strong>
 - Frontmatter: dodano uid, uzupełniono kicker, opis, plakietki i stopkę; zmieniono stan na „ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia”.
 - Minimum: „bufor utrzymuje pH” → „bufor ogranicza zmianę pH” — bufor nie utrzymuje pH absolutnie stałego.
@@ -1077,44 +1172,10 @@ pH = 4,76 + log(0,1 / 0,1) = 4,76 + 0 = 4,76.</p>
 <tr><td>§3, po warunku [HA] ≈ [A⁻]</td><td>wykres liniowy</td><td>zależność skuteczności buforu od odległości pH od pKa</td><td>Bufor działa najlepiej, gdy pH jest bliskie pKa</td><td>Oś pozioma przedstawia pH, oś pionowa względną skuteczność buforowania. Maksimum znajduje się przy pH równym pKa, a po obu stronach krzywa opada.</td></tr>
 <tr><td>§4, przy buforze wodorowęglanowym</td><td>schemat statyczny</td><td>układ H₂CO₃/HCO₃⁻ wiążący H₃O⁺ lub OH⁻</td><td>Bufor pomaga stabilizować pH krwi</td><td>Schemat pokazuje H₂CO₃ wiążące OH⁻ oraz HCO₃⁻ wiążące H₃O⁺. W centrum znajduje się wartość pH krwi bliska 7,4.</td></tr>
 </tbody></table></div>
+</details>
+</details>
 </section>
-<section id="ciekawostki">
-<div class="part-heading"><span class="part-num">10</span> Ciekawostki</div>
-<div class="card card-extra">
-<span class="card-label">Dlaczego pH krwi nie może się bardzo zmienić?</span>
-<p>Prawidłowe pH krwi mieści się w wąskim zakresie ok. 7,35–7,45. Odchylenia poza ten zakres są groźne dla zdrowia, dlatego organizm ma kilka buforów oraz płuca, które usuwają nadmiar CO₂.</p>
-</div>
-<div class="card card-extra">
-<span class="card-label">Bufory w akwarium i basenie</span>
-<p>Akwaryści i baseniarze dodają preparaty buforujące, by pH wody nie skakało po dodaniu nawozów lub środków dezynfekcyjnych. Działają one na tej samej zasadzie co bufor w laboratorium.</p>
-</div>
-</section>
-<section id="wyklad">
-<div class="part-heading"><span class="part-num">11</span> Wykład — stabilność, która ma swoją granicę</div>
-<div class="card card-understand">
-<span class="card-label">Wykład — od zera: dlaczego bufor „amortyzuje”</span>
-<p>Wyobraź sobie sprężynę w samochodzie: przyjmuje uderzenia i nie pozwala, by wstrząs przeszedł na pasażera. Bufor robi coś podobnego z pH. Dodawany kwas nie od razu zmienia pH, bo najpierw reaguje z zasadą buforu. Podobnie z zasadą.</p>
-<p>Ta amortyzacja ma jednak limit. Sprężyna może się ugiąć tylko do pewnego punktu, a bufor ma tylko określoną ilość składników. Po ich wyczerpaniu pH zaczyna gwałtownie się zmieniać.</p>
-<p><strong>Mini-wykład: dlaczego połowa na połowę.</strong> Najlepiej amortyzuje bufor, który ma tyle samo kwasu i jego soli. Wtedy zarówno zasada, jak i kwas buforu są w zapasie, więc można „zjeść” dodany kwas albo zasadę w podobnym stopniu. Stąd warunek pH ≈ pKa.</p>
-<p><strong>Mini-wykład: bufor a woda.</strong> Woda nie jest buforem. Dodany kwas czy zasada zmieni w niej pH znacznie bardziej, bo nie ma składnika wiążącego jony H₃O⁺ lub OH⁻.</p>
-</div>
-<div class="card card-core">
-<span class="card-label">W skrócie — bufor w jednym zdaniu</span>
-<p>Bufor to para sprzężona kwasu i zasady, która zużywa dodany kwas lub zasadę, dzięki czemu pH zmienia się mało, dopóki składniki nie zostaną zużyte.</p>
-</div>
-</section>
-<section id="checklista">
-<div class="part-heading"><span class="part-num">12</span> Checklista — umiem…</div>
-<checklista>
-<ul>
-<li>[ ] wskazać skład buforu (słaby kwas + sól lub słaba zasada + sól);</li>
-<li>[ ] opisać, co dzieje się po dodaniu kwasu i po dodaniu zasady;</li>
-<li>[ ] wyjaśnić, dlaczego pojemność buforu jest ograniczona;</li>
-<li>[ ] podać przykład buforu w organizmie;</li>
-<li>[ ] (LO) obliczyć pH buforu z równania Henderson-Hasselbalcha.</li>
-</ul>
-</checklista>
-</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="J08_hydroliza_soli.html"><small>Poprzednia</small>Hydroliza soli</a><a class="lk-nast" href="J10_iloczyn_rozpuszczalnosci_ksp.html"><small>Następna</small>Iloczyn rozpuszczalności Ksp</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 <footer class="footer"><p>CHEMIA J09 · Bufory · Materiał do samodzielnej nauki · 2026</p></footer>
 </main>
 <script>
@@ -1127,16 +1188,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1156,17 +1229,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1175,7 +1265,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1187,7 +1277,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

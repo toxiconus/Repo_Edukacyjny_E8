@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1053 KB |
+| `klocki` | kopia folderu | 1069 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -114,7 +114,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **P01**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`
 - **F06**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`, `karta_bhp.js`, `diagram_bohra.js`, `okresowy_tlenki.js`, `model_widok.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **F07**: `klocki.js`, `pomocnicze.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`
-- **N03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `model_widok.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`, `karta_bhp.js`, `schemat_przemian.js`, `ruch_che.js`, `ph_panel.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `kwasy_modele.js`, `wodorotlenki_n02.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
+- **N03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `model_widok.js`, `naczynia.js`, `dane/pierwiastki.js`, `znaki.js`, `probowki.js`, `palniki.js`, `uklad_okresowy.js`, `karta_bhp.js`, `schemat_przemian.js`, `ruch_che.js`, `ph_panel.js`, `tabela_rozpuszczalnosci.js`, `rownania_jonowe.js`, `kwasy_modele.js`, `czastki_sim.js`, `wodorotlenki_n02.js`, `../lite/rx-lite.js`, `zlewka_rx.js`, `pracownie_rx.js`, `pracownie_f.js`
 - **LKO-KRZYWE**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `krzywe_rozpuszczalnosci.js`
 - **LKO-A1**: `klocki.js`, `pomocnicze.js`, `lancuch_przemian.js`
 - **LKO-METALE**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `szereg_metali.js`, `rownania_jonowe.js`
@@ -185,6 +185,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-G04**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_plaszczyzna.js`
 - **MAT-L02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_ulamki.js`
 - **MAT-R02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_figury.js`, `mat_rownania.js`, `mat_tekstowe.js`
+- **REV03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `diagram_bohra.js`, `trojkat_przeliczen.js`, `krzywe_rozpuszczalnosci.js`, `skala_ph.js`, `elektroliza_wody.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

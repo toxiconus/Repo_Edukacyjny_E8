@@ -1,3 +1,4 @@
+---
 kod: L011
 przedmiot: angielski
 tytul: Przysłówek
@@ -5,6 +6,7 @@ lead: Tworzenie przysłówków; good/well, hard/hardly, late/lately; too i enoug
 stopka: Lekcja 11 – Przysłówek • Pakiet gramatyki angielskiej • 2026-10-15
 zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 10 – PRZYSŁÓWEK”), wydzielono 2026-10-15
 stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+---
 
 [MEMORY ANCHOR: Przysłówek — opisuje czasownik/przymiotnik]
 FORMA: przymiotnik + -ly

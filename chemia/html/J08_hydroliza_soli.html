@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/J08_hydroliza_soli">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -656,7 +713,7 @@ main li,main p{overflow-wrap:anywhere}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">J08 Hydroliza soli</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">J08 · CHEMIA · Jony w roztworach · POZIOM ROZSZERZONY / KONKURS</div><h1>Hydroliza soli</h1><p class="lead">Nie każda sól daje w wodzie roztwór obojętny. Niektóre sole zmieniają pH, ponieważ jeden z ich jonów reaguje z wodą. Ta reakcja to hydroliza.</p><div class="tag-row"><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">LO</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Lekcja należy do poziomu rozszerzonego. Hydrolizę soli opisuje się jako reakcję jonu soli z wodą, prowadzącą do zmiany stężeń H₃O⁺ lub OH⁻. Sól nie „jest kwaśna” ani „zasadowa” sama w sobie — odczyn ma roztwór powstały po jej rozpuszczeniu. Wartość Kw = 1,0·10⁻¹⁴ dotyczy temperatury około 25 °C.</p></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.3. Diagnoza startowa</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#checklista">11. Checklista — umiem…</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.3. Diagnoza startowa</a><a class="toc-link" href="#wyklad">1. Wykład — woda jako partner reakcji</a><a class="toc-link" href="#wyklad-mini">Wykład — mini-wykłady o jonach mocnych i słabych</a><a class="toc-link" href="#typy">2. Cztery typy soli i przewidywanie odczynu</a><a class="toc-link" href="#roznica">Hydroliza a dysocjacja — krótka reguła</a><a class="toc-link" href="#przewidywanie">Przewidywanie odczynu — tabela i reguła</a><a class="toc-link" href="#przyklady">Przykłady prowadzone</a><a class="toc-link" href="#rownania">3. Równania jonowe hydrolizy</a><a class="toc-link" href="#kh">Stała hydrolizy Kh — poziom LO</a><a class="toc-link" href="#przypadki">4. Przypadki szczególne i granice reguł</a><a class="toc-link" href="#klinika">5. Klinika błędów</a><a class="toc-link" href="#cwiczenia-a">Ćwiczenia A–D z kluczem</a><a class="toc-link" href="#cwiczenia">6. Ćwiczenia z kluczem</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#ciekawostki">7. Ciekawostki</a><a class="toc-link" href="#slownik">8. Słownik</a><a class="toc-link" href="#test">9. Test</a><a class="toc-link" href="#test-uzupelnienie">Test — pytania uzupełniające</a><a class="toc-link" href="#checklista">10. Checklista</a><a class="toc-link" href="#checklista">11. Checklista — umiem…</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Wyjaśniam, że hydroliza soli to reakcja jonu soli z wodą, która może zmienić odczyn roztworu.</li>
@@ -747,23 +804,23 @@ main li,main p{overflow-wrap:anywhere}
 <ol>
 <li>(1 pkt) Hydroliza soli to reakcja jonu soli z wodą, która może prowadzić do zmiany odczynu roztworu.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>(1 pkt) Zwykle obojętny, ponieważ Na⁺ pochodzi od mocnej zasady, a Cl⁻ od mocnego kwasu.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>(1 pkt) Zwykle zasadowy.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>(1 pkt) Zwykle kwasowy.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>(1 pkt) CH₃COO⁻ — anion octanowy, będący sprzężoną zasadą słabego kwasu octowego.</li>
 </ol>
 <p>Interpretacja wyniku: 5 pkt — przejdź do równań hydrolizy; 3–4 pkt — przeczytaj sekcje 2 i 3; 0–2 pkt — zacznij od wykładu.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Wykład — woda jako partner reakcji {#wyklad} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — woda jako partner reakcji <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Rozpuść w wodzie chlorek sodu, NaCl. Powstaje roztwór zawierający jony Na⁺ i Cl⁻. W temperaturze około 25 °C roztwór ma pH bliskie 7, czyli odczyn obojętny. Nie dzieje się tak dlatego, że „sól jest neutralna”, lecz dlatego, że żaden z jonów nie zmienia w istotny sposób równowagi wody.</p>
 <p>Woda sama ulega bardzo słabej autodysocjacji:</p>
 <p>2H₂O ⇌ H₃O⁺ + OH⁻</p>
@@ -818,8 +875,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Nie pisz „CH₃COONa jest zasadowy”. Poprawniej: „roztwór CH₃COONa ma zwykle odczyn zasadowy”. Odczyn opisuje roztwór, a nie stałą substancję.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1a</span> Wykład — mini-wykłady o jonach mocnych i słabych {#wyklad-mini} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="wyklad-mini">
+<div class="part-heading"><span class="part-num">1a</span> Wykład — mini-wykłady o jonach mocnych i słabych <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <div class="card card-understand">
 <span class="card-label">Wykład — od zera: skąd bierze się odczyn soli</span>
 <p>Gdy wrzucisz do wody sól, najpierw rozpada się na jony. Gdyby jony były zupełnie obojętne, roztwór byłby zawsze obojętny. Tymczasem jon pochodzący od słabego kwasu lub słabej zasady może reagować z wodą, bo jego cząsteczka „wolałaby” być niezdysocjowana.</p>
@@ -832,8 +889,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Jon słabego kwasu daje odczyn zasadowy, jon słabej zasady — kwasowy, a jony mocnych elektrolitów nie zmieniają odczynu.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Cztery typy soli i przewidywanie odczynu {#typy} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="typy">
+<div class="part-heading"><span class="part-num">2</span> Cztery typy soli i przewidywanie odczynu <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Aby przewidzieć odczyn roztworu soli, rozłóż ją na kation i anion. Następnie ustal, od jakiego kwasu pochodzi anion oraz od jakiej zasady pochodzi kation.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Typ soli</th><th>Przykład</th><th>Jon hydrolizujący</th><th>Równanie hydrolizy</th><th>Przewidywany odczyn roztworu</th></tr></thead>
@@ -883,14 +940,14 @@ main li,main p{overflow-wrap:anywhere}
 <p>W klasyfikacji soli mówimy o kwasie i zasadzie, od których pochodziły jony. Na przykład w CH₃COONa kation Na⁺ pochodzi od mocnej zasady NaOH, a anion CH₃COO⁻ od słabego kwasu CH₃COOH.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2a</span> Hydroliza a dysocjacja — krótka reguła {#roznica} <span class="level-badge level-basic">E8</span></div>
+<section id="roznica">
+<div class="part-heading"><span class="part-num">2a</span> Hydroliza a dysocjacja — krótka reguła <span class="level-badge level-basic">E8</span></div>
 <regula>
 <p><strong>Dysocjacja</strong> soli to rozpad na jony (NH₄Cl → NH₄⁺ + Cl⁻). <strong>Hydroliza</strong> to dalsza reakcja tych jonów z wodą. Najpierw dysocjacja, potem ewentualnie hydroliza.</p>
 </regula>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2b</span> Przewidywanie odczynu — tabela i reguła {#przewidywanie} <span class="level-badge level-basic">E8</span></div>
+<section id="przewidywanie">
+<div class="part-heading"><span class="part-num">2b</span> Przewidywanie odczynu — tabela i reguła <span class="level-badge level-basic">E8</span></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Kwas, z którego powstała sól</th><th>Zasada mocna</th><th>Zasada słaba</th></tr></thead>
 <tbody>
@@ -902,8 +959,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Jeśli jon pochodzi od słabego kwasu, bierze protony z wody i powstają jony OH⁻ (odczyn zasadowy). Jeśli jon pochodzi od słabej zasady, oddaje protony wodzie i powstają jony H₃O⁺ (odczyn kwasowy).</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2c</span> Przykłady prowadzone {#przyklady} <span class="level-badge level-basic">E8</span></div>
+<section id="przyklady">
+<div class="part-heading"><span class="part-num">2c</span> Przykłady prowadzone <span class="level-badge level-basic">E8</span></div>
 <details class="answer"><summary>Przykład 1: CH₃COONa (hydroliza anionowa)</summary>
 <p>CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻. Powstają jony OH⁻, więc odczyn jest zasadowy (pH > 7). Kationu Na⁺ nie zmieniamy — pochodzi z mocnej zasady NaOH.</p>
 </details>
@@ -917,8 +974,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Porównujemy Ka(CH₃COOH) i Kb(NH₃). Są w przybliżeniu równe, więc odczyn jest bliski obojętnego. Dokładny wynik zależy od porównania tych dwóch stałych.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Równania jonowe hydrolizy {#rownania} <span class="level-badge level-extra">LO</span></div>
+<section id="rownania">
+<div class="part-heading"><span class="part-num">3</span> Równania jonowe hydrolizy <span class="level-badge level-extra">LO</span></div>
 <p>Hydroliza anionu słabego kwasu:</p>
 <p>A⁻ + H₂O ⇌ HA + OH⁻</p>
 <p>Przykład:</p>
@@ -973,13 +1030,13 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3a</span> Stała hydrolizy Kh — poziom LO {#kh} <span class="level-badge level-extra">LO</span></div>
+<section id="kh">
+<div class="part-heading"><span class="part-num">3a</span> Stała hydrolizy Kh — poziom LO <span class="level-badge level-extra">LO</span></div>
 <p>Dla anionu słabego kwasu HA stała hydrolizy wynosi Kh = Kw / Ka. Dla kationu słabej zasady BOH stała hydrolizy wynosi Kh = Kw / Kb. Im większa Kh, tym silniejsza hydroliza jonu.</p>
 <p>Przykład obliczeniowy znajduje się w ćwiczeniu D w §5b.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Przypadki szczególne i granice reguł {#przypadki} <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="przypadki">
+<div class="part-heading"><span class="part-num">4</span> Przypadki szczególne i granice reguł <span class="level-badge level-extra">AMBITNE</span></div>
 <p>Reguła czterech typów soli jest użyteczna, ale nie zastępuje analizy. W szczególności:</p>
 <ol>
 <li>Nie każdy jon metalu jest obojętny. Kationy Al³⁺, Fe³⁺ i inne silnie uwodnione kationy mogą hydrolizować i nadawać roztworowi odczyn kwasowy.</li>
@@ -1030,13 +1087,13 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Klinika błędów {#klinika} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">5</span> Klinika błędów <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„CH₃COONa jest zasadą.”</td><td class="col-ok" data-label="Poprawa">Roztwór CH₃COONa ma zwykle odczyn zasadowy.</td><td data-label="Dlaczego">Odczyn opisuje roztwór, a nie stałą sól. Zasadowy wpływ pochodzi od jonu CH₃COO⁻.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„W roztworze NaCl hydrolizuje Cl⁻.”</td><td class="col-ok" data-label="Poprawa">W szkolnym przybliżeniu Na⁺ i Cl⁻ nie hydrolizują w istotny sposób.</td><td data-label="Dlaczego">Cl⁻ pochodzi od mocnego kwasu HCl, a Na⁺ od mocnej zasady NaOH.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Hydroliza to rozpuszczanie soli w wodzie.”</td><td class="col-ok" data-label="Poprawa">Hydroliza to reakcja jonu soli z wodą.</td><td data-label="Dlaczego">Rozpuszczanie może prowadzić tylko do dysocjacji, a hydroliza zmienia skład jonowy przez reakcję z wodą.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Anion słabego kwasu oddaje proton wodzie.”</td><td class="col-ok" data-label="Poprawa">Anion słabego kwasu przyjmuje proton od wody.</td><td data-label="Dlaczego">A⁻ + H₂O ⇌ HA + OH⁻. Powstaje OH⁻, więc roztwór staje się zasadowy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Kation słabej zasady przyjmuje proton od wody.”</td><td class="col-ok" data-label="Poprawa">Kation słabej zasady oddaje proton wodzie.</td><td data-label="Dlaczego">BH⁺ + H₂O ⇌ B + H₃O⁺. Powstaje H₃O⁺, więc roztwór staje się kwasowy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Każda sól metaliczna daje roztwór obojętny.”</td><td class="col-ok" data-label="Poprawa">Niektóre kationy metali, na przykład Al³⁺ i Fe³⁺, hydrolizują.</td><td data-label="Dlaczego">Kationy słabych zasad mogą oddawać proton wodzie i nadawać roztworowi odczyn kwasowy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Sól słabego kwasu i słabej zasady zawsze jest obojętna.”</td><td class="col-ok" data-label="Poprawa">Odczyn zależy od porównania Ka kationu i Kb anionu.</td><td data-label="Dlaczego">Oba jony mogą hydrolizować, a przewagę ma ten, którego stała jest większa.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Hydroliza zachodzi tylko dla soli organicznych.”</td><td class="col-ok" data-label="Poprawa">Hydrolizują także sole nieorganiczne, na przykład Na₂CO₃.</td><td data-label="Dlaczego">O hydrolizie decyduje pochodzenie jonu od słabego kwasu lub słabej zasady, nie pochodzenie organiczne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„HCO₃⁻ może tylko hydrolizować zasadowo.”</td><td class="col-ok" data-label="Poprawa">HCO₃⁻ może działać i jako zasada, i jako kwas.</td><td data-label="Dlaczego">HCO₃⁻ może przyjąć proton, tworząc H₂CO₃, albo oddać proton, tworząc CO₃²⁻.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Hydroliza zmienia Kw.”</td><td class="col-ok" data-label="Poprawa">Hydroliza zmienia stężenia H₃O⁺ i OH⁻, a Kw pozostaje stałe w danej temperaturze.</td><td data-label="Dlaczego">Kw opisuje autodysocjację wody i zależy od temperatury, nie od rodzaju rozpuszczonej soli.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Wszystkie sole dają odczyn obojętny</td><td class="col-ok" data-label="Poprawa">Tylko sól mocnego kwasu i mocnej zasady</td><td data-label="Dlaczego">Jony słabych kwasów i zasad hydrolizują</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Hydroliza = dysocjacja soli</td><td class="col-ok" data-label="Poprawa">Hydroliza to reakcja jonów z wodą po dysocjacji</td><td data-label="Dlaczego">Dwa różne procesy</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Zły kierunek strzałki</td><td class="col-ok" data-label="Poprawa">Hydroliza zapisywana jako ⇌</td><td data-label="Dlaczego">Reakcja jest odwracalna, a w równowadze część jonów pozostaje</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Mylenie kationu i anionu</td><td class="col-ok" data-label="Poprawa">Kation pochodzi od zasady, anion od kwasu</td><td data-label="Dlaczego">Ta sama reguła w obu przypadkach</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Każda sól z mocną zasadą daje roztwór zasadowy.”</p><p class="myth-ok"><span>Poprawnie</span>Zależy to od anionu. NaCl zawiera kation od mocnej zasady, ale Cl⁻ pochodzi od mocnego kwasu, więc roztwór jest obojętny.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Każda sól z mocnym kwasem daje roztwór kwasowy.”</p><p class="myth-ok"><span>Poprawnie</span>Zależy to od kationu. NH₄Cl daje roztwór kwasowy, ale NaCl — obojętny.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Hydroliza zawsze zachodzi bardzo gwałtownie.”</p><p class="myth-ok"><span>Poprawnie</span>Hydroliza jest zwykle reakcją równowagową o niewielkim stopniu zaawansowania. Jej efekt może być mały.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Jon wodorowęglanowy może tylko podnosić pH.”</p><p class="myth-ok"><span>Poprawnie</span>HCO₃⁻ może zarówno przyjmować, jak i oddawać proton. W roztworze NaHCO₃ przeważa jednak wpływ zasadowy.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Hydroliza soli to to samo co rozpuszczanie.”</p><p class="myth-ok"><span>Poprawnie</span>Rozpuszczanie może prowadzić do dysocjacji, a hydroliza to dodatkowa reakcja jonu z wodą.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Odczyn soli można zawsze przewidzieć z samej nazwy.”</p><p class="myth-ok"><span>Poprawnie</span>Trzeba znać kation, anion oraz — w przypadkach niejednoznacznych — wartości Ka i Kb.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5b</span> Ćwiczenia A–D z kluczem {#cwiczenia-a} <span class="level-badge level-basic">E8</span></div>
+<section id="cwiczenia-a">
+<div class="part-heading"><span class="part-num">5b</span> Ćwiczenia A–D z kluczem <span class="level-badge level-basic">E8</span></div>
 <div class="card card-basic">
 <span class="card-label">A. Podstawa — odczyn</span>
 <p>Określ odczyn roztworów: KNO₃, HCOONa, NH₄NO₃, Na₂CO₃.</p>
@@ -1066,8 +1123,8 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem {#cwiczenia} <span class="level-badge level-extra">LO</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem <span class="level-badge level-extra">LO</span></div>
 <p><strong>Ćwiczenie 1.</strong> Przewidź odczyn roztworu KNO₃ i uzasadnij.</p>
 <details class="answer"><summary>Klucz</summary>
 <p>Obojętny. K⁺ pochodzi od mocnej zasady KOH, a NO₃⁻ od mocnego kwasu HNO₃. Żaden jon nie hydrolizuje w istotny sposób.</p>
@@ -1090,8 +1147,8 @@ main li,main p{overflow-wrap:anywhere}
 <div class="part-heading"><span class="part-num">5a</span> Fiszki</div>
 <div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Jaki odczyn ma NaCl?</span><span class="back">obojętny</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jaki odczyn ma CH₃COONa?</span><span class="back">zasadowy</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jaki odczyn ma NH₄Cl?</span><span class="back">kwasowy</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czym jest hydroliza?</span><span class="back">reakcją jonów soli z wodą</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Czy hydroliza to to samo co dysocjacja?</span><span class="back">nie</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Wzór na Kh dla anionu słabego kwasu?</span><span class="back">Kh = Kw / Ka</span><span class="card-tag tag-extra">LO</span></button></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Ciekawostki {#ciekawostki} <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">7</span> Ciekawostki <span class="level-badge level-extra">AMBITNE</span></div>
 <div class="card card-extra">
 <span class="card-label">Soda oczyszczona i hydroliza</span>
 <p>Roztwór wodorowęglanu sodu NaHCO₃ ma odczyn słabo zasadowy. Wynika to z hydrolizy anionu HCO₃⁻, który może przyjmować proton od wody. Dlatego roztwór sody bywa wykorzystywany do łagodnego neutralizowania kwasów.</p>
@@ -1113,20 +1170,20 @@ main li,main p{overflow-wrap:anywhere}
 <p>Wodorowęglan sodu zawiera anion słabego kwasu węglowego. Jego hydroliza daje jony OH⁻, co tłumaczy, dlaczego roztwór sody jest lekko zasadowy.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Słownik {#slownik} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">8</span> Słownik <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <dl><div class="def-item"><dt>Hydroliza soli</dt><dd>reakcja jonu soli z wodą, która może zmienić odczyn roztworu.</dd></div><div class="def-item"><dt>Hydroliza anionu</dt><dd>reakcja anionu słabego kwasu z wodą prowadząca do powstania OH⁻.</dd></div><div class="def-item"><dt>Hydroliza kationu</dt><dd>reakcja kationu słabej zasady z wodą prowadząca do powstania H₃O⁺.</dd></div><div class="def-item"><dt>Jon hydrolizujący</dt><dd>jon pochodzący od słabego kwasu lub słabej zasady, który reaguje z wodą.</dd></div><div class="def-item"><dt>Odczyn obojętny</dt><dd>stan roztworu, w którym [H₃O⁺] = [OH⁻].</dd></div><div class="def-item"><dt>Odczyn kwasowy</dt><dd>stan roztworu, w którym przeważają H₃O⁺ nad OH⁻.</dd></div><div class="def-item"><dt>Odczyn zasadowy</dt><dd>stan roztworu, w którym przeważają OH⁻ nad H₃O⁺.</dd></div><div class="def-item"><dt>Para sprzężona</dt><dd>kwas i zasada różniące się jednym protonem.</dd></div><div class="def-item"><dt>Kation słabej zasady</dt><dd>kation będący sprzężonym kwasem słabej zasady.</dd></div><div class="def-item"><dt>Anion słabego kwasu</dt><dd>anion będący sprzężoną zasadą słabego kwasu.</dd></div><div class="def-item"><dt>Iloczyn jonowy wody</dt><dd>Kw = [H₃O⁺]·[OH⁻].</dd></div><div class="def-item"><dt>Równowaga hydrolizy</dt><dd>stan, w którym reakcja hydrolizy i reakcja przeciwna przebiegają z taką samą szybkością.</dd></div><div class="def-item"><dt>Jon amfoteryczny</dt><dd>jon mogący działać zarówno jako kwas, jak i jako zasada.</dd></div><div class="def-item"><dt>Wodorowęglan</dt><dd>HCO₃⁻ — jon mogący hydrolizować w obu kierunkach.</dd></div><div class="def-item"><dt>Węglan</dt><dd>CO₃²⁻ — anion słabego kwasu węglowego hydrolizujący zasadowo.</dd></div><div class="def-item"><dt>Hydroliza</dt><dd>reakcja jonów soli z wodą, zmieniająca odczyn roztworu</dd></div><div class="def-item"><dt>Hydroliza anionowa</dt><dd>anion słabego kwasu przyjmuje proton z wody, powstają jony OH⁻</dd></div><div class="def-item"><dt>Hydroliza kationowa</dt><dd>kation słabej zasady oddaje proton wodzie, powstają jony H₃O⁺</dd></div><div class="def-item"><dt>Stała hydrolizy Kh</dt><dd>stała równowagi reakcji hydrolizy; LO</dd></div></dl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Test {#test} <span class="level-badge level-extra">LO</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">9</span> Test <span class="level-badge level-extra">LO</span></div>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Na⁺ pochodzi od mocnej zasady, a Cl⁻ od mocnego kwasu. Żaden jon nie hydrolizuje w istotny sposób."><h5>1. Jaki odczyn ma zwykle roztwór NaCl?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">zasadowy</button><button type="button" class="quiz-opt" data-a="1">kwasowy</button><button type="button" class="quiz-opt" data-a="0">obojętny</button><button type="button" class="quiz-opt" data-a="3">silnie zasadowy</button></div></div><div class="quiz-q" data-ok="0" data-fb="CH₃COO⁻ jest sprzężoną zasadą słabego kwasu octowego i przyjmuje proton od wody."><h5>2. Który jon hydrolizuje w roztworze CH₃COONa?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">CH₃COOH</button><button type="button" class="quiz-opt" data-a="2">H₂O</button><button type="button" class="quiz-opt" data-a="1">Na⁺</button><button type="button" class="quiz-opt" data-a="0">CH₃COO⁻</button></div></div><div class="quiz-q" data-ok="0" data-fb="NH₄⁺ oddaje proton wodzie, tworząc H₃O⁺."><h5>3. Jaki odczyn ma zwykle roztwór NH₄Cl?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">silnie zasadowy</button><button type="button" class="quiz-opt" data-a="0">kwasowy</button><button type="button" class="quiz-opt" data-a="1">obojętny</button><button type="button" class="quiz-opt" data-a="2">zasadowy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Anion słabego kwasu przyjmuje proton od wody, a powstaje OH⁻."><h5>4. Które równanie przedstawia hydrolizę anionu A⁻?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">A⁻ + H₂O ⇌ HA + OH⁻</button><button type="button" class="quiz-opt" data-a="2">A⁻ → A + e⁻</button><button type="button" class="quiz-opt" data-a="3">A⁻ + H₃O⁺ → HA + H₂O</button><button type="button" class="quiz-opt" data-a="1">A⁻ + H₂O ⇌ AH⁻ + H₃O⁺</button></div></div><div class="quiz-q" data-ok="0" data-fb="CO₃²⁻ hydrolizuje zasadowo: CO₃²⁻ + H₂O ⇌ HCO₃⁻ + OH⁻."><h5>5. Jaki odczyn ma zwykle roztwór Na₂CO₃?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">obojętny</button><button type="button" class="quiz-opt" data-a="3">niemożliwy do przewidzenia</button><button type="button" class="quiz-opt" data-a="2">kwasowy</button><button type="button" class="quiz-opt" data-a="0">zasadowy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Hydrolizują oba jony, więc odczyn zależy od względnej mocy kwasowego i zasadowego wpływu."><h5>6. Które zdanie o roztworze CH₃COONH₄ jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">zawsze jest zasadowy</button><button type="button" class="quiz-opt" data-a="3">zawsze jest silnie zasadowy</button><button type="button" class="quiz-opt" data-a="0">odczyn zależy od porównania Ka(NH₄⁺) i Kb(CH₃COO⁻)</button><button type="button" class="quiz-opt" data-a="1">zawsze jest kwasowy</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9a</span> Test — pytania uzupełniające {#test-uzupelnienie} <span class="level-badge level-extra">LO</span></div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="2" data-fb="Anion CH₃COO⁻ pochodzi od słabego kwasu."><h5>1. Który roztwór jest zasadowy?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">KNO₃</button><button type="button" class="quiz-opt" data-a="1">NH₄Cl</button><button type="button" class="quiz-opt" data-a="2">CH₃COONa</button><button type="button" class="quiz-opt" data-a="0">NaCl</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kation NH₄⁺ pochodzi od słabej zasady."><h5>2. Jaki odczyn ma roztwór NH₄Cl?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zależy tylko od stężenia</button><button type="button" class="quiz-opt" data-a="2">obojętny</button><button type="button" class="quiz-opt" data-a="1">zasadowy</button><button type="button" class="quiz-opt" data-a="0">kwasowy</button></div></div><div class="quiz-q" data-ok="1" data-fb="Hydroliza jest dalszym etapem."><h5>3. Dysocjacja a hydroliza soli:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">hydroliza zawsze prowadzi do pH = 7</button><button type="button" class="quiz-opt" data-a="2">dysocjacja zachodzi tylko w kwasach</button><button type="button" class="quiz-opt" data-a="1">hydroliza to reakcja jonów z wodą po dysocjacji</button><button type="button" class="quiz-opt" data-a="0">to to samo</button></div></div><div class="quiz-q" data-ok="1" data-fb="Anion słabego kwasu reaguje z wodą, tworząc OH⁻."><h5>4. Który zapis przedstawia hydrolizę anionową?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</button><button type="button" class="quiz-opt" data-a="3">Cl⁻ + H₂O ⇌ HCl + OH⁻</button><button type="button" class="quiz-opt" data-a="2">Na⁺ + H₂O ⇌ NaOH + H⁺</button><button type="button" class="quiz-opt" data-a="1">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jony pochodzą z mocnych elektrolitów."><h5>5. Sól mocnego kwasu i mocnej zasady:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zawsze daje odczyn kwasowy</button><button type="button" class="quiz-opt" data-a="2">hydrolizuje do zasady</button><button type="button" class="quiz-opt" data-a="0">nie hydrolizuje (odczyn obojętny)</button><button type="button" class="quiz-opt" data-a="1">hydrolizuje do kwasu</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<section id="test-uzupelnienie">
+<div class="part-heading"><span class="part-num">9a</span> Test — pytania uzupełniające <span class="level-badge level-extra">LO</span></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="2" data-fb="Anion CH₃COO⁻ pochodzi od słabego kwasu."><h5>1. Który roztwór jest zasadowy?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">KNO₃</button><button type="button" class="quiz-opt" data-a="1">NH₄Cl</button><button type="button" class="quiz-opt" data-a="2">CH₃COONa</button><button type="button" class="quiz-opt" data-a="0">NaCl</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kation NH₄⁺ pochodzi od słabej zasady."><h5>2. Jaki odczyn ma roztwór NH₄Cl?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zależy tylko od stężenia</button><button type="button" class="quiz-opt" data-a="2">obojętny</button><button type="button" class="quiz-opt" data-a="1">zasadowy</button><button type="button" class="quiz-opt" data-a="0">kwasowy</button></div></div><div class="quiz-q" data-ok="1" data-fb="Hydroliza jest dalszym etapem."><h5>3. Dysocjacja a hydroliza soli:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">hydroliza zawsze prowadzi do pH = 7</button><button type="button" class="quiz-opt" data-a="2">dysocjacja zachodzi tylko w kwasach</button><button type="button" class="quiz-opt" data-a="1">hydroliza to reakcja jonów z wodą po dysocjacji</button><button type="button" class="quiz-opt" data-a="0">to to samo</button></div></div><div class="quiz-q" data-ok="1" data-fb="Anion słabego kwasu reaguje z wodą, tworząc OH⁻."><h5>4. Który zapis przedstawia hydrolizę anionową?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺</button><button type="button" class="quiz-opt" data-a="3">Cl⁻ + H₂O ⇌ HCl + OH⁻</button><button type="button" class="quiz-opt" data-a="2">Na⁺ + H₂O ⇌ NaOH + H⁺</button><button type="button" class="quiz-opt" data-a="1">CH₃COO⁻ + H₂O ⇌ CH₃COOH + OH⁻</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jony pochodzą z mocnych elektrolitów."><h5>5. Sól mocnego kwasu i mocnej zasady:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zawsze daje odczyn kwasowy</button><button type="button" class="quiz-opt" data-a="2">hydrolizuje do zasady</button><button type="button" class="quiz-opt" data-a="0">nie hydrolizuje (odczyn obojętny)</button><button type="button" class="quiz-opt" data-a="1">hydrolizuje do kwasu</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">10</span> Checklista {#checklista} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="checklista">
+<div class="part-heading"><span class="part-num">10</span> Checklista <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <checklista>
 <ul>
 <li>[ ] umiem wyjaśnić, czym jest hydroliza soli</li>
@@ -1141,7 +1198,20 @@ main li,main p{overflow-wrap:anywhere}
 <li>[ ] umiem wskazać przypadki, w których prosta reguła nie wystarcza</li>
 </ul>
 </checklista>
-<h3 id="audyt-ulepsz">AUDYT — Perplexity, 2026-10-13</h3>
+</section>
+<section id="checklista-2">
+<div class="part-heading"><span class="part-num">11</span> Checklista — umiem…</div>
+<checklista>
+<ul>
+<li>[ ] odróżnić hydrolizę od dysocjacji soli;</li>
+<li>[ ] przewidzieć odczyn soli z mocy kwasu i zasady;</li>
+<li>[ ] zapisać hydrolizę anionową i kationową;</li>
+<li>[ ] wskazać, który jon hydrolizuje w soli słabego kwasu i mocnej zasady;</li>
+<li>[ ] (LO) obliczyć Kh z Ka lub Kb.</li>
+</ul>
+</checklista>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Perplexity, 2026-10-13</summary>
 <p><strong>Poprawione:</strong>
 - Frontmatter: dodano uid, uzupełniono kicker, opis, plakietki i stopkę; zmieniono stan na „ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia”.
 - Minimum: „sól jest kwaśna lub zasadowa” → „roztwór soli ma odczyn kwasowy lub zasadowy” — odczyn dotyczy roztworu.
@@ -1181,19 +1251,10 @@ main li,main p{overflow-wrap:anywhere}
 <tr><td>§2, po tabeli typów soli</td><td>schemat statyczny</td><td>cztery typy soli i odpowiadające im odczyny roztworów</td><td>Odczyn roztworu soli zależy od pochodzenia kationu i anionu</td><td>Cztery pola: mocny kwas + mocna zasada, słaby kwas + mocna zasada, mocny kwas + słaba zasada oraz słaby kwas + słaba zasada. Przy każdym polu znajduje się przykład i przewidywany odczyn.</td></tr>
 <tr><td>§4, przy HCO₃⁻</td><td>model interaktywny z przełącznikiem</td><td>dwie możliwe reakcje HCO₃⁻: jako zasady i jako kwasu</td><td>Jon amfoteryczny może działać w dwóch kierunkach</td><td>Przełącznik pokazuje dwie ścieżki: HCO₃⁻ przyjmuje proton i tworzy H₂CO₃ oraz OH⁻ albo oddaje proton i tworzy CO₃²⁻ oraz H₃O⁺.</td></tr>
 </tbody></table></div>
+</details>
+</details>
 </section>
-<section id="checklista">
-<div class="part-heading"><span class="part-num">11</span> Checklista — umiem…</div>
-<checklista>
-<ul>
-<li>[ ] odróżnić hydrolizę od dysocjacji soli;</li>
-<li>[ ] przewidzieć odczyn soli z mocy kwasu i zasady;</li>
-<li>[ ] zapisać hydrolizę anionową i kationową;</li>
-<li>[ ] wskazać, który jon hydrolizuje w soli słabego kwasu i mocnej zasady;</li>
-<li>[ ] (LO) obliczyć Kh z Ka lub Kb.</li>
-</ul>
-</checklista>
-</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="J07_ka_kb_kw.html"><small>Poprzednia</small>Ka, Kb i Kw</a><a class="lk-nast" href="J09_bufory.html"><small>Następna</small>Bufory</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 <footer class="footer"><p>CHEMIA J08 · Hydroliza soli · Materiał do samodzielnej nauki · 2026</p></footer>
 </main>
 <script>
@@ -1206,16 +1267,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1235,17 +1308,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1254,7 +1344,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1266,7 +1356,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

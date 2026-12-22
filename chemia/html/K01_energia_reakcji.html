@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/K01_energia_reakcji">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -656,7 +713,7 @@ main li,main p{overflow-wrap:anywhere}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">K01 Energia reakcji</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">K01 · CHEMIA · Energetyka · NOWA WERSJA · SZKOŁA / KONKURS</div><h1>Energia reakcji</h1><p class="lead">Reakcja może oddawać ciepło, może je pobierać, a mimo to wymaga startu. Ta lekcja pokazuje, jak z obserwacji — naczynie się nagrzewa albo ochładza — przejść do wykresu energetycznego, na którym widać zarówno zysk lub stratę energii, jak i barierę do pokonania.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">AMBITNE</span><span class="level-badge level-extra">LO</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Plakietka E8 oznacza podstawową warstwę kursu, nie zakres egzaminu ósmoklasisty z chemii. W tej lekcji energia reakcji jest rozpatrywana jakościowo oraz w warstwie rozszerzonej jako ΔE. Energia aktywacji dotyczy bariery między substratami a produktem, a nie różnicy energii między substratami a produktami. Katalizator obniża energię aktywacji, ale nie zmienia ΔE reakcji.</p></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#problem">Problem wyjściowy — dwie reakcje, dwa znaki</a><a class="toc-link" href="#sciaga">Ściąga — egzo, endo i wykres</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#lo">Poziom LO — co dalej (zarys)</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#wyklad">1. Wykład — skąd bierze się ciepło albo chłód?</a><a class="toc-link" href="#problem">Problem wyjściowy — dwie reakcje, dwa znaki</a><a class="toc-link" href="#sciaga">Ściąga — egzo, endo i wykres</a><a class="toc-link" href="#wykres">2. Wykres energetyczny — substraty, produkty, Ea i ΔE</a><a class="toc-link" href="#katalizator">3. Katalizator i energia aktywacji</a><a class="toc-link" href="#przyklady">4. Przykłady prowadzone</a><a class="toc-link" href="#klinika">5. Klinika błędów</a><a class="toc-link" href="#cwiczenia">6. Ćwiczenia z kluczem</a><a class="toc-link" href="#ciekawostki">7. Ciekawostki</a><a class="toc-link" href="#slownik">8. Słownik</a><a class="toc-link" href="#test">9. Test</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#lo">Poziom LO — co dalej (zarys)</a><a class="toc-link" href="#checklista">10. Checklista</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Rozróżniam układ chemiczny i otoczenie.</li>
@@ -750,23 +807,23 @@ main li,main p{overflow-wrap:anywhere}
 <ol>
 <li>(1 pkt) Q = m·c·ΔT.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>(1 pkt) Ciepło właściwe to ilość ciepła potrzebna do ogrzania 1 g substancji o 1 °C.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>(1 pkt) Temperatura pozostaje stała.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>(1 pkt) Q = m·qt.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>(1 pkt) Q = 100·4,2·10 = 4200 J = 4,2 kJ.</li>
 </ol>
 <p>Interpretacja wyniku: 5 pkt — przejdź do wykresu i bilansu; 3–4 pkt — przeczytaj punkty 1–2; 0–2 pkt — zacznij od rdzenia.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Wykład — skąd bierze się ciepło albo chłód? {#wyklad} <span class="level-badge level-basic">E8</span></div>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — skąd bierze się ciepło albo chłód? <span class="level-badge level-basic">E8</span></div>
 <p>Każda reakcja chemiczna polega na przekształceniu substratów w produkty. Podczas tego procesu zmienia się sposób, w jaki atomy są połączone. Ponieważ wiązania i oddziaływania między cząsteczkami mają energię, produkty mogą mieć inną energię wewnętrzną niż substraty.</p>
 <p>Rozróżnij dwa pojęcia:</p>
 <ul>
@@ -825,8 +882,8 @@ main li,main p{overflow-wrap:anywhere}
 </regula>
 <p><strong>Przykłady E8:</strong> egzo — spalanie (węgla, metanu, magnezu), zobojętnianie mocnego kwasu mocną zasadą; endo — rozkład węglanu wapnia w piecu, fotosynteza (energia ze światła), rozpuszczanie azotanu(V) amonu NH₄NO₃ (ochłodzenie).</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Wykres energetyczny — substraty, produkty, Ea i ΔE {#wykres} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="wykres">
+<div class="part-heading"><span class="part-num">2</span> Wykres energetyczny — substraty, produkty, Ea i ΔE <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>Wykres energetyczny przedstawia zmianę energii układu podczas reakcji. Na osi poziomej umieszcza się przebieg reakcji, a na osi pionowej energię.</p>
 <p>Dla reakcji egzoenergetycznej:</p>
 <ul>
@@ -867,8 +924,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Częstym błędem jest mierzenie energii aktywacji od poziomu produktów do szczytu. Energia aktywacji to wysokość bariery nad substratami, ponieważ to substraty muszą ją pokonać, aby reakcja mogła się rozpocząć.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Katalizator i energia aktywacji {#katalizator} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="katalizator">
+<div class="part-heading"><span class="part-num">3</span> Katalizator i energia aktywacji <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">AMBITNE</span></div>
 <p>Katalizator to substancja, która zwiększa szybkość reakcji, ale sama nie ulega trwałemu zużyciu w jej przebiegu. Działa między innymi przez obniżenie energii aktywacji.</p>
 <p>Na wykresie energetycznym katalizator obniża szczyt. Poziomy substratów i produktów pozostają takie same. Dlatego:</p>
 <ul>
@@ -889,8 +946,8 @@ main li,main p{overflow-wrap:anywhere}
 <p>Jeżeli ktoś twierdzi, że katalizator zmniejsza ΔE reakcji, popełnia błąd. Katalizator obniża Ea, a poziomy substratów i produktów pozostają bez zmian.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Przykłady prowadzone {#przyklady} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
+<section id="przyklady">
+<div class="part-heading"><span class="part-num">4</span> Przykłady prowadzone <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
 <p><strong>Przykład 1 — spalanie wodoru.</strong></p>
 <p>2H₂ + O₂ → 2H₂O</p>
 <p>Reakcja wydziela ciepło. Jest egzoenergetyczna:</p>
@@ -946,13 +1003,13 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Klinika błędów {#klinika} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">5</span> Klinika błędów <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Reakcja egzoenergetyczna zawsze zaczyna się natychmiast.”</td><td class="col-ok" data-label="Poprawa">Reakcja egzoenergetyczna może wymagać energii początkowej.</td><td data-label="Dlaczego">Energia aktywacji jest barierą startu, niezależnie od znaku ΔE.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Ea to różnica energii produktów i substratów.”</td><td class="col-ok" data-label="Poprawa">ΔE to różnica energii produktów i substratów.</td><td data-label="Dlaczego">Ea to wysokość bariery nad substratami.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zmienia ΔE.”</td><td class="col-ok" data-label="Poprawa">Katalizator obniża Ea, a ΔE pozostaje bez zmian.</td><td data-label="Dlaczego">Katalizator zmienia ścieżkę reakcji i wysokość bariery, nie bilans energetyczny.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Nagrzewanie probówki zawsze dowodzi reakcji egzoenergetycznej.”</td><td class="col-ok" data-label="Poprawa">Nagrzewanie może wynikać z reakcji, ale wymaga potwierdzenia przemiany chemicznej.</td><td data-label="Dlaczego">Zmiana temperatury może też wynikać z mieszania substancji o różnych temperaturach.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Reakcja endoenergetyczna jest niemożliwa.”</td><td class="col-ok" data-label="Poprawa">Reakcja endoenergetyczna może zachodzić, pobierając energię z otoczenia.</td><td data-label="Dlaczego">Produkty mają wtedy więcej energii niż substraty.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„W reakcji egzoenergetycznej produkty mają więcej energii.”</td><td class="col-ok" data-label="Poprawa">W reakcji egzoenergetycznej produkty mają mniej energii niż substraty.</td><td data-label="Dlaczego">Nadmiar energii jest oddawany do otoczenia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Wzrost temperatury obniża Ea.”</td><td class="col-ok" data-label="Poprawa">Wzrost temperatury zwiększa energię cząsteczek, ale nie obniża Ea.</td><td data-label="Dlaczego">Katalizator obniża barierę, a temperatura zwiększa liczbę zderzeń o wystarczającej energii.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„ΔE mierzy się od substratów do szczytu.”</td><td class="col-ok" data-label="Poprawa">Ea mierzy się od substratów do szczytu.</td><td data-label="Dlaczego">ΔE to różnica energii produktów i substratów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Reakcja endoenergetyczna zawsze zachodzi bez dostarczania energii.”</td><td class="col-ok" data-label="Poprawa">Reakcja endoenergetyczna wymaga pobrania energii z otoczenia.</td><td data-label="Dlaczego">Bez dopływu energii nie może przebiegać samorzutnie w prostym układzie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zużywa się w reakcji.”</td><td class="col-ok" data-label="Poprawa">Katalizator nie ulega trwałemu zużyciu w przebiegu reakcji.</td><td data-label="Dlaczego">Po reakcji wraca do postaci, w której może działać ponownie.</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Reakcja egzoenergetyczna zawsze jest gwałtowna.”</p><p class="myth-ok"><span>Poprawnie</span>Reakcja może oddawać energię powoli. Tempo zależy między innymi od energii aktywacji, temperatury i powierzchni kontaktu substratów.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Reakcja endoenergetyczna zawsze wymaga płomienia.”</p><p class="myth-ok"><span>Poprawnie</span>Może pobierać energię z otoczenia, na przykład z wody w zlewce, przez co roztwór się ochładza.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Katalizator jest źródłem energii.”</p><p class="myth-ok"><span>Poprawnie</span>Katalizator obniża barierę energetyczną, ale nie dostarcza energii reakcji.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Im wyższa temperatura, tym mniejsza energia aktywacji.”</p><p class="myth-ok"><span>Poprawnie</span>Temperatura zwiększa energię cząsteczek, ale nie zmienia wysokości bariery Ea.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„ΔE można zmienić, stosując lepszy katalizator.”</p><p class="myth-ok"><span>Poprawnie</span>Katalizator zmienia Ea, ale nie zmienia energii substratów ani produktów, więc nie zmienia ΔE.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem {#cwiczenia} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">6</span> Ćwiczenia z kluczem <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
 <p><strong>Ćwiczenie 1.</strong> Oceń, czy reakcja jest egzo- czy endoenergetyczna: spalanie wodoru w powietrzu.</p>
 <details class="answer"><summary>Klucz</summary>
 <p>Egzoenergetyczna. Reakcja oddaje ciepło do otoczenia; ΔE &lt; 0.</p>
@@ -971,8 +1028,8 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 <p><strong>Ćwiczenie 5 — mini-test samodzielny.</strong> Odpowiedz bez zaglądania do lekcji: 1) Zapisz wzór na ciepło ogrzewania. 2) Co to jest ciepło właściwe? 3) Co dzieje się z temperaturą podczas topnienia? 4) Zapisz wzór na ciepło topnienia. 5) Ile ciepła potrzeba, aby ogrzać 100 g wody o 10 °C, jeżeli c = 4,2 J/(g·°C)? Potem sprawdź odpowiedzi w diagnozie.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Ciekawostki {#ciekawostki} <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">7</span> Ciekawostki <span class="level-badge level-extra">AMBITNE</span></div>
 <div class="card card-extra">
 <span class="card-label">Dlaczego pH krwi nie może się bardzo zmienić?</span>
 <p>Prawidłowe pH krwi mieści się w wąskim zakresie około 7,35–7,45. Odchylenia poza ten zakres są groźne dla zdrowia. Organizm wykorzystuje bufory, płuca usuwające nadmiar CO₂ oraz nerki regulujące skład jonowy krwi. (źródło: materiały fizjologiczne, orientacyjnie)</p>
@@ -990,12 +1047,12 @@ main li,main p{overflow-wrap:anywhere}
 <p>Spalanie drewna jest egzoenergetyczne, ale wymaga pokonania energii aktywacji. Zapałka, iskra albo wysoka temperatura dostarczają energii początkowej. Po rozpoczęciu reakcji wydzielane ciepło może podtrzymywać dalsze spalanie.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Słownik {#slownik} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">8</span> Słownik <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <dl><div class="def-item"><dt>Układ</dt><dd>substancje, których przemianę badamy.</dd></div><div class="def-item"><dt>Otoczenie</dt><dd>wszystko poza układem, mogące wymieniać z nim energię.</dd></div><div class="def-item"><dt>Reakcja egzoenergetyczna</dt><dd>reakcja oddająca energię do otoczenia; ΔE &lt; 0.</dd></div><div class="def-item"><dt>Reakcja endoenergetyczna</dt><dd>reakcja pobierająca energię z otoczenia; ΔE > 0.</dd></div><div class="def-item"><dt>Energia wewnętrzna</dt><dd>energia związana z cząsteczkami układu i oddziaływaniami między nimi.</dd></div><div class="def-item"><dt>Zmiana energii ΔE</dt><dd>różnica energii produktów i substratów.</dd></div><div class="def-item"><dt>Energia aktywacji Ea</dt><dd>minimalna energia potrzebna do rozpoczęcia reakcji.</dd></div><div class="def-item"><dt>Stan przejściowy</dt><dd>stan o najwyższej energii na prostej ścieżce reakcji.</dd></div><div class="def-item"><dt>Katalizator</dt><dd>substancja zwiększająca szybkość reakcji przez obniżenie energii aktywacji, bez trwałego zużycia.</dd></div><div class="def-item"><dt>Wykres energetyczny</dt><dd>wykres przedstawiający zmianę energii układu podczas reakcji.</dd></div><div class="def-item"><dt>Ciepło</dt><dd>energia przekazywana między układem a otoczeniem wskutek różnicy temperatur.</dd></div><div class="def-item"><dt>Temperatura</dt><dd>miara średniej energii ruchu cząsteczek.</dd></div><div class="def-item"><dt>Spalanie</dt><dd>reakcja z tlenem, zwykle egzoenergetyczna.</dd></div><div class="def-item"><dt>Rozkład</dt><dd>reakcja, w której z jednego substratu powstają dwa lub więcej produktów.</dd></div><div class="def-item"><dt>Bilans energetyczny</dt><dd>porównanie energii układu przed i po reakcji.</dd></div></dl>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Test {#test} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">9</span> Test <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="W reakcji egzoenergetycznej układ oddaje energię, więc ΔE &amp;lt; 0."><h5>1. Które zdanie jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Reakcja egzoenergetyczna zawsze zachodzi natychmiast.</button><button type="button" class="quiz-opt" data-a="0">Reakcja egzoenergetyczna oddaje energię do otoczenia.</button><button type="button" class="quiz-opt" data-a="3">Reakcja egzoenergetyczna ma ΔE > 0.</button><button type="button" class="quiz-opt" data-a="1">Reakcja egzoenergetyczna pobiera energię z otoczenia.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Produkty mają więcej energii niż substraty, więc zmiana energii jest dodatnia."><h5>2. Dla reakcji endoenergetycznej:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Ea = 0</button><button type="button" class="quiz-opt" data-a="1">ΔE &lt; 0</button><button type="button" class="quiz-opt" data-a="2">ΔE = 0</button><button type="button" class="quiz-opt" data-a="0">ΔE > 0</button></div></div><div class="quiz-q" data-ok="0" data-fb="Ea to wysokość bariery energetycznej nad substratami."><h5>3. Energia aktywacji Ea to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">różnica energii produktów i substratów</button><button type="button" class="quiz-opt" data-a="2">energia oddana do otoczenia</button><button type="button" class="quiz-opt" data-a="0">minimalna energia potrzebna do rozpoczęcia reakcji</button><button type="button" class="quiz-opt" data-a="3">energia katalizatora</button></div></div><div class="quiz-q" data-ok="0" data-fb="Katalizator obniża barierę energetyczną, nie zmieniając poziomów substratów i produktów."><h5>4. Katalizator:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">zwiększa energię aktywacji</button><button type="button" class="quiz-opt" data-a="3">zużywa się trwale w reakcji</button><button type="button" class="quiz-opt" data-a="2">zmienia ΔE reakcji</button><button type="button" class="quiz-opt" data-a="0">obniża energię aktywacji, ale nie zmienia ΔE</button></div></div><div class="quiz-q" data-ok="0" data-fb="Produkty mają mniej energii niż substraty, dlatego nadmiar energii jest oddawany do otoczenia."><h5>5. Na wykresie reakcji egzoenergetycznej produkty znajdują się:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">na tym samym poziomie co substraty</button><button type="button" class="quiz-opt" data-a="0">niżej niż substraty</button><button type="button" class="quiz-opt" data-a="3">zawsze na szczycie wykresu</button><button type="button" class="quiz-opt" data-a="1">wyżej niż substraty</button></div></div><div class="quiz-q" data-ok="0" data-fb="Nagrzewanie otoczenia wskazuje na oddawanie energii przez układ, więc ΔE &amp;lt; 0."><h5>6. Probówka z kwasem solnym i magnezem się nagrzewa. Reakcja jest:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">niemożliwa do określenia</button><button type="button" class="quiz-opt" data-a="1">endoenergetyczna</button><button type="button" class="quiz-opt" data-a="0">egzoenergetyczna</button><button type="button" class="quiz-opt" data-a="2">obojętna energetycznie</button></div></div><div class="quiz-q" data-ok="0" data-fb="Egzo = energia wychodzi."><h5>7. Reakcja egzoenergetyczna to reakcja, w której:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">układ oddaje energię do otoczenia</button><button type="button" class="quiz-opt" data-a="3">powstaje katalizator</button><button type="button" class="quiz-opt" data-a="2">nie zmienia się energia</button><button type="button" class="quiz-opt" data-a="1">układ pobiera energię z otoczenia</button></div></div><div class="quiz-q" data-ok="1" data-fb="Otoczenie się ochłodziło, więc układ pobrał energię."><h5>8. Naczynie po reakcji jest zimne. Reakcja jest:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">katalityczna</button><button type="button" class="quiz-opt" data-a="0">egzoenergetyczna</button><button type="button" class="quiz-opt" data-a="1">endoenergetyczna</button><button type="button" class="quiz-opt" data-a="3">bez wymiany energii</button></div></div><div class="quiz-q" data-ok="1" data-fb="Bariera musi zostać pokonana."><h5>9. Na wykresie energetycznym E_a to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">wysokość szczytu nad poziomem produktów</button><button type="button" class="quiz-opt" data-a="0">różnica poziomów produktów i substratów</button><button type="button" class="quiz-opt" data-a="3">stężenie substratów</button><button type="button" class="quiz-opt" data-a="1">wysokość szczytu nad poziomem substratów</button></div></div><div class="quiz-q" data-ok="1" data-fb="Zmienia szybkość, nie bilans energii."><h5>10. Katalizator w reakcji egzoenergetycznej:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zużywa się w równaniu</button><button type="button" class="quiz-opt" data-a="1">obniża E_a</button><button type="button" class="quiz-opt" data-a="0">zmienia znak ΔE</button><button type="button" class="quiz-opt" data-a="2">podnosi poziom produktów</button></div></div><div class="quiz-q" data-ok="1" data-fb="Bariera jest niezależna od znaku ΔE."><h5>11. Które zdanie jest prawdziwe?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Reakcja egzo nie potrzebuje E_a.</button><button type="button" class="quiz-opt" data-a="2">E_a występuje tylko w endo.</button><button type="button" class="quiz-opt" data-a="1">Reakcja egzo również potrzebuje E_a, by ruszyć.</button><button type="button" class="quiz-opt" data-a="3">Egzo oznacza pochłanianie ciepła.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Otoczenie się ochładza."><h5>12. Które zjawisko jest przykładem reakcji endoenergetycznej?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">zobojętnianie HCl przez NaOH</button><button type="button" class="quiz-opt" data-a="1">spalanie metanu</button><button type="button" class="quiz-opt" data-a="3">reakcja magnezu z kwasem</button><button type="button" class="quiz-opt" data-a="0">rozpuszczanie NH₄NO₃ w wodzie (ochłodzenie)</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
 <section id="fiszki">
@@ -1010,8 +1067,8 @@ main li,main p{overflow-wrap:anywhere}
 <li>Przy wielu etapach wykres ma kilka szczytów; najwyższy szczyt wyznacza etap najwolniejszy.</li>
 </ul>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">10</span> Checklista {#checklista} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="checklista">
+<div class="part-heading"><span class="part-num">10</span> Checklista <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <checklista>
 <ul>
 <li>[ ] umiem rozróżnić układ i otoczenie</li>
@@ -1026,7 +1083,8 @@ main li,main p{overflow-wrap:anywhere}
 <li>[ ] umiem wyjaśnić, dlaczego reakcja egzoenergetyczna może wymagać rozpoczęcia</li>
 </ul>
 </checklista>
-<h3 id="audyt-ulepsz">AUDYT — Perplexity, 2026-10-13</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Perplexity, 2026-10-13</summary>
 <p><strong>Poprawione:</strong>
 - Frontmatter: dodano uid, uzupełniono opis, kicker, plakietki i stopkę; zmieniono stan na „ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia”.
 - Frontmatter i wykład: „energia reakcji” jako pojęcie nieostre → rozróżnienie ΔE oraz Ea.
@@ -1068,7 +1126,10 @@ main li,main p{overflow-wrap:anywhere}
 <tr><td>§2, po wykresie endoenergetycznym</td><td>wykres liniowy</td><td>poziomy substratów i produktów, szczyt stanu przejściowego, Ea i ΔE</td><td>Reakcja endoenergetyczna wymaga pobrania energii</td><td>Poziom substratów znajduje się niżej niż poziom produktów. Szczyt znajduje się nad substratami. Ea jest zaznaczona od substratów do szczytu, a ΔE między produktem a substratem.</td></tr>
 <tr><td>§3, przy katalizatorze</td><td>animacja „do przodu i od początku”</td><td>wykres bez katalizatora i z katalizatorem</td><td>Katalizator obniża Ea, ale nie zmienia ΔE</td><td>Dwa wykresy mają te same poziomy substratów i produktów. Wykres z katalizatorem ma niższy szczyt. Oznaczenia Ea przed i po dodaniu katalizatora pokazują obniżenie bariery.</td></tr>
 </tbody></table></div>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="CHE.06.E06.zrodla_energii_akumulatory.html"><small>Poprzednia</small>Źródła energii i akumulatory</a><a class="lk-nast" href="K02_entalpia.html"><small>Następna</small>Entalpia</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 <footer class="footer"><p>CHEMIA K01 · Energia reakcji · Materiał do samodzielnej nauki · 2026</p></footer>
 </main>
 <script>
@@ -1081,16 +1142,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1110,17 +1183,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1129,7 +1219,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1141,7 +1231,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

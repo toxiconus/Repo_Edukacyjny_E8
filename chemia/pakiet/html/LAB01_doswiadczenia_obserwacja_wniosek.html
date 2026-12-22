@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/LAB01_doswiadczenia_obserwacja_wniosek">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -713,7 +770,7 @@ section[id],h2[id]{scroll-margin-top:72px}
 <header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">LAB01 Doświadczenia</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">LAB01 · CHEMIA · Laboratorium · E8 / KONKURS</div><h1>Doświadczenia</h1><p class="lead">Nauczysz się projektować, wykonywać i dokumentować doświadczenia chemiczne tak, jak wymaga tego egzamin ósmoklasisty i konkurs przedmiotowy — od problemu badawczego po wniosek, z pełnym BHP i rozróżnieniem faktu od interpretacji.</p><div class="tag-row"><span class="level-badge level-basic">E8</span><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-exam">KONKURS</span><span class="level-badge level-extra">AMBITNE</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Zakres podstawy programowej klasy 7–8 oraz typowe zadania konkursowe; liczby w przykładach (pH, współczynniki) są orientacyjne i służą ilustracji.</p></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a><a class="toc-link" href="#wyklad">1. Wykład — od problemu do wniosku</a><a class="toc-link" href="#fiszki">12. Fiszki · Słownik · Mapa · Ściąga</a><a class="toc-link" href="#dalej">13. Co dalej?</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#diagnoza">0.2. Diagnoza</a><a class="toc-link" href="#wyklad">1. Wykład — od problemu do wniosku</a><a class="toc-link" href="#format">2. Format doświadczenia i protokół</a><a class="toc-link" href="#obserwacja-wniosek">3. Obserwacja a wniosek</a><a class="toc-link" href="#sprzet">4. Sprzęt laboratoryjny</a><a class="toc-link" href="#bhp">5. BHP — zasady bezpieczeństwa</a><a class="toc-link" href="#typy">6. Typy doświadczeń i wykrywanie</a><a class="toc-link" href="#doswiadczenia-modelowe">7. Doświadczenia modelowe</a><a class="toc-link" href="#katalog">Katalog doświadczeń egzaminacyjnych — obserwacja → wniosek → równanie</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#zadania-konkursowe">9. Zadania konkursowe i ambitne</a><a class="toc-link" href="#cwiczenia">10. Ćwiczenia</a><a class="toc-link" href="#test">11. Test końcowy</a><a class="toc-link" href="#fiszki">12. Fiszki · Słownik · Mapa · Ściąga</a><a class="toc-link" href="#dalej">13. Co dalej?</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Zdefiniować doświadczenie chemiczne i podać jego cele.</li>
@@ -780,8 +837,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <p>Doświadczenie chemiczne = celowe działanie badawcze z hipotezą, obserwacją i wnioskiem. Nie każda reakcja w pracowni jest doświadczeniem w sensie metodycznym. Klucz: najpierw pytanie i przewidywanie, potem procedura, potem fakty, na końcu interpretacja.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Format doświadczenia i protokół {#format} <span class="level-badge level-basic">E8</span></div>
+<section id="format">
+<div class="part-heading"><span class="part-num">2</span> Format doświadczenia i protokół <span class="level-badge level-basic">E8</span></div>
 <p>Każde doświadczenie zapisujemy w stałym formacie. Dzięki temu inna osoba (albo Ty za tydzień) może je powtórzyć i porównać wyniki.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Element</th><th>Co zawiera</th><th>Przykład</th></tr></thead>
@@ -826,8 +883,8 @@ section[id],h2[id]{scroll-margin-top:72px}
 <p>Przykład: badamy, czy temperatura wody wpływa na czas rozpuszczania cukru. Zmienna niezależna: temperatura wody. Zmienna zależna: czas rozpuszczania. Zmienne kontrolowane: masa cukru, objętość wody, naczynie, mieszanie. Próba kontrolna: woda o temperaturze pokojowej. Nie wolno jednocześnie zmieniać temperatury, ilości cukru i mieszania — nie będzie wiadomo, który czynnik dał wynik.</p>
 <p>Przykład chemiczny: chcesz sprawdzić, czy ciecz zawiera wodę za pomocą bezwodnego CuSO₄. Próba badana: ciecz + biały CuSO₄. Kontrola dodatnia: znana woda — proszek zmienia barwę na niebieską. Kontrola ujemna: ciecz wiadomie bez wody. Niebieska barwa w próbie badanej wskazuje na wodę, ale trzeba wykluczyć zanieczyszczenie próbki.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Obserwacja a wniosek {#obserwacja-wniosek} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="obserwacja-wniosek">
+<div class="part-heading"><span class="part-num">3</span> Obserwacja a wniosek <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p><strong>Obserwacja</strong> — opis tego, co można bezpośrednio stwierdzić wzrokiem, słuchem lub bezpiecznym pomiarem (zapach tylko metodą wachlowania; nie dotykamy i nie smakujemy substancji), bez interpretacji.</p>
 <p><strong>Wniosek</strong> — interpretacja obserwacji, wynik rozumowania.</p>
 <p>Przykłady:</p>
@@ -872,8 +929,8 @@ Wniosek: roztwór ma odczyn kwasowy.</li>
 <li>zgodna z tym, co widać: jeśli nic się nie zmieniło, napisz „nie zaobserwowano widocznych zmian”.</li>
 </ul>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Sprzęt laboratoryjny {#sprzet} <span class="level-badge level-basic">E8</span></div>
+<section id="sprzet">
+<div class="part-heading"><span class="part-num">4</span> Sprzęt laboratoryjny <span class="level-badge level-basic">E8</span></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Sprzęt</th><th>Zastosowanie</th></tr></thead>
 <tbody>
@@ -902,8 +959,8 @@ Wniosek: roztwór ma odczyn kwasowy.</li>
 <p>Probówkę ogrzewamy zawsze otworem od siebie i od innych. Pipety nigdy ustami — tylko gruszka lub pipetor. Nie zwracamy nadmiaru odczynnika do butelki (zanieczyszczenie zapasu).</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> BHP — zasady bezpieczeństwa {#bhp} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<section id="bhp">
+<div class="part-heading"><span class="part-num">5</span> BHP — zasady bezpieczeństwa <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Zasada</th><th>Treść</th></tr></thead>
 <tbody>
@@ -949,8 +1006,8 @@ Wniosek: roztwór ma odczyn kwasowy.</li>
 </ul>
 <p>BHP ma pierwszeństwo przed wynikiem doświadczenia. Jeśli wykonanie procedury jest niebezpieczne, doświadczenia nie wykonuj samodzielnie.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Typy doświadczeń i wykrywanie {#typy} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="typy">
+<div class="part-heading"><span class="part-num">6</span> Typy doświadczeń i wykrywanie <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Typ</th><th>Cel</th><th>Przykład</th></tr></thead>
 <tbody>
@@ -984,8 +1041,8 @@ Czas przepuszczania gazu i jego ilość wpływają na wynik — stąd znaczenie 
 <p>Doświadczenie jest powtarzalne, jeśli inni uzyskują podobne wyniki przy tych samych warunkach. To podstawa metody naukowej. Jednorazowy wynik bez opisu i kontroli ma małą wartość.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Doświadczenia modelowe {#doswiadczenia-modelowe} <span class="level-badge level-basic">E8</span></div>
+<section id="doswiadczenia-modelowe">
+<div class="part-heading"><span class="part-num">7</span> Doświadczenia modelowe <span class="level-badge level-basic">E8</span></div>
 <div class="exp-card"><h5>Doświadczenie 1 — Reakcja magnezu z kwasem solnym</h5><div class="exp-grid"><b>Problem</b><span>Czy magnez reaguje z kwasem solnym?  </span><b>Hipoteza</b><span>Wydzieli się wodór.  </span><b>Sprzęt</b><span>wstążka Mg, rozcieńczony HCl, probówka, zapalniczka, okulary.  </span><b>Przebieg</b><span>Wrzucić Mg do probówki, dodać HCl, po chwili ostrożnie zbliżyć płomień do wylotu.  </span><b>Obserwacja</b><span>Pęcherzyki gazu; gaz pali się z charakterystycznym „szczekiem”; metal znika.  </span><b>Wniosek</b><span>Magnez reaguje z HCl; wydziela się wodór.  </span><b>Równanie</b><span>Mg + 2HCl → MgCl₂ + H₂  </span><b>BHP</b><span>Okulary; wodór jest palny — mała ilość gazu, ostrożność; nie wykonywać bez nadzoru.</span></div></div>
 <div class="exp-card"><h5>Doświadczenie 2 — Wykrywanie tlenku węgla(IV)</h5><div class="exp-grid"><b>Problem</b><span>Jak wykryć CO₂?  </span><b>Hipoteza</b><span>CO₂ mętni wodę wapienną.  </span><b>Sprzęt</b><span>woda wapienna Ca(OH)₂, rurka, probówka.  </span><b>Przebieg</b><span>Delikatnie przepuszczać gaz (np. z reakcji CaCO₃ + HCl lub z wydychanego powietrza) przez wodę wapienną.  </span><b>Obserwacja</b><span>Woda wapienna mętnieje (biały osad).  </span><b>Wniosek</b><span>Gaz zawiera CO₂; powstaje trudno rozpuszczalny CaCO₃.  </span><b>Równanie</b><span>CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O  </span><b>BHP</b><span>Nie wciągać wody wapiennej do ust; okulary.</span></div></div>
 <div class="exp-card"><h5>Doświadczenie 3 — Odczyn roztworu</h5><div class="exp-grid"><b>Problem</b><span>Jaki odczyn ma roztwór HCl?  </span><b>Hipoteza</b><span>Kwasowy.  </span><b>Sprzęt</b><span>rozcieńczony HCl, papierek uniwersalny, probówka.  </span><b>Przebieg</b><span>Zanurzyć papierek w roztworze, porównać z wzorcem.  </span><b>Obserwacja</b><span>Papierek przyjmuje barwę czerwoną (orientacyjnie pH ≈ 1).  </span><b>Wniosek</b><span>Roztwór HCl ma odczyn kwasowy.  </span><b>Równanie</b><span>HCl → H⁺ + Cl⁻ (w uproszczeniu); dokładniej HCl + H₂O → H₃O⁺ + Cl⁻  </span><b>BHP</b><span>Okulary; HCl żrący — nie smakować, nie wąchać bezpośrednio.</span></div></div>
@@ -995,8 +1052,8 @@ Czas przepuszczania gazu i jego ilość wpływają na wynik — stąd znaczenie 
 <div class="exp-card"><h5>Doświadczenie 7 — Wykrywanie białka</h5><div class="exp-grid"><b>Problem</b><span>Czy próbka zawiera białko?  </span><b>Hipoteza</b><span>Odczynnik biuretowy da fioletowe zabarwienie.  </span><b>Sprzęt</b><span>próbka (np. białko jaja), odczynnik biuretowy, probówka, okulary, rękawice.  </span><b>Przebieg</b><span>Dodać odczynnik biuretowy do próbki w środowisku zasadowym.  </span><b>Obserwacja</b><span>Fioletowe zabarwienie.  </span><b>Wniosek</b><span>Obecne są wiązania peptydowe wykrywalne w tej próbie.  </span><b>BHP</b><span>NaOH żrący — okulary, rękawice.</span></div></div>
 <div class="exp-card"><h5>Doświadczenie 8 — Rozdzielanie mieszaniny (piasek + sól + woda)</h5><div class="exp-grid"><b>Problem</b><span>Jak rozdzielić mieszaninę piasku, soli i wody?  </span><b>Hipoteza</b><span>Filtracja oddzieli piasek; odparowanie oddzieli sól od wody.  </span><b>Sprzęt</b><span>lejek, sączek, zlewka, parownica, palnik.  </span><b>Przebieg</b><span>1) filtracja → piasek na sączku; 2) odparowanie przesączu → sól.  </span><b>Obserwacja</b><span>Na sączku pozostaje piasek; po odparowaniu białe kryształki soli.  </span><b>Wniosek</b><span>Filtracja wykorzystuje nierozpuszczalność piasku; odparowanie — lotność wody.  </span><b>BHP</b><span>Ogrzewanie — ostrożnie; okulary.</span></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7a</span> Katalog doświadczeń egzaminacyjnych — obserwacja → wniosek → równanie {#katalog} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<section id="katalog">
+<div class="part-heading"><span class="part-num">7a</span> Katalog doświadczeń egzaminacyjnych — obserwacja → wniosek → równanie <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
 <p>Na egzaminie ósmoklasisty i w konkursie najczęściej nie wykonujesz doświadczenia — dostajesz <strong>schemat</strong> (probówka, odczynnik, strzałka) i masz zapisać <strong>obserwację, wniosek i równanie</strong>. Poniżej zebrane są doświadczenia, które powtarzają się w arkuszach. Ucz się ich jako trójek: <em>co widać → co to znaczy → jak to zapisać</em>. Zakryj dwie ostatnie kolumny i sprawdzaj się.</p>
 <div class="card card-understand">
 <span class="card-label">W skrócie — jak pisać obserwacje, żeby nie tracić punktów</span>
@@ -1061,8 +1118,8 @@ Czas przepuszczania gazu i jego ilość wpływają na wynik — stąd znaczenie 
 <p>Roztwór jodu w jodku potasu opisał w 1829 r. francuski lekarz Jean Lugol — początkowo jako lek. Do wykrywania skrobi używamy go, bo cząsteczki jodu wchodzą do wnętrza spiralnych łańcuchów skrobi i tworzą granatowy kompleks; ogrzanie rozkręca spirale i barwa słabnie.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Klinika błędów {#klinika} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">8</span> Klinika błędów <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Obserwacja: powstał H₂.”</td><td class="col-ok" data-label="Poprawa">Obserwacja: pęcherzyki gazu; wniosek: wydziela się H₂ (potwierdzony „szczekiem”).</td><td data-label="Dlaczego">Obserwacja ≠ wniosek. „H₂” to interpretacja, nie fakt zmysłowy.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Brak hipotezy.</td><td class="col-ok" data-label="Poprawa">Hipoteza sformułowana przed doświadczeniem.</td><td data-label="Dlaczego">Bez hipotezy nie ma czego weryfikować. Hipoteza może być fałszywa — i to jest OK.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Brak BHP.</td><td class="col-ok" data-label="Poprawa">BHP obowiązkowe w każdym protokole.</td><td data-label="Dlaczego">Ryzyko wypadku; na egzaminie utrata punktów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Zawsze tak jest.” / „Na pewno.”</td><td class="col-ok" data-label="Poprawa">Wniosek dotyczy konkretnych warunków.</td><td data-label="Dlaczego">Z jednego doświadczenia nie wynika uniwersalność.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Roztwór się zmienił.”</td><td class="col-ok" data-label="Poprawa">Konkretna obserwacja: z niebieskiej na jasnozieloną.</td><td data-label="Dlaczego">Precyzja — bez szczegółów obserwacja jest bezużyteczna.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Brak równania.</td><td class="col-ok" data-label="Poprawa">Równanie w protokole (jeśli dotyczy).</td><td data-label="Dlaczego">Procedura wymaga pełnego zapisu.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Brak opisu wykonania.</td><td class="col-ok" data-label="Poprawa">Opis krok po kroku.</td><td data-label="Dlaczego">Bez opisu doświadczenie nie jest powtarzalne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Wszystko działa.”</td><td class="col-ok" data-label="Poprawa">Opis odchyleń i czynników zakłócających.</td><td data-label="Dlaczego">Dokumentacja błędów zapobiega ich powtarzaniu.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Pipetowanie ustami.</td><td class="col-ok" data-label="Poprawa">Gruszka / pipetor.</td><td data-label="Dlaczego">Ryzyko zatrucia / poparzenia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Wąchanie „pełną piersią”.</td><td class="col-ok" data-label="Poprawa">Wachlowanie ręką lub w ogóle nie.</td><td data-label="Dlaczego">Opary żrące / toksyczne.</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Obserwacja to to samo co wniosek.”</p><p class="myth-ok"><span>Poprawnie</span>Nie. Obserwacja = fakt zmysłowy; wniosek = interpretacja. Mylenie ich to najczęstszy błąd na egzaminie.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Hipoteza musi być prawdziwa.”</p><p class="myth-ok"><span>Poprawnie</span>Nie. Hipoteza to przewidywanie — może się nie potwierdzić. To normalna część metody naukowej.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Jeden wynik = prawo.”</p><p class="myth-ok"><span>Poprawnie</span>Nie. Jeden wynik w konkretnych warunkach nie stanowi prawa. Potrzebna powtarzalność i kontrole.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Wszystkie odczynniki można wąchać i smakować.”</p><p class="myth-ok"><span>Poprawnie</span>Absolutnie nie. Żaden odczynnik laboratoryjny nie jest do smakowania; zapach tylko wachlowaniem i za zgodą prowadzącego.</p></div></div>
 <h3>Błędy w zapisie doświadczeń</h3>
@@ -1077,8 +1134,8 @@ Czas przepuszczania gazu i jego ilość wpływają na wynik — stąd znaczenie 
 <tr><td>„Dodano dużo odczynnika”</td><td>Brak ilości utrudnia powtórzenie.</td><td>Podaj objętość, liczbę kropli albo przybliżoną masę.</td></tr>
 </tbody></table></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Zadania konkursowe i ambitne {#zadania-konkursowe} <span class="level-badge level-exam">KONKURS</span> <span class="level-badge level-extra">AMBITNE</span></div>
+<section id="zadania-konkursowe">
+<div class="part-heading"><span class="part-num">9</span> Zadania konkursowe i ambitne <span class="level-badge level-exam">KONKURS</span> <span class="level-badge level-extra">AMBITNE</span></div>
 <div class="card card-exam">
 <span class="card-label">Zadanie 1 (3 pkt) — Obserwacja czy wniosek</span>
 <p>Oceń poniższe zdania. Dla każdego wskaż, czy jest to obserwacja, czy wniosek, i uzasadnij krótko.
@@ -1211,8 +1268,8 @@ Uzasadnienie: Mętnienie to fakt zmysłowy; nazwa substancji to interpretacja. (
 </details>
 </div></details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">10</span> Ćwiczenia {#cwiczenia} <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">10</span> Ćwiczenia <span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p><strong>A. Podstawa</strong>
 1. Wymień elementy formatu doświadczenia.
 2. Co to obserwacja, a co wniosek? Podaj przykład pary.
@@ -1262,27 +1319,9 @@ Uzasadnienie: Mętnienie to fakt zmysłowy; nazwa substancji to interpretacja. (
 20. Powtarzalność → wiarygodność wyniku; podstawa metody naukowej.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">11</span> Test końcowy {#test} <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Pełny format to siedem elementów w stałej kolejności."><h5>1. Wymień siedem elementów formatu doświadczenia.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Problem, hipoteza, wynik, BHP</button><button type="button" class="quiz-opt" data-a="2">Obserwacja, wniosek, równanie</button><button type="button" class="quiz-opt" data-a="3">Sprzęt, odczynniki, temperatura</button><button type="button" class="quiz-opt" data-a="0">Problem, hipoteza, sprzęt, obserwacja, wniosek, równanie, BHP</button></div></div><div class="quiz-q" data-ok="0" data-fb="Obserwacja = to, co widzimy/słyszymy/czujemy; wniosek = interpretacja."><h5>2. Co to obserwacja?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Hipoteza</button><button type="button" class="quiz-opt" data-a="2">Równanie reakcji</button><button type="button" class="quiz-opt" data-a="0">Fakt zmysłowy bez interpretacji</button><button type="button" class="quiz-opt" data-a="1">Interpretacja faktów</button></div></div><div class="quiz-q" data-ok="0" data-fb="Klasyczna próba na CO₂ to woda wapienna."><h5>3. Jak wykryć tlenek węgla(IV)?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">AgNO₃ — biały osad</button><button type="button" class="quiz-opt" data-a="0">Wodą wapienną — zmętnienie</button><button type="button" class="quiz-opt" data-a="1">Płynem Lugola — zabarwienie</button><button type="button" class="quiz-opt" data-a="3">Odczynnikiem biuretowym — fiolet</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kwas do wody — bezpieczeństwo termiczne i mechaniczne."><h5>4. Która zasada BHP jest poprawna?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Pipetujemy ustami rozcieńczone roztwory</button><button type="button" class="quiz-opt" data-a="1">Wodę wlewamy do kwasu</button><button type="button" class="quiz-opt" data-a="3">Wąchamy bezpośrednio nad naczyniem</button><button type="button" class="quiz-opt" data-a="0">Kwas wlewamy do wody</button></div></div><div class="quiz-q" data-ok="0" data-fb="Tylko fakt zmysłowy jest obserwacją."><h5>5. Dla reakcji Zn + HCl poprawna obserwacja to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Wydzielił się wodór</button><button type="button" class="quiz-opt" data-a="0">Pęcherzyki gazu</button><button type="button" class="quiz-opt" data-a="3">Powstał ZnCl₂</button><button type="button" class="quiz-opt" data-a="2">Zaszła reakcja redoks</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kontrola pozwala sprawdzić, czy efekt pochodzi od badanej zmiennej."><h5>6. Co to próba kontrolna?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Doświadczenie bez badanej zmiennej</button><button type="button" class="quiz-opt" data-a="3">Równanie reakcji</button><button type="button" class="quiz-opt" data-a="1">Doświadczenie bez żadnych odczynników</button><button type="button" class="quiz-opt" data-a="2">Pomiar masy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Próba jodowa / Lugola jest charakterystyczna dla skrobi."><h5>7. Jak wykryć skrobię?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Odczynnikiem Fehlinga</button><button type="button" class="quiz-opt" data-a="0">Płynem Lugola — granatowe zabarwienie</button><button type="button" class="quiz-opt" data-a="2">AgNO₃</button><button type="button" class="quiz-opt" data-a="1">Wodą wapienną</button></div></div><div class="quiz-q" data-ok="0" data-fb="Systematyczny = zawsze w tę samą stronę; ogranicza się kalibracją."><h5>8. Co to błąd systematyczny?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Przypadkowy błąd odczytu</button><button type="button" class="quiz-opt" data-a="3">Brak hipotezy</button><button type="button" class="quiz-opt" data-a="2">Pomyłka w jednostce</button><button type="button" class="quiz-opt" data-a="0">Powtarzalny błąd (np. niekalibrowana waga)</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zanieczyszczenie zapasu uniemożliwia dalsze użycie."><h5>9. Dlaczego nie wolno zwracać nadmiaru odczynnika do butelki?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Bo tak każe nauczyciel bez powodu</button><button type="button" class="quiz-opt" data-a="1">Bo zajmuje miejsce</button><button type="button" class="quiz-opt" data-a="0">Zanieczyszczenie całego zapasu</button><button type="button" class="quiz-opt" data-a="2">Bo jest za drogi</button></div></div><div class="quiz-q" data-ok="0" data-fb="Najpierw fakt, potem interpretacja + potwierdzenie."><h5>10. Co powstaje w reakcji CaCO₃ z HCl (obserwacja + wniosek)?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Tylko równanie</button><button type="button" class="quiz-opt" data-a="0">Obserwacja: pęcherzyki; wniosek: wydziela się CO₂ (potwierdzony wodą wapienną)</button><button type="button" class="quiz-opt" data-a="1">Obserwacja: powstał CO₂</button><button type="button" class="quiz-opt" data-a="3">Nic się nie dzieje</button></div></div><div class="quiz-q" data-ok="0" data-fb="Sacharoza nie jest cukrem redukującym bez hydrolizy."><h5>11. Podaj dwa przykłady cukrów redukujących wykrywanych próbą Fehlinga.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Tylko glukoza</button><button type="button" class="quiz-opt" data-a="1">Sacharoza, skrobia</button><button type="button" class="quiz-opt" data-a="0">Glukoza, fruktoza (lub maltoza, laktoza)</button><button type="button" class="quiz-opt" data-a="2">Celuloza, glikogen</button></div></div><div class="quiz-q" data-ok="0" data-fb="SDS = Safety Data Sheet — warstwa ambitna BHP."><h5>12. Co to SDS w kontekście BHP?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Karta charakterystyki substancji (zagrożenia i postępowanie)</button><button type="button" class="quiz-opt" data-a="3">Nazwa odczynnika</button><button type="button" class="quiz-opt" data-a="2">Typ pipety</button><button type="button" class="quiz-opt" data-a="1">Rodzaj szkła</button></div></div></div><div class="quiz-score" id="quizScore"></div>
-</section>
-<section>
-<div class="part-heading"><span class="part-num">11a</span> Audyt wiarygodności doświadczenia {#audyt-wiarygodnosci} <span class="level-badge level-exam">KONKURS</span></div>
-<p>Przed zaakceptowaniem wyniku zadaj pięć pytań:</p>
-<ol>
-<li>Czy problem jest sformułowany jako pytanie, a nie gotowy wniosek?</li>
-<li>Czy zmieniono tylko jeden główny czynnik?</li>
-<li>Czy istniała odpowiednia próba kontrolna?</li>
-<li>Czy obserwacja jest zapisana bez interpretacji?</li>
-<li>Czy wynik da się powtórzyć i czy zapisano odstępstwa od procedury?</li>
-</ol>
-<p><strong>Trzy poziomy wiarygodności:</strong></p>
-<ul>
-<li><strong>Wynik niepewny:</strong> pojedyncza obserwacja, brak kontroli, nieznane ilości.</li>
-<li><strong>Wynik częściowo wiarygodny:</strong> procedura opisana, ale brak powtórzeń lub kontroli.</li>
-<li><strong>Wynik wiarygodny:</strong> kontrolowane warunki, próba kontrolna, powtórzenia, dokładny opis i zgodność z równaniem reakcji.</li>
-</ul>
-<p>Wniosek nie może być szerszy niż dane. Dodatni wynik próby na skrobię nie dowodzi, że próbka zawiera wyłącznie skrobię.</p>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test końcowy <span class="level-badge level-basic">E8</span> <span class="level-badge level-exam">KONKURS</span></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="0" data-fb="Pełny format to siedem elementów w stałej kolejności."><h5>1. Wymień siedem elementów formatu doświadczenia.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Problem, hipoteza, wynik, BHP</button><button type="button" class="quiz-opt" data-a="2">Obserwacja, wniosek, równanie</button><button type="button" class="quiz-opt" data-a="3">Sprzęt, odczynniki, temperatura</button><button type="button" class="quiz-opt" data-a="0">Problem, hipoteza, sprzęt, obserwacja, wniosek, równanie, BHP</button></div></div><div class="quiz-q" data-ok="0" data-fb="Obserwacja = to, co widzimy/słyszymy/czujemy; wniosek = interpretacja."><h5>2. Co to obserwacja?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Hipoteza</button><button type="button" class="quiz-opt" data-a="2">Równanie reakcji</button><button type="button" class="quiz-opt" data-a="0">Fakt zmysłowy bez interpretacji</button><button type="button" class="quiz-opt" data-a="1">Interpretacja faktów</button></div></div><div class="quiz-q" data-ok="0" data-fb="Klasyczna próba na CO₂ to woda wapienna."><h5>3. Jak wykryć tlenek węgla(IV)?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">AgNO₃ — biały osad</button><button type="button" class="quiz-opt" data-a="0">Wodą wapienną — zmętnienie</button><button type="button" class="quiz-opt" data-a="1">Płynem Lugola — zabarwienie</button><button type="button" class="quiz-opt" data-a="3">Odczynnikiem biuretowym — fiolet</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kwas do wody — bezpieczeństwo termiczne i mechaniczne."><h5>4. Która zasada BHP jest poprawna?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Pipetujemy ustami rozcieńczone roztwory</button><button type="button" class="quiz-opt" data-a="1">Wodę wlewamy do kwasu</button><button type="button" class="quiz-opt" data-a="3">Wąchamy bezpośrednio nad naczyniem</button><button type="button" class="quiz-opt" data-a="0">Kwas wlewamy do wody</button></div></div><div class="quiz-q" data-ok="0" data-fb="Tylko fakt zmysłowy jest obserwacją."><h5>5. Dla reakcji Zn + HCl poprawna obserwacja to:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Wydzielił się wodór</button><button type="button" class="quiz-opt" data-a="0">Pęcherzyki gazu</button><button type="button" class="quiz-opt" data-a="3">Powstał ZnCl₂</button><button type="button" class="quiz-opt" data-a="2">Zaszła reakcja redoks</button></div></div><div class="quiz-q" data-ok="0" data-fb="Kontrola pozwala sprawdzić, czy efekt pochodzi od badanej zmiennej."><h5>6. Co to próba kontrolna?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Doświadczenie bez badanej zmiennej</button><button type="button" class="quiz-opt" data-a="3">Równanie reakcji</button><button type="button" class="quiz-opt" data-a="1">Doświadczenie bez żadnych odczynników</button><button type="button" class="quiz-opt" data-a="2">Pomiar masy</button></div></div><div class="quiz-q" data-ok="0" data-fb="Próba jodowa / Lugola jest charakterystyczna dla skrobi."><h5>7. Jak wykryć skrobię?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Odczynnikiem Fehlinga</button><button type="button" class="quiz-opt" data-a="0">Płynem Lugola — granatowe zabarwienie</button><button type="button" class="quiz-opt" data-a="2">AgNO₃</button><button type="button" class="quiz-opt" data-a="1">Wodą wapienną</button></div></div><div class="quiz-q" data-ok="0" data-fb="Systematyczny = zawsze w tę samą stronę; ogranicza się kalibracją."><h5>8. Co to błąd systematyczny?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Przypadkowy błąd odczytu</button><button type="button" class="quiz-opt" data-a="3">Brak hipotezy</button><button type="button" class="quiz-opt" data-a="2">Pomyłka w jednostce</button><button type="button" class="quiz-opt" data-a="0">Powtarzalny błąd (np. niekalibrowana waga)</button></div></div><div class="quiz-q" data-ok="0" data-fb="Zanieczyszczenie zapasu uniemożliwia dalsze użycie."><h5>9. Dlaczego nie wolno zwracać nadmiaru odczynnika do butelki?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Bo tak każe nauczyciel bez powodu</button><button type="button" class="quiz-opt" data-a="1">Bo zajmuje miejsce</button><button type="button" class="quiz-opt" data-a="0">Zanieczyszczenie całego zapasu</button><button type="button" class="quiz-opt" data-a="2">Bo jest za drogi</button></div></div><div class="quiz-q" data-ok="0" data-fb="Najpierw fakt, potem interpretacja + potwierdzenie."><h5>10. Co powstaje w reakcji CaCO₃ z HCl (obserwacja + wniosek)?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Tylko równanie</button><button type="button" class="quiz-opt" data-a="0">Obserwacja: pęcherzyki; wniosek: wydziela się CO₂ (potwierdzony wodą wapienną)</button><button type="button" class="quiz-opt" data-a="1">Obserwacja: powstał CO₂</button><button type="button" class="quiz-opt" data-a="3">Nic się nie dzieje</button></div></div><div class="quiz-q" data-ok="0" data-fb="Sacharoza nie jest cukrem redukującym bez hydrolizy."><h5>11. Podaj dwa przykłady cukrów redukujących wykrywanych próbą Fehlinga.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">Tylko glukoza</button><button type="button" class="quiz-opt" data-a="1">Sacharoza, skrobia</button><button type="button" class="quiz-opt" data-a="0">Glukoza, fruktoza (lub maltoza, laktoza)</button><button type="button" class="quiz-opt" data-a="2">Celuloza, glikogen</button></div></div><div class="quiz-q" data-ok="0" data-fb="SDS = Safety Data Sheet — warstwa ambitna BHP."><h5>12. Co to SDS w kontekście BHP?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Karta charakterystyki substancji (zagrożenia i postępowanie)</button><button type="button" class="quiz-opt" data-a="3">Nazwa odczynnika</button><button type="button" class="quiz-opt" data-a="2">Typ pipety</button><button type="button" class="quiz-opt" data-a="1">Rodzaj szkła</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
 <section id="fiszki">
 <div class="part-heading"><span class="part-num">12</span> Fiszki · Słownik · Mapa · Ściąga</div>
@@ -1309,7 +1348,27 @@ Uzasadnienie: Mętnienie to fakt zmysłowy; nazwa substancji to interpretacja. (
 <section id="dalej">
 <div class="part-heading"><span class="part-num">13</span> Co dalej?</div>
 <p>Po opanowaniu formatu, obserwacji, BHP i dokumentowania jesteś gotowy do pracy z konkretnymi reakcjami w dalszych lekcjach chemii organicznej i nieorganicznej. Każde kolejne doświadczenie modelowe w kursie będzie korzystało z tego szkieletu. Następny krok w laboratorium to świadome projektowanie kontroli i ocena wiarygodności wyniku — to już poziom konkursowy.</p>
-<h3 id="audyt-ulepsz">AUDYT — Grok 4.5, 2026-10-12</h3>
+<h3 id="uzupelnienia-claude">Uzupełnienia Claude, 2026-10-12</h3>
+<p>Wersja Groka była krótka (ok. 41 KB, bez zbiorczego katalogu doświadczeń z priorytetu C4). Dodano: §7a — katalog 20 doświadczeń egzaminacyjnych w trójkach obserwacja → wniosek → równanie (gazy, tlenki i odczyn, osady i metale z solami, woda/roztwory/białka/korozja), mini-wykład o pisaniu obserwacji, <code>nie-myl</code> wskaźników, Doświadczenie 9 (korozja z próbami kontrolnymi), 2 ciekawostki (Joseph Black, Jean Lugol); zadania 9–14; +4 pytania testu, +9 fiszek, +5 haseł słownika, +2 pozycje checklisty. Poprawki: diagnoza ujęta w blok <code>::: test</code>, powtórzone pytanie o BHP w diagnozie przeformułowane, w formacie dopisany opis wykonania / schemat.</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>3 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>Audyt wiarygodności doświadczenia</summary>
+<p>Przed zaakceptowaniem wyniku zadaj pięć pytań:</p>
+<ol>
+<li>Czy problem jest sformułowany jako pytanie, a nie gotowy wniosek?</li>
+<li>Czy zmieniono tylko jeden główny czynnik?</li>
+<li>Czy istniała odpowiednia próba kontrolna?</li>
+<li>Czy obserwacja jest zapisana bez interpretacji?</li>
+<li>Czy wynik da się powtórzyć i czy zapisano odstępstwa od procedury?</li>
+</ol>
+<p><strong>Trzy poziomy wiarygodności:</strong></p>
+<ul>
+<li><strong>Wynik niepewny:</strong> pojedyncza obserwacja, brak kontroli, nieznane ilości.</li>
+<li><strong>Wynik częściowo wiarygodny:</strong> procedura opisana, ale brak powtórzeń lub kontroli.</li>
+<li><strong>Wynik wiarygodny:</strong> kontrolowane warunki, próba kontrolna, powtórzenia, dokładny opis i zgodność z równaniem reakcji.</li>
+</ul>
+<p>Wniosek nie może być szerszy niż dane. Dodatni wynik próby na skrobię nie dowodzi, że próbka zawiera wyłącznie skrobię.</p>
+</details>
+<details class="lk-log"><summary>AUDYT — Grok 4.5, 2026-10-12</summary>
 <p><strong>Poprawione:</strong>
 - §2–§7: ujednolicono nazwę „tlenek węgla(IV)” zamiast „dwutlenek węgla” zgodnie z audytem W1.
 - §3 i klinika: wzmocniono rozróżnienie obserwacja ≠ wniosek na wszystkich przykładach.
@@ -1341,9 +1400,8 @@ Uzasadnienie: Mętnienie to fakt zmysłowy; nazwa substancji to interpretacja. (
 | §3 po przykładach | schemat z podpisami do klikania | Lewa kolumna „obserwacja” (pęcherzyki, osad, barwa), prawa „wniosek” (H₂, AgCl, redoks) | Obserwacja ≠ wniosek | Interaktywne pary: po kliknięciu w obserwację pokazuje się poprawny wniosek i wyjaśnienie, dlaczego nie wolno ich mylić. |
 | §4 | schemat statyczny | Podstawowy sprzęt z podpisami zastosowań | Sprzęt ma konkretne role | Zestaw naczyń laboratoryjnych z krótkimi podpisami zastosowań (probówka, zlewka, pipeta, cylinder, parownica). |
 | §7 Doświadczenie 1 | doświadczenie wirtualne | Probówka z Mg + HCl, pęcherzyki, zbliżany płomień | Magnez reaguje, wydziela się H₂ | Animacja: wrzucenie Mg, pojawienie się pęcherzyków, zbliżenie płomienia, charakterystyczny dźwięk. Wniosek: reakcja metalu z kwasem. |</p>
-<h3 id="uzupelnienia-claude">Uzupełnienia Claude, 2026-10-12</h3>
-<p>Wersja Groka była krótka (ok. 41 KB, bez zbiorczego katalogu doświadczeń z priorytetu C4). Dodano: §7a — katalog 20 doświadczeń egzaminacyjnych w trójkach obserwacja → wniosek → równanie (gazy, tlenki i odczyn, osady i metale z solami, woda/roztwory/białka/korozja), mini-wykład o pisaniu obserwacji, <code>nie-myl</code> wskaźników, Doświadczenie 9 (korozja z próbami kontrolnymi), 2 ciekawostki (Joseph Black, Jean Lugol); zadania 9–14; +4 pytania testu, +9 fiszek, +5 haseł słownika, +2 pozycje checklisty. Poprawki: diagnoza ujęta w blok <code>::: test</code>, powtórzone pytanie o BHP w diagnozie przeformułowane, w formacie dopisany opis wykonania / schemat.</p>
-<h3>AUDYT W1/W2 — zewnętrzny (2026-10-14)</h3>
+</details>
+<details class="lk-log"><summary>AUDYT W1/W2 — zewnętrzny (2026-10-14)</summary>
 <p>Zastosowano (po sprawdzeniu w pliku):
 - usunięto zduplikowany klucz <code>lead:</code> (był dwa razy);
 - stan lekcji zmieniono na stan audytu, bez deklaracji „W1 FULL”;
@@ -1362,7 +1420,10 @@ Uzasadnienie: Mętnienie to fakt zmysłowy; nazwa substancji to interpretacja. (
 - „brak notatki o błędach systematycznych/losowych” — obecne w sekcji o błędach pomiaru;
 - „brak wpisu o ślepej próbie” — był, zdanie doprecyzowano zamiast dublować.</p>
 <p>Do zrobienia: pełny W1 FULL linia po linii (bez tego lekcja nie dostaje oznaczenia FULL).</p>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><!--LK-NAV--></nav>
 <footer class="footer"><p><strong>CHEMIA LAB01 v1.0</strong> · Doświadczenia · 2026</p></footer>
 </main>
 <script>
@@ -1375,16 +1436,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1404,17 +1477,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1423,7 +1513,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1435,7 +1525,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);
@@ -1467,7 +1557,7 @@ CHE.LITE_MOUNT();
 /* nawigacja.js — hamburger ze spisem treści + zakładka czytania (wspólne: lekcje CHE z silnikiem i lekcje „lite”). */
 /* pływający hamburger (lewy górny róg): wysuwany spis treści z linków .toc-links lekcji, podświetla bieżącą sekcję (2026-10-11) */
 (function(){
-function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab'))return;
+function init(){var root=document.querySelector('.che-lfs-lesson')||document,src=root.querySelector('.toc-links');if(!src||document.getElementById('che-toc-fab')||document.querySelector('.lk-bar'))return;   /* wspólny szablon ma „Spis” w pasku */
  var fab=document.createElement('button');fab.id='che-toc-fab';fab.type='button';fab.className='che-toc-fab';fab.setAttribute('aria-label','Spis treści');fab.setAttribute('aria-expanded','false');fab.setAttribute('aria-controls','che-toc-drawer');fab.innerHTML='<span></span><span></span><span></span>';
  var ov=document.createElement('div');ov.className='che-toc-ov';
  var dr=document.createElement('aside');dr.id='che-toc-drawer';dr.className='che-toc-drawer';dr.setAttribute('aria-label','Spis treści');dr.setAttribute('aria-hidden','true');

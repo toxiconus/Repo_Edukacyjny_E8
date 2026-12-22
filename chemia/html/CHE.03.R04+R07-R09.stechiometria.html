@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.03.R04+R07-R09.stechiometria">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>R04; R07–R09 · LEKCJA L009 — STECHIOMETRIA</title>
+<title>R04; R07–R09 · Stechiometria</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -653,10 +710,10 @@ main li,main p{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">R04; R07–R09 LEKCJA L009 — STECHIOMETRIA</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">R04; R07–R09 Stechiometria</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Chemia, lekcja R04; R07–R09</div><h1>LEKCJA L009 — STECHIOMETRIA</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L009 — STECHIOMETRIA</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">L009 — Stechiometria</a><a class="toc-link" href="#s4">JAK PRACOWAĆ Z TĄ LEKCJĄ (INSTRUKCJA OBSŁUGI MÓZGU)</a><a class="toc-link" href="#s5">FILOZOFIA (STAŁA)</a><a class="toc-link" href="#s6">POZIOMY (STAŁE)</a><a class="toc-link" href="#s7">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s8">1. CEL LEKCJI</a><a class="toc-link" href="#s9">2. ŚCIĄGA</a><a class="toc-link" href="#s10">3. WZORY — PRZYPOMNIENIE (z L001, L008)</a><a class="toc-link" href="#s11">4. DOŚWIADCZENIE MODEL</a><a class="toc-link" href="#s12">5. ZASTOSOWANIA — STECHIOMETRIA W PRAKTYCE</a><a class="toc-link" href="#s13">6. PRZYKŁADY OBLICZEŃ (rozwiązane krok po kroku)</a><a class="toc-link" href="#s14">7. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s15">8. ĆWICZENIA</a><a class="toc-link" href="#s16">9. ODPOWIEDZI</a><a class="toc-link" href="#s17">10. FISZKI (22)</a><a class="toc-link" href="#s18">11. TEST KOŃCOWY (L009)</a><a class="toc-link" href="#s19">12. CHECKLISTA</a><a class="toc-link" href="#s20">13. SYSTEM POWTÓREK</a><a class="toc-link" href="#s21">14. MAPA MYŚLI</a><a class="toc-link" href="#s22">15. CO DALEJ?</a><a class="toc-link" href="#s23">16. SŁOWNIK</a><a class="toc-link" href="#s24">17. DODATEK C — FORMAT DOŚWIADCZENIA</a><a class="toc-link" href="#s25">18. DODATEK D — FORMAT KLINIKI</a><a class="toc-link" href="#s26">19. DODATEK E — WARSTWA EXTRA</a><a class="toc-link" href="#s27">20. DEFINICJE JEDNYM ZDANIEM</a><a class="toc-link" href="#s28">22. SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</a><a class="toc-link" href="#s29">23. STATUS LEKCJI</a><a class="toc-link" href="#s30">UZUPEŁNIENIE egzaminacyjne (doklejone do L009)</a><a class="toc-link" href="#s31">UZUPEŁNIENIE wizualne L009 (audyt plus.md — doklejone)</a><a class="toc-link" href="#s32">DOPRECYZOWANIA I CIEKAWOSTKI L009 (przegląd mer. — doklejone)</a><a class="toc-link" href="#s33">UZUPEŁNIENIE KANONICZNE W8 — MOL, STECHIOMETRIA I WYDAJNOŚĆ</a><a class="toc-link" href="#s34">W23 — stechiometria (2026-10-09, GPT-6)</a></nav></details>
+<section class="hero card"><div class="hero-kicker">Chemia, lekcja R04; R07–R09</div><h1>Stechiometria</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L009 — STECHIOMETRIA</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">L009 — Stechiometria</a><a class="toc-link" href="#s4">JAK PRACOWAĆ Z TĄ LEKCJĄ (INSTRUKCJA OBSŁUGI MÓZGU)</a><a class="toc-link" href="#s5">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s6">1. CEL LEKCJI</a><a class="toc-link" href="#s7">2. ŚCIĄGA</a><a class="toc-link" href="#s8">3. WZORY — PRZYPOMNIENIE (z L001, L008)</a><a class="toc-link" href="#s9">4. DOŚWIADCZENIE MODEL</a><a class="toc-link" href="#s10">5. ZASTOSOWANIA — STECHIOMETRIA W PRAKTYCE</a><a class="toc-link" href="#s11">6. PRZYKŁADY OBLICZEŃ (rozwiązane krok po kroku)</a><a class="toc-link" href="#s12">7. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s13">8. ĆWICZENIA</a><a class="toc-link" href="#s14">9. ODPOWIEDZI</a><a class="toc-link" href="#s15">10. FISZKI (22)</a><a class="toc-link" href="#s16">11. TEST KOŃCOWY (L009)</a><a class="toc-link" href="#s17">12. CHECKLISTA</a><a class="toc-link" href="#s18">13. SYSTEM POWTÓREK</a><a class="toc-link" href="#s19">14. MAPA MYŚLI</a><a class="toc-link" href="#s20">15. CO DALEJ?</a><a class="toc-link" href="#s21">16. SŁOWNIK</a><a class="toc-link" href="#s22">17. DODATEK C — FORMAT DOŚWIADCZENIA</a><a class="toc-link" href="#s23">18. DODATEK D — FORMAT KLINIKI</a><a class="toc-link" href="#s24">19. DODATEK E — WARSTWA EXTRA</a><a class="toc-link" href="#s25">20. DEFINICJE JEDNYM ZDANIEM</a><a class="toc-link" href="#s26">22. SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</a><a class="toc-link" href="#s27">UZUPEŁNIENIE egzaminacyjne (doklejone do L009)</a><a class="toc-link" href="#s28">UZUPEŁNIENIE wizualne L009 (audyt plus.md — doklejone)</a><a class="toc-link" href="#s29">DOPRECYZOWANIA I CIEKAWOSTKI L009 (przegląd mer. — doklejone)</a><a class="toc-link" href="#s30">UZUPEŁNIENIE KANONICZNE W8 — MOL, STECHIOMETRIA I WYDAJNOŚĆ</a><a class="toc-link" href="#s31">W23 — stechiometria (2026-10-09, GPT-6)</a></nav></details>
 <!-- ==================== BEGIN L009 ==================== -->
 <section id="s1">
 <div class="part-heading">LEKCJA L009 — STECHIOMETRIA</div>
@@ -705,34 +762,6 @@ Poprzednia lekcja: L008 (stężenia) · Następna: L010 (redoks)</p>
 <hr class="lk-hr"/>
 </section>
 <section id="s5">
-<div class="part-heading">FILOZOFIA (STAŁA)</div>
-<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić&quot;&#10;ROZSZERZENIE    →  „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH   →  „potrafię połączyć&quot;&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić&quot;</code></pre>
-<p><strong>Tempo pracy:</strong> dowolne. Bez paska postępu.</p>
-<p><strong>Zasada zwiększania trudności:</strong>
-rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
-<p><strong>Stała warstwa „KLINIKA BŁĘDÓW":</strong>
-Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
-(Realizacja: sekcja 7 — Klinika 2.0.)</p>
-<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
-· fakt chemiczny
-· uproszczenie szkolne
-· wskazówka egzaminacyjna
-· uwaga (pułapka)</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading">POZIOMY (STAŁE)</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><strong>PODSTAWA</strong></td><td>na lekcji i sprawdzianie</td></tr>
-<tr><td><strong>ROZSZERZENIE</strong></td><td>utrwalenie, egzamin</td></tr>
-<tr><td><strong>DLA AMBITNYCH</strong></td><td>dlaczego / kontekst</td></tr>
-<tr><td><strong>ZAAWANSOWANY</strong></td><td>mechanizmy, most do L013</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
 <div class="part-heading">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</div>
 <p>Z L001:
 - Masa atomowa, masa cząsteczkowa
@@ -751,7 +780,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Proporcje</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s8">
+<section id="s6">
 <div class="part-heading"><span class="part-num">1</span> CEL LEKCJI</div>
 <p>Po tej lekcji umiesz:</p>
 <ul>
@@ -766,7 +795,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s9">
+<section id="s7">
 <div class="part-heading"><span class="part-num">2</span> ŚCIĄGA</div>
 <h3>Definicja</h3>
 <p><strong>Stechiometria</strong> — dział chemii zajmujący się ilościowymi zależnościami między substratami i produktami reakcji.</p>
@@ -904,7 +933,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <p>W praktyce: masa substratów = masa produktów + ewentualne straty.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s10">
+<section id="s8">
 <div class="part-heading"><span class="part-num">3</span> WZORY — PRZYPOMNIENIE (z L001, L008)</div>
 <p><strong>Mol i masa:</strong>
 - n = m/M
@@ -928,7 +957,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - R = 8,314 J/(mol·K)</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s11">
+<section id="s9">
 <div class="part-heading"><span class="part-num">4</span> DOŚWIADCZENIE MODEL</div>
 <h3>Doświadczenie 1: Spalanie magnezu</h3>
 <p><strong>Problem:</strong> Ile gramów MgO powstanie ze spalenia 1,2 g Mg?
@@ -959,7 +988,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Nie: „Obserwacja: CO₂".</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s12">
+<section id="s10">
 <div class="part-heading"><span class="part-num">5</span> ZASTOSOWANIA — STECHIOMETRIA W PRAKTYCE</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Kontekst</th><th>Zastosowanie</th></tr></thead>
@@ -973,7 +1002,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s13">
+<section id="s11">
 <div class="part-heading"><span class="part-num">6</span> PRZYKŁADY OBLICZEŃ (rozwiązane krok po kroku)</div>
 <h3>Przykład 1: masa → masa</h3>
 <p><strong>Dane:</strong> Ile gramów H₂O powstanie ze spalenia 4 g H₂?</p>
@@ -1074,7 +1103,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <p><strong>Odpowiedź:</strong> 50 cm³ roztworu NaOH.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s14">
+<section id="s12">
 <div class="part-heading"><span class="part-num">7</span> KLINIKA BŁĘDÓW (KLINIKA 2.0)</div>
 <h3>Tabela błędów</h3>
 <div class="table-wrap"><table>
@@ -1143,7 +1172,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s15">
+<section id="s13">
 <div class="part-heading"><span class="part-num">8</span> ĆWICZENIA</div>
 <h3>8.1. Mini-check (5 pytań)</h3>
 <ol>
@@ -1174,7 +1203,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Ile gramów w 0,25 mola H₂SO₄? (M = 98)</li>
 </ol>
 <p><strong>B. Trening</strong></p>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li>Ile gramów H₂O powstanie ze spalenia 4 g H₂?</li>
 <li>Ile gramów MgO powstanie ze spalenia 6 g Mg?</li>
 <li>Ile dm³ CO₂ powstanie z rozkładu 20 g CaCO₃?</li>
@@ -1183,7 +1212,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Teoretycznie 40 g, otrzymano 32 g — wydajność?</li>
 </ol>
 <p><strong>C. Ambitne</strong></p>
-<ol start="13">
+<ol start="13" style="--od:13">
 <li>Ile cm³ HCl o Cm = 2 mol/dm³ potrzeba do zobojętnienia 100 cm³ NaOH o Cm = 1 mol/dm³?</li>
 <li>10 g mieszaniny CaCO₃ + NaCl → HCl → 2,24 dm³ CO₂ (n). Ile % CaCO₃?</li>
 <li>Ile dm³ H₂ (warunki normalne) powstanie z 6,5 g Zn + HCl?</li>
@@ -1191,7 +1220,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>8 g S + 8 g O₂ → SO₂. Reagent ograniczający? Ile SO₂?</li>
 </ol>
 <p><strong>D. Zaawansowane</strong></p>
-<ol start="18">
+<ol start="18" style="--od:18">
 <li>Ile dm³ CO₂ (25°C, 1013 hPa) powstanie ze spalenia 1 mola CH₄?</li>
 <li>Oblicz wydajność, jeśli z 10 g CaCO₃ otrzymano 4 g CaO.</li>
 <li>Ile gramów Na₂SO₄ powstanie z 50 cm³ H₂SO₄ o Cm = 2 mol/dm³ + NaOH?</li>
@@ -1220,7 +1249,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s16">
+<section id="s14">
 <div class="part-heading"><span class="part-num">9</span> ODPOWIEDZI</div>
 <h3>Mini-check</h3>
 <ol>
@@ -1240,7 +1269,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>24,5 g</li>
 </ol>
 <h3>Ćwiczenia B</h3>
-<ol start="7">
+<ol start="7" style="--od:7">
 <li>36 g</li>
 <li>10 g</li>
 <li>4,48 dm³</li>
@@ -1249,7 +1278,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>80%</li>
 </ol>
 <h3>Ćwiczenia C</h3>
-<ol start="13">
+<ol start="13" style="--od:13">
 <li>50 cm³</li>
 <li>100% CaCO₃ (10 g)</li>
 <li>2,24 dm³</li>
@@ -1260,14 +1289,14 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>14,2 g Na₂SO₄ (n(H₂SO₄) = 0,1 mol → n(Na₂SO₄) = 0,1 mol → m = 0,1·142 = 14,2 g)</li>
 </ol>
 <h3>Ćwiczenia D</h3>
-<ol start="18">
+<ol start="18" style="--od:18">
 <li>V = (1·8,314·298)/101300 ≈ 0,02445 m³ ≈ 24,45 dm³</li>
 <li>~71,4%</li>
 <li>14,2 g Na₂SO₄</li>
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s17">
+<section id="s15">
 <div class="part-heading"><span class="part-num">10</span> FISZKI (22)</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
@@ -1297,7 +1326,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s18">
+<section id="s16">
 <div class="part-heading"><span class="part-num">11</span> TEST KOŃCOWY (L009)</div>
 <ol>
 <li>Ile moli w 54 g H₂O?</li>
@@ -1312,7 +1341,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s19">
+<section id="s17">
 <div class="part-heading"><span class="part-num">12</span> CHECKLISTA</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Temat</th><th>Musisz umieć</th></tr></thead>
@@ -1328,7 +1357,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s20">
+<section id="s18">
 <div class="part-heading"><span class="part-num">13</span> SYSTEM POWTÓREK</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Kiedy</th><th>Co powtarzać</th><th>Jak długo</th></tr></thead>
@@ -1346,18 +1375,18 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 3. Co mnie zaskoczyło?</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s21">
+<section id="s19">
 <div class="part-heading"><span class="part-num">14</span> MAPA MYŚLI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>STECHIOMETRIA&#10;├── MOL&#10;│   ├── n = m/M&#10;│   └── N = n·N_A&#10;├── MASA MOLOWA&#10;│   └── M = suma mas atomowych&#10;├── OBJĘTOŚĆ MOLOWA GAZÓW&#10;│   ├── V = n·22,4 (warunki normalne)&#10;│   └── pV = nRT (inne warunki)&#10;├── OBLICZENIA Z RÓWNAŃ&#10;│   ├── równanie + bilans&#10;│   ├── proporcje molowe&#10;│   └── przeliczanie na masę/objętość&#10;├── NADMIAR/NIEDOMIAR&#10;│   └── reagent ograniczający&#10;├── WYDAJNOŚĆ&#10;│   └── W = (rzecz/teor)·100%&#10;└── PRAWO ZACHOWANIA MASY&#10;    └── substraty = produkty</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s22">
+<section id="s20">
 <div class="part-heading"><span class="part-num">15</span> CO DALEJ?</div>
 <p><strong>L010 — Redoks</strong> : utlenianie, redukcja, utleniacz, reduktor, bilans elektronowy.</p>
 <p>Most: stechiometria to podstawa redoks (obliczenia z wymianą elektronów).</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s23">
+<section id="s21">
 <div class="part-heading"><span class="part-num">16</span> SŁOWNIK</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pojęcie</th><th>Definicja</th></tr></thead>
@@ -1374,7 +1403,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s24">
+<section id="s22">
 <div class="part-heading"><span class="part-num">17</span> DODATEK C — FORMAT DOŚWIADCZENIA</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>Problem → Hipoteza → Sprzęt → Obserwacja → Wniosek → Równanie → BHP</code></pre>
 <p><strong>Obserwacja ≠ wniosek.</strong>
@@ -1383,13 +1412,13 @@ Wniosek: powstaje CO₂ (potwierdzone mętnieniem wody wapiennej).
 Nie: „Obserwacja: CO₂".</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s25">
+<section id="s23">
 <div class="part-heading"><span class="part-num">18</span> DODATEK D — FORMAT KLINIKI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>Błąd → Co nie tak? → Popraw → Reguła → Dlaczego? → Zadanie podobne → Pułapka</code></pre>
 <p>Pełna realizacja: sekcja 7 (Klinika 2.0).</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s26">
+<section id="s24">
 <div class="part-heading"><span class="part-num">19</span> DODATEK E — WARSTWA EXTRA</div>
 <h3>E.1. Równanie Clapeyrona</h3>
 <p><strong>pV = nRT</strong></p>
@@ -1435,7 +1464,7 @@ Nie: „Obserwacja: CO₂".</p>
 <p>L013 zawiera: stechiometria złożona, wydajność, nadmiar/niedomiar, równania redoks, elektrochemia.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s27">
+<section id="s25">
 <div class="part-heading"><span class="part-num">20</span> DEFINICJE JEDNYM ZDANIEM</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pojęcie</th><th>Definicja</th></tr></thead>
@@ -1449,24 +1478,12 @@ Nie: „Obserwacja: CO₂".</p>
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s28">
+<section id="s26">
 <div class="part-heading"><span class="part-num">22</span> SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>STECHIOMETRIA&#10;PODSTAWOWE WZORY:&#10;n = m/M&#10;m = n·M&#10;M = m/n&#10;N = n·N_A&#10;N_A = 6,02·10²³&#10;&#10;GAZY:&#10;V = n·22,4 (warunki normalne: 0°C, 1013 hPa)&#10;pV = nRT (inne warunki)&#10;&#10;OBLICZENIA Z RÓWNAŃ:&#10;1. Równanie + bilans&#10;2. n = m/M lub V/22,4&#10;3. Proporcja molowa (współczynniki)&#10;4. Przeliczenie na masę/objętość&#10;&#10;REAGENT OGRANICZAJĄCY:&#10;n / współczynnik → mniejszy wynik&#10;&#10;WYDAJNOŚĆ:&#10;W = (rzecz/teor)·100%&#10;&#10;PRAWO ZACHOWANIA MASY:&#10;m(substratów) = m(produktów)&#10;&#10;MASY MOLOWE:&#10;H₂O = 18; NaCl = 58,5; NaOH = 40;&#10;H₂SO₄ = 98; CaCO₃ = 100&#10;&#10;PUŁAPKI:&#10;- n = m/M (nie M/m)&#10;- V = n·22,4 (nie n/22,4)&#10;- 22,4 tylko w warunkach normalnych&#10;- reagent ograniczający decyduje o produkcie</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s29">
-<div class="part-heading"><span class="part-num">23</span> STATUS LEKCJI</div>
-<ul>
-<li>Wersja 1.0 (2026-09-12) — pełny MASTER.</li>
-<li>Napisana od zera jako brakująca lekcja.</li>
-<li>Zawiera: JAK PRACOWAĆ, FILOZOFIA, POZIOMY, KOMPAS, ŚCIĄGĘ rozbudowaną, DOŚWIADCZENIA (3), ZASTOSOWANIA, 10 rozwiązań krok po kroku, KLINIKĘ 2.0 (5 przykładów), ĆWICZENIA A/B/C/D, Interleaving, Drabinkę, Fiszki 22, System powtórek, Mapę myśli, SŁOWNIK, DODATKI C/D/E, Definicje, 10 zasad, Szybką ściągę, STATUS.</li>
-<li>Nadal wymaga: weryfikacji merytorycznej przed publikacją jako gotowy materiał egzaminacyjny.</li>
-</ul>
-<hr class="lk-hr"/>
-<p><strong>Koniec L009 MASTER v1.0</strong></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s30">
+<section id="s27">
 <div class="part-heading">UZUPEŁNIENIE egzaminacyjne (doklejone do L009)</div>
 <p>Stechiometria szkolna — proporcje z równania.</p>
 <h3>Ściąga 80/20</h3>
@@ -1497,11 +1514,8 @@ Nie: „Obserwacja: CO₂".</p>
 <li>Jednym zdaniem: po co uzgadniamy równanie przed liczeniem.</li>
 </ol>
 <p>Szkic: 1 2 mol. 2 4 g H₂ = 2 mol → 2 mol H₂O = 36 g. 3 H₂ niedomiar. 4 indeks to wzór związku. 5 0,1 mol. 6 współczynniki to stosunek moli.</p>
-<h3>Status doklejki</h3>
-<p>2026-09-12 · wcześniejsze sekcje bez zmian.</p>
-<hr class="lk-hr"/>
 </section>
-<section id="s31">
+<section id="s28">
 <div class="part-heading">UZUPEŁNIENIE wizualne L009 (audyt plus.md — doklejone)</div>
 <h3>Flowchart</h3>
 <p>1 uzgodnij równanie → 2 dane na mole → 3 stosunek współczynników → 4 wynik w żądanej jednostce.</p>
@@ -1512,7 +1526,7 @@ Nie: „Obserwacja: CO₂".</p>
 <p>Łańcuch reakcji: śledź mole siarki / H₂SO₄ przez etapy; nie zgaduj mas „na oko”.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s32">
+<section id="s29">
 <div class="part-heading">DOPRECYZOWANIA I CIEKAWOSTKI L009 (przegląd mer. — doklejone)</div>
 <p>N_A (2019) = 6,02214076·10²³ mol⁻¹; szkolnie 6,02·10²³.
 V_m ≈ 22,4 dm³/mol dla <strong>gazu doskonałego w warunkach normalnych</strong> (0 °C, 1013,25 hPa), dokładniej ~22,4 dm³.
@@ -1527,7 +1541,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 </ul>
 <!-- ==================== END L009 ==================== -->
 </section>
-<section id="s33">
+<section id="s30">
 <div class="part-heading">UZUPEŁNIENIE KANONICZNE W8 — MOL, STECHIOMETRIA I WYDAJNOŚĆ</div>
 <h3><span class="level-badge level-extra">AMBITNE</span> Mol i masa molowa</h3>
 <p>Mol jest jednostką ilości substancji. Jeden mol zawiera dokładnie 6,02214076·10²³ określonych obiektów elementarnych. Liczba Avogadra ma jednostkę mol⁻¹. Zawsze określ, czy liczysz mole atomów, cząsteczek, jonów czy jednostek wzoru. Masa molowa M to masa jednego mola określonych obiektów i ma jednostkę g/mol; nie jest masą jednej cząsteczki. Dla związku jonowego mówimy precyzyjnie o molu jednostek wzoru.</p>
@@ -1544,10 +1558,55 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <li>Ile atomów tlenu przypada na 2 mole CO₂? <strong>4 mole atomów O, czyli około 2,41·10²⁴ atomów.</strong></li>
 <li>Jeżeli uzyskano 8 g produktu, a teoretycznie mogło powstać 10 g, wydajność wynosi <strong>80%</strong>.</li>
 </ol>
+</section>
+<section id="s31">
+<div class="part-heading">W23 — stechiometria (2026-10-09, GPT-6)</div>
+<p>Sprawdzono wybrane przykłady reagenta ograniczającego, nadmiaru i wydajności. Wyniki dotyczą wskazanych zadań; pełna walidacja wszystkich rachunków i kluczy pozostaje otwarta.</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>5 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>FILOZOFIA (STAŁA)</summary>
+<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić&quot;&#10;ROZSZERZENIE    →  „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH   →  „potrafię połączyć&quot;&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić&quot;</code></pre>
+<p><strong>Tempo pracy:</strong> dowolne. Bez paska postępu.</p>
+<p><strong>Zasada zwiększania trudności:</strong>
+rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
+<p><strong>Stała warstwa „KLINIKA BŁĘDÓW":</strong>
+Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
+(Realizacja: sekcja 7 — Klinika 2.0.)</p>
+<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
+· fakt chemiczny
+· uproszczenie szkolne
+· wskazówka egzaminacyjna
+· uwaga (pułapka)</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>POZIOMY (STAŁE)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
+<tbody>
+<tr><td><strong>PODSTAWA</strong></td><td>na lekcji i sprawdzianie</td></tr>
+<tr><td><strong>ROZSZERZENIE</strong></td><td>utrwalenie, egzamin</td></tr>
+<tr><td><strong>DLA AMBITNYCH</strong></td><td>dlaczego / kontekst</td></tr>
+<tr><td><strong>ZAAWANSOWANY</strong></td><td>mechanizmy, most do L013</td></tr>
+</tbody></table></div>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>STATUS LEKCJI</summary>
+<ul>
+<li>Wersja 1.0 (2026-09-12) — pełny MASTER.</li>
+<li>Napisana od zera jako brakująca lekcja.</li>
+<li>Zawiera: JAK PRACOWAĆ, FILOZOFIA, POZIOMY, KOMPAS, ŚCIĄGĘ rozbudowaną, DOŚWIADCZENIA (3), ZASTOSOWANIA, 10 rozwiązań krok po kroku, KLINIKĘ 2.0 (5 przykładów), ĆWICZENIA A/B/C/D, Interleaving, Drabinkę, Fiszki 22, System powtórek, Mapę myśli, SŁOWNIK, DODATKI C/D/E, Definicje, 10 zasad, Szybką ściągę, STATUS.</li>
+<li>Nadal wymaga: weryfikacji merytorycznej przed publikacją jako gotowy materiał egzaminacyjny.</li>
+</ul>
+<hr class="lk-hr"/>
+<p><strong>Koniec L009 MASTER v1.0</strong></p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>Status doklejki</summary>
+<p>2026-09-12 · wcześniejsze sekcje bez zmian.</p>
+<hr class="lk-hr"/>
+</details>
 <details class="lk-log"><summary>AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)</summary>
-<h3>AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)</h3>
 <p class="mini-note">Źródło: <code>chemia/plany/audyty/W1_perplexityR03-R09₂026-10-09.md</code>. Weryfikacja treści wysłanego zapisu, nie zakresu.</p>
-<h3>R04 — Mol i masa molowa (w audycie: R06)</h3>
+<h4>R04 — Mol i masa molowa (w audycie: R06)</h4>
 <p class="mini-note">Uwaga przy scalaniu: Mol i masa molowa — poziom LO / konkurs (poza podstawą SP). W lekcji używać nazwy „tlenek węgla(IV)” zamiast „dwutlenek węgla”.</p>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
@@ -1599,7 +1658,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <p>m=0,25·100=25 g</p>
 <p>3.</p>
 <p>M(Na₂CO₃)=2·23+12+3·16=106 g/mol</p>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>W jednej cząsteczce są 2 atomy tlenu, więc:</li>
 </ol>
 <p>2 mol CO₂→4 mol atomów O</p>
@@ -1607,7 +1666,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <p>4NA≈2,41·10²⁴</p>
 <p>5.</p>
 <p>n=18 / 18=1 mol</p>
-<h3>R07 — Stechiometria reakcji</h3>
+<h4>R07 — Stechiometria reakcji</h4>
 <p class="mini-note">Uwaga przy scalaniu: Na poziomie SP obliczenia stechiometryczne prowadzi się na masach (stosunek mas z równania); wersja na molach — dla ambitnych/konkurs.</p>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
@@ -1657,7 +1716,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <p>m(MgO)=0,5·40=20 g</p>
 <p>3.</p>
 <p>3 mol CH₄→6 mol O₂</p>
-<h3>R08 — Reagent ograniczający</h3>
+<h4>R08 — Reagent ograniczający</h4>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
 <ul>
@@ -1700,7 +1759,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 </ol>
 <p>N₂+3H₂→2NH₃</p>
 <p>wskaż reagent ograniczający, gdy dostępne są 2 mole N₂ i 3 mole H₂.</p>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>W reakcji:</li>
 </ol>
 <p>2Mg+O₂→2MgO</p>
@@ -1710,7 +1769,7 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <li>Do 2 moli N₂ potrzeba 6 moli H₂, więc ograniczający jest wodór. Powstaną 2 mole NH₃.</li>
 <li>Do 3 moli Mg potrzeba 1,5 mola O₂, więc ograniczający jest magnez. Powstaną 3 mole MgO, a pozostanie 0,5 mola O₂.</li>
 </ol>
-<h3>R09 — Wydajność reakcji</h3>
+<h4>R09 — Wydajność reakcji</h4>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
 <ul>
@@ -1739,10 +1798,10 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <p>η=42,5 / 50·100%=85%</p>
 <p>2.</p>
 <p>m(rzecz) =0,75·80=60 g</p>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>Produkt mógł zawierać wodę lub zanieczyszczenia, masa mogła być błędnie zmierzona albo obliczenia były niepoprawne.</li>
 </ol>
-<h3>Poprawki wspólne R03–R09</h3>
+<h4>Poprawki wspólne R03–R09</h4>
 <ol>
 <li>Zawsze odróżniaj masę roztworu od masy rozpuszczalnika.</li>
 <li>Przy stężeniu molowym używaj objętości całego roztworu.</li>
@@ -1756,11 +1815,9 @@ Wydajność = m_rzecz / m_teor · 100%. Reagent ograniczający = ten, który pie
 <li>Wynik zawsze zapisuj z jednostką i kontroluj jego sens fizyczny.</li>
 </ol>
 </details>
+</details>
 </section>
-<section id="s34">
-<div class="part-heading">W23 — stechiometria (2026-10-09, GPT-6)</div>
-<p>Sprawdzono wybrane przykłady reagenta ograniczającego, nadmiaru i wydajności. Wyniki dotyczą wskazanych zadań; pełna walidacja wszystkich rachunków i kluczy pozostaje otwarta.</p>
-</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="CHE.03.R03+R05.stezenia.html"><small>Poprzednia</small>Stężenia roztworów</a><a class="lk-nast" href="CHE.04.J00.mapa_bloku_J.html"><small>Następna</small>Mapa, test końcowy i most bloku J01–J06</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -1773,16 +1830,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1802,17 +1871,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1821,7 +1907,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1833,7 +1919,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

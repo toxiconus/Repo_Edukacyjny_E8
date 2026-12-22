@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="bio">
+<html lang="pl" data-przedmiot="bio" data-lekcja="bio/BIO.01.L007.oddychanie_komorkowe_skad_komorka_bierze">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;
@@ -780,26 +837,13 @@ animation:bio-drift 60s linear infinite}
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L007 Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Biologia, lekcja L007</div><h1>Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</a><a class="toc-link" href="#s2">L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</a><a class="toc-link" href="#s3">LEKCJA KANONICZNA — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</a></nav></details>
 <section id="s1">
 <div class="part-heading">L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</div>
-<h3>KARTA LEKCJI L007</h3>
-<ul>
-<li>Numer: L007</li>
-<li>Tytuł: Oddychanie komórkowe — skąd komórka bierze użyteczną energię?</li>
-<li>Dział: Fizjologia i metabolizm</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L006 · Następna: L008</li>
-<li>Status treści: po audycie redakcyjnym i merytorycznym; przed niezależną recenzją nauczycielską</li>
-<li>Status HTML: brak HTML; plik jest źródłem treści i specyfikacji wizualnej</li>
-<li>Zasada redakcyjna: archiwum oryginału zachowano na końcu; sekcje 0–22 są wersją kanoniczną</li>
-</ul>
-<h3>0. MAPA LEKCJI I WARSTWA WIZUALNA</h3>
-<p><strong>Pytanie centralne:</strong> Jak energia ze związków organicznych staje się dostępna do pracy komórki?</p>
-<p><strong>Główny schemat:</strong> <code>glukoza + O₂ → CO₂ + H₂O + energia przekazana m.in. do ATP</code> — z dopiskiem, że to zapis sumaryczny oddychania tlenowego.
-<strong>Schemat komórki:</strong> glikoliza w cytozolu; u eukariontów dalsze główne etapy oddychania tlenowego związane z mitochondrium. Nie rysować mitochondrium jako miejsca każdego etapu.
-<strong>Porównanie:</strong> fotosynteza, oddychanie tlenowe, fermentacja i wymiana gazowa muszą mieć oddzielne definicje.
-<strong>Pułapka wizualna:</strong> ATP to przenośnik energii wykorzystywany przez komórkę, a nie „energia sama w sobie” ani długoterminowy magazyn całej energii organizmu.</p>
+<div class="card card-understand">
+<span class="card-label">Pytanie lekcji</span>
+<p>Jak energia ze związków organicznych staje się dostępna do pracy komórki?</p>
+</div>
 <h3>1. Problem na początek</h3>
 <p>Komórka musi budować swoje składniki, transportować substancje, naprawiać struktury i czasem się poruszać. Skąd bierze energię do tych zadań, skoro sama glukoza nie jest bezpośrednio wykorzystywana w każdej reakcji?</p>
 <h3>2. Podstawa E8 — czym jest oddychanie komórkowe?</h3>
@@ -979,7 +1023,26 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 </ul>
 <h3>22. Zastosowanie w życiu</h3>
 <p>Podczas wysiłku mięśnie szybciej zużywają ATP i muszą je odtwarzać. Układ krążenia i oddechowy wspierają dostarczanie tlenu oraz substratów i usuwanie produktów przemian. Zwiększone oddychanie i tętno są częścią odpowiedzi całego organizmu, a nie samym oddychaniem komórkowym.</p>
-<h3>AUDYT KOŃCOWY L007</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>6 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>KARTA LEKCJI L007</summary>
+<ul>
+<li>Numer: L007</li>
+<li>Tytuł: Oddychanie komórkowe — skąd komórka bierze użyteczną energię?</li>
+<li>Dział: Fizjologia i metabolizm</li>
+<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
+<li>Poprzednia: L006 · Następna: L008</li>
+<li>Status treści: po audycie redakcyjnym i merytorycznym; przed niezależną recenzją nauczycielską</li>
+<li>Status HTML: brak HTML; plik jest źródłem treści i specyfikacji wizualnej</li>
+<li>Zasada redakcyjna: archiwum oryginału zachowano na końcu; sekcje 0–22 są wersją kanoniczną</li>
+</ul>
+</details>
+<details class="lk-log"><summary>MAPA LEKCJI I WARSTWA WIZUALNA</summary>
+<p><strong>Główny schemat:</strong> <code>glukoza + O₂ → CO₂ + H₂O + energia przekazana m.in. do ATP</code> — z dopiskiem, że to zapis sumaryczny oddychania tlenowego.
+<strong>Schemat komórki:</strong> glikoliza w cytozolu; u eukariontów dalsze główne etapy oddychania tlenowego związane z mitochondrium. Nie rysować mitochondrium jako miejsca każdego etapu.
+<strong>Porównanie:</strong> fotosynteza, oddychanie tlenowe, fermentacja i wymiana gazowa muszą mieć oddzielne definicje.
+<strong>Pułapka wizualna:</strong> ATP to przenośnik energii wykorzystywany przez komórkę, a nie „energia sama w sobie” ani długoterminowy magazyn całej energii organizmu.</p>
+</details>
+<details class="lk-log"><summary>AUDYT KOŃCOWY L007</summary>
 <ul>
 <li><strong>Poprawiono:</strong> nieprecyzyjne utożsamianie oddychania z wymianą gazową; uproszczone określenie roli tlenu; zbyt skrótowe ujęcie ATP; niepełną lokalizację etapów procesu.</li>
 <li><strong>Uzupełniono:</strong> funkcje ATP, glikolizę i mitochondria, oddychanie bakterii, fermentację, rośliny oddychające nocą, ograniczenia równania sumarycznego i test z kluczem.</li>
@@ -988,12 +1051,11 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <li><strong>Do dalszej kontroli:</strong> niezależna recenzja nauczycielska i sprawdzenie renderowania HTML.</li>
 </ul>
 <hr class="lk-hr"/>
-<h3>ARCHIWUM MATERIAŁU ŹRÓDŁOWEGO — L007</h3>
+</details>
+<details class="lk-log"><summary>ARCHIWUM MATERIAŁU ŹRÓDŁOWEGO — L007</summary>
 <p>Poniżej zachowano oryginalny plik z paczki wejściowej, łącznie ze szkicem oraz wcześniejszą wersją kanoniczną. To archiwum nie jest drugą ścieżką nauki.</p>
-</section>
-<section id="s2">
-<div class="part-heading">L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</div>
-<h3>KARTA LEKCJI L007</h3>
+<h4>L007 — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</h4>
+<h4>KARTA LEKCJI L007</h4>
 <ul>
 <li>Numer: L007</li>
 <li>Tytuł roboczy: Oddychanie komórkowe (szkic)</li>
@@ -1005,18 +1067,18 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
 <li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
 </ul>
-<h3>WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</h3>
+<h4>WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</h4>
 <p><strong>Główny diagram porównawczy:</strong> fotosynteza ↔ oddychanie komórkowe.
 <strong>Schemat etapów:</strong> <code>glukoza → glikoliza w cytozolu → dalsze etapy u eukariontów głównie w mitochondriach</code>.
 <strong>Wyróżnienie:</strong> ATP jako nośnik energii, nie „energia sama w sobie”.</p>
-<h3>1. Oddychanie komórkowe</h3>
+<h4>1. Oddychanie komórkowe</h4>
 <p>Oddychanie komórkowe to zespół procesów, w których energia zgromadzona w związkach organicznych jest uwalniana i wykorzystywana m.in. do wytwarzania ATP.</p>
 <h4>Zapis sumaryczny oddychania tlenowego</h4>
 <p><code>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energia</code></p>
-<h3>2. Gdzie zachodzi?</h3>
+<h4>2. Gdzie zachodzi?</h4>
 <p>Pierwszy etap — glikoliza — zachodzi w cytozolu. U eukariontów dalsze główne etapy oddychania tlenowego zachodzą w mitochondriach.</p>
 <p>Bakterie nie mają mitochondriów, ale mogą prowadzić oddychanie komórkowe z wykorzystaniem struktur błonowych swojej komórki.</p>
-<h3>3. Fotosynteza a oddychanie</h3>
+<h4>3. Fotosynteza a oddychanie</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Cecha</th><th>Fotosynteza</th><th>Oddychanie tlenowe</th></tr></thead>
 <tbody>
@@ -1025,13 +1087,13 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <tr><td>tlen</td><td>może być produktem</td><td>jest substratem w oddychaniu tlenowym</td></tr>
 <tr><td>miejsce u roślin</td><td>chloroplasty</td><td>cytozol + mitochondria</td></tr>
 </tbody></table></div>
-<h3>4. Pułapka</h3>
+<h4>4. Pułapka</h4>
 <p>„Roślina w dzień oddycha, a w nocy fotosyntetyzuje” — <strong>błędnie</strong>. Fotosynteza wymaga odpowiednich warunków świetlnych, natomiast oddychanie komórkowe zachodzi stale.</p>
-<h3>5. Zadanie</h3>
+<h4>5. Zadanie</h4>
 <p>Dlaczego komórka mięśniowa potrzebuje ATP?</p>
 <h4>Odpowiedź</h4>
 <p>ATP dostarcza energii potrzebnej do wielu procesów komórkowych, m.in. pracy białek kurczliwych podczas skurczu.</p>
-<h3>6. MINI-CHECK</h3>
+<h4>6. MINI-CHECK</h4>
 <ol>
 <li>Co jest głównym źródłem energii chemicznej wykorzystywanej do syntezy ATP w oddychaniu?</li>
 <li>Gdzie zachodzi glikoliza?</li>
@@ -1039,7 +1101,7 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <li>Czy rośliny oddychają?</li>
 <li>Czy fotosynteza i oddychanie to ten sam proces?</li>
 </ol>
-<h3>7. Fiszki</h3>
+<h4>7. Fiszki</h4>
 <ul>
 <li><strong>ATP:</strong> związek wykorzystywany przez komórkę do przenoszenia i udostępniania energii.</li>
 <li><strong>Glikoliza:</strong> pierwszy etap rozkładu glukozy, zachodzący w cytozolu.</li>
@@ -1048,35 +1110,33 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <hr class="lk-hr"/>
 <!-- ==================== END L007 ==================== -->
 <!-- ==================== BEGIN L008 ==================== -->
-<h3>MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</h3>
+<h4>MATERIAŁ ZACHOWANY ZE SZKICU — archiwum robocze</h4>
 <p>Poniżej zachowano wcześniejszą treść, aby nie utracić pomysłów i sformułowań źródłowych. Treść kanoniczna znajduje się w ponumerowanych sekcjach 1–22 powyżej/poniżej; w razie rozbieżności należy kierować się sekcjami kanonicznymi i audytem.</p>
 <hr class="lk-hr"/>
-</section>
-<section id="s3">
-<div class="part-heading">LEKCJA KANONICZNA — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</div>
-<h3>1. Pytanie przewodnie</h3>
+<h4>LEKCJA KANONICZNA — Oddychanie komórkowe: skąd komórka bierze użyteczną energię?</h4>
+<h4>1. Pytanie przewodnie</h4>
 <p>Dlaczego komórka potrzebuje pokarmu i tlenu, nawet gdy nie wykonuje widocznego ruchu?</p>
-<h3>2. Cele lekcji (+ 80/20)</h3>
+<h4>2. Cele lekcji (+ 80/20)</h4>
 <p>Po lekcji uczeń potrafi:
 - wyjaśnisz funkcję oddychania komórkowego;
 - odróżnisz oddychanie komórkowe od wymiany gazowej;
 - opiszesz rolę ATP;
 - porównasz ogólnie oddychanie tlenowe i procesy beztlenowe.</p>
 <p><strong>Zasada 80/20:</strong> najpierw opanuj definicje, kierunki zależności i umiejętność wyjaśnienia procesu własnymi słowami; dopiero potem szczegóły rozszerzone.</p>
-<h3>3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</h3>
+<h4>3. Co trzeba wiedzieć wcześniej (kompas) — [PRZYPOMNIENIE]</h4>
 <p>Przypomnij sobie budowę komórki, rolę DNA i białek oraz zasadę, że struktura biologiczna jest związana z funkcją. Jeśli pojęcie nie jest znane, wróć do odpowiedniej lekcji bazowej zamiast zgadywać.</p>
-<h3>4. Zacznij od problemu (hipoteza ucznia)</h3>
+<h4>4. Zacznij od problemu (hipoteza ucznia)</h4>
 <p><strong>Problem:</strong> Dlaczego komórka potrzebuje pokarmu i tlenu, nawet gdy nie wykonuje widocznego ruchu?</p>
 <p>Zapisz hipotezę w jednym lub dwóch zdaniach. Po lekcji sprawdź, które jej elementy potwierdza materiał, a które trzeba poprawić.</p>
-<h3>5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</h3>
+<h4>5. Ściąga — poziom podstawowy (+ mnemotechniki) — [PODSTAWA E8]</h4>
 <p>Oddychanie komórkowe to zestaw reakcji, w których komórka uwalnia energię ze związków organicznych i przekazuje jej część do ATP. Uproszczone równanie oddychania tlenowego: <strong>C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energia (część w ATP)</strong>. ATP jest przenośnikiem energii wykorzystywanym w wielu procesach komórki.</p>
-<h3>6. Wyjaśnienie od podstaw — [PODSTAWA E8]</h3>
+<h4>6. Wyjaśnienie od podstaw — [PODSTAWA E8]</h4>
 <p>Komórki potrzebują energii do syntezy związków, transportu aktywnego, ruchu, podziałów i utrzymania organizacji. W komórkach eukariotycznych glikoliza zachodzi w cytozolu, a dalsze etapy oddychania tlenowego są związane głównie z mitochondriami. Tlen jest końcowym akceptorem elektronów w łańcuchu oddechowym, a nie „paliwem” w takim sensie jak glukoza. Wymiana gazowa to pobieranie i oddawanie gazów przez organizm; oddychanie komórkowe to reakcje chemiczne wewnątrz komórek.</p>
-<h3>7. Poziom ambitny — [MASTER]</h3>
+<h4>7. Poziom ambitny — [MASTER]</h4>
 <p>Gdy brakuje tlenu, niektóre komórki mogą uzyskiwać ATP przez fermentację lub inne szlaki beztlenowe, ale zwykle z mniejszym zyskiem ATP z jednej cząsteczki glukozy niż przy oddychaniu tlenowym. U człowieka fermentacja mlekowa może zachodzić w określonych warunkach w mięśniach, a drożdże mogą prowadzić fermentację alkoholową. Nie należy utożsamiać fermentacji z samym brakiem oddychania ani zakładać, że każda komórka działa identycznie.</p>
-<h3>8. Poziom zaawansowany — [ZAAWANSOWANY]</h3>
+<h4>8. Poziom zaawansowany — [ZAAWANSOWANY]</h4>
 <p><span class="level-badge level-exam">KONKURS</span> ATP nie magazynuje całej energii organizmu na długi czas; jest szybko odnawianym nośnikiem energii. Bilans ATP zależy od rodzaju komórki, warunków i przyjętego sposobu liczenia etapów, dlatego bez podania konwencji nie należy wymagać jednej pozornie dokładnej liczby jako uniwersalnej.</p>
-<h3>9. Klinika błędów — [PODSTAWA E8] / [TRENING]</h3>
+<h4>9. Klinika błędów — [PODSTAWA E8] / [TRENING]</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Błąd</th><th>Korekta</th></tr></thead>
 <tbody>
@@ -1084,34 +1144,34 @@ G. Kiełkujące nasiona oddychają i wydzielają CO₂, który mętnieje wodę w
 <tr><td>ATP jest energią samą w sobie.</td><td>ATP jest cząsteczką przenoszącą energię do reakcji komórkowych.</td></tr>
 <tr><td>Tylko zwierzęta oddychają komórkowo.</td><td>Oddychanie komórkowe zachodzi u roślin, zwierząt, grzybów i wielu innych organizmów.</td></tr>
 </tbody></table></div>
-<h3>10. Obserwacja / model</h3>
+<h4>10. Obserwacja / model</h4>
 <p><code>glukoza + O₂ → CO₂ + H₂O + energia przekazana m.in. do ATP</code></p>
 <!-- OPIS: Schemat pokazuje substraty i produkty oddychania tlenowego oraz ATP jako pośrednika przekazującego część energii do pracy komórki; nie przedstawia wszystkich etapów reakcji. -->
 <p><strong>Zasada pracy z modelem:</strong> model upraszcza rzeczywistość. Należy sprawdzić, co pokazuje, co pomija i jakiego wniosku nie wolno z niego wyciągać.</p>
-<h3>11. Ćwiczenia (11A–11D) — [TRENING]</h3>
+<h4>11. Ćwiczenia (11A–11D) — [TRENING]</h4>
 <p>A. Wymień dwa procesy komórkowe wymagające energii.
 B. Podaj różnicę między wymianą gazową a oddychaniem komórkowym.
 C. Dlaczego tlen jest ważny w oddychaniu tlenowym?
 D. <span class="level-badge level-exam">KONKURS</span> Wyjaśnij, dlaczego roślina oddycha także w nocy.</p>
-<h3>12. Odpowiedzi i sposób oceniania</h3>
+<h4>12. Odpowiedzi i sposób oceniania</h4>
 <p>A. Np. transport aktywny, synteza białek, ruch.
 B. Wymiana gazowa to wymiana gazów z otoczeniem; oddychanie komórkowe to reakcje chemiczne uwalniające energię.
 C. Jest końcowym akceptorem elektronów w łańcuchu oddechowym.
 D. Komórki roślinne stale potrzebują ATP, a fotosynteza nie zachodzi bez światła.</p>
 <p><strong>Ocenianie:</strong> przyznaj punkt za poprawną zależność biologiczną i osobny punkt za uzasadnienie, jeżeli polecenie wymaga wyjaśnienia. W zadaniu doświadczeniowym uwzględnij zmienną badaną, próbę kontrolną i warunki stałe.</p>
-<h3>13. Fiszki — [POWTÓRKA]</h3>
+<h4>13. Fiszki — [POWTÓRKA]</h4>
 <ul>
 <li><strong>Oddychanie komórkowe:</strong> reakcje uzyskiwania energii związków organicznych.</li>
 <li><strong>ATP:</strong> przenośnik energii.</li>
 <li><strong>Mitochondrium:</strong> organellum, w którym zachodzą główne etapy oddychania tlenowego u eukariontów.</li>
 <li><strong>Wymiana gazowa:</strong> pobieranie i oddawanie gazów.</li>
 </ul>
-<h3>14. Test końcowy (3+2+2+1) — [TRENING]</h3>
+<h4>14. Test końcowy (3+2+2+1) — [TRENING]</h4>
 <ol>
 <li>Jaki jest cel oddychania komórkowego? 2. Co oznacza ATP? 3. Czy rośliny oddychają? 4. Gdzie zachodzi glikoliza? 5. Czym różni się wymiana gazowa od oddychania komórkowego?
 <strong>Klucz:</strong> 1. Uzyskanie energii użytecznej dla komórki. 2. Adenozynotrifosforan. 3. Tak. 4. W cytozolu. 5. To różne poziomy opisu: wymiana z otoczeniem vs reakcje wewnątrz komórki.</li>
 </ol>
-<h3>15. Checklista</h3>
+<h4>15. Checklista</h4>
 <ul>
 <li>[ ] Potrafię wyjaśnić temat bez przepisywania definicji.</li>
 <li>[ ] Rozróżniam pojęcia, które łatwo pomylić.</li>
@@ -1119,22 +1179,22 @@ D. Komórki roślinne stale potrzebują ATP, a fotosynteza nie zachodzi bez świ
 <li>[ ] Umiem uzasadnić odpowiedź przyczyną biologiczną.</li>
 <li>[ ] Wiem, które zagadnienia są rozszerzeniem ponad E8.</li>
 </ul>
-<h3>16. Mapa pojęć</h3>
+<h4>16. Mapa pojęć</h4>
 <p><strong>Pojęcie centralne:</strong> Oddychanie komórkowe: skąd komórka bierze użyteczną energię?.</p>
 <p>Połącz je z: strukturą → funkcją → procesem → skutkiem dla komórki lub organizmu. Przy każdej strzałce dopisz czasownik opisujący zależność (np. umożliwia, reguluje, dostarcza, przekształca).</p>
-<h3>17. Co dalej?</h3>
+<h4>17. Co dalej?</h4>
 <p>Następna lekcja rozwija ten temat o kolejny poziom organizacji lub proces. Wróć do tej lekcji, gdy w kolejnych zadaniach pojawi się błąd wynikający z nieodróżniania pojęć podstawowych.</p>
-<h3>18. Słownik</h3>
+<h4>18. Słownik</h4>
 <ul>
 <li><strong>Oddychanie komórkowe:</strong> reakcje uzyskiwania energii związków organicznych.</li>
 <li><strong>ATP:</strong> przenośnik energii.</li>
 <li><strong>Mitochondrium:</strong> organellum, w którym zachodzą główne etapy oddychania tlenowego u eukariontów.</li>
 <li><strong>Wymiana gazowa:</strong> pobieranie i oddawanie gazów.</li>
 </ul>
-<h3>19. Dodatek zaawansowany — [ZAAWANSOWANY]</h3>
+<h4>19. Dodatek zaawansowany — [ZAAWANSOWANY]</h4>
 <p><span class="level-badge level-exam">KONKURS</span> ATP nie magazynuje całej energii organizmu na długi czas; jest szybko odnawianym nośnikiem energii. Bilans ATP zależy od rodzaju komórki, warunków i przyjętego sposobu liczenia etapów, dlatego bez podania konwencji nie należy wymagać jednej pozornie dokładnej liczby jako uniwersalnej.</p>
 <p>Jeśli zadanie wymaga danych liczbowych lub warunków doświadczenia, podaj je jawnie. Nie traktuj schematu dydaktycznego jako pełnego opisu mechanizmu molekularnego.</p>
-<h3>20. Jak się uczyć tej lekcji?</h3>
+<h4>20. Jak się uczyć tej lekcji?</h4>
 <ol>
 <li>Przeczytaj sekcję 5 i zamknij materiał.</li>
 <li>Odtwórz z pamięci najważniejszy schemat.</li>
@@ -1142,16 +1202,17 @@ D. Komórki roślinne stale potrzebują ATP, a fotosynteza nie zachodzi bez świ
 <li>Sprawdź uzasadnienia, nie tylko wynik.</li>
 <li>Wróć do fiszek po 1, 3 i 7 dniach.</li>
 </ol>
-<h3>21. Połączenia międzyprzedmiotowe</h3>
+<h4>21. Połączenia międzyprzedmiotowe</h4>
 <ul>
 <li><strong>Chemia:</strong> cząsteczki, wiązania, stężenia i reakcje są podstawą procesów komórkowych.</li>
 <li><strong>Fizyka:</strong> energia, światło, dyfuzja lub optyka — zależnie od tematu.</li>
 <li><strong>Matematyka:</strong> proporcje, odczyt danych i obliczenia — jeśli wymaga ich zadanie.</li>
 <li><strong>Język polski:</strong> precyzyjne wyjaśnienie, odróżnianie obserwacji od wniosku.</li>
 </ul>
-<h3>22. Zadania z życia codziennego</h3>
+<h4>22. Zadania z życia codziennego</h4>
 <p>Podczas wysiłku mięśnie zużywają więcej ATP, więc rośnie zapotrzebowanie na tlen i substraty odżywcze. Układ oddechowy i krwionośny zwiększają dostawy, a komórki zwiększają tempo przemian energetycznych.</p>
-<h3>AUDYT W1 — wynik (2026-10-09, GPT-6)</h3>
+</details>
+<details class="lk-log"><summary>AUDYT W1 — wynik (2026-10-09, GPT-6)</summary>
 <ul>
 <li>Szkic zachowano w pliku jako materiał archiwalny; dopisano pełną strukturę lekcji 1–22.</li>
 <li>Treść sprawdzono roboczo pod kątem spójności pojęć, odpowiedzi do zadań i oznaczeń poziomu.</li>
@@ -1159,12 +1220,16 @@ D. Komórki roślinne stale potrzebują ATP, a fotosynteza nie zachodzi bez świ
 <li><strong>Ograniczenie:</strong> to redakcyjno-merytoryczna kontrola robocza, nie niezależna recenzja nauczyciela biologii. Dane liczbowe lub mechanizmy wykraczające poza E8 należy weryfikować osobno przed publikacją.</li>
 </ul>
 <!-- END ARCHIWUM MATERIAŁU ŹRÓDŁOWEGO -->
-<h3>AUDYT W1 + ulepszenia — Perplexity (2026-10-10)</h3>
+</details>
+<details class="lk-log"><summary>AUDYT W1 + ulepszenia — Perplexity (2026-10-10)</summary>
 <ul>
 <li>Wprowadzone: analogia banknot/monety, ATP powstaje etapami i nie jest magazynem, schemat etapów z miejscami, bakterie — błona komórkowa, rola tlenu (akceptor elektronów → woda), inne substraty (tłuszcze, aminokwasy), oddychanie beztlenowe (konkurs), mleczan nie jest tylko odpadem, tabela oddychanie/fermentacja, ATP 30–32 (38 historycznie) w opisie grafiki, punkt kompensacyjny, zadanie G z próbą kontrolną, test 5, słownik (NADH/FADH₂, łańcuch, punkt kompensacyjny), bilans elektronów.</li>
 <li>Uzupełnienie zaległych uwag W1 (2026-10-10): mnemotechnika i tabela wymiana gazowa / oddychanie komórkowe (pakiet dodatkowy).</li>
 </ul>
+</details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.01.L006.fotosynteza_skad_roslina_bierze_materie.html"><small>Poprzednia</small>Fotosynteza: skąd roślina bierze materię organiczną?</a><a class="lk-nast" href="BIO.01.L008.mikroskop_jak_obserwowac_komorke_a.html"><small>Następna</small>Mikroskop: jak obserwować komórkę, a nie tylko na nią patrzeć?</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -2443,16 +2508,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2472,17 +2549,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2491,7 +2585,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2503,7 +2597,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

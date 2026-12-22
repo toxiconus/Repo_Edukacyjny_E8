@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/K02_entalpia">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>K02 · </title>
+<title>K02 · Entalpia</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -653,22 +710,10 @@ main li,main p{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">K02 </span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">K02 Entalpia</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Chemia, lekcja K02</div><h1></h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#spalanie">Entalpia spalania ΔH_c°</a><a class="toc-link" href="#cwiczenia-lo">Ćwiczenia LO — trening ΔH i cykl Hessa</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#ciekawostki">Ciekawostki</a><a class="toc-link" href="#test-uzupelniajacy">Test uzupełniający</a><a class="toc-link" href="#wyklad">Wykład — ΔH jak różnica wysokości</a></nav></details>
-<hr class="lk-hr"/>
-<p>kod: K02
-tytul: Entalpia
-opis: zmiana entalpii ΔH · entalpia jako funkcja stanu · ciepło reakcji przy stałym ciśnieniu · standardowa entalpia tworzenia ΔHf · prawo Hessa · entalpia spalania · energia wiązań · reakcje egzotermiczne i endotermiczne · jednostka kJ/mol
-uid: CHE.07.K02.entalpia
-kicker: K02 · CHEMIA · Energetyka · NOWA WERSJA · POZIOM ROZSZERZONY / KONKURS
-lead: W K01 energię opisywaliśmy jakościowo: produkty niżej albo wyżej. Teraz nadajemy tej różnicy liczbę w kJ/mol i uczymy się ją obliczać, nawet wtedy, gdy reakcji nie da się przeprowadzić bezpośrednio w kalorymetrze.
-plakietki: <span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">AMBITNE</span><span class="level-badge level-extra">LO</span>
-uwaga: Lekcja należy do poziomu rozszerzonego. Zmiana entalpii ΔH odnosi się do reakcji zapisanej w równaniu, z uwzględnieniem współczynników stechiometrycznych. Standardowe entalpie tworzenia odnoszą się do warunków standardowych określonych w danej tablicy. Entalpia nie jest energią aktywacji i nie przesądza o szybkości reakcji.
-stopka: CHEMIA K02 · Entalpia · Materiał do samodzielnej nauki · 2026
-stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
-<hr class="lk-hr"/>
+<section class="hero card"><div class="hero-kicker">K02 · CHEMIA · Energetyka · NOWA WERSJA · POZIOM ROZSZERZONY / KONKURS</div><h1>Entalpia</h1><p class="lead">W K01 energię opisywaliśmy jakościowo: produkty niżej albo wyżej. Teraz nadajemy tej różnicy liczbę w kJ/mol i uczymy się ją obliczać, nawet wtedy, gdy reakcji nie da się przeprowadzić bezpośrednio w kalorymetrze.</p><div class="tag-row"><span class="level-badge level-understand">ROZUMIENIE</span><span class="level-badge level-extra">AMBITNE</span><span class="level-badge level-extra">LO</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button><p class="mini-note">Lekcja należy do poziomu rozszerzonego. Zmiana entalpii ΔH odnosi się do reakcji zapisanej w równaniu, z uwzględnieniem współczynników stechiometrycznych. Standardowe entalpie tworzenia odnoszą się do warunków standardowych określonych w danej tablicy. Entalpia nie jest energią aktywacji i nie przesądza o szybkości reakcji.</p></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#jak-pracowac">0.1. Jak pracować z lekcją</a><a class="toc-link" href="#cele">0.2. Cele i pytanie przewodnie</a><a class="toc-link" href="#kompas">0.3. Kompas — co trzeba wiedzieć wcześniej</a><a class="toc-link" href="#diagnoza">0.4. Diagnoza startowa</a><a class="toc-link" href="#most">1. Most z K01 — od wykresu do liczby</a><a class="toc-link" href="#definicja">2. Entalpia jako bilans, nie magazyn</a><a class="toc-link" href="#wiazania">3. Skąd bierze się ΔH — model wiązań</a><a class="toc-link" href="#hess">4. Prawo Hessa</a><a class="toc-link" href="#przyklady">5. Przykłady prowadzone</a><a class="toc-link" href="#spalanie">Entalpia spalania ΔH_c°</a><a class="toc-link" href="#klinika">6. Klinika błędów</a><a class="toc-link" href="#cwiczenia">7. Ćwiczenia z kluczem</a><a class="toc-link" href="#cwiczenia-lo">Ćwiczenia LO — trening ΔH i cykl Hessa</a><a class="toc-link" href="#slownik">8. Słownik</a><a class="toc-link" href="#fiszki">Fiszki</a><a class="toc-link" href="#ciekawostki">Ciekawostki</a><a class="toc-link" href="#test">9. Test</a><a class="toc-link" href="#test-uzupelniajacy">Test uzupełniający</a><a class="toc-link" href="#wyklad">Wykład — ΔH jak różnica wysokości</a><a class="toc-link" href="#checklista">10. Checklista</a></nav></details>
 <section id="minimum" class="minimum-card"><h3>Muszę umieć — 10 punktów</h3>
 <ol>
 <li>Wyjaśniam, że entalpia H jest funkcją stanu: jej zmiana zależy od stanu początkowego i końcowego, nie od drogi przemiany.</li>
@@ -762,23 +807,23 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <ol>
 <li>(1 pkt) Q = m·c·ΔT.</li>
 </ol>
-<ol start="2">
+<ol start="2" style="--od:2">
 <li>(1 pkt) Ciepło właściwe to ilość ciepła potrzebna do ogrzania 1 g substancji o 1 °C.</li>
 </ol>
-<ol start="3">
+<ol start="3" style="--od:3">
 <li>(1 pkt) Temperatura pozostaje stała.</li>
 </ol>
-<ol start="4">
+<ol start="4" style="--od:4">
 <li>(1 pkt) Q = m·qt.</li>
 </ol>
-<ol start="5">
+<ol start="5" style="--od:5">
 <li>(1 pkt) Q = 100·4,2·10 = 4200 J = 4,2 kJ.</li>
 </ol>
 <p>Interpretacja wyniku: 5 pkt — przejdź do wykresu i bilansu; 3–4 pkt — przeczytaj punkty 1–2; 0–2 pkt — zacznij od rdzenia.</p>
 </details>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">1</span> Most z K01 — od wykresu do liczby {#most} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="most">
+<div class="part-heading"><span class="part-num">1</span> Most z K01 — od wykresu do liczby <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <p>W K01 rozróżniałeś reakcje egzoenergetyczne i endoenergetyczne. Produkty reakcji egzoenergetycznej znajdują się niżej niż substraty, a reakcji endoenergetycznej — wyżej. Teraz tę różnicę poziomów zapisujemy liczbą.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>K01 — wykres</th><th>K02 — liczba</th></tr></thead>
@@ -805,8 +850,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>ΔH mówi, dokąd zmierza bilans energii. Ea mówi, ile energii trzeba włożyć na start. Pomylenie tych pojęć jest jednym z najczęstszych błędów w energetyce.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">2</span> Entalpia jako bilans, nie magazyn {#definicja} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="definicja">
+<div class="part-heading"><span class="part-num">2</span> Entalpia jako bilans, nie magazyn <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <p>Uczeń często wyobraża sobie, że substancja ma w sobie entalpię jak wodę w zbiorniku. To wygodne, ale nieprecyzyjne. Entalpia jest funkcją stanu: obliczamy różnicę między stanem początkowym a końcowym.</p>
 <p>Dlatego nie pytamy: „ile entalpii ma CH₄?”. Pytamy: „jak zmienia się entalpia, gdy CH₄ spala się do CO₂ i H₂O?”.</p>
 <p>Zmiana entalpii reakcji:</p>
@@ -842,8 +887,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Zapis ΔH = −890 kJ/mol nie oznacza „na 1 mol każdej substancji”. Oznacza ciepło dla reakcji dokładnie tak, jak została zapisana, ze wszystkimi współczynnikami.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">3</span> Skąd bierze się ΔH — model wiązań {#wiazania} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="wiazania">
+<div class="part-heading"><span class="part-num">3</span> Skąd bierze się ΔH — model wiązań <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <p>Każda reakcja składa się z dwóch procesów:</p>
 <ol>
 <li>Rozerwanie wiązań w substratach wymaga energii — wkład dodatni.</li>
@@ -873,8 +918,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Wartości energii wiązań są średnie. Nie stosuje się ich jako dokładnych danych do obliczeń wymagających wysokiej precyzji. Do dokładnych obliczeń używa się tablic ΔHf i prawa Hessa.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">4</span> Prawo Hessa {#hess} <span class="level-badge level-extra">AMBITNE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="hess">
+<div class="part-heading"><span class="part-num">4</span> Prawo Hessa <span class="level-badge level-extra">AMBITNE</span> <span class="level-badge level-extra">LO</span></div>
 <p>Prawo Hessa wynika z tego, że entalpia jest funkcją stanu. Jeżeli dwie drogi prowadzą z tego samego stanu początkowego do tego samego stanu końcowego, zmiana entalpii musi być taka sama.</p>
 <p>ΔH(reakcja netto) = ΣΔH(etapów)</p>
 <p>Gdyby różne drogi dawały różne ΔH, można by uzyskać energię „z niczego”, co przeczy zasadzie zachowania energii.</p>
@@ -925,8 +970,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">5</span> Przykłady prowadzone {#przyklady} <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
+<section id="przyklady">
+<div class="part-heading"><span class="part-num">5</span> Przykłady prowadzone <span class="level-badge level-basic">E8</span> <span class="level-badge level-extra">LO</span></div>
 <p><strong>Przykład 1 — spalanie metanu.</strong></p>
 <p>CH₄ + 2O₂ → CO₂ + 2H₂O</p>
 <p>Obserwacja: płomień, ciepło w otoczeniu. Układ oddaje energię, więc reakcja jest egzotermiczna.</p>
@@ -994,13 +1039,13 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <div class="part-heading"><span class="part-num">5a</span> Entalpia spalania ΔH_c°</div>
 <p>ΔH_c° to ΔH spalenia <strong>1 mola</strong> substancji w nadmiarze O₂ do produktów standardowych (CO₂, H₂O ciekła). Wartości są w tablicach, a z nich można wrócić do ΔH_f° przez cykl Hessa.</p>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">6</span> Klinika błędów {#klinika} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">6</span> Klinika błędów <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd">„Egzoenergetyczna reakcja pobiera energię.”</td><td class="col-ok" data-label="Poprawa">Egzoenergetyczna reakcja oddaje energię do otoczenia.</td><td data-label="Dlaczego">Energia wychodzi z układu, dlatego otoczenie się nagrzewa.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Endotermiczna reakcja nagrzewa naczynie.”</td><td class="col-ok" data-label="Poprawa">Endotermiczna reakcja ochładza otoczenie.</td><td data-label="Dlaczego">Układ pobiera ciepło z otoczenia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„ΔH to energia aktywacji.”</td><td class="col-ok" data-label="Poprawa">ΔH to zmiana entalpii, a Ea to energia aktywacji.</td><td data-label="Dlaczego">ΔH opisuje bilans energetyczny, a Ea barierę rozpoczęcia reakcji.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Katalizator zmienia ΔH.”</td><td class="col-ok" data-label="Poprawa">Katalizator obniża Ea, a ΔH pozostaje bez zmian.</td><td data-label="Dlaczego">Katalizator nie zmienia energii substratów ani produktów.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„ΔHf pierwiastka zawsze wynosi 0.”</td><td class="col-ok" data-label="Poprawa">ΔHf = 0 dla pierwiastka w stanie standardowym.</td><td data-label="Dlaczego">Punkt zerowy dotyczy umownego stanu standardowego, nie każdego stanu pierwiastka.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„ΔH = −890 kJ/mol oznacza 890 kJ na 1 mol metanu.”</td><td class="col-ok" data-label="Poprawa">Wartość odnosi się do reakcji zapisanej w równaniu.</td><td data-label="Dlaczego">Współczynniki stechiometryczne są częścią definicji ΔH.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Odwrócenie równania nie zmienia ΔH.”</td><td class="col-ok" data-label="Poprawa">Odwrócenie równania zmienia znak ΔH.</td><td data-label="Dlaczego">Reakcja przeciwna ma przeciwny bilans energetyczny.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Pomnożenie równania przez 2 nie zmienia ΔH.”</td><td class="col-ok" data-label="Poprawa">Pomnożenie równania przez 2 mnoży ΔH przez 2.</td><td data-label="Dlaczego">ΔH odnosi się do reakcji zapisanej w równaniu.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„ΔH obliczam jako ΣΔHf(substraty) − ΣΔHf(produkty).”</td><td class="col-ok" data-label="Poprawa">ΔH = ΣΔHf(produkty) − ΣΔHf(substraty).</td><td data-label="Dlaczego">Kolejność odejmowania decyduje o znaku wyniku.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">„Energia wiązań daje dokładne ΔH.”</td><td class="col-ok" data-label="Poprawa">Energia wiązań daje przybliżenie ΔH.</td><td data-label="Dlaczego">Wartości są średnie i zależą od otoczenia wiązania.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd">Pominięte współczynniki w ΣΔH_f°</td><td class="col-ok" data-label="Poprawa">Mnożymy wartości przez współczynniki z równania</td><td data-label="Dlaczego">Bilans zależy od liczby moli</td></tr></tbody></table>
 <div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>„Entalpia to energia zgromadzona w substancji.”</p><p class="myth-ok"><span>Poprawnie</span>Entalpia jest funkcją stanu. W chemii obliczamy zmianę entalpii między stanem początkowym a końcowym, a nie „zapas entalpii” substancji.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Reakcja egzotermiczna zawsze przebiega szybko.”</p><p class="myth-ok"><span>Poprawnie</span>Szybkość zależy między innymi od Ea, temperatury i stężeń. Reakcja egzotermiczna może być bardzo wolna.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„ΔH ujemne oznacza, że reakcja nie potrzebuje energii startowej.”</p><p class="myth-ok"><span>Poprawnie</span>Nawet reakcja egzotermiczna może mieć energię aktywacji i wymagać zapłonu.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Katalizator zwiększa ΔH reakcji.”</p><p class="myth-ok"><span>Poprawnie</span>Katalizator obniża Ea, ale nie zmienia ΔH.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Pierwiastki nie mają energii, bo ΔHf = 0.”</p><p class="myth-ok"><span>Poprawnie</span>ΔHf = 0 to umowny punkt odniesienia, a nie twierdzenie o braku energii wewnętrznej.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Prawo Hessa działa tylko dla reakcji spalania.”</p><p class="myth-ok"><span>Poprawnie</span>Prawo Hessa dotyczy każdej reakcji, której entalpię można rozłożyć na etapy.</p></div></div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">7</span> Ćwiczenia z kluczem {#cwiczenia} <span class="level-badge level-extra">LO</span></div>
+<section id="cwiczenia">
+<div class="part-heading"><span class="part-num">7</span> Ćwiczenia z kluczem <span class="level-badge level-extra">LO</span></div>
 <p><strong>Ćwiczenie 1.</strong> Oceń, czy reakcja jest egzo- czy endotermiczna: spalanie wodoru w powietrzu.</p>
 <details class="answer"><summary>Klucz</summary>
 <p>Egzotermiczna. Reakcja oddaje ciepło do otoczenia; ΔH &lt; 0.</p>
@@ -1043,8 +1088,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 </details>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">8</span> Słownik {#slownik} <span class="level-badge level-understand">ROZUMIENIE</span></div>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">8</span> Słownik <span class="level-badge level-understand">ROZUMIENIE</span></div>
 <dl><div class="def-item"><dt>Entalpia H</dt><dd>funkcja stanu opisująca bilans energii układu przy stałym ciśnieniu.</dd></div><div class="def-item"><dt>Zmiana entalpii ΔH</dt><dd>różnica entalpii produktów i substratów reakcji.</dd></div><div class="def-item"><dt>Reakcja egzotermiczna</dt><dd>reakcja oddająca ciepło do otoczenia; ΔH &lt; 0.</dd></div><div class="def-item"><dt>Reakcja endotermiczna</dt><dd>reakcja pobierająca ciepło z otoczenia; ΔH > 0.</dd></div><div class="def-item"><dt>Standardowa entalpia tworzenia ΔHf</dt><dd>zmiana entalpii przy utworzeniu 1 mola związku z pierwiastków w stanach standardowych.</dd></div><div class="def-item"><dt>Prawo Hessa</dt><dd>zasada, że ΔH reakcji netto jest sumą ΔH jej etapów.</dd></div><div class="def-item"><dt>Entalpia spalania</dt><dd>zmiana entalpii przy całkowitym spalaniu 1 mola substancji.</dd></div><div class="def-item"><dt>Energia wiązania</dt><dd>energia potrzebna do rozerwania określonego wiązania chemicznego.</dd></div><div class="def-item"><dt>Energia aktywacji Ea</dt><dd>minimalna energia potrzebna do rozpoczęcia reakcji.</dd></div><div class="def-item"><dt>Katalizator</dt><dd>substancja zwiększająca szybkość reakcji przez obniżenie Ea, bez trwałego zużycia.</dd></div><div class="def-item"><dt>Funkcja stanu</dt><dd>wielkość zależna tylko od stanu początkowego i końcowego, nie od drogi.</dd></div><div class="def-item"><dt>Stan standardowy</dt><dd>przyjęty w tablicach zestaw warunków odniesienia.</dd></div><div class="def-item"><dt>Ciepło reakcji</dt><dd>energia wymieniana między układem a otoczeniem podczas reakcji.</dd></div><div class="def-item"><dt>Kalorymetr</dt><dd>naczynie służące do pomiaru ciepła przemiany.</dd></div><div class="def-item"><dt>Układ</dt><dd>substancje, których przemianę badamy.</dd></div><div class="def-item"><dt>Otoczenie</dt><dd>wszystko poza układem, mogące wymieniać z nim energię.</dd></div></dl>
 </section>
 <section id="fiszki">
@@ -1062,13 +1107,13 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Spalanie wartości energetycznej pożywienia (kaloryczność) to w istocie ΔH_c° przeliczona na jednostkę masy. Dlatego etykiety podają kJ lub kcal — to pomiar entalpii spalania.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">9</span> Test {#test} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="test">
+<div class="part-heading"><span class="part-num">9</span> Test <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="ΔH opisuje bilans energetyczny reakcji przy stałym ciśnieniu."><h5>1. Co to jest ΔH?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">energia aktywacji reakcji</button><button type="button" class="quiz-opt" data-a="2">energia zgromadzona w jednym molze substancji</button><button type="button" class="quiz-opt" data-a="3">temperatura reakcji</button><button type="button" class="quiz-opt" data-a="0">zmiana entalpii reakcji, przy stałym ciśnieniu równa ciepłu wymienionemu z otoczeniem</button></div></div><div class="quiz-q" data-ok="0" data-fb="Ujemna wartość ΔH oznacza oddawanie ciepła do otoczenia."><h5>2. Co oznacza ΔH &lt; 0?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">reakcja jest endotermiczna</button><button type="button" class="quiz-opt" data-a="3">reakcja zawsze przebiega szybko</button><button type="button" class="quiz-opt" data-a="0">reakcja jest egzotermiczna</button><button type="button" class="quiz-opt" data-a="2">reakcja nie zachodzi</button></div></div><div class="quiz-q" data-ok="0" data-fb="Pierwiastki w stanach standardowych są umownym punktem odniesienia."><h5>3. ΔHf pierwiastka w stanie standardowym wynosi:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">wartość zależną od masy</button><button type="button" class="quiz-opt" data-a="0">0</button><button type="button" class="quiz-opt" data-a="1">1 kJ/mol</button><button type="button" class="quiz-opt" data-a="2">−1 kJ/mol</button></div></div><div class="quiz-q" data-ok="0" data-fb="Od wartości produktów odejmuje się wartości substratów, z uwzględnieniem współczynników."><h5>4. Jak oblicza się ΔH reakcji z entalpii tworzenia?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">ΔH = ΣΔHf(substraty) − ΣΔHf(produkty)</button><button type="button" class="quiz-opt" data-a="3">ΔH = ΣΔHf(produkty)·ΣΔHf(substraty)</button><button type="button" class="quiz-opt" data-a="2">ΔH = ΣΔHf(produkty) + ΣΔHf(substraty)</button><button type="button" class="quiz-opt" data-a="0">ΔH = ΣΔHf(produkty) − ΣΔHf(substraty)</button></div></div><div class="quiz-q" data-ok="0" data-fb="Katalizator obniża Ea, ale nie zmienia energii substratów ani produktów."><h5>5. Co robi katalizator z ΔH?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">nic — ΔH pozostaje bez zmian</button><button type="button" class="quiz-opt" data-a="2">zmniejsza ΔH</button><button type="button" class="quiz-opt" data-a="3">zmienia znak ΔH</button><button type="button" class="quiz-opt" data-a="1">zwiększa ΔH</button></div></div><div class="quiz-q" data-ok="0" data-fb="Reakcja przeciwna ma przeciwny bilans energetyczny."><h5>6. Co się dzieje z ΔH po odwrceniu równania reakcji?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">staje się zerem</button><button type="button" class="quiz-opt" data-a="1">pozostaje takie samo</button><button type="button" class="quiz-opt" data-a="2">podwaja się</button><button type="button" class="quiz-opt" data-a="0">zmienia znak</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
 <section id="test-uzupelniajacy">
 <div class="part-heading"><span class="part-num">9a</span> Test uzupełniający</div>
-<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="ΔH &amp;lt; 0 — układ oddaje ciepło."><h5>1. Reakcja o ΔH = −120 kJ/mol jest:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">katalityczna</button><button type="button" class="quiz-opt" data-a="1">endotermiczna</button><button type="button" class="quiz-opt" data-a="0">egzotermiczna</button><button type="button" class="quiz-opt" data-a="2">izotermiczna</button></div></div><div class="quiz-q" data-ok="1" data-fb="Pierwiastek w stanie standardowym ma ΔH_f° = 0."><h5>2. Entalpia tworzenia O₂(g) w stanie standardowym wynosi:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">1</button><button type="button" class="quiz-opt" data-a="1">0</button><button type="button" class="quiz-opt" data-a="3">32</button><button type="button" class="quiz-opt" data-a="0">−1</button></div></div><div class="quiz-q" data-ok="1" data-fb="ΔH jest funkcją stanu."><h5>3. Prawo Hessa mówi, że ΔH zależy od:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">stanu początkowego i końcowego</button><button type="button" class="quiz-opt" data-a="2">katalizatora</button><button type="button" class="quiz-opt" data-a="0">drogi reakcji</button><button type="button" class="quiz-opt" data-a="3">szybkości reakcji</button></div></div><div class="quiz-q" data-ok="1" data-fb="Odwrócenie = zmiana znaku."><h5>4. Odwrócenie równania reakcji daje:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zerowy ΔH</button><button type="button" class="quiz-opt" data-a="1">ΔH o przeciwnym znaku</button><button type="button" class="quiz-opt" data-a="2">dwukrotny ΔH</button><button type="button" class="quiz-opt" data-a="0">ten sam ΔH</button></div></div><div class="quiz-q" data-ok="1" data-fb="ΔH to bilans energii, nie bariera."><h5>5. Które zdanie jest prawdziwe?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">ΔH jest równe E_a.</button><button type="button" class="quiz-opt" data-a="2">ΔH zależy od szybkości reakcji.</button><button type="button" class="quiz-opt" data-a="1">ΔH mówi o różnicy poziomów produktów i substratów.</button><button type="button" class="quiz-opt" data-a="3">ΔH zawsze jest dodatnie.</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+<div class="che-quiz" id="quizWrap-2"><div class="quiz-q" data-ok="0" data-fb="ΔH &amp;lt; 0 — układ oddaje ciepło."><h5>1. Reakcja o ΔH = −120 kJ/mol jest:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">katalityczna</button><button type="button" class="quiz-opt" data-a="1">endotermiczna</button><button type="button" class="quiz-opt" data-a="0">egzotermiczna</button><button type="button" class="quiz-opt" data-a="2">izotermiczna</button></div></div><div class="quiz-q" data-ok="1" data-fb="Pierwiastek w stanie standardowym ma ΔH_f° = 0."><h5>2. Entalpia tworzenia O₂(g) w stanie standardowym wynosi:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">1</button><button type="button" class="quiz-opt" data-a="1">0</button><button type="button" class="quiz-opt" data-a="3">32</button><button type="button" class="quiz-opt" data-a="0">−1</button></div></div><div class="quiz-q" data-ok="1" data-fb="ΔH jest funkcją stanu."><h5>3. Prawo Hessa mówi, że ΔH zależy od:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">stanu początkowego i końcowego</button><button type="button" class="quiz-opt" data-a="2">katalizatora</button><button type="button" class="quiz-opt" data-a="0">drogi reakcji</button><button type="button" class="quiz-opt" data-a="3">szybkości reakcji</button></div></div><div class="quiz-q" data-ok="1" data-fb="Odwrócenie = zmiana znaku."><h5>4. Odwrócenie równania reakcji daje:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">zerowy ΔH</button><button type="button" class="quiz-opt" data-a="1">ΔH o przeciwnym znaku</button><button type="button" class="quiz-opt" data-a="2">dwukrotny ΔH</button><button type="button" class="quiz-opt" data-a="0">ten sam ΔH</button></div></div><div class="quiz-q" data-ok="1" data-fb="ΔH to bilans energii, nie bariera."><h5>5. Które zdanie jest prawdziwe?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">ΔH jest równe E_a.</button><button type="button" class="quiz-opt" data-a="2">ΔH zależy od szybkości reakcji.</button><button type="button" class="quiz-opt" data-a="1">ΔH mówi o różnicy poziomów produktów i substratów.</button><button type="button" class="quiz-opt" data-a="3">ΔH zawsze jest dodatnie.</button></div></div></div><div class="quiz-score" id="quizScore-2"></div>
 </section>
 <section id="wyklad">
 <div class="part-heading"><span class="part-num">9b</span> Wykład — ΔH jak różnica wysokości</div>
@@ -1082,8 +1127,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <p>Entalpię definiuje się jako H = U + pV. Gdy reakcja zmienia objętość układu, np. powstaje gaz pod ciśnieniem atmosferycznym, część energii idzie na pracę przeciw ciśnieniu. Entalpia uwzględnia tę pracę, dlatego przy stałym ciśnieniu zmiana entalpii równa się ciepłu wymienionemu z otoczeniem: ΔH = Q_p.</p>
 </div>
 </section>
-<section>
-<div class="part-heading"><span class="part-num">10</span> Checklista {#checklista} <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
+<section id="checklista">
+<div class="part-heading"><span class="part-num">10</span> Checklista <span class="level-badge level-understand">ROZUMIENIE</span> <span class="level-badge level-extra">LO</span></div>
 <checklista>
 <ul>
 <li>[ ] umiem zdefiniować ΔH i odczytać jego znak</li>
@@ -1096,7 +1141,8 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 <li>[ ] umiem wskazać przykłady reakcji egzo- i endotermicznych</li>
 </ul>
 </checklista>
-<h3 id="audyt-ulepsz">AUDYT — Perplexity, 2026-10-13</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>AUDYT — Perplexity, 2026-10-13</summary>
 <p><strong>Poprawione:</strong>
 - Frontmatter: dodano uid, uzupełniono kicker, opis, plakietki i stopkę; zmieniono stan na „ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia”.
 - Minimum: „ΔH = Qp” → doprecyzowano, że zależność dotyczy ciepła wymienionego przy stałym ciśnieniu.
@@ -1150,8 +1196,11 @@ stan: ULEPSZONA — Perplexity, 2026-10-13; do sprawdzenia</p>
 - Stare nagłówki i kotwice (#entalpia, #hf) zastąpiono nową strukturą §1–§10; treść tych sekcji jest w nowych paragrafach.
 - Stare hasła „ΔH (zmiana entalpii)”, „Entalpia tworzenia ΔH_f°”, „Entalpia spalania ΔH_c°” są w słowniku pod nowymi nazwami („Zmiana entalpii ΔH”, „Standardowa entalpia tworzenia ΔHf”, „Entalpia spalania”).
 - Stara checklista (5 pozycji) zawarta w nowej (8 pozycji).</p>
+</details>
+</details>
 </section>
-
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="K01_energia_reakcji.html"><small>Poprzednia</small>Energia reakcji</a><a class="lk-nast" href="K03_kalorymetria_i_przemiany_fazowe.html"><small>Następna</small>Kalorymetria i przemiany fazowe</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
+<footer class="footer"><p>CHEMIA K02 · Entalpia · Materiał do samodzielnej nauki · 2026</p></footer>
 </main>
 <script>
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
@@ -1163,16 +1212,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1192,17 +1253,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1211,7 +1289,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1223,7 +1301,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

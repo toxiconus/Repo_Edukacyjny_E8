@@ -38,7 +38,7 @@
         var p = r.split(/->|→/); if (p.length !== 2) return;
         function side(s) { return s.split(/\s+\+\s+/).map(function (x) { return x.trim(); }).filter(Boolean); }
         var L = side(p[0]), R = side(p[1]);
-        function mk(f) { var m = /\^(\d*)([+-])$/.exec(f), q = m ? (m[2] === '+' ? 1 : -1) * (m[1] ? +m[1] : 1) : 0; return {f: f, n: 1, a: parse(m ? f.slice(0, m.index) : f), q: q}; }
+        function mk(f) { f = f.replace(/^\d+\s*(?=[A-Z(])/, ''); /* współczynnik dobiera uczeń */ var m = /\^(\d*)([+-])$/.exec(f), q = m ? (m[2] === '+' ? 1 : -1) * (m[1] ? +m[1] : 1) : 0; return {f: f, n: 1, a: parse(m ? f.slice(0, m.index) : f), q: q}; }
         st = {L: L.map(mk), R: R.map(mk)};
         rys();
       }

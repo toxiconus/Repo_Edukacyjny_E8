@@ -64,6 +64,7 @@ Każdy model (Haiku, Sonnet, zewnętrzne AI) przy tworzeniu i audycie lekcji **m
 - Cel: treść czytelna bez grafiki (eksport do Perplexity/LLM, czytniki ekranu, druk).
 
 ## Generowane katalogi
+- Po zmianie szablonu, parsera albo wielu lekcji: `ls */html/*.html | NODE_PATH=$(npm root -g) node narzedzia/audyt_html.js` (ok. 2 min; ma nie zgłaszać błędów w treści dla ucznia).
 - Po zmianach lekcji jedno polecenie: `python3 narzedzia/odswiez_wszystko.py` (HTML wszystkich przedmiotów, pakiety i okładki, spisy, katalog grafik BIO, opisy, baza mała wizualizacji, MAPA). `--szybko` pomija budowę HTML. Kopie w `okladki/`, `chemia/pakiet/`, `olimpiada/LKO_pakiet/`, `wizualizacje-projekty/baza-mala/` są generowane — nie edytować ręcznie.
 
 ## Eksport do analizy (Perplexity)

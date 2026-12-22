@@ -1,6 +1,6 @@
 ---
 kod: "O01–O07"
-tytul: "LEKCJA L006 — ORGANIKA: WĘGLOWODORY"
+tytul: Węglowodory: alkany, alkeny, alkiny
 zrodla: "CHEMIA_PODSTAWA_PLUS v1.1 (CHE.05.O01-O07.weglowodory.md)"
 opis: "Materiał roboczy lekcji (nie gotowa lekcja). Spis i zakres: chemia/plany/CHE_SPIS_TRESCI.md"
 stan: W23 — GPT-6, 2026-10-09; audyt celowany i poprawki punktowe, pełna niezależna recenzja nadal otwarta

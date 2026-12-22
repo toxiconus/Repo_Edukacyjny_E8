@@ -64,11 +64,15 @@ Nagłówki `## 6. Tytuł` bez `{#id}` dostają kotwicę automatycznie, a linia `
 
 Lekcje gotowe z modelami i zlewkami nadal buduje `chemia/che-modular/tools/md2html.py` (silnik `che-viz.js`). Ten szablon obsługuje kanon chemii (`chemia/lekcje_md/`) i lekcje bez modeli silnika. Przeniesienie wyglądu silnika na ten szablon to osobny krok.
 
-## Zwijane sekcje: audyt i logi (zasada budowy)
+## Notatki redakcyjne: jedna szuflada na końcu (od 2026-12-22)
+Sekcje robocze zostają w md, a w HTML trafiają do jednej zwiniętej szuflady „Notatki redakcyjne” na końcu lekcji i nie wchodzą do spisu treści. Rozpoznaje je `NOTATKA_H` w `narzedzia/lekcja_html.py` (dowolny poziom nagłówka): KARTA LEKCJI, WARSTWA WIZUALNA, AUDYT…, LOG…, STATUS…, Do potwierdzenia / weryfikacji / uzupełnienia, ARCHIWUM…, Pochodzenie i sprawdzenie treści itd. oraz bloki `::: log | Tytuł`. Treść dla ucznia nie może stać pod takim nagłówkiem. Bloki `::: log` wycina `narzedzia/logi_zmian.py`.
 
-Parser (`narzedzia/lekcja_html.py`, funkcja `log_bloki`) sam zwija do `<details class="lk-log">` (domyślnie zamknięte, ukryte przy druku):
+## Wzory
+`$$…$$`, `$…$`, `\\(…\\)` i `$$ wzór` w osobnej linii zamienia na HTML `narzedzia/wzory.py` (ułamki piętrowe, indeksy, strzałki). Nieznane polecenie LaTeX = ostrzeżenie przy budowie.
 
-1. **Blok logu** — `::: log | Tytuł` … `:::` (może zawierać zagnieżdżone karty). Znacznik logu analizy zmian.
-2. **Sekcja audytu** — nagłówek `## AUDYT …` albo `## LOG …`; sekcja trwa do następnego `## ` i jest zwijana automatycznie (nagłówek w środku staje się `###`, więc nie trafia do spisu treści).
+## Zachowanie dla ucznia (`lekcja.js`)
+Test: wyjaśnienie po odpowiedzi, wynik, „Popraw błędne”, „Cały test od nowa”. „Spis” w pasku otwiera panel sekcji. Postęp czytania, ostatnia sekcja, najlepszy wynik testu i „zrobione” zapisują się w przeglądarce (`lk:<przedmiot>/<plik>`), a czyta je spis przedmiotu (`narzedzia/spis_ucznia.py`: działy, wyszukiwarka po tytułach i sekcjach). Nowy blok lekcji = wpis w `DZIALY`.
 
-Wersja końcowa: `python3 narzedzia/logi_zmian.py` pokazuje, które lekcje mają bloki `::: log`; `--usun` je wycina. Sekcje `## AUDYT` zostają (są zwijane), chyba że ktoś świadomie je usunie.
+## Kontrola
+Budowa przerywa się, gdy lekcja woła grafikę, której nikt nie narysuje. Gotowe strony: `ls */html/*.html | NODE_PATH=$(npm root -g) node narzedzia/audyt_html.js` (błędy JS, martwe kotwice, puste ramki, surowy LaTeX/md).
+

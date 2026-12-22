@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="bio">
+<html lang="pl" data-przedmiot="bio" data-lekcja="bio/BIO.02.L018.jak_dziedziczy_sie_plec_i">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw bio (Biologia) — warstwa BIO: kolory, helisa w nagłówku, grafiki bio-viz. Wspólne rzeczy w ../ulepszenia.css */
 :root{
 --header-h:48px;
@@ -780,56 +837,13 @@ animation:bio-drift 60s linear infinite}
 <header class="lk-bar"><span class="lk-subj"><i></i>Biologia</span><span class="lk-title">L018 Jak dziedziczy się płeć i cechy sprzężone z chromosomem X?</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
 <section class="hero card"><div class="hero-kicker">Biologia, lekcja L018</div><h1>Jak dziedziczy się płeć i cechy sprzężone z chromosomem X?</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">KARTA LEKCJI L018</a><a class="toc-link" href="#s2">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</a><a class="toc-link" href="#s3">1. Pytanie przewodnie</a><a class="toc-link" href="#s4">2. Cele lekcji</a><a class="toc-link" href="#s5">3. Kompas  · [PRZYPOMNIENIE]</a><a class="toc-link" href="#s6">4. Zacznij od problemu</a><a class="toc-link" href="#s7">5. Ściąga — poziom podstawowy  · [PODSTAWA E8]</a><a class="toc-link" href="#s8">6. Wyjaśnienie od podstaw  · [PODSTAWA E8]</a><a class="toc-link" href="#s9">7. Poziom ambitny  · [MASTER]</a><a class="toc-link" href="#s10">8. Poziom zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s11">9. Klinika błędów  · [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s12">10. Obserwacja / model</a><a class="toc-link" href="#s13">11. Ćwiczenia  · [TRENING] (11D → [KONKURS])</a><a class="toc-link" href="#s14">12. Odpowiedzi</a><a class="toc-link" href="#s15">13. Fiszki  · [POWTÓRKA]</a><a class="toc-link" href="#s16">14. Test końcowy  · [TRENING]</a><a class="toc-link" href="#s17">15. Checklista</a><a class="toc-link" href="#s18">16. Mapa pojęć</a><a class="toc-link" href="#s19">17. Co dalej?</a><a class="toc-link" href="#s20">18. Słownik</a><a class="toc-link" href="#s21">19. Dodatek zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s22">20. Jak się uczyć?</a><a class="toc-link" href="#s23">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s24">22. Zadania z życia codziennego</a><a class="toc-link" href="#s25">23. UZUPEŁNIENIE egzaminacyjne v3.8+ (doklejone)</a><a class="toc-link" href="#s26">24. UZUPEŁNIENIE AUDYTOWE v4.2 — precyzja modelu XX/XY i X-linked</a><a class="toc-link" href="#s27">25. Doprecyzowanie — model XX/XY (W15)</a></nav></details>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">1. Pytanie przewodnie</a><a class="toc-link" href="#s2">2. Cele lekcji</a><a class="toc-link" href="#s3">3. Kompas  · [PRZYPOMNIENIE]</a><a class="toc-link" href="#s4">4. Zacznij od problemu</a><a class="toc-link" href="#s5">5. Ściąga — poziom podstawowy  · [PODSTAWA E8]</a><a class="toc-link" href="#s6">6. Wyjaśnienie od podstaw  · [PODSTAWA E8]</a><a class="toc-link" href="#s7">7. Poziom ambitny  · [MASTER]</a><a class="toc-link" href="#s8">8. Poziom zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s9">9. Klinika błędów  · [PODSTAWA E8] / [TRENING]</a><a class="toc-link" href="#s10">10. Obserwacja / model</a><a class="toc-link" href="#s11">11. Ćwiczenia  · [TRENING] (11D → [KONKURS])</a><a class="toc-link" href="#s12">12. Odpowiedzi</a><a class="toc-link" href="#s13">13. Fiszki  · [POWTÓRKA]</a><a class="toc-link" href="#s14">14. Test końcowy  · [TRENING]</a><a class="toc-link" href="#s15">15. Checklista</a><a class="toc-link" href="#s16">16. Mapa pojęć</a><a class="toc-link" href="#s17">17. Co dalej?</a><a class="toc-link" href="#s18">18. Słownik</a><a class="toc-link" href="#s19">19. Dodatek zaawansowany  · [ZAAWANSOWANY]</a><a class="toc-link" href="#s20">20. Jak się uczyć?</a><a class="toc-link" href="#s21">21. Połączenia międzyprzedmiotowe</a><a class="toc-link" href="#s22">22. Zadania z życia codziennego</a><a class="toc-link" href="#s23">23. UZUPEŁNIENIE egzaminacyjne v3.8+ (doklejone)</a><a class="toc-link" href="#s24">24. UZUPEŁNIENIE AUDYTOWE v4.2 — precyzja modelu XX/XY i X-linked</a><a class="toc-link" href="#s25">25. Doprecyzowanie — model XX/XY (W15)</a><a class="toc-link" href="#s26">Doprecyzowanie dziedziczenia cech sprzężonych z X</a></nav></details>
 <section id="s1">
-<div class="part-heading">KARTA LEKCJI L018</div>
-<ul>
-<li>Numer: L018</li>
-<li>Tytuł roboczy: Płeć i cechy sprzężone z X</li>
-<li>Dział: Genetyka</li>
-<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
-<li>Poprzednia: L017 · Następna: L019</li>
-<li>Status treści: jest wykład MD; audyt W15/W18 — 2026-10-09, uściślenia wprowadzone do treści</li>
-<li>Status HTML: brak HTML</li>
-<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
-<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
-</ul>
-</section>
-<section id="s2">
-<div class="part-heading">WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</div>
-<p><strong>Główna plansza:</strong> Dziedziczenie związane z X.</p>
-<p><code>[BIO: DIAGRAM type=FLOW]</code>
-<code>XX/XY → allele na X → gamety → potomstwo</code>
-<code>[/BIO: DIAGRAM]</code></p>
-<!-- OPIS: Model XX/XY i cechy sprzężone z X jest modelem szkolnym. Prawdopodobieństwa w krzyżówkach dotyczą założeń tego modelu, a biologiczny rozwój płci jest bardziej złożony. -->
-<p><strong>Co uczeń ma zauważyć:</strong> nie każdy gen na X jest „chorobą”.</p>
-<p><strong>Zasada projektowa:</strong> grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.</p>
-<p><strong>Dział:</strong> Genetyka
-<strong>Poziomy:</strong> podstawa · trening · ambitny · zaawansowany
-<strong>Warstwy:</strong> [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY] · ([KONKURS])
-<strong>Poprzednia lekcja:</strong> L017
-<strong>Następna lekcja:</strong> L019</p>
-<hr class="lk-hr"/>
-<h3>Mapa lekcji (etykiety warstw — treść bez zmian)</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Warstwa</th><th>Gdzie w lekcji</th></tr></thead>
-<tbody>
-<tr><td><strong>[PRZYPOMNIENIE]</strong></td><td>pkt 3 Kompas</td></tr>
-<tr><td><strong>[PODSTAWA E8]</strong></td><td>pkt 5 Ściąga + pkt 6 + pkt 9 Klinika</td></tr>
-<tr><td><strong>[TRENING]</strong></td><td>pkt 11–14</td></tr>
-<tr><td><strong>[MASTER]</strong></td><td>pkt 7</td></tr>
-<tr><td><strong>[ZAAWANSOWANY]</strong></td><td>pkt 8 + pkt 19</td></tr>
-<tr><td><strong>[KONKURS]</strong></td><td>pkt 11D (gdy jest)</td></tr>
-<tr><td><strong>[POWTÓRKA]</strong></td><td>pkt 13 Fiszki</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s3">
 <div class="part-heading"><span class="part-num">1</span> Pytanie przewodnie</div>
 <p>Jak dziedziczy się płeć i cechy sprzężone z chromosomem X?</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s4">
+<section id="s2">
 <div class="part-heading"><span class="part-num">2</span> Cele lekcji</div>
 <p>Po lekcji uczeń:</p>
 <ul>
@@ -850,18 +864,18 @@ animation:bio-drift 60s linear infinite}
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s5">
+<section id="s3">
 <div class="part-heading"><span class="part-num">3</span> Kompas  · <strong>[PRZYPOMNIENIE]</strong></div>
 <p>L012 (chromosomy płci), L017 (allele, Punnett), L015 (gamety).</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s6">
+<section id="s4">
 <div class="part-heading"><span class="part-num">4</span> Zacznij od problemu</div>
 <p>Dlaczego daltonizm i hemofilia częściej dotyczą mężczyzn?</p>
 <p><strong>Hipoteza:</strong> ....................................</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s7">
+<section id="s5">
 <div class="part-heading"><span class="part-num">5</span> Ściąga — poziom podstawowy  · <strong>[PODSTAWA E8]</strong></div>
 <ul>
 <li>Kobieta: <strong>XX</strong>; mężczyzna: <strong>XY</strong>.</li>
@@ -885,7 +899,7 @@ animation:bio-drift 60s linear infinite}
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s8">
+<section id="s6">
 <div class="part-heading"><span class="part-num">6</span> Wyjaśnienie od podstaw  · <strong>[PODSTAWA E8]</strong></div>
 <p><strong>Chromosomy płci (most L012):</strong> kobieta <strong>XX</strong>, mężczyzna <strong>XY</strong>.</p>
 <p>Komórka jajowa zawsze wnosi <strong>X</strong>. Plemnik wnosi <strong>X</strong> albo <strong>Y</strong> → od rodzaju plemnika zależy, czy zygota ma układ <strong>XX</strong> czy <strong>XY</strong>.</p>
@@ -933,7 +947,7 @@ animation:bio-drift 60s linear infinite}
 <pre class="lk-pre" data-jezyk="text"><code>L012 (chromosomy płci) → L015 (mejoza, gamety)&#10;  → L017 (Punnett autosomalny)&#10;  → L018 (Punnett X-linked + reguła ojciec↛syn)</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s9">
+<section id="s7">
 <div class="part-heading"><span class="part-num">7</span> Poziom ambitny  · <strong>[MASTER]</strong></div>
 <p><strong>Chory ojciec (XᵃY):</strong>
 - wszystkie <strong>córki</strong> dostają Xᵃ → co najmniej nosicielki (XᴬXᵃ, jeśli matka zdrowa),
@@ -945,7 +959,7 @@ animation:bio-drift 60s linear infinite}
 4. Czy chora matka przekazuje synom? (przy XᵃXᵃ — wszystkim synom)</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s10">
+<section id="s8">
 <div class="part-heading"><span class="part-num">8</span> Poziom zaawansowany  · <strong>[ZAAWANSOWANY]</strong></div>
 <ul>
 <li><strong>Inaktywacja X</strong> (ciałko Barra) — w każdej komórce kobiety jeden X jest losowo wyciszany; stąd mozaikowość. Dlatego „nosicielka” to uproszczenie: większość nosicielek recesywnego allelu jest bez objawów, ale część może mieć objawy łagodne (np. słabsze krzepnięcie krwi przy hemofilii).</li>
@@ -954,7 +968,7 @@ animation:bio-drift 60s linear infinite}
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s11">
+<section id="s9">
 <div class="part-heading"><span class="part-num">9</span> Klinika błędów  · <strong>[PODSTAWA E8] / [TRENING]</strong></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Błąd</th><th>Poprawa</th><th>Dlaczego?</th></tr></thead>
@@ -977,12 +991,12 @@ animation:bio-drift 60s linear infinite}
 - <strong>Reguła:</strong> U kobiet recesywne X-linked wymaga dwóch Xᵃ.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s12">
+<section id="s10">
 <div class="part-heading"><span class="part-num">10</span> Obserwacja / model</div>
 <pre class="lk-pre" data-jezyk="text"><code>Problem: Nosicielka × zdrowy — ryzyko u synów?&#10;Hipoteza: 50%.&#10;Model: Punnett XᴬXᵃ × XᴬY.&#10;Wniosek: synowie XᴬY / XᵃY.&#10;Ograniczenia: 1 gen, pełna penetracja.&#10;BHP: brak.</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s13">
+<section id="s11">
 <div class="part-heading"><span class="part-num">11</span> Ćwiczenia  · <strong>[TRENING]</strong> (11D → [KONKURS])</div>
 <h3>11A. Mini-check</h3>
 <ol>
@@ -1010,7 +1024,7 @@ animation:bio-drift 60s linear infinite}
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s14">
+<section id="s12">
 <div class="part-heading"><span class="part-num">12</span> Odpowiedzi</div>
 <ol>
 <li>XX kobieta, XY mężczyzna. 2. Plemnik. 3. Gen na X. 4. Hemofilia/daltonizm. 5. Od matki. 6. Ojciec nie daje X synowi. 7. XᴬXᵃ. 8. 50%. 9. Jeden X. 10. Wszystkie córki Xᵃ (nosicielki/chore). 11. Algorytm. 12. Tak — matka nosicielka.</li>
@@ -1018,7 +1032,7 @@ animation:bio-drift 60s linear infinite}
 <p><strong>Sposób oceniania:</strong> Podstawa 1; Trening 1+1; Ambitne 2; Zaawansowane 3.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s15">
+<section id="s13">
 <div class="part-heading"><span class="part-num">13</span> Fiszki  · <strong>[POWTÓRKA]</strong></div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
@@ -1032,13 +1046,13 @@ animation:bio-drift 60s linear infinite}
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s16">
+<section id="s14">
 <div class="part-heading"><span class="part-num">14</span> Test końcowy  · <strong>[TRENING]</strong></div>
 <ol>
 <li>(P) XX/XY? 2. (P) Kto decyduje? 3. (P) Przykład X-linked? 4. (T) X syna — od kogo? 5. (T) Popraw mit. 6. (A) % chorych synów? 7. (A) Dlaczego mężczyźni? 8. (Z) Rodowód.</li>
 </ol>
 </section>
-<section id="s17">
+<section id="s15">
 <div class="part-heading"><span class="part-num">15</span> Checklista</div>
 <ul>
 <li>[ ] Znam XX/XY i źródło X/Y.</li>
@@ -1048,39 +1062,39 @@ animation:bio-drift 60s linear infinite}
 <li>[ ] Znam regułę: ojciec nie daje X synowi.</li>
 </ul>
 </section>
-<section id="s18">
+<section id="s16">
 <div class="part-heading"><span class="part-num">16</span> Mapa pojęć</div>
 <pre class="lk-pre" data-jezyk="text"><code>PŁEĆ I X-LINKED&#10;├── XX / XY&#10;├── plemnik X lub Y&#10;├── cecha na X&#10;├── mężczyzna: jeden X&#10;└── nosicielka XᴬXᵃ</code></pre>
 </section>
-<section id="s19">
+<section id="s17">
 <div class="part-heading"><span class="part-num">17</span> Co dalej?</div>
 <p>L019 — grupy krwi ABO (allele wielokrotne, kodominacja).</p>
 <p><strong>Most wstecz:</strong> L017 (Punnett) + L012 (chromosomy płci) → L018 (X-linked).</p>
 </section>
-<section id="s20">
+<section id="s18">
 <div class="part-heading"><span class="part-num">18</span> Słownik</div>
 <p>XX/XY · Cecha sprzężona z X · Nosicielka · Inaktywacja X.</p>
 </section>
-<section id="s21">
+<section id="s19">
 <div class="part-heading"><span class="part-num">19</span> Dodatek zaawansowany  · <strong>[ZAAWANSOWANY]</strong></div>
 <p>Rodowody X-linked · inaktywacja X · mtDNA.</p>
 </section>
-<section id="s22">
+<section id="s20">
 <div class="part-heading"><span class="part-num">20</span> Jak się uczyć?</div>
 <p>Ściąga → krzyżówka X-linked → mini-check → ćwiczenia → fiszki → test.</p>
 </section>
-<section id="s23">
+<section id="s21">
 <div class="part-heading"><span class="part-num">21</span> Połączenia międzyprzedmiotowe</div>
 <p>Matematyka (P) · Medycyna (hemofilia, daltonizm) · Etyka (poradnictwo).</p>
 </section>
-<section id="s24">
+<section id="s22">
 <div class="part-heading"><span class="part-num">22</span> Zadania z życia codziennego</div>
 <ol>
 <li>Dlaczego hemofilia częściej u chłopców? 2. Dlaczego daltonizm częstszy u mężczyzn? 3. Znaczenie badania rodowodu?</li>
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s25">
+<section id="s23">
 <div class="part-heading"><span class="part-num">23</span> UZUPEŁNIENIE egzaminacyjne v3.8+ (doklejone)</div>
 <p>Nic z v3.8 powyżej nie usunięto.</p>
 <h3>Ściąga 1 strony — X-linked</h3>
@@ -1108,10 +1122,8 @@ animation:bio-drift 60s linear infinite}
 <li>Połącz z L017: czym ta krzyżówka różni się od Aa × Aa oczu.</li>
 </ol>
 <p>Odpowiedzi: 1 1/2 wśród synów (połowa X matki jest Xᵃ); wśród wszystkich dzieci 1/4 jeśli płeć losowa. 2 córki nosicielki, niechore; synowie zdrowi (X od matki). 3 mężczyzna ujawnia recesywny allel z jednego X. 4 tu allele „jadą” na X, więc wynik zależy od płci potomka.</p>
-<h3>Status</h3>
-<p>doklej 2026-09-12 · v3.8 zachowane.</p>
 </section>
-<section id="s26">
+<section id="s24">
 <div class="part-heading"><span class="part-num">24</span> UZUPEŁNIENIE AUDYTOWE v4.2 — precyzja modelu XX/XY i X-linked</div>
 <h3>24.1. Co naprawdę oznacza „plemnik decyduje o płci”?</h3>
 <p>W <strong>szkolnym modelu chromosomalnym XX/XY</strong>:
@@ -1146,37 +1158,13 @@ animation:bio-drift 60s linear infinite}
 <!-- ==================== END L018 ==================== -->
 <!-- ==================== BEGIN L019 ==================== -->
 </section>
-<section id="s27">
+<section id="s25">
 <div class="part-heading"><span class="part-num">25</span> Doprecyzowanie — model XX/XY (W15)</div>
 <p>W typowym szkolnym modelu XX/XY komórka jajowa wnosi chromosom X, a plemnik wnosi X albo Y; połączenie XX lub XY jest najczęstszym wynikiem tego modelu. Nie jest to pełny opis wszystkich biologicznych wariantów rozwoju płci.</p>
 <p>W krzyżówce dla recesywnej cechy sprzężonej z X prawdopodobieństwo 1/2 może dotyczyć <strong>synów</strong> matki-nosicielki. Wynik 1/4 wśród wszystkich dzieci wymaga dodatkowego założenia, że prawdopodobieństwo urodzenia syna i córki jest jednakowe oraz że ojciec nie ma danej cechy w przyjętym modelu.</p>
-<details class="lk-log"><summary>AUDYT W15 — kontrola merytoryczna i wizualna (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W15 — kontrola merytoryczna i wizualna (2026-10-09, GPT-6)</h3>
-<p><strong>Zakres:</strong> kontrola punktowa treści podstawowej, terminologii, typowych pułapek odpowiedzi i opisu schematu. To nie jest niezależna recenzja specjalisty ani pełna walidacja wszystkich zadań.</p>
-<h3>Uściślenia do utrzymania w treści</h3>
-<ul>
-<li>W treści podstawowej zastąpić bezwarunkowe „plemnik decyduje o płci” precyzyjnym: „w typowym szkolnym modelu XX/XY komórka jajowa wnosi X, a plemnik X albo Y, co zwykle prowadzi odpowiednio do XX albo XY”.</li>
-<li>Przy chorobie recesywnej sprzężonej z X wynik 1/2 dotyczy synów matki-nosicielki; 1/4 wśród wszystkich dzieci wymaga dodatkowego założenia jednakowego prawdopodobieństwa płci i zdrowego ojca w danym modelu.</li>
-<li>„Nosicielka” jest właściwym uproszczeniem dla wielu recesywnych alleli, ale nie każda osoba heterozygotyczna jest bezobjawowa; uwzględnić zmienność i inaktywację X jako rozszerzenie.</li>
-</ul>
-<h3>Status</h3>
-<ul>
-<li>Schemat główny otrzymał opis <code>@opis</code> z informacją, co przedstawia i jaki wniosek ma wyciągnąć uczeń.</li>
-<li>✔ Wprowadzone do treści głównej (2026-10-09, Claude): model XX/XY bez „plemnik decyduje o płci” (karta 80/20, sekcje 5, 6, 6A), 1/2 wśród synów vs 1/4 wśród wszystkich dzieci (6C), nosicielka a inaktywacja X (8).</li>
-</ul>
-</details>
-<details class="lk-log"><summary>AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)</summary>
-<h3>AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)</h3>
-<p><strong>Zakres:</strong> kontrola celowana zadań o dziedziczeniu sprzężonym z X i modelu XX/XY.</p>
-<ul>
-<li>W zadaniach szkolnych model XX/XY jest modelem uproszczonym; przedstawiaj go jako typowy model chromosomalnego ustalania płci u człowieka, nie jako opis wszystkich wariantów rozwoju płci.</li>
-<li>Dla recesywnej cechy sprzężonej z X: syn otrzymuje chromosom X od matki, a Y od ojca; ojciec nie przekazuje synowi swojego allelu położonego na X. Córka otrzymuje X od każdego z rodziców.</li>
-<li>Jeżeli matka jest heterozygotyczną nosicielką, a ojciec nie ma danego wariantu, w uproszczonym modelu każde dziecko ma 1/2 szansy odziedziczenia wariantu od matki; ryzyko fenotypu zależy od płci i sposobu dziedziczenia.</li>
-<li><strong>Status:</strong> dodano jawne warunki modelu; wszystkie odpowiedzi wymagają jeszcze pełnego sprawdzenia.</li>
-</ul>
-</details>
-<details class="lk-log"><summary>AUDYT GENETYKI — doprecyzowanie dziedziczenia cech sprzężonych z X (2026-10-09)</summary>
-<h3>AUDYT GENETYKI — doprecyzowanie dziedziczenia cech sprzężonych z X (2026-10-09)</h3>
+</section>
+<section id="s26">
+<div class="part-heading">Doprecyzowanie dziedziczenia cech sprzężonych z X</div>
 <h3>Jak czytać krzyżówkę genetyczną?</h3>
 <p>Najpierw zapisz allele i chromosomy płci, a dopiero potem wypisz gamety. W typowym szkolnym modelu osoba z chromosomami XX przekazuje do gamety jeden chromosom X, a osoba XY — X albo Y. W zapłodnieniu połączenie X z X daje zwykle układ XX, a X z Y — XY. To model podstawowy; rzeczywisty rozwój płci biologicznej jest bardziej złożony i nie wszystkie warianty rozwoju mieszczą się w tym uproszczeniu.</p>
 <h3>Dlaczego cechy recesywne sprzężone z X częściej ujawniają się u osób XY?</h3>
@@ -1196,14 +1184,84 @@ animation:bio-drift 60s linear infinite}
 <li><strong>Czy przy krzyżówce matki-nosicielki i ojca bez wariantu każde dziecko XY musi mieć cechę?</strong> Nie. W prostym modelu prawdopodobieństwo wynosi 1/2 dla każdego dziecka XY.</li>
 <li><strong>Czy prawdopodobieństwo 1/2 oznacza, że przy dwóch ciążach dokładnie jedno dziecko będzie miało cechę?</strong> Nie. Każda ciąża jest osobnym zdarzeniem; wynik dwóch ciąż może być różny.</li>
 </ol>
-<h3>Audyt końcowy L018</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>6 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>KARTA LEKCJI L018</summary>
+<ul>
+<li>Numer: L018</li>
+<li>Tytuł roboczy: Płeć i cechy sprzężone z X</li>
+<li>Dział: Genetyka</li>
+<li>Poziom: klasa 8 — [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY]</li>
+<li>Poprzednia: L017 · Następna: L019</li>
+<li>Status treści: jest wykład MD; audyt W15/W18 — 2026-10-09, uściślenia wprowadzone do treści</li>
+<li>Status HTML: brak HTML</li>
+<li>Szablon: karta + sekcje 0–22 jak L015; brakującą sekcję oznaczać <code>STATUS: DO UZUPEŁNIENIA</code> (nie przesuwać numerów)</li>
+<li>Zasada: nic nie wycinać; treść dopisywać poniżej karty</li>
+</ul>
+</details>
+<details class="lk-log"><summary>WARSTWA WIZUALNA — specyfikacja MD pod przyszły HTML</summary>
+<p><strong>Główna plansza:</strong> Dziedziczenie związane z X.</p>
+<p><code>[BIO: DIAGRAM type=FLOW]</code>
+<code>XX/XY → allele na X → gamety → potomstwo</code>
+<code>[/BIO: DIAGRAM]</code></p>
+<!-- OPIS: Model XX/XY i cechy sprzężone z X jest modelem szkolnym. Prawdopodobieństwa w krzyżówkach dotyczą założeń tego modelu, a biologiczny rozwój płci jest bardziej złożony. -->
+<p><strong>Co uczeń ma zauważyć:</strong> nie każdy gen na X jest „chorobą”.</p>
+<p><strong>Zasada projektowa:</strong> grafika ma objaśniać treść, a nie zastępować wyjaśnienie tekstowe.</p>
+<p><strong>Dział:</strong> Genetyka
+<strong>Poziomy:</strong> podstawa · trening · ambitny · zaawansowany
+<strong>Warstwy:</strong> [PRZYPOMNIENIE] · [PODSTAWA E8] · [TRENING] · [MASTER] · [ZAAWANSOWANY] · ([KONKURS])
+<strong>Poprzednia lekcja:</strong> L017
+<strong>Następna lekcja:</strong> L019</p>
+<hr class="lk-hr"/>
+<h4>Mapa lekcji (etykiety warstw — treść bez zmian)</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Warstwa</th><th>Gdzie w lekcji</th></tr></thead>
+<tbody>
+<tr><td><strong>[PRZYPOMNIENIE]</strong></td><td>pkt 3 Kompas</td></tr>
+<tr><td><strong>[PODSTAWA E8]</strong></td><td>pkt 5 Ściąga + pkt 6 + pkt 9 Klinika</td></tr>
+<tr><td><strong>[TRENING]</strong></td><td>pkt 11–14</td></tr>
+<tr><td><strong>[MASTER]</strong></td><td>pkt 7</td></tr>
+<tr><td><strong>[ZAAWANSOWANY]</strong></td><td>pkt 8 + pkt 19</td></tr>
+<tr><td><strong>[KONKURS]</strong></td><td>pkt 11D (gdy jest)</td></tr>
+<tr><td><strong>[POWTÓRKA]</strong></td><td>pkt 13 Fiszki</td></tr>
+</tbody></table></div>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>Status</summary>
+<p>doklej 2026-09-12 · v3.8 zachowane.</p>
+</details>
+<details class="lk-log"><summary>AUDYT W15 — kontrola merytoryczna i wizualna (2026-10-09, GPT-6)</summary>
+<p><strong>Zakres:</strong> kontrola punktowa treści podstawowej, terminologii, typowych pułapek odpowiedzi i opisu schematu. To nie jest niezależna recenzja specjalisty ani pełna walidacja wszystkich zadań.</p>
+<h4>Uściślenia do utrzymania w treści</h4>
+<ul>
+<li>W treści podstawowej zastąpić bezwarunkowe „plemnik decyduje o płci” precyzyjnym: „w typowym szkolnym modelu XX/XY komórka jajowa wnosi X, a plemnik X albo Y, co zwykle prowadzi odpowiednio do XX albo XY”.</li>
+<li>Przy chorobie recesywnej sprzężonej z X wynik 1/2 dotyczy synów matki-nosicielki; 1/4 wśród wszystkich dzieci wymaga dodatkowego założenia jednakowego prawdopodobieństwa płci i zdrowego ojca w danym modelu.</li>
+<li>„Nosicielka” jest właściwym uproszczeniem dla wielu recesywnych alleli, ale nie każda osoba heterozygotyczna jest bezobjawowa; uwzględnić zmienność i inaktywację X jako rozszerzenie.</li>
+</ul>
+<h4>Status</h4>
+<ul>
+<li>Schemat główny otrzymał opis <code>@opis</code> z informacją, co przedstawia i jaki wniosek ma wyciągnąć uczeń.</li>
+<li>✔ Wprowadzone do treści głównej (2026-10-09, Claude): model XX/XY bez „plemnik decyduje o płci” (karta 80/20, sekcje 5, 6, 6A), 1/2 wśród synów vs 1/4 wśród wszystkich dzieci (6C), nosicielka a inaktywacja X (8).</li>
+</ul>
+</details>
+<details class="lk-log"><summary>AUDYT W18 — klucz i zadania (2026-10-09, GPT-6)</summary>
+<p><strong>Zakres:</strong> kontrola celowana zadań o dziedziczeniu sprzężonym z X i modelu XX/XY.</p>
+<ul>
+<li>W zadaniach szkolnych model XX/XY jest modelem uproszczonym; przedstawiaj go jako typowy model chromosomalnego ustalania płci u człowieka, nie jako opis wszystkich wariantów rozwoju płci.</li>
+<li>Dla recesywnej cechy sprzężonej z X: syn otrzymuje chromosom X od matki, a Y od ojca; ojciec nie przekazuje synowi swojego allelu położonego na X. Córka otrzymuje X od każdego z rodziców.</li>
+<li>Jeżeli matka jest heterozygotyczną nosicielką, a ojciec nie ma danego wariantu, w uproszczonym modelu każde dziecko ma 1/2 szansy odziedziczenia wariantu od matki; ryzyko fenotypu zależy od płci i sposobu dziedziczenia.</li>
+<li><strong>Status:</strong> dodano jawne warunki modelu; wszystkie odpowiedzi wymagają jeszcze pełnego sprawdzenia.</li>
+</ul>
+</details>
+<details class="lk-log"><summary>Audyt końcowy L018</summary>
 <ul>
 <li>Dodano rozpisany przykład krzyżówki X-sprzężonej z prawdopodobieństwami.</li>
 <li>Doprecyzowano różnicę między nosicielstwem, genotypem i fenotypem.</li>
 <li>Ograniczono uogólnienia do jawnie wskazanego modelu szkolnego.</li>
 </ul>
 </details>
+</details>
 </section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy.html"><small>Poprzednia</small>Jak przewidywać dziedziczenie jednej cechy?</a><a class="lk-nast" href="BIO.02.L019.dlaczego_grupy_krwi_nie_pasuja.html"><small>Następna</small>Dlaczego grupy krwi nie pasują do prostego modelu A/a?</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -2459,16 +2517,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -2488,17 +2558,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -2507,7 +2594,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -2519,7 +2606,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pl" data-przedmiot="che">
+<html lang="pl" data-przedmiot="che" data-lekcja="che/CHE.05.O13+O15-O20+O22-O23.biochemia">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>O13; O15–O20; O22–O23 · LEKCJA L007 — BIOCHEMIA</title>
+<title>O13; O15–O20; O22–O23 · Biochemia: tłuszcze, białka, cukry</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -640,6 +640,63 @@ body[data-poz="must"] section.poz-e8.poz-nomust{display:none}
 /* długie adresy w źródłach nie rozpychają strony na telefonie */
 main li,main p{overflow-wrap:anywhere}
 
+/* ---------- wzory (narzedzia/wzory.py): ułamki piętrowe, strzałki z warunkami ---------- */
+.wz{white-space:nowrap;font-weight:600}
+.wz sub,.wz sup{font-size:.72em;line-height:0}
+.wz-blok{display:block;width:fit-content;max-width:100%;margin:10px auto;padding:10px 18px;overflow-x:auto;text-align:center;font-size:1.12em;line-height:1.7;
+  color:var(--hl-formula);background:var(--hl-formula-bg);border-radius:var(--r-md)}
+.wz-fr{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.35;margin:0 .15em}
+.wz-fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .35em .08em}
+.wz-fr>span:last-child{padding:.08em .35em 0}
+.wz-fr>i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wz-pier{border-top:1.5px solid currentColor;padding:0 .2em}
+.wz-ramka{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:2px 10px}
+.wz-str{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1}
+.wz-str>span{font-size:.7em}
+.formula-lg .wz,.formula-lg .wz-blok{margin:0;padding:0;background:none;font-size:1em;width:auto}
+@media (max-width:480px){.wz-blok{font-size:1em;padding:8px 10px}}
+
+/* ---------- plakietki warstw używane w lekcjach (rozszerzenie, ambitni, konkurs) ---------- */
+.level-lo,.level-uni{background:var(--c-understand-bg);color:var(--c-understand)}
+.level-olim,.level-olimp,.level-contest,.level-konkurs{background:var(--c-extra-bg);color:var(--c-extra)}
+.level-poziom{background:var(--surface-soft);color:var(--text-soft)}
+
+/* ---------- lista „Muszę umieć” przerwana wzorem liczy dalej, nie od 1 ---------- */
+.minimum-card ol[start]{counter-reset:min-list calc(var(--od,1) - 1)}
+
+/* ---------- test: wynik i powtórka ---------- */
+.quiz-score.jest{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center}
+.quiz-score button{font:600 14px Inter,system-ui,sans-serif;min-height:42px;padding:8px 14px;border:1.5px solid var(--accent);border-radius:9px;background:var(--surface);color:var(--accent);cursor:pointer}
+.quiz-score button:hover{background:var(--accent-soft)}
+
+/* ---------- powrót do miejsca czytania i koniec lekcji ---------- */
+.lk-wroc{display:block;margin:12px 0 0;padding:12px 16px;border-radius:var(--r-md);background:var(--accent-soft);color:var(--accent);font-weight:700;text-decoration:none}
+.lk-wroc small{display:block;font-weight:500;color:var(--text-soft)}
+.lk-koniec{margin:40px 0 24px;display:grid;gap:14px}
+.lk-zrob{justify-self:center;font:700 15px Inter,system-ui,sans-serif;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.lk-zrob[aria-pressed=true]{background:var(--accent);color:var(--surface)}
+.lk-dalej{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk-dalej a{padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface);color:var(--text);font-weight:600;font-size:14.5px;line-height:1.4;text-decoration:none}
+.lk-dalej a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.lk-dalej small{display:block;font-weight:500;color:var(--text-muted)}
+.lk-nast{text-align:right}
+.lk-do-spisu{justify-self:center;padding:8px;color:var(--accent);font-weight:600}
+
+/* ---------- notatki redakcyjne: jedna zwinięta szuflada na końcu ---------- */
+.lk-notatki{margin:48px 0 16px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;color:var(--text-soft)}
+.lk-notatki>summary{cursor:pointer;padding:10px 0;color:var(--text-muted)}
+.lk-notatki>summary span{font-size:12.5px}
+.lk-notatki h4{font-size:15px;margin:14px 0 6px}
+@media print{.lk-koniec,.lk-notatki,.lk-wroc,.quiz-score button{display:none}}
+
+/* ---------- panel spisu (przycisk „Spis” w pasku) ---------- */
+.lk-spis{margin:0 0 0 auto;width:min(360px,88vw);height:100dvh;max-height:none;border:0;padding:0 14px 24px;background:var(--surface);color:var(--text);overscroll-behavior:contain}
+.lk-spis::backdrop{background:rgba(10,20,25,.45)}
+.lk-spis-g{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:var(--surface);font-size:17px;z-index:1}
+.lk-spis nav{display:grid}
+.lk-spis .toc-link{padding:10px 12px;font-size:15px;line-height:1.4}
+.lk-spis-w{display:block;margin-top:14px;padding:12px;color:var(--accent);font-weight:600;text-decoration:none;border-top:1px solid var(--border)}
+
 /* motyw che (Chemia) — kolory, wzór nagłówka, komponenty przedmiotu */
 :root{--accent:#0d6868;--accent-dark:#084848;--accent-soft:#e6f2f1;--accent-line:#b8d8d6;--accent-glow:rgba(13,104,104,.15);--motyw-wzor:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 104 180%27%3E%3Cg fill=%27none%27 stroke=%27%230d6868%27 stroke-width=%273%27%3E%3Cpath d=%27M52 10l40 23v46l-40 23-40-23V33z%27/%3E%3Cpath d=%27M52 100l40 23v46l-40 23-40-23v-46z%27/%3E%3Cpath d=%27M52 22v8M92 56h8M12 56H4%27/%3E%3C/g%3E%3Cg fill=%27%230d6868%27%3E%3Ccircle cx=%2752%27 cy=%2710%27 r=%275%27/%3E%3Ccircle cx=%2792%27 cy=%2779%27 r=%275%27/%3E%3Ccircle cx=%2712%27 cy=%27123%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E")}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--accent:#5cc2c2;--accent-dark:#9be0e0;--accent-soft:#15302f;--accent-line:#2a5452;--accent-glow:rgba(92,194,194,.2);--hl-key:#7ad6d6;--hl-key-bg:#173634;--hl-formula:#bfeeee;--hl-formula-bg:#173634;}}
@@ -653,10 +710,10 @@ main li,main p{overflow-wrap:anywhere}
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">O13; O15–O20; O22–O23 LEKCJA L007 — BIOCHEMIA</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><span class="lk-subj"><i></i>Chemia</span><span class="lk-title">O13; O15–O20; O22–O23 Biochemia: tłuszcze, białka, cukry</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Chemia, lekcja O13; O15–O20; O22–O23</div><h1>LEKCJA L007 — BIOCHEMIA</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L007 — BIOCHEMIA</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">L007 — Biochemia</a><a class="toc-link" href="#s4">JAK PRACOWAĆ Z TĄ LEKCJĄ (INSTRUKCJA OBSŁUGI MÓZGU)</a><a class="toc-link" href="#s5">FILOZOFIA (STAŁA)</a><a class="toc-link" href="#s6">POZIOMY (STAŁE)</a><a class="toc-link" href="#s7">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s8">1. CEL LEKCJI</a><a class="toc-link" href="#s9">2. ŚCIĄGA</a><a class="toc-link" href="#s10">3. WZORY — PRZYPOMNIENIE (z L001, L006)</a><a class="toc-link" href="#s11">4. DOŚWIADCZENIE MODEL</a><a class="toc-link" href="#s12">5. ZASTOSOWANIA — BIOCHEMIA W ŻYCIU CODZIENNYM</a><a class="toc-link" href="#s13">6. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s14">7. ĆWICZENIA</a><a class="toc-link" href="#s15">8. ODPOWIEDZI</a><a class="toc-link" href="#s16">9. FISZKI (22)</a><a class="toc-link" href="#s17">10. TEST KOŃCOWY (L007)</a><a class="toc-link" href="#s18">11. CHECKLISTA</a><a class="toc-link" href="#s19">12. SYSTEM POWTÓREK</a><a class="toc-link" href="#s20">13. MAPA MYŚLI</a><a class="toc-link" href="#s21">14. CO DALEJ?</a><a class="toc-link" href="#s22">15. SŁOWNIK</a><a class="toc-link" href="#s23">16. DODATEK C — FORMAT DOŚWIADCZENIA</a><a class="toc-link" href="#s24">17. DODATEK D — FORMAT KLINIKI</a><a class="toc-link" href="#s25">18. DODATEK E — WARSTWA EXTRA</a><a class="toc-link" href="#s26">19. DEFINICJE JEDNYM ZDANIEM</a><a class="toc-link" href="#s27">21. SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</a><a class="toc-link" href="#s28">22. STATUS LEKCJI</a><a class="toc-link" href="#s29">UZUPEŁNIENIE egzaminacyjne (doklejone do L007)</a><a class="toc-link" href="#s30">UZUPEŁNIENIE wizualne L007 (audyt plus.md — doklejone)</a><a class="toc-link" href="#s31">DOPRECYZOWANIA I CIEKAWOSTKI L007 (przegląd mer. — doklejone)</a><a class="toc-link" href="#s32">UZUPEŁNIENIE KANONICZNE W8 — BIOCZĄSTECZKI</a><a class="toc-link" href="#s33">W23 — biochemia (2026-10-09, GPT-6)</a></nav></details>
+<section class="hero card"><div class="hero-kicker">Chemia, lekcja O13; O15–O20; O22–O23</div><h1>Biochemia: tłuszcze, białka, cukry</h1><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">LEKCJA L007 — BIOCHEMIA</a><a class="toc-link" href="#s2">CHEMIA: PODSTAWA PLUS</a><a class="toc-link" href="#s3">L007 — Biochemia</a><a class="toc-link" href="#s4">JAK PRACOWAĆ Z TĄ LEKCJĄ (INSTRUKCJA OBSŁUGI MÓZGU)</a><a class="toc-link" href="#s5">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</a><a class="toc-link" href="#s6">1. CEL LEKCJI</a><a class="toc-link" href="#s7">2. ŚCIĄGA</a><a class="toc-link" href="#s8">3. WZORY — PRZYPOMNIENIE (z L001, L006)</a><a class="toc-link" href="#s9">4. DOŚWIADCZENIE MODEL</a><a class="toc-link" href="#s10">5. ZASTOSOWANIA — BIOCHEMIA W ŻYCIU CODZIENNYM</a><a class="toc-link" href="#s11">6. KLINIKA BŁĘDÓW (KLINIKA 2.0)</a><a class="toc-link" href="#s12">7. ĆWICZENIA</a><a class="toc-link" href="#s13">8. ODPOWIEDZI</a><a class="toc-link" href="#s14">9. FISZKI (22)</a><a class="toc-link" href="#s15">10. TEST KOŃCOWY (L007)</a><a class="toc-link" href="#s16">11. CHECKLISTA</a><a class="toc-link" href="#s17">12. SYSTEM POWTÓREK</a><a class="toc-link" href="#s18">13. MAPA MYŚLI</a><a class="toc-link" href="#s19">14. CO DALEJ?</a><a class="toc-link" href="#s20">15. SŁOWNIK</a><a class="toc-link" href="#s21">16. DODATEK C — FORMAT DOŚWIADCZENIA</a><a class="toc-link" href="#s22">17. DODATEK D — FORMAT KLINIKI</a><a class="toc-link" href="#s23">18. DODATEK E — WARSTWA EXTRA</a><a class="toc-link" href="#s24">19. DEFINICJE JEDNYM ZDANIEM</a><a class="toc-link" href="#s25">21. SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</a><a class="toc-link" href="#s26">UZUPEŁNIENIE egzaminacyjne (doklejone do L007)</a><a class="toc-link" href="#s27">UZUPEŁNIENIE wizualne L007 (audyt plus.md — doklejone)</a><a class="toc-link" href="#s28">DOPRECYZOWANIA I CIEKAWOSTKI L007 (przegląd mer. — doklejone)</a><a class="toc-link" href="#s29">UZUPEŁNIENIE KANONICZNE W8 — BIOCZĄSTECZKI</a><a class="toc-link" href="#s30">W23 — biochemia (2026-10-09, GPT-6)</a></nav></details>
 <!-- ==================== BEGIN L007 ==================== -->
 <section id="s1">
 <div class="part-heading">LEKCJA L007 — BIOCHEMIA</div>
@@ -706,34 +763,6 @@ Poprzednia lekcja: L006 (węglowodory) · Następna: L008 (stężenia)</p>
 <hr class="lk-hr"/>
 </section>
 <section id="s5">
-<div class="part-heading">FILOZOFIA (STAŁA)</div>
-<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić&quot;&#10;ROZSZERZENIE    →  „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH   →  „potrafię połączyć&quot;&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić&quot;</code></pre>
-<p><strong>Tempo pracy:</strong> dowolne. Bez paska postępu.</p>
-<p><strong>Zasada zwiększania trudności:</strong>
-rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
-<p><strong>Stała warstwa „KLINIKA BŁĘDÓW":</strong>
-Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
-(Realizacja: sekcja 6 — Klinika 2.0.)</p>
-<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
-· fakt chemiczny
-· uproszczenie szkolne
-· wskazówka egzaminacyjna
-· uwaga (pułapka)</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading">POZIOMY (STAŁE)</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><strong>PODSTAWA</strong></td><td>na lekcji i sprawdzianie</td></tr>
-<tr><td><strong>ROZSZERZENIE</strong></td><td>utrwalenie, egzamin</td></tr>
-<tr><td><strong>DLA AMBITNYCH</strong></td><td>dlaczego / kontekst</td></tr>
-<tr><td><strong>ZAAWANSOWANY</strong></td><td>mechanizmy, most do L013</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
 <div class="part-heading">CO WARTO WIEDZIEĆ WCZEŚNIEJ (KOMPAS)</div>
 <p>Z L001:
 - Wartościowość C = IV
@@ -748,7 +777,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Trawienie — rozkład związków</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s8">
+<section id="s6">
 <div class="part-heading"><span class="part-num">1</span> CEL LEKCJI</div>
 <p>Po tej lekcji umiesz:</p>
 <ul>
@@ -762,7 +791,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s9">
+<section id="s7">
 <div class="part-heading"><span class="part-num">2</span> ŚCIĄGA</div>
 <h3>Definicja</h3>
 <p><strong>Biochemia</strong> — nauka o związkach chemicznych i reakcjach zachodzących w organizmach żywych.</p>
@@ -909,7 +938,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - W chloroplastach.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s10">
+<section id="s8">
 <div class="part-heading"><span class="part-num">3</span> WZORY — PRZYPOMNIENIE (z L001, L006)</div>
 <p><strong>Grupy funkcyjne:</strong>
 - –OH — hydroksylowa (alkohole)
@@ -929,7 +958,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Wiązanie peptydowe: –CO–NH–</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s11">
+<section id="s9">
 <div class="part-heading"><span class="part-num">4</span> DOŚWIADCZENIE MODEL</div>
 <h3>Doświadczenie 1: Wykrywanie skrobi (próba jodowa)</h3>
 <p><strong>Problem:</strong> Jak wykryć skrobię w produkcie?
@@ -969,7 +998,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Nie: „Obserwacja: obecne białko" — to już wniosek.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s12">
+<section id="s10">
 <div class="part-heading"><span class="part-num">5</span> ZASTOSOWANIA — BIOCHEMIA W ŻYCIU CODZIENNYM</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Związek</th><th>Gdzie spotykasz</th></tr></thead>
@@ -988,7 +1017,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 - Nadmiar → otyłość, problemy.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s13">
+<section id="s11">
 <div class="part-heading"><span class="part-num">6</span> KLINIKA BŁĘDÓW (KLINIKA 2.0)</div>
 <h3>Tabela błędów</h3>
 <div class="table-wrap"><table>
@@ -1057,7 +1086,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ul>
 <hr class="lk-hr"/>
 </section>
-<section id="s14">
+<section id="s12">
 <div class="part-heading"><span class="part-num">7</span> ĆWICZENIA</div>
 <h3>7.1. Mini-check (5 pytań)</h3>
 <ol>
@@ -1084,7 +1113,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Jak wykryć skrobię?</li>
 </ol>
 <p><strong>B. Trening</strong></p>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Podaj 2 funkcje tłuszczów.</li>
 <li>Podaj 2 funkcje białek.</li>
 <li>Popraw: „Tłuszcze rozpuszczają się w wodzie".</li>
@@ -1092,7 +1121,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Jak wykryć białko?</li>
 </ol>
 <p><strong>C. Ambitne</strong></p>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>Wyjaśnij, dlaczego sacharoza nie jest cukrem redukującym.</li>
 <li>Zaprojektuj doświadczenie: wykrywanie skrobi (format DOŚWIADCZENIE).</li>
 <li>Dlaczego denaturacja jest nieodwracalna?</li>
@@ -1100,7 +1129,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Wyjaśnij, dlaczego witaminy są potrzebne w małych ilościach.</li>
 </ol>
 <p><strong>D. Zaawansowane</strong></p>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Co to katabolizm i anabolizm? Podaj przykłady.</li>
 <li>Napisz wzór ogólny aminokwasu.</li>
 <li>Co to wiązanie peptydowe?</li>
@@ -1131,7 +1160,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s15">
+<section id="s13">
 <div class="part-heading"><span class="part-num">8</span> ODPOWIEDZI</div>
 <h3>Mini-check</h3>
 <ol>
@@ -1150,7 +1179,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Jodyną (niebiesko-fioletowe zabarwienie).</li>
 </ol>
 <h3>Ćwiczenia B</h3>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Energia, izolacja termiczna.</li>
 <li>Budulcowa, katalityczna (enzymy).</li>
 <li>Nie rozpuszczają się (hydrofobowe).</li>
@@ -1158,7 +1187,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Reakcją biuretową (fioletowe zabarwienie).</li>
 </ol>
 <h3>Ćwiczenia C</h3>
-<ol start="11">
+<ol start="11" style="--od:11">
 <li>Brak wolnej grupy aldehydowej/ketonowej.</li>
 <li>Format DOŚWIADCZENIE.</li>
 <li>Zniszczona struktura nie odtwarza się sama.</li>
@@ -1166,7 +1195,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 <li>Witaminy to katalizatory/regulatory — małe ilości wystarczą.</li>
 </ol>
 <h3>Ćwiczenia D</h3>
-<ol start="16">
+<ol start="16" style="--od:16">
 <li>Katabolizm — rozkład (oddychanie); anabolizm — synteza (fotosynteza).</li>
 <li>H₂N–CH(R)–COOH.</li>
 <li>–CO–NH– (między COOH a NH₂).</li>
@@ -1175,7 +1204,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s16">
+<section id="s14">
 <div class="part-heading"><span class="part-num">9</span> FISZKI (22)</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead>
@@ -1205,7 +1234,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s17">
+<section id="s15">
 <div class="part-heading"><span class="part-num">10</span> TEST KOŃCOWY (L007)</div>
 <ol>
 <li>Wymień 3 grupy związków organicznych.</li>
@@ -1220,7 +1249,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </ol>
 <hr class="lk-hr"/>
 </section>
-<section id="s18">
+<section id="s16">
 <div class="part-heading"><span class="part-num">11</span> CHECKLISTA</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Temat</th><th>Musisz umieć</th></tr></thead>
@@ -1236,7 +1265,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s19">
+<section id="s17">
 <div class="part-heading"><span class="part-num">12</span> SYSTEM POWTÓREK</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Kiedy</th><th>Co powtarzać</th><th>Jak długo</th></tr></thead>
@@ -1254,19 +1283,19 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 3. Co mnie zaskoczyło?</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s20">
+<section id="s18">
 <div class="part-heading"><span class="part-num">13</span> MAPA MYŚLI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>BIOCHEMIA&#10;├── TŁUSZCZE&#10;│   ├── glicerol + kwasy tłuszczowe&#10;│   ├── energia, izolacja&#10;│   └── zmydlanie → mydło&#10;├── CUKRY&#10;│   ├── monosacharydy (glukoza)&#10;│   ├── disacharydy (sacharoza)&#10;│   └── polisacharydy (skrobia, celuloza, glikogen)&#10;├── BIAŁKA&#10;│   ├── aminokwasy + wiązania peptydowe&#10;│   ├── struktury I, II, III, IV&#10;│   ├── funkcje: budulcowa, katalityczna…&#10;│   └── denaturacja&#10;├── WITAMINY&#10;│   ├── A, D, E, K (tłuszcz)&#10;│   └── B, C (woda)&#10;├── SOLE MINERALNE&#10;│   ├── Ca, P, K, Na, Mg&#10;│   └── Fe, Zn, Cu, I, F&#10;└── METABOLIZM&#10;    ├── katabolizm&#10;    └── anabolizm</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s21">
+<section id="s19">
 <div class="part-heading"><span class="part-num">14</span> CO DALEJ?</div>
 <p><strong>L008 — Stężenia</strong> : procentowe, molowe, rozpuszczalność.</p>
 <p>Most: biochemia to związki organiczne; stężenia to obliczenia ilościowe.</p>
 <p><strong>Most do L004–L006:</strong> białka, tłuszcze, cukry to związki organiczne; reakcje charakterystyczne.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s22">
+<section id="s20">
 <div class="part-heading"><span class="part-num">15</span> SŁOWNIK</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pojęcie</th><th>Definicja</th></tr></thead>
@@ -1285,7 +1314,7 @@ Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s23">
+<section id="s21">
 <div class="part-heading"><span class="part-num">16</span> DODATEK C — FORMAT DOŚWIADCZENIA</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>Problem → Hipoteza → Sprzęt → Obserwacja → Wniosek → Równanie → BHP</code></pre>
 <p><strong>Obserwacja ≠ wniosek.</strong>
@@ -1294,13 +1323,13 @@ Wniosek: obecność białka (wiązania peptydowe).
 Nie: „Obserwacja: obecne białko".</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s24">
+<section id="s22">
 <div class="part-heading"><span class="part-num">17</span> DODATEK D — FORMAT KLINIKI</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>Błąd → Co nie tak? → Popraw → Reguła → Dlaczego? → Zadanie podobne → Pułapka</code></pre>
 <p>Pełna realizacja: sekcja 6 (Klinika 2.0).</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s25">
+<section id="s23">
 <div class="part-heading"><span class="part-num">18</span> DODATEK E — WARSTWA EXTRA</div>
 <h3>E.1. Struktury białka — szczegóły</h3>
 <ul>
@@ -1344,7 +1373,7 @@ Nie: „Obserwacja: obecne białko".</p>
 <p>L013 zawiera: metabolizm komórkowy, enzymologia, struktury białek, kwasy nukleinowe, biosynteza.</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s26">
+<section id="s24">
 <div class="part-heading"><span class="part-num">19</span> DEFINICJE JEDNYM ZDANIEM</div>
 <div class="table-wrap"><table>
 <thead><tr><th>Pojęcie</th><th>Definicja</th></tr></thead>
@@ -1362,24 +1391,12 @@ Nie: „Obserwacja: obecne białko".</p>
 </tbody></table></div>
 <hr class="lk-hr"/>
 </section>
-<section id="s27">
+<section id="s25">
 <div class="part-heading"><span class="part-num">21</span> SZYBKA ŚCIĄGA NA JEDNEJ STRONIE (DO WYDRUKU)</div>
 <pre class="lk-pre" data-jezyk="tekst"><code>BIOCHEMIA&#10;TŁUSZCZE:&#10;- glicerol + kwasy tłuszczowe&#10;- funkcje: energia, izolacja, ochrona&#10;- nie rozpuszczają się w wodzie&#10;&#10;CUKRY:&#10;- mono: glukoza C₆H₁₂O₆, fruktoza, galaktoza&#10;- di: sacharoza C₁₂H₂₂O₁₁, laktoza, maltoza&#10;- poli: skrobia, celuloza, glikogen&#10;- funkcje: energia, budulec, zapas&#10;&#10;BIAŁKA:&#10;- aminokwasy + wiązania peptydowe&#10;- struktury I, II, III, IV&#10;- funkcje: budulcowa, katalityczna, transportowa...&#10;- denaturacja: nieodwracalna&#10;&#10;WITAMINY:&#10;- A, D, E, K (tłuszcz)&#10;- B, C (woda)&#10;&#10;SOLE MINERALNE:&#10;- Ca (kości), Fe (hemoglobina), I (tarczyca)&#10;&#10;REAKCJE:&#10;- biuretowa: białko (fioletowe)&#10;- Fehlinga: cukry redukujące (czerwony osad)&#10;- jodowa: skrobia (niebiesko-fioletowe)&#10;&#10;METABOLIZM:&#10;- katabolizm: rozkład (oddychanie)&#10;- anabolizm: synteza (fotosynteza)&#10;&#10;PUŁAPKI:&#10;- sacharoza NIE redukuje&#10;- denaturacja nieodwracalna&#10;- tłuszcze nie rozpuszczają się w wodzie&#10;- witaminy nie dają energii</code></pre>
 <hr class="lk-hr"/>
 </section>
-<section id="s28">
-<div class="part-heading"><span class="part-num">22</span> STATUS LEKCJI</div>
-<ul>
-<li>Wersja 1.0 (2026-09-12) — pełny MASTER.</li>
-<li>Napisana od zera jako brakująca lekcja.</li>
-<li>Zawiera: JAK PRACOWAĆ, FILOZOFIA, POZIOMY, KOMPAS, ŚCIĄGĘ rozbudowaną, DOŚWIADCZENIA (4), ZASTOSOWANIA, KLINIKĘ 2.0 (5 przykładów), ĆWICZENIA A/B/C/D, Interleaving, Drabinkę, Fiszki 22, System powtórek, Mapę myśli, SŁOWNIK, DODATKI C/D/E, Definicje, 10 zasad, Szybką ściągę, STATUS.</li>
-<li>Nadal wymaga: weryfikacji merytorycznej przed publikacją jako gotowy materiał egzaminacyjny.</li>
-</ul>
-<hr class="lk-hr"/>
-<p><strong>Koniec L007 MASTER v1.0</strong></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s29">
+<section id="s26">
 <div class="part-heading">UZUPEŁNIENIE egzaminacyjne (doklejone do L007)</div>
 <p>Biochemia kl. 8 — rozpoznawanie grup, nie pełna biochemia liceum.</p>
 <h3>Ściąga 80/20</h3>
@@ -1410,11 +1427,8 @@ Nie: „Obserwacja: obecne białko".</p>
 <li>Most do L006: czym tłuszcz różni się od heksanu.</li>
 </ol>
 <p>Szkic: 1 cukier / tłuszcz / białko. 2 skrobi. 4 białka. 5 denaturacja. 6 ester vs sam C i H.</p>
-<h3>Status doklejki</h3>
-<p>2026-09-12 · sekcje 1–22 bez zmian.</p>
-<hr class="lk-hr"/>
 </section>
-<section id="s30">
+<section id="s27">
 <div class="part-heading">UZUPEŁNIENIE wizualne L007 (audyt plus.md — doklejone)</div>
 <h3>Glukoza — szkic łańcuchowy C₆H₁₂O₆ (uproszczenie)</h3>
 <p>CHO–(CHOH)₄–CH₂OH; w komórce głównie forma pierścieniowa (extra).</p>
@@ -1426,7 +1440,7 @@ Nie: „Obserwacja: obecne białko".</p>
 <p>A wzrok · C szkorbut · D krzywica · K krzepnięcie · B₁₂ anemia złośliwa (nabiał/mięso).</p>
 <hr class="lk-hr"/>
 </section>
-<section id="s31">
+<section id="s28">
 <div class="part-heading">DOPRECYZOWANIA I CIEKAWOSTKI L007 (przegląd mer. — doklejone)</div>
 <p><strong>Denaturacja:</strong> psuje II–IV; <strong>I-rzędowa sekwencja zostaje</strong>. Enzym traci kształt → traci funkcję.
 <strong>Sacharoza</strong> nie redukuje, bo oba węgle anomeryczne w wiązaniu glikozydowym.
@@ -1443,7 +1457,7 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 </ul>
 <!-- ==================== END L007 ==================== -->
 </section>
-<section id="s32">
+<section id="s29">
 <div class="part-heading">UZUPEŁNIENIE KANONICZNE W8 — BIOCZĄSTECZKI</div>
 <h3>Tłuszcze</h3>
 <p>Typowe tłuszcze są triestrowymi pochodnymi glicerolu i wyższych kwasów karboksylowych: zawierają trzy wiązania estrowe. Nie każdy tłuszcz jest ciałem stałym; stan skupienia zależy m.in. od składu kwasów tłuszczowych, długości łańcuchów i udziału wiązań C=C. „Nasycone” i „nienasycone” odnosi się do łańcuchów kwasów tłuszczowych. Tłuszcze nie tworzą typowego roztworu wodnego; emulgator ułatwia rozproszenie i stabilizację kropelek, lecz nie zmienia emulsji w roztwór. Olej jest zwykle mieszaniną wielu związków, a nie jednym czystym związkiem.</p>
@@ -1461,10 +1475,55 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 <li>Dlaczego celuloza i skrobia różnią się strawnością? <strong>Różnią się budową i typem wiązań.</strong></li>
 <li>Czy denaturacja zawsze rozrywa wiązania peptydowe? <strong>Nie; przede wszystkim zmienia strukturę przestrzenną.</strong></li>
 </ol>
+</section>
+<section id="s30">
+<div class="part-heading">W23 — biochemia (2026-10-09, GPT-6)</div>
+<p>Sprawdzono wybrane równania oddychania, fotosyntezy, fermentacji alkoholowej i mlekowej oraz hydrolizy sacharozy. Doprecyzowano, że produkty hydrolizy sacharozy to glukoza i fruktoza, oba o wzorze C₆H₁₂O₆, lecz różne związki.</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>5 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>FILOZOFIA (STAŁA)</summary>
+<pre class="lk-pre" data-jezyk="tekst"><code>PODSTAWA        →  „umiem zrobić&quot;&#10;ROZSZERZENIE    →  „rozumiem dlaczego&quot;&#10;DLA AMBITNYCH   →  „potrafię połączyć&quot;&#10;ZAAWANSOWANY    →  „potrafię zakwestionować i uzasadnić&quot;</code></pre>
+<p><strong>Tempo pracy:</strong> dowolne. Bez paska postępu.</p>
+<p><strong>Zasada zwiększania trudności:</strong>
+rozpoznanie → zastosowanie → transformacja → uzasadnienie → analiza → kontrprzykład → problem otwarty.</p>
+<p><strong>Stała warstwa „KLINIKA BŁĘDÓW":</strong>
+Błąd → znajdź → popraw → nazwij regułę → wyjaśnij dlaczego.
+(Realizacja: sekcja 6 — Klinika 2.0.)</p>
+<p><strong>Oznaczenia reguł (bez emoji, opis słowny):</strong>
+· fakt chemiczny
+· uproszczenie szkolne
+· wskazówka egzaminacyjna
+· uwaga (pułapka)</p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>POZIOMY (STAŁE)</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>Poziom</th><th>Znaczenie</th></tr></thead>
+<tbody>
+<tr><td><strong>PODSTAWA</strong></td><td>na lekcji i sprawdzianie</td></tr>
+<tr><td><strong>ROZSZERZENIE</strong></td><td>utrwalenie, egzamin</td></tr>
+<tr><td><strong>DLA AMBITNYCH</strong></td><td>dlaczego / kontekst</td></tr>
+<tr><td><strong>ZAAWANSOWANY</strong></td><td>mechanizmy, most do L013</td></tr>
+</tbody></table></div>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>STATUS LEKCJI</summary>
+<ul>
+<li>Wersja 1.0 (2026-09-12) — pełny MASTER.</li>
+<li>Napisana od zera jako brakująca lekcja.</li>
+<li>Zawiera: JAK PRACOWAĆ, FILOZOFIA, POZIOMY, KOMPAS, ŚCIĄGĘ rozbudowaną, DOŚWIADCZENIA (4), ZASTOSOWANIA, KLINIKĘ 2.0 (5 przykładów), ĆWICZENIA A/B/C/D, Interleaving, Drabinkę, Fiszki 22, System powtórek, Mapę myśli, SŁOWNIK, DODATKI C/D/E, Definicje, 10 zasad, Szybką ściągę, STATUS.</li>
+<li>Nadal wymaga: weryfikacji merytorycznej przed publikacją jako gotowy materiał egzaminacyjny.</li>
+</ul>
+<hr class="lk-hr"/>
+<p><strong>Koniec L007 MASTER v1.0</strong></p>
+<hr class="lk-hr"/>
+</details>
+<details class="lk-log"><summary>Status doklejki</summary>
+<p>2026-09-12 · sekcje 1–22 bez zmian.</p>
+<hr class="lk-hr"/>
+</details>
 <details class="lk-log"><summary>AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)</summary>
-<h3>AUDYT W1 — Perplexity, 2026-10-09 (poprawki i uzupełnienia do wprowadzenia przy budowie lekcji)</h3>
 <p class="mini-note">Źródło: <code>chemia/plany/audyty/W1_perplexityO01-O07₂026-10-09.md</code>. Weryfikacja treści wysłanego zapisu, nie zakresu.</p>
-<h3>O13 — Tłuszcze (w audycie: O07)</h3>
+<h4>O13 — Tłuszcze (w audycie: O07)</h4>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
 <ul>
@@ -1510,7 +1569,7 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 <li>Ułatwia rozproszenie jednej cieczy w drugiej i stabilizuje emulsję.</li>
 </ol>
 <p class="mini-note">Kolejna partia audytu W1 — źródło: <code>chemia/plany/audyty/W1_perplexity_O08-X04_2026-10-09.md</code>.</p>
-<h3>O15–O17 — Cukry (w audycie: O08)</h3>
+<h4>O15–O17 — Cukry (w audycie: O08)</h4>
 <p class="mini-note">Uwaga przy scalaniu: Zapis Cu²⁺ → Cu₂O↓ (próba Trommera) to schemat, nie bilans — w lekcji podpisać „schemat”.</p>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
@@ -1569,10 +1628,10 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 5.</li>
 </ol>
 <p>C₆H₁₂O₆→2C₂H₅OH+2CO₂</p>
-<ol start="6">
+<ol start="6" style="--od:6">
 <li>Są zbudowane z jednostek glukozy połączonych w różny sposób i mają różne właściwości oraz znaczenie biologiczne.</li>
 </ol>
-<h3>O18–O20 — Białka (w audycie: O09)</h3>
+<h4>O18–O20 — Białka (w audycie: O09)</h4>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
 <ul>
@@ -1634,7 +1693,7 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 <li>Denaturacja zmienia głównie strukturę przestrzenną, a hydroliza rozrywa wiązania peptydowe i prowadzi do krótszych peptydów lub aminokwasów.</li>
 <li>Wysoka temperatura, silny kwas, silna zasada, sole metali ciężkich lub alkohol.</li>
 </ol>
-<h3>O22–O23 — Chemia w organizmie (w audycie: O10)</h3>
+<h4>O22–O23 — Chemia w organizmie (w audycie: O10)</h4>
 <h4>Poprawki</h4>
 <p class="mini-note">✔ Punkty poniżej są wprowadzone do sekcji „UZUPEŁNIENIE KANONICZNE W8”.</p>
 <ul>
@@ -1678,11 +1737,9 @@ Wiązanie peptydowe –CO–NH–. Próby: biuret, Fehling/Tollens (redukujące)
 <li>Enzymatyczna, transportowa, odpornościowa lub regulacyjna.</li>
 </ol>
 </details>
+</details>
 </section>
-<section id="s33">
-<div class="part-heading">W23 — biochemia (2026-10-09, GPT-6)</div>
-<p>Sprawdzono wybrane równania oddychania, fotosyntezy, fermentacji alkoholowej i mlekowej oraz hydrolizy sacharozy. Doprecyzowano, że produkty hydrolizy sacharozy to glukoza i fruktoza, oba o wzorze C₆H₁₂O₆, lecz różne związki.</p>
-</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="CHE.05.O01-O07.weglowodory.html"><small>Poprzednia</small>Węglowodory: alkany, alkeny, alkiny</a><a class="lk-nast" href="X04_szereg_aktywnosci_metali.html"><small>Następna</small>Szereg aktywności metali</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a></nav>
 
 </main>
 <script>
@@ -1695,16 +1752,28 @@ function oznacz(){if(ciemny())html.setAttribute('data-ciemny','');else html.remo
 try{var z=localStorage.getItem('lekcja-motyw');if(z)html.setAttribute('data-theme',z)}catch(e){}
 oznacz();if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',oznacz)}catch(e){}
 
+// postęp lekcji w przeglądarce: m = przeczytano %, s = ostatnia sekcja, w = najlepszy wynik testu, z = zrobiona, t = kiedy (czyta go spis lekcji)
+var KL='lk:'+(html.getAttribute('data-lekcja')||'');
+function stan(){try{return JSON.parse(localStorage.getItem(KL)||'{}')||{}}catch(e){return{}}}
+function zapisz(P){if(KL==='lk:')return;P.t=Date.now();try{localStorage.setItem(KL,JSON.stringify(P))}catch(e){}}
+function odm(n,a,b,c){return n===1?a:(n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c)}
+
 function start(){
 var root=document;
 root.querySelectorAll('.flashcard').forEach(function(b){if(b.dataset.lkFz)return;b.dataset.lkFz=1;b.removeAttribute('onclick');b.setAttribute('aria-pressed','false');
  b.addEventListener('click',function(){var on=b.classList.toggle('flipped');b.setAttribute('aria-pressed',on?'true':'false')})});
-root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,ok=0,n=0,all=w.querySelectorAll('.quiz-q').length;
- if(sc&&sc.classList.contains('quiz-score'))sc.setAttribute('aria-live','polite');
- w.querySelectorAll('.quiz-q').forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;if(+b.dataset.a===good)ok++;
+root.querySelectorAll('.che-quiz').forEach(function(w){var sc=w.nextElementSibling,qs=[].slice.call(w.querySelectorAll('.quiz-q')),ok=0,n=0,ile=qs.length;
+ if(sc&&!sc.classList.contains('quiz-score'))sc=null;if(sc)sc.setAttribute('aria-live','polite');
+ function czysc(d){delete d.dataset.done;var f=d.querySelector('.quiz-fb');if(f)f.remove();d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=false;x.classList.remove('correct','wrong')})}
+ function jeszcze(tylkoZle){var zle=0;qs.forEach(function(d){var z=!!d.querySelector('.quiz-opt.wrong');if(tylkoZle&&!z)return;zle++;czysc(d)});
+  if(tylkoZle){n-=zle}else{n=0;ok=0}wynik();var p=qs.filter(function(d){return !d.dataset.done})[0];if(p){if(p.hidden){var m=w.parentNode.querySelector('.q-more[aria-expanded=false]');if(m)m.click()}p.scrollIntoView({block:'center'})}}
+ function wynik(){if(!sc)return;sc.textContent='';if(!n){sc.classList.remove('jest');return}sc.classList.add('jest');
+  var b=document.createElement('b');b.textContent='Wynik: '+ok+' / '+n+(n===ile?' ('+Math.round(100*ok/ile)+'%)':' z '+ile+' pytań');sc.appendChild(b);if(n<ile)return;
+  var zle=ile-ok;[[zle>0,'Popraw błędne ('+zle+')',1],[true,'Cały test od nowa',0]].forEach(function(x){if(!x[0])return;var k=document.createElement('button');k.type='button';k.textContent=x[1];k.onclick=function(){jeszcze(x[2])};sc.appendChild(k)})}
+ qs.forEach(function(d){var good=+d.dataset.ok;d.querySelectorAll('.quiz-opt').forEach(function(b){b.onclick=function(){if(d.dataset.done)return;d.dataset.done=1;n++;var t=+b.dataset.a===good;if(t)ok++;
   d.querySelectorAll('.quiz-opt').forEach(function(x){x.disabled=true;if(+x.dataset.a===good)x.classList.add('correct');else if(x===b)x.classList.add('wrong')});
-  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb';f.innerHTML=d.dataset.fb;d.appendChild(f)}
-  if(sc&&sc.classList.contains('quiz-score'))sc.textContent='Wynik: '+ok+' / '+n+(n===all?' — test ukończony':'')}})})});
+  if(d.dataset.fb){var f=document.createElement('div');f.className='quiz-fb show '+(t?'ok':'bad');f.setAttribute('role','status');f.innerHTML=d.dataset.fb;d.appendChild(f)}
+  if(n===ile){var P=stan();if(!P.w||ok/ile>=P.w[0]/P.w[1]){P.w=[ok,ile];zapisz(P)}}wynik()}})})});
 var pb=root.querySelector('.poz-bar');
 if(pb){var AB=root.querySelector('#advToggle');if(AB)AB.style.display='none';
  var INF={must:'Tylko to, co trzeba umieć na pewno.',e8:'Zakres egzaminu ósmoklasisty.',roz:'E8 plus „warto rozumieć” (LO).',all:'Cały materiał, także ponad program.'};
@@ -1724,17 +1793,34 @@ if(b){var adv=function(){return root.querySelectorAll('details.adv')},k=adv().le
  b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';adv().forEach(function(d){d.open=on});b.setAttribute('aria-pressed',on?'true':'false');b.textContent=(on?'Ukryj':'Pokaż')+' treści akademickie ('+k+')'}}
 // spis zwinięty na telefonie
 var sp=root.querySelector('#spis');if(sp&&window.innerWidth<700)sp.removeAttribute('open');
+// „Spis” w pasku otwiera panel z listą sekcji — bez gubienia miejsca w lekcji
+var dl=null;root.querySelectorAll('.lk-bar a[href="#spis"]').forEach(function(a){a.addEventListener('click',function(e){var zr=root.querySelector('.toc-links');if(!zr||!window.HTMLDialogElement){if(sp)sp.setAttribute('open','');return}e.preventDefault();
+ if(!dl){dl=document.createElement('dialog');dl.className='lk-spis';dl.setAttribute('aria-label','Spis treści');dl.innerHTML='<div class="lk-spis-g"><b>Spis treści</b><button type="button" class="lk-btn">Zamknij</button></div><nav></nav>';
+  var h=document.createElement('a');h.href='index.html';h.className='lk-spis-w';h.textContent='← Wszystkie lekcje';if(root.querySelector('.lk-do-spisu'))dl.appendChild(h);
+  dl.addEventListener('click',function(ev){if(ev.target===dl||ev.target.closest('button,a'))dl.close()});document.body.appendChild(dl)}
+ var nv=dl.querySelector('nav');nv.innerHTML='';zr.querySelectorAll('a').forEach(function(x){if(x.style.display!=='none'){var k=x.cloneNode(true);k.removeAttribute('style');nv.appendChild(k)}});
+ dl.showModal();var on=nv.querySelector('.on');if(on)on.scrollIntoView({block:'center'})})});
 // przełącznik jasny/ciemny
 var tb=root.querySelector('#lkMotyw');
 if(tb)tb.onclick=function(){var t=ciemny()?'light':'dark';html.setAttribute('data-theme',t);try{localStorage.setItem('lekcja-motyw',t)}catch(e){}oznacz()};
 // postęp czytania + aktywna sekcja w spisie
 var bar=root.querySelector('.lk-prog'),links={},secs=[];
 root.querySelectorAll('.toc-link[href^="#"]').forEach(function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(s){links[s.id]=a;secs.push(s)}});
+var akt=null,zeg=0;zal=null;function utrwal(){clearTimeout(zeg);if(!zal)return;var P=stan();P.m=Math.max(P.m||0,zal);P.s=akt?akt.id:'';zal=null;zapisz(P)}
+function pozniej(p){zal=p;clearTimeout(zeg);zeg=setTimeout(utrwal,700)}window.addEventListener('pagehide',utrwal);
+// „wróć tam, gdzie skończyłeś” — pasek pod nagłówkiem, tylko przy wejściu na początek lekcji
+(function(){var P=stan(),s=P.s&&document.getElementById(P.s),h1=root.querySelector('.hero');if(!s||P.z||location.hash||!h1||!links[P.s])return;
+ var a=document.createElement('a');a.className='lk-wroc';a.href='#'+P.s;a.innerHTML='<small>Wróć tam, gdzie skończyłeś</small>';a.appendChild(document.createTextNode(links[P.s].textContent));
+ a.addEventListener('click',function(){a.remove()});h1.insertAdjacentElement('afterend',a)})();
+// „zrobione”
+(function(){var b=root.querySelector('#lkZrob');if(!b)return;function rys(){var z=!!stan().z;b.setAttribute('aria-pressed',z?'true':'false');b.textContent=z?'✓ Lekcja zrobiona':'Oznacz lekcję jako zrobioną'}
+ b.onclick=function(){var P=stan();if(P.z)delete P.z;else P.z=1;zapisz(P);rys()};rys()})();
 var tick=false;function upd(){tick=false;var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
  if(bar)bar.style.transform='scaleX('+(max>0?Math.min(1,h.scrollTop/max):0)+')';
  var cur=null,lim=(parseInt(getComputedStyle(h).getPropertyValue('--header-h'))||52)+40;
  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=lim)cur=secs[i];else break}
- for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id)}
+ for(var id in links)links[id].classList.toggle('on',!!cur&&cur.id===id);
+ akt=cur;if(max>0&&h.scrollTop>300)pozniej(Math.min(100,Math.round(100*(h.scrollTop+h.clientHeight)/h.scrollHeight)))}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 // fiszki: pokazuje pierwsze N (domyślnie 6, atrybut data-fz-pierwsze="N"), reszta po wyraźnym przycisku
 root.querySelectorAll('.flashcard-grid').forEach(function(g){
@@ -1743,7 +1829,7 @@ root.querySelectorAll('.flashcard-grid').forEach(function(g){
  var ukryte=cards.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more';
  function lab(on){ukryte.forEach(function(c){c.hidden=!on});
-  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż pozostałe '+ile+' fiszek (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń fiszki':'▼ Pokaż jeszcze '+ile+odm(ile,' fiszkę',' fiszki',' fiszek')+' (razem '+cards.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  g.insertAdjacentElement('afterend',b);
@@ -1755,7 +1841,7 @@ root.querySelectorAll('.che-quiz').forEach(function(w){
  var ukryte=qs.slice(N),ile=ukryte.length,b=document.createElement('button');
  b.type='button';b.className='fz-more q-more';
  function lab(on){ukryte.forEach(function(q){q.hidden=!on});
-  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż pozostałe '+ile+(ile===1?' pytanie':(ile<5?' pytania':' pytań'))+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
+  b.textContent=on?'▲ Zwiń pytania':'▼ Pokaż jeszcze '+ile+odm(ile,' pytanie',' pytania',' pytań')+' (razem '+qs.length+')';b.setAttribute('aria-expanded',on?'true':'false')}
  lab(false);
  b.onclick=function(){lab(b.getAttribute('aria-expanded')!=='true')};
  var sc=w.nextElementSibling;(sc&&sc.classList.contains('quiz-score')?sc:w).insertAdjacentElement('afterend',b);

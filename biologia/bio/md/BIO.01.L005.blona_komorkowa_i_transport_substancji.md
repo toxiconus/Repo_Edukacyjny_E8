@@ -85,6 +85,10 @@ Energia może pochodzić bezpośrednio z ATP albo pośrednio z gradientu innej s
 To transport wymagający energii i przebudowy błony. Nie należy nazywać go dyfuzją ani utożsamiać z przechodzeniem pojedynczych cząsteczek przez kanał.
 
 ## 10. Porównanie mechanizmów — szybka tabela
+
+@viz transport-blona | Transport przez błonę | wybierz sposób transportu
+@opis Przekrój błony z białkami transportowymi; przełączniki: dyfuzja prosta, dyfuzja ułatwiona, transport aktywny (ATP) i osmoza; strzałki pokazują kierunek ruchu cząsteczek względem stężenia, pod spodem tabela porównawcza. Wniosek: dyfuzja i osmoza zachodzą zgodnie z gradientem bez energii, transport aktywny idzie wbrew gradientowi i zużywa ATP.
+
 | Mechanizm | Co się przemieszcza? | Białko/pęcherzyk? | Kierunek | Energia komórki |
 |---|---|---|---|---|
 | Dyfuzja prosta | wybrane małe cząsteczki | nie jest potrzebne białko transportujące | zgodnie z gradientem | bez bezpośredniego ATP |
@@ -234,8 +238,6 @@ Błona komórkowa oddziela wnętrze komórki od środowiska, ale nie jest szczel
 
 ## 3. Dyfuzja
 
-@viz transport-blona | Transport przez błonę | wybierz sposób transportu
-@opis Przekrój błony z białkami transportowymi; przełączniki: dyfuzja prosta, dyfuzja ułatwiona, transport aktywny (ATP) i osmoza; strzałki pokazują kierunek ruchu cząsteczek względem stężenia, pod spodem tabela porównawcza. Wniosek: dyfuzja i osmoza zachodzą zgodnie z gradientem bez energii, transport aktywny idzie wbrew gradientowi i zużywa ATP.
 
 Dyfuzja to samorzutne przemieszczanie się cząsteczek z obszaru o większym ich stężeniu do obszaru o mniejszym stężeniu.
 
