@@ -1356,6 +1356,24 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       ['— Lwa zabiłem gołą ręką! — Papkin wypiął pierś. Gdy drzwi skrzypnęły, już siedział pod stołem. — Sprawdzam, czy nie ma tam myszy — szepnął.', 1, 'Dialog i zachowanie pokazują cechę bohatera „Zemsty”: przechwałki i tchórzostwo. To charakterystyka bez wyliczania cech.'],
       ['Nagle pojawił się czarodziej i wszystko naprawił. Potem się obudziłem i okazało się, że to był sen.', 0, 'Problem znika przypadkiem, a sen kasuje całą historię. Rozwiązanie powinno wynikać z decyzji bohatera.']]}
   };
+  OCE.nie = {co: 'Przykład', op: ['łącznie', 'rozdzielnie'], pyt: 'Jak zapiszesz „nie” z wyrazem w nawiasie?', z: [
+    ['Na biurku leżał (nie)przeczytany list.', 0, 'nieprzeczytany: imiesłów przymiotnikowy odpowiada na pytanie „jaki?”.'],
+    ['(Nie)wiedząc, co robić, zadzwonił do Oli.', 1, 'nie wiedząc: imiesłów na -ąc, który się nie odmienia, zachowuje się jak czasownik.'],
+    ['To była (nie)najlepsza decyzja.', 0, 'nienajlepsza: od 2026 r. przymiotnik piszemy łącznie w każdym stopniu. Dawne „nie najlepsza” do 2030 r. też jest uznawane na egzaminie.'],
+    ['(Nie)ma czasu na kłótnie.', 1, 'nie ma: czasownik.'],
+    ['Zachował się (nie)uprzejmie.', 0, 'nieuprzejmie: przysłówek od przymiotnika „uprzejmy”.'],
+    ['(Nie)zawsze wygrywa najsilniejszy.', 1, 'nie zawsze: „zawsze” nie pochodzi od przymiotnika.'],
+    ['(Nie)którzy uczniowie już wyszli.', 0, 'niektórzy: utrwalony wyjątek, jak „niejaki” i „nieswój”.'],
+    ['(Nie)zrobiono jeszcze zdjęć.', 1, 'nie zrobiono: forma na -no to czasownik.']]};
+  OCE.nowe = {co: 'Przykład', op: ['nowy zapis', 'dawny zapis', 'bez zmian'], pyt: 'Zapis wprowadzony w 2026 r., dawny, czy taki sam przed reformą i po niej?', z: [
+    ['Mój wujek jest Lublinianinem.', 0, 'Mieszkańców miast, dzielnic i wsi piszemy teraz wielką literą. Dawniej: lublinianin.'],
+    ['Spotkajmy się przy ulicy Długiej.', 2, 'Słowo „ulica” nadal ma małą literę.'],
+    ['Idziemy na plac Zbawiciela.', 1, 'Nowy zapis: Plac Zbawiciela. Tak samo: Park, Most, Pomnik, Zamek, Kościół, Aleja.'],
+    ['Polka i Francuzka pojechały do Europy.', 2, 'Mieszkańców krajów i kontynentów zawsze pisaliśmy wielką literą.'],
+    ['Zastanawiam się, czy by nie zadzwonić.', 0, 'Po spójnikach „by” stoi teraz osobno. Dawniej: czyby.'],
+    ['Dziś poszło mi nie najlepiej.', 1, 'Nowy zapis: nienajlepiej.'],
+    ['Kupiłem niebieskiego Forda.', 0, 'Wielką literą piszemy teraz także pojedynczy egzemplarz wyrobu. Dawniej: niebieskiego forda.'],
+    ['Napisałbym do niej, gdybym miał adres.', 2, '„By” z osobową formą czasownika zawsze pisaliśmy łącznie.']]};
   KLOCKI.def('pis-ocena', {
     opis: 'Ocena krótkich fragmentów prac z natychmiastowym wyjaśnieniem.', domyslne: {t: 'rozprawka'},
     html: function (host, opc) {
@@ -1364,9 +1382,9 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '15px'; B.appendChild(b); }
       function start() {
         var z = O.z[i]; W.removeAttribute('style'); W.textContent = ''; K.textContent = ''; B.textContent = '';
-        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', 'Fragment ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
+        K.appendChild(el('div', 'color:' + TS + ';font-size:14px', (O.co || 'Fragment') + ' ' + (i + 1) + ' z ' + O.z.length)); K.appendChild(el('p', 'margin:4px 0 8px;font-weight:700', O.pyt)); K.appendChild(el('div', RAMKA + ';font-family:Georgia,serif;font-size:16.5px', z[0]));
         O.op.forEach(function (n, j) { guz(n, function () {
-          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie, ten fragment jest inny: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
+          var t = j === z[1], kon = i === O.z.length - 1; if (t) dob++; W.style.cssText = RAMKA + ';border-left:4px solid ' + (t ? OK : ZL); W.innerHTML = '<b style="color:' + (t ? OK : ZL) + '">' + (t ? 'Zgadza się: ' : 'Nie. Poprawna odpowiedź: ') + O.op[z[1]] + '.</b> ' + z[2] + (kon ? '<div><b>Trafne oceny: ' + dob + ' z ' + O.z.length + '.</b></div>' : '');
           B.textContent = ''; guz(kon ? 'Jeszcze raz' : 'Następny', function () { if (kon) { i = 0; dob = 0; } else i++; start(); });
         }); });
       }

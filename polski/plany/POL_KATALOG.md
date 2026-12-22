@@ -128,9 +128,9 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 
 | Kod | Lekcja | Status w kanonie | Plik | KB | Stan | Audyt |
 |---|---|---|---|---|---|---|
-| P01 | Pisownia „nie" z częściami mowy (zasady 2026) | NOWA — skonsolidować rozproszone fragmen | `polski/lekcje/PL_P01_pisownia_nie_z_czesciami_mowy_zasady_202.md` | 6 | WSTĘPNY | — |
-| P02 | Nowe zasady RJP 2026 — kompendium zmian | NOWA — L001 już ma aktualizację dla imie | `polski/lekcje/PL_P02_nowe_zasady_rjp_2026_kompendium_zmian.md` | 5 | WSTĘPNY | — |
-| P03 | Przecinek: zdanie złożone, imiesłowy, „który", wyliczenia | NOWA — skonsolidować G15–G17 + G06 + L00 | `polski/lekcje/PL_P03_przecinek_zdanie_zlozone_imieslowy_ktory.md` | 5 | WSTĘPNY | — |
+| P01 | Pisownia „nie" z częściami mowy (zasady 2026) | NOWA — skonsolidować rozproszone fragmen | `polski/lekcje_md/POL.08.P01.ortografia_nie_i_zasady_2026.md` (+1) | 18 | NOWA | — |
+| P02 | Nowe zasady RJP 2026 — kompendium zmian | NOWA — L001 już ma aktualizację dla imie | `polski/niewykorzystane/PL_P02_nowe_zasady_rjp_2026_kompendium_zmian.md` | 5 | WSTĘPNY | — |
+| P03 | Przecinek: zdanie złożone, imiesłowy, „który", wyliczenia | NOWA — skonsolidować G15–G17 + G06 + L00 | `polski/lekcje_md/POL.08.P03.przecinek.md` (+1) | 17 | NOWA | — |
 | P04 | Znaki inne niż przecinek: dwukropek, średnik, cudzysłów, myślnik, wiel | NOWA | `polski/lekcje/PL_P04_znaki_inne_niz_przecinek_dwukropek_sredn.md` | 4 | WSTĘPNY | — |
 
 ## POL.09 MOT — motywy, konteksty, porównania, interpretacja

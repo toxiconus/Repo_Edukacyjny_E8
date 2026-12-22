@@ -253,6 +253,7 @@
   "ulam-pole": "klocek",
   "krzywe-rozpuszczalnosci": "klocek",
   "trojkat-przeliczen": "klocek",
+  "pis-przecinek": "klocek",
   "palenie": "klocek",
   "lek-motyw": "klocek",
   "lek-os": "klocek",
@@ -774,6 +775,9 @@
    "LKO_ORG08_mol_gazy": 2,
    "REV03": 1
   },
+  "pis-przecinek": {
+   "POL.08.P03.przecinek": 5
+  },
   "palenie": {
    "N02": 1
   },
@@ -870,7 +874,8 @@
   },
   "pis-ocena": {
    "POL.04.D05.rozprawka": 1,
-   "POL.04.D06.opowiadanie_tworcze": 1
+   "POL.04.D06.opowiadanie_tworcze": 1,
+   "POL.08.P01.ortografia_nie_i_zasady_2026": 2
   },
   "pis-warsztat": {
    "POL.04.D05.rozprawka": 1,
@@ -1818,6 +1823,7 @@
   "izotopy",
   "krzywe-rozpuszczalnosci",
   "trojkat-przeliczen",
+  "pis-przecinek",
   "lek-os",
   "przewodnictwo",
   "diagram-bohra",
