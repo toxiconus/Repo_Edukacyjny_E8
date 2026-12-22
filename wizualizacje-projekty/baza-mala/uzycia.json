@@ -247,6 +247,7 @@
   "krzywe-rozpuszczalnosci": "klocek",
   "trojkat-przeliczen": "klocek",
   "palenie": "klocek",
+  "lek-motyw": "klocek",
   "przewodnictwo": "klocek",
   "zobojetnianie-jony": "klocek",
   "bilans-spalania": "klocek",
@@ -297,6 +298,12 @@
   "ang-transformacje": "klocek",
   "ang-email": "klocek",
   "ang-punkty": "klocek",
+  "ang-wersje": "klocek",
+  "pot-dzialania": "klocek",
+  "pier-kwadrat": "klocek",
+  "prop-test": "klocek",
+  "sred-poziom": "klocek",
+  "losuj-kostki": "klocek",
   "estryfikacja": "klocek",
   "palniki": "klocek",
   "row-waga": "klocek",
@@ -722,6 +729,9 @@
   "palenie": {
    "N02": 1
   },
+  "lek-motyw": {
+   "POL.05.K00.lektury_vii_viii_karty": 1
+  },
   "przewodnictwo": {
    "FIZ01": 1,
    "N04": 1,
@@ -906,6 +916,15 @@
   "ang-punkty": {
    "ANG.01.L026.pisanie_email_i_list": 1
   },
+  "ang-wersje": {
+   "ANG.01.L028.wzory_e-maili": 1,
+   "ANG.01.L029.wzory_wpisow_na_blogu": 1
+  },
+  "pot-dzialania": {},
+  "pier-kwadrat": {},
+  "prop-test": {},
+  "sred-poziom": {},
+  "losuj-kostki": {},
   "estryfikacja": {
    "LKO_ORG06_estry": 1
   },
@@ -1535,6 +1554,11 @@
   "pit-dowod",
   "pit-znajdz",
   "pit-polowki",
+  "pot-dzialania",
+  "pier-kwadrat",
+  "prop-test",
+  "sred-poziom",
+  "losuj-kostki",
   "row-waga",
   "row-pasek",
   "row-ruch",
@@ -1595,6 +1619,7 @@
   "mapa-mysli",
   "destylacja",
   "palenie",
+  "lek-motyw",
   "zobojetnianie-jony",
   "bilans-spalania",
   "sklad-procentowy",
@@ -1679,6 +1704,7 @@
   "elektroskop",
   "prawo-coulomba",
   "ang-email",
+  "ang-wersje",
   "palniki",
   "bilans-rownania",
   "zbieranie-gazu",

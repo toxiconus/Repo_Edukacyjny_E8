@@ -80,7 +80,9 @@
     "mat_figury.js": "matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu)",
     "mat_bryly.js": "matematyka: skąd wzory na pola i objętości — pole-wzory, bryla-siatka, bryla-ostroslup",
     "ang_egzamin.js": "angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE); ang-wersje (ten sam temat w 3 wersjach)",
-    "pol_pisanie.js": "polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części"
+    "pol_pisanie.js": "polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części",
+    "mat_liczby.js": "matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki",
+    "pol_lektury.js": "polski: lek-motyw — lektury VII–VIII dobrane do motywu"
   },
   "lekcje": {
     "P01": [
@@ -652,6 +654,30 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "ang_egzamin.js"
+    ],
+    "MAT-L01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_liczby.js"
+    ],
+    "MAT-P02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_liczby.js"
+    ],
+    "MAT-S01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_liczby.js"
+    ],
+    "POL-K00": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "pol_lektury.js"
     ]
   },
   "css": [

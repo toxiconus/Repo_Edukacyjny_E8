@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 950 KB |
+| `klocki` | kopia folderu | 980 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -101,8 +101,10 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `roztwor_prostokat.js` | roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie |
 | `mat_figury.js` | matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu) |
 | `mat_bryly.js` | matematyka: skąd wzory na pola i objętości — pole-wzory, bryla-siatka, bryla-ostroslup |
-| `ang_egzamin.js` | angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE) |
+| `ang_egzamin.js` | angielski E8: ang-transformacje (wyraz-klucz), ang-email (e-mail i blog, licznik wyrazów), ang-punkty (punkty za treść wg CKE); ang-wersje (ten sam temat w 3 wersjach) |
 | `pol_pisanie.js` | polski E8: pol-budowa — argument, ogłoszenie, odpowiedź z uzasadnieniem, plan opowiadania z części |
+| `mat_liczby.js` | matematyka: pot-dzialania, pier-kwadrat, prop-test, sred-poziom, losuj-kostki |
+| `pol_lektury.js` | polski: lek-motyw — lektury VII–VIII dobrane do motywu |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -160,6 +162,12 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **ANG-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
 - **L026**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
 - **POL-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_pisanie.js`
+- **L028**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
+- **L029**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_egzamin.js`
+- **MAT-L01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_liczby.js`
+- **MAT-P02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_liczby.js`
+- **MAT-S01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_liczby.js`
+- **POL-K00**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_lektury.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

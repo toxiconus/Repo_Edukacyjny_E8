@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (99)
+## Wszystkie klocki (106)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `ang-email` | ang_egzamin.js | E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {f: 'mail'} | — |
 | `ang-punkty` | ang_egzamin.js | Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów. | {} | — |
 | `ang-transformacje` | ang_egzamin.js | Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów. | {} | — |
+| `ang-wersje` | ang_egzamin.js | Ten sam temat w trzech wersjach: słaba, średnia i pełna; kolory podpunktów, podkreślone dopiski, liczba wyrazów i punkty za treść według CKE. | {f: 'mail'} | — |
 | `bilans-rownania` | bilans_rownania.js | Dobieranie współczynników w równaniu reakcji z tabelą bilansu atomów. | {rownanie: 'H2 + O2 -> H2O', przyklady: 'H2 + O2 -> H2O; Mg + O2 -> Mg | C1c×1, C3×1, F17×1, LKO×2 |
 | `bilans-spalania` | bilans_spalania.js | Bilans spalania całkowitego alkanu: współczynniki z n i liczba atomów C, H, O po obu stronach równania. | {n: 3, szer: 560, wys: 330} | LKO×1 |
 | `bryla-ostroslup` | mat_bryly.js | Ostrosłup prawidłowy czworokątny: ukryty trójkąt prostokątny z wysokością bryły i wysokością ściany, pole powierzchni i objętość jako jedna trzecia graniastosłupa. | {o: 'a'} | — |
@@ -54,7 +55,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `kwasy-rozcienczanie` | kwasy_modele.js | Rozcieńczanie stężonego kwasu: kwas wlewany do wody nagrzewa roztwór bezpiecznie, a woda wlewana do kwasu powoduje lokalne wrzenie i pryskanie. | {} | N04×1 |
 | `lancuch-poziomow` | chemia_wstep.js | Cztery poziomy opisu tego samego obiektu: atom, cząsteczka, próbka substancji, reakcja — przełączane przyciskami lub automatycznie. | {} | F01×1 |
 | `lancuch-przemian` | lancuch_przemian.js | Schemat przemian: wzory substancji z podpisaną klasą (metal, tlenek, wodorotlenek, kwas, sól) połączone strzałkami z literami reakcji; układ liniowy albo obieg. | {wezly: 'Ca,CaO,Ca(OH)2,CaCO3', etyk: 'A,B,C', zamkniety: 0} | N02×3, N05×1 |
+| `lek-motyw` | pol_lektury.js | Wybierasz motyw z tematu wypracowania i widzisz pasujące lektury z klas VII–VIII: bohatera, sytuację i wniosek odsłaniany po namyśle. | {m: 'przemiana'} | — |
 | `linie-pola` | fizyka_elektrostatyka.js | Linie pola dwóch ładunków: wychodzą z ładunku dodatniego i wchodzą do ujemnego; gęstość linii pokazuje siłę pola. Znaki ładunków można zmieniać. | {q1: 1, q2: -1} | FIZ01×1 |
+| `losuj-kostki` | mat_liczby.js | Tabela 36 wyników rzutu dwiema kostkami: zaznaczone wyniki sprzyjające, prawdopodobieństwo i symulacja wielu rzutów. | {e: 'suma7'} | — |
 | `mapa-jonow` | tabela_rozpuszczalnosci.js | Mapa jonów: wybierasz kation lub anion i widzisz jego ładunek, pochodzenie (z jakiego kwasu lub wodorotlenku), sposób wykrywania oraz jony, z którymi tworzy osad (z tabel | {} | N05×1 |
 | `mapa-mysli` | chemia_wstep.js | Mapa myśli: centralne hasło i gałęzie; kliknięcie gałęzi odsłania jej pojęcia (do samodzielnego uzupełniania w pamięci przed odsłonięciem). | {centrum: 'CHEMIA', galezie: 'skład:pierwiastki,wzory;budowa:atomy,wią | F01×1 |
 | `miareczkowanie-biureta` | miareczkowanie_biureta.js | Miareczkowanie 25 cm³ HCl o stężeniu 0,1 mol/dm³ roztworem NaOH z biurety: spadają krople, kolba zmienia barwę wskaźnika, pH-metr pokazuje pH i objętość titrantu; w punkc | {wskaznik: 'phph'} | N04×1 |
@@ -71,6 +74,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `palniki` | palniki.js |  | {seria: 'plomien'} | F07×1, P01×1 |
 | `petla-regulacji` | petla_regulacji.js | Pętla regulacji z pięciu elementów (bodziec, receptor, ośrodek, efektor, efekt) z krążącym impulsem. | {zestaw: 'temperatura', szer: 560, wys: 340} | — |
 | `ph-indicators-v03` | ph_panel.js | Panel pH — wskaźniki, roztwory, drabinka · v0.05 | (port; opcje z widoku) | N03×1, N04×1 |
+| `pier-kwadrat` | mat_liczby.js | Pierwiastek kwadratowy jako bok kwadratu o danym polu: między jakimi liczbami całkowitymi leży i jak wyłączyć czynnik. | {n: 40} | — |
 | `pit-dowod` | mat_pitagoras.js | Dowód bez rachunków: cztery takie same trójkąty w kwadracie o boku a + b przesuwają się; puste miejsce raz jest kwadratem c², raz kwadratami a² i b². | {} | — |
 | `pit-kwadraty` | mat_pitagoras.js | Trójkąt prostokątny z kwadratami zbudowanymi na bokach; suwakami zmieniasz przyprostokątne, a pola przeliczają się same. | {a: 3, b: 4} | — |
 | `pit-polowki` | mat_pitagoras.js | Przekątna kwadratu i wysokość trójkąta równobocznego: obie figury są przecięte na dwa trójkąty prostokątne; suwak zmienia bok a. | {a: 6} | — |
@@ -79,6 +83,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `plytka-masa` | szereg_metali.js | Masa płytki metalu w roztworze soli: atomy płytki przechodzą do roztworu, atomy z soli osiadają; suwak liczy ubytek, przyrost i zmianę masy. | {para: 'Fe-Cu'} | LKO×1 |
 | `pol-budowa` | pol_pisanie.js | Akapit, ogłoszenie, odpowiedź lub plan opowiadania z części: wyłączasz element i widzisz, czego zabrakło. | {t: 'argument'} | — |
 | `pole-wzory` | mat_bryly.js | Skąd wzory na pola: suwak przekłada trójkąt w równoległoboku albo dokłada obróconą kopię trójkąta lub trapezu. | {w: 'rownoleglobok'} | — |
+| `pot-dzialania` | mat_liczby.js | Mnożenie, dzielenie i potęgowanie potęg rozpisane na czynniki; reguła wynika z policzenia czynników. | {d: 'mn'} | — |
 | `prawo-coulomba` | fizyka_elektrostatyka.js | Siła Coulomba F = k·q₁·q₂/(εr·r²): suwaki zmieniają ładunki, odległość i ośrodek; wykres F(r) z zaznaczonym punktem. | {q1: 2, q2: 3, r: 10} | FIZ01×2 |
 | `probowki` | probowki.js |  | {metale: 'Li,K,Ca', wskaznik: 1} | N04×1, P01×1 |
 | `probowki-odczyn` | probowki_odczyn.js | Probówki przed i po dodaniu odczynnika: zmiana barwy, opadający osad lub pęcherzyki gazu. | {tuby: 'Kontrola:bezbarwny:bezbarwny:brak,Woda wapienna + CO₂:bezbarwn | C2w×1, C4×3, LKO×4, N04×2 |
@@ -87,6 +92,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `proc-setka` | mat_procenty.js | Sto kratek jako całość i podwójny pasek liczby–procenty; trzy tryby: procent z liczby, jaki to procent, szukam całości. | {tryb: 'czesc', w: 240, p: 15} | — |
 | `proc-zmiany` | mat_procenty.js | Cena po dwóch zmianach procentowych: trzy słupki, mnożniki i wynik końcowy w procentach ceny początkowej. | {start: 200, z1: 20, z2: -20} | — |
 | `profil-energii` | profil_energii.js | Profil energii reakcji: krzywa od substratów przez energię aktywacji do produktów; różnica poziomów to ΔH; katalizator obniża Eₐ. | {typ: 'egzo'} | C1c×1 |
+| `prop-test` | mat_liczby.js | Test podwojenia: dla trzech zależności porównuje wartość dla x i 2x na wykresie i nazywa typ zależności. | {z: 'prosta'} | — |
 | `przeniesienie-protonu` | jony_w_wodzie.js | Kwas w wodzie: jon H⁺ (proton) przeskakuje z cząsteczki kwasu na cząsteczkę wody, tworząc H₃O⁺ i resztę kwasową. | {kwas: 'HCl'} | FIZ01×1 |
 | `przewodnictwo` | przewodnictwo.js | Tester przewodnictwa i elektroliza: wybierasz roztwór, włączasz prąd; żarówka świeci tylko dla elektrolitów, na elektrodach pojawiają się gazy, a w modelu jony wędrują do | {roztwor: 'HCl'} | FIZ01×1, N04×1, N05×1 |
 | `przewodnik-izolator` | fizyka_elektrostatyka.js | Pręt z naładowanym końcem: w przewodniku ładunek rozpływa się po całej długości, w izolatorze pozostaje w miejscu dotyku. | {} | FIZ01×1 |
@@ -101,6 +107,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: szerokość to masa roztworu, wysokość to stężenie, pole to masa substancji; przycisk wyrównuje poziom i pokazuje stężenie po zmieszaniu. | {t: 'dwa'} | R03A×1 |
 | `schemat-przemian` | schemat_przemian.js | Schemat dróg: kilka sposobów otrzymania tego samego typu substancji, każdy jako substraty → strzałka → produkty. | {} | C1c×1 |
 | `sklad-procentowy` | sklad_procentowy.js | Masa cząsteczkowa i skład procentowy związku wg wzoru; pasek proporcjonalny do mas pierwiastków. | {wzor: 'H2SO4', przyklady: 'H2O,CO2,H2SO4,Fe2O3,Ca(OH)2'} | C1c×1 |
+| `sred-poziom` | mat_liczby.js | Średnia arytmetyczna jako wyrównany poziom pięciu słupków; mediana jako środkowa liczba po uporządkowaniu. | {} | — |
 | `stechiometria` | stechiometria.js | Kalkulator stechiometryczny: dla wybranej reakcji podajesz masę, liczbę moli lub objętość gazu jednej substancji, a tabela pokazuje mole, masy i objętości wszystkich reag | {reakcja: 0} | C2m×1, C3×1, F17×1, N02×1, N05×1, R07×1 |
 | `szereg-metali` | szereg_metali.js | Szereg aktywności z wyborem metalu i roztworu: przewidujesz, zanurzasz blaszkę i widzisz wynik, równania i obserwacje. | {metal: 'Fe', roztwor: 'CuSO4'} | LKO×1 |
 | `szybkosc-reakcji` | szybkosc_reakcji.js | Szybkość reakcji metalu z kwasem solnym: wybierasz metal, postać, stężenie HCl, temperaturę, masę i katalizator, klikasz „zmierz” — w kolbie wydzielają się bąbelki H₂, ga | {metal: 'Zn'} | K06×1, K07×1 |
