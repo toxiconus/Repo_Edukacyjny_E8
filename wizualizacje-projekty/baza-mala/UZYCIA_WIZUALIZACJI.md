@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 446 | 284 | 83 | 79 |
+| 451 | 289 | 83 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -446,6 +446,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `stirBar` (CHE gfx/efekty: chemia)
 - `stopper` (CHE gfx/efekty: wspolne)
 - `substance` (CHE model: Substancja)
+- `sym-odbicie` (klocek: mat_symetrie.js)
+- `sym-osie` (klocek: mat_symetrie.js)
+- `sym-rowno` (klocek: mat_symetrie.js)
 - `tabela-rozpuszczalnosci-v01` (CHE model: Tabela rozpuszczalności (20 °C))
 - `tap` (CHE gfx/efekty: wspolne)
 - `testTube` (CHE gfx/naczynia: chemia)
@@ -461,6 +464,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `volFlask` (CHE gfx/naczynia: chemia)
 - `watchGlass` (CHE gfx/naczynia: chemia)
 - `wsp-odcinek` (klocek: mat_plaszczyzna.js)
+- `wyr-plytki` (klocek: mat_wyrazenia.js)
+- `wyr-wzorek` (klocek: mat_wyrazenia.js)
 - `zad-tlumacz` (klocek: mat_tekstowe.js)
 - `zlewkaOdwrocona` (CHE gfx/naczynia: chemia)
 - `znoHcl` (CHE gfx/reakcje: chemia)
@@ -867,6 +872,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `stirBar` | CHE gfx/efekty | 0 | — |
 | `stopper` | CHE gfx/efekty | 0 | — |
 | `substance` | CHE model | 0 | — |
+| `sym-odbicie` | klocek | 0 | — |
+| `sym-osie` | klocek | 0 | — |
+| `sym-rowno` | klocek | 0 | — |
 | `synapsa` | BIO | 2 | BIO.02.B2d.uklad_nerwowy_zmysly ×1, BIO.07.U08.uklad_nerwowy_i_zmysly ×1 |
 | `szereg-metali` | klocek | 1 | LKO_METALE_szereg_jonowe_otrzymywanie ×1 |
 | `szuflady-cech` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
@@ -904,6 +912,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `wykres-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
 | `wykres-zlozonego` | POL | 1 | POL.02.G15.zdania_wspolrzedne ×1 |
 | `wymiana-gazowa` | BIO | 2 | BIO.02.B2c.oddychanie_wydalanie ×1, BIO.07.U06.oddychanie_i_wydalanie ×1 |
+| `wyr-plytki` | klocek | 0 | — |
+| `wyr-wzorek` | klocek | 0 | — |
 | `wzor-2d` | klocek | 23 | C1c_kwasy_zasady_sole ×2, C1c_wodorki_typy_reakcji ×3, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×2, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×2, LKO_ORG07_cukry ×1, LKO_ORG10_bialka ×1, N04 ×6 |
 | `wzor-z-procentow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `zad-tlumacz` | klocek | 0 | — |

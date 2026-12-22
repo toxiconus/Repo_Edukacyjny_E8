@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (124)
+## Wszystkie klocki (129)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -121,6 +121,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `sklad-procentowy` | sklad_procentowy.js | Masa cząsteczkowa i skład procentowy związku wg wzoru; pasek proporcjonalny do mas pierwiastków. | {wzor: 'H2SO4', przyklady: 'H2O,CO2,H2SO4,Fe2O3,Ca(OH)2'} | C1c×1 |
 | `sred-poziom` | mat_liczby.js | Średnia arytmetyczna jako wyrównany poziom pięciu słupków; mediana jako środkowa liczba po uporządkowaniu. | {} | — |
 | `stechiometria` | stechiometria.js | Kalkulator stechiometryczny: dla wybranej reakcji podajesz masę, liczbę moli lub objętość gazu jednej substancji, a tabela pokazuje mole, masy i objętości wszystkich reag | {reakcja: 0} | C2m×1, C3×1, F17×1, N02×1, N05×1, R07×1 |
+| `sym-odbicie` | mat_symetrie.js | Odbicie trójkąta względem osi układu i względem początku układu: co dzieje się ze współrzędnymi. | {o: 'y'} | — |
+| `sym-osie` | mat_symetrie.js | Ile osi symetrii ma figura i czy ma środek symetrii: najpierw zgadnij, potem odkryj. | {f: 'prostokat'} | — |
+| `sym-rowno` | mat_symetrie.js | Punkt symetralnej jest tak samo daleko od końców odcinka, punkt dwusiecznej tak samo daleko od ramion kąta. | {t: 'symetralna', p: '5'} | — |
 | `szereg-metali` | szereg_metali.js | Szereg aktywności z wyborem metalu i roztworu: przewidujesz, zanurzasz blaszkę i widzisz wynik, równania i obserwacje. | {metal: 'Fe', roztwor: 'CuSO4'} | LKO×1 |
 | `szybkosc-reakcji` | szybkosc_reakcji.js | Szybkość reakcji metalu z kwasem solnym: wybierasz metal, postać, stężenie HCl, temperaturę, masę i katalizator, klikasz „zmierz” — w kolbie wydzielają się bąbelki H₂, ga | {metal: 'Zn'} | K06×1, K07×1 |
 | `tabela-rozpuszczalnosci` | tabela_rozpuszczalnosci.js | Tabela rozpuszczalności soli i wodorotlenków w 20 °C; kliknięcie komórki pokazuje wzór, nazwę i rozpuszczalność. | {} | C1c×1, J03×2, N03×1, N04×1, N05×1 |
@@ -135,6 +138,8 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `uz-ocen` | mat_uzasadnij.js | Oceń rozwiązanie jak egzaminator: 0, 1 czy 2 punkty, z wyjaśnieniem. | {} | — |
 | `wskazniki-statyw` | kwasy_modele.js | Statyw siedmiu probówek (HCl, ocet, woda, NaCl, soda oczyszczona, woda amoniakalna, NaOH) i wybór wskaźnika (uniwersalny, fenoloftaleina, oranż metylowy); najpierw przewi | {wskaznik: 'uni'} | N03×1, N04×1 |
 | `wsp-odcinek` | mat_plaszczyzna.js | Dwa punkty w układzie współrzędnych: przesunięcie, długość z Pitagorasa i środek odcinka. | {} | — |
+| `wyr-plytki` | mat_wyrazenia.js | Wyrazy podobne jako płytki: x do x, jedynki do jedynek. | {z: 'a', x: '4'} | — |
+| `wyr-wzorek` | mat_wyrazenia.js | Rosnący wzorek: stała część i część dokładana za każdym razem dają wyrażenie z n. | {w: 'kwadraty', n: '3'} | — |
 | `wzor-2d` | c2d_klocek.js | Wzór strukturalny 2D z SMILES: wiązania (pojedyncze, podwójne, potrójne), zaznaczone grupy funkcyjne; opcjonalnie model kulkowy, kąty, wolne pary, znaczniki walencji i kl | {smiles: 'CC(=O)O', grupa: 'all', kulki: 0, kat: 0, pary: 0, kwas: 1,  | C1c×5, LKO×12, N04×6 |
 | `wzor-z-procentow` | mol_gazy.js | Od procentów masowych do wzoru: masa w 100 g, mole atomów, stosunek liczb, wzór elementarny i wzór rzeczywisty z masy molowej; kroki na przycisk. | {z: 'CH2O'} | LKO×1 |
 | `zad-tlumacz` | mat_tekstowe.js | Tłumacz zadań tekstowych: pytanie, dane, model paskowy, rachunek i sprawdzenie odsłaniane po kolei. | {z: 'ceny'} | — |

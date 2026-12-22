@@ -89,7 +89,9 @@
     "bio_potomstwo.js": "biologia: losuj-potomstwo — losowanie potomstwa i stosunek 3 : 1",
     "zwiazki_zycia.js": "tluszcz-budowa (glicerol + 3 kwasy, C=C, uwodornienie) i peptyd (wiązanie peptydowe, woda, hydroliza)",
     "mat_kolo.js": "matematyka: okrąg i koło — kolo-toczenie, kolo-kawalki, kolo-figury",
-    "mat_uzasadnij.js": "matematyka: uzasadnianie — uz-kolumny, uz-ocen"
+    "mat_uzasadnij.js": "matematyka: uzasadnianie — uz-kolumny, uz-ocen",
+    "mat_wyrazenia.js": "matematyka: wyrażenia algebraiczne — wyr-plytki, wyr-wzorek",
+    "mat_symetrie.js": "matematyka: symetrie — sym-odbicie, sym-osie, sym-rowno"
   },
   "lekcje": {
     "P01": [
@@ -830,6 +832,18 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_uzasadnij.js"
+    ],
+    "MAT-A02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_wyrazenia.js"
+    ],
+    "MAT-G06": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_symetrie.js"
     ]
   },
   "css": [
