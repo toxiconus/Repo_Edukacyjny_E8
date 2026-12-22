@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (90)
+## Wszystkie klocki (92)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -33,6 +33,8 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `elektroskop` | fizyka_elektrostatyka.js | Elektroskop z listkami: naładowanie przez dotyk i przez indukcję w pięciu krokach; kąt listków zależy od wielkości ładunku, nie od jego znaku. | {tryb: 'indukcja'} | FIZ01×3 |
 | `elektryzowanie` | fizyka_elektrostatyka.js | Pocieranie dwóch materiałów z szeregu tryboelektrycznego: elektrony przechodzą z materiału wyższego w szeregu do niższego; naładowany pręt przyciąga obojętne wahadełko, a | {a: 'szkło', b: 'jedwab'} | FIZ01×3 |
 | `estryfikacja` | estryfikacja.js | Animacja estryfikacji: z grupy –OH kwasu i atomu H alkoholu powstaje woda, a reszty łączą się w ester. | {ester: 'octan-etylu', szer: 560, wys: 270} | LKO×1 |
+| `fig-graniastoslup` | mat_figury.js | Graniastosłup, który leży na ścianie bocznej; suwak stawia go na trapezowej podstawie, kroki prowadzą od pola podstawy do szukanej krawędzi. | {} | — |
+| `fig-reszta` | mat_figury.js | Pole zacieniowanej części kwadratu przeciętego odcinkiem i przekątną: całość minus dwa białe trójkąty, sprawdzenie dwoma trapezami. | {s: 5, d: 1} | — |
 | `gra-klasyfikacja` | gra_klasyfikacja.js | Gra: pojawia się wzór substancji, a uczeń wybiera, czy to kwas, zasada, sól czy tlenek; po odpowiedzi widać uzasadnienie. | {rund: 10} | C1c×1, N04×1 |
 | `haworth` | haworth.js | Wzór Hawortha cukrów: formy α i β glukozy oraz fruktoza w pierścieniu. | {cukier: 'alfa-glukoza'} | LKO×1 |
 | `izotopy` | izotopy.js | Konstruktor atomu: protony, neutrony i elektrony zmieniane przyciskami; wskazuje zmianę pierwiastka, izotopu lub ładunku oraz liczy masę atomową jako średnią ważoną. | {z: 17} | C1c×1, F05×1 |

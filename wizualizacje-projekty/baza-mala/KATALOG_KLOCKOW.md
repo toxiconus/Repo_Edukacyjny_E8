@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 907 KB |
+| `klocki` | kopia folderu | 917 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -99,6 +99,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_rownania.js` | matematyka: równania — row-waga, row-pasek, row-brak, row-ruch |
 | `mat_nawiasy.js` | matematyka: mnożenie nawiasów i wzory skróconego mnożenia na polach — naw-prostokat, naw-kwadrat, naw-roznica, naw-dopelnij |
 | `roztwor_prostokat.js` | roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie |
+| `mat_figury.js` | matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -151,6 +152,7 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-P01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_procenty.js`
 - **MAT-R01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`
 - **MAT-A01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_nawiasy.js`
+- **MAT-E01**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_rownania.js`, `mat_figury.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

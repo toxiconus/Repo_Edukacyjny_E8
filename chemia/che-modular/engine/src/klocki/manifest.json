@@ -76,7 +76,8 @@
     "mol_gazy.js": "mol i gazy: mol-gazu (prawo Avogadra), objetosci-gazow (z nadmiarem), wzor-z-procentow",
     "mat_rownania.js": "matematyka: równania — row-waga, row-pasek, row-brak, row-ruch",
     "mat_nawiasy.js": "matematyka: mnożenie nawiasów i wzory skróconego mnożenia na polach — naw-prostokat, naw-kwadrat, naw-roznica, naw-dopelnij",
-    "roztwor_prostokat.js": "roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie"
+    "roztwor_prostokat.js": "roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie",
+    "mat_figury.js": "matematyka: pola i bryły — fig-reszta (całość bez reszty), fig-graniastoslup (podstawa z boku, wzór od tyłu)"
   },
   "lekcje": {
     "P01": [
@@ -604,6 +605,13 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_nawiasy.js"
+    ],
+    "MAT-E01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_rownania.js",
+      "mat_figury.js"
     ]
   },
   "css": [

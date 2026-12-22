@@ -3,9 +3,9 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 571 KB)
+## .  (19 pl., 572 KB)
 - (zwinięte; `ls .`) — duże:
-- ⚠`INDEKS.html` 60 KB
+- ⚠`INDEKS.html` 61 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 107 KB
 - ⚠`przeglad_lekcji.json` 146 KB
@@ -342,7 +342,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (77 pl., 833 KB)
+## chemia/che-modular/engine/src/klocki  (79 pl., 859 KB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -757,13 +757,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## matematyka  (1 pl., 3 KB)
 - `INDEKS.html` 3 KB
 
-## matematyka/html  (4 pl., 417 KB)
+## matematyka/html  (5 pl., 553 KB)
+- ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 136 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
 - ⚠`MAT.08.P01.procenty.html` 127 KB
 - ⚠`MAT.08.R01.rownania_zadania_tekstowe.html` 146 KB
-- `index.html` 1 KB
+- `index.html` 2 KB
 
-## matematyka/lekcje_md  (3 pl., 68 KB)
+## matematyka/lekcje_md  (4 pl., 87 KB)
+- `MAT.08.A01.mnozenie_nawiasow_wzory.md` 20 KB
 - `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
 - `MAT.08.P01.procenty.md` 19 KB
 - `MAT.08.R01.rownania_zadania_tekstowe.md` 24 KB
@@ -771,7 +773,8 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## matematyka/plany  (1 pl., 2 KB)
 - `MAPA_ZPE.md` 2 KB
 
-## matematyka/slowniki  (3 pl., 2 KB)
+## matematyka/slowniki  (4 pl., 3 KB)
+- `MAT-A01_slownik.md` 1 KB
 - `MAT-G01_slownik.md` 1 KB
 - `MAT-P01_slownik.md` 1 KB
 - `MAT-R01_slownik.md` 1 KB
@@ -786,7 +789,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 220 KB)
+## okladki  (8 pl., 221 KB)
 - ⚠`index.html` 108 KB
 - `okladka_angielski.html` 12 KB
 - `okladka_biologia.html` 24 KB
@@ -836,12 +839,14 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`BIO.02.L012.jak_dna_jest_upakowane_w.md` 56 KB
 - ⚠`BIO.02.L014.jak_komorki_ciala_powstaja_i.md` 61 KB
 
-## okladki/matematyka/html  (3 pl., 416 KB)
+## okladki/matematyka/html  (4 pl., 551 KB)
+- ⚠`MAT.08.A01.mnozenie_nawiasow_wzory.html` 136 KB
 - ⚠`MAT.08.G01.twierdzenie_pitagorasa.html` 143 KB
 - ⚠`MAT.08.P01.procenty.html` 127 KB
 - ⚠`MAT.08.R01.rownania_zadania_tekstowe.html` 146 KB
 
-## okladki/matematyka/md  (3 pl., 68 KB)
+## okladki/matematyka/md  (4 pl., 87 KB)
+- `MAT.08.A01.mnozenie_nawiasow_wzory.md` 20 KB
 - `MAT.08.G01.twierdzenie_pitagorasa.md` 25 KB
 - `MAT.08.P01.procenty.md` 19 KB
 - `MAT.08.R01.rownania_zadania_tekstowe.md` 24 KB
@@ -1219,7 +1224,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `BRAKI_WIZUALIZACJI.md` 16 KB
 - `KATALOG_KLOCKOW.md` 38 KB
 - `README.md` 3 KB
-- ⚠`UZYCIA_WIZUALIZACJI.md` 72 KB
+- ⚠`UZYCIA_WIZUALIZACJI.md` 73 KB
 - `uzycia.json` 39 KB
 
 ## wizualizacje-projekty/baza-mala/biblioteki/biologia  (1 pl., 10 KB)
@@ -1327,7 +1332,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (77 pl., 833 KB)
+## wizualizacje-projekty/baza-mala/klocki  (79 pl., 859 KB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

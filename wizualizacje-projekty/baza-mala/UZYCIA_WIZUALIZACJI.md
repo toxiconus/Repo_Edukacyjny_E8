@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 412 | 262 | 75 | 75 |
+| 414 | 264 | 75 | 75 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -258,6 +258,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `fesHcl` (CHE zlewka (lite): lab-dane.json)
 - `feso4Naoh` (CHE gfx/reakcje: chemia)
 - `fieldMap` (CHE gfx/naczynia: fizyka)
+- `fig-graniastoslup` (klocek: mat_figury.js)
+- `fig-reszta` (klocek: mat_figury.js)
 - `fiz-coulomb-v01` (CHE model: Prawo Coulomba i linie pola elektrycznego)
 - `fiz-elektroskop-v01` (CHE model: Elektroskop — dotyk, indukcja i uziemienie)
 - `fiz-elektryzowanie-v01` (CHE model: Elektryzowanie przez tarcie — kto oddaje elektrony?)
@@ -552,6 +554,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `fesHcl` | CHE zlewka (lite) | 0 | — |
 | `feso4Naoh` | CHE gfx/reakcje | 0 | — |
 | `fieldMap` | CHE gfx/naczynia | 0 | — |
+| `fig-graniastoslup` | klocek | 0 | — |
+| `fig-reszta` | klocek | 0 | — |
 | `fiz-coulomb-v01` | CHE model | 0 | — |
 | `fiz-elektroskop-v01` | CHE model | 0 | — |
 | `fiz-elektryzowanie-v01` | CHE model | 0 | — |

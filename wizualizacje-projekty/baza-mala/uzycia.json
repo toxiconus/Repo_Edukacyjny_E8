@@ -236,6 +236,8 @@
   "hyd-nh4cl": "CHE gfx/reakcje",
   "hyd-cuso4": "CHE gfx/reakcje",
   "metanSpalanie": "CHE gfx/sceny",
+  "fig-reszta": "klocek",
+  "fig-graniastoslup": "klocek",
   "lancuch-poziomow": "klocek",
   "zlewka-predykcja": "klocek",
   "mapa-mysli": "klocek",
@@ -681,6 +683,8 @@
   "hyd-nh4cl": {},
   "hyd-cuso4": {},
   "metanSpalanie": {},
+  "fig-reszta": {},
+  "fig-graniastoslup": {},
   "lancuch-poziomow": {
    "F01": 1
   },
@@ -1501,6 +1505,8 @@
   "hyd-nh4cl",
   "hyd-cuso4",
   "metanSpalanie",
+  "fig-reszta",
+  "fig-graniastoslup",
   "plomien",
   "pit-kwadraty",
   "pit-dowod",

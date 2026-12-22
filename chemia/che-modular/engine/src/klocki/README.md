@@ -100,4 +100,5 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `mol-gazu`, `objetosci-gazow`, `wzor-z-procentow` | mol_gazy.js | Prawo Avogadra, objętości gazów z nadmiarem, wzór z procentów masowych |
 | `row-waga`, `row-pasek`, `row-brak`, `row-ruch` | mat_rownania.js | Matematyka: równania i zadania tekstowe |
 | `naw-prostokat`, `naw-kwadrat`, `naw-roznica`, `naw-dopelnij` | mat_nawiasy.js | Matematyka: mnożenie nawiasów i wzory skróconego mnożenia jako pola |
+| `fig-reszta`, `fig-graniastoslup` | mat_figury.js | Matematyka: część zacieniowana jako całość bez reszty; graniastosłup z podstawą z boku |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: masa × stężenie = masa substancji; mieszanie, dolewanie, dosypywanie, odparowanie |
