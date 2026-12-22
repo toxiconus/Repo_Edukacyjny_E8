@@ -103,5 +103,5 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `fig-reszta`, `fig-graniastoslup` | mat_figury.js | Matematyka: część zacieniowana jako całość bez reszty; graniastosłup z podstawą z boku |
 | `pole-wzory`, `bryla-siatka`, `bryla-ostroslup` | mat_bryly.js | Matematyka: skąd wzory na pola, siatka graniastosłupa, ostrosłup |
 | `pol-budowa` | pol_pisanie.js | Polski E8: argument, ogłoszenie, uzasadnienie, plan opowiadania z części |
-| `ang-transformacje`, `ang-email`, `ang-punkty` | ang_egzamin.js | Angielski E8: transformacje zdań, e-mail z trzech podpunktów z licznikiem wyrazów |
+| `ang-transformacje`, `ang-email`, `ang-punkty`, `ang-wersje` | ang_egzamin.js | Angielski E8: transformacje zdań, e-mail z trzech podpunktów z licznikiem wyrazów |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: masa × stężenie = masa substancji; mieszanie, dolewanie, dosypywanie, odparowanie |

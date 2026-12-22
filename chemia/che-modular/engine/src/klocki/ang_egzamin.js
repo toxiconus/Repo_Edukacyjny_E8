@@ -1,6 +1,7 @@
 /* KLOCKI angielskiego — zadania otwarte egzaminu E8.
    ang-transformacje   zdanie, wyraz-klucz, limit 4 wyrazów: znaczenie → wzór → złożenie → liczenie wyrazów
    ang-punkty          kalkulator punktów za treść według tabeli CKE (wspomniany / rozwinięty) i limity w pozostałych kryteriach
+   ang-wersje {f="mail"}   ten sam temat w trzech wersjach (słaba, średnia, pełna) z punktami za treść i zaznaczonymi zmianami; f="blog"
    ang-email {f="mail"} e-mail albo wpis na blogu (f="blog") z trzech podpunktów: dokładasz rozwinięcia, widzisz tekst i liczbę wyrazów; pod spodem licznik własnego tekstu */
 (function () {
   var KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', TS = 'var(--text-soft,#4a5568)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
@@ -77,5 +78,31 @@
       ok = true; rys();
     }
   });
-  KLOCKI.angE8 = {TR: TR, tresc: tresc};   // do testów
+  /* [podpunkt 1–3 albo 0 = łącznik/zakończenie, tekst, 1 = nowe w tej wersji] */
+  var WE = {
+    mail: {q: 'E-mail do Sama: opiekujesz się psem sąsiadki. 1) Wyjaśnij dlaczego. 2) Opisz wasze spacery. 3) Napisz, jaki mieliście kłopot i jak go rozwiązałeś.', p: 'Hi Sam,<br>I’ve got some news!', z: 'Bye,<br>XYZ', w: [
+      {n: 'Wersja słaba', o: 3, r: 0, t: [[1, 'I look after my neighbour’s dog because she is ill.'], [2, 'We go for walks every day. It is very, very nice and I like it very much.'], [3, 'Yesterday we had a problem. The dog ran away. It was very bad!'], [0, 'How are you? Write back soon!']], k: 'Wszystkie podpunkty są, ale żaden nie jest rozwinięty. „Very nice” i „very bad” niczego nie dodają. Nie wiadomo też, jak skończył się kłopot.'},
+      {n: 'Wersja średnia', o: 3, r: 2, t: [[1, 'I look after my neighbour’s dog because she'], [1, 'broke her leg and can’t walk. His name is Bruno and he’s only one year old.', 1], [2, 'We go for walks every day.'], [3, 'Yesterday we had a problem.'], [3, 'Bruno saw a cat and ran away. I looked for him for an hour and I was really scared. In the end I found him in front of his house!', 1], [0, 'How are you? Write back soon!']], k: 'Podpunkty 1 i 3 są rozwinięte: jest powód ze szczegółem i cała historia z zakończeniem. Drugi podpunkt to nadal jedno zdanie.'},
+      {n: 'Wersja pełna', o: 3, r: 3, t: [[1, 'I look after my neighbour’s dog because she broke her leg and can’t walk. His name is Bruno and he’s only one year old.'], [2, 'We go for walks every day'], [2, 'after school. Bruno loves swimming in the lake, so I always take a big towel with me.', 1], [3, 'Yesterday we had a problem. Bruno saw a cat and ran away. I looked for him for an hour and I was really scared.'], [3, 'Luckily,', 1], [3, 'I found him in front of his house!'], [0, 'Would you like to have a dog?', 1], [0, 'Write back soon!']], k: 'Jedno zdanie o jeziorze i ręczniku wystarczyło, żeby rozwinąć drugi podpunkt. „Luckily” i pytanie do Sama poprawiają spójność.'}]},
+    blog: {q: 'Wpis na blogu: brałeś udział w konkursie. 1) Napisz, co to był za konkurs i dlaczego się zgłosiłeś. 2) Opisz jego przebieg. 3) Napisz, czego Cię nauczył.', p: 'Hi everyone! I took part in a competition last weekend.', z: '', w: [
+      {n: 'Wersja słaba', o: 3, r: 0, t: [[1, 'It was a baking competition.'], [2, 'There were ten people. It was very nice and I was very happy.'], [3, 'I learnt a lot.'], [0, 'Bye!']], k: 'Tekst jest krótszy niż 40 wyrazów, więc oceniana jest tylko treść. Podpunkty są ledwie wspomniane, a powód zgłoszenia zginął.'},
+      {n: 'Wersja średnia', o: 2, r: 2, t: [[1, 'It was a baking competition'], [1, 'in our town. I entered it because my sister told me that my chocolate cake was the best in the world.', 1], [2, 'There were ten people'], [2, 'in a huge kitchen and we had only two hours. My oven was too hot, so the cake was black on one side. I covered it with cream and strawberries and nobody noticed!', 1], [0, 'Have you ever been in a competition? Tell me in the comments!', 1]], k: 'Ładna historia, ale trzeci podpunkt został pominięty. Dwa podpunkty, nawet świetnie rozwinięte, to najwyżej 2 punkty za treść.'},
+      {n: 'Wersja pełna', o: 3, r: 3, t: [[1, 'It was a baking competition in our town. I entered it because my sister told me that my chocolate cake was the best in the world.'], [2, 'There were ten people in a huge kitchen and we had only two hours. My oven was too hot, so the cake was black on one side. I covered it with cream and strawberries and nobody noticed!'], [3, 'I didn’t win, but I learnt something important. When something goes wrong, you shouldn’t panic. You should look for another idea.', 1], [0, 'Have you ever been in a competition? Tell me in the comments!']], k: 'Trzy zdania o tym, czego nauczył konkurs, podniosły treść z 2 do 4 punktów. Reszta tekstu się nie zmieniła.'}]}
+  };
+  KLOCKI.def('ang-wersje', {
+    opis: 'Ten sam temat w trzech wersjach: słaba, średnia i pełna; kolory podpunktów, podkreślone dopiski, liczba wyrazów i punkty za treść według CKE.',
+    domyslne: {f: 'mail'},
+    html: function (host, opc) {
+      var W = WE[opc.f] || WE.mail, i = 0, KO = ['var(--text)', KA, KB, KC];
+      host.innerHTML = '<p style="margin:0 0 8px;font-weight:600">' + W.q + '</p><div class="aw-t" style="margin-bottom:6px"></div><div class="aw-m" lang="en" style="' + RAMKA + ';font-size:16px"></div><div class="aw-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (z) { return host.querySelector('.aw-' + z); }, cs = W.w.map(function (v, n) { var c = KLOCKI.ui.chip(v.n, n === 0, function () { i = n; cs.forEach(function (d, m) { KLOCKI.ui.zaznacz(d, m === n); }); rys(); }); q('t').appendChild(c); return c; });
+      function rys() {
+        var V = W.w[i], n = ile(V.t.map(function (x) { return x[1]; }).join(' ')), t = tresc(V.o, V.r), mx = n < 40 ? 0 : t === 1 ? 1 : 2, ak = [0, 1, 2, 3].map(function (g) { return V.t.filter(function (x) { return x[0] === g; }); });
+        q('m').innerHTML = '<div style="color:' + TS + '">' + W.p + '</div>' + [1, 2, 3, 0].map(function (g) { return ak[g].length ? '<p style="margin:7px 0;padding-left:9px;border-left:4px solid ' + (g ? KO[g] : 'transparent') + '">' + (g ? '<b style="color:' + KO[g] + '">' + g + '</b> ' : '') + ak[g].map(function (x) { return x[2] ? '<mark style="background:color-mix(in srgb,' + (g ? KO[g] : 'var(--c-basic,#2e7d4f)') + ' 20%,transparent);color:inherit;border-radius:4px;padding:1px 3px">' + x[1] + '</mark>' : x[1]; }).join(' ') + '</p>' : g ? '<p style="margin:7px 0;padding-left:9px;border-left:4px dashed var(--c-error,#b83a45);color:var(--c-error,#b83a45)" lang="pl"><b>' + g + '</b> pominięty</p>' : ''; }).join('') + (W.z ? '<div>' + W.z + '</div>' : '');
+        q('w').innerHTML = '<div><b>Treść: ' + t + ' z 4</b> (podpunkty: ' + V.o + ', rozwinięte: ' + V.r + '). Wyrazów: ' + n + '.</div><div>Najwyższy możliwy wynik: <b>' + (t + 3 * mx) + ' z 10</b>.</div><div style="margin-top:6px">' + V.k + '</div>' + (i ? '<div style="font-size:14px;margin-top:6px">Tło zaznacza to, co dopisano w tej wersji.</div>' : '');
+      }
+      rys();
+    }
+  });
+  KLOCKI.angE8 = {TR: TR, tresc: tresc, WE: WE, ile: ile};   // do testów
 })();
