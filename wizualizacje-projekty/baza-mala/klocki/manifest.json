@@ -91,7 +91,9 @@
     "mat_kolo.js": "matematyka: okrąg i koło — kolo-toczenie, kolo-kawalki, kolo-figury",
     "mat_uzasadnij.js": "matematyka: uzasadnianie — uz-kolumny, uz-ocen",
     "mat_wyrazenia.js": "matematyka: wyrażenia algebraiczne — wyr-plytki, wyr-wzorek",
-    "mat_symetrie.js": "matematyka: symetrie — sym-odbicie, sym-osie, sym-rowno"
+    "mat_symetrie.js": "matematyka: symetrie — sym-odbicie, sym-osie, sym-rowno",
+    "mat_praktyka.js": "matematyka: liczby w praktyce — os-skok, os-zaokr, dzial-klik, rzym-buduj",
+    "mat_zliczanie.js": "matematyka: zliczanie — zl-drzewo, zl-kod, zl-pary"
   },
   "lekcje": {
     "P01": [
@@ -844,6 +846,18 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_symetrie.js"
+    ],
+    "MAT-L03": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_praktyka.js"
+    ],
+    "MAT-S02": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_zliczanie.js"
     ]
   },
   "css": [

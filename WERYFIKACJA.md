@@ -259,6 +259,7 @@ Zasada: po każdym audycie surowa odpowiedź trafia do `<przedmiot>/plany/audyty
 | matematyka | MAT-P01 | Procenty | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-R01 | Równania i zadania tekstowe | 2026-12-22 (nowa) | rachunki sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | chemia | LKO-ORG08 | Mol, objętość molowa, wzory elementarne | 2026-12-22 (rozbudowa) | rachunki i procenty składu sprawdzone skryptem; W1 zewnętrzny do zrobienia | log w lekcji | — |
+| matematyka | MAT-L03, MAT-S02 | Liczby w praktyce; zliczanie | 2026-12-22 (nowe) | rachunki i zliczenia sprawdzone skryptem; zakres z podstawy; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-A02, MAT-G06 | Wyrażenia algebraiczne; symetrie | 2026-12-22 (nowe) | rachunki sprawdzone skryptem; zakres z podstawy; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | matematyka | MAT-G05, MAT-R03 | Okrąg i koło; uzasadnij | 2026-12-22 (nowe) | rachunki sprawdzone skryptem; zakres z podstawy i informatora CKE; W1 zewnętrzny do zrobienia | log w lekcji | — |
 | chemia | LKO-ORG09, LKO-ORG10 | Tłuszcze; aminokwasy i białka | 2026-12-22 (nowe) | rachunki sprawdzone skryptem; zakres z podstawy X.1–X.6 i ZPE; W1 zewnętrzny do zrobienia | log w lekcji | — |

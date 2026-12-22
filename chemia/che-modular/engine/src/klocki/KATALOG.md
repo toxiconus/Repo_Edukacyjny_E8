@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (129)
+## Wszystkie klocki (136)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -36,6 +36,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `diagram-bohra` | diagram_bohra.js | Model Bohra atomu i jonu: jądro z liczbą protonów i powłoki K–N z elektronami; suwak Z i ładunek jonu. | {z: 11, ladunek: 0, max: 36} | C1c×1, F04×1, F06×1, REV03×2 |
 | `doswiadczenie` | doswiadczenie.js | Opis doświadczenia: cel, sprzęt, BHP, scena z probówkami, równanie, miejsce na obserwacje. | {} | C1c×1, C4×2, X04×1 |
 | `dysocjacja-vs-jonizacja` | jony_w_wodzie.js | Porównanie: kryształ NaCl dysocjuje (jony Na⁺ i Cl⁻ już istnieją), a cząsteczka HCl ulega jonizacji (jony H₃O⁺ i Cl⁻ powstają w reakcji z wodą). | {} | J03×1, N04×1 |
+| `dzial-klik` | mat_praktyka.js | Kolejność działań: kliknij znak działania, które wykonasz jako następne. | {} | — |
 | `elektroliza-wody` | elektroliza_wody.js | Elektroliza wody: na katodzie wodór, na anodzie tlen, objętości 2 : 1, masy 1 : 8. | {} | REV03×1 |
 | `elektroskop` | fizyka_elektrostatyka.js | Elektroskop z listkami: naładowanie przez dotyk i przez indukcję w pięciu krokach; kąt listków zależy od wielkości ładunku, nie od jego znaku. | {tryb: 'indukcja'} | FIZ01×3 |
 | `elektryzowanie` | fizyka_elektrostatyka.js | Pocieranie dwóch materiałów z szeregu tryboelektrycznego: elektrony przechodzą z materiału wyższego w szeregu do niższego; naładowany pręt przyciąga obojętne wahadełko, a | {a: 'szkło', b: 'jedwab'} | FIZ01×3 |
@@ -78,6 +79,8 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `naw-roznica` | mat_nawiasy.js | Z kwadratu a² wycięto b²; suwak przekłada dolny pasek na bok i powstaje prostokąt (a + b)(a − b). | {} | — |
 | `nwd-plytki` | mat_ulamki.js | Prostokątna podłoga a na b i kwadratowe płytki: największa pasująca płytka to NWD. | {a: '18', b: '12'} | — |
 | `objetosci-gazow` | mol_gazy.js | Objętości gazów w reakcji: kostki po 1 dm³ przed i po, z nadmiarem jednego substratu; suwaki zmieniają objętości substratów. | {r: 'NH3'} | LKO×1 |
+| `os-skok` | mat_praktyka.js | Dodawanie i odejmowanie jako skok po osi liczbowej, także przez zero. | {a: '-3', b: '5', d: '+'} | — |
+| `os-zaokr` | mat_praktyka.js | Zaokrąglanie: do której kreski jest bliżej; w połowie w górę. | {k: '10', c: '7'} | — |
 | `osady-dwie-sole` | osady_dwie_sole.js | Dwie probówki z rozpuszczalnymi solami: model łączy jony na krzyż i sprawdza w tabeli, czy powstaje osad i jakiej barwy. | {} | J03×1 |
 | `palenie` | palenie.js | Palenie metalu: płomień i iskry w barwie zależnej od metalu. | {metal: 'Mg', szer: 480, wys: 300} | N02×1 |
 | `palnik-gazowy` | palnik_gazowy.js | Palnik gazowy (metan): płomień pod zlewką odwróconą z kroplami H₂O, zlewka kontrolna i woda wapienna mętniejąca od CO₂. | {etap: 2, szer: 560, wys: 340, anim: 1} | LKO×1, N01×1, N02×1 |
@@ -116,6 +119,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `row-waga` | mat_rownania.js | Równanie jako waga szalkowa: paczki x i odważniki; zdejmujesz to samo z obu szalek albo psujesz równowagę, zdejmując z jednej. | {r: 0} | — |
 | `rownania-jonowe` | rownania_jonowe.js | Równania jonowe: po wyborze reakcji pokazuje zapis cząsteczkowy, jonowy pełny z jonami obserwatorowymi i jonowy skrócony. | {reakcja: 0} | C1c×1, J03×2, LKO×1, N03×1, N04×1, N05×1 |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: szerokość to masa roztworu, wysokość to stężenie, pole to masa substancji; przycisk wyrównuje poziom i pokazuje stężenie po zmieszaniu. | {t: 'dwa'} | R03A×1 |
+| `rzym-buduj` | mat_praktyka.js | Liczba rzymska składana osobno z tysięcy, setek, dziesiątek i jedności. | {n: '1944'} | — |
 | `schemat-przemian` | schemat_przemian.js | Schemat dróg: kilka sposobów otrzymania tego samego typu substancji, każdy jako substraty → strzałka → produkty. | {} | C1c×1 |
 | `skala-ph` | skala_ph.js | Skala pH od 0 do 14 z suwakiem: barwy wskaźników, przykłady substancji i odczyn roztworu. | {ph: 2} | REV03×1 |
 | `sklad-procentowy` | sklad_procentowy.js | Masa cząsteczkowa i skład procentowy związku wg wzoru; pasek proporcjonalny do mas pierwiastków. | {wzor: 'H2SO4', przyklady: 'H2O,CO2,H2SO4,Fe2O3,Ca(OH)2'} | C1c×1 |
@@ -144,6 +148,9 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `wzor-z-procentow` | mol_gazy.js | Od procentów masowych do wzoru: masa w 100 g, mole atomów, stosunek liczb, wzór elementarny i wzór rzeczywisty z masy molowej; kroki na przycisk. | {z: 'CH2O'} | LKO×1 |
 | `zad-tlumacz` | mat_tekstowe.js | Tłumacz zadań tekstowych: pytanie, dane, model paskowy, rachunek i sprawdzenie odsłaniane po kolei. | {z: 'ceny'} | — |
 | `zbieranie-gazu` | zbieranie_gazu.js | Zbieranie gazu: kolba z reakcją, rurka i naczynie ustawione wylotem do góry, do dołu albo nad wodą; werdykt zależy od gęstości i rozpuszczalności gazu. | {gaz: 'H2', metoda: 'auto', gazy: 'H2,O2,CO2,NH3,HCl'} | LKO×1, N01×2, N04×1 |
+| `zl-drzewo` | mat_zliczanie.js | Drzewko możliwości: każda gałąź rozdziela się na kolejne wybory. | {a: '3', b: '2', c: '2'} | — |
+| `zl-kod` | mat_zliczanie.js | Wszystkie liczby lub kody z wybranych cyfr: lista i rachunek obok siebie. | {c: '1234', d: '2', p: '0', w: 'nic'} | — |
+| `zl-pary` | mat_zliczanie.js | Każdy z każdym: każda linia to jeden uścisk dłoni albo mecz. | {n: '5'} | — |
 | `zlewka-predykcja` | chemia_wstep.js | Najpierw wybierasz, czego spodziewasz się w zlewce, potem animacja pokazuje wynik i porównuje go z przewidywaniem. | {tryb: 'oba'} | F01×1 |
 | `zlewka-rx` | zlewka_rx.js | Doświadczenie w zlewce lub probówce: ciało stałe, bąbelki gazu, piana, opary, ogrzewanie i zmiana barwy cieczy; przycisk „powtórz” odtwarza animację. | {k: 'znHcl', dur: 6} | C2w×1, F01×6, F02×3, F03×2, F17×1, N01×1, N02×4, N03×7, N04×4, N05×12 |
 | `zlewki-rx` | zlewka_rx.js | Kilka zlewek naraz (np. Mg, Zn i Cu w HCl); przycisk „wrzuć” uruchamia wszystkie animacje jednocześnie, pod każdą równanie. | {zestaw: 'metale-hcl', k: '', dur: 6} | F06×2, N04×18 |

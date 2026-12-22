@@ -110,6 +110,8 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `uz-kolumny`, `uz-ocen` | mat_uzasadnij.js | Matematyka: dowód na kropkach, ocenianie rozwiązań 0–2 pkt |
 | `wyr-plytki`, `wyr-wzorek` | mat_wyrazenia.js | Matematyka: wyrazy podobne na płytkach, wyrażenie z rosnącego wzorku |
 | `sym-odbicie`, `sym-osie`, `sym-rowno` | mat_symetrie.js | Matematyka: odbicia w układzie, osie i środek symetrii figur, symetralna i dwusieczna |
+| `os-skok`, `os-zaokr`, `dzial-klik`, `rzym-buduj` | mat_praktyka.js | Matematyka: skoki po osi, zaokrąglanie, kolejność działań klikana, liczby rzymskie |
+| `zl-drzewo`, `zl-kod`, `zl-pary` | mat_zliczanie.js | Matematyka: drzewko możliwości, lista kodów, każdy z każdym |
 | `nwd-plytki`, `ulam-pole` | mat_ulamki.js | Matematyka: NWD jako płytka, mnożenie ułamków jako pole |
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |
 | `lek-motyw`, `lek-os` | pol_lektury.js | Polski: lektury dobrane do motywu; przebieg lektury krok po kroku (nowa lektura = wpis w `OS`) |

@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 451 | 289 | 83 | 79 |
+| 458 | 296 | 83 | 79 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -241,6 +241,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `dropFunnel` (CHE gfx/naczynia: chemia)
 - `dropMix` (CHE gfx/efekty: chemia)
 - `dropper` (CHE gfx/naczynia: chemia)
+- `dzial-klik` (klocek: mat_praktyka.js)
 - `electroscope` (CHE gfx/naczynia: fizyka)
 - `energy-profile` (CHE model: Termochemia — egzo i endo)
 - `env-balance` (CHE model: Bilans mas — wapnowanie jeziora · wspólny model)
@@ -388,6 +389,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `nwd-plytki` (klocek: mat_ulamki.js)
 - `obtaining-hcl-steps` (CHE model: Otrzymywanie kwasu solnego — etapy)
 - `obtaining-three` (CHE model: Trzy drogi otrzymywania kwasów)
+- `os-skok` (klocek: mat_praktyka.js)
+- `os-zaokr` (klocek: mat_praktyka.js)
 - `p4o10H2o` (CHE gfx/reakcje: chemia)
 - `pHmeter` (CHE gfx/naczynia: chemia)
 - `pHscale` (CHE gfx/naczynia: chemia)
@@ -424,6 +427,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `row-ruch` (klocek: mat_rownania.js)
 - `row-waga` (klocek: mat_rownania.js)
 - `rownania-jonowe-v01` (CHE model: Równania jonowe — wszystkie reakcje z silnika)
+- `rzym-buduj` (klocek: mat_praktyka.js)
 - `safety` (CHE model: Bezpieczeństwo — pierwsza pomoc i zasady)
 - `scale` (CHE gfx/efekty: wspolne)
 - `schlieren` (CHE gfx/efekty: chemia)
@@ -467,6 +471,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 - `wyr-plytki` (klocek: mat_wyrazenia.js)
 - `wyr-wzorek` (klocek: mat_wyrazenia.js)
 - `zad-tlumacz` (klocek: mat_tekstowe.js)
+- `zl-drzewo` (klocek: mat_zliczanie.js)
+- `zl-kod` (klocek: mat_zliczanie.js)
+- `zl-pary` (klocek: mat_zliczanie.js)
 - `zlewkaOdwrocona` (CHE gfx/naczynia: chemia)
 - `znoHcl` (CHE gfx/reakcje: chemia)
 - `znoNaohAq` (CHE gfx/reakcje: chemia)
@@ -555,6 +562,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `dropMix` | CHE gfx/efekty | 0 | — |
 | `dropper` | CHE gfx/naczynia | 0 | — |
 | `dysocjacja-vs-jonizacja` | klocek | 2 | J03 ×1, N04 ×1 |
+| `dzial-klik` | klocek | 0 | — |
 | `electroscope` | CHE gfx/naczynia | 0 | — |
 | `elektroliza-wody` | klocek | 1 | REV03 ×1 |
 | `elektroskop` | klocek | 3 | FIZ01 ×3 |
@@ -772,6 +780,8 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `obtaining-three` | CHE model | 0 | — |
 | `od-organizmu-do-genu` | BIO | 1 | BIO.02.L010.dna_od_zera ×1 |
 | `oko-akomodacja` | BIO | 1 | BIO.07.U08.uklad_nerwowy_i_zmysly ×1 |
+| `os-skok` | klocek | 0 | — |
+| `os-zaokr` | klocek | 0 | — |
 | `osady-dwie-sole` | klocek | 1 | J03 ×1 |
 | `p4o10H2o` | CHE gfx/reakcje | 0 | — |
 | `pHmeter` | CHE gfx/naczynia | 0 | — |
@@ -840,6 +850,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `rownania-jonowe-v01` | CHE model | 0 | — |
 | `rozbior-zdania` | POL | 1 | POL.02.G12.czesci_zdania ×1 |
 | `roztwor-prostokat` | klocek | 1 | R03A_mieszanie_roztworow_regula_krzyzowa ×1 |
+| `rzym-buduj` | klocek | 0 | — |
 | `safety` | CHE model | 0 | — |
 | `scale` | CHE gfx/efekty | 0 | — |
 | `schemat-przemian` | klocek | 1 | C1c_kwasy_zasady_sole ×1 |
@@ -918,6 +929,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `wzor-z-procentow` | klocek | 1 | LKO_ORG08_mol_gazy ×1 |
 | `zad-tlumacz` | klocek | 0 | — |
 | `zbieranie-gazu` | klocek | 4 | LKO_ORG08_mol_gazy ×1, N01 ×2, N04 ×1 |
+| `zl-drzewo` | klocek | 0 | — |
+| `zl-kod` | klocek | 0 | — |
+| `zl-pary` | klocek | 0 | — |
 | `zlewka-predykcja` | klocek | 1 | F01 ×1 |
 | `zlewka-rx` | klocek | 41 | C2w_wzor_elementarny_rzeczywisty ×1, F01 ×6, F02 ×3, F03 ×2, F17 ×1, N01 ×1, N02 ×4, N03 ×7, N04 ×4, N05 ×12 |
 | `zlewkaOdwrocona` | CHE gfx/naczynia | 0 | — |

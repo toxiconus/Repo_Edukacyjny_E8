@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1128 KB |
+| `klocki` | kopia folderu | 1150 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -114,6 +114,8 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `mat_uzasadnij.js` | matematyka: uzasadnianie — uz-kolumny, uz-ocen |
 | `mat_wyrazenia.js` | matematyka: wyrażenia algebraiczne — wyr-plytki, wyr-wzorek |
 | `mat_symetrie.js` | matematyka: symetrie — sym-odbicie, sym-osie, sym-rowno |
+| `mat_praktyka.js` | matematyka: liczby w praktyce — os-skok, os-zaokr, dzial-klik, rzym-buduj |
+| `mat_zliczanie.js` | matematyka: zliczanie — zl-drzewo, zl-kod, zl-pary |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -199,6 +201,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **MAT-R03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_uzasadnij.js`
 - **MAT-A02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_wyrazenia.js`
 - **MAT-G06**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_symetrie.js`
+- **MAT-L03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_praktyka.js`
+- **MAT-S02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `mat_zliczanie.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 
