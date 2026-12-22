@@ -67,6 +67,9 @@ Każdy model (Haiku, Sonnet, zewnętrzne AI) przy tworzeniu i audycie lekcji **m
 - Po zmianie szablonu, parsera albo wielu lekcji: `ls */html/*.html | NODE_PATH=$(npm root -g) node narzedzia/audyt_html.js` (ok. 2 min; ma nie zgłaszać błędów w treści dla ucznia).
 - Po zmianach lekcji jedno polecenie: `python3 narzedzia/odswiez_wszystko.py` (HTML wszystkich przedmiotów, pakiety i okładki, spisy, katalog grafik BIO, opisy, baza mała wizualizacji, MAPA). `--szybko` pomija budowę HTML. Kopie w `okladki/`, `chemia/pakiet/`, `olimpiada/LKO_pakiet/`, `wizualizacje-projekty/baza-mala/` są generowane — nie edytować ręcznie.
 
+## Testy w przeglądarce
+- Po większej zmianie: `python3 narzedzia/testy/strony_360.py` (oczekiwane „N 0”) i `narzedzia/testy/kurs_odnosniki.py KATALOG`; opis w `narzedzia/testy/README.md`. Paczki W1 wysłane użytkownikowi zapisywać też w `eksport/paczki_W1/`.
+
 ## Strona główna kursu (jedna)
 - `index.html` w katalogu głównym = wejście dla ucznia (przedmioty, działy, wspólna wyszukiwarka, postęp, terminy). Generuje `narzedzia/strona_glowna.py` (wołane przez `zbuduj_wszystkie.py` i `odswiez_wszystko.py`); terminy w stałej `TERMINY`. `INDEKS.html` i `okladki/index.html` to spisy robocze autora.
 - Wersja na telefon (jedna strona w Claude „Lekcje: ósma klasa”, slug `f2802b52-0fcf-4164-8968-befa20a768e8`, 306 plików, limit 256 na jedno wysłanie): `python3 eksport/kurs_telefon.py KATALOG` → krótkie nazwy plików, lista zmienionych; wysyłać tylko zmienione pliki.

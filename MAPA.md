@@ -3,7 +3,7 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (20 pl., 809 KB)
+## .  (20 pl., 811 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 54 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
@@ -213,7 +213,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## chemia/che-modular  (17 pl., 223 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
-- ⚠`PROGRESS.md` 85 KB
+- ⚠`PROGRESS.md` 86 KB
 
 ## chemia/che-modular/engine/docs  (1 pl., 5 KB)
 - `ARCHITEKTURA.md` 5 KB
@@ -364,7 +364,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (105 pl., 1.1 MB)
+## chemia/che-modular/engine/src/klocki  (106 pl., 1.1 MB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -1170,7 +1170,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
 
-## polski/niewykorzystane  (41 pl., 368 KB)
+## polski/niewykorzystane  (42 pl., 383 KB)
 - (zwinięte; `ls polski/niewykorzystane`)
 
 ## polski/plany  (3 pl., 61 KB)
@@ -1201,7 +1201,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
 
-## polski/slowniki  (27 pl., 17 KB)
+## polski/slowniki  (28 pl., 17 KB)
 - (zwinięte; `ls polski/slowniki`)
 
 ## polski/szablon  (2 pl., 23 KB)
@@ -1354,7 +1354,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (105 pl., 1.1 MB)
+## wizualizacje-projekty/baza-mala/klocki  (106 pl., 1.1 MB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

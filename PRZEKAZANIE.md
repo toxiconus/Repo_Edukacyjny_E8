@@ -1,5 +1,17 @@
 # PRZEKAZANIE — całe repo · 2026-10-21 (stan po sesji z 20.10, gałąź `main`)
 
+## ⚑ 2026-12-22 wieczór — AKTUALNY STAN, czytaj najpierw
+- **Wszystko w `main`.** Priorytet użytkownika: „idź w E8” (konkurs chemiczny odłożony). Dziennik: `chemia/che-modular/PROGRESS.md`, wpisy 20–31.
+- **Polski, przebudowane od zera:** POL-D01–D06, D09–D13 (D13 = własny arkusz ćwiczeniowy z kartą punktów), nowe POL-P01 (ortografia, zasady 2026; obejmuje też kanon P02) i POL-P03 (przecinek). Stare v3.0 i szkice w `polski/niewykorzystane/`.
+- **Matematyka E8:** komplet działów, 19 lekcji. **Chemia:** LKO-ORG09, ORG10.
+- **Klocki polskiego:** `pol_wypracowanie.js` (`pis-model`, `pis-ocena` z zestawami, `pis-warsztat`), `pol_przecinek.js`, `pol_formy.js`, `pol_korekta.js`, `pol_czytanie.js`, `pol_dane.js`, `pol_wynik.js`; opis w `engine/src/klocki/README.md`.
+- **Kryteria CKE** użyte w lekcjach: informator od 2024/2025 (wypracowanie 20 pkt, zaproszenie 3 pkt) i OPOP-800-2412. CKE uznaje dawną i nową ortografię w latach 2026–2030.
+- **Następne:** angielski L006, L008–L025 (brak testów, kilka bardzo krótkich), POL-D07, D08, P04, testy w G01, G10, G11, G13–G17, S01–S06, L007–L011. Później LKO-SYM-A3 i biologia L002, L004–L009, L011, L012, L014, L015, L032, L044, L050.
+- **Czeka na użytkownika:** odpowiedzi Perplexity do paczek z `eksport/paczki_W1/` (kopie w repo; nowe paczki robi `eksport/w1_lekcje.py` w `eksport/out/`).
+- **Kurs na telefon:** artefakt „Lekcje: ósma klasa” (slug w `CLAUDE.md`), wersja 1797963235-1c2f; wysyłać tylko pliki, które wypisze `eksport/kurs_telefon.py`.
+- **Dysk użytkownika:** `J:\Repo_Edukacyjny_E8\_nowe_lekcje` (kurs, md, paczki W1, całe repo w zip). Klon git na J: jest stary (listopad), potrzebuje `git pull`; nie nadpisywać w nim plików pojedynczo.
+- **Testy:** `narzedzia/testy/README.md`. Zasięg: 315 stron, 0 złych; 1928 odnośników, 0 złych.
+
 ## ⚑ 2026-12-22 (sesja „przegląd narzędzi i wyglądu”)
 - **Naprawione we wszystkich przedmiotach:** surowy LaTeX (→ `narzedzia/wzory.py`), wyjaśnienia i wynik testów były ukryte przez CSS, plakietka za `{#id}` psuła kotwice, powtórzone id, front matter bez `---` w 10 lekcjach, notatki robocze widoczne dla ucznia (→ szuflada na końcu, opis w `szablon/README.md`).
 - **Wróciły do spisu chemii:** C1c kwasy/zasady/sole, masy i skład procentowy, wodorki oraz REV03 pułapki (ginęły przez wspólny kod). Nowe klocki: `skala-ph`, `elektroliza-wody`, `czastki_sim.js`.
