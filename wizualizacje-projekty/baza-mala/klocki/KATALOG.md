@@ -15,7 +15,7 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (84)
+## Wszystkie klocki (90)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
@@ -53,6 +53,10 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `miareczkowanie-biureta` | miareczkowanie_biureta.js | Miareczkowanie 25 cm³ HCl o stężeniu 0,1 mol/dm³ roztworem NaOH z biurety: spadają krople, kolba zmienia barwę wskaźnika, pH-metr pokazuje pH i objętość titrantu; w punkc | {wskaznik: 'phph'} | N04×1 |
 | `mol-gazu` | mol_gazy.js | Trzy gazy w jednakowych sześcianach: ta sama liczba cząsteczek i ta sama objętość, ale różna masa; suwak zmienia liczbę moli, przełącznik temperaturę. | {n: 1} | LKO×1 |
 | `nadmiar-substratu` | nadmiar_substratu.js | Dwa substraty o podanych masach: który jest ograniczający, ile powstaje produktu i ile nadmiaru zostaje. | {reakcja: 'mg-hcl', mA: 0, mB: 0} | R07×1 |
+| `naw-dopelnij` | mat_nawiasy.js | Dopełnianie do kwadratu: x² i pasek px podzielony na dwie połowy, brakujący róg (p/2)²; w drugim przykładzie rozwiązuje równanie x² + 10x = 39. | {p: 6} | — |
+| `naw-kwadrat` | mat_nawiasy.js | Kwadrat o boku a + b podzielony na a², dwa prostokąty ab i b² albo kwadrat a − b wycięty z kwadratu a; suwaki i kroki do odrysowania. | {w: 'suma'} | — |
+| `naw-prostokat` | mat_nawiasy.js | Mnożenie dwóch sum jako pole prostokąta pociętego na cztery części; pola odsłaniają się po kolei razem z wyrazami. | {p: 'liczby'} | — |
+| `naw-roznica` | mat_nawiasy.js | Z kwadratu a² wycięto b²; suwak przekłada dolny pasek na bok i powstaje prostokąt (a + b)(a − b). | {} | — |
 | `objetosci-gazow` | mol_gazy.js | Objętości gazów w reakcji: kostki po 1 dm³ przed i po, z nadmiarem jednego substratu; suwaki zmieniają objętości substratów. | {r: 'NH3'} | LKO×1 |
 | `osady-dwie-sole` | osady_dwie_sole.js | Dwie probówki z rozpuszczalnymi solami: model łączy jony na krzyż i sprawdza w tabeli, czy powstaje osad i jakiej barwy. | {} | J03×1 |
 | `palenie` | palenie.js | Palenie metalu: płomień i iskry w barwie zależnej od metalu. | {metal: 'Mg', szer: 480, wys: 300} | N02×1 |
@@ -80,10 +84,12 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | `reakcje-przewidz` | zlewka_rx.js | Przewidź i sprawdź: wybierasz reakcję kwasu (metal, węglan, tlenek, zasada, sól) i przewidywaną obserwację, a zlewka pokazuje, co naprawdę się dzieje, wraz z równaniem i  | {dur: 6} | N04×1 |
 | `reaktor-tlenku` | okresowy_tlenki.js | Reaktor przewidywania: wybierasz tlenek i odczynnik (woda, kwas, zasada), zapisujesz przewidywanie, a model pokazuje, czy reakcja zachodzi, wraz z uzasadnieniem z charakt | {tlenek: 'CaO'} | N02×1 |
 | `regula-krzyzowa` | regula_krzyzowa.js | Reguła krzyżowa i huśtawka mas: dla dwóch roztworów i stężenia docelowego pokazuje różnice po przekątnych, stosunek mas, masy w gramach i kontrolę bilansem. | {} | R03A×1 |
+| `row-brak` | mat_rownania.js | Zadanie „jeśli każdy da po tyle, zabraknie, a jeśli po tyle, zostanie”: dwa paski na tle tej samej ceny; dopłata wszystkich podzielona przez dopłatę jednej osoby daje lic | {z: 'a'} | — |
 | `row-pasek` | mat_rownania.js | Zadanie tekstowe rozrysowane paskami: długość x jest wszędzie taka sama; kroki: oznaczenie, równanie, rozwiązanie, sprawdzenie. | {scena: 'osoby'} | — |
 | `row-ruch` | mat_rownania.js | Dwa pojazdy ruszają naprzeciw siebie; suwak czasu przesuwa je po drodze, a równanie v₁t + v₂t = s daje chwilę spotkania. | {s: 210, v1: 80, v2: 60} | — |
 | `row-waga` | mat_rownania.js | Równanie jako waga szalkowa: paczki x i odważniki; zdejmujesz to samo z obu szalek albo psujesz równowagę, zdejmując z jednej. | {r: 0} | — |
 | `rownania-jonowe` | rownania_jonowe.js | Równania jonowe: po wyborze reakcji pokazuje zapis cząsteczkowy, jonowy pełny z jonami obserwatorowymi i jonowy skrócony. | {reakcja: 0} | C1c×1, J03×2, LKO×1, N03×1, N04×1, N05×1 |
+| `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: szerokość to masa roztworu, wysokość to stężenie, pole to masa substancji; przycisk wyrównuje poziom i pokazuje stężenie po zmieszaniu. | {t: 'dwa'} | R03A×1 |
 | `schemat-przemian` | schemat_przemian.js | Schemat dróg: kilka sposobów otrzymania tego samego typu substancji, każdy jako substraty → strzałka → produkty. | {} | C1c×1 |
 | `sklad-procentowy` | sklad_procentowy.js | Masa cząsteczkowa i skład procentowy związku wg wzoru; pasek proporcjonalny do mas pierwiastków. | {wzor: 'H2SO4', przyklady: 'H2O,CO2,H2SO4,Fe2O3,Ca(OH)2'} | C1c×1 |
 | `stechiometria` | stechiometria.js | Kalkulator stechiometryczny: dla wybranej reakcji podajesz masę, liczbę moli lub objętość gazu jednej substancji, a tabela pokazuje mole, masy i objętości wszystkich reag | {reakcja: 0} | C2m×1, C3×1, F17×1, N02×1, N05×1, R07×1 |

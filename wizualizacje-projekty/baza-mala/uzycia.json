@@ -279,6 +279,7 @@
   "regula-krzyzowa": "klocek",
   "schemat-przemian": "klocek",
   "konfiguracje": "klocek",
+  "roztwor-prostokat": "klocek",
   "probowki-wybor": "klocek",
   "elektryzowanie": "klocek",
   "przewodnik-izolator": "klocek",
@@ -295,6 +296,7 @@
   "row-waga": "klocek",
   "row-pasek": "klocek",
   "row-ruch": "klocek",
+  "row-brak": "klocek",
   "proc-setka": "klocek",
   "proc-zmiany": "klocek",
   "proc-punkty": "klocek",
@@ -306,6 +308,10 @@
   "doswiadczenie": "klocek",
   "rownania-jonowe": "klocek",
   "probowki": "klocek",
+  "naw-prostokat": "klocek",
+  "naw-kwadrat": "klocek",
+  "naw-roznica": "klocek",
+  "naw-dopelnij": "klocek",
   "wzor-2d": "klocek",
   "zlewka-rx": "klocek",
   "zlewki-rx": "klocek",
@@ -842,6 +848,9 @@
   "konfiguracje": {
    "C1c_konfiguracje_elektronowe": 1
   },
+  "roztwor-prostokat": {
+   "R03A_mieszanie_roztworow_regula_krzyzowa": 1
+  },
   "probowki-wybor": {
    "C1c_kwasy_zasady_sole": 1,
    "J03": 1,
@@ -883,6 +892,7 @@
   "row-waga": {},
   "row-pasek": {},
   "row-ruch": {},
+  "row-brak": {},
   "proc-setka": {},
   "proc-zmiany": {},
   "proc-punkty": {},
@@ -931,6 +941,10 @@
    "N04": 1,
    "P01": 1
   },
+  "naw-prostokat": {},
+  "naw-kwadrat": {},
+  "naw-roznica": {},
+  "naw-dopelnij": {},
   "wzor-2d": {
    "C1c_kwasy_zasady_sole": 2,
    "C1c_wodorki_typy_reakcji": 3,
@@ -1495,9 +1509,14 @@
   "row-waga",
   "row-pasek",
   "row-ruch",
+  "row-brak",
   "proc-setka",
   "proc-zmiany",
   "proc-punkty",
+  "naw-prostokat",
+  "naw-kwadrat",
+  "naw-roznica",
+  "naw-dopelnij",
   "id",
   "f06-doswiadczenia-v01",
   "cah2H2o",
@@ -1565,6 +1584,7 @@
   "regula-krzyzowa",
   "schemat-przemian",
   "konfiguracje",
+  "roztwor-prostokat",
   "przewodnik-izolator",
   "linie-pola",
   "estryfikacja",

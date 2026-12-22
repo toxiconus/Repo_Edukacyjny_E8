@@ -1,6 +1,7 @@
 /* KLOCKI matematyki — równania (SVG).
    row-waga {r="0"}            równanie jako waga: ruch po obu stronach zachowuje równowagę, ruch tylko po jednej ją psuje; zapis kolejnych wierszy
    row-pasek {scena="osoby"}   zadanie tekstowe → pasek z x → równanie → rozwiązanie i sprawdzenie
+   row-brak {z="a"}            „po tyle brakuje, po tyle zostaje”: dwa paski do tej samej ceny, różnica dopłat daje liczbę osób
    row-ruch {s="210" v1="80" v2="60"}  dwa pojazdy naprzeciw siebie: czas i miejsce spotkania z równania */
 (function () {
   var F = 'font-family="system-ui,sans-serif"', TS = 'var(--text-soft,#4a5568)', KA = 'var(--ka,#1d4ed8)', KB = 'var(--kb,#b45309)', KC = 'var(--kc,#6d28d9)', RAMKA = 'margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft,#f6f8fa);border:1px solid var(--border,#e5e9ee);line-height:1.6';
@@ -105,5 +106,40 @@
       ok = true; rys();
     }
   });
-  KLOCKI.row = {RW: RW, SP: SP};   // do testów
+  /* ------------------------------------------------ brakuje / zostaje */
+  var BR = {a: {n: '70 zł i 80 zł', s: 70, t: 80, b: 30, z: 40}, b: {n: '45 zł i 50 zł', s: 45, t: 50, b: 60, z: 40}, c: {n: 'dwa razy brakuje', s: 40, t: 50, b: 70, z: -10}};
+  KLOCKI.def('row-brak', {
+    opis: 'Zadanie „jeśli każdy da po tyle, zabraknie, a jeśli po tyle, zostanie”: dwa paski na tle tej samej ceny; dopłata wszystkich podzielona przez dopłatę jednej osoby daje liczbę osób.',
+    domyslne: {z: 'a'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="rb-t" style="margin-bottom:6px"></div><p class="rb-q" style="margin:6px 0;font-weight:600"></p><svg viewBox="0 0 400 176" style="display:block;width:100%;max-width:560px;margin:0 auto" role="img" aria-label="Dwa paski i linia ceny"></svg><div class="rb-b"></div><div class="rb-w" aria-live="polite" style="' + RAMKA + '"></div>';
+      var q = function (c) { return host.querySelector('.rb-' + c); }, g = host.querySelector('svg'), k = BR[opc.z] ? opc.z : 'a', i = 0, cs = [];
+      Object.keys(BR).forEach(function (z) { var c = KLOCKI.ui.chip(BR[z].n, z === k, function () { k = z; i = 0; cs.forEach(function (d) { KLOCKI.ui.zaznacz(d[0], d[1] === k); }); rys(); }); cs.push([c, z]); q('t').appendChild(c); });
+      var b1 = glowny(KLOCKI.ui.btn('', function () { i = (i + 1) % 5; rys(); })), b2 = KLOCKI.ui.btn('Wstecz', function () { if (i) { i--; rys(); } }); q('b').appendChild(b1); q('b').appendChild(b2);
+      function R(x, y, w, h, kol, t, s) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" style="fill:' + kol + ';stroke:var(--surface,#fff)" opacity=".87"/>' + (t ? '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle" font-size="' + (s || 14) + '" font-weight="700" ' + F + ' style="fill:var(--surface,#fff)">' + t + '</text>' : ''); }
+      function rys() {
+        var Z = BR[k], d = Z.t - Z.s, D = Z.b + Z.z, n = D / d, C = n * Z.s + Z.b, brak2 = Z.z < 0, X = 12, A = 180, u = 170 / Math.max(D, Z.b), dop = D * u, xc = X + A + Z.b * u, o = '', j, zl = 'var(--c-error,#b83a45)', KR = 'var(--text)';
+        q('q').textContent = 'Jeśli każdy da po ' + Z.s + ' zł, zabraknie ' + Z.b + ' zł. Jeśli każdy da po ' + Z.t + ' zł, ' + (brak2 ? 'zabraknie ' + (-Z.z) : 'zostanie ' + Z.z) + ' zł. Ile osób składa się na prezent i ile on kosztuje?';
+        o += '<path d="M' + xc + ' 22V' + (i ? 128 : 74) + '" style="stroke:' + KR + '" stroke-width="2.6" stroke-dasharray="6 4"/>' + tx(Math.min(xc, 350), 15, 'cena', KR, 14.5);
+        o += R(X, 32, A, 34, KA, 'wszyscy po ' + Z.s + ' zł') + '<rect x="' + (X + A) + '" y="32" width="' + Z.b * u + '" height="34" fill="none" style="stroke:' + zl + '" stroke-width="2" stroke-dasharray="4 3"/>' + tx(X + A + Z.b * u / 2, 54, '−' + Z.b, zl, 14.5);
+        if (i) {
+          o += R(X, 88, A, 34, KA, 'wszyscy po ' + Z.s + ' zł');
+          if (i < 3) o += R(X + A, 88, dop, 34, KB, i === 1 ? '+' + d + ' od każdego' : D + ' zł', 14);
+          else for (j = 0; j < n; j++) o += R(X + A + j * dop / n, 88, dop / n, 34, KB, dop / n > 19 ? d : '', dop / n > 26 ? 14 : 11.5);
+          var y = 134, x1 = X + A, x2 = xc, x3 = X + A + dop;
+          if (i >= 1) { if (brak2) o += lk(x1, x3, y, KB, D) + '<rect x="' + x3 + '" y="88" width="' + (xc - x3) + '" height="34" fill="none" style="stroke:' + zl + '" stroke-width="2" stroke-dasharray="4 3"/>' + tx((x3 + xc) / 2, 82, '−' + (-Z.z), zl, 13.5); else o += lk(x1, x2, y, zl, Z.b) + lk(x2, x3, y, 'var(--c-basic,#2e7d4f)', Z.z); }
+        }
+        g.innerHTML = o; b1.textContent = ['Niech każdy dołoży ' + d + ' zł', 'Ile dołożyli razem?', 'Ile jest osób?', 'Ile kosztuje prezent?', 'Od początku'][i]; b2.style.visibility = i ? 'visible' : 'hidden';
+        var sum = brak2 ? Z.b + ' − ' + (-Z.z) : Z.b + ' + ' + Z.z;
+        q('w').innerHTML = ['Cena się nie zmienia. To ona łączy oba zdania, dlatego jest jedną wspólną linią. Pierwszy pasek do niej nie sięga: brakuje ' + Z.b + ' zł.',
+          'Drugi pasek to <b>ten sam</b> pasek i dopłata po ' + d + ' zł od osoby, bo ' + Z.t + ' − ' + Z.s + ' = ' + d + '. ' + (brak2 ? 'Nadal nie sięga ceny: brakuje jeszcze ' + (-Z.z) + ' zł.' : 'Przekroczył cenę o ' + Z.z + ' zł.'),
+          'Dopłata ' + (brak2 ? 'zmniejszyła brak z ' + Z.b + ' do ' + (-Z.z) + ' zł' : 'pokryła brak ' + Z.b + ' zł i dała jeszcze ' + Z.z + ' zł') + ':<div style="font-size:18px;font-weight:700">' + sum + ' = ' + D + ' zł</div>',
+          'Razem dołożyli ' + D + ' zł, każdy po ' + d + ' zł:<div style="font-size:18px;font-weight:700">' + D + ' : ' + d + ' = ' + n + ' osób</div>',
+          '<div style="font-size:18px;font-weight:700">' + n + ' · ' + Z.s + ' + ' + Z.b + ' = ' + C + ' zł</div>Sprawdzenie drugim zdaniem: ' + n + ' · ' + Z.t + (brak2 ? ' + ' + (-Z.z) : ' − ' + Z.z) + ' = ' + C + ' zł.<div>To samo równaniem, x to liczba osób: <b>' + Z.s + 'x + ' + Z.b + ' = ' + Z.t + 'x ' + (brak2 ? '+ ' + (-Z.z) : '− ' + Z.z) + '</b>, stąd ' + d + 'x = ' + D + ', x = ' + n + '.</div>'][i];
+      }
+      function lk(a, b, y, kol, t) { return '<path d="M' + (a + 1) + ' ' + y + 'v7H' + (b - 1) + 'v-7" fill="none" style="stroke:' + kol + '" stroke-width="2.2"/>' + tx((a + b) / 2, y + 25, t + ' zł', kol, 14.5); }
+      rys();
+    }
+  });
+  KLOCKI.row = {RW: RW, SP: SP, BR: BR};   // do testów
 })();

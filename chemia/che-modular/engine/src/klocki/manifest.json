@@ -74,7 +74,9 @@
     "szereg_metali.js": "szereg aktywności metali: szereg-metali (metal + roztwór, reguły A–C), plytka-masa, cykl-miedzi",
     "mat_procenty.js": "matematyka: procenty — proc-setka, proc-zmiany, proc-punkty",
     "mol_gazy.js": "mol i gazy: mol-gazu (prawo Avogadra), objetosci-gazow (z nadmiarem), wzor-z-procentow",
-    "mat_rownania.js": "matematyka: równania — row-waga, row-pasek, row-ruch"
+    "mat_rownania.js": "matematyka: równania — row-waga, row-pasek, row-brak, row-ruch",
+    "mat_nawiasy.js": "matematyka: mnożenie nawiasów i wzory skróconego mnożenia na polach — naw-prostokat, naw-kwadrat, naw-roznica, naw-dopelnij",
+    "roztwor_prostokat.js": "roztwór jako prostokąt (masa × stężenie = masa substancji): mieszanie, dolewanie, dosypywanie, odparowanie"
   },
   "lekcje": {
     "P01": [
@@ -544,7 +546,8 @@
       "ui_klocki.js",
       "krzywe_rozpuszczalnosci.js",
       "regula_krzyzowa.js",
-      "karta_bhp.js"
+      "karta_bhp.js",
+      "roztwor_prostokat.js"
     ],
     "FIZ-01": [
       "klocki.js",
@@ -595,6 +598,12 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "mat_rownania.js"
+    ],
+    "MAT-A01": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "mat_nawiasy.js"
     ]
   },
   "css": [

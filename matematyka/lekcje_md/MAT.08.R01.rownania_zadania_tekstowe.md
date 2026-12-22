@@ -142,6 +142,38 @@ Najtrudniejszy moment to nie rozwiązywanie, tylko ułożenie równania. Pomaga 
 Gdy znasz sumę dwóch wielkości, nie potrzebujesz dwóch liter. Jeśli biletów było 120, a ulgowych x, to normalnych było 120 − x.
 :::
 
+## 3.1 | Jak szybko rozpoznać typ zadania {#typ}
+
+Nie zaczynaj od pytania „jaki to wzór?”. Zapytaj: **co w tym zadaniu się nie zmienia albo co jest równe?**
+
+| Co widzisz w treści | Co to za typ | Pierwszy zapis |
+|---|---|---|
+| dwa zdania o tej samej rzeczy (cena, droga, liczba) | **ta sama wielkość dwa razy** | pierwszy opis = drugi opis |
+| „razem”, „łącznie”, „obwód” | **suma** | części dodane = całość |
+| 2 razy więcej jednego daje 2 razy więcej drugiego | **proporcja** | ile przypada na 1 sztukę |
+| 2 razy więcej jednego daje 2 razy mniej drugiego | **odwrotna proporcja** | iloczyn jest stały |
+| zacieniowana część figury | **całość bez reszty** | duża figura − białe części |
+| podano pole lub objętość, szukasz boku | **wzór od tyłu** | wzór z niewiadomą = podana liczba |
+
+### Czy to na pewno proporcja? Test podwojenia
+
+Podwój jedną wielkość. Proporcja jest tylko wtedy, gdy druga też się podwaja, **a przy zerze jest zero**.
+
+- 3 kg jabłek kosztują 12 zł. 6 kg kosztuje 24 zł, 0 kg kosztuje 0 zł. **Proporcja:** 1 kg to 4 zł, więc 5 kg to 20 zł.
+- Taksówka: 8 zł na start i 3 zł za kilometr. 5 km to 23 zł, a 10 km to 38 zł, nie 46 zł. **Nie proporcja**, tylko równanie: 8 + 3x.
+- Kolega ma 12 lat, a jego brat 4. Za 4 lata będą mieli 16 i 8. Różnica jest stała, a nie iloraz. **Nie proporcja.**
+
+### „Po tyle brakuje, po tyle zostaje”
+
+Takie zadanie wygląda jak proporcja, bo są w nim dwie pary liczb. Ale to **jedna cena opisana dwa razy**. Narysuj cenę jako linię i dwa paski.
+
+@klocek row-brak {z="a"} | Dwa paski, jedna cena. Najpierw zgadnij, ile osób się składa
+@opis Przerywana pionowa linia oznacza cenę prezentu. Górny niebieski pasek „wszyscy po 70 zł” nie sięga do niej, czerwona przerywana ramka to brakujące 30 zł. Kolejne kroki: pod spodem ten sam niebieski pasek z pomarańczową dopłatą po 10 zł od każdego, który przekracza cenę o 40 zł; dopłata razem to 30 + 40 = 70 zł; podzielona na dziesiątki daje 7 osób; cena 7 · 70 + 30 = 520 zł, sprawdzona drugim zdaniem 7 · 80 − 40 = 520. Na końcu to samo równaniem 70x + 30 = 80x − 40. Inne zestawy: 45 i 50 zł (20 osób, 960 zł) oraz przypadek, w którym dwa razy brakuje (6 osób, 310 zł) i liczby się odejmuje. Wniosek: dopłata wszystkich podzielona przez dopłatę jednej osoby daje liczbę osób.
+
+::: karta understand | W skrócie — brakuje i zostaje
+**Brakuje** 30 zł: cena jest większa niż zebrano, więc cena = zebrane **+ 30**. **Zostaje** 40 zł: zebrano za dużo, więc cena = zebrane **− 40**. Znak najłatwiej sprawdzić na rysunku: czy pasek kończy się przed linią ceny, czy za nią.
+:::
+
 ## 4 | Wykład — zadania o ruchu {#ruch}
 
 Droga = prędkość · czas, czyli **s = v · t**. Gdy dwa pojazdy jadą **naprzeciw siebie** i ruszają jednocześnie, do spotkania pokonują razem całą odległość. To zdanie daje równanie.
@@ -273,6 +305,14 @@ x — liczba godzin. 20 + 6x = 10x, 4x = 20, x = 5. Koszt jest równy po **5 god
 **1 pkt** za równanie, **1 pkt** za 5 godzin, **1 pkt** za wybór z uzasadnieniem.
 :::
 
+::: karta exam | Zadanie 7 (0–3)
+Drużyna składa się na nowe piłki. Jeśli każdy zawodnik wpłaci 25 zł, zabraknie 20 zł. Jeśli każdy wpłaci 28 zł, zostanie 16 zł. Ile kosztują piłki?
+:::
+::: odp | Rozwiązanie i punktacja
+x — liczba zawodników. 25x + 20 = 28x − 16, więc 3x = 36, x = 12. Cena: 25 · 12 + 20 = **320 zł**. Sprawdzenie: 28 · 12 − 16 = 320. Bez równania: każdy dołożył 3 zł, razem 20 + 16 = 36 zł, 36 : 3 = 12 osób.
+**1 pkt** za równanie lub rysunek z sumą 36, **1 pkt** za liczbę osób, **1 pkt** za cenę. Pułapka: x = 12 to nie odpowiedź, pytanie jest o cenę.
+:::
+
 ## 9 | Poziom konkursowy {#konkurs}
 
 W Lubelskim Konkursie Matematycznym etap rejonowy obejmuje **układy równań** pierwszego stopnia z dwiema niewiadomymi (zakres 2026/27).
@@ -370,6 +410,9 @@ Suma dwóch liczb to 50, jedna to x | druga to 50 − x | exam:egzamin
 Trzy kolejne liczby parzyste | x, x + 2, x + 4 (x parzyste) | exam:egzamin
 Jazda naprzeciw siebie | suma dróg = odległość | exam:egzamin
 Pościg | drogi są równe | exam:egzamin
+Brakuje 30 zł | cena = zebrane + 30 | exam:egzamin
+Zostaje 40 zł | cena = zebrane − 40 | exam:egzamin
+Test na proporcję | podwajam jedno, druga też się podwaja, a przy zerze jest zero | understand:rozumienie
 Na końcu wychodzi 6 = 5 | brak rozwiązań | understand:rozumienie
 Na końcu wychodzi 6 = 6 | pasuje każda liczba | understand:rozumienie
 Ułamki w równaniu | mnożę obie strony przez wspólny mianownik | basic:podstawa
@@ -401,4 +444,4 @@ Równość 0 · 1 = 0 · 2 jest prawdziwa. Gdyby wolno było podzielić obie str
 
 ## LOG ZMIAN — 2026-12-22
 
-Nowa lekcja, trzecia z matematyki. Nowe klocki `row-waga`, `row-pasek`, `row-ruch` (plik `mat_rownania.js`). Wyniki zadań przeliczone skryptem. Do zrobienia: zewnętrzny audyt W1.
+Nowa lekcja, trzecia z matematyki. Dopisane tego samego dnia: §3.1 rozpoznawanie typu zadania, test na proporcję, zadania „brakuje i zostaje” (temat zgłoszony jako trudny dla uczniów), zadanie 7. Nowe klocki `row-waga`, `row-pasek`, `row-brak`, `row-ruch` (plik `mat_rownania.js`). Wyniki zadań przeliczone skryptem. Do zrobienia: zewnętrzny audyt W1.

@@ -17,7 +17,7 @@ stan: WYPEŁNIONY — Perplexity + Claude, 2026-10-11; do W1
 3. **Przy mieszaniu dodają się masy substancji i masy roztworów** — stężeń się nie dodaje: Cp₃ = (ms₁ + ms₂) ÷ (mr₁ + mr₂) · 100%.
 4. Bilans: **m₁ · Cp₁ + m₂ · Cp₂ = (m₁ + m₂) · Cp₃** (m — masy roztworów).
 5. Stężenie po zmieszaniu **zawsze leży między** stężeniami składników — bliżej tego, którego jest więcej.
-6. **Reguła krzyżowa:** m₁ : m₂ = (Cp₃ − Cp₂) : (Cp₁ − Cp₃) — odejmuj po przekątnych, liczba należy do roztworu z przeciwnego rogu.
+6. **Reguła krzyżowa:** m₁ : m₂ = (Cp₃ − Cp₂) : (Cp₁ − Cp₃) — odejmuj po przekątnych, liczba na końcu przekątnej należy do roztworu z **tego samego wiersza**.
 7. **Woda = 0%**, **czysta substancja = 100%** — dzięki temu rozcieńczanie i dosypywanie to też „mieszanie”.
 8. **Rozcieńczanie i odparowanie** nie zmieniają ms: m₁ · Cp₁ = m₂ · Cp₂.
 9. Reguła daje **stosunek mas (części)** — na gramy przeliczasz dopiero przez masę całości lub jednego składnika.
@@ -104,6 +104,38 @@ Spójrz, skąd wzięły się liczby: **5 = 10 − 5** (o ile docelowe przewyższ
 
 **Analogia huśtawki.** Połóż oś stężeń jak deskę huśtawki: na jednym końcu 5%, na drugim 20%, a podpórkę ustaw w 10%. Podpórka jest 5 „jednostek” od lewego końca i 10 od prawego. Żeby huśtawka była w równowadze, na krótszym ramieniu musi siedzieć **cięższy** — na końcu 5% (bliżej podpórki) potrzeba dwa razy więcej masy niż na końcu 20%. **Więcej bierzesz tego roztworu, który jest bliżej stężenia docelowego** — to cała intuicja reguły krzyżowej.
 
+## 2.1 | Rysunek zamiast wzoru: roztwór jako prostokąt [[understand:ROZUMIENIE]] {#prostokat}
+
+Masa substancji to masa roztworu razy stężenie. A mnożenie dwóch liczb to **pole prostokąta**. Dlatego każdy roztwór możesz narysować:
+
+- **szerokość** to masa roztworu,
+- **wysokość** to stężenie,
+- **pole** to masa substancji rozpuszczonej.
+
+::: karta basic | Narysuj sam (kartka w kratkę)
+1. Roztwór A: 100 g, 20%. Narysuj prostokąt szeroki na 2 kratki i wysoki na 4 (1 kratka to 50 g i 5%).
+2. Obok, bez przerwy, roztwór B: 200 g, 5%. To prostokąt szeroki na 4 kratki i wysoki na 1.
+3. Policz wszystkie kratki: 8 + 4 = 12. Tyle substancji jest razem.
+4. Ułóż z tych 12 kratek **jeden** prostokąt o szerokości 6 kratek (300 g). Jaką ma wysokość?
+
+::: odp | Odpowiedź
+12 : 6 = 2 kratki, czyli 2 · 5% = **10%**. Nic nie trzeba było pamiętać, wystarczyło wyrównać poziom.
+:::
+:::
+
+@klocek roztwor-prostokat {t="dwa"} | Zmieszaj roztwory: przewidź poziom, potem naciśnij przycisk
+@opis Dwa prostokąty stojące obok siebie na wspólnej linii: niebieski to roztwór A (100 g, 20%, w środku 20 g substancji), pomarańczowy to roztwór B (200 g, 5%, 10 g substancji). Szerokość oznacza masę, wysokość stężenie, pole masę substancji. Przycisk wyrównuje poziom: wyższy prostokąt opada, niższy rośnie, aż powstaje jeden fioletowy o wysokości 10%; przerywane linie pokazują dawne wysokości. Suwaki zmieniają masy (50–400 g) i stężenia (5–50%). Inne tryby: dolewanie wody (prostokąt o wysokości 0%), dosypywanie cukru (100%), odparowanie wody (prostokąt zwęża się i rośnie, pole zostaje). Wniosek: mieszanie to wyrównanie poziomu przy stałym polu, a część odcięta z wyższego równa się części dosypanej do niższego.
+
+**Skąd z rysunku bierze się reguła krzyżowa?** Z wyższego prostokąta odcinasz pasek: 100 g · (20 − 10). Ten sam pasek musi zapełnić niższy: 200 g · (10 − 5). Oba pola są równe: 100 · 10 = 200 · 5. Ogólnie **m₁ · (Cp₁ − Cp₃) = m₂ · (Cp₃ − Cp₂)**, a to jest reguła krzyżowa zapisana jako równość dwóch pól.
+
+::: karta exam | Narysuj i odczytaj (3 pkt)
+Do 200 g roztworu 30% dolano 100 g wody. a) Jaką wysokość ma prostokąt wody? b) Narysuj sytuację i odczytaj stężenie po zmieszaniu. c) Ile wody trzeba by dolać do tego samego roztworu, żeby poziom spadł do połowy, czyli do 15%?
+
+::: odp | Rozwiązanie
+a) Zero, bo w wodzie nie ma substancji: to sama podstawa o szerokości 100 g. b) Pole 200 · 30% = 60 g rozkłada się na 300 g: **20%**. c) Połowa wysokości wymaga dwa razy większej szerokości: 400 g, więc **200 g wody**. Po 1 pkt.
+:::
+:::
+
 ## 3 | Reguła krzyżowa krok po kroku [[basic:E8]] {#krzyz}
 
 ::: regula
@@ -121,6 +153,7 @@ Dla Cp₁ > Cp₃ > Cp₂ (mocniejszy, docelowy, słabszy):
 
 ::: regula
 **Algorytm (7 kroków):**
+
 1. Sprawdź, czy Cp₃ leży **między** Cp₁ a Cp₂ — jeśli nie, zadanie jest sprzeczne albo coś źle odczytałeś.
 2. Większe stężenie **u góry**, mniejsze **na dole**, docelowe **pośrodku**.
 3. Odejmij **po przekątnych** (większe − mniejsze).
@@ -532,6 +565,14 @@ Perhydrol :: 30% roztwór nadtlenku wodoru
 - Wróć do [R03](#rdzen) — krzywe rozpuszczalności i roztwór nasycony łączą się z mieszaniem w zadaniach konkursowych.
 - Obliczenia z równań reakcji — lekcja F17 (potrzebne przy Na₂O, SO₃ i reagujących roztworach).
 - Stężenie molowe i mieszanie roztworów molowych — poziom liceum (R05).
+
+## LOG ZMIAN — 2026-12-22
+
+**Dodano:** §2.1 z rysunkiem `roztwor-prostokat` (mieszanie jako wyrównanie poziomu), zadanie „Narysuj sam” i zadanie na 3 pkt.
+
+**Poprawiono:** punkt 6 minimum i podpowiedź klocka `regula-krzyzowa` mówiły „roztwór z przeciwnego rogu”, a klinika „ze swojego wiersza”. Teraz wszędzie: z tego samego wiersza. Rysunek krzyża i huśtawki przerobiony na ekran telefonu (napisy były za małe).
+
+**Usunięto:** nic. Źródła zakresu: ZPE „Zmiana stężenia roztworu” (D1A3ZPREe) i „Stężenie procentowe” (DMaveEub9), wyniki wyszukiwania 2026-12-22.
 
 ## Pochodzenie i sprawdzenie treści {#audyt}
 
