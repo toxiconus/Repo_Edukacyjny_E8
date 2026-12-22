@@ -551,16 +551,16 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/wizualizacje_r4  (1 pl., 35 KB)
 - `Wizualizacje_do_lekcji_R4.html` 35 KB
 
-## chemia/html  (129 pl., 17.3 MB)
+## chemia/html  (128 pl., 17.0 MB)
 - (zwinięte; `ls chemia/html`) — duże:
 - ⚠`C1c_konfiguracje_elektronowe.html` 265 KB
-- ⚠`C1c_wodorki_typy_reakcji.html` 271 KB
 - ⚠`C2m_mol_masa_molowa.html` 123 KB
 - ⚠`C2w_wzor_elementarny_rzeczywisty.html` 183 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 120 KB
 - ⚠`C4_doswiadczenia_zbiorczo.html` 135 KB
 - ⚠`CHE.00.LAB.doswiadczenia.html` 155 KB
 - ⚠`CHE.00.REV01.powtorka_klasy_7.html` 220 KB
+- ⚠`CHE.00.REV02.powtorka_klasy_8.html` 99 KB
 
 ## chemia/lekcje_md/00  (6 pl., 274 KB)
 - ⚠`CHE.00.LAB.doswiadczenia.md` 66 KB
