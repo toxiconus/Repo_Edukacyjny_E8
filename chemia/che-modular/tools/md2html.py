@@ -203,7 +203,8 @@ def parse_blocks(lines, ctx):
             out.append('<div%s>%s</div>' % (attr_html(at), inline(t))); i += 1; continue
         # akapit / lista / tabela / surowy HTML — do pustej linii
         j = i
-        while j < n and lines[j].strip() and not lines[j].strip().startswith(':::') and not (j > i and re.match(r'(#{2,6} |@model |@zlewka |@klocek |@opis |\$\$ )', lines[j].strip())):
+        zwykly = not re.match(r'\s*([-*] |[>|<]|\d+\. )', lines[i])   # akapit: lista albo tabela w następnej linii zaczyna nowy blok (jak w CommonMark)
+        while j < n and lines[j].strip() and not (j > i and zwykly and re.match(r'([-*] \S|1\. \S|\|.*\|\s*$)', lines[j])) and not lines[j].strip().startswith(':::') and not (j > i and re.match(r'(#{2,6} |@model |@zlewka |@klocek |@opis |\$\$ )', lines[j].strip())):
             j += 1
         blk = [x.rstrip() for x in lines[i:j]]; i = j
         out.append(leaf(blk, ctx))

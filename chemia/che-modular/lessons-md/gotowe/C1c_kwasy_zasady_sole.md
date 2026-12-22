@@ -54,7 +54,7 @@ $$\text{P}_2\text{O}_5 + 3\,\text{H}_2\text{O} \rightarrow 2\,\text{H}_3\text{PO
 **Trzy formy** dla SO₃ + H₂O → H₂SO₄:
 - cząsteczkowa: SO₃ + H₂O → H₂SO₄
 - jonowa pełna: SO₃ + H₂O → 2 H⁺ + SO₄²⁻
-- jonowa skrócona: taka sama jak pełna, bo żaden z substratów nie jest jonem i nie ma Spectatorów
+- jonowa skrócona: taka sama jak pełna, bo żaden z substratów nie jest jonem i nie ma jonów widzów
 
 **Uwaga:** tlenki obojętne, np. CO i NO, z wodą nie reagują.
 
@@ -271,7 +271,7 @@ Zapisz trzy formy reakcji otrzymywania kwasu siarkowego(VI) z tlenku siarki(VI) 
 **Rozwiązanie:**
 - cząsteczkowa: SO₃ + H₂O → H₂SO₄ (1,5 pkt),
 - jonowa pełna: SO₃ + H₂O → 2 H⁺ + SO₄²⁻ (2 pkt),
-- jonowa skrócona: taka sama jak pełna, bo nie ma Spectatorów (1,5 pkt).
+- jonowa skrócona: taka sama jak pełna, bo nie ma jonów widzów (1,5 pkt).
 
 ### Ćwiczenie 2 (5 pkt) — wodorotlenek z tlenku
 Zapisz trzy formy reakcji CaO + H₂O → Ca(OH)₂.

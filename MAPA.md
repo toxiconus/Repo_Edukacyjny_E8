@@ -3,7 +3,7 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (19 pl., 571 KB)
+## .  (21 pl., 661 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 53 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
@@ -113,14 +113,14 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## biologia/bio/szablon/wizualizacje  (59 pl., 301 KB)
 - (zwinięte; `ls biologia/bio/szablon/wizualizacje`)
 
-## biologia/html  (59 pl., 15.7 MB)
+## biologia/html  (85 pl., 22.4 MB)
 - (zwinięte; `ls biologia/html`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.html` 420 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.html` 463 KB
 - ⚠`BIO.00.REV03.organizm_czlowieka_i_homeostaza.html` 143 KB
-- ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 133 KB
+- ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 134 KB
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 125 KB
-- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 160 KB
+- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 161 KB
 - ⚠`BIO.01.L001.komorka.html` 234 KB
 - ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 130 KB
 
@@ -562,7 +562,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/sections/anon001/rdzen  (61 pl., 278 KB)
 - (zwinięte; `ls chemia/che-modular/sections/anon001/rdzen`)
 
-## chemia/che-modular/tools  (32 pl., 169 KB)
+## chemia/che-modular/tools  (32 pl., 170 KB)
 - (zwinięte; `ls chemia/che-modular/tools`)
 
 ## chemia/che-modular/tools/_stare  (1 pl., 28 KB)
@@ -575,12 +575,12 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls chemia/html`) — duże:
 - ⚠`C1c_konfiguracje_elektronowe.html` 281 KB
 - ⚠`C1c_kwasy_zasady_sole.html` 284 KB
-- ⚠`C1c_masy_sklad_procentowy.html` 273 KB
+- ⚠`C1c_masy_sklad_procentowy.html` 274 KB
 - ⚠`C1c_wodorki_typy_reakcji.html` 280 KB
 - ⚠`C2m_mol_masa_molowa.html` 133 KB
 - ⚠`C2w_wzor_elementarny_rzeczywisty.html` 193 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 130 KB
-- ⚠`C4_doswiadczenia_zbiorczo.html` 144 KB
+- ⚠`C4_doswiadczenia_zbiorczo.html` 145 KB
 
 ## chemia/lekcje_md/00  (6 pl., 275 KB)
 - ⚠`CHE.00.LAB.doswiadczenia.md` 66 KB
@@ -670,13 +670,13 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/pakiet/html  (72 pl., 13.2 MB)
 - (zwinięte; `ls chemia/pakiet/html`) — duże:
 - ⚠`C1c_konfiguracje_elektronowe.html` 300 KB
-- ⚠`C1c_kwasy_zasady_sole.html` 303 KB
+- ⚠`C1c_kwasy_zasady_sole.html` 304 KB
 - ⚠`C1c_masy_sklad_procentowy.html` 293 KB
 - ⚠`C1c_wodorki_typy_reakcji.html` 300 KB
 - ⚠`C2m_mol_masa_molowa.html` 153 KB
-- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 212 KB
+- ⚠`C2w_wzor_elementarny_rzeczywisty.html` 213 KB
 - ⚠`C3_rownania_i_obliczenia_z_rownan.html` 150 KB
-- ⚠`C4_doswiadczenia_zbiorczo.html` 164 KB
+- ⚠`C4_doswiadczenia_zbiorczo.html` 165 KB
 
 ## chemia/pakiet/md  (72 pl., 2.5 MB)
 - (zwinięte; `ls chemia/pakiet/md`) — duże:
@@ -809,9 +809,13 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## okladki  (8 pl., 219 KB)
+## okladki  (12 pl., 480 KB)
+- ⚠`index.html` 107 KB
+- ⚠`index.html` 107 KB
 - ⚠`index.html` 107 KB
 - `okladka_angielski.html` 13 KB
+- `okladka_biologia.html` 24 KB
+- `okladka_biologia.html` 24 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 28 KB
 - `okladka_lko.html` 9 KB
@@ -837,14 +841,14 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.md` 79 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.md` 55 KB
 
-## okladki/biologia/html  (58 pl., 15.6 MB)
+## okladki/biologia/html  (84 pl., 22.3 MB)
 - (zwinięte; `ls okladki/biologia/html`) — duże:
 - ⚠`BIO.00.REV01.organizacja_i_chemizm_zycia.html` 420 KB
 - ⚠`BIO.00.REV02.roznorodnosc_zycia.html` 463 KB
 - ⚠`BIO.00.REV03.organizm_czlowieka_i_homeostaza.html` 143 KB
-- ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 133 KB
+- ⚠`BIO.00.REV04.genetyka_ewolucja_ekologia.html` 134 KB
 - ⚠`BIO.00.TEST.proby_REV01_REV04.html` 125 KB
-- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 160 KB
+- ⚠`BIO.01.B1b.krzyzowki_mendel.html` 161 KB
 - ⚠`BIO.01.L001.komorka.html` 234 KB
 - ⚠`BIO.01.L001A.dodatek_ambitny_od_komorki_do.html` 130 KB
 
@@ -873,7 +877,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## okladki/matematyka/md  (13 pl., 235 KB)
 - (zwinięte; `ls okladki/matematyka/md`)
 
-## okladki/olimpiada/html  (9 pl., 807 KB)
+## okladki/olimpiada/html  (9 pl., 808 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 89 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 87 KB
 - ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 87 KB
@@ -903,7 +907,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.01.L004.chlopcy_z_placu_broni_przymiotnik_liczebnik.html` 165 KB
 - ⚠`POL.01.L005.kajko_i_kokosz_rzeczownik.html` 171 KB
 - ⚠`POL.01.L006.akademia_pana_kleksa_czasownik.html` 168 KB
-- ⚠`POL.01.L007.przeglad_czesci_mowy.html` 141 KB
+- ⚠`POL.01.L007.przeglad_czesci_mowy.html` 142 KB
 - ⚠`POL.01.L008.czesci_zdania.html` 138 KB
 
 ## okladki/polski/md  (62 pl., 1.6 MB)
@@ -933,8 +937,8 @@ Pominięte: .specstory/, .vscode/, .claude/
 - (zwinięte; `ls olimpiada/LKO_pakiet/html`) — duże:
 - ⚠`LKO_A1_symulacja_etap_I.html` 135 KB
 - ⚠`LKO_B1B2_zestawy_treningowe.html` 123 KB
-- ⚠`LKO_DIAG_diagnoza_wejsciowa.html` 125 KB
-- ⚠`LKO_DOSW_katalog_doswiadczen.html` 146 KB
+- ⚠`LKO_DIAG_diagnoza_wejsciowa.html` 126 KB
+- ⚠`LKO_DOSW_katalog_doswiadczen.html` 147 KB
 - ⚠`LKO_KRZYWE_krzywe_rozpuszczalnosci.html` 200 KB
 - ⚠`LKO_METALE_szereg_jonowe_otrzymywanie.html` 196 KB
 - ⚠`LKO_ORG01_alkany.html` 236 KB
@@ -949,7 +953,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## olimpiada/do_uzupelnienia/przeniesione  (1 pl., 12 KB)
 - `OLI.CHE.J03.rownania_jonowe_i_straceanie.md` 12 KB
 
-## olimpiada/html  (10 pl., 821 KB)
+## olimpiada/html  (10 pl., 822 KB)
 - ⚠`OLI.BIO.B2.homeostaza.html` 89 KB
 - ⚠`OLI.BIO.B2a.skora_i_uklad_ruchu.html` 87 KB
 - ⚠`OLI.BIO.B2b.uklad_pokarmowy_i_odzywianie.html` 87 KB
@@ -1157,7 +1161,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.01.L004.chlopcy_z_placu_broni_przymiotnik_liczebnik.html` 165 KB
 - ⚠`POL.01.L005.kajko_i_kokosz_rzeczownik.html` 171 KB
 - ⚠`POL.01.L006.akademia_pana_kleksa_czasownik.html` 168 KB
-- ⚠`POL.01.L007.przeglad_czesci_mowy.html` 141 KB
+- ⚠`POL.01.L007.przeglad_czesci_mowy.html` 142 KB
 - ⚠`POL.01.L008.czesci_zdania.html` 138 KB
 
 ## polski/lekcje  (19 pl., 61 KB)
