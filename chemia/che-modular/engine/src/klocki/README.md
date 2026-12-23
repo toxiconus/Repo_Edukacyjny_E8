@@ -123,8 +123,9 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |
 | `lek-motyw`, `lek-os` | pol_lektury.js | Polski: lektury dobrane do motywu; przebieg lektury krok po kroku (nowa lektura = wpis w `OS`) |
 | `pol-budowa` | pol_pisanie.js | Polski E8: argument, ogłoszenie, uzasadnienie, plan opowiadania z części |
-| `ang-bierna`, `ang-warunki`, `ang-wybor` | ang_gramatyka.js | Angielski: strona czynna → bierna, zdania warunkowe, luki z trzema odpowiedziami (`t` = bierna, bycbierna, warunki, gdy, przedimki, dzwiek, czas, okres, miejsce, porownania, ile, zaimki, zwrotne, ktos; nowy zestaw dopisać w `Q`) |
+| `ang-bierna`, `ang-warunki`, `ang-wybor` | ang_gramatyka.js | Angielski: strona czynna → bierna, zdania warunkowe, luki z trzema odpowiedziami (`t` = bierna, bycbierna, warunki, gdy, przedimki, dzwiek, czas, okres, miejsce, porownania, ile, zaimki, zwrotne, ktos, jest, ilosc, wzgledne, opuscic; nowy zestaw dopisać w `Q`) |
 | `ang-przedimek`, `ang-przyimki` | ang_male_slowa.js | Angielski: drzewo decyzji a/an/the; piłka i pudełko albo ramki czasu (`m` = miejsce, czas) |
 | `ang-porownanie`, `ang-stopnie`, `ang-osoby`, `ang-strzalki` | ang_porownania.js | Angielski: porównanie dwóch rzeczy suwakami, budowa -er/-est/more/most, zaimki jednej osoby, siebie a nawzajem |
+| `ang-lodowka`, `ang-sklejanie` | ang_zdania.js | Angielski: ilość w lodówce i there is/are, łączenie dwóch zdań przez who, which, where, whose |
 | `ang-transformacje`, `ang-email`, `ang-punkty`, `ang-wersje` | ang_egzamin.js | Angielski E8: transformacje zdań, e-mail z trzech podpunktów z licznikiem wyrazów |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: masa × stężenie = masa substancji; mieszanie, dolewanie, dosypywanie, odparowanie |

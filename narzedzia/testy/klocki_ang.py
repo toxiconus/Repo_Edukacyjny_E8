@@ -35,6 +35,20 @@ with sync_playwright() as p:
                 for j,c in enumerate(h.query_selector_all('.a button')):
                     c.click();print('  ',h.query_selector('.z').inner_text().replace(chr(10),' '))
                     if nm=='ang-strzalki' or j==2:s()
+            elif nm=='ang-lodowka':
+                for j in range(4):
+                    h.query_selector_all('.a button')[j].click()
+                    for i in range(len(h.query_selector_all('.i button'))):
+                        h.query_selector_all('.i button')[i].click()
+                        if j in(0,2):print('  ',h.query_selector('.z').inner_text().replace(chr(10),' | ')[:170])
+                        if (j,i) in((0,1),(1,3),(2,1),(3,2)):s()
+            elif nm=='ang-sklejanie':
+                for c in h.query_selector_all('.a button'):
+                    c.click()
+                    for i in range(3):
+                        h.query_selector('.b button').click()
+                        if i==1:s()
+                    print('  ',h.query_selector('.z').inner_text().split(chr(10))[0]);s()
             elif nm=='ang-przyimki':
                 for c in h.query_selector_all('.c button'):c.click();s()
             else:

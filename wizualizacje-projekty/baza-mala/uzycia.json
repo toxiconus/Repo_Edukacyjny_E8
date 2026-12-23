@@ -244,6 +244,8 @@
   "mapa-mysli": "klocek",
   "czasteczki-3d": "klocek",
   "destylacja": "klocek",
+  "ang-lodowka": "klocek",
+  "ang-sklejanie": "klocek",
   "izotopy": "klocek",
   "uz-kolumny": "klocek",
   "uz-ocen": "klocek",
@@ -769,6 +771,12 @@
   "destylacja": {
    "F03": 1
   },
+  "ang-lodowka": {
+   "ANG.01.L025.there_is_are_some_any_no": 1
+  },
+  "ang-sklejanie": {
+   "ANG.01.L015.zdania_wzgledne": 1
+  },
   "izotopy": {
    "C1c_masy_sklad_procentowy": 1,
    "F05": 1
@@ -1103,7 +1111,9 @@
    "ANG.01.L012.zaimki": 3,
    "ANG.01.L013.strona_bierna": 2,
    "ANG.01.L014.zdania_warunkowe": 2,
-   "ANG.01.L023.przyimki_czasu_i_miejsca": 3
+   "ANG.01.L015.zdania_wzgledne": 2,
+   "ANG.01.L023.przyimki_czasu_i_miejsca": 3,
+   "ANG.01.L025.there_is_are_some_any_no": 2
   },
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
@@ -1834,6 +1844,8 @@
   "zlewka-predykcja",
   "mapa-mysli",
   "destylacja",
+  "ang-lodowka",
+  "ang-sklejanie",
   "tluszcz-budowa",
   "peptyd",
   "pis-wynik",

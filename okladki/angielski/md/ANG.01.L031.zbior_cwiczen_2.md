@@ -1,15 +1,15 @@
 ---
 kod: ANG-L031
-tytul: Zbiór ćwiczeń 2: przymiotniki i zaimki ze słownictwem
-lead: Luki, poprawianie błędów, tłumaczenia i ponad sto słów z przykładami. Do ćwiczenia po lekcjach L010 i L012.
+tytul: Zbiór ćwiczeń 2: przymiotniki, zaimki, there is, zdania względne
+lead: Luki, poprawianie błędów, tłumaczenia i ponad sto słów z przykładami. Do ćwiczenia po lekcjach L010, L012, L015 i L025.
 plakietki: [[basic:E8]] [[understand:ĆWICZENIA]] [[exam:Z KLUCZEM]]
 typ: test
-zakres: egzamin ósmoklasisty od 2024/2025: stopniowanie przymiotników, porównania, zaimki osobowe, dzierżawcze, zwrotne i wskazujące, one i ones; słownictwo: wygląd, charakter, opinie, rodzina, ubrania
-powiazania: przymiotniki (L010), zaimki (L012), zbiór ćwiczeń 1 (L030), słownictwo tematyczne (L027)
+zakres: egzamin ósmoklasisty od 2024/2025: stopniowanie przymiotników, porównania, zaimki osobowe, dzierżawcze, zwrotne i wskazujące, one i ones, there is i there are, some i any, zdania względne; słownictwo: wygląd, charakter, opinie, rodzina, ubrania
+powiazania: przymiotniki (L010), zaimki (L012), zdania względne (L015), there is (L025), zbiór ćwiczeń 1 (L030), słownictwo tematyczne (L027)
 poziom: E8 + konkurs
-wymaga: lekcje L010 i L012
-opis: Zbiór ćwiczeń z kluczem i tabele słownictwa: porównania, zaimki, cechy wyglądu i charakteru, opinie, rodzina, ubrania, gotowe zwroty
-zrodla: ćwiczenia i tabele z wcześniejszych wersji lekcji L010 i L012 (2026-10-15), przeniesione i uporządkowane
+wymaga: lekcje L010, L012, L015 i L025
+opis: Zbiór ćwiczeń z kluczem i tabele słownictwa: porównania, zaimki, there is, zdania względne, cechy wyglądu i charakteru, opinie, rodzina, ubrania, gotowe zwroty
+zrodla: ćwiczenia i tabele z wcześniejszych wersji lekcji L010, L012, L015 i L025 (2026-10-15), przeniesione i uporządkowane
 stan: ZBIÓR — Claude Opus 5.6, 2026-12-23, z zadań wcześniejszych wersji lekcji; W1 zewnętrzny do zrobienia
 stopka: Język angielski · zbiór L031
 ---
@@ -587,11 +587,138 @@ My family is very important to me. My parents are kind and they always help me. 
 | the blue ones | niebieskie (zastępuje rzeczownik) | I prefer the blue ones. |
 
 
-## 6 | Źródła {#zrodla}
+## 6 | There is, there are, some, any: ćwiczenia {#there}
 
-- Ćwiczenia i tabele z wcześniejszych wersji lekcji L010 i L012 (2026-10-15).
+**Ćwiczenie 1 — is czy are:**
+
+1. There ______ a bus stop near my house.
+2. There ______ three bedrooms.
+3. There ______ some water in the bottle.
+
+::: odp | Odpowiedzi
+1. is
+2. are
+3. is
+:::
+
+**Ćwiczenie 2 — some, any czy no:**
+
+1. There are ______ apples in the fridge.
+2. Is there ______ bread?
+3. There is ______ milk. (brak)
+
+::: odp | Odpowiedzi
+1. some
+2. any
+3. no
+:::
+
+**Przetłumacz**
+
+1. W pokoju są dwa krzesła.
+2. Nie ma żadnego sera.
+3. Czy są jakieś bilety?
+4. Jest dużo pracy.
+
+::: odp | Odpowiedzi
+1. There are two chairs in the room.
+2. There is no cheese. / There isn’t any cheese.
+3. Are there any tickets?
+4. There is a lot of work.
+:::
+
+**Sprawdzian**
+
+1. There ______ a book on the table.
+2. There ______ some apples in the fridge.
+3. Is there ______ milk?
+4. There ______ no students in the room.
+5. There ______ many people here. (przeczenie)
+6. Are there ______ tickets?
+7. There is a lot ______ work.
+
+::: odp | Odpowiedzi
+1. is
+2. are
+3. any
+4. are
+5. aren’t
+6. any
+7. of
+:::
+
+## 7 | Who, which, where, whose: ćwiczenia {#wzgledne}
+
+**Ćwiczenie 1 — uzupełnij zaimkiem:**
+
+1. The teacher ______ helped me was kind.
+2. The phone ______ I bought is new.
+3. The boy ______ bike was stolen called the police.
+4. This is the town ______ I was born.
+5. I remember the day ______ we met.
+
+::: odp | Odpowiedzi
+1. who
+2. which/that
+3. whose
+4. where
+5. when
+:::
+
+**Ćwiczenie 2 — połącz zdania:**
+
+1. The woman is my aunt. She lives in Kraków.
+2. The bike is red. I bought it yesterday.
+
+::: odp | Odpowiedzi
+1. The woman who lives in Kraków is my aunt.
+2. The bike (which/that) I bought yesterday is red.
+:::
+
+**Połącz zdania zaimkiem względnym**
+
+1. The girl is my cousin. She won the race.
+2. This is the shop. I bought my bag there.
+3. The man is a doctor. His daughter is my friend.
+4. I remember the summer. We travelled to Italy that summer.
+5. My brother lives in London. He is a pilot.
+
+::: odp | Odpowiedzi
+1. The girl who won the race is my cousin.
+2. This is the shop where I bought my bag.
+3. The man whose daughter is my friend is a doctor.
+4. I remember the summer when we travelled to Italy.
+5. My brother, who lives in London, is a pilot. (Nie używamy *that*, bo zdanie jest nieokreślające, z przecinkami.)
+:::
+
+**Sprawdzian**
+
+1. The woman ______ lives next door is a doctor.
+2. The book ______ I read was great.
+3. The boy ______ bike was stolen called the police.
+4. This is the town ______ I was born.
+5. I remember the day ______ we met.
+6. My uncle, ______ lives in London, is a pilot.
+7. The man ______ called you is my uncle.
+8. The café ______ we met is closed.
+
+::: odp | Odpowiedzi
+1. who
+2. that / which albo nic
+3. whose
+4. where
+5. when
+6. who
+7. who
+8. where
+:::
+
+## 8 | Źródła {#zrodla}
+
+- Ćwiczenia i tabele z wcześniejszych wersji lekcji L010, L012, L015 i L025 (2026-10-15).
 
 ## LOG ZMIAN — 2026-12-23
 
 - Zbiór powstał przy przebudowie L010 i L012: treści przenosimy, zamiast usuwać.
+- Dopisane przy przebudowie L015 i L025: ćwiczenia, zdania do tłumaczenia i łączenia, sprawdziany. Testy wstępne pominięte, bo powtarzały zdania ze sprawdzianów.
 - Pominięte: „ćwiczenia mieszane” z L010 (te same zdania co w sprawdzianie), mini-test z L012 (te same zdania co w sprawdzianie).

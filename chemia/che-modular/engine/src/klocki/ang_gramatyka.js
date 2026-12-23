@@ -1,7 +1,7 @@
 /* Angielski, gramatyka E8:
    ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
    ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
-   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"|"jest"|"ilosc"|"wzgledne"|"opuscic"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
 (function () {
   var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
   function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
@@ -85,6 +85,33 @@
       ['The room was empty. ___ was there.', ['Nobody', 'Anybody', 'Somebody'], 0, 'Nobody samo przeczy, dlatego czasownik jest twierdzący: was.'],
       ['___ in my class has a phone.', ['All', 'Everyone', 'Every'], 1, 'Każdy: everyone, a czasownik w liczbie pojedynczej (has).'],
       ['Have you seen my glasses ___?', ['anywhere', 'nowhere', 'everywhere is'], 0, 'Pytanie: anywhere, gdziekolwiek.']]},
+    jest: {pyt: 'Is, are, a może it?', z: [
+      ['There ___ two cinemas in my town.', ['is', 'are', 'have'], 1, 'Dwa kina, liczba mnoga: are.'],
+      ['There ___ some milk in the glass.', ['is', 'are', 'has'], 0, 'Mleko jest niepoliczalne: is, nawet z some.'],
+      ['___ there a park near your house?', ['Are', 'Does', 'Is'], 2, 'Pytanie: czasownik wskakuje przed there. Jeden park: Is.'],
+      ['There ___ a lot of people at the concert yesterday.', ['was', 'were', 'are'], 1, 'Yesterday i people (liczba mnoga): were.'],
+      ['Look at that house. ___ very old.', ['It’s', 'There’s', 'There are'], 0, 'O domu już mówisz, teraz go opisujesz: it’s. There is dopiero go przedstawia.'],
+      ['There ___ a school trip next month.', ['will have', 'will be', 'is be'], 1, 'Przyszłość: there will be.']]},
+    ilosc: {pyt: 'Które słowo ilości?', z: [
+      ['We haven’t got ___ bread. Can you buy some?', ['some', 'any', 'no'], 1, 'Przeczenie: any. No byłoby drugim przeczeniem.'],
+      ['How ___ sugar do you need?', ['many', 'few', 'much'], 2, 'Cukier jest niepoliczalny: much.'],
+      ['How ___ eggs do we need?', ['many', 'much', 'any'], 0, 'Jajka policzysz: many.'],
+      ['Would you like ___ tea?', ['any', 'a few', 'some'], 2, 'To propozycja, a nie zwykłe pytanie: some.'],
+      ['There are only ___ seats left.', ['a little', 'a few', 'much'], 1, 'Miejsca policzysz: a few, kilka.'],
+      ['There’s ___ time. We must go now!', ['no', 'any', 'many'], 0, 'Is jest twierdzące, więc przeczy samo no: nie ma czasu.'],
+      ['She’s got ___ friends.', ['much', 'a lot of', 'a lot'], 1, 'Przed rzeczownikiem a lot potrzebuje of.']]},
+    wzgledne: {pyt: 'Które słowo łączy?', z: [
+      ['The man ___ lives next door is a pilot.', ['which', 'who', 'where'], 1, 'Człowiek: who (albo that).'],
+      ['This is the hotel ___ we stayed last year.', ['which', 'who', 'where'], 2, 'Zatrzymaliśmy się tam: where. Po we stayed nie brakuje rzeczy, tylko miejsca.'],
+      ['This is the hotel ___ my uncle built.', ['which', 'where', 'whose'], 0, 'Wujek zbudował co? Hotel. Brakuje rzeczy: which albo that.'],
+      ['I’ve got a friend ___ dad is a chef.', ['who', 'whose', 'which'], 1, 'Czyj tata? Tata tej osoby: whose.'],
+      ['The film ___ we saw yesterday was great.', ['that', 'who', 'where'], 0, 'Film to rzecz: that albo which.'],
+      ['My brother, ___ is only six, can already swim.', ['that', 'which', 'who'], 2, 'Osoba i przecinek: who. Po przecinku nie stawiaj that.']]},
+    opuscic: {pyt: 'Czy słowo łączące można opuścić?', z: [
+      ['The book that I’m reading is funny.', ['można', 'nie można'], 0, 'Po that stoi nowa osoba (I), więc: The book I’m reading is funny.'],
+      ['The dog that bit me was small.', ['można', 'nie można'], 1, 'Po that od razu stoi czasownik (bit). Bez that nie wiadomo, kto gryzie.'],
+      ['The people who we met were friendly.', ['można', 'nie można'], 0, 'Dalej jest we: The people we met were friendly.'],
+      ['The teacher who helped me is retired.', ['można', 'nie można'], 1, 'Od razu czasownik (helped): who jest potrzebne.']]},
     bycbierna: {pyt: 'Czynna czy bierna?', z: [
       ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
       ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],

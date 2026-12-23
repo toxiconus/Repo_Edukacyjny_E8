@@ -15,18 +15,20 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (157)
+## Wszystkie klocki (159)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
 | `acid-rain-v01` | acid_rain.js | Kwaśne deszcze — obieg SO₂/NOₓ → opad → skutki · v0.01 | (port; opcje z widoku) | N04×1 |
 | `ang-bierna` | ang_gramatyka.js | Zamiana zdania czynnego na bierne: czas, liczba i wykonawca. | {} | — |
 | `ang-email` | ang_egzamin.js | E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {f: 'mail'} | — |
+| `ang-lodowka` | ang_zdania.js | Ile jest w lodówce: there is, there are i słowa ilości. | {} | — |
 | `ang-osoby` | ang_porownania.js | Pięć zaimków jednej osoby w krótkiej historii. | {} | — |
 | `ang-porownanie` | ang_porownania.js | Porównywanie dwóch rzeczy: ten sam fakt trzema sposobami. | {} | — |
 | `ang-przedimek` | ang_male_slowa.js | Wybór przedimka przez trzy pytania. | {} | — |
 | `ang-przyimki` | ang_male_slowa.js | Przyimki miejsca na rysunku piłki i pudełka albo przyimki czasu w trzech ramkach. | {m: 'miejsce'} | — |
 | `ang-punkty` | ang_egzamin.js | Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów. | {} | — |
+| `ang-sklejanie` | ang_zdania.js | Łączenie dwóch zdań w jedno zdanie względne. | {} | — |
 | `ang-stopnie` | ang_porownania.js | Budowanie stopnia wyższego i najwyższego. | {} | — |
 | `ang-strzalki` | ang_porownania.js | Polskie „się” i „siebie” na trzy sposoby. | {} | — |
 | `ang-transformacje` | ang_egzamin.js | Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów. | {} | — |
