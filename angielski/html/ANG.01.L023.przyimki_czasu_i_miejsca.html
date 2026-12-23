@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L023 · Przyimki czasu i miejsca (in, on, at, for, since, during, by, until)</title>
+<title>ANG-L023 · Przyimki czasu i miejsca: in, on, at i cała reszta</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,243 +715,694 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L023 Przyimki czasu i miejsca (in, on, at, for, since, during, by, until)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L023 Przyimki czasu i miejsca: in, on, at i cała reszta</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L023</div><h1>Przyimki czasu i miejsca (in, on, at, for, since, during, by, until)</h1><p class="lead">Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L023 – przyimki czasu (at, on, in, for, since, during, by, until) i miejsca (at, in, on)</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#spis-tresci">Spis treści</a><a class="toc-link" href="#cel-test">1. Cel lekcji i test wstępny</a><a class="toc-link" href="#wyklad">2. Wykład — po co przyimki</a><a class="toc-link" href="#at-on-in">3. Przyimki czasu: at, on, in</a><a class="toc-link" href="#for-since">4. Przyimki czasu: for, since, during</a><a class="toc-link" href="#by-until">5. Przyimki czasu: by i until</a><a class="toc-link" href="#miejsca">6. Przyimki miejsca: at, in, on</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#cwiczenia">8. Ćwiczenia</a><a class="toc-link" href="#e8">9. Zadanie w formule E8</a><a class="toc-link" href="#misja">10. Test końcowy — MISJA</a><a class="toc-link" href="#fiszki">11. Fiszki</a><a class="toc-link" href="#ciekawostki">12. Ciekawostki</a></nav></details>
-<section id="spis-tresci">
-<div class="part-heading">Spis treści</div>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L023</div><h1>Przyimki czasu i miejsca: in, on, at i cała reszta</h1><p class="lead">„W poniedziałek, w lipcu, w domu”: po polsku ciągle „w”, po angielsku za każdym razem inaczej. Na szczęście stoi za tym prosty obraz.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">LUKI I TŁUMACZENIA</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: przyimki miejsca, kierunku, czasu, sposobu oraz po wybranych czasownikach i przymiotnikach</span><span><b>Powiązania:</b> przedimki (L009), Present Perfect z for i since (L003), there is (L025), zdania czasowe (L024), phrasal verbs (L007)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — trzy ramki</a><a class="toc-link" href="#czas">2. Czas: in, on, at</a><a class="toc-link" href="#okres">3. Ile, od kiedy, do kiedy</a><a class="toc-link" href="#miejsce">4. Miejsce: piłka i pudełko</a><a class="toc-link" href="#miejsca">5. Miejsce: in, on, at</a><a class="toc-link" href="#ruch">6. Ruch i środki transportu</a><a class="toc-link" href="#stale">7. Wykład — przyimki przyklejone do słów</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#mapa">9. Mapa pojęć</a><a class="toc-link" href="#zadania">10. Zadania</a><a class="toc-link" href="#konkurs">11. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
 <ol>
-<li>Cel lekcji i test wstępny</li>
-<li>Wykład — po co przyimki</li>
-<li>Przyimki czasu: at, on, in</li>
-<li>Przyimki czasu: for, since, during</li>
-<li>Przyimki czasu: by i until</li>
-<li>Przyimki miejsca: at, in, on</li>
-<li>Klinika błędów</li>
-<li>Ćwiczenia</li>
-<li>Zadanie w formule E8</li>
-<li>Test końcowy — MISJA</li>
-<li>Fiszki</li>
-<li>Ciekawostki</li>
+<li>Czas: <strong>in</strong> długi okres, <strong>on</strong> dzień, <strong>at</strong> godzina.</li>
+<li>Bez przyimka: <em>next, last, this, every, yesterday, tomorrow</em>.</li>
+<li>Wyjątki: <em>at night, at the weekend, at Christmas</em>.</li>
+<li>Miejsce: <strong>in</strong> wewnątrz, <strong>on</strong> na powierzchni, <strong>at</strong> w punkcie.</li>
+<li><em>in a car</em>, ale <em>on a bus, on a train, on a plane</em>.</li>
+<li><strong>for</strong> + ile to trwało, <strong>since</strong> + od kiedy.</li>
+<li>Stałe pary: <em>good at, interested in, afraid of, wait for, listen to, look at</em>.</li>
+<li><em>arrive <strong>at</strong> school, arrive <strong>in</strong> London</em>, ale <em>get <strong>to</strong></em>.</li>
 </ol>
-<hr class="lk-hr"/>
 </section>
-<section id="cel-test">
-<div class="part-heading"><span class="part-num">1</span> Cel lekcji i test wstępny</div>
-<p>Po tej lekcji będziesz potrafić:</p>
-<ul>
-<li>dobrać <em>at, on, in</em> do godziny, dnia, miesiąca i roku,</li>
-<li>odróżnić <em>for</em> (ile czasu trwało) od <em>since</em> (od kiedy),</li>
-<li>użyć <em>by</em> i <em>until</em> do terminów,</li>
-<li>dobrać przyimek miejsca do punktu, pomieszczenia i powierzchni.</li>
-</ul>
-<p><strong>Test wstępny:</strong></p>
-<ol>
-<li>The party starts ______ 7 o'clock ______ Saturday.</li>
-<li>I have lived here ______ 2015.</li>
-<li>We worked ______ three hours.</li>
-<li>She was ______ the kitchen when the phone rang.</li>
-<li>Please finish the report ______ Friday.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>at, on · 2. since · 3. for · 4. in · 5. by</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>przyimek</strong></td><td>małe słowo, które łączy i ustawia</td><td><em>in, on, at, under</em></td></tr>
+<tr><td><strong>okres</strong></td><td>czas, który trwa</td><td><em>summer, 2026</em></td></tr>
+<tr><td><strong>punkt</strong></td><td>jedna chwila albo jedno miejsce na mapie</td><td><em>7 o’clock, the bus stop</em></td></tr>
+<tr><td><strong>stałe połączenie</strong></td><td>przyimek, którego trzeba się nauczyć z czasownikiem</td><td><em>wait <strong>for</strong></em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Jak powiesz: „jestem w domu” i „idę do domu”?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>I’m <strong>at</strong> home</em> i <em>I’m going home</em>. W drugim zdaniu nie ma żadnego przyimka.</p>
+</details>
 </section>
 <section id="wyklad">
-<div class="part-heading"><span class="part-num">2</span> Wykład — po co przyimki</div>
-<p><strong>Od zera.</strong> Przyimek to małe słowo, które wiąże rzeczownik z resztą zdania i pokazuje, <em>kiedy</em> albo <em>gdzie</em>. Po polsku używamy przypadków (w domu, o siódmej, w poniedziałek), po angielsku przyimków, które trzeba po prostu zapamiętać w grupach. Najczęstsze błędy biorą się z tłumaczenia słowo po słowie.</p>
+<div class="part-heading"><span class="part-num">1</span> Wykład — trzy ramki</div>
+<p>Wyobraź sobie mapę w telefonie. Oddalasz: widać cały kraj. Przybliżasz: jedno miasto. Przybliżasz jeszcze bardziej: pinezka na przystanku.</p>
+<p>Tak samo działają trzy najważniejsze przyimki. <strong>In</strong> to duża ramka, w której coś się mieści. <strong>On</strong> jest mniejsza. <strong>At</strong> to pinezka.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Polski</th><th>Angielski</th><th>Uwaga</th></tr></thead>
+<thead><tr><th></th><th>Czas</th><th>Miejsce</th></tr></thead>
 <tbody>
-<tr><td>o siódmej</td><td>at seven</td><td>godzina: <em>at</em></td></tr>
-<tr><td>w poniedziałek</td><td>on Monday</td><td>dzień: <em>on</em></td></tr>
-<tr><td>w lipcu</td><td>in July</td><td>miesiąc: <em>in</em></td></tr>
-<tr><td>od 2015</td><td>since 2015</td><td>punkt startu: <em>since</em></td></tr>
-<tr><td>przez trzy godziny</td><td>for three hours</td><td>długość: <em>for</em></td></tr>
+<tr><td><strong>in</strong>: duża ramka</td><td><em>in July, in 2026</em></td><td><em>in Poland, in the kitchen</em></td></tr>
+<tr><td><strong>on</strong>: jeden dzień, jedna powierzchnia</td><td><em>on Monday</em></td><td><em>on the table</em></td></tr>
+<tr><td><strong>at</strong>: pinezka</td><td><em>at 7 o’clock</em></td><td><em>at the bus stop</em></td></tr>
 </tbody></table></div>
-<details>
-<summary><strong>Mini-wykład — jak zapamiętać trzy główne przyimki czasu?</strong></summary>
-<p>Wyobraź sobie kalendarz od najmniejszego do największego: <em>at</em> to punkt (godzina, moment), <em>on</em> to dzień (i data), <em>in</em> to większy okres (miesiąc, rok, pora dnia, wiek). Jeśli zdanie mówi o punkcie w czasie, zacznij od <em>at</em>; jeśli o dniu, od <em>on</em>; jeśli o miesiącu lub roku, od <em>in</em>.</p>
-<p></details></p>
-<hr class="lk-hr"/>
+<p>Dlaczego polskie „w” nie pomaga? Bo mówimy: <strong>w</strong> lipcu, <strong>w</strong> poniedziałek, <strong>w</strong> domu, <strong>w</strong> autobusie. Cztery razy to samo słowo, a po angielsku <em>in, on, at, on</em>. Nie tłumacz przyimka. Zapytaj: <strong>jak duża jest ta ramka?</strong></p>
 </section>
-<section id="at-on-in">
-<div class="part-heading"><span class="part-num">3</span> Przyimki czasu: at, on, in</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przyimek</th><th>Używamy z</th><th>Przykłady</th></tr></thead>
-<tbody>
-<tr><td>at</td><td>godzinami, momentem dnia (<em>night</em>), świętami (<em>Christmas</em>), <em>the weekend</em> (BrE)</td><td><em>at 7 o’clock, at night, at Christmas, at the weekend</em></td></tr>
-<tr><td>on</td><td>dniami tygodnia, datami, dniami z przymiotnikiem</td><td><em>on Monday, on 3 May, on Sunday morning</em></td></tr>
-<tr><td>in</td><td>miesiącami, porami roku, latami, częściami dnia, <em>in the future</em></td><td><em>in July, in summer, in 2026, in the morning</em></td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> <em>in the morning / afternoon / evening</em>, ale <em>at night</em>. <em>Yesterday, today, tomorrow</em> nie biorą przyimka.
-❌ <em>on yesterday</em> · ✅ <em>yesterday</em></p>
-<hr class="lk-hr"/>
+<section id="czas">
+<div class="part-heading"><span class="part-num">2</span> Czas: in, on, at</div>
+<figure class="lk-fig" data-klocek="ang-przyimki" data-opt="{&quot;m&quot;: &quot;czas&quot;}"><div class="lk-fig-body"></div><figcaption>Od roku do minuty</figcaption></figure>
+<!-- OPIS: Trzy ramki jedna w drugiej: największa jasna z napisem in i podpisem rok, miesiąc, pora, średnia z napisem on i podpisem dzień, data, najmniejsza ciemna z napisem at i podpisem godzina. Przyciski in, on, at wyróżniają wybraną ramkę grubym pomarańczowym brzegiem, a pod rysunkiem pojawiają się cztery przykłady i zasada. Wniosek: im dokładniej określony czas, tym mniejsza ramka, od in przez on do at. -->
+<p><strong>Gdy w wyrażeniu jest nazwa dnia, wygrywa on:</strong> <em>in the evening</em>, ale <em>on Friday evening</em>.</p>
+<div class="card card-warning">
+<span class="card-label">Tu nie ma niczego</span>
+<p><em>See you <strong>next Friday</strong>.</em> <strong><em>Last summer</strong> we were in Italy.</em> <strong><em>This morning</strong> I got up late.</em> <em>I train <strong>every day</strong>.</em> Przed <em>next, last, this, every</em> oraz przed <em>today, yesterday, tomorrow</em> nie stawiaj przyimka.</p>
+</div>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;czas&quot;}"><div class="lk-fig-body"></div><figcaption>Siedem luk z czasem</figcaption></figure>
+<!-- OPIS: Siedem zdań z luką i odpowiedziami spośród in, on, at i nic: godzina, data, zima, następny weekend, noc, piątkowy wieczór, rok urodzenia. Po wyborze widać poprawne zdanie i powód. Wniosek: najpierw sprawdź, czy stoi tam next, last, this albo every, a potem wielkość ramki. -->
 </section>
-<section id="for-since">
-<div class="part-heading"><span class="part-num">4</span> Przyimki czasu: for, since, during</div>
+<section id="okres">
+<div class="part-heading"><span class="part-num">3</span> Ile, od kiedy, do kiedy</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przyimek</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
+<thead><tr><th>Przyimek</th><th>Pytanie</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>for</td><td>przez (jaki długi okres)</td><td><em>I worked for three hours.</em></td></tr>
-<tr><td>since</td><td>od (kiedy się zaczęło)</td><td><em>I have lived here since 2015.</em></td></tr>
-<tr><td>during</td><td>w trakcie</td><td><em>She slept during the film.</em></td></tr>
+<tr><td><strong>for</strong></td><td>jak długo?</td><td><em>for two hours, for six years</em></td></tr>
+<tr><td><strong>since</strong></td><td>od kiedy?</td><td><em>since Monday, since 2020</em></td></tr>
+<tr><td><strong>during</strong></td><td>w trakcie czego?</td><td><em>during the lesson, during the holidays</em></td></tr>
+<tr><td><strong>from … to</strong></td><td>od … do</td><td><em>from 8 to 3</em></td></tr>
+<tr><td><strong>until / till</strong></td><td>aż do kiedy to trwa?</td><td><em>Wait here until five.</em></td></tr>
+<tr><td><strong>by</strong></td><td>najpóźniej kiedy?</td><td><em>Be home by nine.</em></td></tr>
+<tr><td><strong>ago</strong></td><td>ile czasu temu? (stoi <strong>za</strong> czasem)</td><td><em>two days ago</em></td></tr>
 </tbody></table></div>
-<p><strong>Test:</strong> <em>for</em> odpowiada na pytanie „jak długo?”, a <em>since</em> na pytanie „od kiedy?”. <em>Since</em> zwykle idzie z <em>Present Perfect</em> (<em>since 2015</em>), a <em>for</em> z czasem trwającym (<em>for three years</em>).</p>
-<details>
-<summary><strong>W skrócie — różnica for i during</strong></summary>
-<p><em>For</em> mówi o długości: <em>for two weeks</em>. <em>During</em> mówi o miejscu w czasie: <em>during the holidays</em> (w czasie wakacji). Po <em>during</em> nigdy nie ma liczby z jednostką czasu: ❌ <em>during two weeks</em>.</p>
-<p></details></p>
-<hr class="lk-hr"/>
+<p><em>By nine</em> i <em>until nine</em> to nie to samo. <em>Be home <strong>by</strong> nine</em>: możesz wrócić o ósmej. <em>Stay home <strong>until</strong> nine</em>: masz siedzieć do dziewiątej.</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;okres&quot;}"><div class="lk-fig-body"></div><figcaption>for, since, during, by, until</figcaption></figure>
+<!-- OPIS: Pięć zdań z luką: znajomość od 2020 roku, znajomość przez sześć lat, telefon w trakcie filmu, sklep otwarty do ósmej i termin projektu. Po wyborze pojawia się poprawny przyimek i pytanie, na które odpowiada. Wniosek: for łączy się z długością, since z początkiem, until z trwaniem, a by z terminem. -->
 </section>
-<section id="by-until">
-<div class="part-heading"><span class="part-num">5</span> Przyimki czasu: by i until</div>
+<section id="miejsce">
+<div class="part-heading"><span class="part-num">4</span> Miejsce: piłka i pudełko</div>
+<figure class="lk-fig" data-klocek="ang-przyimki" data-opt="{&quot;m&quot;: &quot;miejsce&quot;}"><div class="lk-fig-body"></div><figcaption>Osiem położeń piłki</figcaption></figure>
+<!-- OPIS: Kartonowe pudełko i czerwona piłka na podłodze. Osiem przycisków: in, on, above, under, next to, behind, in front of, between. Po wyborze piłka zmienia położenie: jest w środku, leży na wierzchu, wisi nad pudełkiem, leży pod pudełkiem na nóżkach, obok, z tyłu częściowo zasłonięta, z przodu albo między dwoma pudełkami. Pod rysunkiem zdanie po angielsku i tłumaczenie. Wniosek: on oznacza dotykanie powierzchni, a above unoszenie się nad nią. -->
 <div class="table-wrap"><table>
-<thead><tr><th>Przyimek</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
+<thead><tr><th>Pary, które się mylą</th><th>Różnica</th></tr></thead>
 <tbody>
-<tr><td>by</td><td>najpóźniej do (termin)</td><td><em>Finish the report by Friday.</em></td></tr>
-<tr><td>until / till</td><td>aż do (ciągłość)</td><td><em>I will wait until six.</em></td></tr>
+<tr><td><em>on</em> i <em>above</em></td><td>dotyka / nie dotyka</td></tr>
+<tr><td><em>in front of</em> i <em>opposite</em></td><td>przed czymś / naprzeciwko, po drugiej stronie</td></tr>
+<tr><td><em>between</em> i <em>among</em></td><td>między dwoma / wśród wielu</td></tr>
+<tr><td><em>next to</em> i <em>near</em></td><td>tuż obok / niedaleko</td></tr>
 </tbody></table></div>
-<p><strong>Test:</strong> <em>by</em> oznacza, że coś ma się wydarzyć najpóźniej w tym czasie. <em>Until</em> oznacza, że coś trwa aż do tego momentu.</p>
-<p>❌ <em>Please finish until Friday.</em> ✅ <em>Please finish by Friday.</em></p>
-<hr class="lk-hr"/>
+<p><strong>Zapamiętaj zapis:</strong> <em>next <strong>to</strong></em>, ale <em>near</em> bez <em>to</em>; <em>in front <strong>of</strong></em>, ale <em>behind</em> bez <em>of</em>.</p>
 </section>
 <section id="miejsca">
-<div class="part-heading"><span class="part-num">6</span> Przyimki miejsca: at, in, on</div>
+<div class="part-heading"><span class="part-num">5</span> Miejsce: in, on, at</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przyimek</th><th>Używamy dla</th><th>Przykłady</th></tr></thead>
+<thead><tr><th>in</th><th>on</th><th>at</th></tr></thead>
 <tbody>
-<tr><td>at</td><td>punktu, miejsca, adresu, wydarzenia</td><td><em>at home, at school, at the station, at the party</em></td></tr>
-<tr><td>in</td><td>zamkniętego obszaru, miasta, kraju</td><td><em>in the kitchen, in London, in Poland, in a car</em></td></tr>
-<tr><td>on</td><td>powierzchni, ulicy, piętra, transportu publicznego</td><td><em>on the table, on Main Street, on the second floor, on a bus</em></td></tr>
+<tr><td><em>in the kitchen, in bed</em></td><td><em>on the wall, on the floor</em></td><td><em>at home, at school, at work</em></td></tr>
+<tr><td><em>in London, in Poland</em></td><td><em>on the second floor</em></td><td><em>at the bus stop, at the door</em></td></tr>
+<tr><td><em>in a car, in a taxi</em></td><td><em>on a bus, on a train, on a plane</em></td><td><em>at a party, at a concert</em></td></tr>
+<tr><td><em>in the photo, in a book</em></td><td><em>on the left, on the Internet, on TV</em></td><td><em>at the top, at the end</em></td></tr>
 </tbody></table></div>
-<p><strong>Ważne:</strong> <em>in a car / taxi</em>, ale <em>on a bus / train / plane</em>.</p>
-<hr class="lk-hr"/>
+<div class="card card-understand">
+<span class="card-label">W skrócie — dlaczego on a bus?</span>
+<p>Do samochodu wsiadasz zgięty i siedzisz jak w pudełku: <em>in</em>. W autobusie, pociągu i samolocie stoisz na podłodze i możesz się przejść: <em>on</em>.</p>
+</div>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;miejsce&quot;}"><div class="lk-fig-body"></div><figcaption>Siedem luk z miejscem</figcaption></figure>
+<!-- OPIS: Siedem zdań z luką: pająk na ścianie, tata w samochodzie, czytanie w autobusie, spotkanie na przystanku, życie na wsi, mieszkanie na trzecim piętrze i bank między szkołą a kinem. Po wyborze pojawia się poprawne zdanie i powód. Wniosek: in to wnętrze, on powierzchnia, at punkt spotkania. -->
 </section>
-<section id="klinika">
-<div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>❌ <em>The party starts on 7 o’clock.</em></td><td>✅ <em>The party starts at 7 o’clock.</em></td><td>godzina → <em>at</em></td></tr>
-<tr><td>❌ <em>I have lived here for 2015.</em></td><td>✅ <em>I have lived here since 2015.</em></td><td>punkt startu → <em>since</em></td></tr>
-<tr><td>❌ <em>She was at the kitchen.</em></td><td>✅ <em>She was in the kitchen.</em></td><td>pomieszczenie → <em>in</em></td></tr>
-<tr><td>❌ <em>We worked during three hours.</em></td><td>✅ <em>We worked for three hours.</em></td><td>długość → <em>for</em></td></tr>
-<tr><td>❌ <em>Finish until Friday.</em></td><td>✅ <em>Finish by Friday.</em></td><td>termin → <em>by</em></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="cwiczenia">
-<div class="part-heading"><span class="part-num">8</span> Ćwiczenia</div>
-<p><strong>Ćwiczenie 1 — at, on, in:</strong></p>
-<ol>
-<li>The lesson starts ______ 9 o’clock.</li>
-<li>We went to the cinema ______ Saturday.</li>
-<li>It is cold ______ winter.</li>
-<li>I wake up ______ the morning.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>at · 2. on · 3. in · 4. in</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 2 — for czy since:</strong></p>
-<ol>
-<li>I have studied English ______ two years.</li>
-<li>She has been ill ______ Monday.</li>
-<li>We waited ______ an hour.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>for · 2. since · 3. for</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 3 — miejsce:</strong></p>
-<ol>
-<li>My books are ______ the shelf.</li>
-<li>He lives ______ Main Street.</li>
-<li>She is ______ the bus.</li>
-<li>I met him ______ the party.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>on · 2. on · 3. on · 4. at</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="e8">
-<div class="part-heading"><span class="part-num">9</span> Zadanie w formule E8</div>
-<p>Uzupełnij przyimkami:</p>
-<ol>
-<li>The exam is ______ Thursday ______ 10 a.m.</li>
-<li>I have known her ______ childhood.</li>
-<li>The package must arrive ______ Monday.</li>
-<li>They live ______ a small village ______ Poland.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>on, at · 2. since · 3. by · 4. in, in</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="misja">
-<div class="part-heading"><span class="part-num">10</span> Test końcowy — MISJA</div>
-<ol>
-<li>The shop opens ______ 8 a.m.</li>
-<li>I haven’t seen him ______ June.</li>
-<li>We stayed in the hotel ______ two weeks.</li>
-<li>Please send the file ______ Tuesday.</li>
-<li>She put the keys ______ the table.</li>
-<li>He was ______ school at nine.</li>
-<li>We had lunch ______ the meeting.</li>
-<li>The bus stops ______ the station.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>at · 2. since · 3. for · 4. by · 5. on · 6. at · 7. during · 8. at</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="fiszki">
-<div class="part-heading"><span class="part-num">11</span> Fiszki</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th></tr></thead>
-<tbody>
-<tr><td><em>o siódmej</em></td><td>at seven</td></tr>
-<tr><td><em>w poniedziałek</em></td><td>on Monday</td></tr>
-<tr><td><em>w lipcu</em></td><td>in July</td></tr>
-<tr><td><em>od 2015</em></td><td>since 2015</td></tr>
-<tr><td><em>przez trzy godziny</em></td><td>for three hours</td></tr>
-<tr><td><em>najpóźniej do piątku</em></td><td>by Friday</td></tr>
-<tr><td><em>w pokoju</em></td><td>in the room</td></tr>
-<tr><td><em>na przystanku</em></td><td>at the stop</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="ciekawostki">
-<div class="part-heading"><span class="part-num">12</span> Ciekawostki</div>
+<section id="ruch">
+<div class="part-heading"><span class="part-num">6</span> Ruch i środki transportu</div>
 <ul>
-<li>W amerykańskim angielskim często mówi się <em>on the weekend</em>, a w brytyjskim <em>at the weekend</em>.</li>
-<li><em>By</em> i <em>until</em> różnią się nie tylko znaczeniem: <em>by</em> jest punktem końcowym, <em>until</em> granicą trwania.</li>
-<li>Przyimki <em>in, on, at</em> w miejscach często zależą od tego, czy myślimy o punkcie (<em>at</em>), powierzchni (<em>on</em>) czy obszarze (<em>in</em>) — jedno miejsce może mieć dwa przyimki w zależności od sensu.</li>
+<li><strong>to</strong> = do: <em>go <strong>to</strong> the cinema, come <strong>to</strong> my party</em>. Wyjątek: <em>go home</em>.</li>
+<li><strong>into / out of</strong> = do środka, na zewnątrz: <em>She ran <strong>into</strong> the room.</em></li>
+<li><strong>across, along, through, past:</strong> w poprzek ulicy, wzdłuż rzeki, przez las, obok sklepu.</li>
+<li><strong>by</strong> + środek transportu bez przedimka: <strong><em>by</strong> bus, <strong>by</strong> car, <strong>by</strong> plane</em>. Ale <strong><em>on</strong> foot</em>.</li>
+<li><strong>arrive at</strong> małe miejsce (<em>at the station</em>), <strong>arrive in</strong> miasto lub kraj (<em>in Paris</em>), <strong>get to</strong> wszędzie.</li>
 </ul>
 </section>
+<section id="stale">
+<div class="part-heading"><span class="part-num">7</span> Wykład — przyimki przyklejone do słów</div>
+<p><em>Czekam <strong>na</strong> autobus.</em> Dlaczego „na”? Nie wiadomo, tak się mówi. Angielski robi to samo: <em>wait <strong>for</strong> the bus</em>. Takie przyimki nie mają logiki, którą dałoby się odgadnąć. Trzeba je traktować jak <strong>końcówkę słowa</strong>: nie ucz się <em>wait</em>, ucz się <em>wait for</em>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Po czasowniku</th><th>Po przymiotniku</th></tr></thead>
+<tbody>
+<tr><td><em>wait <strong>for</strong></em> (czekać na)</td><td><em>good <strong>at</strong></em> (dobry w)</td></tr>
+<tr><td><em>listen <strong>to</strong></em> (słuchać)</td><td><em>interested <strong>in</strong></em> (zainteresowany)</td></tr>
+<tr><td><em>look <strong>at</strong></em> (patrzeć na)</td><td><em>afraid <strong>of</strong></em> (bać się)</td></tr>
+<tr><td><em>look <strong>for</strong></em> (szukać)</td><td><em>proud <strong>of</strong></em> (dumny z)</td></tr>
+<tr><td><em>talk <strong>to</strong> / <strong>about</strong></em> (z kimś / o czymś)</td><td><em>famous <strong>for</strong></em> (znany z)</td></tr>
+<tr><td><em>think <strong>about</strong></em> (myśleć o)</td><td><em>angry <strong>with</strong></em> (zły na kogoś)</td></tr>
+<tr><td><em>belong <strong>to</strong></em> (należeć do)</td><td><em>different <strong>from</strong></em> (inny niż)</td></tr>
+<tr><td><em>depend <strong>on</strong></em> (zależeć od)</td><td><em>tired <strong>of</strong></em> (zmęczony czymś)</td></tr>
+</tbody></table></div>
+<p>Najwięcej punktów ginie przy trzech parach: <em>listen <strong>to</strong> music</em> (po polsku bez przyimka), <em>depends <strong>on</strong></em> (nie „from”) i <em>good <strong>at</strong> maths</em> (nie „in”).</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">8</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>in Monday</em></td><td class="col-ok" data-label="Poprawa"><em>on Monday</em></td><td data-label="Dlaczego">Dzień: on.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>on the next week</em></td><td class="col-ok" data-label="Poprawa"><em>next week</em></td><td data-label="Dlaczego">Przed next nie ma przyimka.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I listen music.</em></td><td class="col-ok" data-label="Poprawa"><em>I listen to music.</em></td><td data-label="Dlaczego">Listen zawsze z to.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’m good in English.</em></td><td class="col-ok" data-label="Poprawa"><em>I’m good at English.</em></td><td data-label="Dlaczego">Stałe połączenie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It depends from you.</em></td><td class="col-ok" data-label="Poprawa"><em>It depends on you.</em></td><td data-label="Dlaczego">Kalka z „zależy od”.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’ve lived here since five years.</em></td><td class="col-ok" data-label="Poprawa"><em>for five years</em></td><td data-label="Dlaczego">Pięć lat to długość.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>We arrived to London.</em></td><td class="col-ok" data-label="Poprawa"><em>We arrived in London.</em></td><td data-label="Dlaczego">Arrive nie łączy się z to.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>on the photo</em></td><td class="col-ok" data-label="Poprawa"><em>in the photo, in the picture</em></td><td data-label="Dlaczego">Na zdjęciu: in.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Przyimek trzeba przetłumaczyć z polskiego.</p><p class="myth-ok"><span>Poprawnie</span>Najczęściej właśnie stąd bierze się błąd.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>On the weekend to błąd.</p><p class="myth-ok"><span>Poprawnie</span>To forma amerykańska. Brytyjska, uczona w szkole, to at the weekend.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Under i below znaczą zawsze to samo.</p><p class="myth-ok"><span>Poprawnie</span>Under to bezpośrednio pod czymś, below ogólnie niżej.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">9</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Przyimki</span><ul><li><span>czas</span><ul><li><span>in, on, at</span></li><li><span>for, since, during</span></li><li><span>by, until, ago</span></li><li><span>nic: next, last, this, every</span></li></ul></li><li><span>miejsce</span><ul><li><span>in, on, at</span></li><li><span>under, above, behind</span></li><li><span>next to, between, in front of</span></li></ul></li><li><span>ruch</span><ul><li><span>to, into, across, through</span></li><li><span>by bus, on foot</span></li></ul></li><li><span>przyklejone</span><ul><li><span>wait for, listen to</span></li><li><span>good at, afraid of</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">10</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–6)</span>
+<p>Uzupełnij przyimkami. Jeśli przyimek jest zbędny, wpisz kreskę.</p>
+<p><em>Our school trip starts (1) ___ Thursday (2) ___ 7 a.m. We’re meeting (3) ___ the station. We’re going to stay (4) ___ Gdańsk (5) ___ three days. (6) ___ last year we went to the mountains.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>1 <em>on</em>, 2 <em>at</em>, 3 <em>at</em>, 4 <em>in</em>, 5 <em>for</em>, 6 –. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–4)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>My little brother is ______ (boi się) dogs.</em></p>
+<p>b) <em>I’m ______ (czekam na) my friend.</em></p>
+<p>c) <em>There’s a shop ______ (obok) my house.</em></p>
+<p>d) <em>I was born ______ (w lutym).</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>a) <em>afraid of</em> (<em>scared of</em>), b) <em>waiting for</em>, c) <em>next to</em>, d) <em>in February</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa. Najwyżej 4 wyrazy.</p>
+<p>a) <em>She plays chess very well.</em> <strong>GOOD</strong> → <em>She is very ______ chess.</em></p>
+<p>b) <em>I started learning English in 2019.</em> <strong>SINCE</strong> → <em>I have learned English ______.</em></p>
+<p>c) <em>The bank is behind the cinema.</em> <strong>FRONT</strong> → <em>The cinema is ______ the bank.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>good at (playing)</em>, b) <em>since 2019</em>, c) <em>in front of</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–4)</span>
+<p>Popraw po jednym błędzie w zdaniu.</p>
+<p>a) <em>Let’s meet in the bus stop.</em></p>
+<p>b) <em>We go to school with bus.</em></p>
+<p>c) <em>What are you looking on? Is it a new phone?</em></p>
+<p>d) <em>The film finishes on midnight.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>at the bus stop</em>, b) <em>by bus</em>, c) <em>looking at</em>, d) <em>at midnight</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–5)</span>
+<p>Opisz w pięciu zdaniach zdjęcie albo swój pokój. Użyj pięciu różnych przyimków miejsca.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>In the photo there is a small kitchen. A cat is sitting on the table. There’s a bowl next to the cat. A boy is standing behind the table. Under the table I can see a dog.</em> Po <strong>1 pkt</strong> za zdanie z poprawnym przyimkiem.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">11</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>On time, in time, at the end, in the end <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<ul>
+<li><strong><em>on time</strong></em> = punktualnie: <em>The train left <strong>on time</strong>.</em></li>
+<li><strong><em>in time</strong></em> = zdążyć: <em>We arrived just <strong>in time</strong> for dinner.</em></li>
+<li><strong><em>at the end of</strong></em> = na końcu czegoś: <em>at the end of the film</em></li>
+<li><strong><em>in the end</strong></em> = ostatecznie: <em>In the end, we stayed at home.</em></li>
+</ul>
+<p><strong>Pułapka:</strong> w opowiadaniu i na blogu „w końcu” to zwykle <em>in the end</em> albo <em>finally</em>, a nie <em>at the end</em>.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (5 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Uzupełnij: <em>(1) ___ the beginning I was angry (2) ___ my sister, but (3) ___ the end we laughed (4) ___ it. She apologised (5) ___ breaking my phone.</em></p>
+<p><strong>Rozwiązanie.</strong> 1 <em>At</em>, 2 <em>with</em>, 3 <em>in</em>, 4 <em>about</em> (<em>at</em>), 5 <em>for</em>.</p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> po przyimku czasownik dostaje <strong>-ing</strong>: <em>for breaking</em>.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Jest nazwa dnia, więc on."><h5>1. <em>My birthday party is ______ Saturday afternoon.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">in</button><button type="button" class="quiz-opt" data-a="3">for</button><button type="button" class="quiz-opt" data-a="2">at</button><button type="button" class="quiz-opt" data-a="0">on</button></div></div><div class="quiz-q" data-ok="0" data-fb="Interested in."><h5>2. <em>I’m really interested ______ space.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">with</button><button type="button" class="quiz-opt" data-a="1">on</button><button type="button" class="quiz-opt" data-a="0">in</button><button type="button" class="quiz-opt" data-a="2">about</button></div></div><div class="quiz-q" data-ok="0" data-fb="Wtorek to początek, a nie długość."><h5>3. <em>She has been ill ______ Tuesday.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">since</button><button type="button" class="quiz-opt" data-a="2">during</button><button type="button" class="quiz-opt" data-a="3">by</button><button type="button" class="quiz-opt" data-a="1">for</button></div></div><div class="quiz-q" data-ok="0" data-fb="Miasto: arrive in. Północ to punkt: at."><h5>4. „Oni przyjechali do Warszawy o północy”.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">They arrived in Warsaw on midnight.</button><button type="button" class="quiz-opt" data-a="3">They arrived at Warsaw in midnight.</button><button type="button" class="quiz-opt" data-a="1">They arrived to Warsaw at midnight.</button><button type="button" class="quiz-opt" data-a="0">They arrived in Warsaw at midnight.</button></div></div><div class="quiz-q" data-ok="0" data-fb="On oznaczałoby, że dotyka stołu."><h5>5. Piłka wisi w powietrzu nad stołem. Powiesz</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">above the table</button><button type="button" class="quiz-opt" data-a="3">in front of the table</button><button type="button" class="quiz-opt" data-a="1">on the table</button><button type="button" class="quiz-opt" data-a="2">under the table</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>at the weekend</dt><dd>w weekend</dd></div><div class="def-item"><dt>at midnight</dt><dd>o północy</dd></div><div class="def-item"><dt>on foot</dt><dd>pieszo</dd></div><div class="def-item"><dt>in front of</dt><dd>przed (miejsce)</dd></div><div class="def-item"><dt>opposite</dt><dd>naprzeciwko</dd></div><div class="def-item"><dt>on the second floor</dt><dd>na drugim piętrze</dd></div><div class="def-item"><dt>be interested in</dt><dd>interesować się</dd></div><div class="def-item"><dt>be afraid of</dt><dd>bać się</dd></div><div class="def-item"><dt>look for</dt><dd>szukać</dd></div><div class="def-item"><dt>belong to</dt><dd>należeć do</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">w poniedziałek</span><span class="back">on Monday</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">w lipcu</span><span class="back">in July</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">w nocy</span><span class="back">at night</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">w piątek wieczorem</span><span class="back">on Friday evening</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">w przyszłym tygodniu</span><span class="back">next week</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">od pięciu lat</span><span class="back">for five years</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">od poniedziałku</span><span class="back">since Monday</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">w autobusie</span><span class="back">on the bus</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">na zdjęciu</span><span class="back">in the photo</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">słuchać muzyki</span><span class="back">listen to music</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">dobry z matematyki</span><span class="back">good at maths</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">zależy od pogody</span><span class="back">it depends on the weather</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">przyjechać do Londynu</span><span class="back">arrive in London</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">pieszo</span><span class="back">on foot</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">bądź w domu najpóźniej o dziewiątej</span><span class="back">be home by nine</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">w końcu, ostatecznie</span><span class="back">in the end</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">15</span> Mosty i ciekawostki</div>
+<p><strong>Polski:</strong> nasze przyimki też płatają figle obcokrajowcom: <strong>w</strong> Polsce, ale <strong>na</strong> Ukrainie lub <strong>w</strong> Ukrainie, <strong>w</strong> kinie, ale <strong>na</strong> poczcie. <strong>Geografia:</strong> <em>on the coast, in the mountains, on an island</em>. <strong>Egzamin:</strong> opis zdjęcia zaczynaj od <em>In the picture I can see…</em></p>
+<div class="card card-extra">
+<span class="card-label">On the Moon</span>
+<p>Astronauci są <em>on the Moon</em>, bo stoją na powierzchni, ale statek leci <em>in space</em>, bo kosmos otacza go ze wszystkich stron.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Parter i pierwsze piętro</span>
+<p>W Wielkiej Brytanii <em>first floor</em> to pierwsze piętro, a parter to <em>ground floor</em>. W Stanach <em>first floor</em> to już parter. Umawiając się w hotelu, lepiej zapytaj.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">On the bus od koni</span>
+<p>Jedno z wyjaśnień, dlaczego mówi się <em>on a bus</em>, sięga dawnych pojazdów: na wóz i na konia wsiadało się na wierzch. Pewności nie ma, ale obraz pomaga zapamiętać.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
+<ul>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”: rodzaje przyimków (streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>Ta sama lekcja w wersji roboczej z 2026-10-15: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
+</ul>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
+<ul>
+<li>Przebudowa od zera. Zakres poszerzony o to, czego brakowało wobec informatora: kierunek, środki transportu, przyimki po czasownikach i przymiotnikach, pozostałe przyimki miejsca. Dodane: modele, test, zadania egzaminacyjne, słownik.</li>
+<li>Nowy klocek <code>ang-przyimki</code> (<code>ang_male_slowa.js</code>), zestawy <code>czas</code>, <code>okres</code>, <code>miejsce</code> w <code>ang-wybor</code>.</li>
+</ul>
+</details>
+</details>
+</section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L022.as_like_so_such_too_enough.html"><small>Poprzednia</small>As, like, such as, so, such, too, enough</a><a class="lk-nast" href="ANG.01.L024.zdania_czasowe.html"><small>Następna</small>Zdania czasowe (when, while, before, after, as soon as, until)</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja L023 – Przyimki czasu i miejsca • wersja 1.0 • 2026-10-15</p></footer>
+<footer class="footer"><p>Język angielski · lekcja L023</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    przedimki: {pyt: 'a, an, the czy nic?', z: [
+      ['My sister is ___ engineer.', ['a', 'an', 'nic'], 1, 'Zawód: zawsze a albo an. Engineer zaczyna się od samogłoski.'],
+      ['Can you close ___ window? It’s cold.', ['a', 'the', 'nic'], 1, 'Oboje wiecie, które okno: to w tym pokoju.'],
+      ['I love ___ music.', ['the', 'a', 'nic'], 2, 'Muzyka w ogóle, a nie jakaś konkretna.'],
+      ['We saw ___ film yesterday. It was great.', ['a', 'the', 'an'], 0, 'Pierwszy raz o nim mówisz, rozmówca nie wie, który to film.'],
+      ['Tom plays ___ football every Friday.', ['the', 'nic', 'a'], 1, 'Sporty bez przedimka.'],
+      ['Ola plays ___ piano really well.', ['nic', 'a', 'the'], 2, 'Instrumenty z the.'],
+      ['This is ___ best pizza in town!', ['a', 'the', 'nic'], 1, 'Stopień najwyższy: najlepsza jest tylko jedna, więc the.'],
+      ['Let’s go ___ home.', ['nic', 'to the', 'the'], 0, 'Go home, bez to i bez the.']]},
+    dzwiek: {pyt: 'a czy an? Powiedz na głos.', z: [
+      ['It takes ___ hour.', ['a', 'an'], 1, 'H jest nieme, słyszysz „ałe”: samogłoska.'],
+      ['He goes to ___ university in London.', ['a', 'an'], 0, 'Słyszysz „ju”: dźwięk j to spółgłoska.'],
+      ['She has got ___ old bike.', ['a', 'an'], 1, 'Liczy się słowo zaraz po przedimku: old, a nie bike.'],
+      ['We need ___ new umbrella.', ['a', 'an'], 0, 'Zaraz po przedimku stoi new. Bez niego byłoby: an umbrella.'],
+      ['I had ___ egg for breakfast.', ['a', 'an'], 1, 'Egg zaczyna się od samogłoski.'],
+      ['It was ___ European project.', ['a', 'an'], 0, 'European wymawiasz przez „ju”, tak jak university.']]},
+    czas: {pyt: 'at, on, in czy nic?', z: [
+      ['The lesson starts ___ half past eight.', ['on', 'at', 'in'], 1, 'Godzina to punkt: at.'],
+      ['My birthday is ___ 3rd May.', ['in', 'at', 'on'], 2, 'Data to konkretny dzień: on. Sam miesiąc byłby z in.'],
+      ['We go skiing ___ winter.', ['in', 'on', 'at'], 0, 'Pora roku to długi okres: in.'],
+      ['What are you doing ___ next weekend?', ['on', 'at', 'nic'], 2, 'Przed next, last, this i every nie ma przyimka.'],
+      ['I can’t sleep ___ night.', ['in', 'at', 'on'], 1, 'Wyjątek: in the morning, ale at night.'],
+      ['We met ___ Friday evening.', ['on', 'in', 'at'], 0, 'Jest nazwa dnia, więc on, choć sam wieczór to in the evening.'],
+      ['He was born ___ 2013.', ['at', 'on', 'in'], 2, 'Rok: in.']]},
+    okres: {pyt: 'for, since, during, by czy until?', z: [
+      ['I’ve known her ___ 2020.', ['for', 'since', 'during'], 1, 'Rok 2020 to początek: since.'],
+      ['I’ve known her ___ six years.', ['for', 'since', 'during'], 0, 'Sześć lat to długość: for.'],
+      ['My phone rang ___ the film.', ['for', 'by', 'during'], 2, 'W trakcie filmu: during i nazwa wydarzenia.'],
+      ['The shop is open ___ 8 p.m.', ['by', 'until', 'since'], 1, 'Cały czas otwarty, aż do ósmej: until.'],
+      ['Finish your project ___ Monday, please.', ['until', 'for', 'by'], 2, 'Najpóźniej w poniedziałek: by. To termin.']]},
+    miejsce: {pyt: 'Który przyimek?', z: [
+      ['There’s a spider ___ the wall!', ['in', 'on', 'at'], 1, 'Ściana to powierzchnia: on.'],
+      ['Dad is ___ the car.', ['in', 'on', 'at'], 0, 'W aucie siedzisz jak w pudełku: in.'],
+      ['I read a book ___ the bus.', ['in', 'at', 'on'], 2, 'Do autobusu, pociągu i samolotu się wsiada i można w nich chodzić: on.'],
+      ['Let’s meet ___ the bus stop.', ['on', 'at', 'in'], 1, 'Przystanek jako punkt spotkania: at.'],
+      ['My grandparents live ___ a small village.', ['in', 'at', 'on'], 0, 'Miejscowość ma granice: in.'],
+      ['Our flat is ___ the third floor.', ['in', 'at', 'on'], 2, 'Piętro: on.'],
+      ['The bank is ___ the school and the cinema.', ['next', 'between', 'behind of'], 1, 'Między dwiema rzeczami: between … and ….']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[1][z[2]] === 'nic' ? z[0].replace('___', '<b style="color:' + OK + '" title="bez wyrazu">–</b>') : z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+/* Angielski, małe słowa:
+   ang-przedimek  drzewo decyzji: trzy pytania prowadzą do a, an, the albo braku przedimka
+   ang-przyimki {m="miejsce"|"czas"}  piłka i pudełko (osiem położeń) albo trzy ramki czasu: in, on, at */
+(function () {
+  var OK = '#15803d', NIEB = '#1d4ed8', POM = '#b45309', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  var D = {
+    s: ['Czy rozmówca wie, o którą rzecz chodzi?', 'Bo widzi ją, już o niej mówiliście, jest jedyna albo najlepsza.', 'the', 'p'],
+    p: ['Czy to jedna rzecz, którą da się policzyć?', 'dog, idea, job: tak. water, music, dogs: nie.', 'd', 'nic'],
+    d: ['Czy następne słowo zaczyna się od samogłoski, gdy je wymawiasz?', 'Słuchaj, nie patrz: hour tak, university nie.', 'an', 'a']};
+  var R = {
+    the: ['the', 'ta konkretna', ['Close <b>the</b> door, please.', '<b>The</b> sun is shining.', 'It’s <b>the</b> best film ever.']],
+    nic: ['bez przedimka', 'rzeczy w ogóle, liczba mnoga, niepoliczalne', ['I like <b>dogs</b>.', '<b>Water</b> is important.', 'She likes <b>music</b>.']],
+    an: ['an', 'jakaś jedna, słychać samogłoskę', ['<b>an</b> apple', '<b>an</b> hour', '<b>an</b> old house']],
+    a: ['a', 'jakaś jedna, słychać spółgłoskę', ['<b>a</b> dog', '<b>a</b> university', '<b>a</b> new idea']]};
+  KLOCKI.def('ang-przedimek', {
+    opis: 'Wybór przedimka przez trzy pytania.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="h"></div><div class="z" aria-live="polite" style="' + RAMKA + '"></div><div class="b" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); } var dr = [];
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b); }
+      function idz(k) {
+        q('h').innerHTML = dr.map(function (x) { return '<div style="font-size:14px;margin:3px 0;padding-left:9px;border-left:3px solid ' + (x[1] ? OK : POM) + '">' + D[x[0]][0] + ' <b>' + (x[1] ? 'Tak' : 'Nie') + '</b></div>'; }).join(''); q('b').textContent = '';
+        if (D[k]) { q('z').innerHTML = '<b>' + D[k][0] + '</b><div style="font-size:14.5px;color:var(--text-soft,#51606e)">' + D[k][1] + '</div>'; guz('Tak', function () { dr.push([k, 1]); idz(D[k][2]); }); guz('Nie', function () { dr.push([k, 0]); idz(D[k][3]); }); }
+        else { q('z').innerHTML = '<div style="font-size:26px;font-weight:800;color:' + NIEB + '">' + R[k][0] + '</div><div>' + R[k][1] + '</div><ul lang="en" style="margin:6px 0 0;padding-left:20px">' + R[k][2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; guz('Od początku', function () { dr = []; idz('s'); }); }
+        if (dr.length && D[k]) guz('Cofnij', function () { var x = dr.pop(); idz(x[0]); });
+      }
+      idz('s');
+    }
+  });
+
+  /* położenie piłki: [cx, cy, za pudełkiem, drugi obiekt], zdanie, polski */
+  var P = [['in', 160, 128, 1, 'The ball is <b>in</b> the box.', 'w pudełku'], ['on', 160, 80, 0, 'The ball is <b>on</b> the box.', 'na pudełku, dotyka go'], ['above', 160, 30, 0, 'The ball is <b>above</b> the box.', 'nad pudełkiem, nie dotyka'], ['under', 160, 176, 0, 'The ball is <b>under</b> the box.', 'pod pudełkiem'], ['next to', 236, 142, 0, 'The ball is <b>next to</b> the box.', 'obok pudełka'], ['behind', 202, 90, 2, 'The ball is <b>behind</b> the box.', 'za pudełkiem'], ['in front of', 160, 152, 0, 'The ball is <b>in front of</b> the box.', 'przed pudełkiem'], ['between', 160, 142, 3, 'The ball is <b>between</b> the boxes.', 'między pudełkami']];
+  var C = [
+    {k: 'in', n: 'długi okres', w: ['in July', 'in summer', 'in 2026', 'in the morning'], u: 'Miesiące, pory roku, lata i części dnia.'},
+    {k: 'on', n: 'jeden dzień', w: ['on Monday', 'on 3rd May', 'on my birthday', 'on Friday evening'], u: 'Dni tygodnia i daty. Nazwa dnia wygrywa: on Friday evening.'},
+    {k: 'at', n: 'punkt', w: ['at 7 o’clock', 'at noon', 'at night', 'at Christmas'], u: 'Godziny i momenty. Do zapamiętania: at night, at Christmas, at the weekend.'}];
+  KLOCKI.def('ang-przyimki', {
+    opis: 'Przyimki miejsca na rysunku piłki i pudełka albo przyimki czasu w trzech ramkach.', domyslne: {m: 'miejsce'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="c"></div><svg viewBox="0 0 320 200" role="img" style="width:100%;max-width:420px;display:block;margin:8px auto"></svg><div class="w" aria-live="polite" style="' + RAMKA + '"></div>';
+      function q(x) { return host.querySelector(x); } var i = 0, T = String(opc.m) === 'czas' ? C : P, G = 'stroke="#5b4630" stroke-width="2" stroke-linejoin="round"';
+      var ch = T.map(function (x, j) { var c = KLOCKI.ui.chip(x.k || x[0], !j, function () { i = j; ch.forEach(function (d, n) { KLOCKI.ui.zaznacz(d, n === i); }); rys(); }); c.lang = 'en'; q('.c').appendChild(c); return c; });
+      function pud(x, y, s, otw) { return '<path d="M' + x + ' ' + y + ' l14 -16 h' + s + ' l-14 16 z" fill="' + (otw ? '#8a6a45' : '#e0c39a') + '" ' + G + '/><path d="M' + (x + s) + ' ' + y + ' l14 -16 v56 l-14 16 z" fill="#b98f5e" ' + G + '/>' + (otw ? '' : '') + '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="56" fill="#cfa877" ' + G + '/>'; }
+      function pil(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M' + (x - 9) + ' ' + (y - 6) + ' q5 -7 11 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>'; }
+      function rys() {
+        var x = T[i], s = '';
+        if (T === P) {
+          var m = x[3], pod = x[0] === 'under', y = pod ? 92 : 102; s = pod ? '<path d="M112 148 v44 M206 148 v44 M211 134 v42" stroke="#5b4630" stroke-width="5" stroke-linecap="round"/>' : '<line x1="20" x2="300" y1="159" y2="159" stroke="var(--text-soft,#8795a1)" stroke-width="2"/>';
+          if (m === 3) s += pud(48, 102, 68) + pud(196, 102, 68) + pil(x[1], x[2]);
+          else if (m === 1) s += '<path d="M114 86 h92 v-0 l-14 16 h-92 z" fill="#8a6a45" ' + G + ' transform="translate(8,0)"/>' + pil(158, 92) + '<rect x="108" y="102" width="92" height="56" fill="#cfa877" ' + G + '/><path d="M200 102 l14 -16 v56 l-14 16 z" fill="#b98f5e" ' + G + '/>';
+          else if (m === 2) s += pil(x[1], 78) + pud(108, y, 92); else s += pud(108, y, 92) + pil(x[1], x[2]);
+          q('svg').setAttribute('aria-label', 'Czerwona piłka ' + x[5]); q('.w').innerHTML = '<div lang="en" style="font-size:18px">' + x[4] + '</div><div>Piłka jest ' + x[5] + '.</div>';
+        } else {
+          [[10, 8, 300, 184, '#dbeafe', 'in'], [62, 48, 196, 118, '#93c5fd', 'on'], [122, 84, 76, 56, '#1d4ed8', 'at']].forEach(function (r, j) { s += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="12" fill="' + r[4] + '" stroke="' + (j === i ? '#b45309' : '#1e3a8a') + '" stroke-width="' + (j === i ? 6 : 1.5) + '"/><text x="' + (j < 2 ? r[0] + 16 : 160) + '" y="' + (j < 2 ? r[1] + 28 : 120) + '" font-size="' + (j < 2 ? 21 : 25) + '" font-weight="800" ' + (j < 2 ? '' : 'text-anchor="middle"') + ' fill="' + (j === 2 ? '#fff' : '#17202b') + '">' + r[5] + '</text>'; });
+          s += '<text x="68" y="35" font-size="15" fill="#17202b">rok, miesiąc, pora</text><text x="118" y="76" font-size="15" fill="#17202b">dzień, data</text><text x="160" y="160" text-anchor="middle" font-size="14" fill="#17202b">godzina</text>';
+          q('svg').setAttribute('aria-label', 'Trzy ramki jedna w drugiej: in największa, on średnia, at najmniejsza'); q('.w').innerHTML = '<b><span lang="en">' + x.k + '</span>: ' + x.n + '.</b> ' + x.u + '<div lang="en" style="margin-top:4px">' + x.w.map(function (w) { return '<span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border-radius:8px;border:1px solid var(--border,#cfd6dd)">' + w + '</span>'; }).join('') + '</div>';
+        }
+        q('svg').innerHTML = s;
+      }
+      rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

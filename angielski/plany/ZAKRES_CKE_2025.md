@@ -15,4 +15,4 @@ Struktury spoza listy mogą się pojawić w tekstach do słuchania i czytania, a
 
 **Środki językowe na egzaminie:** wybór odpowiedzi, dobieranie, luki, parafraza zdań, tłumaczenie fragmentów, układanie zdania z podanych wyrazów.
 
-**Kolejność przebudowy lekcji:** L013, L014 (zrobione 2026-12-23) → L009, L023, L010, L012, L025, L015, L008, L011, L018, L024, L022, L020, L006. Na końcu, jako rozszerzenie: L016, L017, L019, L021.
+**Kolejność przebudowy lekcji:** L013, L014, L009, L023 (zrobione 2026-12-23) → L010, L012, L025, L015, L008, L011, L018, L024, L022, L020, L006. Na końcu, jako rozszerzenie: L016, L017, L019, L021.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L009 · Przedimki</title>
+<title>ANG-L009 · Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,628 +715,686 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L009 Przedimki</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L009 Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L009</div><h1>Przedimki</h1><p class="lead">A/an, the, zero article; stałe połączenia; nazwy geograficzne.</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel lekcji</a><a class="toc-link" href="#s2">1. Zanim zaczniesz – szybki test</a><a class="toc-link" href="#s3">2. A / An</a><a class="toc-link" href="#s4">3. The</a><a class="toc-link" href="#s5">4. Zero Article (brak przedimka)</a><a class="toc-link" href="#s6">5. Stałe połączenia – do nauki na pamięć</a><a class="toc-link" href="#s7">6. School vs The school – kluczowa różnica</a><a class="toc-link" href="#s8">7. Home vs The home</a><a class="toc-link" href="#s9">8. Bed vs The bed</a><a class="toc-link" href="#s10">9. A/An vs The – porównanie</a><a class="toc-link" href="#s11">10. The vs Zero Article – porównanie</a><a class="toc-link" href="#s12">11. Nazwy geograficzne – zasady</a><a class="toc-link" href="#s13">12. Pułapki dla Polaków – najczęstsze błędy</a><a class="toc-link" href="#s14">13. Zadania egzaminacyjne (E8)</a><a class="toc-link" href="#s15">14. Tekst z lukami</a><a class="toc-link" href="#s16">15. Tłumaczenie fragmentów zdań</a><a class="toc-link" href="#s17">16. Master – Wyjaśnij dlaczego</a><a class="toc-link" href="#s18">17. Speaking – Dialogi w parach</a><a class="toc-link" href="#s19">18. Podsumowanie</a><a class="toc-link" href="#s20">19. Fiszki</a><a class="toc-link" href="#s21">20. FAQ – najczęstsze wątpliwości</a><a class="toc-link" href="#s22">21. Odnośniki do powiązanych lekcji</a><a class="toc-link" href="#s23">22. Test wyjściowy – sprawdź swój postęp</a></nav></details>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L009</div><h1>Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł</h1><p class="lead">Po polsku mówisz „widzę psa” i już. Anglik chce jeszcze wiedzieć: jakiegoś czy tego? Trzy pytania wystarczą, żeby prawie zawsze trafić.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">LUKI I TŁUMACZENIA</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: przedimek nieokreślony, określony i zerowy; nazwy geograficzne jako rozszerzenie</span><span><b>Powiązania:</b> rzeczownik policzalny i niepoliczalny (L008), stopniowanie przymiotników (L010), there is i some, any (L025), przyimki (L023)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — palec wskazujący</a><a class="toc-link" href="#dzwiek">2. a czy an? Zamknij oczy</a><a class="toc-link" href="#the">3. Kiedy the</a><a class="toc-link" href="#aan">4. Kiedy a, an</a><a class="toc-link" href="#nic">5. Kiedy nic</a><a class="toc-link" href="#pary">6. Stałe pary</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#mapa">8. Mapa pojęć</a><a class="toc-link" href="#zadania">9. Zadania</a><a class="toc-link" href="#konkurs">10. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">11. Test</a><a class="toc-link" href="#slownik">12. Słownik</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">15. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
+<ol>
+<li><strong>a / an</strong> = jakiś jeden. <strong>the</strong> = ten konkretny. <strong>nic</strong> = w ogóle.</li>
+<li><em>a</em> czy <em>an</em>: decyduje <strong>dźwięk</strong>, a nie litera (<em>an hour, a university</em>).</li>
+<li>Zawód zawsze z <em>a / an</em>: <em>She is <strong>a</strong> doctor.</em></li>
+<li>Pierwszy raz <em>a</em>, drugi raz <em>the</em>: <em>I saw <strong>a</strong> dog. <strong>The</strong> dog was big.</em></li>
+<li><strong>the</strong> przy najlepszym i jedynym: <em>the best, the first, the sun</em>.</li>
+<li><strong>Instrumenty</strong> z <em>the</em> (<em>play the guitar</em>), <strong>sporty</strong> bez (<em>play football</em>).</li>
+<li>Bez przedimka: języki, posiłki, <em>go home, go to school, go to bed, at work</em>.</li>
+<li><em>a / an</em> nigdy nie stoi przy liczbie mnogiej ani przy <em>water, music, information</em>.</li>
+</ol>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>przedimek</strong></td><td>małe słowo przed rzeczownikiem</td><td><em>a, an, the</em></td></tr>
+<tr><td><strong>policzalny</strong></td><td>można powiedzieć: jeden, dwa, trzy</td><td><em>dog, apple</em></td></tr>
+<tr><td><strong>niepoliczalny</strong></td><td>nie da się policzyć na sztuki</td><td><em>water, music, homework</em></td></tr>
+<tr><td><strong>uogólnienie</strong></td><td>mówisz o wszystkich naraz</td><td><em>Dogs are friendly.</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Które słowa są niepoliczalne: <em>chair, money, egg, information, bread</em>?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>money, information, bread</em>. Po polsku „dwie informacje” brzmi normalnie, ale angielskie <em>information</em> nie ma liczby mnogiej.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — palec wskazujący</div>
+<p>Wchodzisz do schroniska. Mówisz: „Chcę psa”. Pracownik pyta: „Którego?”. Jeszcze nie wiesz. Po prostu <strong>jakiegoś</strong>: <em>I want <strong>a</strong> dog.</em></p>
+<p>Potem jeden podbiega i liże ci rękę. Pokazujesz palcem: „Chcę <strong>tego</strong> psa!”. <em>I want <strong>the</strong> dog.</em> Teraz obaj wiecie, o którym mowa.</p>
+<p>A gdy w drodze do domu mówisz: „Lubię psy”, nie chodzi ci ani o jakiegoś, ani o tego. Chodzi o psy <strong>w ogóle</strong>: <em>I like dogs.</em> Bez niczego.</p>
+<p>Cały temat to te trzy sytuacje:</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>Myśl</th><th>Po angielsku</th></tr></thead>
+<tbody>
+<tr><td><strong>jakiś</strong></td><td>jeden z wielu, nieważne który</td><td><em>a dog</em></td></tr>
+<tr><td><strong>ten</strong></td><td>wiemy, który</td><td><em>the dog</em></td></tr>
+<tr><td><strong>w ogóle</strong></td><td>wszystkie, samo zjawisko</td><td><em>dogs, music</em></td></tr>
+</tbody></table></div>
+<p>Polski też to potrafi, tylko innymi sposobami. „<strong>Pies</strong> wszedł do pokoju” to raczej ten znany. „Do pokoju wszedł <strong>pies</strong>” to raczej jakiś. My zmieniamy kolejność, a Anglicy używają przedimka.</p>
+<figure class="lk-fig" data-klocek="ang-przedimek" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Odpowiedz na trzy pytania</figcaption></figure>
+<!-- OPIS: Drzewo decyzji pokazywane krok po kroku. Pierwsze pytanie: czy rozmówca wie, o którą rzecz chodzi. Tak prowadzi do the. Nie prowadzi do pytania, czy to jedna rzecz policzalna; odpowiedź nie oznacza brak przedimka. Tak prowadzi do pytania o dźwięk: samogłoska daje an, spółgłoska a. Przy wyniku są trzy przykłady, a wyżej zostaje droga odpowiedzi. Przyciski Tak, Nie, Cofnij i Od początku. Wniosek: najpierw pytaj o konkretność, dopiero potem o dźwięk. -->
+<p>Przejdź drzewo dla: <em>(dyrektor naszej szkoły)</em>, <em>(jajko na śniadanie)</em>, <em>(szczęście)</em>.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><strong><em>the</strong> headteacher</em> (jest jeden, wiadomo który), <strong><em>an</strong> egg</em>, <em>happiness</em> bez przedimka.</p>
+</details>
+</section>
+<section id="dzwiek">
+<div class="part-heading"><span class="part-num">2</span> a czy an? Zamknij oczy</div>
+<p>Zdecyduj <strong>uchem</strong>. <em>An</em> pojawia się po to, żeby dwie samogłoski się nie zderzyły: spróbuj szybko powiedzieć <em>a apple</em>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Piszesz</th><th>Słyszysz na początku</th><th>Przedimek</th></tr></thead>
+<tbody>
+<tr><td><em>hour, honest</em></td><td>samogłoskę (h jest nieme)</td><td><em>an hour</em></td></tr>
+<tr><td><em>university, uniform, European</em></td><td>„ju”</td><td><em>a university</em></td></tr>
+<tr><td><em>umbrella, uncle</em></td><td>„a”</td><td><em>an umbrella</em></td></tr>
+<tr><td><em>one-way ticket</em></td><td>„łan”</td><td><em>a one-way ticket</em></td></tr>
+</tbody></table></div>
+<p>Liczy się słowo <strong>zaraz po</strong> przedimku: <em>an umbrella</em>, ale <em>a <strong>new</strong> umbrella</em>.</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;dzwiek&quot;}"><div class="lk-fig-body"></div><figcaption>a czy an?</figcaption></figure>
+<!-- OPIS: Sześć zdań z luką i dwiema odpowiedziami, a albo an: hour, university, old bike, new umbrella, egg, European project. Po wyborze pojawia się poprawna odpowiedź i wyjaśnienie, jaki dźwięk słychać. Wniosek: decyduje wymowa pierwszego słowa po przedimku. -->
+</section>
+<section id="the">
+<div class="part-heading"><span class="part-num">3</span> Kiedy the</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Dlaczego wiadomo, który</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>już o nim mówiliście</td><td><em>I bought a book. <strong>The</strong> book is about cats.</em></td></tr>
+<tr><td>oboje go widzicie albo znacie</td><td><em>Close <strong>the</strong> door. Where’s <strong>the</strong> toilet?</em></td></tr>
+<tr><td>jest tylko jeden</td><td><strong><em>the</strong> sun, <strong>the</strong> moon, <strong>the</strong> Internet</em></td></tr>
+<tr><td>stopień najwyższy, kolejność</td><td><strong><em>the</strong> best, <strong>the</strong> tallest, <strong>the</strong> first</em></td></tr>
+<tr><td>dopowiadasz, który</td><td><strong><em>the</strong> girl in the red jacket</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="aan">
+<div class="part-heading"><span class="part-num">4</span> Kiedy a, an</div>
+<ul>
+<li>Jeden z wielu: <em>There’s <strong>a</strong> cat on the roof.</em></li>
+<li><strong>Zawód:</strong> <em>My dad is <strong>an</strong> electrician.</em> Po polsku nie ma tu niczego, dlatego to najczęstsza zguba Polaków.</li>
+<li>„Na, za” przy cenach i częstości: <em>twice <strong>a</strong> week, two euros <strong>a</strong> kilo</em>.</li>
+<li>Po <em>what</em> i <em>such</em>: <em>What <strong>a</strong> day! It’s such <strong>a</strong> nice dog.</em></li>
+</ul>
+</section>
+<section id="nic">
+<div class="part-heading"><span class="part-num">5</span> Kiedy nic</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Grupa</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>wszystko w ogóle</td><td><em>I hate spiders. Music helps me relax.</em></td></tr>
+<tr><td>języki i przedmioty</td><td><em>She speaks Spanish. I like biology.</em></td></tr>
+<tr><td>posiłki</td><td><em>We have lunch at one.</em></td></tr>
+<tr><td>sporty i gry</td><td><em>play tennis, play chess</em></td></tr>
+<tr><td>kraje i miasta (większość)</td><td><em>Poland, London</em></td></tr>
+<tr><td>stałe wyrażenia</td><td><em>go home, at home, go to bed, go to school, at work, by bus</em></td></tr>
+</tbody></table></div>
 <div class="card card-understand">
-<span class="card-label">Zapamiętaj: Przedimki — A/AN vs THE</span>
-<p>A/AN = nieoznaczony (nie wiadomo który, pierwszy raz)</p>
-<ul>
-<li>I have a cat. / She's a teacher.</li>
-</ul>
-<p>THE = oznaczony (wiemy który, drugi raz)</p>
-<ul>
-<li>The cat is black. (ten konkretny kot)</li>
-</ul>
-<p>ZERO = bez przedimka (nazwy własne, rzeczy ogólnie)</p>
-<ul>
-<li>Paris, Monday / I like cats</li>
-</ul>
+<span class="card-label">W skrócie — school czy the school?</span>
+<p><em>Tom goes to <strong>school</strong>.</em> Tom się tam uczy. <em>Tom’s mum went to <strong>the school</strong> to talk to a teacher.</em> Mama poszła do <strong>budynku</strong>. Bez przedimka mówisz o tym, <strong>po co</strong> to miejsce jest. Tak samo działają <em>hospital, church, prison, bed</em>.</p>
 </div>
-<!-- UI: PROGRESS -->
-<hr class="lk-hr"/>
-<section id="s1">
-<div class="part-heading"><span class="part-num">0</span> Cel lekcji</div>
-<p>Po tej lekcji:</p>
-<ul>
-<li>poprawnie wybierzesz <strong>a / an / the / brak przedimka</strong>,</li>
-<li>zrozumiesz różnicę między pierwszym a drugim wspomnieniem,</li>
-<li>zastosujesz przedimki w nazwach geograficznych (poziom ambitny),</li>
-<li>użyjesz stałych wyrażeń: <em>go to school, play the guitar, at home</em>,</li>
-<li>unikniesz typowych błędów Polaków na E8.</li>
-</ul>
-<hr class="lk-hr"/>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;przedimki&quot;}"><div class="lk-fig-body"></div><figcaption>Osiem luk ze wszystkiego</figcaption></figure>
+<!-- OPIS: Osiem zdań z luką i trzema odpowiedziami do wyboru spośród a, an, the i nic: zawód, okno, muzyka, film, futbol, pianino, najlepsza pizza, droga do domu. Po wyborze widać poprawne zdanie, przy braku przedimka zieloną kreskę, oraz powód. Na końcu liczba trafień. Wniosek: w każdym zdaniu da się podać jeden konkretny powód. -->
 </section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">1</span> Zanim zaczniesz – szybki test</div>
-<!-- UI: CLOZE --> <!-- UI: CHOICE -->
-<p>Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.</p>
-<ol>
-<li>Uzupełnij: przed dźwiękiem samogłoskowym używamy ______ ; przed dźwiękiem spółgłoskowym używamy ______</li>
-<li>Kiedy używamy <em>the</em>?</li>
-<li>Kiedy nie używamy żadnego przedimka?</li>
-<li>Uzupełnij zdania: I have ______ apple. ______ apple is red. I like ______ chocolate.</li>
-<li>Jak powiesz po angielsku: gram na gitarze → ______ ; chodzę do szkoły → ______ ; jestem w domu → ______</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>an / a</li>
-<li>gdy rzecz jest znana, jedyna lub wspomniana wcześniej</li>
-<li>w uogólnieniach, przy językach, posiłkach, school/home/bed/work</li>
-<li>an / The / –</li>
-<li>play the guitar / go to school / be at home</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">2</span> A / An</div>
-<p>[POZIOM E8]</p>
-<p><strong>DLACZEGO przedimki A / THE?</strong></p>
-<p>Po polsku: "Widzę psa" — wszyscy wiedzą, o którym psie mówimy (każdy pies jest taki sam w znaczeniu linguistycznym).
-W angielskim:</p>
-<ul>
-<li><em>I saw a dog.</em> — JAKIŚ pies (nie wiesz, który)</li>
-<li><em>I saw the dog.</em> — TEN pies (wszyscy wiemy, który)</li>
-</ul>
-<p>Przedimki A/THE to system do pokazania: "czy to coś znane czy nieznane?".</p>
-<h3>2.1. Kiedy używamy a / an?</h3>
-<ul>
-<li>przed rzeczownikiem <strong>policzalnym</strong> w <strong>liczbie pojedynczej</strong>,</li>
-<li>gdy <strong>wspominamy rzecz po raz pierwszy</strong>,</li>
-<li>gdy mówimy o <strong>jednej z wielu</strong> rzeczy.</li>
-</ul>
-<h3>2.2. Dźwięk, nie litera – kluczowa zasada</h3>
-<p>Wybieramy <strong>a</strong> lub <strong>an</strong> na podstawie <strong>pierwszego wymawianego dźwięku</strong>.</p>
+<section id="pary">
+<div class="part-heading"><span class="part-num">6</span> Stałe pary</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przedimek</th><th>Kiedy?</th><th>Przykład</th></tr></thead>
+<thead><tr><th>Z the</th><th>Bez the</th></tr></thead>
 <tbody>
-<tr><td><strong>a</strong></td><td>dźwięk spółgłoskowy</td><td>a book, a university (/juː/)</td></tr>
-<tr><td><strong>an</strong></td><td>dźwięk samogłoskowy</td><td>an apple, an hour, an honest person</td></tr>
+<tr><td><em>play <strong>the</strong> guitar</em></td><td><em>play football</em></td></tr>
+<tr><td><em>in <strong>the</strong> morning</em></td><td><em>at night</em></td></tr>
+<tr><td><em>go to <strong>the</strong> cinema</em></td><td><em>go to school</em></td></tr>
+<tr><td><em>listen to <strong>the</strong> radio</em></td><td><em>watch TV</em></td></tr>
+<tr><td><em>at <strong>the</strong> weekend</em></td><td><em>on Saturday</em></td></tr>
+<tr><td><em>in <strong>the</strong> countryside</em></td><td><em>in town</em></td></tr>
 </tbody></table></div>
-<!-- UI: AUDIO --> *a book / an apple / a university / an hour*
-<h3>2.3. Najczęstsze pułapki</h3>
+<p>Ucz się ich <strong>razem z czasownikiem</strong>, jak jednego słowa.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She is doctor.</em></td><td class="col-ok" data-label="Poprawa"><em>She is a doctor.</em></td><td data-label="Dlaczego">Zawód z a/an.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I like the dogs.</em> (w ogóle)</td><td class="col-ok" data-label="Poprawa"><em>I like dogs.</em></td><td data-label="Dlaczego">Mowa o wszystkich psach.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>He plays guitar well.</em></td><td class="col-ok" data-label="Poprawa"><em>He plays the guitar well.</em></td><td data-label="Dlaczego">Na egzaminie instrument z the.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I need an information.</em></td><td class="col-ok" data-label="Poprawa"><em>I need some information.</em></td><td data-label="Dlaczego">Niepoliczalne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It’s best day of my life.</em></td><td class="col-ok" data-label="Poprawa"><em>It’s the best day of my life.</em></td><td data-label="Dlaczego">Najlepszy jest jeden.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’m going to the home.</em></td><td class="col-ok" data-label="Poprawa"><em>I’m going home.</em></td><td data-label="Dlaczego">Stałe wyrażenie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She speaks the English.</em></td><td class="col-ok" data-label="Poprawa"><em>She speaks English.</em></td><td data-label="Dlaczego">Języki bez the.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>We saw a elephants.</em></td><td class="col-ok" data-label="Poprawa"><em>We saw elephants.</em></td><td data-label="Dlaczego">Liczba mnoga bez a.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>The znaczy „ten”, więc tłumaczę je zawsze.</p><p class="myth-ok"><span>Poprawnie</span>Na „ten” z naciskiem jest this i that. The po polsku zwykle znika.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Przed samogłoską w pisowni zawsze jest an.</p><p class="myth-ok"><span>Poprawnie</span>Decyduje dźwięk: a university.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Gdy nie wiem, lepiej nic nie pisać.</p><p class="myth-ok"><span>Poprawnie</span>Przy jednej policzalnej rzeczy zawsze coś musi stać: a, the, my, this.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">8</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Przedimki</span><ul><li><span>a, an: jakiś jeden</span><ul><li><span>zawody</span></li><li><span>pierwszy raz</span></li><li><span>dźwięk: an hour, a uniform</span></li></ul></li><li><span>the: ten</span><ul><li><span>znany, drugi raz</span></li><li><span>jedyny, najlepszy</span></li><li><span>instrumenty</span></li></ul></li><li><span>nic: w ogóle</span><ul><li><span>liczba mnoga, niepoliczalne</span></li><li><span>języki, posiłki, sporty</span></li><li><span>home, school, bed</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">9</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–5)</span>
+<p>Wpisz <em>a, an, the</em> albo kreskę (–).</p>
+<p><em>My uncle is (1) ___ actor. He lives in (2) ___ small flat near (3) ___ theatre where he works. He speaks (4) ___ Italian and plays (5) ___ violin.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>1 <em>an</em> (zawód, samogłoska), 2 <em>a</em> (jakieś mieszkanie), 3 <em>the</em> (dopowiedziane, który), 4 –, 5 <em>the</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–4)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>My mum is ______ (pielęgniarką).</em></p>
+<p>b) <em>What time do you ______ (jesz śniadanie)?</em></p>
+<p>c) <em>It was ______ (najlepszy film) this year.</em></p>
+<p>d) <em>Can you ______ (grać na perkusji)?</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>a nurse</em>, b) <em>have breakfast</em> (<em>eat breakfast</em>), c) <em>the best film</em>, d) <em>play the drums</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–4)</span>
+<p>W każdym zdaniu jest jeden błąd z przedimkiem. Popraw.</p>
+<p>a) <em>I waited for a hour.</em></p>
+<p>b) <em>There’s a cat in our garden. A cat is black.</em></p>
+<p>c) <em>I usually go to the bed at ten.</em></p>
+<p>d) <em>The money doesn’t grow on trees.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>an hour</em>, b) <strong><em>The</strong> cat is black</em>, c) <em>go to bed</em>, d) <em>Money doesn’t grow…</em> (pieniądze w ogóle; to przysłowie). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Wyjaśnij różnicę w znaczeniu.</p>
+<p>a) <em>Do you like cheese?</em> / <em>Do you like the cheese?</em></p>
+<p>b) <em>She’s at school.</em> / <em>She’s at the school.</em></p>
+<p>c) <em>I’m looking for a pen.</em> / <em>I’m looking for the pen.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) ser w ogóle / ten, który jemy, b) uczy się tam / jest w budynku, na przykład czeka na dziecko, c) jakikolwiek długopis / konkretny, o którym wiemy. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Opisz swój pokój w czterech zdaniach. Każdą rzecz wymień najpierw z <em>a / an</em>, a potem dopowiedz coś o niej z <em>the</em>.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>There’s a desk by the window. The desk is quite old, but I like it. On the wall there’s a poster. The poster shows my favourite band.</em> Po <strong>1 pkt</strong> za zdanie z poprawnym przedimkiem.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">10</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Nazwy geograficzne <span class="adv-tag">konkurs</span></summary><div class="adv-body">
 <div class="table-wrap"><table>
-<thead><tr><th>Słowo</th><th>Wymowa</th><th>Przedimek</th><th>Dlaczego?</th></tr></thead>
+<thead><tr><th>Z the</th><th>Bez the</th></tr></thead>
 <tbody>
-<tr><td>university</td><td>/juː/</td><td>a</td><td>zaczyna się od /j/</td></tr>
-<tr><td>European</td><td>/jʊə/</td><td>a</td><td>zaczyna się od /j/</td></tr>
-<tr><td>hour</td><td>/aʊə/</td><td>an</td><td>h jest nieme</td></tr>
-<tr><td>honest</td><td>/ɒnɪst/</td><td>an</td><td>h jest nieme</td></tr>
-<tr><td>umbrella</td><td>/ʌm/</td><td>an</td><td>zaczyna się od /ʌ/</td></tr>
+<tr><td>rzeki, morza, oceany: <em>the Vistula, the Baltic Sea</em></td><td>jeziora: <em>Lake Śniardwy</em></td></tr>
+<tr><td>pasma gór: <em>the Tatras, the Alps</em></td><td>pojedyncze szczyty: <em>Rysy, Mount Everest</em></td></tr>
+<tr><td>kraje złożone lub w liczbie mnogiej: <em>the UK, the USA, the Netherlands</em></td><td>pozostałe kraje, kontynenty, miasta</td></tr>
+<tr><td>muzea, hotele, kina: <em>the British Museum</em></td><td>ulice, parki: <em>Oxford Street, Hyde Park</em></td></tr>
 </tbody></table></div>
-<!-- UI: AUDIO --> *a university / an hour / an honest person*
-<h3>2.4. Zawody – zawsze z a / an</h3>
+<p><strong>Sposób:</strong> wiele elementów razem (góry, wyspy, stany) bierze <em>the</em>.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (6 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Uzupełnij: <em>We crossed (1) ___ English Channel by (2) ___ ferry and spent (3) ___ week in (4) ___ UK. We climbed (5) ___ Ben Nevis and swam in (6) ___ Loch Ness.</em></p>
+<p><strong>Rozwiązanie.</strong> 1 <em>the</em>, 2 –, 3 <em>a</em>, 4 <em>the</em>, 5 –, 6 –.</p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> <em>Loch</em> to po szkocku jezioro, a jeziora są bez <em>the</em>. <em>By ferry</em> działa jak <em>by bus</em>.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="H nieme, słychać samogłoskę."><h5>1. <em>Her brother is ______ honest boy.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">a</button><button type="button" class="quiz-opt" data-a="3">(nic)</button><button type="button" class="quiz-opt" data-a="0">an</button><button type="button" class="quiz-opt" data-a="2">the</button></div></div><div class="quiz-q" data-ok="0" data-fb="Mleko w ogóle i niepoliczalne."><h5>2. <em>______ milk is good for children.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">(nic) Milk</button><button type="button" class="quiz-opt" data-a="3">An milk</button><button type="button" class="quiz-opt" data-a="2">A milk</button><button type="button" class="quiz-opt" data-a="1">The milk</button></div></div><div class="quiz-q" data-ok="0" data-fb="Drugi raz, już wiadomo który."><h5>3. <em>I’ve got a hamster. ______ hamster is called Pip.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">A</button><button type="button" class="quiz-opt" data-a="2">An</button><button type="button" class="quiz-opt" data-a="3">(nic)</button><button type="button" class="quiz-opt" data-a="0">The</button></div></div><div class="quiz-q" data-ok="0" data-fb="Instrument z the, sport bez niczego."><h5>4. Które zdanie jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">He plays the guitar and the basketball.</button><button type="button" class="quiz-opt" data-a="0">He plays the guitar and basketball.</button><button type="button" class="quiz-opt" data-a="3">He plays a guitar and a basketball.</button><button type="button" class="quiz-opt" data-a="1">He plays guitar and the basketball.</button></div></div><div class="quiz-q" data-ok="0" data-fb="„Dwa razy w tygodniu”: twice a week."><h5>5. <em>We go to the swimming pool twice ______ week.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">in</button><button type="button" class="quiz-opt" data-a="3">(nic)</button><button type="button" class="quiz-opt" data-a="1">the</button><button type="button" class="quiz-opt" data-a="0">a</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">12</span> Słownik</div>
+<dl><div class="def-item"><dt>article</dt><dd>przedimek</dd></div><div class="def-item"><dt>countable</dt><dd>policzalny</dd></div><div class="def-item"><dt>uncountable</dt><dd>niepoliczalny</dd></div><div class="def-item"><dt>twice a week</dt><dd>dwa razy w tygodniu</dd></div><div class="def-item"><dt>have breakfast</dt><dd>jeść śniadanie</dd></div><div class="def-item"><dt>go to bed</dt><dd>iść spać</dd></div><div class="def-item"><dt>play the drums</dt><dd>grać na perkusji</dd></div><div class="def-item"><dt>in the countryside</dt><dd>na wsi</dd></div><div class="def-item"><dt>some information</dt><dd>informacje, jakieś informacje</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">13</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Ona jest lekarką</span><span class="back">She is a doctor</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">godzina (z przedimkiem)</span><span class="back">an hour</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">mundurek (z przedimkiem)</span><span class="back">a uniform</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Gram na gitarze</span><span class="back">I play the guitar</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Gram w siatkówkę</span><span class="back">I play volleyball</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Lubię koty (w ogóle)</span><span class="back">I like cats</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">najwyższy budynek</span><span class="back">the tallest building</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Idę do domu</span><span class="back">I’m going home</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">raz w miesiącu</span><span class="back">once a month</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jaki piękny dzień!</span><span class="back">What a beautiful day!</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">idzie do budynku szkoły</span><span class="back">goes to the school</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Tatry</span><span class="back">the Tatras</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">14</span> Mosty i ciekawostki</div>
+<p><strong>Drugi język obcy:</strong> niemiecki ma <em>der, die, das</em> i <em>ein, eine</em>, a hiszpański <em>el, la</em> i <em>un, una</em>. Podział na „jakiś” i „ten” jest tam taki sam. <strong>Matematyka:</strong> „istnieje liczba” to <em>a number</em>, a „ta liczba z zadania” to <em>the number</em>.</p>
+<div class="card card-extra">
+<span class="card-label">Najczęstsze słowo angielskiego</span>
+<p><em>The</em> zajmuje pierwsze miejsce na listach najczęstszych słów w angielskich tekstach. Mniej więcej co dwudzieste słowo to właśnie ono.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">An pochodzi od jedynki</span>
+<p><em>An</em> i <em>one</em> to kiedyś było jedno słowo. Dlatego <em>a / an</em> łączy się tylko z jedną rzeczą.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Skradzione n</span>
+<p>Dawniej mówiono <em>a napron</em>. Ludzie źle dzielili wyrazy i zrobiło się <em>an apron</em>, czyli fartuch. Litera n przeskoczyła do przedimka.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">15</span> Źródła</div>
 <ul>
-<li><em>I am <strong>a</strong> teacher.</em></li>
-<li><em>She is <strong>an</strong> engineer.</em></li>
-<li><em>He wants to be <strong>a</strong> doctor.</em></li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”: przedimek nieokreślony, określony i zerowy (streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>Ta sama lekcja w wersji roboczej z 2026-10-15: <code>angielski/plany/niewykorzystane/</code>, tam dodatkowe zdania do tłumaczenia i dialog.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
-<h3>2.5. Pierwsze wspomnienie</h3>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
 <ul>
-<li><em>I saw <strong>a</strong> dog. <strong>The</strong> dog was big.</em></li>
-<li><em>She has <strong>a</strong> cat. <strong>The</strong> cat is black.</em></li>
+<li>Przebudowa od zera: drzewo decyzji zamiast długiej listy reguł. Przeniesione: dźwięk a litera, zawody, pierwsze i drugie wspomnienie, stałe połączenia, school i the school, nazwy geograficzne (do rozszerzenia), najczęstsze błędy Polaków. Dodane: test, zadania w formie egzaminacyjnej, słownik.</li>
+<li>Nowy klocek <code>ang-przedimek</code> (<code>ang_male_slowa.js</code>), zestawy <code>przedimki</code> i <code>dzwiek</code> w <code>ang-wybor</code>.</li>
 </ul>
-<!-- UI: AUDIO --> *I saw a dog. The dog was big. / She has a cat. The cat is black.*
-<hr class="lk-hr"/>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">3</span> The</div>
-<p>[POZIOM E8]</p>
-<p>Używamy <em>the</em>, gdy:</p>
-<ol>
-<li>odbiorca wie, o którą rzecz chodzi,</li>
-<li>rzecz była wspomniana wcześniej,</li>
-<li>rzecz jest jedyna w swoim rodzaju,</li>
-<li>rzecz jest określona przez kontekst.</li>
-</ol>
-<p><strong>Przykłady:</strong></p>
-<ul>
-<li><em>Please close <strong>the</strong> door.</em></li>
-<li><em>I saw <strong>a</strong> car. <strong>The</strong> car was red.</em></li>
-<li><strong><em>the</strong> sun, <strong>the</strong> moon, <strong>the</strong> world, <strong>the</strong> internet</em></li>
-<li><em>This is <strong>the best</strong> day of my life.</em></li>
-<li><em>He was <strong>the first</strong> to arrive.</em></li>
-</ul>
-<!-- UI: AUDIO --> *Please close the door. / The sun is shining. / This is the best day of my life.*
-<hr class="lk-hr"/>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">4</span> Zero Article (brak przedimka)</div>
-<p>[POZIOM E8]</p>
-<h3>4.1. Uogólnienia</h3>
-<ul>
-<li><em>Books are interesting.</em></li>
-<li><em>Water is important.</em></li>
-<li><em>I like chocolate.</em> (ogólnie)
-<em>I like <strong>the</strong> chocolate in this shop.</em> (konkretna)</li>
-</ul>
-<!-- UI: AUDIO --> *I like chocolate. / I like the chocolate in this shop.*
-<h3>4.2. Języki</h3>
-<ul>
-<li><em>I speak English.</em></li>
-<li><em>She studies Polish.</em>
-(Wyjątek: <em>the English language</em>)</li>
-</ul>
-<h3>4.3. Posiłki</h3>
-<ul>
-<li><em>I have breakfast at 7.</em></li>
-<li><em>She has lunch at school.</em></li>
-<li><em>We have dinner at 6.</em></li>
-</ul>
-<h3>4.4. School / church / prison (funkcja)</h3>
-<ul>
-<li><em>go to school</em> (jako uczeń)
-<em>go to <strong>the</strong> school</em> (do budynku)</li>
-</ul>
-<h3>4.5. Home / work</h3>
-<ul>
-<li><em>be at home</em></li>
-<li><em>go home</em></li>
-<li><em>be at work</em></li>
-<li><em>go to work</em></li>
-</ul>
-<h3>4.6. Przedmioty szkolne i sporty</h3>
-<ul>
-<li><em>I like maths.</em></li>
-<li><em>She plays football.</em></li>
-<li><em>He studies history.</em></li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">5</span> Stałe połączenia – do nauki na pamięć</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Z THE</th><th>BEZ PRZEDIMKA</th></tr></thead>
-<tbody>
-<tr><td>play <strong>the</strong> guitar</td><td>go to school</td></tr>
-<tr><td>play <strong>the</strong> piano</td><td>go to bed</td></tr>
-<tr><td>listen to <strong>the</strong> radio</td><td>at home</td></tr>
-<tr><td>watch <strong>the</strong> film</td><td>at work</td></tr>
-<tr><td>turn on <strong>the</strong> TV</td><td>have breakfast / lunch / dinner</td></tr>
-<tr><td></td><td>speak English</td></tr>
-<tr><td></td><td>play football</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *play the guitar / go to school / have breakfast*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong>
-<em>play <strong>the</strong> guitar</em> (instrument)
-<em>play football</em> (sport) – <strong>bez the</strong>!</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">6</span> School vs The school – kluczowa różnica</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>go to <strong>school</strong></em></td><td>chodzić do szkoły (jako uczeń)</td></tr>
-<tr><td><em>go to <strong>the</strong> school</em></td><td>iść do budynku szkoły</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I go to school every day. / I went to the school to see the headteacher.*
-<hr class="lk-hr"/>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">7</span> Home vs The home</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>be at <strong>home</strong></em></td><td>być w domu</td></tr>
-<tr><td><em>go <strong>home</strong></em></td><td>iść do domu</td></tr>
-<tr><td><strong><em>the</strong> home</em></td><td>konkretny budynek (rzadko)</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I'm at home. / I'm going home.*
-<hr class="lk-hr"/>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">8</span> Bed vs The bed</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>go to <strong>bed</strong></em></td><td>iść spać</td></tr>
-<tr><td><em>go to <strong>the</strong> bed</em></td><td>iść w stronę łóżka</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I go to bed at 10. / She went to the bed to sit down.*
-<hr class="lk-hr"/>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">9</span> A/An vs The – porównanie</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>A / AN</th><th>THE</th></tr></thead>
-<tbody>
-<tr><td>pierwsze wspomnienie</td><td>drugie i kolejne</td></tr>
-<tr><td>jedna z wielu</td><td>konkretna, znana</td></tr>
-<tr><td><em>I have <strong>a</strong> car.</em></td><td><strong><em>The</strong> car is blue.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I have a car. / The car is blue.*
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">10</span> The vs Zero Article – porównanie</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Zero Article</th><th>THE</th></tr></thead>
-<tbody>
-<tr><td>uogólnienia</td><td>konkretne rzeczy</td></tr>
-<tr><td><em>I like books.</em></td><td><em>I like <strong>the</strong> books on this shelf.</em></td></tr>
-<tr><td><em>She drinks coffee.</em></td><td><em>She drinks <strong>the</strong> coffee that I bought.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I like books. / I like the books on this shelf.*
-<hr class="lk-hr"/>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">11</span> Nazwy geograficzne – zasady</div>
-<p>[POZIOM AMBITNY – przydatne, ale nie zawsze kluczowe na E8]</p>
-<p><strong>Z THE</strong></p>
-<ul>
-<li>państwa złożone lub historycznie mnogie: <em>the United Kingdom, the United States, the Netherlands, the Philippines</em></li>
-<li>oceany, morza, rzeki: <em>the Pacific, the Baltic Sea, the Thames</em></li>
-<li>pasma górskie: <em>the Alps, the Himalayas</em></li>
-<li>pustynie: <em>the Sahara, the Gobi</em></li>
-</ul>
-<p><strong>Bez THE</strong></p>
-<ul>
-<li>państwa (pojedyncze): <em>Poland, France, Germany</em></li>
-<li>miasta: <em>Warsaw, London, Paris</em></li>
-<li>ulice: <em>Oxford Street</em></li>
-<li>pojedyncze góry: <em>Mount Everest</em></li>
-<li>jeziora: <em>Lake Michigan</em></li>
-<li>kontynenty: <em>Europe, Asia, Africa</em></li>
-</ul>
-<!-- UI: AUDIO --> *the United Kingdom / Poland / London / Mount Everest*
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">12</span> Pułapki dla Polaków – najczęstsze błędy</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>I play guitar</td><td>I play <strong>the</strong> guitar</td><td>stałe wyrażenie</td></tr>
-<tr><td>She is at school (nauczycielka)</td><td>She is at <strong>the</strong> school</td><td>budynek (ale <em>She is at school</em> również jest możliwe dla nauczycielki)</td></tr>
-<tr><td>I like the chocolate (ogólnie)</td><td>I like chocolate</td><td>uogólnienie</td></tr>
-<tr><td>She speaks the English</td><td>She speaks English</td><td>języki bez the</td></tr>
-<tr><td>He is doctor</td><td>He is <strong>a</strong> doctor</td><td>zawody z a/an</td></tr>
-<tr><td>I live in the Poland</td><td>I live in Poland</td><td>państwa bez the</td></tr>
-<tr><td>I went to the home</td><td>I went home</td><td>stałe wyrażenie</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I play the guitar. / She speaks English. / He is a doctor.*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong></p>
-<ul>
-<li><em>go to <strong>school</strong></em> = chodzić do szkoły (jako uczeń)</li>
-<li><em>go to <strong>the</strong> school</em> = iść do budynku szkoły</li>
-<li><em>play <strong>the</strong> guitar</em> (instrument) vs <em>play football</em> (sport – bez <em>the</em>)</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">13</span> Zadania egzaminacyjne (E8)</div>
-<!-- UI: EXAM --> <!-- UI: CLOZE -->
-<h3>Poziom podstawowy</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 1.</strong> Wstaw <em>a / an / the / –</em>:</p>
-<ol>
-<li>I have ______ apple.</li>
-<li>______ apple is red.</li>
-<li>She speaks ______ English.</li>
-<li>I like ______ chocolate.</li>
-<li>He plays ______ guitar.</li>
-<li>She is ______ doctor.</li>
-<li>I go to ______ school every day.</li>
-<li>______ sun is shining.</li>
-<li>I need ______ information.</li>
-<li>She is ______ honest person.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>an – przed dźwiękiem samogłoskowym</li>
-<li>The – drugie wspomnienie</li>
-<li>– – języki bez the</li>
-<li>– – uogólnienie</li>
-<li>the – instrument</li>
-<li>a – zawód</li>
-<li>– – funkcja (uczeń)</li>
-<li>The – jedyne w swoim rodzaju</li>
-<li>– / some – niepoliczalne</li>
-<li>an – h nieme</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Poziom średni</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 2.</strong> Wybierz poprawną formę:</p>
-<ol>
-<li>I saw (a / the) cat. (The) cat was black.</li>
-<li>She likes (the / –) coffee.</li>
-<li>He plays (the / –) piano.</li>
-<li>I go to (the / –) school.</li>
-<li>This is (a / the) best day.</li>
-<li>She is (a / an) university student.</li>
-<li>I need (a / an) hour.</li>
-<li>They live in (the / –) United Kingdom.</li>
-<li>She speaks (the / –) Polish.</li>
-<li>I have (the / –) breakfast at 7.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>a → The – pierwsze, potem drugie wspomnienie</li>
-<li>– – uogólnienie</li>
-<li>the – instrument</li>
-<li>– – funkcja</li>
-<li>the – stopień najwyższy</li>
-<li>a – /j/ dźwięk spółgłoskowy</li>
-<li>an – h nieme</li>
-<li>the – państwo złożone</li>
-<li>– – języki bez the</li>
-<li>– – posiłek</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Master</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 3.</strong> Popraw błędy:</p>
-<ol>
-<li>I play piano every day.</li>
-<li>She is at school now. (gdy jest nauczycielką)</li>
-<li>I like the chocolate very much.</li>
-<li>He is honest man.</li>
-<li>I went to bed and fell asleep. (tu jest poprawne)</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>I play the piano every day.</li>
-<li>She is at the school now. (lub She is at school – również poprawne dla nauczycielki)</li>
-<li>I like chocolate very much.</li>
-<li>He is an honest man.</li>
-<li>(poprawne – go to bed)</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 4.</strong> Uzupełnij tekst:</p>
-<p><em>My sister is ______ (a / an) teacher. She works at ______ (the / –) school in Warsaw. She speaks ______ (the / –) English and ______ (the / –) German. She has ______ (a / an) dog. ______ (The / –) dog is white. She likes ______ (the / –) music very much.</em></p>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<p>a / – / – / – / a / The / –</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">14</span> Tekst z lukami</div>
-<p>[POZIOM E8]</p>
-<p><em>I have ______ brother. ______ brother is 15. He goes to ______ school in London. He plays ______ guitar and speaks ______ English very well. He likes ______ chocolate and ______ music. He is ______ honest person.</em></p>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<p>a / The / – / the / – / – / – / an</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">15</span> Tłumaczenie fragmentów zdań</div>
-<!-- UI: TRANSLATE -->
-<p>[POZIOM E8]</p>
-<ol>
-<li>Gram na gitarze.</li>
-<li>Ona mówi po angielsku.</li>
-<li>To jest najlepszy dzień.</li>
-<li>Idę do szkoły.</li>
-<li>Jestem w domu.</li>
-<li>Potrzebuję godzinę.</li>
-<li>On jest studentem uniwersytetu.</li>
-<li>Lubię czekoladę.</li>
-<li>Słońce świeci.</li>
-<li>Ona jest uczciwą osobą.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>I play the guitar.</li>
-<li>She speaks English.</li>
-<li>This is the best day.</li>
-<li>I go to school.</li>
-<li>I am at home. / I'm at home.</li>
-<li>I need an hour.</li>
-<li>He is a university student.</li>
-<li>I like chocolate.</li>
-<li>The sun is shining.</li>
-<li>She is an honest person.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">16</span> Master – Wyjaśnij dlaczego</div>
-<!-- UI: MASTER -->
-<p>[POZIOM E8]</p>
-<p>Wyjaśnij, dlaczego w każdym zdaniu jest taki, a nie inny przedimek:</p>
-<ol>
-<li>I need <strong>a</strong> pen.</li>
-<li><strong>The</strong> pen is red.</li>
-<li>She likes coffee.</li>
-<li>He plays <strong>the</strong> guitar.</li>
-<li>She goes to school.</li>
-<li>He is <strong>the</strong> best student.</li>
-<li>She lives in <strong>the</strong> United States. (ambitny)</li>
-<li>I have <strong>an</strong> hour.</li>
-<li>He is <strong>a</strong> university student.</li>
-<li>I have breakfast at 7.</li>
-</ol>
-<details>
-<summary><strong>Wyjaśnienia</strong></summary>
-<ol>
-<li>a – pierwsze wspomnienie, jedna z wielu</li>
-<li>The – drugie wspomnienie, konkretny długopis</li>
-<li>– – uogólnienie (kawa ogólnie)</li>
-<li>the – stałe wyrażenie z instrumentem</li>
-<li>– – funkcja (jako uczennica)</li>
-<li>the – stopień najwyższy</li>
-<li>the – nazwa państwa złożona</li>
-<li>an – przed dźwiękiem samogłoskowym (h jest nieme)</li>
-<li>a – przed dźwiękiem spółgłoskowym (/j/)</li>
-<li>– – posiłek jako czynność</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">17</span> Speaking – Dialogi w parach</div>
-<!-- UI: SPEAK -->
-<h3>Ćwiczenie A – Uzupełnij dialog i odegraj go.</h3>
-<p>[POZIOM E8]</p>
-<p>A: What do you usually have for ______ breakfast?
-B: I have ______ sandwich and ______ glass of milk.
-A: Do you play ______ guitar?
-B: No, but I play ______ football.
-A: When do you go to ______ school?
-B: At 8 o'clock. I go to ______ school by bus.
-A: Do you like ______ music?
-B: Yes, I love ______ music.</p>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<p>– / a / a / the / – / – / – / – / –</p>
-<p></details></p>
-<h3>Ćwiczenie B</h3>
-<p>Stwórz własny dialog o swoim dniu szkolnym. Użyj: <em>a, an, the, –</em> oraz wyrażeń: <em>go to school, have breakfast, play the guitar, at home.</em></p>
-<!-- UI: AUDIO --> *What do you have for breakfast? – I have a sandwich. / Do you play the guitar? – No, I play football.*
-<hr class="lk-hr"/>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">18</span> Podsumowanie</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przedimek</th><th>Kiedy?</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>a / an</strong></td><td>pierwsze wspomnienie, jeden z wielu, zawody</td><td>I have a car. She is a doctor.</td></tr>
-<tr><td><strong>the</strong></td><td>znane, wspomniane wcześniej, jedyne, stopień najwyższy</td><td>The sun is shining. The best day.</td></tr>
-<tr><td><strong>brak</strong></td><td>uogólnienia, języki, posiłki, school/home/bed/work</td><td>I like coffee. I speak English.</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">19</span> Fiszki</div>
-<!-- UI: FISZKI -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th><th>Poziom</th></tr></thead>
-<tbody>
-<tr><td>I saw ______ cat. ______ cat was black.</td><td>I saw a cat. The cat was black.</td><td><strong>E8</strong></td></tr>
-<tr><td>I play ______ guitar.</td><td>I play the guitar.</td><td><strong>E8</strong></td></tr>
-<tr><td>She goes to ______ school.</td><td>She goes to school. (jako uczennica)</td><td><strong>E8</strong></td></tr>
-<tr><td>He is ______ honest person.</td><td>He is an honest person. (h jest nieme)</td><td><strong>E8</strong></td></tr>
-<tr><td>She speaks ______ English.</td><td>She speaks English. (języki bez przedimka)</td><td><strong>E8</strong></td></tr>
-<tr><td>I like ______ chocolate. (ogólnie)</td><td>I like chocolate.</td><td><strong>E8</strong></td></tr>
-<tr><td>I like ______ chocolate in this shop. (konkretna)</td><td>I like the chocolate in this shop.</td><td><strong>E8</strong></td></tr>
-<tr><td>He is ______ university student.</td><td>He is a university student. (/j/)</td><td><strong>E8</strong></td></tr>
-<tr><td>I need ______ hour.</td><td>I need an hour. (h nieme)</td><td><strong>E8</strong></td></tr>
-<tr><td>go to ______ school (jako uczeń)</td><td>go to school</td><td><strong>E8</strong></td></tr>
-<tr><td>a / an + university</td><td><strong>a</strong> university (/juː/)</td><td><strong>E8</strong></td></tr>
-<tr><td>a / an + hour</td><td><strong>an</strong> hour (h nieme)</td><td><strong>E8</strong></td></tr>
-<tr><td>go to ______ school (jako uczeń)</td><td><strong>go to school</strong> (bez the)</td><td><strong>E8</strong></td></tr>
-<tr><td>play ______ guitar</td><td><strong>play the guitar</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>play ______ football</td><td><strong>play football</strong> (bez the)</td><td><strong>E8</strong></td></tr>
-<tr><td>I'm ______ home.</td><td><strong>at home</strong></td><td><strong>E8</strong></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">20</span> FAQ – najczęstsze wątpliwości</div>
-<!-- UI: FAQ -->
-<ol>
-<li><strong>Jak wybrać między a i an?</strong>
-Liczy się wymowa, nie litera. Przed dźwiękiem samogłoskowym używamy <em>an</em> (<em>an hour, an honest person</em>). Przed dźwiękiem spółgłoskowym <strong>a</strong> (<em>a university, a European</em>).</li>
-</ol>
-<ol start="2" style="--od:2">
-<li><strong>Kiedy używamy the?</strong>
-Gdy odbiorca wie, o którą rzecz chodzi, gdy rzecz była wspomniana wcześniej, gdy jest jedyna w swoim rodzaju lub określona przez kontekst.</li>
-</ol>
-<ol start="3" style="--od:3">
-<li><strong>Kiedy nie używamy przedimka?</strong>
-W uogólnieniach, przy językach, posiłkach, <em>school/home/bed/work</em> w funkcji, przedmiotach szkolnych i sportach.</li>
-</ol>
-<ol start="4" style="--od:4">
-<li><strong>Jaka jest różnica między go to school a go to the school?</strong>
-<em>Go to school</em> = chodzić do szkoły (jako uczeń). <em>Go to the school</em> = iść do budynku szkoły.</li>
-</ol>
-<ol start="5" style="--od:5">
-<li><strong>Czy zawsze używamy the z instrumentami muzycznymi?</strong>
-Tak, w stałych wyrażeniach: <em>play the guitar, play the piano</em>.</li>
-</ol>
-<ol start="6" style="--od:6">
-<li><strong>Czy języki mają przedimek?</strong>
-Nie, mówimy <em>speak English</em>, <em>study Polish</em>. Wyjątek: <em>the English language</em>.</li>
-</ol>
-<ol start="7" style="--od:7">
-<li><strong>Czy posiłki mają przedimek?</strong>
-Nie, mówimy <em>have breakfast</em>, <em>have lunch</em>. Wyjątek: <em>I had a big breakfast</em> (gdy opisujemy konkretny posiłek).</li>
-</ol>
-<ol start="8" style="--od:8">
-<li><strong>Czy nazwy państw mają przedimek?</strong> (ambitny)
-Większość nie ma: <em>Poland, France, Germany</em>. Wyjątki: <em>the United Kingdom, the United States, the Netherlands</em>.</li>
-</ol>
-<ol start="9" style="--od:9">
-<li><strong>Jakie są wyjątki z "h"?</strong>
-<em>an hour</em> (h nieme), <em>an honest person</em> (h nieme), ale <em>a house</em> (h wymawiane).</li>
-</ol>
-<ol start="10" style="--od:10">
-<li><strong>Czy a/an używamy z rzeczownikami niepoliczalnymi?</strong>
-Nie. <em>A/an</em> używamy tylko z rzeczownikami policzalnymi w liczbie pojedynczej.</li>
-</ol>
-<ol start="11" style="--od:11">
-<li><strong>Czy na E8 muszę znać nazwy geograficzne z przedimkami?</strong>
-Warto znać podstawowe (<em>the United Kingdom</em>, <em>the United States</em>), ale nie są one kluczowe na egzaminie.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">21</span> Odnośniki do powiązanych lekcji</div>
-<ul>
-<li><strong>Lekcja 8</strong> – Rzeczownik: a/an używamy z rzeczownikami policzalnymi.</li>
-<li><strong>Lekcja 10</strong> – Przymiotniki: stopień najwyższy zawsze z <em>the</em>.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s23">
-<div class="part-heading"><span class="part-num">22</span> Test wyjściowy – sprawdź swój postęp</div>
-<!-- UI: PROGRESS -->
-<ol>
-<li>Uzupełnij: przed dźwiękiem samogłoskowym używamy ______ ; przed dźwiękiem spółgłoskowym używamy ______</li>
-<li>Kiedy używamy <em>the</em>?</li>
-<li>Kiedy nie używamy żadnego przedimka?</li>
-<li>Uzupełnij zdania: I have ______ apple. ______ apple is red. I like ______ chocolate.</li>
-<li>Jak powiesz po angielsku: gram na gitarze → ______ ; chodzę do szkoły → ______ ; jestem w domu → ______</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>an / a</li>
-<li>gdy rzecz jest znana, jedyna lub wspomniana wcześniej</li>
-<li>w uogólnieniach, przy językach, posiłkach, school/home/bed/work</li>
-<li>an / The / –</li>
-<li>play the guitar / go to school / be at home</li>
-</ol>
-<p>Porównaj swój wynik z testem wstępnym. Czy jest lepiej?</p>
-<p></details></p>
-<hr class="lk-hr"/>
-<p><strong>Koniec Lekcji 9 (wersja poprawiona 8.1)</strong></p>
+</details>
+</details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L008.rzeczownik.html"><small>Poprzednia</small>Rzeczownik</a><a class="lk-nast" href="ANG.01.L010.przymiotniki.html"><small>Następna</small>Przymiotniki</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja 9 – Przedimki • Pakiet gramatyki angielskiej • 2026-10-15</p></footer>
+<footer class="footer"><p>Język angielski · lekcja L009</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    przedimki: {pyt: 'a, an, the czy nic?', z: [
+      ['My sister is ___ engineer.', ['a', 'an', 'nic'], 1, 'Zawód: zawsze a albo an. Engineer zaczyna się od samogłoski.'],
+      ['Can you close ___ window? It’s cold.', ['a', 'the', 'nic'], 1, 'Oboje wiecie, które okno: to w tym pokoju.'],
+      ['I love ___ music.', ['the', 'a', 'nic'], 2, 'Muzyka w ogóle, a nie jakaś konkretna.'],
+      ['We saw ___ film yesterday. It was great.', ['a', 'the', 'an'], 0, 'Pierwszy raz o nim mówisz, rozmówca nie wie, który to film.'],
+      ['Tom plays ___ football every Friday.', ['the', 'nic', 'a'], 1, 'Sporty bez przedimka.'],
+      ['Ola plays ___ piano really well.', ['nic', 'a', 'the'], 2, 'Instrumenty z the.'],
+      ['This is ___ best pizza in town!', ['a', 'the', 'nic'], 1, 'Stopień najwyższy: najlepsza jest tylko jedna, więc the.'],
+      ['Let’s go ___ home.', ['nic', 'to the', 'the'], 0, 'Go home, bez to i bez the.']]},
+    dzwiek: {pyt: 'a czy an? Powiedz na głos.', z: [
+      ['It takes ___ hour.', ['a', 'an'], 1, 'H jest nieme, słyszysz „ałe”: samogłoska.'],
+      ['He goes to ___ university in London.', ['a', 'an'], 0, 'Słyszysz „ju”: dźwięk j to spółgłoska.'],
+      ['She has got ___ old bike.', ['a', 'an'], 1, 'Liczy się słowo zaraz po przedimku: old, a nie bike.'],
+      ['We need ___ new umbrella.', ['a', 'an'], 0, 'Zaraz po przedimku stoi new. Bez niego byłoby: an umbrella.'],
+      ['I had ___ egg for breakfast.', ['a', 'an'], 1, 'Egg zaczyna się od samogłoski.'],
+      ['It was ___ European project.', ['a', 'an'], 0, 'European wymawiasz przez „ju”, tak jak university.']]},
+    czas: {pyt: 'at, on, in czy nic?', z: [
+      ['The lesson starts ___ half past eight.', ['on', 'at', 'in'], 1, 'Godzina to punkt: at.'],
+      ['My birthday is ___ 3rd May.', ['in', 'at', 'on'], 2, 'Data to konkretny dzień: on. Sam miesiąc byłby z in.'],
+      ['We go skiing ___ winter.', ['in', 'on', 'at'], 0, 'Pora roku to długi okres: in.'],
+      ['What are you doing ___ next weekend?', ['on', 'at', 'nic'], 2, 'Przed next, last, this i every nie ma przyimka.'],
+      ['I can’t sleep ___ night.', ['in', 'at', 'on'], 1, 'Wyjątek: in the morning, ale at night.'],
+      ['We met ___ Friday evening.', ['on', 'in', 'at'], 0, 'Jest nazwa dnia, więc on, choć sam wieczór to in the evening.'],
+      ['He was born ___ 2013.', ['at', 'on', 'in'], 2, 'Rok: in.']]},
+    okres: {pyt: 'for, since, during, by czy until?', z: [
+      ['I’ve known her ___ 2020.', ['for', 'since', 'during'], 1, 'Rok 2020 to początek: since.'],
+      ['I’ve known her ___ six years.', ['for', 'since', 'during'], 0, 'Sześć lat to długość: for.'],
+      ['My phone rang ___ the film.', ['for', 'by', 'during'], 2, 'W trakcie filmu: during i nazwa wydarzenia.'],
+      ['The shop is open ___ 8 p.m.', ['by', 'until', 'since'], 1, 'Cały czas otwarty, aż do ósmej: until.'],
+      ['Finish your project ___ Monday, please.', ['until', 'for', 'by'], 2, 'Najpóźniej w poniedziałek: by. To termin.']]},
+    miejsce: {pyt: 'Który przyimek?', z: [
+      ['There’s a spider ___ the wall!', ['in', 'on', 'at'], 1, 'Ściana to powierzchnia: on.'],
+      ['Dad is ___ the car.', ['in', 'on', 'at'], 0, 'W aucie siedzisz jak w pudełku: in.'],
+      ['I read a book ___ the bus.', ['in', 'at', 'on'], 2, 'Do autobusu, pociągu i samolotu się wsiada i można w nich chodzić: on.'],
+      ['Let’s meet ___ the bus stop.', ['on', 'at', 'in'], 1, 'Przystanek jako punkt spotkania: at.'],
+      ['My grandparents live ___ a small village.', ['in', 'at', 'on'], 0, 'Miejscowość ma granice: in.'],
+      ['Our flat is ___ the third floor.', ['in', 'at', 'on'], 2, 'Piętro: on.'],
+      ['The bank is ___ the school and the cinema.', ['next', 'between', 'behind of'], 1, 'Między dwiema rzeczami: between … and ….']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[1][z[2]] === 'nic' ? z[0].replace('___', '<b style="color:' + OK + '" title="bez wyrazu">–</b>') : z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+/* Angielski, małe słowa:
+   ang-przedimek  drzewo decyzji: trzy pytania prowadzą do a, an, the albo braku przedimka
+   ang-przyimki {m="miejsce"|"czas"}  piłka i pudełko (osiem położeń) albo trzy ramki czasu: in, on, at */
+(function () {
+  var OK = '#15803d', NIEB = '#1d4ed8', POM = '#b45309', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  var D = {
+    s: ['Czy rozmówca wie, o którą rzecz chodzi?', 'Bo widzi ją, już o niej mówiliście, jest jedyna albo najlepsza.', 'the', 'p'],
+    p: ['Czy to jedna rzecz, którą da się policzyć?', 'dog, idea, job: tak. water, music, dogs: nie.', 'd', 'nic'],
+    d: ['Czy następne słowo zaczyna się od samogłoski, gdy je wymawiasz?', 'Słuchaj, nie patrz: hour tak, university nie.', 'an', 'a']};
+  var R = {
+    the: ['the', 'ta konkretna', ['Close <b>the</b> door, please.', '<b>The</b> sun is shining.', 'It’s <b>the</b> best film ever.']],
+    nic: ['bez przedimka', 'rzeczy w ogóle, liczba mnoga, niepoliczalne', ['I like <b>dogs</b>.', '<b>Water</b> is important.', 'She likes <b>music</b>.']],
+    an: ['an', 'jakaś jedna, słychać samogłoskę', ['<b>an</b> apple', '<b>an</b> hour', '<b>an</b> old house']],
+    a: ['a', 'jakaś jedna, słychać spółgłoskę', ['<b>a</b> dog', '<b>a</b> university', '<b>a</b> new idea']]};
+  KLOCKI.def('ang-przedimek', {
+    opis: 'Wybór przedimka przez trzy pytania.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="h"></div><div class="z" aria-live="polite" style="' + RAMKA + '"></div><div class="b" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); } var dr = [];
+      function guz(t, f) { var b = KLOCKI.ui.btn(t, f); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b); }
+      function idz(k) {
+        q('h').innerHTML = dr.map(function (x) { return '<div style="font-size:14px;margin:3px 0;padding-left:9px;border-left:3px solid ' + (x[1] ? OK : POM) + '">' + D[x[0]][0] + ' <b>' + (x[1] ? 'Tak' : 'Nie') + '</b></div>'; }).join(''); q('b').textContent = '';
+        if (D[k]) { q('z').innerHTML = '<b>' + D[k][0] + '</b><div style="font-size:14.5px;color:var(--text-soft,#51606e)">' + D[k][1] + '</div>'; guz('Tak', function () { dr.push([k, 1]); idz(D[k][2]); }); guz('Nie', function () { dr.push([k, 0]); idz(D[k][3]); }); }
+        else { q('z').innerHTML = '<div style="font-size:26px;font-weight:800;color:' + NIEB + '">' + R[k][0] + '</div><div>' + R[k][1] + '</div><ul lang="en" style="margin:6px 0 0;padding-left:20px">' + R[k][2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; guz('Od początku', function () { dr = []; idz('s'); }); }
+        if (dr.length && D[k]) guz('Cofnij', function () { var x = dr.pop(); idz(x[0]); });
+      }
+      idz('s');
+    }
+  });
+
+  /* położenie piłki: [cx, cy, za pudełkiem, drugi obiekt], zdanie, polski */
+  var P = [['in', 160, 128, 1, 'The ball is <b>in</b> the box.', 'w pudełku'], ['on', 160, 80, 0, 'The ball is <b>on</b> the box.', 'na pudełku, dotyka go'], ['above', 160, 30, 0, 'The ball is <b>above</b> the box.', 'nad pudełkiem, nie dotyka'], ['under', 160, 176, 0, 'The ball is <b>under</b> the box.', 'pod pudełkiem'], ['next to', 236, 142, 0, 'The ball is <b>next to</b> the box.', 'obok pudełka'], ['behind', 202, 90, 2, 'The ball is <b>behind</b> the box.', 'za pudełkiem'], ['in front of', 160, 152, 0, 'The ball is <b>in front of</b> the box.', 'przed pudełkiem'], ['between', 160, 142, 3, 'The ball is <b>between</b> the boxes.', 'między pudełkami']];
+  var C = [
+    {k: 'in', n: 'długi okres', w: ['in July', 'in summer', 'in 2026', 'in the morning'], u: 'Miesiące, pory roku, lata i części dnia.'},
+    {k: 'on', n: 'jeden dzień', w: ['on Monday', 'on 3rd May', 'on my birthday', 'on Friday evening'], u: 'Dni tygodnia i daty. Nazwa dnia wygrywa: on Friday evening.'},
+    {k: 'at', n: 'punkt', w: ['at 7 o’clock', 'at noon', 'at night', 'at Christmas'], u: 'Godziny i momenty. Do zapamiętania: at night, at Christmas, at the weekend.'}];
+  KLOCKI.def('ang-przyimki', {
+    opis: 'Przyimki miejsca na rysunku piłki i pudełka albo przyimki czasu w trzech ramkach.', domyslne: {m: 'miejsce'},
+    html: function (host, opc) {
+      host.innerHTML = '<div class="c"></div><svg viewBox="0 0 320 200" role="img" style="width:100%;max-width:420px;display:block;margin:8px auto"></svg><div class="w" aria-live="polite" style="' + RAMKA + '"></div>';
+      function q(x) { return host.querySelector(x); } var i = 0, T = String(opc.m) === 'czas' ? C : P, G = 'stroke="#5b4630" stroke-width="2" stroke-linejoin="round"';
+      var ch = T.map(function (x, j) { var c = KLOCKI.ui.chip(x.k || x[0], !j, function () { i = j; ch.forEach(function (d, n) { KLOCKI.ui.zaznacz(d, n === i); }); rys(); }); c.lang = 'en'; q('.c').appendChild(c); return c; });
+      function pud(x, y, s, otw) { return '<path d="M' + x + ' ' + y + ' l14 -16 h' + s + ' l-14 16 z" fill="' + (otw ? '#8a6a45' : '#e0c39a') + '" ' + G + '/><path d="M' + (x + s) + ' ' + y + ' l14 -16 v56 l-14 16 z" fill="#b98f5e" ' + G + '/>' + (otw ? '' : '') + '<rect x="' + x + '" y="' + y + '" width="' + s + '" height="56" fill="#cfa877" ' + G + '/>'; }
+      function pil(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M' + (x - 9) + ' ' + (y - 6) + ' q5 -7 11 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>'; }
+      function rys() {
+        var x = T[i], s = '';
+        if (T === P) {
+          var m = x[3], pod = x[0] === 'under', y = pod ? 92 : 102; s = pod ? '<path d="M112 148 v44 M206 148 v44 M211 134 v42" stroke="#5b4630" stroke-width="5" stroke-linecap="round"/>' : '<line x1="20" x2="300" y1="159" y2="159" stroke="var(--text-soft,#8795a1)" stroke-width="2"/>';
+          if (m === 3) s += pud(48, 102, 68) + pud(196, 102, 68) + pil(x[1], x[2]);
+          else if (m === 1) s += '<path d="M114 86 h92 v-0 l-14 16 h-92 z" fill="#8a6a45" ' + G + ' transform="translate(8,0)"/>' + pil(158, 92) + '<rect x="108" y="102" width="92" height="56" fill="#cfa877" ' + G + '/><path d="M200 102 l14 -16 v56 l-14 16 z" fill="#b98f5e" ' + G + '/>';
+          else if (m === 2) s += pil(x[1], 78) + pud(108, y, 92); else s += pud(108, y, 92) + pil(x[1], x[2]);
+          q('svg').setAttribute('aria-label', 'Czerwona piłka ' + x[5]); q('.w').innerHTML = '<div lang="en" style="font-size:18px">' + x[4] + '</div><div>Piłka jest ' + x[5] + '.</div>';
+        } else {
+          [[10, 8, 300, 184, '#dbeafe', 'in'], [62, 48, 196, 118, '#93c5fd', 'on'], [122, 84, 76, 56, '#1d4ed8', 'at']].forEach(function (r, j) { s += '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="12" fill="' + r[4] + '" stroke="' + (j === i ? '#b45309' : '#1e3a8a') + '" stroke-width="' + (j === i ? 6 : 1.5) + '"/><text x="' + (j < 2 ? r[0] + 16 : 160) + '" y="' + (j < 2 ? r[1] + 28 : 120) + '" font-size="' + (j < 2 ? 21 : 25) + '" font-weight="800" ' + (j < 2 ? '' : 'text-anchor="middle"') + ' fill="' + (j === 2 ? '#fff' : '#17202b') + '">' + r[5] + '</text>'; });
+          s += '<text x="68" y="35" font-size="15" fill="#17202b">rok, miesiąc, pora</text><text x="118" y="76" font-size="15" fill="#17202b">dzień, data</text><text x="160" y="160" text-anchor="middle" font-size="14" fill="#17202b">godzina</text>';
+          q('svg').setAttribute('aria-label', 'Trzy ramki jedna w drugiej: in największa, on średnia, at najmniejsza'); q('.w').innerHTML = '<b><span lang="en">' + x.k + '</span>: ' + x.n + '.</b> ' + x.u + '<div lang="en" style="margin-top:4px">' + x.w.map(function (w) { return '<span style="display:inline-block;margin:3px 6px 3px 0;padding:3px 9px;border-radius:8px;border:1px solid var(--border,#cfd6dd)">' + w + '</span>'; }).join('') + '</div>';
+        }
+        q('svg').innerHTML = s;
+      }
+      rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

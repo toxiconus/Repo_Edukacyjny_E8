@@ -289,6 +289,8 @@
   "gra-klasyfikacja": "klocek",
   "haworth": "klocek",
   "krzyzowka-mendla": "klocek",
+  "ang-przedimek": "klocek",
+  "ang-przyimki": "klocek",
   "elektroliza-wody": "klocek",
   "mol-gazu": "klocek",
   "objetosci-gazow": "klocek",
@@ -934,6 +936,12 @@
    "BIO.01.B1b.krzyzowki_mendel": 2,
    "BIO.02.L017.jak_przewidywac_dziedziczenie_jednej_cechy": 1
   },
+  "ang-przedimek": {
+   "ANG.01.L009.przedimki": 1
+  },
+  "ang-przyimki": {
+   "ANG.01.L023.przyimki_czasu_i_miejsca": 2
+  },
   "elektroliza-wody": {
    "REV03": 1
   },
@@ -1086,8 +1094,10 @@
    "ANG.01.L014.zdania_warunkowe": 1
   },
   "ang-wybor": {
+   "ANG.01.L009.przedimki": 2,
    "ANG.01.L013.strona_bierna": 2,
-   "ANG.01.L014.zdania_warunkowe": 2
+   "ANG.01.L014.zdania_warunkowe": 2,
+   "ANG.01.L023.przyimki_czasu_i_miejsca": 3
   },
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
@@ -1822,6 +1832,7 @@
   "pis-elementy",
   "profil-energii",
   "haworth",
+  "ang-przedimek",
   "elektroliza-wody",
   "mol-gazu",
   "objetosci-gazow",
@@ -1900,6 +1911,7 @@
   "petla-regulacji",
   "gra-klasyfikacja",
   "krzyzowka-mendla",
+  "ang-przyimki",
   "kalkulator-mola",
   "probowki-odczyn",
   "wskazniki-statyw",

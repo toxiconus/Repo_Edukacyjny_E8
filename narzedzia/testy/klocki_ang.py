@@ -21,6 +21,14 @@ with sync_playwright() as p:
                     g=h.query_selector('.b button')
                     if g.inner_text()!='Następne':break
                     g.click()
+            elif nm=='ang-przedimek':
+                for dr in ('Tak','Nie Nie','Nie Tak Tak','Nie Tak Nie'):
+                    for o in dr.split():h.query_selector(f'.b button:has-text("{o}")').click()
+                    print('  ',dr,'->',h.query_selector('.z').inner_text().split(chr(10))[0]);
+                    if len(dr)>8:s()
+                    h.query_selector('.b button').click()
+            elif nm=='ang-przyimki':
+                for c in h.query_selector_all('.c button'):c.click();s()
             else:
                 for c in h.query_selector_all('button'):c.click();print('  ',h.query_selector('.z').inner_text().replace('\n',' '))
                 s()
