@@ -1,832 +1,388 @@
 ---
-kod: L012
-przedmiot: angielski
-tytul: Zaimki
-lead: Zaimki osobowe, dzierżawcze, zwrotne, nieokreślone i wskazujące; diagramy decyzyjne; kolokacje.
-stopka: Lekcja 12 – Zaimki • Pakiet gramatyki angielskiej • 2026-10-15
-zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 11 – ZAIMKI”), wydzielono 2026-10-15
-stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+kod: ANG-L012
+tytul: Zaimki: I, me, my, mine, myself i cała rodzina
+lead: Jedna osoba, pięć małych słów. Miejsce w zdaniu mówi, którego użyć.
+plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I TŁUMACZENIA]]
+zakres: egzamin ósmoklasisty od 2024/2025: zaimki osobowe, dzierżawcze, zwrotne, wskazujące, nieokreślone, bezosobowe you, one i ones
+powiazania: operatory be i do (L001), rzeczownik i 's (L008), przymiotniki (L010), some i any (L025), zaimki względne who, which, that (L015), więcej ćwiczeń z kluczem (L031)
+poziom: E8 + rozszerzenie
+wymaga: szyk zdania twierdzącego: kto, robi, co
+opis: Zaimki w funkcji podmiotu i dopełnienia, my i mine, its i it's, myself i each other, polskie „się”, this i those, one i ones, someone, anyone, nobody, everyone, you o wszystkich, zadania z kluczem
+zrodla: Informator CKE z języka angielskiego od 2024/2025; British Council LearnEnglish, Reflexive pronouns; Test-English, Reflexive and reciprocal pronouns; wersja robocza tej lekcji z 2026-10-15
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-23; W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L012
 ---
 
-[MEMORY ANCHOR: Zaimki — 4 typy]
-OSOBOWE: I, you, he, she, it, we, they
-DZIERŻAWCZE: my, your, his, her, its, our, their
-PRZEDMIOTOWE: mine, yours, his, hers, its, ours, theirs
-REFLEKSYWNE: myself, yourself, himself, herself, itself, ourselves, themselves
+::: minimum | Muszę umieć — 8 punktów
+1. Przed czasownikiem: *I, you, he, she, it, we, they*.
+2. Po czasowniku i po przyimku: *me, you, him, her, it, us, them*.
+3. *my, your, his, her, its, our, their* + **rzeczownik**: *my bike*.
+4. *mine, yours, his, hers, ours, theirs* **same**: *The bike is mine*.
+5. ***its*** = jego. ***it’s*** = *it is*.
+6. *myself, yourself…* gdy ktoś działa na siebie. ***each other*** gdy na siebie nawzajem.
+7. *this, these* blisko · *that, those* daleko.
+8. Jedno przeczenie: *I have**n’t** seen **any**one* albo *I’ve seen **no** one*.
+:::
 
-TEST: I have → I'm talking about myself (myself)
+## Pojęcia i oznaczenia {#pojecia}
 
-<!-- UI: PROGRESS -->
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **zaimek** | zastępuje nazwę, żeby jej nie powtarzać | *Tom → he* |
+| **podmiot** | kto robi | ***She** likes Tom.* |
+| **dopełnienie** | na kogo lub na co to działa | *Tom likes **her**.* |
+| **przyimek** | małe słowo przed nazwą | *for, with, to, about* |
+| **zaimek zwrotny** | wraca do tej samej osoby | *I cut **myself**.* |
 
-**STATUS:** Ten moduł zawiera materiał uzupełniający. Zaimki osobowe, dzierżawcze i wskazujące to materiał E8 — zaimki zwrotne i zaawansowane formy to materiał ambitny.
+## Przypomnienie {#przypomnienie}
 
----
+Kto w tym zdaniu robi, a kto „dostaje”: *Ola sees Tom*? A w zdaniu *Tom sees Ola*?
 
-## 0. Cel lekcji
+::: odp | Sprawdź
+Najpierw patrzy Ola, potem Tom. Słowa są te same, zmieniła się tylko **kolejność**. Po angielsku miejsce w zdaniu mówi, kto jest kim. Po polsku robią to końcówki: „Ola widzi Toma”.
+:::
 
-Po tej lekcji:
-- rozpoznasz i poprawnie użyjesz zaimków osobowych w funkcji podmiotu i dopełnienia,
-- zastosujesz przymiotniki i zaimki dzierżawcze,
-- użyjesz zaimków zwrotnych,
-- zastosujesz zaimki wskazujące: this, that, these, those,
-- użyjesz one / ones do zastępowania rzeczowników,
-- unikniesz typowych błędów Polaków na egzaminie E8.
+## 1 | Wykład — jedna osoba, pięć ubrań {#wyklad}
 
----
+Po polsku powiesz „ja, mnie, mi, mną, mój, moja, moje, moich…”. Samych form słowa „mój” jest kilka. Angielski jest tu oszczędny: jedna osoba ma tylko **pięć** słów. Wyobraź sobie, że to pięć ubrań na pięć okazji.
 
-## 1. Zanim zaczniesz – szybki test
+@klocek ang-osoby {} | Wybierz osobę i przeczytaj historię
+@opis Sześć osób do wyboru: I, you, he, she, we, they. Pod spodem ta sama historia o psie w pięciu zdaniach: ktoś ma psa, pies kocha tę osobę, to jest czyjś pies, pies jest czyjś, ktoś opiekuje się nim samodzielnie. W każdym zdaniu zaimek ma inny kolor, a pod zdaniem jest pytanie, na które odpowiada: kto, kogo, czyj przed rzeczownikiem, czyj samo, samodzielnie. Wniosek: o wyborze słowa decyduje miejsce w zdaniu.
 
-<!-- UI: CLOZE --> <!-- UI: CHOICE --> <!-- UI: ERROR -->
+| Pytanie | ja | ty | on | ona | ono | my | wy | oni |
+|---|---|---|---|---|---|---|---|---|
+| **kto?** | I | you | he | she | it | we | you | they |
+| **kogo? komu?** | me | you | him | her | it | us | you | them |
+| **czyj?** + rzeczownik | my | your | his | her | its | our | your | their |
+| **czyj?** samo | mine | yours | his | hers | – | ours | yours | theirs |
+| **siebie, sam** | myself | yourself | himself | herself | itself | ourselves | yourselves | themselves |
 
-Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.
+**Dwa wzorki, które oszczędzają naukę:** w czwartym wierszu prawie wszystko kończy się na **-s** (wyjątek: *mine*). W piątym liczba mnoga ma ***-selves***, tak jak *shelf, shelves*.
 
-Uzupełnij: _______ (Ja) like pizza.
+## 2 | I czy me? Test znikającego kolegi {#osobowe}
 
-Uzupełnij: She gave it to _______ (mnie).
+*Tom and **I** are friends* czy *Tom and **me***? **Usuń kolegę** i posłuchaj, co zostaje.
 
-Popraw: Me and Tom went to school.
+| Zdanie | Bez kolegi | Dobra forma |
+|---|---|---|
+| *Tom and ___ went home.* | ***I** went home.* | *Tom and **I*** |
+| *Mum called Tom and ___.* | *Mum called **me**.* | *Tom and **me*** |
 
-Uzupełnij: This is _______ (mój) book. This book is _______ (mój).
+Po **przyimku** zawsze druga grupa: *with **me**, for **him**, between you and **me***.
 
-Popraw: He washed himself every morning. (czynność codzienna)
+::: karta warning | Zdanie musi mieć podmiot
+Po polsku: „Jest zimno. Lubię to”. Po angielsku ktoś musi stać na początku: ***It**’s cold. **I** like it.* Opuszczony *I* albo *it* to częsty błąd w e-mailach.
+:::
 
-Uzupełnij: I did it by _______ (sam).
+## 3 | My czy mine? {#dzierzawcze}
 
-Uzupełnij: _______ (To) is my house. _______ (Tamte) are my shoes.
+Zapytaj: **czy zaraz dalej jest rzeczownik?**
 
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
+- jest → *This is **my** phone.*
+- nie ma → *This phone is **mine**. **Mine** is black.*
 
-I
+| Podobne | Znaczenie | Sprawdzenie |
+|---|---|---|
+| ***its*** | jego (psa, kota, miasta) | *The dog lost **its** ball.* |
+| ***it’s*** | to jest, to ma | da się rozwinąć: *it is, it has* |
+| ***their*** | ich | *their house* |
+| ***they’re*** | oni są | *they are* |
+| ***there*** | tam, jest | *over there, there is* |
 
-me
+Uwaga na „swój”. Angielski go nie ma. *Tom loves **his** dog, Ola loves **her** dog, I love **my** dog.*
 
-Tom and I went to school.
+@klocek ang-wybor {t="zaimki"} | Siedem luk
+@opis Siedem zdań z luką i trzema odpowiedziami: us po help, Mine bez rzeczownika, its przy łapach kota, me po between, hers na końcu zdania, I w podmiocie z Anną, ones zamiast shoes. Po wyborze widać poprawne zdanie i powód. Na końcu liczba trafień. Wniosek: patrz, co stoi przed luką i zaraz po niej.
 
-my / mine
+## 4 | Polskie „się” i „siebie” {#zwrotne}
 
-He gets dressed every morning. (codzienna czynność bez zaimka zwrotnego)
+Polskie „patrzą **na siebie**” ma dwa znaczenia. Każdy patrzy w lustro? Czy jedno na drugie? Angielski to rozróżnia.
 
-myself
+@klocek ang-strzalki {} | Dokąd wraca strzałka?
+@opis Dwie postacie, pomarańczowa Ola i niebieska Ewa, oraz czerwone strzałki pokazujące, kto na kogo patrzy. Cztery ustawienia: her, strzałka od Oli do Ewy; herself, sama Ola i strzałka zawracająca do niej; each other, dwie strzałki w przeciwne strony; themselves, przy każdej postaci strzałka zawracająca do niej samej. Pod rysunkiem zdanie angielskie i wyjaśnienie. Wniosek: self wraca do tej samej osoby, each other biegnie między osobami.
 
-This / Those
+| Polskie „się” | Po angielsku | Przykład |
+|---|---|---|
+| naprawdę „siebie” | *-self* | *He cut **himself**.* |
+| nawzajem | *each other* | *We help **each other**.* |
+| zwyczajna czynność | **nic** | *get up, wash, get dressed, relax, meet, feel, hurry* |
 
-</details>
+„Czuję się dobrze” to *I feel good*, a nie *I feel myself good*. *Wash myself* nie jest błędem, ale zwykle mówi się krócej: *I wash and get dressed.*
 
----
+**Trzy gotowe zwroty:** *enjoy yourself* (baw się dobrze), *help yourself* (poczęstuj się), *by myself* (sam, bez nikogo). Samo *I did it **myself*** znaczy „zrobiłem to własnoręcznie”.
 
-## 2. Czym są zaimki?
+@klocek ang-wybor {t="zwrotne"} | Myself, each other czy nic?
+@opis Sześć zdań z luką i trzema odpowiedziami: yourself przy zranieniu, ourselves po enjoy, each other przy pisaniu do siebie, get up bez zaimka, himself w znaczeniu własnoręcznie, yourselves do kilku osób. Po wyborze widać poprawne zdanie i wyjaśnienie. Wniosek: najpierw ustal, czy „się” coś naprawdę znaczy.
 
-Zaimki to słowa, które zastępują rzeczowniki, aby uniknąć powtarzania ich w zdaniu. Dzielimy je na kilka kategorii:
+## 5 | This, that i the red one {#wskazujace}
 
-- osobowe (podmiot i dopełnienie),
-- dzierżawcze (przymiotniki i zaimki),
-- zwrotne,
-- wskazujące,
-- względne (poziom rozszerzony).
+| | jedna rzecz | kilka rzeczy |
+|---|---|---|
+| **blisko, teraz** | ***this** bag* | ***these** bags* |
+| **daleko, wtedy** | ***that** bag* | ***those** bags* |
 
----
+Żeby nie powtarzać rzeczownika, wstaw ***one*** albo ***ones***:
 
-## 3. Diagramy decyzyjne
+- *Which T-shirt do you like? – **The red one**.*
+- *These jeans are too long. Have you got shorter **ones**?*
 
-<!-- UI: DIAGRAM -->
+Po polsku wystarczy „czerwona”. Po angielsku sam przymiotnik wisi w powietrzu: ✗ *The red.*
 
-**Diagram 1: Zaimek osobowy – podmiot czy dopełnienie?**
-- Czy zaimek wykonuje czynność (jest przed czasownikiem)?
-  → TAK → podmiot: I, you, he, she, it, we, they
-- Czy zaimek jest odbiorcą czynności (po czasowniku lub przyimku)?
-  → TAK → dopełnienie: me, you, him, her, it, us, them
+::: karta understand | W skrócie — this przez telefon
+Gdy dzwonisz, mówisz *Hello, **this** is Kuba*, a nie *I’m Kuba*. A o tym, co ktoś właśnie powiedział: ***That**’s great! **That**’s a good idea.*
+:::
 
-**Diagram 2: Dzierżawcze – przymiotnik czy zaimek?**
-- Czy po zaimku występuje rzeczownik?
-  → TAK → przymiotnik dzierżawczy: my, your, his, her, our, their
-  → NIE → zaimek dzierżawczy: mine, yours, his, hers, ours, theirs
+## 6 | Ktoś, nikt, wszyscy {#nieokreslone}
 
-**Diagram 3: Zaimki wskazujące**
-- Czy rzecz jest blisko (fizycznie lub w czasie)?
-  → TAK → this (lp.) / these (lm.)
-- Czy rzecz jest daleko (fizycznie lub w czasie)?
-  → TAK → that (lp.) / those (lm.)
+| | osoba | rzecz | miejsce | gdzie używam |
+|---|---|---|---|---|
+| **some-** | *someone* | *something* | *somewhere* | zdania twierdzące, propozycje |
+| **any-** | *anyone* | *anything* | *anywhere* | pytania i przeczenia |
+| **no-** | *no one* | *nothing* | *nowhere* | samo już przeczy |
+| **every-** | *everyone* | *everything* | *everywhere* | wszyscy, wszystko |
 
-**Diagram 4: Zaimki zwrotne – kiedy używać?**
-- Czy podmiot i dopełnienie to ta sama osoba?
-  → TAK → zaimek zwrotny: He hurt himself.
-- Czy chcesz podkreślić "samodzielnie"?
-  → TAK → by + zaimek zwrotny: I did it by myself.
-- Czy to codzienna czynność (mycie, ubieranie)?
-  → TAK → NIE używaj zaimka zwrotnego (chyba że chcesz podkreślić, że czynność dotyczy samego podmiotu): I wash. (nie: I wash myself – chyba że chcesz podkreślić "umyłem siebie, a nie kogoś innego")
+Końcówki *-one* i *-body* znaczą to samo: *someone = somebody*.
 
----
+**Jedno przeczenie w zdaniu.** Polskie „**nikt nic nie** wie” ma trzy. Angielskie *Nobody knows anything* ma **jedno**.
 
+*Everyone* to po polsku „wszyscy”, ale po angielsku liczy się jak **jedna** osoba: *Everyone **is** here.*
 
+@klocek ang-wybor {t="ktos"} | Some-, any-, no-, every-
+@opis Pięć zdań z luką i trzema odpowiedziami: someone przy drzwiach, anything po haven't, Nobody w pustym pokoju, Everyone z czasownikiem has, anywhere w pytaniu. Po wyborze widać poprawne zdanie i powód. Wniosek: sprawdź, czy w zdaniu jest już przeczenie.
 
+**You o wszystkich:** *You can’t park here* znaczy „tu nie wolno parkować”. Nie chodzi o ciebie, tylko o każdego.
 
-## 4. Tabele ujednolicone
+## 7 | Klinika błędów {#klinika}
 
-### Tabela 1: Zaimki osobowe – podmiot i dopełnienie
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| *Me and Tom are going out.* | *Tom and I are going out.* | Podmiot. W rozmowie usłyszysz „me and Tom”, na egzaminie pisz I. |
+| *This present is for she.* | *This present is for her.* | Po przyimku. |
+| *That’s mine house.* | *That’s my house.* | Jest rzeczownik. |
+| *The dog hurt it’s leg.* | *The dog hurt its leg.* | Jego: bez apostrofu. |
+| *I feel myself bad.* | *I feel bad.* | Tu „się” nic nie znaczy. |
+| *We love us.* | *We love each other.* | Nawzajem. |
+| *I don’t know nobody.* | *I don’t know anybody.* | Jedno przeczenie. |
+| *Everyone are happy.* | *Everyone is happy.* | Liczy się jak jedna osoba. |
+| *I want the blue.* | *I want the blue one.* | One zastępuje rzeczownik. |
+| *Is raining.* | *It’s raining.* | Podmiot musi być. |
+:::
 
-| Osoba | Podmiot (przed czasownikiem) | Dopełnienie (po czasowniku / przyimku) | Przykład |
-|-------|------------------------------|----------------------------------------|----------|
-| 1. l. poj. | I | me | She likes me. |
-| 2. l. poj. | you | you | I like you. |
-| 3. l. poj. (m) | he | him | She likes him. |
-| 3. l. poj. (ż) | she | her | He likes her. |
-| 3. l. poj. (n) | it | it | I see it. |
-| 1. l. mn. | we | us | She gave it to us. |
-| 2. l. mn. | you | you | I can help you. |
-| 3. l. mn. | they | them | I know them. |
+::: mity
+His i her zależą od rzeczy, jak „jego” i „jej”. || Zależą od właściciela. Tak samo jak po polsku: her brother to brat jakiejś dziewczyny.
+By myself i myself to to samo. || By myself: sam, bez towarzystwa lub pomocy. I made it myself: ja, a nie ktoś inny.
+They to zawsze kilka osób. || They używa się też o jednej, gdy nie wiadomo, kto to: Someone left their phone.
+:::
 
-<!-- UI: AUDIO --> *She likes me. / I like you. / She likes him. / I know them.*
+## 8 | Mapa pojęć {#mapa}
 
-**Zapamiętaj:**
-- Podmiot wykonuje czynność: *I like pizza.*
-- Dopełnienie jest odbiorcą czynności: *She likes me.*
-- Po przyimkach zawsze używamy dopełnienia: *She gave it to me.* (nie: *to I*)
+::: drzewo
+- Zaimki
+  - miejsce w zdaniu
+    - przed czasownikiem: I, she, they
+    - po czasowniku lub przyimku: me, her, them
+  - czyj
+    - z rzeczownikiem: my, her
+    - samo: mine, hers
+  - siebie
+    - ta sama osoba: myself
+    - nawzajem: each other
+    - zwykłe „się”: nic
+  - zamiast nazwy
+    - this, those
+    - one, ones
+    - someone, anything, nobody
+:::
 
----
+## 9 | Zadania {#zadania}
 
-### Tabela 2: Dzierżawcze – przymiotniki vs zaimki
+::: karta exam | Zadanie 1 (0–5)
+Uzupełnij tekst jednym zaimkiem w każdej luce.
 
-| Osoba | Przymiotnik dzierżawczy (+ rzeczownik) | Zaimek dzierżawczy (samodzielnie) | Przykład |
-|-------|----------------------------------------|-----------------------------------|----------|
-| I | my | mine | This is my book. / This book is mine. |
-| you | your | yours | This is your pen. / This pen is yours. |
-| he | his | his | This is his car. / This car is his. |
-| she | her | hers | This is her bag. / This bag is hers. |
-| it | its | — | Its tail is long. |
-| we | our | ours | This is our house. / This house is ours. |
-| they | their | theirs | These are their books. / These books are theirs. |
+*Hi Kate! Thanks for the photo of your brother. I didn’t recognise (1) ___! My parents and (2) ___ are at the seaside. The hotel has got (3) ___ own beach. Yesterday Dad cut (4) ___ on a shell, but he’s fine now. Our room is small. What’s (5) ___ like?*
+:::
+::: odp | Rozwiązanie
+1 *him*, 2 *I*, 3 *its*, 4 *himself*, 5 *yours*. Po **1 pkt**. W luce 5 chodzi o „twój pokój”, ale rzeczownika już nie ma.
+:::
 
-<!-- UI: AUDIO --> *This is my book. / This book is mine. / This is your car. / This car is yours.*
+::: karta exam | Zadanie 2 (0–4)
+Przetłumacz fragmenty w nawiasach.
 
-**Kluczowa różnica:**
-- Przymiotnik dzierżawczy zawsze stoi przed rzeczownikiem: *my book*
-- Zaimek dzierżawczy zastępuje rzeczownik: *This book is mine.* (nie ma rzeczownika po *mine*)
+a) *Do you know ______ (kogoś, kto) can fix a bike?*
 
----
+b) *My cousins live far away, but we often ______ (dzwonimy do siebie).*
 
-### Tabela 3: Zaimki zwrotne – wszystkie formy
+c) *I don’t like these gloves. Can I see ______ (tamte zielone)?*
 
-| Osoba | Zaimek zwrotny | Przykład |
-|-------|----------------|----------|
-| I | myself | I hurt myself. |
-| you (lp.) | yourself | You hurt yourself. |
-| he | himself | He hurt himself. |
-| she | herself | She hurt herself. |
-| it | itself | The cat hurt itself. |
-| we | ourselves | We enjoyed ourselves. |
-| you (lm.) | yourselves | You enjoyed yourselves. |
-| they | themselves | They enjoyed themselves. |
+d) *There’s ______ (nic) in the fridge.*
+:::
+::: odp | Rozwiązanie
+a) *anyone who* (*anybody who, someone who*), b) *call each other* (*phone each other*), c) *those green ones*, d) *nothing*. Po **1 pkt**. W d czasownik jest twierdzący, więc *anything* nie pasuje.
+:::
+
+::: karta exam | Zadanie 3 (0–4)
+Uzupełnij drugie zdanie tak, żeby znaczyło to samo.
 
-<!-- UI: AUDIO --> *I hurt myself. / He hurt himself. / We enjoyed ourselves.*
+a) *This is our car.* → *This car ______.*
 
-**Uwaga:** Zaimków zwrotnych używamy, gdy podmiot i dopełnienie to ta sama osoba:
-- *He cut himself.* (On się skaleczył.)
-- *She looked at herself in the mirror.* (Ona spojrzała na siebie w lustrze.)
+b) *Nobody helped me with the project.* → *I did the project ______.*
 
----
-
-### Tabela 4: by + zaimek zwrotny – wyrażanie samodzielności
-
-| Wyrażenie | Znaczenie | Przykład |
-|-----------|-----------|----------|
-| by myself | sam / samodzielnie | I did it by myself. |
-| by yourself | samodzielnie (ty) | You can do it by yourself. |
-| by himself | samodzielnie (on) | He went there by himself. |
-| by herself | samodzielnie (ona) | She lives by herself. |
-| by ourselves | samodzielnie (my) | We built it by ourselves. |
-| by themselves | samodzielnie (oni) | They did it by themselves. |
-
-<!-- UI: AUDIO --> *I did it by myself. / She lives by herself.*
-
----
-
-### Tabela 5: Zaimki wskazujące
-
-| Liczba | Blisko | Daleko | Przykład |
-|--------|--------|--------|----------|
-| pojedyncza | this | that | This is my house. / That was a good film. |
-| mnoga | these | those | These are my shoes. / Those are expensive. |
-
-<!-- UI: AUDIO --> *This is my house. / That was a good film. / These are my shoes. / Those are expensive.*
-
-**Zasada:**
-- *this / these* – rzeczy blisko (fizycznie lub w czasie)
-- *that / those* – rzeczy daleko (fizycznie lub w czasie)
-
----
-
-### Tabela 6: one / ones – zastępowanie rzeczowników
-
-[POZIOM E8 – przydatne]
-
-| Forma | Użycie | Przykład |
-|-------|--------|----------|
-| one | zastępuje rzeczownik w liczbie pojedynczej | Which book do you want? – The red one. |
-| ones | zastępuje rzeczownik w liczbie mnogiej | I like these shoes, but I prefer the blue ones. |
-
-<!-- UI: AUDIO --> *Which book do you want? – The red one. / I prefer the blue ones.*
-
-**Zasada:** Używamy *one / ones*, aby uniknąć powtarzania rzeczownika.
-- *I need a pen. Do you have one?* (zamiast: *a pen*)
-- *I like these apples. The green ones are better.* (zamiast: *apples*)
-
----
-
-### Tabela 7: each other / one another – wyrażanie wzajemności
-
-[POZIOM AMBITNY – przydatne, ale nie kluczowe na E8]
-
-| Forma | Klasyczne rozróżnienie | Przykład |
-|-------|------------------------|----------|
-| each other | dwie osoby / rzeczy | They love each other. |
-| one another | więcej niż dwie osoby / rzeczy | We must help one another. |
-
-💡 **E8 – uwaga praktyczna:** Współcześni native speakerzy używają *each other* i *one another* wymiennie. Na egzaminie lepiej trzymać się klasycznego rozróżnienia, ale obie formy są akceptowane w większości kontekstów.
-
-<!-- UI: AUDIO --> *They love each other. / We must help one another.*
-
----
-
-### Tabela 8: Najczęstsze pułapki E8 – zaimki
-
-<!-- UI: ERROR -->
-
-| BŁĄD | POPRAWNIE | DLACZEGO? |
-|------|-----------|-----------|
-| Me and Tom went to school. | Tom and I went to school. | podmiot – I, reguła grzecznościowa |
-| She gave it to I. | She gave it to me. | po przyimku – dopełnienie |
-| This is mine house. | This is my house. | przed rzeczownikiem – przymiotnik dzierżawczy |
-| This house is my. | This house is mine. | bez rzeczownika – zaimek dzierżawczy |
-| He washed himself before the party. | He got dressed every morning. | codzienne czynności bez zwrotnego (chyba że chcemy podkreślić) |
-| I enjoyed at the party. | I enjoyed myself at the party. | enjoy + zaimek zwrotny = dobrze się bawić |
-| Which book do you want? – The red. | Which book do you want? – The red one. | one zastępuje rzeczownik |
-| I wash myself every morning. | I wash every morning. | rutyna – bez zaimka zwrotnego |
-
-<!-- UI: AUDIO --> *Tom and I went to school. / She gave it to me. / This is my house. / This house is mine.*
-
----
-
-## 5. Słownictwo z kolokacjami
-
-<!-- UI: VOCAB -->
-
-### Grupa 1: Rodzina i relacje – najważniejsze dla E8
-
-| Słowo | Tłumaczenie | Kolokacje | Przykład E8 |
-|-------|-------------|-----------|-------------|
-| family | rodzina | big, close, live with | My family is big. |
-| parents | rodzice | my, your, live with | My parents work hard. |
-| brother | brat | older, younger, have | I have two brothers. |
-| sister | siostra | older, younger, have | She is my sister. |
-| friend | przyjaciel | best, close, meet | She is my best friend. |
-| cousin | kuzyn | my, visit, live | My cousin lives in London. |
-| relative | krewny | close, distant, visit | I have many relatives. |
-| neighbour | sąsiad | friendly, live next to | Our neighbour is friendly. |
-
-<!-- UI: AUDIO --> *My family is big. / She is my best friend. / Our neighbour is friendly.*
-
-### Grupa 2: Ubrania i rzeczy osobiste – najważniejsze dla E8
-
-| Słowo | Tłumaczenie | Kolokacje | Przykład E8 |
-|-------|-------------|-----------|-------------|
-| jacket | kurtka | wear, put on, take off | This is my jacket. |
-| shoes | buty | wear, put on, take off | These are my shoes. |
-| bag | torba | carry, put, take | This is my bag. |
-| phone | telefon | use, call, answer | This is my phone. |
-| keys | klucze | have, lose, find | These are my keys. |
-| watch | zegarek | wear, look at, check | This watch is mine. |
-| glasses | okulary | wear, put on, need | Those glasses are hers. |
-
-<!-- UI: AUDIO --> *This is my jacket. / These are my shoes. / This watch is mine.*
-
-### Grupa 3: Typowe zwroty z zaimkami E8
-
-| Wyrażenie | Tłumaczenie | Przykład E8 |
-|-----------|-------------|-------------|
-| my sister and I | moja siostra i ja | My sister and I are students. |
-| this is mine | to jest moje | This phone is mine. |
-| do it myself | zrobić samemu | I did it myself. |
-| live by myself | mieszkać samemu | I live by myself. |
-| enjoy yourself | dobrze się bawić | Enjoy yourself at the party! |
-| help yourself | częstować się | Help yourself to some cake. |
-| each other | siebie nawzajem | They love each other. |
-| the red one | czerwony (zastępuje rzeczownik) | I want the red one. |
-| the blue ones | niebieskie (zastępuje rzeczownik) | I prefer the blue ones. |
-
-<!-- UI: AUDIO --> *My sister and I are students. / I did it myself. / They love each other.*
-
----
-
-## 6. Ćwiczenia
-
-<!-- UI: CHOICE --> <!-- UI: CLOZE --> <!-- UI: TRANSLATE --> <!-- UI: ERROR -->
-
-### Ćwiczenie 1 – Wybierz poprawny zaimek osobowy (podmiot lub dopełnienie)
-
-[POZIOM E8]
-
-1. _______ (I / Me) like pizza.
-2. She gave it to _______ (I / me).
-3. _______ (We / Us) are going to the cinema.
-4. Can you help _______ (we / us)?
-5. _______ (He / Him) is my brother.
-6. I don't like _______ (he / him).
-7. _______ (They / Them) are very nice.
-8. I know _______ (they / them) very well.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. I – podmiot
-2. me – po przyimku
-3. We – podmiot
-4. us – po czasowniku
-5. He – podmiot
-6. him – po czasowniku
-7. They – podmiot
-8. them – po czasowniku
-
-</details>
-
----
-
-### Ćwiczenie 2 – Popraw błędy (zaimek osobowy)
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-1. ❌ Me and Tom went to school. → ✅ ___________________
-2. ❌ She gave it to I. → ✅ ___________________
-3. ❌ Him is my brother. → ✅ ___________________
-4. ❌ They helped we. → ✅ ___________________
-5. ❌ Us are students. → ✅ ___________________
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. ✅ Tom and I went to school. (podmiot – I, reguła grzecznościowa; w nieformalnym angielskim *Me and Tom* jest często spotykane, ale w standardowym piśmie egzaminacyjnym preferujemy *Tom and I*)
-2. ✅ She gave it to me. (po przyimku – me)
-3. ✅ He is my brother. (podmiot – He)
-4. ✅ They helped us. (po czasowniku – us)
-5. ✅ We are students. (podmiot – We)
-
-</details>
-
----
-
-### Ćwiczenie 3 – Przymiotnik czy zaimek dzierżawczy?
-
-[POZIOM E8]
-
-1. This is _______ (my / mine) book.
-2. This book is _______ (my / mine).
-3. Is this _______ (your / yours) car?
-4. Yes, it's _______ (my / mine).
-5. This is _______ (her / hers) bag.
-6. That bag is _______ (her / hers).
-7. These are _______ (our / ours) shoes.
-8. Those shoes are _______ (our / ours).
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. my – przed rzeczownikiem
-2. mine – bez rzeczownika
-3. your – przed rzeczownikiem
-4. mine – bez rzeczownika
-5. her – przed rzeczownikiem
-6. hers – bez rzeczownika
-7. our – przed rzeczownikiem
-8. ours – bez rzeczownika
-
-</details>
-
----
-
-### Ćwiczenie 4 – Popraw błędy (dzierżawcze)
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-1. ❌ This is mine house. → ✅ ___________________
-2. ❌ This house is my. → ✅ ___________________
-3. ❌ Is this your? → ✅ ___________________
-4. ❌ That bag is her. → ✅ ___________________
-5. ❌ These are our? → ✅ ___________________
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. ✅ This is my house. (przed rzeczownikiem – my)
-2. ✅ This house is mine. (bez rzeczownika – mine)
-3. ✅ Is this yours? (bez rzeczownika – yours)
-4. ✅ That bag is hers. (bez rzeczownika – hers)
-5. ✅ These are ours. (bez rzeczownika – ours)
-
-</details>
-
----
-
-### Ćwiczenie 5 – Zaimki zwrotne
-
-[POZIOM E8]
-
-1. I hurt _______ (myself / yourself).
-2. He cut _______ (himself / herself).
-3. She looked at _______ (himself / herself) in the mirror.
-4. We enjoyed _______ (ourselves / themselves) at the party.
-5. They did it _______ (ourselves / themselves).
-6. You (lp.) should believe in _______ (yourself / yourselves).
-7. You (lm.) should believe in _______ (yourself / yourselves).
-8. The cat hurt _______ (itself / themselves).
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. myself – I
-2. himself – he
-3. herself – she
-4. ourselves – we
-5. themselves – they
-6. yourself – you (lp.)
-7. yourselves – you (lm.)
-8. itself – it
-
-</details>
-
----
-
-### Ćwiczenie 6 – Popraw błędy (zwrotne)
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-1. ❌ He washed himself every morning. → ✅ ___________________
-2. ❌ I enjoyed at the party. → ✅ ___________________
-3. ❌ She cut herself? (czy to poprawne?) → ✅ ___________________
-4. ❌ They hurt themselves. (czy to poprawne?) → ✅ ___________________
-5. ❌ We did it by ourself. → ✅ ___________________
-6. ❌ I wash myself every morning. → ✅ ___________________
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. ✅ He gets dressed every morning. (codzienna czynność; zwrotne *washed himself* używamy, gdy podkreślamy, że umył siebie, a nie kogoś innego)
-2. ✅ I enjoyed myself at the party. (enjoy + zaimek zwrotny)
-3. ✅ She cut herself. (poprawne – podmiot i dopełnienie to ta sama osoba)
-4. ✅ They hurt themselves. (poprawne)
-5. ✅ We did it by ourselves. (ourselves – we)
-6. ✅ I wash every morning. (rutyna – bez zaimka zwrotnego)
-
-</details>
-
----
-
-### Ćwiczenie 7 – This / That / These / Those
-
-[POZIOM E8]
-
-1. _______ (To) is my house.
-2. _______ (Tamten) was a good film.
-3. _______ (Te) are my shoes.
-4. _______ (Tamte) are expensive.
-5. _______ (To) is a nice picture.
-6. _______ (Tamten) car is very old.
-7. _______ (Te) apples are fresh.
-8. _______ (Tamte) books are on the shelf.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. This – blisko (lp.)
-2. That – daleko (lp.)
-3. These – blisko (lm.)
-4. Those – daleko (lm.)
-5. This – blisko (lp.)
-6. That – daleko (lp.)
-7. These – blisko (lm.)
-8. Those – daleko (lm.)
-
-</details>
-
----
-
-### Ćwiczenie 8 – one / ones
-
-[POZIOM E8 – przydatne]
-
-1. Which book do you want? – The red _______.
-2. I like these shoes, but I prefer the blue _______.
-3. I need a pen. Do you have _______?
-4. These apples are good, but the green _______ are better.
-5. Which jacket is yours? – The black _______.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. one – liczba pojedyncza
-2. ones – liczba mnoga
-3. one – zastępuje *a pen*
-4. ones – liczba mnoga
-5. one – liczba pojedyncza
-
-</details>
-
----
-
-### Ćwiczenie 9 – each other / one another
-
-[POZIOM AMBITNY]
-
-1. They love _______ (each other / one another).
-2. We must help _______ (each other / one another).
-3. The two friends looked at _______ (each other / one another).
-4. The team members supported _______ (each other / one another).
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. each other / one another – obie formy są używane
-2. each other / one another – obie formy są używane
-3. each other – dwie osoby
-4. one another – więcej niż dwie osoby (klasyczne rozróżnienie; *each other* również jest akceptowane)
-
-</details>
-
----
-
-### Ćwiczenie 10 – Mini-wypowiedź pisemna
-
-[POZIOM E8]
-
-Napisz 5–6 zdań o swojej rodzinie, przyjaciołach i rzeczach osobistych. Użyj: przynajmniej dwóch zaimków osobowych w funkcji podmiotu, dwóch w funkcji dopełnienia, dwóch przymiotników dzierżawczych, dwóch zaimków dzierżawczych, jednego zaimka zwrotnego oraz *this / that / these / those*.
-
-<details>
-<summary><strong>Przykładowa odpowiedź</strong></summary>
-
-My family is very important to me. My parents are kind and they always help me. My sister is older than me, and I love her very much. This is my room, and these are my books. That jacket on the chair is mine, but those shoes are my sister's. I did my homework by myself yesterday.
-
-</details>
-
----
-
-## 7. Ważne! – 8 kluczowych zasad
-
-[POZIOM E8]
-
-1. Podmiot (I, you, he, she, it, we, they) wykonuje czynność. Dopełnienie (me, you, him, her, it, us, them) jest odbiorcą czynności.
-2. Przymiotnik dzierżawczy (my, your, his, her, its, our, their) + rzeczownik. Zaimek dzierżawczy (mine, yours, his, hers, ours, theirs) zastępuje rzeczownik.
-3. Zaimków zwrotnych używamy, gdy podmiot i dopełnienie to ta sama osoba: *He hurt himself.*
-4. Codziennych czynności (mycie, ubieranie) nie łączymy z zaimkami zwrotnymi, chyba że chcemy podkreślić, że czynność dotyczy samego podmiotu: *He washes.* (nie: *He washes himself* – chyba że chcemy podkreślić "umył siebie, a nie kogoś innego")
-5. *this / these* – blisko; *that / those* – daleko.
-6. *one* zastępuje rzeczownik w liczbie pojedynczej; *ones* – w liczbie mnogiej.
-7. *each other* – dwie osoby; *one another* – więcej niż dwie osoby (klasyczne rozróżnienie; w praktyce często używane wymiennie).
-8. *Enjoy* prawie zawsze łączy się z zaimkiem zwrotnym: *I enjoyed myself at the party.* (= dobrze się bawiłem).
-
----
-
-## 8. Podsumowanie
-
-<!-- UI: COMPARE -->
-
-| Kategoria | Zaimki |
-|-----------|--------|
-| Podmiot | I, you, he, she, it, we, they |
-| Dopełnienie | me, you, him, her, it, us, them |
-| Przymiotnik dzierżawczy | my, your, his, her, its, our, their + rzeczownik |
-| Zaimek dzierżawczy | mine, yours, his, hers, ours, theirs (bez rzeczownika) |
-| Zwrotne | myself, yourself, himself, herself, itself, ourselves, yourselves, themselves |
-| Wskazujące | this, that, these, those |
-| Zastępujące | one, ones |
-| Wzajemne | each other, one another (ambitny) |
-
----
-
-## 9. Test końcowy – MISJA
-
-<!-- UI: EXAM -->
-
-[POZIOM E8]
-
-1. _______ (I / Me) like pizza.
-2. She gave it to _______ (I / me).
-3. Popraw: Me and Tom went to school.
-4. This is _______ (my / mine) book. This book is _______ (my / mine).
-5. He cut _______ (himself / herself).
-6. She looked at _______ (himself / herself) in the mirror.
-7. Popraw: He washed himself every morning.
-8. I did it by _______ (myself / yourself).
-9. _______ (To) is my house. _______ (Tamte) are my shoes.
-10. Which book do you want? – The red _______.
-11. I like these shoes, but I prefer the blue _______.
-12. They love _______ (each other / one another).
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. I – podmiot
-2. me – po przyimku
-3. Tom and I went to school.
-4. my / mine
-5. himself – he
-6. herself – she
-7. He gets dressed every morning. (codzienna czynność bez zaimka zwrotnego)
-8. myself – I
-9. This / Those
-10. one – liczba pojedyncza
-11. ones – liczba mnoga
-12. each other / one another – obie poprawne
-
-</details>
-
----
-
-## 10. Mini-test podsumowujący (6 pytań)
-
-<!-- UI: EXAM -->
-
-[POZIOM E8]
-
-**Zaznacz poprawną odpowiedź:**
-
-1. _______ like pizza.  
-   a) Me b) I c) My
-
-2. She gave it to _______.  
-   a) I b) me c) my
-
-3. This is _______ book.  
-   a) my b) mine c) me
-
-4. This book is _______.  
-   a) my b) mine c) me
-
-5. He cut _______.  
-   a) himself b) herself c) itself
-
-6. _______ is my house. _______ are my shoes.  
-   a) This / These b) That / Those c) This / Those
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. b – I (podmiot)
-2. b – me (po przyimku)
-3. a – my (przed rzeczownikiem)
-4. b – mine (bez rzeczownika)
-5. a – himself (he)
-6. c – This / Those (This – blisko lp.; Those – daleko lm.)
-
-</details>
-
----
-
-## 11. Ćwiczenia mieszane – sprawdź wszystko naraz
-
-<!-- UI: MASTER -->
-
-[POZIOM E8]
-
-**Uzupełnij zdania właściwym zaimkiem:**
-
-1. _______ (Ja) am a student.
-2. This is _______ (mój) book. That book is _______ (mój).
-3. She gave it to _______ (nam).
-4. _______ (On) is my brother.
-5. I did it by _______ (sam).
-6. _______ (To) is a nice picture. _______ (Tamte) are expensive.
-7. Which shoes do you want? – The blue _______.
-8. They helped _______ (siebie nawzajem).
-9. _______ (My) sister and _______ (ja) are going to the cinema.
-10. Please help _______ (sobie) to some cake.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. I
-2. my / mine
-3. us
-4. He
-5. myself
-6. This / Those
-7. ones
-8. each other / one another
-9. My / I
-10. yourself
-
-</details>
-
----
-
-## 12. FAQ – najczęstsze wątpliwości
-
-<!-- UI: FAQ -->
-
-1. **Jaka jest różnica między I a me?**  
-   *I* to podmiot (wykonuje czynność): *I like pizza*. *Me* to dopełnienie (jest odbiorcą czynności): *She likes me*.
-
-2. **Jaka jest różnica między my a mine?**  
-   *my* + rzeczownik: *my book*. *mine* – samodzielnie: *This book is mine*.
-
-3. **Kiedy używamy zaimków zwrotnych?**  
-   Gdy podmiot i dopełnienie to ta sama osoba: *He hurt himself*.
-
-4. **Czy zawsze używamy zaimków zwrotnych z czasownikami codziennymi?**  
-   Nie. *He washes* (codzienna czynność) – bez zaimka zwrotnego, chyba że chcemy podkreślić, że czynność dotyczy samego podmiotu.
-
-5. **Jaka jest różnica między this a that?**  
-   *this* – blisko; *that* – daleko.
-
-6. **Jaka jest różnica między these a those?**  
-   *these* – blisko (lm.); *those* – daleko (lm.).
-
-7. **Kiedy używamy one / ones?**  
-   Aby zastąpić rzeczownik, który był już wspomniany: *I want the red one*.
-
-8. **Jaka jest różnica między each other a one another?**  
-   Klasycznie: *each other* – dwie osoby; *one another* – więcej niż dwie. W praktyce często używane wymiennie.
-
-9. **Czy "me and Tom" jest poprawne?**  
-   W nieformalnym angielskim tak, ale na egzaminie lepiej użyć *Tom and I* (gdy jest podmiotem).
-
-10. **Czy "enjoy yourself" to poprawne wyrażenie?**  
-    Tak. *Enjoy yourself!* = Baw się dobrze!
-
-11. **Czy "I wash myself every morning" jest błędne?**  
-    Nie jest błędne, ale naturalniej brzmi *I wash every morning* (rutyna). *I wash myself* podkreśla, że myję siebie, a nie kogoś innego.
-
----
-
-## 13. Odnośniki do powiązanych lekcji
-
-- **Lekcja 1** – Operatory BE i DO: zaimki osobowe jako podmiot.
-- **Lekcja 10** – Przymiotniki: przymiotniki dzierżawcze (*my, your...*).
-- **Lekcja 8** – Rzeczownik: forma dzierżawcza ('s) w porównaniu z zaimkami dzierżawczymi.
-
----
-
-## 14. Test wyjściowy – sprawdź swój postęp
-
-<!-- UI: PROGRESS -->
-
-1. Uzupełnij: _______ (Ja) like pizza.
-2. Uzupełnij: She gave it to _______ (mnie).
-3. Popraw: Me and Tom went to school.
-4. Uzupełnij: This is _______ (mój) book. This book is _______ (mój).
-5. Popraw: He washed himself every morning. (czynność codzienna)
-6. Uzupełnij: I did it by _______ (sam).
-7. Uzupełnij: _______ (To) is my house. _______ (Tamte) are my shoes.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. I
-2. me
-3. Tom and I went to school.
-4. my / mine
-5. He gets dressed every morning.
-6. myself
-7. This / Those
-
-Porównaj swój wynik z testem wstępnym. Czy jest lepiej?
-
-</details>
-
----
-
-## 15. Fiszki
-
-<!-- UI: FISZKI -->
-
-| Przód | Tył | Poziom |
-|-------|-----|--------|
-| _______ like pizza. (Ja) | I | E8 |
-| She gave it to _______. (mnie) | me | E8 |
-| Me and Tom → ? | Tom and I | E8 |
-| This is _______ book. (mój) | my | E8 |
-| This book is _______. (mój) | mine | E8 |
-| He cut _______. | himself | E8 |
-| She looked at _______. | herself | E8 |
-| I did it by _______. | myself | E8 |
-| _______ is my house. (To) | This | E8 |
-| _______ are my shoes. (Tamte) | Those | E8 |
-| Which book? – The red _______. | one | E8 |
-| The blue _______. | ones | E8 |
-| They love _______. | each other / one another | ambitny |
-| enjoy + ? | yourself / myself / etc. | E8 |
-| by + ? | myself / yourself / himself / etc. | E8 |
-| This is ______ house. | my | E8 |
-| This house is ______. | mine | E8 |
-| Tom and ______ went... | I (nie me) | E8 |
-| She gave it to ______. | me | E8 |
-| I wash ______ every morning. | (bez zaimka) | E8 |
-
----
-
-**Koniec Lekcji 12 (wersja poprawiona 8.1)**
-
----
+c) *There isn’t anyone at home.* → *There’s ______ at home.*
+
+d) *Ola likes Ewa and Ewa likes Ola.* → *Ola and Ewa like ______.*
+:::
+::: odp | Rozwiązanie
+a) *is ours*, b) *by myself* (*myself, on my own*), c) *no one* (*nobody*), d) *each other*. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 4 (0–5)
+W każdym zdaniu jest jeden błąd. Popraw.
+
+a) *Can I go with they?*
+
+b) *I met myself with friends yesterday.*
+
+c) *Is this pencil your?*
+
+d) *Everybody have a dream.*
+
+e) *Look at the cat. Is so cute!*
+:::
+::: odp | Rozwiązanie
+a) *with **them***, b) *I **met** (my) friends yesterday*, c) *Is this pencil **yours**?*, d) *Everybody **has***, e) ***It’s** so cute!* Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 5 (0–4)
+Napisz cztery zdania o rodzinie albo przyjaciołach. Użyj w nich: jednego zaimka z drugiego wiersza tabeli (*him, them*), jednego z czwartego (*mine, ours*), *each other* i *someone* albo *everyone*.
+:::
+::: odp | Przykładowe rozwiązanie
+*I’ve got two brothers and I love them. The biggest room is mine. We sometimes argue, but we always help each other. Everyone in my family likes board games.* Po **1 pkt** za poprawnie użyty zaimek.
+:::
+
+## 10 | Rozszerzenie i konkurs {#konkurs}
+
+::: adv | A friend of mine | konkurs
+„Mój kolega”, jeden z kilku, to ***a friend of mine***. Dosłownie „kolega z moich”. Tak samo *a cousin of hers, a teacher of ours*. Nie mówimy *a friend of me*.
+
+***My own room*** znaczy „mój własny pokój”. *Own* zawsze potrzebuje przed sobą *my, your, his…*.
+:::
+
+::: adv | One another | konkurs
+*One another* znaczy to samo co *each other*. W starszych podręcznikach *each other* było dla dwóch osób, a *one another* dla większej grupy. Dziś obie formy stosuje się wymiennie.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Uzupełnij jednym wyrazem.
+
+a) *Anna is a good friend of ______. We’ve known each other for years.*
+
+b) *I’d love to have a room of my ______.*
+
+c) *If somebody calls, tell ______ I’m busy.*
+
+d) *The twins are so similar that even their dad mixes them up. They look just like one ______.*
+
+**Rozwiązanie.** a) *mine* (*ours*), b) *own*, c) *them*, d) *another*.
+
+**Punktacja:** po 1 pkt. **Pułapka:** w c nie wiadomo, czy to on, czy ona, dlatego *them*, choć osoba jest jedna.
+:::
+
+## 11 | Test {#test}
+
+::: test
+? *My sister and ______ share a room.*
++ I
+- me
+- mine
+- myself
+! Usuń siostrę: I share a room.
+? *This isn’t your towel. ______ is on the chair.*
++ Yours
+- Your
+- You
+- Yourself
+! Dalej nie ma rzeczownika.
+? „Oni nie rozmawiają ze sobą” to:
++ They don’t talk to each other.
+- They don’t talk to themselves.
+- They don’t talk to them.
+- They don’t talk themselves.
+! Jedno z drugim: each other. Talk to themselves to „mówić do siebie”, samemu.
+? *I looked everywhere but I couldn’t find my keys ______.*
++ anywhere
+- nowhere
+- somewhere
+- everywhere
+! Couldn’t już przeczy.
+? *The town is famous for ______ old bridge.*
++ its
+- it’s
+- his
+- it
+! „Swój” o mieście: its. It’s znaczy it is.
+:::
+
+## 12 | Słownik {#slownik}
+
+::: slownik
+each other :: siebie nawzajem
+by myself :: sam, bez nikogo
+enjoy yourself :: baw się dobrze
+help yourself :: poczęstuj się
+get dressed :: ubierać się
+someone :: ktoś
+anything :: cokolwiek, nic (w przeczeniu)
+nobody :: nikt
+everyone :: wszyscy, każdy
+the blue ones :: te niebieskie
+a friend of mine :: mój znajomy, jeden z wielu
+own :: własny
+:::
+
+## 13 | Fiszki {#fiszki}
+
+::: fiszki
+ze mną | with me | basic:podstawa
+Ten plecak jest mój | This backpack is mine | exam:egzamin
+ich dom | their house | basic:podstawa
+Pies zgubił swoją piłkę | The dog lost its ball | exam:pułapka
+Skaleczyłam się | I cut myself | exam:egzamin
+Pomagamy sobie nawzajem | We help each other | exam:egzamin
+Czuję się świetnie | I feel great | exam:pułapka
+Bawcie się dobrze! | Enjoy yourselves! | exam:egzamin
+te buty (blisko) | these shoes | basic:podstawa
+ten czerwony | the red one | exam:egzamin
+Nikogo nie ma w domu | There’s nobody at home | exam:pułapka
+Nic nie widzę | I can’t see anything | exam:pułapka
+Wszyscy są gotowi | Everyone is ready | exam:pułapka
+Tu nie wolno pływać | You can’t swim here | understand:rozumienie
+mój kolega (jeden z wielu) | a friend of mine | extra:konkurs
+:::
+
+## 14 | Mosty i ciekawostki {#ciekawostki}
+
+**Polski:** nasze zaimki odmieniają się przez przypadki, a angielskie mają resztkę tej odmiany: *he, him* to jak „on, jego”. **Niemiecki:** *ich, mich, mein* układa się w te same szufladki co *I, me, my*.
+
+::: karta extra | You było liczbą mnogą
+Dawniej do jednej osoby mówiono *thou*, a *you* było dla kilku osób i dla ważnych gości. Z czasem grzeczne *you* wyparło *thou*. Dlatego do dziś mówi się *you **are***, a nie *you is*.
+:::
+
+::: karta extra | They przypłynęło z wikingami
+Wiele zaimków angielskich jest rodzimych, ale *they, them, their* przyszły z języka Skandynawów, którzy osiedlali się w Anglii.
+:::
+
+::: karta extra | Dlaczego I wielką literą
+W innych językach „ja” pisze się małą. Samotne małe *i* łatwo ginęło w ręcznym piśmie, więc zaczęto je powiększać i tak zostało.
+:::
+
+## 15 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w `angielski/plany/ZAKRES_CKE_2025.md`).
+- British Council LearnEnglish, „Reflexive pronouns”; Test-English, „Reflexive and reciprocal pronouns”: czasowniki bez zaimka zwrotnego, *by myself*, *each other* (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-23
+
+- Przebudowa od zera: jedna tabela zamiast ośmiu, test znikającego kolegi, polskie „się” na trzy sposoby. Dodane: zaimki nieokreślone, bezosobowe *you*, *its* a *it’s*, brak podmiotu.
+- Przeniesione do **ANG-L031**: ćwiczenia 1–10, ćwiczenia mieszane, słownictwo (rodzina, ubrania, zwroty). Tabela *my, your* z dawnej lekcji L010 jest w tej lekcji.
+- Pominięte: test wyjściowy identyczny z wstępnym oraz poprawka „He washed himself → He gets dressed”, która zmieniała sens zdania. Kopia: `angielski/plany/niewykorzystane/`.
+- Nowe klocki `ang-osoby`, `ang-strzalki` (`ang_porownania.js`), zestawy `zaimki`, `zwrotne`, `ktos` w `ang-wybor`.

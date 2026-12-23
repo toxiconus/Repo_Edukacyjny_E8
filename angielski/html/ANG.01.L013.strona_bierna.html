@@ -1054,7 +1054,7 @@ main li,main p{overflow-wrap:anywhere}
 </details>
 </details>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L012.zaimki.html"><small>Poprzednia</small>Zaimki</a><a class="lk-nast" href="ANG.01.L014.zdania_warunkowe.html"><small>Następna</small>Zdania warunkowe: jeśli to, to tamto</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L012.zaimki.html"><small>Poprzednia</small>Zaimki: I, me, my, mine, myself i cała rodzina</a><a class="lk-nast" href="ANG.01.L014.zdania_warunkowe.html"><small>Następna</small>Zdania warunkowe: jeśli to, to tamto</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
 <footer class="footer"><p>Język angielski · lekcja L013</p></footer>
 </main>
 <script>
@@ -1208,7 +1208,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 /* Angielski, gramatyka E8:
    ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
    ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
-   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
 (function () {
   var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
   function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
@@ -1257,6 +1257,41 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 
   /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
   var Q = {
+    porownania: {pyt: 'Wybierz poprawną formę.', z: [
+      ['My brother is ___ than me.', ['more tall', 'taller', 'tallest'], 1, 'Krótkie słowo i than: taller.'],
+      ['This is ___ film I’ve ever seen.', ['the worst', 'the worse', 'the most bad'], 0, 'Najgorszy ze wszystkich: bad, worse, the worst.'],
+      ['Maths is ___ than history for me.', ['more easy', 'easyer', 'easier'], 2, 'Spółgłoska + y: y zmienia się w i. Easier.'],
+      ['The blue jacket is as ___ as the black one.', ['expensive', 'more expensive', 'expensiver'], 0, 'Między as i as stoi zwykła forma.'],
+      ['Today is ___ day of the year.', ['hotter', 'the hotest', 'the hottest'], 2, 'Jedna krótka samogłoska: podwójne t. I przedimek the.'],
+      ['Your phone is ___ than mine.', ['much better', 'more better', 'very better'], 0, 'Dużo lepszy: much better. Better to już stopień wyższy, więc bez more i bez very.']]},
+    ile: {pyt: 'Too, enough, so czy such?', z: [
+      ['I can’t buy this bike. It’s ___ expensive.', ['enough', 'too', 'such'], 1, 'Za drogi, przez to nie mogę go kupić: too.'],
+      ['He’s only twelve. He isn’t ___ to drive.', ['old enough', 'enough old', 'too old'], 0, 'Enough stoi po przymiotniku: old enough, wystarczająco dorosły.'],
+      ['We’ve got ___ chairs for everybody.', ['enough of', 'too', 'enough'], 2, 'Przed rzeczownikiem: enough chairs.'],
+      ['It was ___ a funny story!', ['so', 'such', 'how'], 1, 'Dalej jest rzeczownik (story): such a.'],
+      ['Your dog is ___ cute!', ['so', 'such', 'what'], 0, 'Sam przymiotnik: so cute.'],
+      ['___ a beautiful view!', ['How', 'So', 'What'], 2, 'Okrzyk z rzeczownikiem (view): What a …!']]},
+    zaimki: {pyt: 'Który zaimek?', z: [
+      ['Can you help ___, please?', ['we', 'our', 'us'], 2, 'Pomóc komu? Nam. Po czasowniku: us.'],
+      ['This isn’t my bag. ___ is black.', ['Mine', 'My', 'Me'], 0, 'Moja, bez rzeczownika: mine.'],
+      ['The cat is washing ___ paws.', ['it’s', 'its', 'itself'], 1, 'Jego łapy: its bez apostrofu. It’s znaczy it is.'],
+      ['Between you and ___, I don’t like this song.', ['me', 'I', 'my'], 0, 'Po przyimku (between) zawsze me.'],
+      ['Is that jacket ___?', ['her', 'she', 'hers'], 2, 'Dalej nie ma rzeczownika: hers.'],
+      ['Anna and ___ are in the same class.', ['me', 'I', 'mine'], 1, 'Kto jest w klasie? Usuń Annę i sprawdź: I am in the class.'],
+      ['These shoes are too small. Have you got bigger ___?', ['ones', 'one', 'them'], 0, 'Zastępuje shoes, czyli liczbę mnogą: ones.']]},
+    zwrotne: {pyt: 'Kto na kogo działa?', z: [
+      ['Be careful! You’ll hurt ___.', ['you', 'yourself', 'yours'], 1, 'Ty zranisz siebie: yourself.'],
+      ['We enjoyed ___ at the party.', ['us', 'each other', 'ourselves'], 2, 'Enjoy ourselves: dobrze się bawić.'],
+      ['Tom and Ola text ___ every day.', ['each other', 'themselves', 'them'], 0, 'On pisze do niej, a ona do niego: each other.'],
+      ['I ___ at seven every morning.', ['get up myself', 'get me up', 'get up'], 2, 'Polskie „wstaję” i tu nie ma zaimka: get up.'],
+      ['Did your brother make this cake ___?', ['himself', 'hisself', 'him'], 0, 'Sam, bez pomocy: himself.'],
+      ['Children, help ___ to some juice.', ['yourself', 'yourselves', 'you'], 1, 'Do kilku osób: yourselves. Help yourself znaczy „poczęstuj się”.']]},
+    ktos: {pyt: 'Some-, any-, no- czy every-?', z: [
+      ['There’s ___ at the door. Can you open it?', ['anyone', 'someone', 'no one'], 1, 'Ktoś jest, zdanie twierdzące: someone.'],
+      ['I’m bored. I haven’t got ___ to do.', ['nothing', 'something', 'anything'], 2, 'Jest już haven’t, więc anything. Drugie przeczenie byłoby błędem.'],
+      ['The room was empty. ___ was there.', ['Nobody', 'Anybody', 'Somebody'], 0, 'Nobody samo przeczy, dlatego czasownik jest twierdzący: was.'],
+      ['___ in my class has a phone.', ['All', 'Everyone', 'Every'], 1, 'Każdy: everyone, a czasownik w liczbie pojedynczej (has).'],
+      ['Have you seen my glasses ___?', ['anywhere', 'nowhere', 'everywhere is'], 0, 'Pytanie: anywhere, gdziekolwiek.']]},
     bycbierna: {pyt: 'Czynna czy bierna?', z: [
       ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
       ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],

@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1247 KB |
+| `klocki` | kopia folderu | 1262 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -125,6 +125,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `pol_wynik.js` | polski: pis-wynik — karta punktów po arkuszu z diagnozą |
 | `ang_gramatyka.js` | angielski: ang-bierna, ang-warunki, ang-wybor (luki z wyjaśnieniem; zestawy bierna, bycbierna, warunki, gdy) |
 | `ang_male_slowa.js` | angielski: ang-przedimek (drzewo decyzji a/an/the/nic), ang-przyimki (m = miejsce | czas) |
+| `ang_porownania.js` | angielski: ang-porownanie (dwa słupki, than / as…as), ang-stopnie (budowa stopnia wyższego i najwyższego), ang-osoby (pięć zaimków osoby), ang-strzalki (herself, each other, themselves) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -229,6 +230,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **ANG-L014**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`
 - **ANG-L009**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`, `ang_male_slowa.js`
 - **ANG-L023**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`, `ang_male_slowa.js`
+- **ANG-L010**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`, `ang_porownania.js`
+- **ANG-L012**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`, `ang_porownania.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

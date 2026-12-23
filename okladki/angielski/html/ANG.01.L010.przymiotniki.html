@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L010 · Przymiotniki</title>
+<title>ANG-L010 · Przymiotniki i porównania: wyższy, najwyższy, tak samo wysoki</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,802 +715,759 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L010 Przymiotniki</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L010 Przymiotniki i porównania: wyższy, najwyższy, tak samo wysoki</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L010</div><h1>Przymiotniki</h1><p class="lead">Stopniowanie; porównania; so, such, how, what; przymiotniki dzierżawcze; konstrukcje egzaminacyjne.</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel lekcji</a><a class="toc-link" href="#s2">1. Zanim zaczniesz – szybki test</a><a class="toc-link" href="#s3">2. Przymiotniki – co to jest?</a><a class="toc-link" href="#s4">3. Stopniowanie przymiotników</a><a class="toc-link" href="#s5">4. Porównania</a><a class="toc-link" href="#s6">5. Konstrukcje so / such / how / what</a><a class="toc-link" href="#s7">6. Przymiotniki dzierżawcze</a><a class="toc-link" href="#s8">7. Pułapki egzaminacyjne – podsumowanie</a><a class="toc-link" href="#s9">8. Tip tygodnia</a><a class="toc-link" href="#s10">9. Słownictwo – cechy, porównania, opinie</a><a class="toc-link" href="#s11">10. Zadania egzaminacyjne (E8)</a><a class="toc-link" href="#s12">11. Speaking – dialogi w parach</a><a class="toc-link" href="#s13">12. Podsumowanie</a><a class="toc-link" href="#s14">13. Ważne! – 8 kluczowych zasad</a><a class="toc-link" href="#s15">14. Test końcowy – MISJA</a><a class="toc-link" href="#s16">15. Mini-test podsumowujący (6 pytań)</a><a class="toc-link" href="#s17">16. Ćwiczenia mieszane – sprawdź wszystko naraz</a><a class="toc-link" href="#s18">17. FAQ – najczęstsze wątpliwości</a><a class="toc-link" href="#s19">18. Odnośniki do powiązanych lekcji</a><a class="toc-link" href="#s20">19. Test wyjściowy – sprawdź swój postęp</a><a class="toc-link" href="#s21">20. Fiszki</a></nav></details>
-<div class="card card-understand">
-<span class="card-label">Zapamiętaj: Przymiotniki — POZYCJA I STOPNIOWANIE</span>
-<p>POZYCJA: zawsze przed rzeczownikiem</p>
-<ul>
-<li>a beautiful girl (nie: a girl beautiful)</li>
-</ul>
-<p>STOPNIOWANIE: positive → comparative → superlative</p>
-<ul>
-<li>big → bigger → biggest</li>
-<li>beautiful → more beautiful → most beautiful</li>
-</ul>
-<p>TEST: Adjective + noun = zawsze ta kolejność! I FORMY DZIERŻAWCZE</p>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L010</div><h1>Przymiotniki i porównania: wyższy, najwyższy, tak samo wysoki</h1><p class="lead">Po polsku mówisz „wysoki, wyższy, najwyższy”. Po angielsku wystarczy sprawdzić jedną rzecz: jak długie jest słowo.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">PARAFRAZY I LUKI</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: stopniowanie regularne i nieregularne przymiotników, porównania, przymiotnik z too i enough, so, such, how i what</span><span><b>Powiązania:</b> przedimki, the przy stopniu najwyższym (L009), stopniowanie przysłówków (L011), my i mine (L012), too, enough, so, such szerzej (L022), transformacje zdań (E01), więcej ćwiczeń z kluczem (L031)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — klaśnij i już wiesz</a><a class="toc-link" href="#miejsce">2. Gdzie stoi przymiotnik</a><a class="toc-link" href="#dwie">3. Dwie rzeczy obok siebie: than, as … as</a><a class="toc-link" href="#najwyzszy">4. Jeden z całej grupy: the -est</a><a class="toc-link" href="#too">5. Za duży i wystarczająco duży</a><a class="toc-link" href="#so">6. Taki, jaki: so, such, how, what</a><a class="toc-link" href="#ed">7. Bored czy boring?</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#mapa">9. Mapa pojęć</a><a class="toc-link" href="#zadania">10. Zadania</a><a class="toc-link" href="#konkurs">11. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
+<ol>
+<li>Przymiotnik stoi <strong>przed rzeczownikiem</strong> albo <strong>po be</strong>: <em>a red car, the car is red</em>. Nie ma liczby mnogiej.</li>
+<li>Krótkie słowo: <strong><em>-er, the -est</strong></em>. Długie słowo: <strong><em>more, the most</strong></em>.</li>
+<li>Pisownia: <em>nice → nice<strong>r</strong></em>, <em>big → big<strong>g</strong>er</em>, <em>happy → happ<strong>i</strong>er</em>.</li>
+<li>Trójki: <em>good, better, the best</em> · <em>bad, worse, the worst</em>.</li>
+<li>„Niż” to <strong><em>than</strong></em>: <em>taller than me</em>.</li>
+<li>„Tak samo … jak”: <strong><em>as</strong> tall <strong>as</strong></em>. „Nie tak … jak”: <strong><em>not as</strong> tall <strong>as</strong></em>.</li>
+<li>„Za duży”: <strong><em>too</strong> big</em>. „Wystarczająco duży”: <em>big <strong>enough</strong></em>.</li>
+<li>Nigdy dwa sposoby naraz: ✗ <em>more taller</em>, ✗ <em>the most best</em>.</li>
+</ol>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>przymiotnik</strong></td><td>mówi, jaki ktoś lub coś jest</td><td><em>tall, funny</em></td></tr>
+<tr><td><strong>stopień wyższy</strong></td><td>porównuje dwie rzeczy</td><td><em>taller</em></td></tr>
+<tr><td><strong>stopień najwyższy</strong></td><td>wskazuje jedną z całej grupy</td><td><em>the tallest</em></td></tr>
+<tr><td><strong>sylaba</strong></td><td>kawałek słowa na jedno klaśnięcie</td><td><em>big</em> (1), <em>hap-py</em> (2), <em>ex-pen-sive</em> (3)</td></tr>
+<tr><td><strong>parafraza</strong></td><td>to samo innymi słowami</td><td><em>He’s taller than me. = I’m not as tall as him.</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Jaki przedimek stoi przed <em>best, first, only</em>?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><strong><em>the</strong></em>. Najlepszy, pierwszy i jedyny jest tylko jeden, więc wiadomo który. Za chwilę zobaczysz to przy każdym stopniu najwyższym.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — klaśnij i już wiesz</div>
+<p>Po polsku też mamy dwa sposoby. Mówisz „ładny, ładniejszy”, ale „chory, <strong>bardziej</strong> chory”. Raz zmieniamy końcówkę, a raz dostawiamy słowo. Nikt cię tego nie uczył, po prostu to słyszysz.</p>
+<p>Angielski ma te same dwa sposoby, tylko rządzi nimi prosty powód: <strong>wygoda języka</strong>. Do krótkiego słowa łatwo dokleić końcówkę: <em>tall, tall<strong>er</strong></em>. Przy długim zrobiłby się łamaniec: spróbuj powiedzieć <em>interesting-er</em>. Dlatego długie słowo zostaje w spokoju, a przed nim staje <strong><em>more</strong></em>.</p>
+<p><strong>Klaśnij sylaby:</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Ile klaśnięć</th><th>Co robisz</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>jedno</td><td><em>-er, the -est</em></td><td><em>cheap, cheaper, the cheapest</em></td></tr>
+<tr><td>dwa, na końcu <strong>-y</strong></td><td><em>-ier, the -iest</em></td><td><em>funny, funnier, the funniest</em></td></tr>
+<tr><td>dwa, inne zakończenie</td><td>zwykle <em>more, the most</em></td><td><em>careful, more careful</em></td></tr>
+<tr><td>trzy i więcej</td><td><em>more, the most</em></td><td><em>beautiful, more beautiful</em></td></tr>
+</tbody></table></div>
+<p>Jest mała grupa dwusylabowych, które przyjmują <strong>obie</strong> formy, na przykład <em>clever, quiet, simple, friendly, narrow</em>. Przy nich nie da się pomylić: <em>cleverer</em> i <em>more clever</em> są dobre.</p>
+<figure class="lk-fig" data-klocek="ang-stopnie" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Co się zmienia w słowie?</figcaption></figure>
+<!-- OPIS: Osiem przymiotników do wyboru: tall, nice, big, happy, expensive, good, bad, far. Pod spodem trzy formy jedna pod drugą: równy, wyższy z dopiskiem than, najwyższy z niebieskim the. Końcówki er i est są zielone, podwojona litera czerwona, i zamiast y czerwone, a more, most i formy nieregularne wyróżnione osobnym kolorem. Niżej zdanie z regułą. Wniosek: litery zmieniają się tylko w kilku stałych miejscach. -->
+<p>Zrób sam: <em>hot, easy, dangerous, late</em>.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>hotter, the hottest</em> · <em>easier, the easiest</em> · <em>more dangerous, the most dangerous</em> · <em>later, the latest</em>.</p>
+</details>
+</section>
+<section id="miejsce">
+<div class="part-heading"><span class="part-num">2</span> Gdzie stoi przymiotnik</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Miejsce</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>przed rzeczownikiem</td><td><em>a <strong>big</strong> dog, <strong>new</strong> shoes</em></td></tr>
+<tr><td>po <em>be, look, feel, sound, taste, smell, get</em></td><td><em>You look <strong>tired</strong>. It sounds <strong>great</strong>.</em></td></tr>
+</tbody></table></div>
+<p>Dwie rzeczy łatwiejsze niż po polsku: przymiotnik <strong>nie ma rodzaju ani liczby mnogiej</strong>. <em>A big house, big houses</em>, zawsze <em>big</em>.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: look i dobrze</span>
+<p>„Wyglądasz dobrze” to <em>You look <strong>good</strong></em>, a nie <em>look well</em> w znaczeniu urody. Po <em>look, sound, taste</em> stoi przymiotnik, chociaż polskie zdanie ma przysłówek.</p>
 </div>
-<!-- UI: PROGRESS -->
-<hr class="lk-hr"/>
-<section id="s1">
-<div class="part-heading"><span class="part-num">0</span> Cel lekcji</div>
-<p>Po tej lekcji:</p>
+</section>
+<section id="dwie">
+<div class="part-heading"><span class="part-num">3</span> Dwie rzeczy obok siebie: than, as … as</div>
+<p>Jeden fakt można powiedzieć na trzy sposoby. Na tym opierają się parafrazy.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Sposób</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>wyższy + <strong>than</strong></td><td><em>Tom is <strong>taller than</strong> Ola.</em></td></tr>
+<tr><td>przeciwieństwo + <strong>than</strong></td><td><em>Ola is <strong>shorter than</strong> Tom.</em></td></tr>
+<tr><td><strong>not as … as</strong></td><td><em>Ola is <strong>not as tall as</strong> Tom.</em></td></tr>
+</tbody></table></div>
+<p>Gdy jest po równo: <em>Tom is <strong>as tall as</strong> Ola.</em> W środku między <em>as</em> i <em>as</em> siedzi <strong>zwykła</strong> forma, bez <em>-er</em> i bez <em>more</em>.</p>
+<figure class="lk-fig" data-klocek="ang-porownanie" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Przesuń suwaki i czytaj zdania</figcaption></figure>
+<!-- OPIS: Dwa słupki, pomarańczowy i niebieski, z podpisami i liczbami. Do wyboru trzy przymiotniki: tall (Tom i Ola, w centymetrach), heavy (dwie torby, w kilogramach), expensive (czapka i koszulka, w funtach). Dwa suwaki zmieniają wartości. Pod słupkami trzy zdania o tym samym fakcie: stopień wyższy z than, przeciwieństwo z than i not as … as. Przy równych wartościach zdania z as … as. Wniosek: żeby sparafrazować, zamień osoby miejscami i odwróć przymiotnik albo użyj not as … as. -->
+<p><strong>Jak bardzo?</strong> Różnicę wzmacnia <strong><em>much</strong></em> albo <strong><em>a lot</strong></em>, a zmniejsza <strong><em>a bit</strong></em>: <em>much better, a bit cheaper</em>. Nie mówimy <em>very better</em>.</p>
+</section>
+<section id="najwyzszy">
+<div class="part-heading"><span class="part-num">4</span> Jeden z całej grupy: the -est</div>
+<p><em>Kuba is <strong>the tallest</strong> boy <strong>in</strong> our class.</em> Stopień najwyższy prawie zawsze ma <strong><em>the</strong></em>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Po czym poznać</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>in</strong> + miejsce, grupa</td><td><em>the oldest building <strong>in</strong> the town</em></td></tr>
+<tr><td><strong>of</strong> + liczba, <em>all</em></td><td><em>the youngest <strong>of</strong> the three</em></td></tr>
+<tr><td><strong>I’ve ever</strong> + III forma</td><td><em>the funniest film <strong>I’ve ever seen</strong></em></td></tr>
+<tr><td><strong>one of</strong> + liczba <strong>mnoga</strong></td><td><strong><em>one of</strong> the best player<strong>s</strong></em></td></tr>
+</tbody></table></div>
+<div class="card card-understand">
+<span class="card-label">W skrócie — kiedy znika the?</span>
+<p>Gdy przed przymiotnikiem stoi <em>my, his, Tom’s</em>, przedimek jest już niepotrzebny: <strong><em>my</strong> best friend</em>, <strong><em>Tom’s</strong> oldest brother</em>. To ta sama zasada, co przy <em>my dog</em>, a nie <em>the my dog</em>.</p>
+</div>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;porownania&quot;}"><div class="lk-fig-body"></div><figcaption>Sześć luk z porównaniami</figcaption></figure>
+<!-- OPIS: Sześć zdań z luką i trzema odpowiedziami: taller, the worst, easier, expensive po as, the hottest, much better. Po wyborze pojawia się poprawna forma w zdaniu i krótki powód. Na końcu liczba trafień. Wniosek: than prowadzi do stopnia wyższego, cała grupa do najwyższego, a as … as do zwykłej formy. -->
+</section>
+<section id="too">
+<div class="part-heading"><span class="part-num">5</span> Za duży i wystarczająco duży</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Znaczenie</th><th>Wzór</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>za bardzo, to przeszkadza</td><td><strong><em>too</strong></em> + przymiotnik</td><td><em>This box is <strong>too heavy</strong>. I can’t lift it.</em></td></tr>
+<tr><td>tyle, ile trzeba</td><td>przymiotnik + <strong><em>enough</strong></em></td><td><em>I’m <strong>strong enough</strong> to lift it.</em></td></tr>
+<tr><td>dość czegoś</td><td><strong><em>enough</strong></em> + rzeczownik</td><td><em>We have <strong>enough time</strong>.</em></td></tr>
+</tbody></table></div>
+<p><em>Too</em> to nie „bardzo”. <strong><em>Very</strong> hot tea</em> jest smaczna, a <strong><em>too</strong> hot</em> parzy.</p>
+<p><strong>Parafraza egzaminacyjna:</strong> <em>The box is <strong>too heavy</strong> for me.</em> = <em>I’m <strong>not strong enough</strong> to lift the box.</em></p>
+</section>
+<section id="so">
+<div class="part-heading"><span class="part-num">6</span> Taki, jaki: so, such, how, what</div>
+<p>Zapytaj: <strong>czy dalej jest rzeczownik?</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Nie ma rzeczownika</th><th>Jest rzeczownik</th></tr></thead>
+<tbody>
+<tr><td><strong><em>So</strong> funny!</em></td><td><strong><em>Such a</strong> funny film!</em></td></tr>
+<tr><td><strong><em>How</strong> nice!</em></td><td><strong><em>What a</strong> nice surprise!</em></td></tr>
+</tbody></table></div>
+<p>W liczbie mnogiej i przy niepoliczalnych znika <em>a</em>: <strong><em>such</strong> nice people, <strong>what</strong> terrible weather</em>.</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;ile&quot;}"><div class="lk-fig-body"></div><figcaption>Too, enough, so, such</figcaption></figure>
+<!-- OPIS: Sześć zdań z luką i trzema odpowiedziami: too przy drogim rowerze, old enough, enough przed krzesłami, such a przed zabawną historią, so przed samym przymiotnikiem i What a przy pięknym widoku. Po wyborze widać poprawne zdanie i wyjaśnienie. Wniosek: enough stoi po przymiotniku, a przed rzeczownikiem; such i what potrzebują rzeczownika. -->
+</section>
+<section id="ed">
+<div class="part-heading"><span class="part-num">7</span> Bored czy boring?</div>
+<div class="table-wrap"><table>
+<thead><tr><th>-ing: jaki <strong>jest</strong> film, człowiek, dzień</th><th>-ed: jak <strong>się czuję</strong></th></tr></thead>
+<tbody>
+<tr><td><em>The film was <strong>boring</strong>.</em></td><td><em>I was <strong>bored</strong>.</em></td></tr>
+<tr><td><em>It’s an <strong>exciting</strong> trip.</em></td><td><em>We’re <strong>excited</strong> about the trip.</em></td></tr>
+<tr><td><em>surprising news</em></td><td><em>I’m <strong>surprised</strong>.</em></td></tr>
+</tbody></table></div>
+<p><em>I’m boring</em> znaczy „jestem nudziarzem”. To poprawne zdanie, tylko mówi coś innego, niż chcesz.</p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">8</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She’s more tall than me.</em></td><td class="col-ok" data-label="Poprawa"><em>She’s taller than me.</em></td><td data-label="Dlaczego">Jedna sylaba: -er.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>This is the most biggest dog.</em></td><td class="col-ok" data-label="Poprawa"><em>This is the biggest dog.</em></td><td data-label="Dlaczego">Jeden sposób naraz.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>He’s better that me.</em></td><td class="col-ok" data-label="Poprawa"><em>He’s better than me.</em></td><td data-label="Dlaczego">„Niż” to than.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’m as taller as Tom.</em></td><td class="col-ok" data-label="Poprawa"><em>I’m as tall as Tom.</em></td><td data-label="Dlaczego">Między as zwykła forma.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It’s hoter today.</em></td><td class="col-ok" data-label="Poprawa"><em>It’s hotter today.</em></td><td data-label="Dlaczego">Podwójne t.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She’s best student in class.</em></td><td class="col-ok" data-label="Poprawa"><em>She’s the best student in the class.</em></td><td data-label="Dlaczego">Najlepsza z grupy: the.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I have three bigs dogs.</em></td><td class="col-ok" data-label="Poprawa"><em>I have three big dogs.</em></td><td data-label="Dlaczego">Przymiotnik bez liczby mnogiej.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’m not enough old.</em></td><td class="col-ok" data-label="Poprawa"><em>I’m not old enough.</em></td><td data-label="Dlaczego">Enough po przymiotniku.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I’m very boring today.</em></td><td class="col-ok" data-label="Poprawa"><em>I’m very bored today.</em></td><td data-label="Dlaczego">Uczucie: -ed.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Przy długim przymiotniku wystarczy more, bez than.</p><p class="myth-ok"><span>Poprawnie</span>More mówi „bardziej”, a „niż” trzeba dopowiedzieć: more expensive than.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Too to mocniejsze very.</p><p class="myth-ok"><span>Poprawnie</span>Too zawsze oznacza problem: czegoś jest za dużo.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„Mniej drogi” powiem tylko przez cheaper.</p><p class="myth-ok"><span>Poprawnie</span>Można też less expensive albo not as expensive as.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">9</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Porównuję</span><ul><li><span>dwie rzeczy</span><ul><li><span>różne: taller than, more expensive than</span></li><li><span>równe: as tall as</span></li><li><span>słabsza strona: not as tall as</span></li></ul></li><li><span>całą grupę</span><ul><li><span>the tallest in, the most expensive of</span></li><li><span>one of the best + liczba mnoga</span></li></ul></li><li><span>z potrzebą</span><ul><li><span>za bardzo: too big</span></li><li><span>w sam raz: big enough</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">10</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–5)</span>
+<p>Wpisz słowo z nawiasu w poprawnej formie. Dodaj inne wyrazy, jeśli są potrzebne.</p>
+<p><em>My sister is two years (1) ___ (old) than me, but she isn’t (2) ___ (tall) me. She’s one of (3) ___ (good) swimmers in our school. I’m (4) ___ (bad) at swimming than she is, but my jokes are (5) ___ (funny) than hers.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>1 <em>older</em>, 2 <em>as tall as</em>, 3 <em>the best</em>, 4 <em>worse</em>, 5 <em>funnier</em>. Po <strong>1 pkt</strong>. W luce 5 uważaj na dwa n i zmianę y w i.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–4)</span>
+<p>Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa bez zmian.</p>
+<p>a) <em>Spanish is easier than Chinese.</em> <strong>AS</strong> → <em>Chinese ______ Spanish.</em></p>
+<p>b) <em>No girl in my class is as fast as Zosia.</em> <strong>THE</strong> → <em>Zosia ______ in my class.</em></p>
+<p>c) <em>These trainers are too small for me.</em> <strong>ENOUGH</strong> → <em>These trainers ______ for me.</em></p>
+<p>d) <em>My old phone was worse than this one.</em> <strong>BETTER</strong> → <em>This phone ______ my old one.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>isn’t as easy as</em>, b) <em>is the fastest girl</em> (<em>is the fastest</em>), c) <em>aren’t big enough</em>, d) <em>is better than</em>. Po <strong>1 pkt</strong>. W przykładzie c zmienia się przymiotnik: „za małe” to „nie dość duże”.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–4)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>This is ______ (najciekawsza książka) I’ve ever read.</em></p>
+<p>b) <em>Your room is ______ (dużo większy niż) mine.</em></p>
+<p>c) <em>It’s ______ (za zimno) to swim.</em></p>
+<p>d) <em>It was ______ (taki miły dzień)!</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>the most interesting book</em>, b) <em>much bigger than</em> (<em>a lot bigger than</em>), c) <em>too cold</em>, d) <em>such a nice day</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Wybierz właściwe słowo: <em>tiring / tired, interesting / interested, frightening / frightened</em>.</p>
+<p>a) <em>The walk was long and ______.</em></p>
+<p>b) <em>Are you ______ in history?</em></p>
+<p>c) <em>The little boy was ______ of the dog.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>tiring</em> (spacer męczy), b) <em>interested</em> (<em>interested in</em>), c) <em>frightened</em> (<em>frightened of</em>). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–5)</span>
+<p>Porównaj dwa miejsca, dwa sporty albo dwa zwierzęta w pięciu zdaniach. Użyj: <em>-er than</em>, <em>more … than</em>, <em>as … as</em>, <em>not as … as</em> i jednego stopnia najwyższego.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>Cats are smaller than dogs. Dogs are more friendly than cats. My cat is as clever as my dog. Cats aren’t as noisy as dogs. For me, dogs are the best pets in the world.</em> Po <strong>1 pkt</strong> za zdanie.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">11</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Coraz lepiej, im szybciej <span class="adv-tag">konkurs</span></summary><div class="adv-body">
 <ul>
-<li>poprawnie stopniujesz przymiotniki krótkie i długie,</li>
-<li>znasz formy nieregularne: <em>good – better – the best</em>,</li>
-<li>użyjesz porównań z <em>than</em> i <em>as...as</em>,</li>
-<li>zastosujesz konstrukcje <em>so, such, how, what</em> (poziom ambitny),</li>
-<li>poprawnie użyjesz przymiotników dzierżawczych: <em>my, your, his, her, its, our, their</em>,</li>
-<li>unikniesz typowych błędów Polaków na egzaminie E8.</li>
+<li><strong>coraz bardziej:</strong> powtórz formę: <em>It’s getting <strong>colder and colder</strong>. English is <strong>more and more</strong> important.</em></li>
+<li><strong>im …, tym …:</strong> <strong><em>the</strong> + -er, <strong>the</strong> + -er</em>: <strong><em>The sooner, the better.</strong> The more you read, the more you know.</em></li>
+<li><strong>dwa razy taki jak:</strong> <strong><em>twice as</strong> big <strong>as</strong></em>, <em>three times as expensive as</em>.</li>
+<li><strong>o wiele, zdecydowanie:</strong> <em>far better, by far the best</em>.</li>
 </ul>
-<hr class="lk-hr"/>
+</div></details>
+<details class="adv"><summary>Kolejność kilku przymiotników <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Najpierw <strong>opinia</strong>, potem fakty: wielkość, wiek, kolor, pochodzenie, materiał. <em>A <strong>lovely little old brown Polish wooden</strong> box.</em> W praktyce wystarczą dwa lub trzy naraz, a opinia zawsze na początku: <em>a beautiful red dress</em>.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Uzupełnij jednym wyrazem w każdej luce.</p>
+<p>a) <em>The more I practise, ______ easier it gets.</em></p>
+<p>b) <em>This bag is twice ______ heavy as yours.</em></p>
+<p>c) <em>It’s by ______ the best restaurant in town.</em></p>
+<p>d) <em>The film wasn’t nearly as good ______ the book.</em></p>
+<p><strong>Rozwiązanie.</strong> a) <em>the</em>, b) <em>as</em>, c) <em>far</em>, d) <em>as</em>.</p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> w a stoi <em>the</em>, chociaż nie ma stopnia najwyższego. To część wzoru „im, tym”.</p>
+</div></details>
 </section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">1</span> Zanim zaczniesz – szybki test</div>
-<!-- UI: CLOZE --> <!-- UI: CHOICE -->
-<p>Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.</p>
-<ol>
-<li>Uzupełnij stopniowanie:
-big → _______ → _______
-nice → _______ → _______
-happy → _______ → _______</li>
-</ol>
-<ol start="2" style="--od:2">
-<li>Uzupełnij formy nieregularne:
-good → _______ → _______
-bad → _______ → _______
-little → _______ → _______</li>
-</ol>
-<ol start="3" style="--od:3">
-<li>Jak powiesz po angielsku:
-wyższy od → _______
-tak wysoki jak → _______</li>
-</ol>
-<ol start="4" style="--od:4">
-<li>Wstaw odpowiedni przymiotnik dzierżawczy:
-This is _______ (my / mine) book.
-This book is _______ (my / mine).</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>bigger – the biggest / nicer – the nicest / happier – the happiest</li>
-<li>better – the best / worse – the worst / less – the least</li>
-<li>taller than / as tall as</li>
-<li>my / mine</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Bigger już znaczy „większy”. Wzmacnia je much."><h5>1. <em>Our new flat is ______ than the old one.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">much biggest</button><button type="button" class="quiz-opt" data-a="1">more bigger</button><button type="button" class="quiz-opt" data-a="0">much bigger</button><button type="button" class="quiz-opt" data-a="2">very bigger</button></div></div><div class="quiz-q" data-ok="0" data-fb="Not as … as, a w środku zwykła forma."><h5>2. <em>My bike isn’t ______ yours.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">as faster as</button><button type="button" class="quiz-opt" data-a="0">as fast as</button><button type="button" class="quiz-opt" data-a="3">fast as</button><button type="button" class="quiz-opt" data-a="2">so fast than</button></div></div><div class="quiz-q" data-ok="0" data-fb="Za niski to nie dość wysoki. Enough stoi po przymiotniku."><h5>3. Które zdanie znaczy to samo co <em>I’m too short to reach the shelf</em>?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">I’m not tall enough to reach the shelf.</button><button type="button" class="quiz-opt" data-a="3">I’m not enough tall to reach the shelf.</button><button type="button" class="quiz-opt" data-a="2">I’m not short enough to reach the shelf.</button><button type="button" class="quiz-opt" data-a="1">I’m tall enough to reach the shelf.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Happy ma dwie sylaby i -y: the happiest."><h5>4. <em>It was one of ______ days of my life.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">happier</button><button type="button" class="quiz-opt" data-a="3">the happyest</button><button type="button" class="quiz-opt" data-a="0">the happiest</button><button type="button" class="quiz-opt" data-a="1">the most happy</button></div></div><div class="quiz-q" data-ok="0" data-fb="My się czujemy (-ed), lekcja jest jaka (-ing)."><h5>5. <em>We were ______ because the lesson was ______.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">boring, boring</button><button type="button" class="quiz-opt" data-a="0">bored, boring</button><button type="button" class="quiz-opt" data-a="2">bored, bored</button><button type="button" class="quiz-opt" data-a="1">boring, bored</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">2</span> Przymiotniki – co to jest?</div>
-<p><strong>DLACZEGO przymiotniki (i dlaczego stopniowanie)?</strong></p>
-<p>Po polsku: "Dom jest duży. Drugi dom jest większy. Trzeci dom jest największy." — prostych, intuicyjne.
-W angielskim:</p>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>than</dt><dd>niż</dd></div><div class="def-item"><dt>as tall as</dt><dd>tak samo wysoki jak</dd></div><div class="def-item"><dt>much better</dt><dd>dużo lepszy</dd></div><div class="def-item"><dt>a bit cheaper</dt><dd>trochę tańszy</dd></div><div class="def-item"><dt>one of the best</dt><dd>jeden z najlepszych</dd></div><div class="def-item"><dt>too expensive</dt><dd>za drogi</dd></div><div class="def-item"><dt>old enough</dt><dd>wystarczająco dorosły</dd></div><div class="def-item"><dt>bored</dt><dd>znudzony</dd></div><div class="def-item"><dt>boring</dt><dd>nudny</dd></div><div class="def-item"><dt>worse</dt><dd>gorszy</dd></div><div class="def-item"><dt>further</dt><dd>dalszy, dalej</dd></div><div class="def-item"><dt>less</dt><dd>mniej</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">większy niż</span><span class="back">bigger than</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">łatwiejszy</span><span class="back">easier</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">najgorętszy</span><span class="back">the hottest</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">dobry, lepszy, najlepszy</span><span class="back">good, better, the best</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">zły, gorszy, najgorszy</span><span class="back">bad, worse, the worst</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">droższy</span><span class="back">more expensive</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">tak samo stary jak</span><span class="back">as old as</span><span class="card-tag tag-exam">parafraza</span></button><button class="flashcard" type="button"><span class="front">nie tak drogi jak</span><span class="back">not as expensive as</span><span class="card-tag tag-exam">parafraza</span></button><button class="flashcard" type="button"><span class="front">dużo lepszy</span><span class="back">much better</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">za mały</span><span class="back">too small</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">wystarczająco ciepły</span><span class="back">warm enough</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">najlepszy film, jaki widziałem</span><span class="back">the best film I’ve ever seen</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Taki miły dzień!</span><span class="back">Such a nice day!</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Nudzę się</span><span class="back">I’m bored</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">im szybciej, tym lepiej</span><span class="back">the sooner, the better</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">15</span> Mosty i ciekawostki</div>
+<p><strong>Matematyka:</strong> <em>taller than</em> to znak >, <em>as tall as</em> to znak =, a <em>not as tall as</em> to <. <strong>Polski:</strong> „bardziej ładniejszy” jest takim samym błędem jak <em>more prettier</em>. <strong>Niemiecki:</strong> <em>groß, größer, am größten</em>, końcówka <em>-er</em> jest wspólna, a „niż” to <em>als</em>.</p>
+<div class="card card-extra">
+<span class="card-label">Shakespeare mógł</span>
+<p>W „Juliuszu Cezarze” pada <em>the most unkindest cut</em>, czyli podwójny stopień najwyższy. Dawniej tak wzmacniano wypowiedź. Dziś na egzaminie to błąd.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Fun nie jest jak funny</span>
+<p><em>Funny</em> znaczy „śmieszny”, a <em>fun</em> „fajny, dający zabawę”. <em>The party was fun</em> to dobra impreza, a <em>the party was funny</em> to taka, z której się śmiano.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Skąd better przy good</span>
+<p>Kilka bardzo starych i bardzo częstych słów bierze formy od innego wyrazu. Po polsku jest tak samo: „dobry, lepszy” i „zły, gorszy” też do siebie niepodobne.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
 <ul>
-<li><em>big house</em> — duży dom</li>
-<li><em>bigger house</em> — większy dom</li>
-<li><em>the biggest house</em> — największy dom</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>Cambridge Dictionary, blog „Good, better, best: forming comparatives and superlatives” i British Council LearnEnglish, „Comparative and superlative adjectives”: przymiotniki dwusylabowe z dwiema formami (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
-<p>Angielski wymaga SYSTEMU do porównywania: -er/est czy more/most. To zależy od DŁUGOŚCI przymiotnika. Polak tego nie robi, ale angielski wymaga precyzji.</p>
-<p>Przymiotnik opisuje rzeczownik. Odpowiada na pytania: <strong>jaki? jaka? jakie?</strong>
-Przykłady:</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
 <ul>
-<li><em>a <strong>big</strong> house</em></li>
-<li><em>an <strong>interesting</strong> book</em></li>
-<li><em>She is <strong>tall</strong>.</em></li>
+<li>Przebudowa od zera: reguła „klaśnij sylaby”, trzy sposoby na jeden fakt, too i enough, -ed i -ing, parafrazy w formie egzaminacyjnej.</li>
+<li>Przeniesione do <strong>ANG-L031</strong>: wszystkie ćwiczenia, dialog i słownictwo z tabel (cechy, charakter, opinie, zwroty). Przymiotniki dzierżawcze <em>my, your</em> są w <strong>ANG-L012</strong>.</li>
+<li>Pominięte jako powtórzenia: ten sam zestaw dziesięciu zdań powtórzony w „misji” i w „ćwiczeniach mieszanych”, test wyjściowy identyczny z wstępnym. Kopia: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Nowe klocki <code>ang-stopnie</code>, <code>ang-porownanie</code> (<code>ang_porownania.js</code>), zestawy <code>porownania</code> i <code>ile</code> w <code>ang-wybor</code>.</li>
 </ul>
-<!-- UI: AUDIO --> *a big house / an interesting book / She is tall.*
-<hr class="lk-hr"/>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">3</span> Stopniowanie przymiotników</div>
-<!-- UI: DIAGRAM -->
-<p><strong>Czy przymiotnik ma 1 sylabę lub jest dwusylabowy i kończy się na -y?</strong>
-→ TAK → dodaj <strong>-er / -est</strong>: <em>big – bigger – the biggest</em>, <em>happy – happier – the happiest</em>
-→ NIE → użyj <strong>more / most</strong>: <em>interesting – more interesting – the most interesting</em></p>
-<h3>3.1. Przymiotniki krótkie (jednosylabowe i dwusylabowe na -y) — oraz wyjątki z podwójną formą</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Stopień równy</th><th>Stopień wyższy</th><th>Stopień najwyższy</th></tr></thead>
-<tbody>
-<tr><td>big</td><td>bigger</td><td>the biggest</td></tr>
-<tr><td>small</td><td>smaller</td><td>the smallest</td></tr>
-<tr><td>nice</td><td>nicer</td><td>the nicest</td></tr>
-<tr><td>happy</td><td>happier</td><td>the happiest</td></tr>
-<tr><td>busy</td><td>busier</td><td>the busiest</td></tr>
-<tr><td>clever</td><td>cleverer / more clever</td><td>the cleverest / the most clever</td></tr>
-<tr><td>narrow</td><td>narrower / more narrow</td><td>the narrowest / the most narrow</td></tr>
-</tbody></table></div>
-<p><em>Uwaga: dwusylabowe na -er i -ow (clever, narrow, quiet) często dopuszczają obie formy; w egzaminie wybieraj formę z -er/-est, jeśli nie ma innej wskazówki. Długie przymiotniki (interesting, careful) biorą more / most.</em></p>
-<!-- UI: AUDIO --> *big – bigger – the biggest / happy – happier – the happiest*
-<p><strong>Zasady pisowni:</strong></p>
-<ul>
-<li>Jeśli przymiotnik kończy się na <strong>-e</strong>, dodajemy <strong>-r / -st</strong>: <em>nice – nicer – the nicest</em>.</li>
-<li>Jeśli kończy się na <strong>spółgłoskę + y</strong>, zmieniamy <strong>y</strong> na <strong>i</strong>: <em>happy – happier – the happiest</em>.</li>
-<li>Jeśli kończy się na <strong>krótką samogłoskę + spółgłoskę</strong>, podwajamy spółgłoskę: <em>big – bigger – the biggest</em>.</li>
-</ul>
-<p><strong>Uwaga o przymiotnikach dwusylabowych:</strong> Przymiotniki dwusylabowe są grupą mieszaną. W materiałach egzaminacyjnych stosujemy najczęstsze wzory, ale nie każda forma daje się przewidzieć wyłącznie na podstawie liczby sylab. Przymiotniki dwusylabowe zakończone na <strong>-y, -er, -ow</strong> zwykle przyjmują <strong>-er/-est</strong>, ale dopuszcza się też <em>more/most</em> w niektórych przypadkach. Na egzaminie najbezpieczniej stosować <strong>-er/-est</strong> dla nich.</p>
-<h3>3.2. Przymiotniki długie (dwusylabowe i więcej)</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Stopień równy</th><th>Stopień wyższy</th><th>Stopień najwyższy</th></tr></thead>
-<tbody>
-<tr><td>interesting</td><td>more interesting</td><td>the most interesting</td></tr>
-<tr><td>beautiful</td><td>more beautiful</td><td>the most beautiful</td></tr>
-<tr><td>expensive</td><td>more expensive</td><td>the most expensive</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *interesting – more interesting – the most interesting*
-<h3>3.3. Formy nieregularne – do zapamiętania!</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Stopień równy</th><th>Stopień wyższy</th><th>Stopień najwyższy</th></tr></thead>
-<tbody>
-<tr><td>good</td><td>better</td><td>the best</td></tr>
-<tr><td>bad</td><td>worse</td><td>the worst</td></tr>
-<tr><td>little</td><td>less</td><td>the least</td></tr>
-<tr><td>much / many</td><td>more</td><td>the most</td></tr>
-<tr><td>far</td><td>farther / further</td><td>the farthest / furthest</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *good – better – the best / bad – worse – the worst*
-<p><strong>E8 – pułapka:</strong> <em>Good – better – the best</em> i <em>bad – worse – the worst</em> to najczęściej sprawdzane formy nieregularne.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">4</span> Porównania</div>
-<!-- UI: DIAGRAM -->
-<p>[POZIOM E8]</p>
-<p><strong>Czy porównujesz dwie rzeczy?</strong>
-→ TAK → stopień wyższy + <strong>than</strong>: <em>taller than</em></p>
-<p><strong>Czy porównujesz trzy lub więcej rzeczy?</strong>
-→ TAK → stopień najwyższy + <strong>the</strong>: <em>the tallest</em></p>
-<p><strong>Czy dwie rzeczy są na tym samym poziomie?</strong>
-→ TAK → <strong>as + przymiotnik + as</strong>: <em>as tall as</em></p>
-<h3>4.1. Stopień wyższy + than</h3>
-<p>Używamy, gdy porównujemy dwie rzeczy.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Konstrukcja</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>przymiotnik + -er + <strong>than</strong></td><td>Tom is taller <strong>than</strong> Ann.</td></tr>
-<tr><td>more + przymiotnik + <strong>than</strong></td><td>This book is more interesting <strong>than</strong> that one.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *Tom is taller than Ann. / This book is more interesting than that one.*
-<h3>4.2. Stopień najwyższy – zawsze z the</h3>
-<p>Używamy, gdy porównujemy trzy lub więcej rzeczy.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Konstrukcja</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>the</strong> + przymiotnik + -est</td><td>Tom is <strong>the tallest</strong> in the class.</td></tr>
-<tr><td><strong>the most</strong> + przymiotnik</td><td>This is <strong>the most expensive</strong> car.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *Tom is the tallest in the class. / This is the most expensive car.*
-<h3>4.3. As ... as – taki sam, równy</h3>
-<p>Używamy, gdy dwie rzeczy są na tym samym poziomie.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Konstrukcja</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>as</strong> + przymiotnik + <strong>as</strong></td><td>She is <strong>as tall as</strong> her brother.</td></tr>
-<tr><td><strong>not as / so</strong> + przymiotnik + <strong>as</strong></td><td>This film is <strong>not as good as</strong> the other one.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is as tall as her brother. / This film is not as good as the other one.*
-<p><strong>E8 – ważne:</strong> W przeczeniach można użyć <em>not as ... as</em> lub <em>not so ... as</em>.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">5</span> Konstrukcje so / such / how / what</div>
-<p>[POZIOM AMBITNY – przydatne, ale nie kluczowe na E8]</p>
-<h3>5.1. So + przymiotnik</h3>
-<ul>
-<li><em>The film was <strong>so interesting</strong> that I watched it twice.</em></li>
-<li><em>She is <strong>so kind</strong>.</em></li>
-</ul>
-<!-- UI: AUDIO --> *The film was so interesting. / She is so kind.*
-<h3>5.2. Such + (przedimek) + rzeczownik</h3>
-<ul>
-<li><em>It was <strong>such an interesting film</strong> that I watched it twice.</em></li>
-<li><em>She is <strong>such a kind person</strong>.</em></li>
-</ul>
-<!-- UI: AUDIO --> *It was such an interesting film. / She is such a kind person.*
-<p><strong>Różnica:</strong></p>
-<ul>
-<li><em>so</em> + przymiotnik (bez rzeczownika)</li>
-<li><em>such</em> + rzeczownik (z przymiotnikiem lub bez)</li>
-</ul>
-<h3>5.3. How + przymiotnik / przysłówek</h3>
-<ul>
-<li><strong><em>How tall</strong> are you?</em></li>
-<li><strong><em>How quickly</strong> can you run?</em></li>
-</ul>
-<!-- UI: AUDIO --> *How tall are you? / How quickly can you run?*
-<h3>5.4. What + rzeczownik</h3>
-<ul>
-<li><strong><em>What a beautiful</strong> day!</em></li>
-<li><strong><em>What nice</strong> shoes!</em></li>
-</ul>
-<!-- UI: AUDIO --> *What a beautiful day! / What nice shoes!*
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">6</span> Przymiotniki dzierżawcze</div>
-<p>[POZIOM E8]</p>
-<h3>6.1. Formy</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Osoba</th><th>Przymiotnik dzierżawczy</th></tr></thead>
-<tbody>
-<tr><td>I</td><td>my</td></tr>
-<tr><td>you</td><td>your</td></tr>
-<tr><td>he</td><td>his</td></tr>
-<tr><td>she</td><td>her</td></tr>
-<tr><td>it</td><td>its</td></tr>
-<tr><td>we</td><td>our</td></tr>
-<tr><td>they</td><td>their</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *my book / your car / his house / her bag / our school / their garden*
-<h3>6.2. Zasada</h3>
-<p>Przymiotnik dzierżawczy <strong>zawsze stoi przed rzeczownikiem</strong> i określa przynależność.
-Przykłady:</p>
-<ul>
-<li><em>my book</em></li>
-<li><em>her car</em></li>
-<li><em>our house</em></li>
-</ul>
-<h3>6.3. My vs Mine – częsta pułapka</h3>
-<!-- UI: COMPARE -->
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik dzierżawczy</th><th>Zaimek dzierżawczy</th></tr></thead>
-<tbody>
-<tr><td><strong>my</strong> + rzeczownik</td><td><strong>mine</strong> (zastępuje rzeczownik)</td></tr>
-<tr><td><em>This is <strong>my</strong> book.</em></td><td><em>This book is <strong>mine</strong>.</em></td></tr>
-<tr><td><em>your</em> + rzeczownik</td><td><em>yours</em></td></tr>
-<tr><td><em>his</em> + rzeczownik</td><td><em>his</em></td></tr>
-<tr><td><em>her</em> + rzeczownik</td><td><em>hers</em></td></tr>
-<tr><td><em>our</em> + rzeczownik</td><td><em>ours</em></td></tr>
-<tr><td><em>their</em> + rzeczownik</td><td><em>theirs</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *This is my book. / This book is mine. / This is your car. / This car is yours.*
-<p><strong>E8 – zasada:</strong> Jeśli po zaimku występuje rzeczownik → użyj <em>my, your, his, her, our, their</em>. Jeśli rzeczownik nie występuje → użyj <em>mine, yours, his, hers, ours, theirs</em>.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">7</span> Pułapki egzaminacyjne – podsumowanie</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>more bigger</td><td>bigger</td><td>podwójne stopniowanie</td></tr>
-<tr><td>the most best</td><td>the best</td><td>podwójne stopniowanie</td></tr>
-<tr><td>She is more tall than me.</td><td>She is taller than me.</td><td>krótkie przymiotniki mają -er</td></tr>
-<tr><td>This is the more interesting.</td><td>This is the most interesting.</td><td>przymiotnik długi → most</td></tr>
-<tr><td>He is as taller as Tom.</td><td>He is as tall as Tom.</td><td>as + przymiotnik w stopniu równym</td></tr>
-<tr><td>I like her car but mine car is old.</td><td>I like her car but my car is old.</td><td>przed rzeczownikiem → my</td></tr>
-<tr><td>This book is my.</td><td>This book is mine.</td><td>bez rzeczownika → mine</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is taller than me. / This is the most interesting. / This book is mine.*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong></p>
-<ul>
-<li>Nigdy nie łącz <strong>-er</strong> z <strong>more</strong> (<em>more taller</em> → <em>taller</em>).</li>
-<li>Stopień najwyższy zawsze z <strong>the</strong> (<em>the best</em>, <em>the most interesting</em>).</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">8</span> Tip tygodnia</div>
-<p>[POZIOM E8]</p>
-<p>Przy stopniowaniu najpierw rozpoznaj długość przymiotnika. Krótkie przymiotniki zwykle otrzymują <strong>-er/the ...-est</strong>, a dłuższe łączą się z <strong>more/the most</strong>.
-Formy nieregularne trzeba zapamiętać osobno, np. <em>good – better – the best</em>, <em>bad – worse – the worst</em>, <em>little – less – the least</em>.</p>
-<p>Twoje zadanie: Weź 5 przymiotników (np. <em>big, interesting, good, beautiful, happy</em>) i utwórz ich stopniowanie. Następnie użyj każdego w zdaniu porównawczym.</p>
-<hr class="lk-hr"/>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">9</span> Słownictwo – cechy, porównania, opinie</div>
-<!-- UI: VOCAB -->
-<h3>Cechy fizyczne i wygląd</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Słowo</th><th>Tłumaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>tall</td><td>wysoki</td><td>He is taller than his brother.</td></tr>
-<tr><td>short</td><td>niski / krótki</td><td>She is shorter than me.</td></tr>
-<tr><td>big</td><td>duży</td><td>This is the biggest house.</td></tr>
-<tr><td>small</td><td>mały</td><td>My room is smaller than yours.</td></tr>
-<tr><td>long</td><td>długi</td><td>The Nile is the longest river.</td></tr>
-<tr><td>short</td><td>krótki</td><td>This is the shortest way.</td></tr>
-<tr><td>wide</td><td>szeroki</td><td>The road is wide.</td></tr>
-<tr><td>narrow</td><td>wąski</td><td>The street is narrow.</td></tr>
-<tr><td>old</td><td>stary</td><td>My father is older than yours.</td></tr>
-<tr><td>young</td><td>młody</td><td>She is the youngest in the class.</td></tr>
-<tr><td>beautiful</td><td>piękny</td><td>This is the most beautiful place.</td></tr>
-<tr><td>ugly</td><td>brzydki</td><td>It's the ugliest building.</td></tr>
-<tr><td>handsome</td><td>przystojny</td><td>He is handsome.</td></tr>
-<tr><td>pretty</td><td>ładny</td><td>She is pretty.</td></tr>
-<tr><td>strong</td><td>silny</td><td>He is stronger than me.</td></tr>
-<tr><td>weak</td><td>słaby</td><td>She is weak after the illness.</td></tr>
-<tr><td>heavy</td><td>ciężki</td><td>This bag is heavier than yours.</td></tr>
-<tr><td>light</td><td>lekki</td><td>This is the lightest laptop.</td></tr>
-<tr><td>fast</td><td>szybki</td><td>He is faster than me.</td></tr>
-<tr><td>slow</td><td>wolny</td><td>This is the slowest car.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *He is taller than his brother. / This is the most beautiful place.*
-<h3>Cechy charakteru i emocje</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Słowo</th><th>Tłumaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>kind</td><td>miły, życzliwy</td><td>She is the kindest person I know.</td></tr>
-<tr><td>friendly</td><td>przyjazny</td><td>My neighbour is friendlier than yours.</td></tr>
-<tr><td>funny</td><td>zabawny</td><td>He is funnier than his brother.</td></tr>
-<tr><td>serious</td><td>poważny</td><td>She is more serious than me.</td></tr>
-<tr><td>clever</td><td>mądry, bystry</td><td>He is the cleverest student.</td></tr>
-<tr><td>intelligent</td><td>inteligentny</td><td>She is more intelligent than her brother.</td></tr>
-<tr><td>hard-working</td><td>pracowity</td><td>She is the most hard-working student in the class.</td></tr>
-<tr><td>lazy</td><td>leniwy</td><td>He is lazier than his sister.</td></tr>
-<tr><td>polite</td><td>uprzejmy</td><td>You should be more polite.</td></tr>
-<tr><td>rude</td><td>niegrzeczny</td><td>He is the rudest person.</td></tr>
-<tr><td>brave</td><td>odważny</td><td>She is braver than me.</td></tr>
-<tr><td>shy</td><td>nieśmiały</td><td>He is shyer than his brother.</td></tr>
-<tr><td>honest</td><td>uczciwy</td><td>She is more honest than him.</td></tr>
-<tr><td>generous</td><td>hojny</td><td>He is the most generous person.</td></tr>
-<tr><td>selfish</td><td>samolubny</td><td>She is more selfish than her sister.</td></tr>
-<tr><td>patient</td><td>cierpliwy</td><td>My mum is more patient than my dad.</td></tr>
-<tr><td>impatient</td><td>niecierpliwy</td><td>He is the most impatient driver.</td></tr>
-<tr><td>confident</td><td>pewny siebie</td><td>She is more confident now.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is the kindest person I know. / He is funnier than his brother.*
-<h3>Opinie i oceny</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Słowo</th><th>Tłumaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>good</td><td>dobry</td><td>This is a good film.</td></tr>
-<tr><td>bad</td><td>zły</td><td>This is the worst film.</td></tr>
-<tr><td>great</td><td>świetny</td><td>It was the greatest day.</td></tr>
-<tr><td>terrible</td><td>okropny</td><td>The weather is terrible today.</td></tr>
-<tr><td>wonderful</td><td>wspaniały</td><td>It was the most wonderful experience.</td></tr>
-<tr><td>awful</td><td>okropny, straszny</td><td>The food was awful.</td></tr>
-<tr><td>nice</td><td>miły, ładny</td><td>She is nicer than her sister.</td></tr>
-<tr><td>lovely</td><td>uroczy, miły</td><td>What a lovely day!</td></tr>
-<tr><td>excellent</td><td>znakomity</td><td>This is an excellent idea.</td></tr>
-<tr><td>fantastic</td><td>fantastyczny</td><td>It was a fantastic trip.</td></tr>
-<tr><td>boring</td><td>nudny</td><td>This film is the most boring.</td></tr>
-<tr><td>interesting</td><td>interesujący</td><td>This book is more interesting.</td></tr>
-<tr><td>exciting</td><td>ekscytujący</td><td>It was the most exciting match.</td></tr>
-<tr><td>difficult</td><td>trudny</td><td>Maths is more difficult than English.</td></tr>
-<tr><td>easy</td><td>łatwy</td><td>This is the easiest test.</td></tr>
-<tr><td>expensive</td><td>drogi</td><td>This is the most expensive car.</td></tr>
-<tr><td>cheap</td><td>tani</td><td>This is cheaper than that.</td></tr>
-<tr><td>comfortable</td><td>wygodny</td><td>My bed is more comfortable.</td></tr>
-<tr><td>popular</td><td>popularny</td><td>She is more popular than me.</td></tr>
-<tr><td>famous</td><td>sławny</td><td>He is the most famous actor.</td></tr>
-<tr><td>important</td><td>ważny</td><td>This is the most important rule.</td></tr>
-<tr><td>dangerous</td><td>niebezpieczny</td><td>This is more dangerous than that.</td></tr>
-<tr><td>safe</td><td>bezpieczny</td><td>This is the safest place.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *This is a good film. / This book is more interesting.*
-<h3>Typowe zwroty z porównaniami</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Tłumaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>as ... as</td><td>tak ... jak</td><td>She is as tall as her brother.</td></tr>
-<tr><td>not as ... as</td><td>nie tak ... jak</td><td>He is not as tall as his father.</td></tr>
-<tr><td>... than</td><td>... niż</td><td>She is taller than me.</td></tr>
-<tr><td>the ... in</td><td>naj ... w</td><td>He is the best in the class.</td></tr>
-<tr><td>the ... of</td><td>naj ... z</td><td>She is the best of all.</td></tr>
-<tr><td>much better</td><td>dużo lepszy</td><td>This film is much better.</td></tr>
-<tr><td>a little better</td><td>trochę lepszy</td><td>I feel a little better.</td></tr>
-<tr><td>far more expensive</td><td>znacznie droższy</td><td>This car is far more expensive.</td></tr>
-<tr><td>even more</td><td>jeszcze bardziej</td><td>It was even more interesting.</td></tr>
-<tr><td>more and more</td><td>coraz bardziej</td><td>It's getting more and more difficult.</td></tr>
-<tr><td>the sooner, the better</td><td>im szybciej, tym lepiej</td><td>The sooner, the better.</td></tr>
-<tr><td>one of the best</td><td>jeden z najlepszych</td><td>She is one of the best students.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is as tall as her brother. / This film is much better.*
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">10</span> Zadania egzaminacyjne (E8)</div>
-<!-- UI: EXAM --> <!-- UI: CLOZE -->
-<h3>Poziom podstawowy</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 1.</strong> Uzupełnij stopniowanie:</p>
-<ol>
-<li>small → _______ → _______</li>
-<li>big → _______ → _______</li>
-<li>happy → _______ → _______</li>
-<li>interesting → _______ → _______</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>smaller – the smallest</li>
-<li>bigger – the biggest</li>
-<li>happier – the happiest</li>
-<li>more interesting – the most interesting</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 2.</strong> Wstaw odpowiednią formę przymiotnika:</p>
-<ol>
-<li>Tom is ______ (tall) than Ann.</li>
-<li>This is ______ (interesting) book I've ever read.</li>
-<li>She is ______ (good) student in the class.</li>
-<li>My house is ______ (big) than yours.</li>
-<li>This test is ______ (easy) than the previous one.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>taller – than</li>
-<li>the most interesting – stopień najwyższy</li>
-<li>the best – nieregularny</li>
-<li>bigger – than</li>
-<li>easier – than</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Poziom średni</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 3.</strong> Wybierz poprawną formę:</p>
-<ol>
-<li>She is (taller / the tallest) than her sister.</li>
-<li>This is (more expensive / the most expensive) car in the showroom.</li>
-<li>He is (as tall as / taller as) his father.</li>
-<li>I think this film is (badder / worse) than the first one.</li>
-<li>This is (the best / the better) pizza I've ever had.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>taller – than</li>
-<li>the most expensive – stopień najwyższy</li>
-<li>as tall as – równość</li>
-<li>worse – nieregularny</li>
-<li>the best – stopień najwyższy</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 4.</strong> Uzupełnij <em>as...as, so...as, than</em>:</p>
-<ol>
-<li>My sister is not ______ tall ______ me.</li>
-<li>This exercise is easier ______ the previous one.</li>
-<li>She is ______ friendly ______ her brother.</li>
-<li>The weather today is not ______ warm ______ yesterday.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>not as / so tall as</li>
-<li>than</li>
-<li>as friendly as</li>
-<li>as / so warm as</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Master</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 5.</strong> Popraw błędy:</p>
-<ol>
-<li>This is the most biggest house in the street.</li>
-<li>She is more tall than her mother.</li>
-<li>I like your car but mine car is newer.</li>
-<li>This book is my.</li>
-<li>He is as taller as his brother.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>This is the biggest house in the street. (podwójne stopniowanie)</li>
-<li>She is taller than her mother. (krótki przymiotnik)</li>
-<li>I like your car but my car is newer. / I like your car but mine is newer.</li>
-<li>This book is mine. (bez rzeczownika)</li>
-<li>He is as tall as his brother. (as + stopień równy)</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 6.</strong> Przetłumacz na angielski:</p>
-<ol>
-<li>Ona jest wyższa ode mnie.</li>
-<li>To jest najciekawsza książka.</li>
-<li>On jest tak samo wysoki jak jego ojciec.</li>
-<li>To jest mój dom. / Ten dom jest mój.</li>
-<li>Pogoda dzisiaj jest gorsza niż wczoraj.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>She is taller than me.</li>
-<li>This is the most interesting book.</li>
-<li>He is as tall as his father.</li>
-<li>This is my house. / This house is mine.</li>
-<li>The weather today is worse than yesterday.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">11</span> Speaking – dialogi w parach</div>
-<!-- UI: SPEAK -->
-<h3>Ćwiczenie A – Uzupełnij dialog i odegraj go.</h3>
-<p>[POZIOM E8]</p>
-<p>A: Who is ______ (tall) in your family?
-B: My brother is ______ (tall) than me, but my father is ______ (tall) of all.
-A: Is your sister ______ (tall) ______ you?
-B: No, she is not ______ tall ______ me. She is ______ (short) than me.</p>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<p>the tallest / taller / the tallest / as tall as / as / as / shorter</p>
-<p></details></p>
-<h3>Ćwiczenie B</h3>
-<p>Porównaj dwa miasta, dwóch sportowców lub dwa filmy, używając stopniowania i <em>as...as</em>.</p>
-<!-- UI: AUDIO --> *Who is the tallest in your family? – My brother is taller than me.*
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">12</span> Podsumowanie</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Kategoria</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td>krótkie przymiotniki</td><td>+ -er / + -est</td></tr>
-<tr><td>długie przymiotniki</td><td>more / most</td></tr>
-<tr><td>nieregularne</td><td>good – better – the best</td></tr>
-<tr><td>porównanie</td><td>taller <strong>than</strong></td></tr>
-<tr><td>równość</td><td><strong>as</strong> tall <strong>as</strong></td></tr>
-<tr><td>przymiotnik dzierżawczy</td><td><strong>my</strong> + rzeczownik</td></tr>
-<tr><td>zaimek dzierżawczy</td><td><strong>mine</strong> (zastępuje rzeczownik)</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">13</span> Ważne! – 8 kluczowych zasad</div>
-<p>[POZIOM E8]</p>
-<ol>
-<li>Krótkie przymiotniki (1 sylaba, 2 sylaby z -y): <em>big – bigger – the biggest</em></li>
-<li>Długie przymiotniki (2+ sylaby): <em>expensive – more expensive – the most expensive</em></li>
-<li>Nieregularne: <em>good – better – the best</em>, <em>bad – worse – the worst</em>, <em>little – less – the least</em></li>
-<li>Porównania: <em>taller than, as tall as</em></li>
-<li>Przymiotniki dzierżawcze: <em>my, your, his, her, its, our, their</em> + rzeczownik</li>
-<li>Zaimki dzierżawcze: <em>mine, yours, his, hers, ours, theirs</em> – bez rzeczownika</li>
-<li>Stopień najwyższy zawsze z THE: <em>the best, the most interesting</em></li>
-<li><strong>Nigdy nie łącz <em>-er</em> z <em>more</em> (<em>more taller</em> → <em>taller</em>).</strong></li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">14</span> Test końcowy – MISJA</div>
-<!-- UI: EXAM -->
-<p>[POZIOM E8]</p>
-<ol>
-<li>Tom is ______ (tall) than Ann.</li>
-<li>This is ______ (interesting) book I've ever read.</li>
-<li>She is ______ (good) student in the class.</li>
-<li>She is not ______ tall ______ me.</li>
-<li>This is ______ (big) house in the street.</li>
-<li>He is as ______ (tall) as his brother.</li>
-<li>This is ______ (my / mine) book.</li>
-<li>This book is ______ (my / mine).</li>
-<li>The weather today is ______ (bad) than yesterday.</li>
-<li>She is ______ (beautiful) than her sister.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>taller – than</li>
-<li>the most interesting – stopień najwyższy</li>
-<li>the best – nieregularny</li>
-<li>as / as (lub so / as) – równość</li>
-<li>the biggest – stopień najwyższy</li>
-<li>tall – as + stopień równy</li>
-<li>my – przed rzeczownikiem</li>
-<li>mine – bez rzeczownika</li>
-<li>worse – nieregularny</li>
-<li>more beautiful – długi przymiotnik</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">15</span> Mini-test podsumowujący (6 pytań)</div>
-<!-- UI: EXAM -->
-<p>[POZIOM E8]</p>
-<p><strong>Zaznacz poprawną odpowiedź:</strong></p>
-<ol>
-<li>She is ______ than her sister.
-a) tall b) taller c) the tallest</li>
-</ol>
-<ol start="2" style="--od:2">
-<li>This is ______ book I've ever read.
-a) interesting b) more interesting c) the most interesting</li>
-</ol>
-<ol start="3" style="--od:3">
-<li>He is ______ tall ______ his father.
-a) as / as b) so / as c) more / than</li>
-</ol>
-<ol start="4" style="--od:4">
-<li>This is ______ book. (mój)
-a) my b) mine c) me</li>
-</ol>
-<ol start="5" style="--od:5">
-<li>This book is ______. (mój)
-a) my b) mine c) me</li>
-</ol>
-<ol start="6" style="--od:6">
-<li>The weather today is ______ than yesterday.
-a) bad b) worse c) the worst</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>b – taller (porównanie dwóch osób)</li>
-<li>c – the most interesting (stopień najwyższy)</li>
-<li>a – as / as (równość)</li>
-<li>a – my (przed rzeczownikiem)</li>
-<li>b – mine (bez rzeczownika)</li>
-<li>b – worse (porównanie)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">16</span> Ćwiczenia mieszane – sprawdź wszystko naraz</div>
-<!-- UI: MASTER -->
-<p>[POZIOM E8]</p>
-<p><strong>Uzupełnij zdania właściwą formą:</strong></p>
-<ol>
-<li>She is ______ (tall) than her sister.</li>
-<li>This is ______ (interesting) book I've ever read.</li>
-<li>He is ______ (good) student in the class.</li>
-<li>She is not ______ tall ______ me.</li>
-<li>This is ______ (big) house in the street.</li>
-<li>He is as ______ (tall) as his brother.</li>
-<li>This is ______ (my / mine) book.</li>
-<li>This book is ______ (my / mine).</li>
-<li>The weather today is ______ (bad) than yesterday.</li>
-<li>She is ______ (beautiful) than her sister.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>taller – than</li>
-<li>the most interesting – stopień najwyższy</li>
-<li>the best – nieregularny</li>
-<li>as / as (lub so / as) – równość</li>
-<li>the biggest – stopień najwyższy</li>
-<li>tall – as + stopień równy</li>
-<li>my – przed rzeczownikiem</li>
-<li>mine – bez rzeczownika</li>
-<li>worse – nieregularny</li>
-<li>more beautiful – długi przymiotnik</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">17</span> FAQ – najczęstsze wątpliwości</div>
-<!-- UI: FAQ -->
-<ol>
-<li><strong>Kiedy używamy -er, a kiedy more?</strong>
-Krótkie przymiotniki (1 sylaba, 2 sylaby z -y) → -er. Długie przymiotniki → more.</li>
-</ol>
-<ol start="2" style="--od:2">
-<li><strong>Czy zawsze używamy the z stopniem najwyższym?</strong>
-Tak. Stopień najwyższy zawsze z <em>the</em>: <em>the best, the most interesting</em>.</li>
-</ol>
-<ol start="3" style="--od:3">
-<li><strong>Jaka jest różnica między as...as a than?</strong>
-<em>as...as</em> – równość (tak...jak). <em>than</em> – porównanie (niż).</li>
-</ol>
-<ol start="4" style="--od:4">
-<li><strong>Jaka jest różnica między my a mine?</strong>
-<em>my</em> + rzeczownik (<em>my book</em>). <em>mine</em> – samodzielnie (<em>The book is mine</em>).</li>
-</ol>
-<ol start="5" style="--od:5">
-<li><strong>Czy przymiotniki nieregularne trzeba zapamiętać?</strong>
-Tak. <em>good – better – the best</em>, <em>bad – worse – the worst</em>, <em>little – less – the least</em>.</li>
-</ol>
-<ol start="6" style="--od:6">
-<li><strong>Czy można powiedzieć "more better"?</strong>
-Nie. To podwójne stopniowanie. Mówimy <em>better</em>.</li>
-</ol>
-<ol start="7" style="--od:7">
-<li><strong>Czy można powiedzieć "the most best"?</strong>
-Nie. To podwójne stopniowanie. Mówimy <em>the best</em>.</li>
-</ol>
-<ol start="8" style="--od:8">
-<li><strong>Kiedy używamy so, a kiedy such?</strong> (ambitny)
-<em>so</em> + przymiotnik (<em>so interesting</em>). <em>such</em> + rzeczownik (<em>such an interesting film</em>).</li>
-</ol>
-<ol start="9" style="--od:9">
-<li><strong>Kiedy używamy how, a kiedy what?</strong> (ambitny)
-<em>how</em> + przymiotnik/przysłówek (<em>How tall?</em>). <em>what</em> + rzeczownik (<em>What a day!</em>).</li>
-</ol>
-<ol start="10" style="--od:10">
-<li><strong>Czy przymiotniki dzierżawcze zmieniają się przez rodzaj?</strong>
-Nie. <em>my</em> dla wszystkich rodzajów: <em>my book, my car, my house</em>.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">18</span> Odnośniki do powiązanych lekcji</div>
-<ul>
-<li><strong>Lekcja 9</strong> – Przedimki: stopień najwyższy zawsze z <em>the</em>.</li>
-<li><strong>Lekcja 11</strong> – Przysłówek: przysłówki tworzymy od przymiotników.</li>
-<li><strong>Lekcja 12</strong> – Zaimki: zaimki dzierżawcze (<em>mine, yours...</em>).</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">19</span> Test wyjściowy – sprawdź swój postęp</div>
-<!-- UI: PROGRESS -->
-<ol>
-<li>Uzupełnij stopniowanie:
-big → _______ → _______
-nice → _______ → _______
-happy → _______ → _______</li>
-</ol>
-<ol start="2" style="--od:2">
-<li>Uzupełnij formy nieregularne:
-good → _______ → _______
-bad → _______ → _______
-little → _______ → _______</li>
-</ol>
-<ol start="3" style="--od:3">
-<li>Jak powiesz po angielsku:
-wyższy od → _______
-tak wysoki jak → _______</li>
-</ol>
-<ol start="4" style="--od:4">
-<li>Wstaw odpowiedni przymiotnik dzierżawczy:
-This is _______ (my / mine) book.
-This book is _______ (my / mine).</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>bigger – the biggest / nicer – the nicest / happier – the happiest</li>
-<li>better – the best / worse – the worst / less – the least</li>
-<li>taller than / as tall as</li>
-<li>my / mine</li>
-</ol>
-<p>Porównaj swój wynik z testem wstępnym. Czy jest lepiej?</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">20</span> Fiszki</div>
-<!-- UI: FISZKI -->
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th><th>Poziom</th></tr></thead>
-<tbody>
-<tr><td>She is ______ (tall) than me.</td><td>taller</td><td><strong>E8</strong></td></tr>
-<tr><td>This is ______ (interesting) film I've seen.</td><td>the most interesting</td><td><strong>E8</strong></td></tr>
-<tr><td>He is ______ tall ______ his father.</td><td>as tall as</td><td><strong>E8</strong></td></tr>
-<tr><td>This is ______ book. (mój)</td><td>my</td><td><strong>E8</strong></td></tr>
-<tr><td>This book is ______. (mój)</td><td>mine</td><td><strong>E8</strong></td></tr>
-<tr><td>good – better – ?</td><td>the best</td><td><strong>E8</strong></td></tr>
-<tr><td>bad – worse – ?</td><td>the worst</td><td><strong>E8</strong></td></tr>
-<tr><td>little – less – ?</td><td>the least</td><td><strong>E8</strong></td></tr>
-<tr><td>She is more tall than me → ?</td><td>She is taller than me.</td><td><strong>E8</strong></td></tr>
-<tr><td>This is the most biggest → ?</td><td>This is the biggest.</td><td><strong>E8</strong></td></tr>
-<tr><td>good → ? → ?</td><td>better – the best</td><td><strong>E8</strong></td></tr>
-<tr><td>bad → ? → ?</td><td>worse – the worst</td><td><strong>E8</strong></td></tr>
-<tr><td>Tom is ______ than Ann. (tall)</td><td><strong>taller</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>This book is ______ interesting ______ that one.</td><td><strong>more</strong> … <strong>than</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>She is ______ tall ______ her brother.</td><td><strong>as</strong> … <strong>as</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>This is ______ house. / This house is ______.</td><td><strong>my</strong> / <strong>mine</strong></td><td><strong>E8</strong></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-<p><strong>Koniec Lekcji 10 (wersja poprawiona 8.1)</strong></p>
+</details>
+</details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L009.przedimki.html"><small>Poprzednia</small>Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł</a><a class="lk-nast" href="ANG.01.L011.przyslowek.html"><small>Następna</small>Przysłówek</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja 10 – Przymiotniki • Pakiet gramatyki angielskiej • 2026-10-15</p></footer>
+<footer class="footer"><p>Język angielski · lekcja L010</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    porownania: {pyt: 'Wybierz poprawną formę.', z: [
+      ['My brother is ___ than me.', ['more tall', 'taller', 'tallest'], 1, 'Krótkie słowo i than: taller.'],
+      ['This is ___ film I’ve ever seen.', ['the worst', 'the worse', 'the most bad'], 0, 'Najgorszy ze wszystkich: bad, worse, the worst.'],
+      ['Maths is ___ than history for me.', ['more easy', 'easyer', 'easier'], 2, 'Spółgłoska + y: y zmienia się w i. Easier.'],
+      ['The blue jacket is as ___ as the black one.', ['expensive', 'more expensive', 'expensiver'], 0, 'Między as i as stoi zwykła forma.'],
+      ['Today is ___ day of the year.', ['hotter', 'the hotest', 'the hottest'], 2, 'Jedna krótka samogłoska: podwójne t. I przedimek the.'],
+      ['Your phone is ___ than mine.', ['much better', 'more better', 'very better'], 0, 'Dużo lepszy: much better. Better to już stopień wyższy, więc bez more i bez very.']]},
+    ile: {pyt: 'Too, enough, so czy such?', z: [
+      ['I can’t buy this bike. It’s ___ expensive.', ['enough', 'too', 'such'], 1, 'Za drogi, przez to nie mogę go kupić: too.'],
+      ['He’s only twelve. He isn’t ___ to drive.', ['old enough', 'enough old', 'too old'], 0, 'Enough stoi po przymiotniku: old enough, wystarczająco dorosły.'],
+      ['We’ve got ___ chairs for everybody.', ['enough of', 'too', 'enough'], 2, 'Przed rzeczownikiem: enough chairs.'],
+      ['It was ___ a funny story!', ['so', 'such', 'how'], 1, 'Dalej jest rzeczownik (story): such a.'],
+      ['Your dog is ___ cute!', ['so', 'such', 'what'], 0, 'Sam przymiotnik: so cute.'],
+      ['___ a beautiful view!', ['How', 'So', 'What'], 2, 'Okrzyk z rzeczownikiem (view): What a …!']]},
+    zaimki: {pyt: 'Który zaimek?', z: [
+      ['Can you help ___, please?', ['we', 'our', 'us'], 2, 'Pomóc komu? Nam. Po czasowniku: us.'],
+      ['This isn’t my bag. ___ is black.', ['Mine', 'My', 'Me'], 0, 'Moja, bez rzeczownika: mine.'],
+      ['The cat is washing ___ paws.', ['it’s', 'its', 'itself'], 1, 'Jego łapy: its bez apostrofu. It’s znaczy it is.'],
+      ['Between you and ___, I don’t like this song.', ['me', 'I', 'my'], 0, 'Po przyimku (between) zawsze me.'],
+      ['Is that jacket ___?', ['her', 'she', 'hers'], 2, 'Dalej nie ma rzeczownika: hers.'],
+      ['Anna and ___ are in the same class.', ['me', 'I', 'mine'], 1, 'Kto jest w klasie? Usuń Annę i sprawdź: I am in the class.'],
+      ['These shoes are too small. Have you got bigger ___?', ['ones', 'one', 'them'], 0, 'Zastępuje shoes, czyli liczbę mnogą: ones.']]},
+    zwrotne: {pyt: 'Kto na kogo działa?', z: [
+      ['Be careful! You’ll hurt ___.', ['you', 'yourself', 'yours'], 1, 'Ty zranisz siebie: yourself.'],
+      ['We enjoyed ___ at the party.', ['us', 'each other', 'ourselves'], 2, 'Enjoy ourselves: dobrze się bawić.'],
+      ['Tom and Ola text ___ every day.', ['each other', 'themselves', 'them'], 0, 'On pisze do niej, a ona do niego: each other.'],
+      ['I ___ at seven every morning.', ['get up myself', 'get me up', 'get up'], 2, 'Polskie „wstaję” i tu nie ma zaimka: get up.'],
+      ['Did your brother make this cake ___?', ['himself', 'hisself', 'him'], 0, 'Sam, bez pomocy: himself.'],
+      ['Children, help ___ to some juice.', ['yourself', 'yourselves', 'you'], 1, 'Do kilku osób: yourselves. Help yourself znaczy „poczęstuj się”.']]},
+    ktos: {pyt: 'Some-, any-, no- czy every-?', z: [
+      ['There’s ___ at the door. Can you open it?', ['anyone', 'someone', 'no one'], 1, 'Ktoś jest, zdanie twierdzące: someone.'],
+      ['I’m bored. I haven’t got ___ to do.', ['nothing', 'something', 'anything'], 2, 'Jest już haven’t, więc anything. Drugie przeczenie byłoby błędem.'],
+      ['The room was empty. ___ was there.', ['Nobody', 'Anybody', 'Somebody'], 0, 'Nobody samo przeczy, dlatego czasownik jest twierdzący: was.'],
+      ['___ in my class has a phone.', ['All', 'Everyone', 'Every'], 1, 'Każdy: everyone, a czasownik w liczbie pojedynczej (has).'],
+      ['Have you seen my glasses ___?', ['anywhere', 'nowhere', 'everywhere is'], 0, 'Pytanie: anywhere, gdziekolwiek.']]},
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    przedimki: {pyt: 'a, an, the czy nic?', z: [
+      ['My sister is ___ engineer.', ['a', 'an', 'nic'], 1, 'Zawód: zawsze a albo an. Engineer zaczyna się od samogłoski.'],
+      ['Can you close ___ window? It’s cold.', ['a', 'the', 'nic'], 1, 'Oboje wiecie, które okno: to w tym pokoju.'],
+      ['I love ___ music.', ['the', 'a', 'nic'], 2, 'Muzyka w ogóle, a nie jakaś konkretna.'],
+      ['We saw ___ film yesterday. It was great.', ['a', 'the', 'an'], 0, 'Pierwszy raz o nim mówisz, rozmówca nie wie, który to film.'],
+      ['Tom plays ___ football every Friday.', ['the', 'nic', 'a'], 1, 'Sporty bez przedimka.'],
+      ['Ola plays ___ piano really well.', ['nic', 'a', 'the'], 2, 'Instrumenty z the.'],
+      ['This is ___ best pizza in town!', ['a', 'the', 'nic'], 1, 'Stopień najwyższy: najlepsza jest tylko jedna, więc the.'],
+      ['Let’s go ___ home.', ['nic', 'to the', 'the'], 0, 'Go home, bez to i bez the.']]},
+    dzwiek: {pyt: 'a czy an? Powiedz na głos.', z: [
+      ['It takes ___ hour.', ['a', 'an'], 1, 'H jest nieme, słyszysz „ałe”: samogłoska.'],
+      ['He goes to ___ university in London.', ['a', 'an'], 0, 'Słyszysz „ju”: dźwięk j to spółgłoska.'],
+      ['She has got ___ old bike.', ['a', 'an'], 1, 'Liczy się słowo zaraz po przedimku: old, a nie bike.'],
+      ['We need ___ new umbrella.', ['a', 'an'], 0, 'Zaraz po przedimku stoi new. Bez niego byłoby: an umbrella.'],
+      ['I had ___ egg for breakfast.', ['a', 'an'], 1, 'Egg zaczyna się od samogłoski.'],
+      ['It was ___ European project.', ['a', 'an'], 0, 'European wymawiasz przez „ju”, tak jak university.']]},
+    czas: {pyt: 'at, on, in czy nic?', z: [
+      ['The lesson starts ___ half past eight.', ['on', 'at', 'in'], 1, 'Godzina to punkt: at.'],
+      ['My birthday is ___ 3rd May.', ['in', 'at', 'on'], 2, 'Data to konkretny dzień: on. Sam miesiąc byłby z in.'],
+      ['We go skiing ___ winter.', ['in', 'on', 'at'], 0, 'Pora roku to długi okres: in.'],
+      ['What are you doing ___ next weekend?', ['on', 'at', 'nic'], 2, 'Przed next, last, this i every nie ma przyimka.'],
+      ['I can’t sleep ___ night.', ['in', 'at', 'on'], 1, 'Wyjątek: in the morning, ale at night.'],
+      ['We met ___ Friday evening.', ['on', 'in', 'at'], 0, 'Jest nazwa dnia, więc on, choć sam wieczór to in the evening.'],
+      ['He was born ___ 2013.', ['at', 'on', 'in'], 2, 'Rok: in.']]},
+    okres: {pyt: 'for, since, during, by czy until?', z: [
+      ['I’ve known her ___ 2020.', ['for', 'since', 'during'], 1, 'Rok 2020 to początek: since.'],
+      ['I’ve known her ___ six years.', ['for', 'since', 'during'], 0, 'Sześć lat to długość: for.'],
+      ['My phone rang ___ the film.', ['for', 'by', 'during'], 2, 'W trakcie filmu: during i nazwa wydarzenia.'],
+      ['The shop is open ___ 8 p.m.', ['by', 'until', 'since'], 1, 'Cały czas otwarty, aż do ósmej: until.'],
+      ['Finish your project ___ Monday, please.', ['until', 'for', 'by'], 2, 'Najpóźniej w poniedziałek: by. To termin.']]},
+    miejsce: {pyt: 'Który przyimek?', z: [
+      ['There’s a spider ___ the wall!', ['in', 'on', 'at'], 1, 'Ściana to powierzchnia: on.'],
+      ['Dad is ___ the car.', ['in', 'on', 'at'], 0, 'W aucie siedzisz jak w pudełku: in.'],
+      ['I read a book ___ the bus.', ['in', 'at', 'on'], 2, 'Do autobusu, pociągu i samolotu się wsiada i można w nich chodzić: on.'],
+      ['Let’s meet ___ the bus stop.', ['on', 'at', 'in'], 1, 'Przystanek jako punkt spotkania: at.'],
+      ['My grandparents live ___ a small village.', ['in', 'at', 'on'], 0, 'Miejscowość ma granice: in.'],
+      ['Our flat is ___ the third floor.', ['in', 'at', 'on'], 2, 'Piętro: on.'],
+      ['The bank is ___ the school and the cinema.', ['next', 'between', 'behind of'], 1, 'Między dwiema rzeczami: between … and ….']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[1][z[2]] === 'nic' ? z[0].replace('___', '<b style="color:' + OK + '" title="bez wyrazu">–</b>') : z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+/* Angielski, przymiotniki i zaimki:
+   ang-porownanie  dwa słupki i suwaki: ten sam fakt zapisany trzema sposobami (than, as … as, not as … as)
+   ang-stopnie     jak zmienia się słowo: -er/-est, podwojenie litery, y → i, more/most, formy nieregularne
+   ang-osoby       jedna osoba, pięć zaimków w krótkiej historii (I, me, my, mine, myself)
+   ang-strzalki    herself, themselves, each other, her: do kogo wraca strzałka */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', SZ = '#475569', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.7';
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+  function b(t, k) { return '<b style="color:' + k + '">' + t + '</b>'; }
+
+  var P = {
+    tall: {n: 'tall', j: 'cm', a: ['Tom', 'Ola'], mn: 140, mx: 190, k: 5, v: [175, 160], w: 'taller', p: 'short', pw: 'shorter', pl: ['wyższy', 'niższy']},
+    heavy: {n: 'heavy', j: 'kg', a: ['The red bag', 'the blue bag'], mn: 1, mx: 15, k: 1, v: [9, 5], w: 'heavier', p: 'light', pw: 'lighter', pl: ['cięższy', 'lżejszy']},
+    expensive: {n: 'expensive', j: '£', a: ['The cap', 'the T-shirt'], mn: 5, mx: 50, k: 5, v: [30, 20], w: 'more expensive', p: 'cheap', pw: 'cheaper', pl: ['droższy', 'tańszy']}};
+  KLOCKI.def('ang-porownanie', {
+    opis: 'Porównywanie dwóch rzeczy: ten sam fakt trzema sposobami.', domyslne: {},
+    html: function (host) {
+      var k = 'tall', v = P.tall.v.slice(); host.innerHTML = '<div class="a"></div><div class="r"></div><div class="s"></div><div class="z" aria-live="polite" lang="en" style="' + RAMKA + ';margin-top:8px;font-size:16.5px"></div>';
+      function q(x) { return host.querySelector('.' + x); } function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+      rzad(q('a'), Object.keys(P).map(function (x) { return [x, x]; }), k, function (x) { k = x; v = P[k].v.slice(); suw(); rys(); });
+      function suw() { q('s').textContent = ''; [0, 1].forEach(function (i) { q('s').appendChild(KLOCKI.ui.suwak(duza(P[k].a[i]), P[k].mn, P[k].mx, P[k].k, v[i], function (w) { v[i] = +w; rys(); })); }); }
+      function rys() {
+        var X = P[k], s = '<svg viewBox="0 0 320 170" role="img" aria-label="Dwa słupki do porównania" style="width:100%;max-width:360px;display:block;margin:6px auto">';
+        [0, 1].forEach(function (i) { var h = 18 + 100 * (v[i] - X.mn) / (X.mx - X.mn), x = i ? 190 : 60, c = i ? NIEB : POM; s += '<rect x="' + x + '" y="' + (145 - h) + '" width="70" height="' + h + '" rx="6" fill="' + c + '"/><text x="' + (x + 35) + '" y="' + (138 - h) + '" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">' + (X.j === '£' ? '£' + v[i] : v[i] + ' ' + X.j) + '</text><text x="' + (x + 35) + '" y="163" text-anchor="middle" font-size="14" fill="currentColor">' + duza(X.a[i]) + '</text>'; });
+        q('r').innerHTML = s + '<line x1="30" x2="290" y1="146" y2="146" stroke="currentColor" stroke-width="1.5"/></svg>';
+        var A = X.a[0], B = X.a[1], d = v[0] - v[1], Z;
+        if (!d) Z = [A + ' is ' + b('as ' + X.n + ' as', OK) + ' ' + B + '.', duza(B) + ' is ' + b('as ' + X.n + ' as', OK) + ' ' + A.replace(/^The/, 'the') + '.'];
+        else { var w = d > 0 ? A : duza(B), m = d > 0 ? B : A.replace(/^The/, 'the'), W = d > 0 ? A.replace(/^The/, 'the') : B; Z = [w + ' is ' + b(X.w + ' than', POM) + ' ' + m + '.', duza(m) + ' is ' + b(X.pw + ' than', NIEB) + ' ' + W + '.', duza(m) + ' is ' + b('not as ' + X.n + ' as', FIO) + ' ' + W + '.']; }
+        q('z').innerHTML = Z.map(function (t) { return '<div>' + t + '</div>'; }).join('') + '<div lang="pl" style="font-size:14.5px;color:var(--text-soft,#51606e);margin-top:4px">' + (d ? 'Trzy zdania, jeden fakt. W parafrazie zmieniasz jedno na drugie.' : 'Tyle samo: as … as, bez than i bez -er.') + '</div>';
+      }
+      suw(); rys();
+    }
+  });
+
+  var S = [
+    ['tall', ['tall', '', 'er'], ['tall', '', 'est'], 'Jedna sylaba: dodaj -er i -est.'], ['nice', ['nice', '', 'r'], ['nice', '', 'st'], 'Jest już e na końcu, więc dodajesz tylko -r i -st.'],
+    ['big', ['big', 'g', 'er'], ['big', 'g', 'est'], 'Spółgłoska, samogłoska, spółgłoska: podwój ostatnią literę. Tak samo hot, thin, fat, wet.'], ['happy', ['happ', 'i', 'er'], ['happ', 'i', 'est'], 'Spółgłoska + y: y zmienia się w i. Tak samo easy, funny, busy.'],
+    ['expensive', ['expensive', 'more', ''], ['expensive', 'most', ''], 'Długie słowo zostaje bez zmian. Przed nim stoi more albo most.'], ['good', ['', 'better', ''], ['', 'best', ''], 'Nieregularne: ucz się trójkami. good, better, the best.'], ['bad', ['', 'worse', ''], ['', 'worst', ''], 'Nieregularne: bad, worse, the worst.'], ['far', ['', 'further', ''], ['', 'furthest', ''], 'Nieregularne: far, further, the furthest. Istnieje też farther, farthest.']];
+  KLOCKI.def('ang-stopnie', {
+    opis: 'Budowanie stopnia wyższego i najwyższego.', domyslne: {},
+    html: function (host) {
+      var i = 0; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:18px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function sl(c) { return /^(more|most)$/.test(c[1]) ? b(c[1], POM) + ' ' + c[0] : c[0] + b(c[1], c[2] ? ZL : FIO) + b(c[2], OK); }
+      rzad(q('a'), S.map(function (s, j) { return [j, s[0]]; }), 0, function (j) { i = j; rys(); });
+      function rys() { var s = S[i]; q('z').innerHTML = '<div><small lang="pl">równy</small><br>' + s[0] + '</div><div><small lang="pl">wyższy</small><br>' + sl(s[1]) + ' <small>than …</small></div><div><small lang="pl">najwyższy</small><br>' + b('the', NIEB) + ' ' + sl(s[2]) + '</div>'; q('w').textContent = s[3]; }
+      rys();
+    }
+  });
+
+  var O = {I: ['I', 'me', 'my', 'mine', 'myself', 'have', 'look'], you: ['You', 'you', 'your', 'yours', 'yourself', 'have', 'look'], he: ['He', 'him', 'his', 'his', 'himself', 'has', 'looks'], she: ['She', 'her', 'her', 'hers', 'herself', 'has', 'looks'], we: ['We', 'us', 'our', 'ours', 'ourselves', 'have', 'look'], they: ['They', 'them', 'their', 'theirs', 'themselves', 'have', 'look']};
+  KLOCKI.def('ang-osoby', {
+    opis: 'Pięć zaimków jednej osoby w krótkiej historii.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="a"></div><div class="z" lang="en" aria-live="polite" style="' + RAMKA + ';margin-top:8px;font-size:17px"></div>'; var z = host.querySelector('.z');
+      function rys(k) {
+        var o = O[k]; z.innerHTML = [
+          [b(o[0], NIEB) + ' ' + o[5] + ' got a dog.', 'kto? (przed czasownikiem)'], ['The dog loves ' + b(o[1], POM) + '.', 'kogo? komu? (po czasowniku i przyimku)'], ['It’s ' + b(o[2], OK) + ' dog.', 'czyj? (stoi przed rzeczownikiem)'],
+          ['The dog is ' + b(o[3], FIO) + '.', 'czyj? (stoi samo)'], [o[0] + ' ' + o[6] + ' after it ' + b(o[4], ZL) + '.', 'samodzielnie, bez pomocy']].map(function (r) { return '<div style="margin:4px 0">' + r[0] + '<br><small lang="pl" style="color:var(--text-soft,#51606e)">' + r[1] + '</small></div>'; }).join('');
+      }
+      rzad(host.querySelector('.a'), Object.keys(O).map(function (k) { return [k, k]; }), 'she', rys); rys('she');
+    }
+  });
+
+  var T = {
+    her: ['her', 'Ola is looking at her.', 'Ola patrzy na nią, czyli na kogoś innego.', 'M118 72 L198 72'], herself: ['herself', 'Ola is looking at herself.', 'Ola patrzy na siebie, na przykład w lustrze. Strzałka wraca do niej.', 'M112 62 C165 15 165 115 114 84'],
+    each: ['each other', 'Ola and Ewa are looking at each other.', 'Ola patrzy na Ewę, a Ewa na Olę. Patrzą na siebie nawzajem.', 'M118 64 L198 64|M202 84 L122 84'], them: ['themselves', 'Ola and Ewa are looking at themselves.', 'Każda patrzy na siebie, na przykład w lustrze albo na zdjęciu.', 'M112 62 C152 20 152 110 114 84|M208 62 C168 20 168 110 206 84']};
+  KLOCKI.def('ang-strzalki', {
+    opis: 'Polskie „się” i „siebie” na trzy sposoby.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="a"></div><div class="r"></div><div class="z" aria-live="polite" style="' + RAMKA + '"></div>'; var id = 'st' + Math.random().toString(36).slice(2, 7);
+      function gl(x, c, n) { return '<circle cx="' + x + '" cy="72" r="24" fill="' + c + '"/><path d="M' + (x - 30) + ' 138 Q' + x + ' 84 ' + (x + 30) + ' 138 Z" fill="' + c + '" opacity=".75"/><text x="' + x + '" y="156" text-anchor="middle" font-size="14" fill="currentColor">' + n + '</text>'; }
+      function rys(k) {
+        var t = T[k]; host.querySelector('.r').innerHTML = '<svg viewBox="0 0 320 162" role="img" aria-label="' + t[2] + '" style="width:100%;max-width:360px;display:block;margin:6px auto"><defs><marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + ZL + '"/></marker></defs>' + gl(90, POM, 'Ola') + (k === 'herself' ? '' : gl(230, NIEB, 'Ewa')) + t[3].split('|').map(function (d) { return '<path d="' + d + '" fill="none" stroke="' + ZL + '" stroke-width="3.5" marker-end="url(#' + id + ')"/>'; }).join('') + '</svg>';
+        host.querySelector('.z').innerHTML = '<div lang="en" style="font-size:17px">' + t[1].replace(t[0] + '.', b(t[0], ZL) + '.') + '</div><div>' + t[2] + '</div>';
+      }
+      rzad(host.querySelector('.a'), Object.keys(T).map(function (k) { return [k, T[k][0]]; }), 'her', rys); rys('her');
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

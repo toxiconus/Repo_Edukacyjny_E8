@@ -8,7 +8,7 @@ Liczenie: każde wystąpienie dyrektywy `@model`, `@viz`, `@klocek`, `@zlewka` (
 
 | Liczba wizualizacji w bazie | Użyte 0 razy | Użyte 1 raz | Użyte 2 lub więcej razy |
 |---|---|---|---|
-| 475 | 296 | 92 | 87 |
+| 479 | 296 | 96 | 87 |
 
 Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobnie literówki lub klucze pracowni): **51**: `bezkregowce-sylwetki`, `cykl`, `drzewa-krzewy`, `drzewo-filogenetyczne`, `f02-czastki-v01`, `f04-nuklid-v01`, `fotosynteza-oddychanie-krazenie`, `jajo-porownanie`, `jajo-ptaka`, `kariotyp`, `komorki-porownanie`, `krazenie`, `krew-skladniki`, `kwiat-budowa`, `liscie-rodzaje`, `mapa-narzadow`, `miesnie-trzy`, `mikroskop-budowa`, `mozg-budowa`, `mutacje-punktowe`, `nablonki-rodzaje`, `nasiono-ziarniak`, `nefron-budowa`, `neuron-budowa`, `neurony-mielina`, `obieg-wegla`, `odpowiedz-immunologiczna`, `organelle-energetyczne`, `osmoza-komorka`, `owoce-rozsiewanie`, `piramida-ekologiczna`, `podzial-komorki-skrot`, `polip-meduza`, `preparat-mikroskopowy`, `przeksztalcenia-organow`, `przewod-pokarmowy`, `replikacja-dna`, `rodowod`, `ryba-budowa`, `serce-budowa`, `staw-czaszka`, `stawonogi-budowa`, `szkielet-czlowieka`, `szyszki-iglaste`, `tkanki-zwierzece`, `uklad-limfatyczny`, `uklad-oddechowy`, `wentylacja`, `wykres-dane`, `zab-budowa`, `zboza-klosy`
 
@@ -20,11 +20,11 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | 2 | `wzor-2d` | klocek | **23** | N04 ×6, C1c_wodorki_typy_reakcji ×3, C1c_kwasy_zasady_sole ×2, LKO_ORG01_alkany ×2, LKO_ORG02_alkeny ×2, LKO_ORG04_glicerol ×2, LKO_ORG06_estry ×2, LKO_ORG03_alkohole ×1, LKO_ORG05_kwasy ×1, LKO_ORG07_cukry ×1, LKO_ORG10_bialka ×1 |
 | 3 | `zlewki-rx` | klocek | **20** | N04 ×18, F06 ×2 |
 | 4 | `karta-bhp` | klocek | **19** | C1c_kwasy_zasady_sole ×1, C2w_wzor_elementarny_rzeczywisty ×1, C4 ×1, F01 ×1, F02 ×1, F03 ×1, F06 ×1, J03 ×1, LKO_ORG01_alkany ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1, LKO_ORG06_estry ×1, LKO_ORG07_cukry ×1, LKO_ORG08_mol_gazy ×1, N01 ×1, N04 ×1, X04 ×1 |
-| 5 | `lek-os` | klocek | **12** | POL.05.K03.switezianka_reduta_ordona ×2, POL.05.K10.latarnik_quo_vadis ×2, POL.05.K04.dziady_cz_ii ×1, POL.05.K05.pan_tadeusz ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K11.syzyfowe_prace ×1, POL.05.K13.kamienie_na_szaniec ×1 |
-| 6 | `pis-ocena` | klocek | **12** | POL.04.D02.fakt_opinia_teza_argument_wniosek ×3, POL.08.P01.ortografia_nie_i_zasady_2026 ×2, POL.04.D01.czytanie_ze_zrozumieniem ×1, POL.04.D03.wnioskowanie_i_laczenie_informacji ×1, POL.04.D04.odpowiedz_pelna_i_uzasadnienie ×1, POL.04.D05.rozprawka ×1, POL.04.D06.opowiadanie_tworcze ×1, POL.04.D09.krotkie_formy_uzytkowe ×1, POL.04.D11.lektura_jako_dowod ×1 |
-| 7 | `probowki-wybor` | klocek | **11** | LKO_ORG10_bialka ×2, N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, LKO_ORG09_tluszcze ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
-| 8 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
-| 9 | `ang-wybor` | klocek | **9** | ANG.01.L023.przyimki_czasu_i_miejsca ×3, ANG.01.L009.przedimki ×2, ANG.01.L013.strona_bierna ×2, ANG.01.L014.zdania_warunkowe ×2 |
+| 5 | `ang-wybor` | klocek | **14** | ANG.01.L012.zaimki ×3, ANG.01.L023.przyimki_czasu_i_miejsca ×3, ANG.01.L009.przedimki ×2, ANG.01.L010.przymiotniki ×2, ANG.01.L013.strona_bierna ×2, ANG.01.L014.zdania_warunkowe ×2 |
+| 6 | `lek-os` | klocek | **12** | POL.05.K03.switezianka_reduta_ordona ×2, POL.05.K10.latarnik_quo_vadis ×2, POL.05.K04.dziady_cz_ii ×1, POL.05.K05.pan_tadeusz ×1, POL.05.K06.zemsta ×1, POL.05.K07.balladyna ×1, POL.05.K08.opowiesc_wigilijna ×1, POL.05.K09.maly_ksiaze ×1, POL.05.K11.syzyfowe_prace ×1, POL.05.K13.kamienie_na_szaniec ×1 |
+| 7 | `pis-ocena` | klocek | **12** | POL.04.D02.fakt_opinia_teza_argument_wniosek ×3, POL.08.P01.ortografia_nie_i_zasady_2026 ×2, POL.04.D01.czytanie_ze_zrozumieniem ×1, POL.04.D03.wnioskowanie_i_laczenie_informacji ×1, POL.04.D04.odpowiedz_pelna_i_uzasadnienie ×1, POL.04.D05.rozprawka ×1, POL.04.D06.opowiadanie_tworcze ×1, POL.04.D09.krotkie_formy_uzytkowe ×1, POL.04.D11.lektura_jako_dowod ×1 |
+| 8 | `probowki-wybor` | klocek | **11** | LKO_ORG10_bialka ×2, N04 ×2, C1c_kwasy_zasady_sole ×1, J03 ×1, LKO_ORG09_tluszcze ×1, N01 ×1, N02 ×1, N05 ×1, X04 ×1 |
+| 9 | `probowki-odczyn` | klocek | **10** | C4 ×3, N04 ×2, C2w_wzor_elementarny_rzeczywisty ×1, LKO_ORG02_alkeny ×1, LKO_ORG03_alkohole ×1, LKO_ORG04_glicerol ×1, LKO_ORG05_kwasy ×1 |
 | 10 | `rownania-jonowe` | klocek | **7** | J03 ×2, C1c_kwasy_zasady_sole ×1, LKO_METALE_szereg_jonowe_otrzymywanie ×1, N03 ×1, N04 ×1, N05 ×1 |
 | 11 | `pol-budowa` | klocek | **6** | POL.08.E01.probny_e8_2026_12 ×2, POL.04.D04.odpowiedz_pelna_i_uzasadnienie ×1, POL.04.D05.rozprawka ×1, POL.04.D06.opowiadanie_tworcze ×1, POL.04.D09.krotkie_formy_uzytkowe ×1 |
 | 12 | `stechiometria` | klocek | **6** | C2m_mol_masa_molowa ×1, C3 ×1, F17 ×1, N02 ×1, N05 ×1, R07 ×1 |
@@ -108,8 +108,12 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 
 - `acid-rain-v01` (CHE model) → N04
 - `ang-bierna` (klocek) → ANG.01.L013.strona_bierna
+- `ang-osoby` (klocek) → ANG.01.L012.zaimki
+- `ang-porownanie` (klocek) → ANG.01.L010.przymiotniki
 - `ang-przedimek` (klocek) → ANG.01.L009.przedimki
 - `ang-punkty` (klocek) → ANG.01.L026.pisanie_email_i_list
+- `ang-stopnie` (klocek) → ANG.01.L010.przymiotniki
+- `ang-strzalki` (klocek) → ANG.01.L012.zaimki
 - `ang-transformacje` (klocek) → ANG.01.E01.probny_e8_2026_12
 - `ang-warunki` (klocek) → ANG.01.L014.zdania_warunkowe
 - `bilans-spalania` (klocek) → LKO_ORG01_alkany
@@ -515,13 +519,17 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | `anchor` | CHE gfx/naczynia | 0 | — |
 | `ang-bierna` | klocek | 1 | ANG.01.L013.strona_bierna ×1 |
 | `ang-email` | klocek | 2 | ANG.01.E01.probny_e8_2026_12 ×1, ANG.01.L026.pisanie_email_i_list ×1 |
+| `ang-osoby` | klocek | 1 | ANG.01.L012.zaimki ×1 |
+| `ang-porownanie` | klocek | 1 | ANG.01.L010.przymiotniki ×1 |
 | `ang-przedimek` | klocek | 1 | ANG.01.L009.przedimki ×1 |
 | `ang-przyimki` | klocek | 2 | ANG.01.L023.przyimki_czasu_i_miejsca ×2 |
 | `ang-punkty` | klocek | 1 | ANG.01.L026.pisanie_email_i_list ×1 |
+| `ang-stopnie` | klocek | 1 | ANG.01.L010.przymiotniki ×1 |
+| `ang-strzalki` | klocek | 1 | ANG.01.L012.zaimki ×1 |
 | `ang-transformacje` | klocek | 1 | ANG.01.E01.probny_e8_2026_12 ×1 |
 | `ang-warunki` | klocek | 1 | ANG.01.L014.zdania_warunkowe ×1 |
 | `ang-wersje` | klocek | 2 | ANG.01.L028.wzory_e-maili ×1, ANG.01.L029.wzory_wpisow_na_blogu ×1 |
-| `ang-wybor` | klocek | 9 | ANG.01.L009.przedimki ×2, ANG.01.L013.strona_bierna ×2, ANG.01.L014.zdania_warunkowe ×2, ANG.01.L023.przyimki_czasu_i_miejsca ×3 |
+| `ang-wybor` | klocek | 14 | ANG.01.L009.przedimki ×2, ANG.01.L010.przymiotniki ×2, ANG.01.L012.zaimki ×3, ANG.01.L013.strona_bierna ×2, ANG.01.L014.zdania_warunkowe ×2, ANG.01.L023.przyimki_czasu_i_miejsca ×3 |
 | `bacl2Na2so4` | CHE gfx/reakcje | 0 | — |
 | `balance` | CHE gfx/naczynia | 0 | — |
 | `baoH2o` | CHE gfx/reakcje | 0 | — |
@@ -992,9 +1000,9 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | angielski | ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs | — |
 | angielski | ANG.01.L008.rzeczownik | — |
 | angielski | ANG.01.L009.przedimki | `ang-przedimek` ×1, `ang-wybor` ×2 |
-| angielski | ANG.01.L010.przymiotniki | — |
+| angielski | ANG.01.L010.przymiotniki | `ang-porownanie` ×1, `ang-stopnie` ×1, `ang-wybor` ×2 |
 | angielski | ANG.01.L011.przyslowek | — |
-| angielski | ANG.01.L012.zaimki | — |
+| angielski | ANG.01.L012.zaimki | `ang-osoby` ×1, `ang-strzalki` ×1, `ang-wybor` ×3 |
 | angielski | ANG.01.L013.strona_bierna | `ang-bierna` ×1, `ang-wybor` ×2 |
 | angielski | ANG.01.L014.zdania_warunkowe | `ang-warunki` ×1, `ang-wybor` ×2 |
 | angielski | ANG.01.L015.zdania_wzgledne | — |
@@ -1013,6 +1021,7 @@ Identyfikatory w lekcjach, których nie ma w bazie (do sprawdzenia, prawdopodobn
 | angielski | ANG.01.L028.wzory_e-maili | `ang-wersje` ×1 |
 | angielski | ANG.01.L029.wzory_wpisow_na_blogu | `ang-wersje` ×1 |
 | angielski | ANG.01.L030.zbior_cwiczen_gramatyka | — |
+| angielski | ANG.01.L031.zbior_cwiczen_2 | — |
 | biologia | BIO.00.REV01.organizacja_i_chemizm_zycia | `energia-glukozy` ×1, `fotosynteza-oddychanie` ×1, `fotosynteza-oddychanie-krazenie` ×1, `komorka-nakladki` ×1, `komorki-porownanie` ×1, `lancuch` ×1, `mikroskop-model` ×1, `proba-kontrolna` ×1, `transport-blona` ×1, `wykres-dane` ×1 |
 | biologia | BIO.00.REV02.roznorodnosc_zycia | `bezkregowce-sylwetki` ×1, `cykl` ×6, `drzewa-krzewy` ×1, `jajo-porownanie` ×1, `jajo-ptaka` ×1, `klucz-kregowce` ×1, `krew-skladniki` ×1, `kwiat-budowa` ×1, `liscie-rodzaje` ×1, `miesnie-trzy` ×1, `mikroskop-budowa` ×1, `nablonki-rodzaje` ×1, `nasiono-ziarniak` ×1, `owoce-rozsiewanie` ×1, `polip-meduza` ×1, `preparat-mikroskopowy` ×1, `przeksztalcenia-organow` ×1, `przeobrazenie-owadow` ×1, `przeobrazenie-plaza` ×1, `ryba-budowa` ×1, `stawonogi-budowa` ×1, `szyszki-iglaste` ×1, `tkanki-zwierzece` ×1, `wirus-bakteria` ×1, `wykres-dane` ×1, `zboza-klosy` ×1 |
 | biologia | BIO.00.REV03.organizm_czlowieka_i_homeostaza | — |

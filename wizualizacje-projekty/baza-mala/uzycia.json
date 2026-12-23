@@ -376,6 +376,10 @@
   "zlewki-rx": "klocek",
   "reakcje-przewidz": "klocek",
   "osady-dwie-sole": "klocek",
+  "ang-porownanie": "klocek",
+  "ang-stopnie": "klocek",
+  "ang-osoby": "klocek",
+  "ang-strzalki": "klocek",
   "kat-rownolegle": "klocek",
   "kat-trojkat": "klocek",
   "kat-wielokat": "klocek",
@@ -1095,6 +1099,8 @@
   },
   "ang-wybor": {
    "ANG.01.L009.przedimki": 2,
+   "ANG.01.L010.przymiotniki": 2,
+   "ANG.01.L012.zaimki": 3,
    "ANG.01.L013.strona_bierna": 2,
    "ANG.01.L014.zdania_warunkowe": 2,
    "ANG.01.L023.przyimki_czasu_i_miejsca": 3
@@ -1194,6 +1200,18 @@
   },
   "osady-dwie-sole": {
    "J03": 1
+  },
+  "ang-porownanie": {
+   "ANG.01.L010.przymiotniki": 1
+  },
+  "ang-stopnie": {
+   "ANG.01.L010.przymiotniki": 1
+  },
+  "ang-osoby": {
+   "ANG.01.L012.zaimki": 1
+  },
+  "ang-strzalki": {
+   "ANG.01.L012.zaimki": 1
   },
   "kat-rownolegle": {},
   "kat-trojkat": {},
@@ -1861,6 +1879,10 @@
   "czyt-luki",
   "reakcje-przewidz",
   "osady-dwie-sole",
+  "ang-porownanie",
+  "ang-stopnie",
+  "ang-osoby",
+  "ang-strzalki",
   "mapa-jonow",
   "przeniesienie-protonu",
   "miareczkowanie-biureta",

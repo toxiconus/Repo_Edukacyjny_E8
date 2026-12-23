@@ -27,6 +27,14 @@ with sync_playwright() as p:
                     print('  ',dr,'->',h.query_selector('.z').inner_text().split(chr(10))[0]);
                     if len(dr)>8:s()
                     h.query_selector('.b button').click()
+            elif nm=='ang-porownanie':
+                for c in h.query_selector_all('.a button'):
+                    c.click();print('  ',h.query_selector('.z').inner_text().replace(chr(10),' | ')[:150])
+                h.query_selector_all('.a button')[0].click();s();pg.evaluate("h=>{const r=h.querySelectorAll('input[type=range]');r[1].value=r[0].value;r[1].dispatchEvent(new Event('input',{bubbles:true}))}",h);print('  ',h.query_selector('.z').inner_text()[:80]);s()
+            elif nm in('ang-stopnie','ang-osoby','ang-strzalki'):
+                for j,c in enumerate(h.query_selector_all('.a button')):
+                    c.click();print('  ',h.query_selector('.z').inner_text().replace(chr(10),' '))
+                    if nm=='ang-strzalki' or j==2:s()
             elif nm=='ang-przyimki':
                 for c in h.query_selector_all('.c button'):c.click();s()
             else:

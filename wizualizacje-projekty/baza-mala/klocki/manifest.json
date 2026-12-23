@@ -102,7 +102,8 @@
     "pol_dane.js": "polski: czyt-dane — wykres z uciętą osią, suma a średnia na dzień",
     "pol_wynik.js": "polski: pis-wynik — karta punktów po arkuszu z diagnozą",
     "ang_gramatyka.js": "angielski: ang-bierna, ang-warunki, ang-wybor (luki z wyjaśnieniem; zestawy bierna, bycbierna, warunki, gdy)",
-    "ang_male_slowa.js": "angielski: ang-przedimek (drzewo decyzji a/an/the/nic), ang-przyimki (m = miejsce | czas)"
+    "ang_male_slowa.js": "angielski: ang-przedimek (drzewo decyzji a/an/the/nic), ang-przyimki (m = miejsce | czas)",
+    "ang_porownania.js": "angielski: ang-porownanie (dwa słupki, than / as…as), ang-stopnie (budowa stopnia wyższego i najwyższego), ang-osoby (pięć zaimków osoby), ang-strzalki (herself, each other, themselves)"
   },
   "lekcje": {
     "P01": [
@@ -982,6 +983,20 @@
       "ui_klocki.js",
       "ang_gramatyka.js",
       "ang_male_slowa.js"
+    ],
+    "ANG-L010": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js",
+      "ang_porownania.js"
+    ],
+    "ANG-L012": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js",
+      "ang_porownania.js"
     ]
   },
   "css": [

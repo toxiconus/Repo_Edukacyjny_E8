@@ -3,11 +3,11 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (20 pl., 814 KB)
+## .  (20 pl., 815 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 54 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
-- ⚠`WERYFIKACJA.md` 116 KB
+- ⚠`WERYFIKACJA.md` 117 KB
 - ⚠`index.html` 234 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
@@ -24,7 +24,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`L006-EN-Past-Simple-Continuous.html` 130 KB
 - ⚠`L012-EN-Future-Simple.html` 121 KB
 
-## angielski/html  (31 pl., 3.8 MB)
+## angielski/html  (32 pl., 4.0 MB)
 - (zwinięte; `ls angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
@@ -35,7 +35,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## angielski/lekcje_md  (30 pl., 782 KB)
+## angielski/lekcje_md  (31 pl., 781 KB)
 - (zwinięte; `ls angielski/lekcje_md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -220,7 +220,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che  (1 pl., 1 KB)
 - `README.md` 1 KB
 
-## chemia/che-modular  (17 pl., 224 KB)
+## chemia/che-modular  (17 pl., 225 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
 - ⚠`PROGRESS.md` 87 KB
 
@@ -787,7 +787,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
-## eksport/paczki_W1  (32 pl., 1.5 MB)
+## eksport/paczki_W1  (34 pl., 1.6 MB)
 - (zwinięte; `ls eksport/paczki_W1`) — duże:
 - ⚠`W1_BIOLOGIA_GENETYKA_OD_NOWA.md` 75 KB
 - ⚠`W1_CHEMIA_TLUSZCZE_BIALKA.md` 55 KB
@@ -831,7 +831,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
-## narzedzia/testy  (11 pl., 21 KB)
+## narzedzia/testy  (11 pl., 22 KB)
 - `README.md` 0 KB
 - `klocki_ang.py` 3 KB
 - `klocki_pol_d01_d10.py` 3 KB
@@ -844,8 +844,8 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `kurs_odnosniki.py` 1 KB
 - `strony_360.py` 1 KB
 
-## okladki  (8 pl., 229 KB)
-- ⚠`index.html` 112 KB
+## okladki  (8 pl., 230 KB)
+- ⚠`index.html` 113 KB
 - `okladka_angielski.html` 14 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
@@ -854,7 +854,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `okladka_olimpiada.html` 5 KB
 - `okladka_polski.html` 28 KB
 
-## okladki/angielski/html  (30 pl., 3.8 MB)
+## okladki/angielski/html  (31 pl., 4.0 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
@@ -865,7 +865,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## okladki/angielski/md  (30 pl., 782 KB)
+## okladki/angielski/md  (31 pl., 781 KB)
 - (zwinięte; `ls okladki/angielski/md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -930,7 +930,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `OLI.CHE.R07.stechiometria_z_nadmiarem.md` 10 KB
 - `OLI.CHE.X04.szereg_aktywnosci_metali.md` 17 KB
 
-## okladki/polski/html  (64 pl., 10.0 MB)
+## okladki/polski/html  (66 pl., 10.3 MB)
 - (zwinięte; `ls okladki/polski/html`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 254 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.html` 196 KB
@@ -941,13 +941,14 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`POL.01.L007.przeglad_czesci_mowy.html` 142 KB
 - ⚠`POL.01.L008.czesci_zdania.html` 138 KB
 
-## okladki/polski/md  (64 pl., 1.7 MB)
+## okladki/polski/md  (66 pl., 1.8 MB)
 - (zwinięte; `ls okladki/polski/md`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.md` 112 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.md` 68 KB
 - ⚠`POL.02.G03.przymiotnik.md` 62 KB
 - ⚠`POL.02.G04.liczebnik.md` 70 KB
 - ⚠`POL.02.G12.czesci_zdania.md` 59 KB
+- ⚠`POL.04.D14.zbior_zadan_czytanie.md` 56 KB
 
 ## olimpiada  (10 pl., 163 KB)
 - `BANK_PYTAN_MAT_OLI.md` 6 KB
@@ -1157,8 +1158,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## polski/blok_D/audyty  (13 pl., 13 KB)
 - (zwinięte; `ls polski/blok_D/audyty`)
 
-## polski/blok_D/lekcje  (13 pl., 224 KB)
-- (zwinięte; `ls polski/blok_D/lekcje`)
+## polski/blok_D/lekcje  (15 pl., 319 KB)
+- (zwinięte; `ls polski/blok_D/lekcje`) — duże:
+- ⚠`POL.04.D14.zbior_zadan_czytanie.md` 56 KB
 
 ## polski/blok_G  (1 pl., 7 KB)
 - `README.md` 7 KB
@@ -1184,7 +1186,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `POL.01.L010.srodki_stylistyczne.md` 23 KB
 - `POL.01.L011.elementy_utworu_moral_puenta.md` 22 KB
 
-## polski/html  (65 pl., 10.1 MB)
+## polski/html  (67 pl., 10.4 MB)
 - (zwinięte; `ls polski/html`) — duże:
 - ⚠`POL.01.L001.lektury_iv_vi_imieslowy.html` 254 KB
 - ⚠`POL.01.L002.hobbit_nieodmienne_czesci_mowy.html` 196 KB
@@ -1275,11 +1277,11 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 192 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 194 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
 - `KATALOG_KLOCKOW.md` 46 KB
 - `README.md` 3 KB
-- ⚠`UZYCIA_WIZUALIZACJI.md` 82 KB
+- ⚠`UZYCIA_WIZUALIZACJI.md` 83 KB
 - `uzycia.json` 45 KB
 
 ## wizualizacje-projekty/baza-mala/biblioteki/biologia  (1 pl., 10 KB)
