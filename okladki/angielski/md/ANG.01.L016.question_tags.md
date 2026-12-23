@@ -2,7 +2,8 @@
 kod: L016
 przedmiot: angielski
 tytul: Question tags — pytania przeczące na końcu zdania
-lead: Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L016 (tymczasowo) – tworzenie question tags, intonacja, zdania z am/have/modal
+lead: Rozszerzenie: tego tematu nie ma na liście egzaminu ósmoklasisty od 2025 roku. Najpierw zrób lekcje z listy, tę zostaw na konkurs albo liceum.
+plakietki: [[extra:ROZSZERZENIE]]
 stopka: Lekcja L016 (tymczasowo) – Question tags • wersja robocza (numeracja do ustalenia) • 2026-10-15
 zrodlo: nowa lekcja wg planu audytu AUDYT_EN_kurs_2026-10-15 (pkt 3.6 braków)
 stan: ROBOCZA — numeracja tymczasowa; do W1 FULL (wykład, mini-wykłady, ciekawostki sprawdzić)

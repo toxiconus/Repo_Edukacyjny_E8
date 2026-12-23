@@ -1,245 +1,362 @@
 ---
-kod: L013
-przedmiot: angielski
-tytul: Strona bierna (passive voice)
-lead: Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L013 (tymczasowo) – budowa strony biernej w czasach podstawowych, modalnych i perfekcie; użycie by
-stopka: Lekcja L013 (tymczasowo) – Strona bierna • wersja robocza (numeracja do ustalenia) • 2026-10-15
-zrodlo: nowa lekcja wg planu audytu AUDYT_EN_kurs_2026-10-15 (pkt 3.1 braków)
-stan: ROBOCZA — numeracja tymczasowa; do W1 FULL (wykład, mini-wykłady, ciekawostki sprawdzić)
+kod: ANG-L013
+tytul: Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił
+lead: „Skradziono mi rower”. Nie wiadomo kto, wiadomo co. Po angielsku robi się to jednym wzorem: be i trzecia forma.
+plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:PARAFRAZY I LUKI]]
+zakres: egzamin ósmoklasisty od 2024/2025: strona bierna w Present Simple, Past Simple i Future Simple; pozostałe czasy i czasowniki modalne jako rozszerzenie
+powiazania: Present Perfect (L003), Past Simple (L004), Future Simple (L005), zdania warunkowe (L014), próbny egzamin (ANG-E01)
+poziom: E8 + rozszerzenie
+wymaga: be w czasach teraźniejszym, przeszłym i przyszłym; trzecia forma czasownika
+opis: Strona bierna od zera, trzy czasy z listy CKE, by i with, pytania i przeczenia, parafrazy i tłumaczenie fragmentów, rozpoznawanie strony czynnej i biernej, zadania z kluczem
+zrodla: Informator CKE z języka angielskiego od 2024/2025, wersja robocza tej lekcji z 2026-10-15
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-23; W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L013
 ---
 
-## Spis treści {#spis-tresci}
+::: minimum | Muszę umieć — 7 punktów
+1. Wzór: **be + III forma** (*is made, was made, will be made*).
+2. O czasie mówi **be**, a III forma się nie zmienia.
+3. *is* i *was* do jednej rzeczy, *are* i *were* do wielu.
+4. Wykonawcę dodaję po **by**, ale tylko wtedy, gdy jest ważny.
+5. Pytanie: **be na początek** (*Was it made here?*). Przeczenie: **be + not**.
+6. Nie mylę III formy z drugą: *was broken*, a nie *was broke*.
+7. Sprawdzam sens: czy podmiot **robi**, czy **jest robiony**.
+:::
 
-1. Cel lekcji i test wstępny
-2. Wykład — czym jest strona bierna
-3. Budowa: be + V3
-4. Strona bierna w czasach
-5. Strona bierna z czasownikami modalnymi
-6. Kiedy używamy by
-7. Strona bierna z dwoma dopełnieniami
-8. Klinika błędów
-9. Ćwiczenia
-10. Zadanie w formule E8
-11. Test końcowy — MISJA
-12. Fiszki
-13. Ciekawostki
+## Pojęcia i oznaczenia {#pojecia}
 
----
-
-## 1 | Cel lekcji i test wstępny {#cel-test}
-
-Po tej lekcji będziesz potrafić:
-
-- zbudować stronę bierną w czasach podstawowych,
-- zbudować stronę bierną z czasownikiem modalnym i w czasie perfect,
-- decydować, kiedy strona bierna jest lepsza od czynnej,
-- używać *by* tylko wtedy, gdy wykonawca jest ważny.
-
-**Test wstępny:**
-
-1. The letter ______ (write) by Anna yesterday.
-2. The bridge ______ (build) in 1990.
-3. The cake ______ (eat) by the children now.
-4. The keys ______ (lose). Nobody can find them.
-5. The homework ______ (must / finish) before dinner.
-6. Popraw: *The window was broke by the wind.*
-
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-
-1. was written · 2. was built · 3. is being eaten · 4. have been lost · 5. must be finished · 6. *The window was broken by the wind.*
-
-</details>
-
----
-
-## 2 | Wykład — czym jest strona bierna {#wyklad}
-
-**Od zera.** W zdaniu czynnym podmiot wykonuje czynność: *Anna wrote the letter.* W zdaniu biernym podmiot ją **przyjmuje**: *The letter was written by Anna.* Interesuje nas wtedy to, co się stało z rzeczą, a nie kto to zrobił. Dlatego strona bierna jest typowa dla tekstów opisowych, np. w instrukcjach, informacjach i artykułach.
-
-| Strona czynna | Strona bierna |
-|---|---|
-| *Anna wrote the letter.* | *The letter was written (by Anna).* |
-| *They built this bridge in 1990.* | *This bridge was built in 1990.* |
-| *Someone has stolen my bike.* | *My bike has been stolen.* |
-
-**Zasada:** obiekt zdania czynnego staje się podmiotem zdania biernego. Osoba wykonująca czynność (*by Anna*) jest często pomijana, bo jest nieistotna lub nieznana.
-
-<details>
-<summary><strong>Mini-wykład — kiedy pomijamy by?</strong></summary>
-
-Najczęściej pomijamy *by* w zdaniach typu *The city was founded in 1200.* (nie wiemy ani nie interesuje nas, kto je założył). Dodajemy *by*, gdy wykonawca jest ważny, np. *The Lord of the Rings was written by J.R.R. Tolkien.* — tu autor jest kluczową informacją.
-
-</details>
-
----
-
-## 3 | Budowa: be + V3 {#budowa}
-
-**Schemat:** *podmiot + be (w odpowiednim czasie) + V3 (czasownik trzeciej formy)*.
-
-| Czas | Strona czynna | Strona bierna |
+| Słowo | Co znaczy | Przykład |
 |---|---|---|
-| Present Simple | *They make cars here.* | *Cars are made here.* |
-| Past Simple | *They made cars here.* | *Cars were made here.* |
-| Future Simple | *They will make cars here.* | *Cars will be made here.* |
-| Present Perfect | *They have made many cars.* | *Many cars have been made.* |
-| Present Continuous | *They are making a cake.* | *A cake is being made.* |
+| **strona czynna** | podmiot sam coś robi | *Tom broke the window.* |
+| **strona bierna** | z podmiotem coś się dzieje | *The window was broken.* |
+| **III forma** (V3) | trzecia kolumna w tabeli czasowników; dla regularnych końcówka -ed | *write, wrote, **written*** |
+| **wykonawca** | ten, kto robi | *by Tom* |
+| **parafraza** | to samo innymi słowami | typ zadania na egzaminie |
 
-**Ważne:** *be* zmienia się zgodnie z czasem, a V3 pozostaje takie samo. Stąd *is made*, *was made*, *has been made*.
+## Przypomnienie {#przypomnienie}
 
----
+Podaj III formę: *make, take, build, steal, clean*.
 
-## 4 | Strona bierna w czasach {#czasy}
+::: odp | Sprawdź
+*made, taken, built, stolen, cleaned*. Jeśli dwie lub więcej nie przyszły od razu, zajrzyj najpierw do lekcji L003.
+:::
 
-| Przykład | Czas |
+## 1 | Wykład — kamera na rzecz {#wyklad}
+
+Wyobraź sobie, że kręcisz film o zbitym oknie. Możesz ustawić kamerę na **Tomka**: biegnie, kopie piłkę, bum. *Tom broke the window.* Możesz też ustawić ją na **okno**. Tomka nie widać, może nikt go nawet nie zauważył. *The window was broken.*
+
+To jest cała różnica. Strona czynna patrzy na tego, kto działa. Strona bierna patrzy na **rzecz**.
+
+Kiedy kamera idzie na rzecz?
+
+1. **Nie wiadomo, kto to zrobił:** *My bike was stolen.*
+2. **Wszyscy wiedzą, kto:** *The thief was caught.* Jasne, że przez policję.
+3. **To nieważne:** *These shoes are made in Italy.*
+
+Po polsku mówimy podobnie na trzy sposoby: „buty **są robione**”, „buty **robi się**”, „buty **zrobiono**”. Angielski załatwia to jednym wzorem.
+
+::: karta basic | Jeden wzór
+**rzecz + be + III forma**
+*The shoes + are + made in Italy.*
+:::
+
+## 2 | Trzy czasy na egzaminie {#czasy}
+
+Na liście CKE są trzy: Present Simple, Past Simple i Future Simple. Zmienia się tylko **be**.
+
+| Czas | be | Przykład | Po polsku |
+|---|---|---|---|
+| **Present Simple** | is / are | *Bread **is baked** every day.* | Chleb piecze się codziennie. |
+| **Past Simple** | was / were | *Bread **was baked** yesterday.* | Chleb upieczono wczoraj. |
+| **Future Simple** | will be | *Bread **will be baked** tomorrow.* | Chleb zostanie upieczony jutro. |
+
+@klocek ang-bierna {} | Zmień czas, rzecz i wykonawcę
+@opis Trzy rzędy przycisków: czas (Present, Past, Future Simple), rzecz (jedna, kilka, niepoliczalna) i wykonawca (bez albo z by). Pod nimi zdanie czynne i bierne złożone z kolorowych klocków: fioletowy wykonawca, niebieska rzecz, pomarańczowe be, zielona trzecia forma. Przy zmianie czasu zmienia się tylko pomarańczowy klocek, a rzecz przechodzi z końca zdania na początek. Niżej polskie tłumaczenie. Wniosek: be niesie czas i liczbę, a trzecia forma pozostaje taka sama.
+
+Zrób próbę: ustaw „kilka rzeczy” i przełączaj czasy. Policz, ile klocków się zmienia.
+
+## 3 | Od czynnej do biernej w czterech krokach {#kroki}
+
+*Mr Brown wrote these letters.* → ?
+
+1. **Co było robione?** *these letters*. To idzie na początek.
+2. **Jaki czas?** *wrote* to Past Simple, więc *was* albo *were*.
+3. **Jedna czy wiele?** *letters* to wiele: **were**.
+4. **III forma:** *write, wrote,* **written**.
+
+*These letters **were written** by Mr Brown.*
+
+::: karta warning | Zaimki się zmieniają
+*Somebody saw **him**.* → ***He** was seen.* Gdy *him, her, them, me* przechodzi na początek, zmienia się w *he, she, they, I*.
+:::
+
+@klocek ang-wybor {t="bierna"} | Sześć luk
+@opis Sześć zdań z luką i trzema odpowiedziami, na przykład These cars … in Japan (is made, are made, are make). Po wyborze luka wypełnia się poprawną formą na zielono i pojawia się wyjaśnienie: liczba, czas, trzecia forma albo by. Na końcu liczba trafień. Wniosek: najczęstsze błędy to zła liczba be, druga forma zamiast trzeciej i brak be po will.
+
+## 4 | by, with i nic {#by}
+
+| Kiedy | Przykład |
 |---|---|
-| *English is spoken in many countries.* | Present Simple |
-| *The room is being cleaned right now.* | Present Continuous |
-| *The package was delivered yesterday.* | Past Simple |
-| *The results will be announced on Monday.* | Future Simple |
-| *The task has been finished.* | Present Perfect |
+| **by**: kto to zrobił | *The song was written **by** Adele.* |
+| **with**: czym, jakim narzędziem | *The door was opened **with** a key.* |
+| **nic**: nieważne albo nie wiadomo | *The door was opened.* |
 
-**Uwaga:** w Present Continuous używamy *is/are being + V3*, a w Past Continuous *was/were being + V3*. To rzadziej spotykane, ale poprawne.
+Nie dodawaj *by somebody, by people*. *English is spoken by people here* brzmi tak samo dziwnie jak „tu się mówi po angielsku przez ludzi”.
 
----
+## 5 | Pytania i przeczenia {#pytania}
 
-## 5 | Strona bierna z czasownikami modalnymi {#modalne}
+*Be* umie wszystko samo, bez *do* i *did*.
 
-**Schemat:** *modalny + be + V3.*
+| | Zdanie | Pytanie | Przeczenie |
+|---|---|---|---|
+| Present | *It is made here.* | ***Is** it made here?* | *It **isn’t** made here.* |
+| Past | *They were invited.* | ***Were** they invited?* | *They **weren’t** invited.* |
+| Future | *It will be finished.* | ***Will** it **be** finished?* | *It **won’t be** finished.* |
 
-| Przykład | Znaczenie |
+Pytanie ze słówkiem: ***When** was this school **built**?* ***Where** are these phones **made**?*
+
+## 6 | Wykład — kto tu właściwie działa? {#sens}
+
+Najtrudniejsze zadania nie pytają o formę. Dają sześć zdań i każą **samemu** zauważyć, że potrzebna jest strona bierna. Pomaga jedno pytanie: **czy podmiot to robi, czy ktoś robi to z nim?**
+
+- *The cat ______ the fish.* (eat) Kot je. Czynna: *ate*.
+- *The fish ______ by the cat.* (eat) Ryba nie je. Bierna: *was eaten*.
+
+Uważaj na polskie „się”. *Muzeum otwiera **się** o dziesiątej* to po angielsku *The museum opens at ten*, strona czynna. Ale *ryż je **się** w Azji* to *Rice is eaten in Asia*, bo ryż sam niczego nie zje.
+
+@klocek ang-wybor {t="bycbierna"} | Czynna czy bierna?
+@opis Sześć zdań, w których trzeba zdecydować, czy podmiot działa, czy coś się z nim dzieje: muzeum, zdjęcie, siostra robiąca zdjęcie, ryż, zwycięzca i nowa szkoła. Trzy odpowiedzi do wyboru, po kliknięciu poprawna forma i wyjaśnienie. Wniosek: o stronie decyduje sens zdania, a nie samo słowo by.
+
+::: karta understand | W skrócie — trzy podpowiedzi w zdaniu
+Słowo **by** po luce. **Rzecz** jako podmiot: *letter, house, car*. Brak **dopełnienia** po luce: *The house ___ in 1990* kończy się od razu, więc dom był budowany.
+:::
+
+## 7 | Parafraza i tłumaczenie {#parafraza}
+
+Na egzaminie strona bierna przydaje się w zadaniach otwartych. Pisz dokładnie: błąd w pisowni może kosztować punkt.
+
+| Polecenie | Odpowiedź |
 |---|---|
-| *The door can be opened with this key.* | Drzwi można otworzyć tym kluczem. |
-| *The homework must be finished by Friday.* | Zadanie musi być skończone do piątku. |
-| *The package should be delivered tomorrow.* | Paczka powinna zostać dostarczona jutro. |
+| *Someone stole my phone.* **WAS** → *My phone ______.* | *was stolen* |
+| *They make this cheese in France.* **IS** → *This cheese ______ in France.* | *is made* |
+| Ten most *(został zbudowany)* ______ in 1960. | *was built* |
+| Wyniki *(zostaną podane)* ______ on Friday. | *will be given* |
 
-**Ważne:** po modalnym zawsze *be*, a potem V3. ❌ *The door can opened.* ✅ *The door can be opened.*
-
----
-
-## 6 | Kiedy używamy by {#by}
-
-*By* wprowadza wykonawcę czynności. Używamy go, gdy wykonawca jest ważny albo nowy w kontekście.
-
-| Przykład | Uwaga |
-|---|---|
-| *The painting was made by a famous artist.* | autor jest ważny |
-| *The window was broken.* | wykonawca nieznany — bez *by* |
-| *The meeting was cancelled by the director.* | informacja o sprawcy jest istotna |
-
----
-
-## 7 | Strona bierna z dwoma dopełnieniami {#dwa-dopelnienia}
-
-Czasownik z dwoma dopełnieniami (np. *give, send, show, tell*) może mieć dwie strony biernej.
-
-| Strona czynna | Strona bierna (1) | Strona bierna (2) |
-|---|---|---|
-| *They gave him a prize.* | *He was given a prize.* | *A prize was given to him.* |
-| *She sent me a letter.* | *I was sent a letter.* | *A letter was sent to me.* |
-
-**Zasada:** podmiot zdania biernego to ta osoba, która dostaje, ale częściej słyszymy wersję z osobą jako podmiotem.
-
----
+**Polskie podpowiedzi:** „jest robiony, robi się” → *is/are*; „został zrobiony, zrobiono” → *was/were*; „zostanie zrobiony” → *will be*.
 
 ## 8 | Klinika błędów {#klinika}
 
-| Błąd | Poprawnie | Dlaczego? |
-|---|---|---|
-| ❌ *The window was broke.* | ✅ *The window was broken.* | V3 zamiast V2 |
-| ❌ *The door can opened.* | ✅ *The door can be opened.* | po modalnym *be* + V3 |
-| ❌ *Cars are make here.* | ✅ *Cars are made here.* | po *be* V3 |
-| ❌ *The letter was wrote.* | ✅ *The letter was written.* | nieregularne V3 |
-| ❌ *It has been finish.* | ✅ *It has been finished.* | po *been* V3 |
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| *The window was broke.* | *The window was broken.* | Po be stoi III forma, a nie druga. |
+| *The letters was sent.* | *The letters were sent.* | Wiele listów: were. |
+| *It will built next year.* | *It will be built next year.* | Po will brakuje be. |
+| *This car made in Japan.* | *This car is made in Japan.* | Bez be samochód sam coś zrobił. |
+| *Did the cake eaten?* | *Was the cake eaten?* | Pyta be, a nie did. |
+| *It was written from Tolkien.* | *It was written by Tolkien.* | „Przez” to by. |
+| *I was born by my mum in 2012.* | *I was born in 2012.* | By jest tu zbędne. |
+:::
 
----
+::: mity
+Strona bierna to czas przeszły. || Może być w każdym czasie. O czasie mówi be.
+Zdanie bierne musi mieć „by”. || Zwykle go nie ma.
+Trzeba umieć stronę bierną we wszystkich czasach. || Na egzaminie wymagane są trzy.
+:::
 
-## 9 | Ćwiczenia {#cwiczenia}
+## 9 | Mapa pojęć {#mapa}
 
-**Ćwiczenie 1 — zamień na stronę bierną:**
+::: drzewo
+- Strona bierna
+  - wzór: be + III forma
+  - czas niesie be
+    - is, are
+    - was, were
+    - will be
+  - wykonawca
+    - by: kto
+    - with: czym
+    - zwykle pominięty
+  - sygnały
+    - rzecz jest podmiotem
+    - nic po luce
+    - by
+:::
 
-1. They sell bread here.
-2. Someone stole my bike.
-3. They will announce the winner tomorrow.
-4. She has finished the report.
-5. Students must complete the form.
+## 10 | Zadania {#zadania}
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+::: karta exam | Zadanie 1 (0–4)
+Uzupełnij luki czasownikiem z nawiasu w odpowiedniej formie.
 
-1. Bread is sold here. · 2. My bike was stolen. · 3. The winner will be announced tomorrow. · 4. The report has been finished. · 5. The form must be completed by students.
+a) *The Eiffel Tower ______ (build) in 1889.*
 
-</details>
+b) *Tea ______ (grow) in India.*
 
-**Ćwiczenie 2 — uzupełnij czasownikiem w nawiasie:**
+c) *The party ______ (organise) next month by our class.*
 
-1. The bridge ______ (build) in 1990.
-2. English ______ (speak) in many countries.
-3. The room ______ (clean) right now.
-4. The keys ______ (lose).
-5. The task ______ (must / finish) before dinner.
+d) *Mum ______ (make) this cake yesterday.*
+:::
+::: odp | Rozwiązanie
+a) *was built*, b) *is grown*, c) *will be organised*, d) *made*, bo mama sama robi tort: strona czynna. Po **1 pkt**.
+:::
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+::: karta exam | Zadanie 2 (0–3)
+Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa. Najwyżej 4 wyrazy.
 
-1. was built · 2. is spoken · 3. is being cleaned · 4. have been lost · 5. must be finished
+a) *Somebody cleans the classrooms every day.* **ARE** → *The classrooms ______ every day.*
 
-</details>
+b) *A famous artist painted this picture.* **BY** → *This picture ______ a famous artist.*
 
----
+c) *They will not finish the bridge this year.* **BE** → *The bridge ______ this year.*
+:::
+::: odp | Rozwiązanie
+a) *are cleaned*, b) *was painted by*, c) *won’t be finished* (*will not be finished*). Po **1 pkt**.
+:::
 
-## 10 | Zadanie w formule E8 {#e8}
+::: karta exam | Zadanie 3 (0–3)
+Przetłumacz fragmenty w nawiasach.
 
-Przekształć zdania na stronę bierną:
+a) *This film ______ (został nakręcony) in Poland.*
 
-1. They built this school in 1950.
-2. Someone has painted the fence.
-3. Anna will write the report.
-4. You can find the answer on page 5.
-5. She gave me a present.
+b) *______ (Czy byłeś zaproszony) to the party?*
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+c) *These phones ______ (nie są produkowane) in Europe.*
+:::
+::: odp | Przykładowe rozwiązanie
+a) *was made* (*was shot, was filmed*), b) *Were you invited*, c) *are not made* (*aren’t produced*). Po **1 pkt**.
+:::
 
-1. This school was built in 1950. · 2. The fence has been painted. · 3. The report will be written (by Anna). · 4. The answer can be found on page 5. · 5. I was given a present. (lub: A present was given to me.)
+::: karta exam | Zadanie 4 (0–3)
+Ułóż zdania z podanych wyrazów. Dodaj, czego brakuje.
 
-</details>
+a) *this / book / write / 2020*
 
----
+b) *when / your / school / open / ?* (pytasz o datę otwarcia nowej szkoły)
 
-## 11 | Test końcowy — MISJA {#misja}
+c) *English / speak / many countries*
+:::
+::: odp | Rozwiązanie
+a) *This book was written in 2020.* b) *When was your school opened?* c) *English is spoken in many countries.* Po **1 pkt**.
+:::
 
-1. The letter ______ (write) yesterday.
-2. The bridge ______ (build) last year.
-3. The cake ______ (eat) now.
-4. The keys ______ (lose).
-5. The homework ______ (must / finish).
-6. The door can ______ (open) with this key.
-7. The package ______ (deliver) tomorrow.
-8. The window was ______ (break) by the wind.
+::: karta exam | Zadanie 5 (0–4)
+Opisz w czterech zdaniach, jak powstaje pizza. Użyj strony biernej. Pomocne słowa: *mix, add, cover, bake, eat*.
+:::
+::: odp | Przykładowe rozwiązanie
+*First, the flour and water are mixed. Then the dough is covered with tomato sauce and cheese is added. The pizza is baked in a hot oven. Finally, it is eaten in five minutes!* Po **1 pkt** za poprawne zdanie bierne.
+:::
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+## 11 | Rozszerzenie i konkurs {#konkurs}
 
-1. was written · 2. was built · 3. is being eaten · 4. have been lost · 5. must be finished · 6. be opened · 7. will be delivered · 8. broken
+::: adv | Pozostałe czasy i czasowniki modalne | konkurs
+Tych form **nie ma** na liście egzaminu ósmoklasisty, ale spotkasz je w tekstach i na konkursach.
 
-</details>
-
----
-
-## 12 | Fiszki {#fiszki}
-
-| Przód | Tył |
+| Forma | Przykład |
 |---|---|
-| *be + V3* | strona bierna |
-| *is made* | Present Simple, bierna |
-| *was made* | Past Simple, bierna |
-| *will be made* | Future Simple, bierna |
-| *has been made* | Present Perfect, bierna |
-| *can be done* | modalny + strona bierna |
-| *by + wykonawca* | kto wykonuje czynność |
+| Present Perfect | *My bike **has been stolen**.* |
+| Present Continuous | *The room **is being cleaned**.* |
+| can, must, should | *It **can be opened** with a key.* |
+| dwa dopełnienia | *I **was given** a present.* = *A present **was given** to me.* |
 
----
+**Zasada bez zmian:** jest be w odpowiedniej formie i III forma.
+:::
 
-## 13 | Ciekawostki {#ciekawostki}
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Przekształć: a) *Someone has eaten my sandwich.* b) *You must finish the project by Friday.* c) *They are repairing our road.* d) *They showed us the castle.* (zacznij od *We*)
 
-- Angielska strona bierna jest znacznie częstsza w tekstach naukowych i urzędowych niż w rozmowie.
-- Strona bierna z *get* (*I got hurt*) jest bardziej potoczna i znaczy zwykle „zdarzyło się mi”.
-- W niektórych tekstach technicznych używa się bierny z *be* + V3 nawet przy czynnościach, które robi sam system (*The file is saved automatically*).
+**Rozwiązanie.** a) *My sandwich has been eaten.* b) *The project must be finished by Friday.* c) *Our road is being repaired.* d) *We were shown the castle.*
+
+**Punktacja:** po 1 pkt. **Pułapka:** w b) *by Friday* znaczy „do piątku”, a nie wykonawcę.
+:::
+
+## 12 | Test {#test}
+
+::: test
+? *These houses ______ in 1995.*
++ were built
+- was built
+- built
+- are built
+! Wiele domów i data z przeszłości.
+? *My grandfather ______ this chair.*
++ made
+- was made
+- is made
+- will be made
+! Dziadek działa sam: strona czynna.
+? *The new cinema ______ next spring.*
++ will be opened
+- will opened
+- will open by
+- is open
+! will + be + III forma.
+? Jak zapytasz, gdzie robi się te buty?
++ Where are these shoes made?
+- Where do these shoes made?
+- Where these shoes are made?
+- Where are made these shoes?
+! Be przed podmiotem, III forma na końcu.
+? *The door was opened ______ an old key.*
++ with
+- by
+- from
+- of
+! Klucz to narzędzie, a nie wykonawca.
+:::
+
+## 13 | Słownik {#slownik}
+
+::: slownik
+passive voice :: strona bierna
+active voice :: strona czynna
+past participle :: trzecia forma czasownika (V3)
+be made of :: być zrobionym z (materiału), np. of wood
+be made in :: być zrobionym w (miejscu), np. in Poland
+be born :: urodzić się
+be called :: nazywać się
+steal, stole, stolen :: kraść
+build, built, built :: budować
+:::
+
+## 14 | Fiszki {#fiszki}
+
+::: fiszki
+Wzór strony biernej | be + III forma | basic:podstawa
+piecze się codziennie (bread) | Bread is baked every day | basic:podstawa
+zbudowano w 1990 (it) | It was built in 1990 | basic:podstawa
+zostanie otwarty (it) | It will be opened | basic:podstawa
+Skradziono mi rower | My bike was stolen | exam:egzamin
+Czasy bierne na egzaminie | Present, Past, Future Simple | exam:egzamin
+kto? czym? | by; with | exam:pułapka
+Czy to jest robione tutaj? | Is it made here? | basic:podstawa
+Zostali zaproszeni | They were invited | basic:podstawa
+break: II i III forma | broke, broken | exam:pułapka
+Urodziłem się w 2012 | I was born in 2012 | exam:pułapka
+zrobiony z drewna | made of wood | understand:słownictwo
+nazywa się Rex (the dog) | The dog is called Rex | understand:słownictwo
+:::
+
+## 15 | Mosty i ciekawostki {#ciekawostki}
+
+**Polski:** ten sam mechanizm, *Tomek zbił okno* i *Okno zostało zbite* (POL-D10, przekształcanie). **Chemia i biologia:** opisy doświadczeń po angielsku są bierne: *The water is heated*. Liczy się woda, a nie laborant.
+
+::: karta extra | Urodziłem się, czyli zostałem urodzony
+*I was born* to strona bierna. Czasownik *bear* znaczy między innymi „rodzić”, więc dosłownie mówisz „zostałem urodzony”. Dlatego jest *was*, a nie *am*.
+:::
+
+::: karta extra | Mistakes were made
+„Popełniono błędy” to słynne zdanie polityków. Strona bierna pozwala przyznać się do błędu i nie powiedzieć, kto go zrobił.
+:::
+
+::: karta extra | Made in…
+Napisy *Made in Germany* wprowadzono w Wielkiej Brytanii w 1887 roku, żeby kupujący odróżniali towary zagraniczne od brytyjskich. Z ostrzeżenia zrobiła się reklama dobrej jakości.
+:::
+
+## 16 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”, lista struktur i typy zadań (kopia na zspptaszkowa.gminagrybow.pl, odczyt 2026-12-23; streszczenie w `angielski/plany/ZAKRES_CKE_2025.md`).
+- Ta sama lekcja w wersji roboczej z 2026-10-15: `angielski/plany/niewykorzystane/`.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-23
+
+- Przebudowa od zera. Podstawą są trzy czasy z listy CKE. Present Perfect, Continuous, czasowniki modalne i dwa dopełnienia przeniesione do rozszerzenia. Dodane: wykład o wyborze strony, parafrazy, tłumaczenia, układanie zdań, test, słownik.
+- Nowe klocki `ang-bierna` i `ang-wybor` (`ang_gramatyka.js`).

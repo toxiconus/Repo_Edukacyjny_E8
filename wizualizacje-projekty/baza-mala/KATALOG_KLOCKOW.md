@@ -1,6 +1,6 @@
 # Katalog klocków — baza mała E8
 
-Wygenerowano: 2026-12-22 przez `wizualizacje-projekty/narzedzia/zbuduj_baze_mala.py`. **Nie edytować ręcznie** — źródłem jest duża baza (`chemia/che-modular/engine`, `biologia/bio`, `polski/szablon`).
+Wygenerowano: 2026-12-23 przez `wizualizacje-projekty/narzedzia/zbuduj_baze_mala.py`. **Nie edytować ręcznie** — źródłem jest duża baza (`chemia/che-modular/engine`, `biologia/bio`, `polski/szablon`).
 
 Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model może z niej wziąć gotowy element zamiast budować go od zera. Spis braków: `BRAKI_WIZUALIZACJI.md`.
 
@@ -8,7 +8,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 
 | Folder | Zawartość | Rozmiar |
 |---|---|---|
-| `klocki` | kopia folderu | 1222 KB |
+| `klocki` | kopia folderu | 1234 KB |
 | `klocki/lite` | kopia folderu | 38 KB |
 | `gfx` | kopia folderu | 683 KB |
 | `tablice` | kopia folderu | 1612 KB |
@@ -123,6 +123,7 @@ Ta paczka zawiera kopie tego, co już działa w lekcjach. Zewnętrzny model moż
 | `pol_czytanie.js` | polski: czytanie — czyt-dowod (wskaż zdanie-dowód), czyt-skrot (wykreśl szczegóły), czyt-luki (streszczenie z lukami) |
 | `pol_dane.js` | polski: czyt-dane — wykres z uciętą osią, suma a średnia na dzień |
 | `pol_wynik.js` | polski: pis-wynik — karta punktów po arkuszu z diagnozą |
+| `ang_gramatyka.js` | angielski: ang-bierna, ang-warunki, ang-wybor (luki z wyjaśnieniem; zestawy bierna, bycbierna, warunki, gdy) |
 
 Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 
@@ -223,6 +224,8 @@ Lekcje i pliki, które wymieniają (`manifest.json` → `lekcje`):
 - **POL-D02**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wypracowanie.js`
 - **POL-D03**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wypracowanie.js`, `pol_dane.js`
 - **POL-D13**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `pol_wynik.js`
+- **ANG-L013**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`
+- **ANG-L014**: `klocki.js`, `pomocnicze.js`, `ui_klocki.js`, `ang_gramatyka.js`
 
 Lekkie silniki (`klocki/lite/`): `che-lite.js` (rejestr modeli), `rx-lite.js` (naczynia SVG), `stech-lite.js` (kalkulator stechiometryczny), `lab-dane.json` (dane zlewek).
 

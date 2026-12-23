@@ -35,7 +35,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## angielski/lekcje_md  (30 pl., 763 KB)
+## angielski/lekcje_md  (30 pl., 776 KB)
 - (zwinięte; `ls angielski/lekcje_md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -211,7 +211,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che  (1 pl., 1 KB)
 - `README.md` 1 KB
 
-## chemia/che-modular  (17 pl., 223 KB)
+## chemia/che-modular  (17 pl., 224 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
 - ⚠`PROGRESS.md` 86 KB
 
@@ -778,6 +778,17 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
+## eksport/paczki_W1  (30 pl., 1.4 MB)
+- (zwinięte; `ls eksport/paczki_W1`) — duże:
+- ⚠`W1_BIOLOGIA_GENETYKA_OD_NOWA.md` 75 KB
+- ⚠`W1_CHEMIA_TLUSZCZE_BIALKA.md` 55 KB
+- ⚠`W1_LEKTURY_BALLADA_ZEROMSKI_MROZEK.md` 51 KB
+- ⚠`W1_LEKTURY_WZORY_PRAC.md` 53 KB
+- ⚠`W1_MATEMATYKA_TLUMACZ_KATY_ULAMKI_UKLAD.md` 70 KB
+- ⚠`W1_NAWIASY_ROZTWORY_ROWNANIA.md` 88 KB
+- ⚠`W1_PITAGORAS_KRZYWE.md` 76 KB
+- ⚠`W1_PROCENTY_METALE.md` 63 KB
+
 ## matematyka  (1 pl., 6 KB)
 - `INDEKS.html` 6 KB
 
@@ -811,6 +822,18 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `fix_encoding_v2.ps1` 5 KB
 - `replace_gereb_card.ps1` 5 KB
 
+## narzedzia/testy  (10 pl., 19 KB)
+- `README.md` 0 KB
+- `klocki_pol_d01_d10.py` 3 KB
+- `klocki_pol_d02_d03.py` 3 KB
+- `klocki_pol_d04_d09.py` 2 KB
+- `klocki_pol_d05_d06.py` 2 KB
+- `klocki_pol_d11_d12.py` 2 KB
+- `klocki_pol_d13.py` 2 KB
+- `klocki_pol_p01_p03.py` 2 KB
+- `kurs_odnosniki.py` 1 KB
+- `strony_360.py` 1 KB
+
 ## okladki  (8 pl., 227 KB)
 - ⚠`index.html` 111 KB
 - `okladka_angielski.html` 13 KB
@@ -821,7 +844,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `okladka_olimpiada.html` 5 KB
 - `okladka_polski.html` 27 KB
 
-## okladki/angielski/html  (30 pl., 3.6 MB)
+## okladki/angielski/html  (30 pl., 3.7 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
@@ -832,7 +855,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## okladki/angielski/md  (30 pl., 763 KB)
+## okladki/angielski/md  (30 pl., 776 KB)
 - (zwinięte; `ls okladki/angielski/md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -1242,12 +1265,12 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 190 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 191 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
 - `KATALOG_KLOCKOW.md` 45 KB
 - `README.md` 3 KB
 - ⚠`UZYCIA_WIZUALIZACJI.md` 81 KB
-- `uzycia.json` 44 KB
+- `uzycia.json` 45 KB
 
 ## wizualizacje-projekty/baza-mala/biblioteki/biologia  (1 pl., 10 KB)
 - `BIO_KATALOG.md` 10 KB

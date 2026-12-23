@@ -123,5 +123,6 @@ W md wstawia się go linią `@klocek nazwa {opcja="wartość"} | Podpis`, a pod 
 | `pot-dzialania`, `pier-kwadrat`, `prop-test`, `sred-poziom`, `losuj-kostki` | mat_liczby.js | Matematyka: potęgi, pierwiastki, test na proporcję, średnia, dwie kostki |
 | `lek-motyw`, `lek-os` | pol_lektury.js | Polski: lektury dobrane do motywu; przebieg lektury krok po kroku (nowa lektura = wpis w `OS`) |
 | `pol-budowa` | pol_pisanie.js | Polski E8: argument, ogłoszenie, uzasadnienie, plan opowiadania z części |
+| `ang-bierna`, `ang-warunki`, `ang-wybor` | ang_gramatyka.js | Angielski: strona czynna → bierna, zdania warunkowe, luki z trzema odpowiedziami (`t` = bierna, bycbierna, warunki, gdy; nowy zestaw dopisać w `Q`) |
 | `ang-transformacje`, `ang-email`, `ang-punkty`, `ang-wersje` | ang_egzamin.js | Angielski E8: transformacje zdań, e-mail z trzech podpunktów z licznikiem wyrazów |
 | `roztwor-prostokat` | roztwor_prostokat.js | Roztwór jako prostokąt: masa × stężenie = masa substancji; mieszanie, dolewanie, dosypywanie, odparowanie |

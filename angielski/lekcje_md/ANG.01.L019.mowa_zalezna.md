@@ -2,7 +2,8 @@
 kod: L019
 przedmiot: angielski
 tytul: Mowa zależna (reported speech)
-lead: Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L019 (tymczasowo) – przekazywanie czyichś słów: cofanie czasów, zaimki, pytania, polecenia
+lead: Rozszerzenie: tego tematu nie ma na liście egzaminu ósmoklasisty od 2025 roku. Najpierw zrób lekcje z listy, tę zostaw na konkurs albo liceum.
+plakietki: [[extra:ROZSZERZENIE]]
 stopka: Lekcja L019 (tymczasowo) – Mowa zależna • wersja robocza (numeracja do ustalenia) • 2026-10-15
 zrodlo: materiał zbiorczy z uploadu 2026-10-15 (lekcja 19, plik e40b620d), przebudowany na schemat kursu
 stan: ROBOCZA — numeracja tymczasowa; do W1 FULL (wykład, mini-wykłady, ciekawostki sprawdzić)

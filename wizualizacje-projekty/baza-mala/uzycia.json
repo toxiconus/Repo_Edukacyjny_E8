@@ -348,6 +348,9 @@
   "sym-rowno": "klocek",
   "lek-scena": "klocek",
   "pis-korekta": "klocek",
+  "ang-bierna": "klocek",
+  "ang-warunki": "klocek",
+  "ang-wybor": "klocek",
   "bilans-rownania": "klocek",
   "zl-drzewo": "klocek",
   "zl-kod": "klocek",
@@ -1075,6 +1078,16 @@
   },
   "pis-korekta": {
    "POL.04.D12.kontrola_jezyka_i_zapisu": 3
+  },
+  "ang-bierna": {
+   "ANG.01.L013.strona_bierna": 1
+  },
+  "ang-warunki": {
+   "ANG.01.L014.zdania_warunkowe": 1
+  },
+  "ang-wybor": {
+   "ANG.01.L013.strona_bierna": 2,
+   "ANG.01.L014.zdania_warunkowe": 2
   },
   "bilans-rownania": {
    "C1c_wodorki_typy_reakcji": 1,
@@ -1829,6 +1842,8 @@
   "skala-ph",
   "estryfikacja",
   "lek-scena",
+  "ang-bierna",
+  "ang-warunki",
   "nadmiar-substratu",
   "czyt-dowod",
   "czyt-skrot",
@@ -1898,6 +1913,7 @@
   "ang-wersje",
   "palniki",
   "pis-korekta",
+  "ang-wybor",
   "bilans-rownania",
   "zbieranie-gazu",
   "palnik-gazowy",

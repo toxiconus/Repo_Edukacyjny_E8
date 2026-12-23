@@ -6,7 +6,7 @@
 - **Matematyka E8:** komplet działów, 19 lekcji. **Chemia:** LKO-ORG09, ORG10.
 - **Klocki polskiego:** `pol_wypracowanie.js` (`pis-model`, `pis-ocena` z zestawami, `pis-warsztat`), `pol_przecinek.js`, `pol_formy.js`, `pol_korekta.js`, `pol_czytanie.js`, `pol_dane.js`, `pol_wynik.js`; opis w `engine/src/klocki/README.md`.
 - **Kryteria CKE** użyte w lekcjach: informator od 2024/2025 (wypracowanie 20 pkt, zaproszenie 3 pkt) i OPOP-800-2412. CKE uznaje dawną i nową ortografię w latach 2026–2030.
-- **Następne:** angielski L006, L008–L025 (brak testów, kilka bardzo krótkich), POL-D07, D08, P04, testy w G01, G10, G11, G13–G17, S01–S06, L007–L011. Później LKO-SYM-A3 i biologia L002, L004–L009, L011, L012, L014, L015, L032, L044, L050.
+- **Następne:** angielski według `angielski/plany/ZAKRES_CKE_2025.md` (L013, L014 zrobione 2026-12-23, dalej L009, L023, L010, L012…), POL-D07, D08, P04, testy w G01, G10, G11, G13–G17, S01–S06, L007–L011. Później LKO-SYM-A3 i biologia L002, L004–L009, L011, L012, L014, L015, L032, L044, L050.
 - **Czeka na użytkownika:** odpowiedzi Perplexity do paczek z `eksport/paczki_W1/` (kopie w repo; nowe paczki robi `eksport/w1_lekcje.py` w `eksport/out/`).
 - **Kurs na telefon:** artefakt „Lekcje: ósma klasa” (slug w `CLAUDE.md`), wersja 1797963235-1c2f; wysyłać tylko pliki, które wypisze `eksport/kurs_telefon.py`.
 - **Dysk użytkownika:** `J:\Repo_Edukacyjny_E8\_nowe_lekcje` (kurs, md, paczki W1, całe repo w zip). Klon git na J: jest stary (listopad), potrzebuje `git pull`; nie nadpisywać w nim plików pojedynczo.

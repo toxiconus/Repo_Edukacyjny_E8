@@ -2,7 +2,8 @@
 kod: L017
 przedmiot: angielski
 tytul: Used to i would — dawne zwyczaje i stany
-lead: Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L017 (tymczasowo) – used to dla zwyczajów i stanów w przeszłości; would dla powtarzających się czynności
+lead: Rozszerzenie: tego tematu nie ma na liście egzaminu ósmoklasisty od 2025 roku. Najpierw zrób lekcje z listy, tę zostaw na konkurs albo liceum.
+plakietki: [[extra:ROZSZERZENIE]]
 stopka: Lekcja L017 (tymczasowo) – Used to i would • wersja robocza (numeracja do ustalenia) • 2026-10-15
 zrodlo: nowa lekcja wg planu audytu AUDYT_EN_kurs_2026-10-15 (pkt 3.5 braków; przykład z audytu: I didn't used to → poprawnie didn't use to)
 stan: ROBOCZA — numeracja tymczasowa; do W1 FULL (wykład, mini-wykłady, ciekawostki sprawdzić)

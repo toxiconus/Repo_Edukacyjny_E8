@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L014 · Zdania warunkowe (conditionals 0, 1, 2; warstwa 3)</title>
+<title>ANG-L014 · Zdania warunkowe: jeśli to, to tamto</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,267 +715,580 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L014 Zdania warunkowe (conditionals 0, 1, 2; warstwa 3)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L014 Zdania warunkowe: jeśli to, to tamto</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L014</div><h1>Zdania warunkowe (conditionals 0, 1, 2; warstwa 3)</h1><p class="lead">Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L014 (tymczasowo) – zdania warunkowe zero, pierwszy i drugi; trzeci okres w warstwie olimpijskiej</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#spis-tresci">Spis treści</a><a class="toc-link" href="#cel-test">1. Cel lekcji i test wstępny</a><a class="toc-link" href="#wyklad">2. Wykład — co to jest zdanie warunkowe</a><a class="toc-link" href="#zero">3. Okres zerowy — fakty i prawa</a><a class="toc-link" href="#pierwszy">4. Okres pierwszy — realna przyszłość</a><a class="toc-link" href="#drugi">5. Okres drugi — sytuacja nierealna</a><a class="toc-link" href="#inne">6. Unless, as long as, provided that</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#cwiczenia">8. Ćwiczenia</a><a class="toc-link" href="#wish">9. Wish i if only</a><a class="toc-link" href="#e8">10. Zadanie w formule E8</a><a class="toc-link" href="#trzeci">11. Warstwa olimpijska — okres trzeci</a><a class="toc-link" href="#misja">12. Test końcowy — MISJA</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Ciekawostki</a></nav></details>
-<section id="spis-tresci">
-<div class="part-heading">Spis treści</div>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L014</div><h1>Zdania warunkowe: jeśli to, to tamto</h1><p class="lead">Jeśli jutro będzie padać, zostaniemy w domu. Po polsku dwa razy czas przyszły, po angielsku tylko raz. Na tym polega cała sztuka.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">LUKI I PARAFRAZY</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: zdania warunkowe typu 0 i I; typ II, III, unless i wish jako rozszerzenie</span><span><b>Powiązania:</b> Present Simple (L002), Future Simple (L005), zdania czasowe (L024), strona bierna (L013), próbny egzamin (ANG-E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — kostki domina</a><a class="toc-link" href="#model">2. Zobacz, jak to się składa</a><a class="toc-link" href="#typ0">3. Typ 0: tak jest zawsze</a><a class="toc-link" href="#typ1">4. Typ I: to się może zdarzyć</a><a class="toc-link" href="#when">5. If czy when?</a><a class="toc-link" href="#pulapka">6. Pułapka „jeśli będzie”</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#mapa">8. Mapa pojęć</a><a class="toc-link" href="#zadania">9. Zadania</a><a class="toc-link" href="#konkurs">10. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">11. Test</a><a class="toc-link" href="#slownik">12. Słownik</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">15. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li>Cel lekcji i test wstępny</li>
-<li>Wykład — co to jest zdanie warunkowe</li>
-<li>Okres zerowy — fakty i prawa</li>
-<li>Okres pierwszy — realna przyszłość</li>
-<li>Okres drugi — sytuacja nierealna</li>
-<li>Unless, as long as, provided that</li>
-<li>Klinika błędów</li>
-<li>Ćwiczenia</li>
-<li>Wish i if only</li>
-<li>Zadanie w formule E8</li>
-<li>Warstwa olimpijska — okres trzeci</li>
-<li>Test końcowy — MISJA</li>
-<li>Fiszki</li>
-<li>Ciekawostki</li>
+<li>Zdanie ma dwie części: <strong>warunek</strong> (z <em>if</em>) i <strong>skutek</strong>.</li>
+<li><strong>Typ 0</strong>, zawsze prawda: <em>If you heat ice, it melts.</em></li>
+<li><strong>Typ I</strong>, możliwa przyszłość: <em>If it rains, we will stay at home.</em></li>
+<li>Po <em>if</em> <strong>nie ma will</strong>, nawet gdy mowa o jutrze.</li>
+<li><em>He, she, it</em> po <em>if</em> nadal ma <strong>-s</strong>: <em>if she calls</em>.</li>
+<li>Przecinek tylko wtedy, gdy <em>if</em> stoi <strong>na początku</strong>.</li>
+<li><strong>If</strong> = nie wiem, czy. <strong>When</strong> = na pewno, pytanie tylko kiedy.</li>
 </ol>
-<hr class="lk-hr"/>
 </section>
-<section id="cel-test">
-<div class="part-heading"><span class="part-num">1</span> Cel lekcji i test wstępny</div>
-<p>Po tej lekcji będziesz potrafić:</p>
-<ul>
-<li>rozpoznać typ zdania warunkowego po sensie,</li>
-<li>zbudować zdanie z <em>if</em> w okresie zerowym, pierwszym i drugim,</li>
-<li>stosować <em>unless</em> i <em>as long as</em>,</li>
-<li>unikać błędu <em>will</em> po <em>if</em>.</li>
-</ul>
-<p><strong>Test wstępny:</strong></p>
-<ol>
-<li>If you heat water, it ______ (boil).</li>
-<li>If it rains tomorrow, we ______ (stay) at home.</li>
-<li>If I ______ (have) a million dollars, I would buy a house.</li>
-<li>Popraw: <em>If it will rain, we will stay at home.</em></li>
-<li>Popraw: <em>If I would have time, I would help you.</em></li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>boils · 2. will stay · 3. had · 4. <em>If it rains tomorrow, we will stay at home.</em> · 5. <em>If I had time, I would help you.</em></li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>warunek</strong></td><td>co musi się stać</td><td><em>If it rains</em></td></tr>
+<tr><td><strong>skutek</strong></td><td>co wtedy nastąpi</td><td><em>we will stay at home</em></td></tr>
+<tr><td><strong>typ 0</strong></td><td>tak jest zawsze</td><td>fakty, przyzwyczajenia, instrukcje</td></tr>
+<tr><td><strong>typ I</strong></td><td>może się zdarzyć</td><td>plany, obietnice, ostrzeżenia</td></tr>
+<tr><td><strong>forma podstawowa</strong></td><td>czasownik bez końcówek</td><td><em>go, be, have</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Uzupełnij: a) <em>She ______ (go) to school by bus.</em> b) <em>I think it ______ (be) cold tomorrow.</em></p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>a) <em>goes</em>, bo she. b) <em>will be</em>, przewidywanie. Te dwie formy wystarczą do całej lekcji.</p>
+</details>
 </section>
 <section id="wyklad">
-<div class="part-heading"><span class="part-num">2</span> Wykład — co to jest zdanie warunkowe</div>
-<p><strong>Od zera.</strong> Zdanie warunkowe składa się z dwóch części: <strong>warunku</strong> (zaczyna się od <em>if</em>) i <strong>skutku</strong> (to, co się wydarzy). Sposób zbudowania zależy od tego, czy sytuacja jest prawdziwa, możliwa w przyszłości, czy wyobrażona.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Okres</th><th>Sens</th><th>Schemat</th></tr></thead>
-<tbody>
-<tr><td>zerowy</td><td>zawsze prawdziwe (fakty, prawa natury)</td><td>if + Present Simple, Present Simple</td></tr>
-<tr><td>pierwszy</td><td>realne w przyszłości</td><td>if + Present Simple, will + V1</td></tr>
-<tr><td>drugi</td><td>nierealne w teraźniejszości</td><td>if + Past Simple, would + V1</td></tr>
-<tr><td>trzeci (olimpijski)</td><td>nierealne w przeszłości</td><td>if + Past Perfect, would have + V3</td></tr>
-</tbody></table></div>
-<p><strong>Zasada:</strong> po <em>if</em> nigdy nie stawiamy <em>will</em> ani <em>would</em> w zdaniu warunkowym (w warunku).</p>
-<details>
-<summary><strong>Mini-wykład — kolejność części</strong></summary>
-<p>Zdanie może zaczynać się od części z <em>if</em> albo od skutku. Gdy zaczyna się od skutku, nie stawiamy przecinka: <em>We will stay at home if it rains.</em> Gdy zaczyna się od <em>if</em>, przecinek jest obowiązkowy: <em>If it rains, we will stay at home.</em></p>
-<p></details></p>
-<hr class="lk-hr"/>
+<div class="part-heading"><span class="part-num">1</span> Wykład — kostki domina</div>
+<p>Ustaw dwie kostki domina. Popychasz pierwszą, przewraca się druga. Pierwsza to <strong>warunek</strong>, druga to <strong>skutek</strong>. Bez pierwszej druga stoi.</p>
+<p>Czasem domino działa <strong>za każdym razem</strong>. Podgrzewasz lód, lód się topi. Nie ma znaczenia, czy to wczoraj, dziś, czy za rok. Dlatego w obu częściach stoi zwykły Present Simple: <em>If you heat ice, it melts.</em> To jest <strong>typ 0</strong>.</p>
+<p>Czasem domino dopiero <strong>czeka</strong>. Jutro może padać albo nie. Jeśli będzie, zostaniemy w domu. Skutek leży w przyszłości, więc dostaje <em>will</em>: <em>If it rains tomorrow, we will stay at home.</em> To jest <strong>typ I</strong>.</p>
+<p>A co z deszczem? Też będzie jutro! Polak mówi „jeśli <strong>będzie</strong> padać”. Anglik uważa, że samo <em>if</em> i słowo <em>tomorrow</em> już wystarczą. Drugie <em>will</em> byłoby jak dwa szaliki na jednej szyi.</p>
+<div class="card card-basic">
+<span class="card-label">Dwa wzory</span>
+<p><strong>Typ 0:</strong> <em>if</em> + Present Simple, Present Simple
+<strong>Typ I:</strong> <em>if</em> + Present Simple, <em>will</em> + forma podstawowa</p>
+<p>Część z <em>if</em> wygląda <strong>tak samo</strong>. Różni się tylko skutek.</p>
+</div>
 </section>
-<section id="zero">
-<div class="part-heading"><span class="part-num">3</span> Okres zerowy — fakty i prawa</div>
-<p><strong>Schemat:</strong> if + Present Simple, Present Simple.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>If you heat water, it boils.</em></td><td>Jeśli podgrzejesz wodę, zaczyna wrzeć.</td></tr>
-<tr><td><em>If I don’t sleep, I feel tired.</em></td><td>Jeśli nie śpię, czuję się zmęczony.</td></tr>
-<tr><td><em>If it is cold, water freezes.</em></td><td>Jeśli jest zimno, woda zamarza.</td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> w okresie zerowym zamiast <em>if</em> można użyć <em>when</em>: <em>When you heat water, it boils.</em></p>
-<hr class="lk-hr"/>
+<section id="model">
+<div class="part-heading"><span class="part-num">2</span> Zobacz, jak to się składa</div>
+<figure class="lk-fig" data-klocek="ang-warunki" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Wybierz typ i zamień kolejność</figcaption></figure>
+<!-- OPIS: Trzy przyciski: typ 0 zawsze, typ I możliwe, typ II wyobrażone. Pod nimi zdanie złożone z dwóch klocków: niebieskiego warunku z if i zielonego skutku, z czerwonym przecinkiem między nimi. Przycisk Zamień kolejność przestawia części i wtedy przecinek znika. Drugi przycisk zmienia przykład. Niżej tłumaczenie, wzór i informacja, kiedy używa się danego typu. Wniosek: w typach 0 i I po if stoi Present Simple, a przecinek zależy od kolejności. -->
+<div class="card card-warning">
+<span class="card-label">Końcówka -s nie znika</span>
+<p><em>If Tom <strong>comes</strong>, I’ll tell him.</em> Przyszłość w znaczeniu, ale Present Simple w formie. Dla <em>he, she, it</em> potrzebne jest <strong>-s</strong>, a w przeczeniu <strong>doesn’t</strong>: <em>If he doesn’t come…</em></p>
+</div>
 </section>
-<section id="pierwszy">
-<div class="part-heading"><span class="part-num">4</span> Okres pierwszy — realna przyszłość</div>
-<p><strong>Schemat:</strong> if + Present Simple, will + V1.</p>
+<section id="typ0">
+<div class="part-heading"><span class="part-num">3</span> Typ 0: tak jest zawsze</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
+<thead><tr><th>Do czego</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td><em>If it rains tomorrow, we will stay at home.</em></td><td>Jeśli jutro będzie padać, zostaniemy w domu.</td></tr>
-<tr><td><em>If you study, you will pass the exam.</em></td><td>Jeśli będziesz się uczyć, zdasz egzamin.</td></tr>
-<tr><td><em>If she calls, I will answer.</em></td><td>Jeśli zadzwoni, odbiorę.</td></tr>
+<tr><td>prawa przyrody</td><td><em>If you mix red and yellow, you get orange.</em></td></tr>
+<tr><td>przyzwyczajenia</td><td><em>If I drink coffee, I can’t sleep.</em></td></tr>
+<tr><td>zasady i instrukcje</td><td><em>If the light is red, you have to stop.</em></td></tr>
 </tbody></table></div>
-<p><strong>Ważne:</strong> po <em>if</em> Present Simple, nawet gdy mówimy o przyszłości. ❌ <em>If it will rain…</em> ✅ <em>If it rains…</em></p>
-<hr class="lk-hr"/>
+<p><strong>Test:</strong> wstaw <em>when</em>. Jeśli sens się nie zmienia, to typ 0. <em>When you mix red and yellow, you get orange.</em> Pasuje.</p>
 </section>
-<section id="drugi">
-<div class="part-heading"><span class="part-num">5</span> Okres drugi — sytuacja nierealna</div>
-<p><strong>Schemat:</strong> if + Past Simple, would + V1.</p>
+<section id="typ1">
+<div class="part-heading"><span class="part-num">4</span> Typ I: to się może zdarzyć</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
+<thead><tr><th>Do czego</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td><em>If I had a million dollars, I would buy a house.</em></td><td>Gdybym miał milion dolarów, kupiłbym dom.</td></tr>
-<tr><td><em>If she lived closer, she would visit us often.</em></td><td>Gdyby mieszkała bliżej, odwiedzałaby nas często.</td></tr>
-<tr><td><em>If I were you, I would apologise.</em></td><td>Na twoim miejscu przeprosiłbym.</td></tr>
+<tr><td>plan</td><td><em>If the weather is good, we’ll go to the lake.</em></td></tr>
+<tr><td>obietnica</td><td><em>I’ll help you if you ask me.</em></td></tr>
+<tr><td>ostrzeżenie</td><td><em>If you touch it, you’ll burn your hand.</em></td></tr>
 </tbody></table></div>
-<p><strong>Ważne:</strong> w <em>if I were</em> używamy <em>were</em> dla wszystkich osób (formalnie i powszechnie). Po <em>if</em> Past Simple, a nie <em>would</em>.</p>
-<details>
-<summary><strong>Mini-wykład — dlaczego „had”, a nie „have”?</strong></summary>
-<p>W okresie drugim czasownik cofa się o jeden krok, żeby pokazać dystans od rzeczywistości. <em>Have</em> w teraźniejszości jest prawdziwe, <em>had</em> mówi „gdyby”. To ten sam mechanizm co w mowie zależnej: forma przeszła sygnalizuje, że sytuacja nie jest faktem.</p>
-<p></details></p>
-<hr class="lk-hr"/>
+<p>Zamiast <em>will</em> w skutku może stać:</p>
+<ul>
+<li><strong>polecenie:</strong> <em>If you see Kate, <strong>tell</strong> her about the party.</em></li>
+<li><strong>can, must, should:</strong> <em>If you finish early, you <strong>can go</strong> home.</em></li>
+</ul>
+<p><strong>Pytania</strong> tworzysz w skutku: <em>What <strong>will you do</strong> if it rains?</em> <strong>Przeczenia</strong> mogą być w każdej części: <em>If you <strong>don’t</strong> hurry, we <strong>won’t</strong> catch the train.</em></p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;warunki&quot;}"><div class="lk-fig-body"></div><figcaption>Sześć luk</figcaption></figure>
+<!-- OPIS: Sześć zdań warunkowych z luką i trzema odpowiedziami, na przykład If it … tomorrow, we’ll go to the lake (will be sunny, is sunny, was sunny). Po wyborze luka wypełnia się poprawną formą i widać wyjaśnienie, na końcu liczba trafień. W zestawie są też pytanie, przeczenie z doesn’t i polecenie w skutku. Wniosek: najpierw ustal, czy luka jest w warunku, czy w skutku. -->
 </section>
-<section id="inne">
-<div class="part-heading"><span class="part-num">6</span> Unless, as long as, provided that</div>
+<section id="when">
+<div class="part-heading"><span class="part-num">5</span> If czy when?</div>
+<ul>
+<li><em>If I win, I’ll buy a bike.</em> Może wygram, może nie.</li>
+<li><em>When I get home, I’ll call you.</em> Na pewno wrócę.</li>
+</ul>
+<p><em>If I get home</em> brzmi niepokojąco, jakby groziło ci coś po drodze.</p>
+<p>Po <em>when</em> działa <strong>ta sama zasada</strong>: bez <em>will</em>. <em>When I <strong>get</strong> home</em>, a nie <em>When I will get home</em>. Tak samo po <em>before, after, as soon as</em> (lekcja L024).</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;gdy&quot;}"><div class="lk-fig-body"></div><figcaption>If, when czy unless?</figcaption></figure>
+<!-- OPIS: Cztery zdania do uzupełnienia słowem if, when albo unless: powrót do domu, wygrana w konkursie, taksówka i koniec filmu. Po wyborze pojawia się wyjaśnienie. Wniosek: when oznacza pewność, if niepewność, a unless znaczy jeśli nie. -->
+<div class="card card-understand">
+<span class="card-label">W skrócie — pytanie kontrolne</span>
+<p>Czy to się wydarzy na pewno? <strong>Tak:</strong> when. <strong>Nie wiadomo:</strong> if.</p>
+</div>
+</section>
+<section id="pulapka">
+<div class="part-heading"><span class="part-num">6</span> Pułapka „jeśli będzie”</div>
+<p>W zadaniu z tłumaczeniem polskie zdanie podpowiada błąd.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Spójnik</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
+<thead><tr><th>Po polsku</th><th>Po angielsku</th></tr></thead>
 <tbody>
-<tr><td>unless</td><td>chyba że, o ile nie</td><td><em>Unless you hurry, you will miss the bus.</em></td></tr>
-<tr><td>as long as</td><td>pod warunkiem, że</td><td><em>You can go as long as you come back by ten.</em></td></tr>
-<tr><td>provided that</td><td>pod warunkiem, że (formalnie)</td><td><em>Provided that the weather is good, we will go.</em></td></tr>
+<tr><td>jeśli <strong>będę</strong> miał czas</td><td><em>if I <strong>have</strong> time</em></td></tr>
+<tr><td>jeśli <strong>przyjdziesz</strong></td><td><em>if you <strong>come</strong></em></td></tr>
+<tr><td>jeśli nie <strong>będzie</strong> padać</td><td><em>if it <strong>doesn’t rain</strong></em></td></tr>
+<tr><td>jeśli <strong>będziesz</strong> grzeczny</td><td><em>if you <strong>are</strong> good</em></td></tr>
 </tbody></table></div>
-<p><strong>Ważne:</strong> <em>unless</em> już zawiera przeczenie, więc nie dodajemy <em>not</em>. ❌ <em>Unless you don’t hurry…</em> ✅ <em>Unless you hurry…</em></p>
-<hr class="lk-hr"/>
+<p>Zanim napiszesz, zakryj palcem słowo <em>if</em> i sprawdź, czy obok niego nie stoi <em>will</em>.</p>
+<div class="card card-warning">
+<span class="card-label">„If” w znaczeniu „czy”</span>
+<p><em>I don’t know <strong>if</strong> he will come.</em> Tu <em>if</em> znaczy „czy”, to nie jest warunek, więc <em>will</em> jest poprawne. Sprawdzian: podstaw „czy”. Pasuje? Wtedy zasada z tej lekcji nie działa.</p>
+</div>
 </section>
 <section id="klinika">
 <div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>❌ <em>If it will rain, we will stay.</em></td><td>✅ <em>If it rains, we will stay.</em></td><td>po <em>if</em> Present Simple</td></tr>
-<tr><td>❌ <em>If I would have time, I would help.</em></td><td>✅ <em>If I had time, I would help.</em></td><td>po <em>if</em> Past Simple</td></tr>
-<tr><td>❌ <em>If I was you, …</em></td><td>✅ <em>If I were you, …</em></td><td><em>were</em> w okresie drugim</td></tr>
-<tr><td>❌ <em>Unless you don’t hurry…</em></td><td>✅ <em>Unless you hurry…</em></td><td><em>unless</em> już przeczy</td></tr>
-<tr><td>❌ <em>If you will study, you will pass.</em></td><td>✅ <em>If you study, you will pass.</em></td><td><em>will</em> nie w warunku</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>If it will rain, we’ll stay.</em></td><td class="col-ok" data-label="Poprawa"><em>If it rains, we’ll stay.</em></td><td data-label="Dlaczego">Po if nie ma will.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>If she call, I’ll answer.</em></td><td class="col-ok" data-label="Poprawa"><em>If she calls, I’ll answer.</em></td><td data-label="Dlaczego">She: końcówka -s.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>If you study, you will to pass.</em></td><td class="col-ok" data-label="Poprawa"><em>If you study, you will pass.</em></td><td data-label="Dlaczego">Po will forma bez to.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>We’ll go, if it’s sunny.</em></td><td class="col-ok" data-label="Poprawa"><em>We’ll go if it’s sunny.</em></td><td data-label="Dlaczego">If w środku: bez przecinka.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>When I’ll be home, I’ll call.</em></td><td class="col-ok" data-label="Poprawa"><em>When I’m home, I’ll call.</em></td><td data-label="Dlaczego">Po when też bez will.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>If I will have time…</em></td><td class="col-ok" data-label="Poprawa"><em>If I have time…</em></td><td data-label="Dlaczego">Kalka z polskiego.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>What you will do if…?</em></td><td class="col-ok" data-label="Poprawa"><em>What will you do if…?</em></td><td data-label="Dlaczego">Szyk pytania.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Typ 0 i typ I znaczą to samo.</p><p class="myth-ok"><span>Poprawnie</span>Typ 0 mówi, jak jest zawsze, typ I, co się stanie tym razem.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>„If” musi stać na początku.</p><p class="myth-ok"><span>Poprawnie</span>Może stać w środku, wtedy znika przecinek.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Na egzaminie są wszystkie typy.</p><p class="myth-ok"><span>Poprawnie</span>Wymagane są tylko typ 0 i typ I.</p></div></div>
 </section>
-<section id="cwiczenia">
-<div class="part-heading"><span class="part-num">8</span> Ćwiczenia</div>
-<p><strong>Ćwiczenie 1 — okres zerowy:</strong> dopisz zakończenie.</p>
-<ol>
-<li>If you cool water to zero degrees, it ______ (freeze).</li>
-<li>If I don’t eat, I ______ (feel) hungry.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>freezes · 2. feel</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 2 — okres pierwszy:</strong></p>
-<ol>
-<li>If it rains, we ______ (stay) home.</li>
-<li>If you study, you ______ (pass) the exam.</li>
-<li>If she calls, I ______ (answer).</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>will stay · 2. will pass · 3. will answer</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 3 — okres drugi:</strong></p>
-<ol>
-<li>If I ______ (have) a million dollars, I would buy a house.</li>
-<li>If she ______ (live) closer, she would visit us often.</li>
-<li>If I ______ (be) you, I would apologise.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>had · 2. lived · 3. were</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">8</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Zdania warunkowe</span><ul><li><span>typ 0</span><ul><li><span>Present, Present</span></li><li><span>fakty, instrukcje</span></li></ul></li><li><span>typ I</span><ul><li><span>Present, will</span></li><li><span>polecenie, can, must</span></li></ul></li><li><span>po if</span><ul><li><span>bez will</span></li><li><span>końcówka -s</span></li></ul></li><li><span>przecinek</span><ul><li><span>if na początku: tak</span></li><li><span>if w środku: nie</span></li></ul></li><li><span>if a when</span><ul><li><span>może</span></li><li><span>na pewno</span></li></ul></li></ul></li></ul></div>
 </section>
-<section id="wish">
-<div class="part-heading"><span class="part-num">9</span> Wish i if only</div>
-<p><strong>Wish</strong> i <strong>if only</strong> wyrażają życzenie, którego nie da się spełnić teraz lub nie da się cofnąć w przeszłości.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Typ</th><th>Schemat</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>teraz (nierealne)</td><td>wish + Past Simple</td><td><em>I wish I had more time.</em> (nie mam)</td></tr>
-<tr><td>przeszłość (żal)</td><td>wish + Past Perfect</td><td><em>I wish I hadn’t said that.</em></td></tr>
-<tr><td>mocne życzenie</td><td>if only + Past Simple / Past Perfect</td><td><em>If only I could fly!</em> / <em>If only I had listened.</em></td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> po <em>wish</em> dla własnej sytuacji nie używamy <em>would</em>. ❌ <em>I wish I would have more time.</em> ✅ <em>I wish I had more time.</em> <em>Would</em> ma sens przy cudzym zachowaniu: <em>I wish you would stop.</em></p>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">9</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–4)</span>
+<p>Uzupełnij luki czasownikami z nawiasów w odpowiedniej formie.</p>
+<p>a) <em>If you ______ (not / water) plants, they die.</em></p>
+<p>b) <em>We ______ (miss) the film if the bus is late.</em></p>
+<p>c) <em>If my brother ______ (find) your keys, he’ll call you.</em></p>
+<p>d) <em>What will you say if she ______ (ask) you about it?</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>don’t water</em>, b) <em>will miss</em>, c) <em>finds</em>, d) <em>asks</em>. Po <strong>1 pkt</strong>. W c) i d) najczęściej ginie -s.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>______ (Jeśli nie będzie padać), we’ll have a barbecue.</em></p>
+<p>b) <em>If you feel ill, ______ (zostań) at home.</em></p>
+<p>c) <em>I’ll show you the photos ______ (kiedy wrócę).</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>a) <em>If it doesn’t rain</em>, b) <em>stay</em>, c) <em>when I come back</em> (<em>when I get back, when I return</em>). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa. Najwyżej 4 wyrazy.</p>
+<p>a) <em>Hurry up or you will be late.</em> <strong>DON’T</strong> → <em>If ______, you will be late.</em></p>
+<p>b) <em>Maybe Sam will come. Then we’ll play cards.</em> <strong>COMES</strong> → <em>We’ll play cards ______.</em></p>
+<p>c) <em>Water changes into ice at 0°C.</em> <strong>GET</strong> → <em>If you cool water to 0°C, ______ ice.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>you don’t hurry</em>, b) <em>if Sam comes</em>, c) <em>you get</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–2)</span>
+<p>Ułóż zdania z podanych wyrazów. Dodaj, czego brakuje.</p>
+<p>a) <em>if / she / be / tired / she / go / to bed / early</em> (zawsze tak robi)</p>
+<p>b) <em>I / buy / ice cream / if / it / be / hot / tomorrow</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>If she is tired, she goes to bed early.</em> b) <em>I will buy ice cream if it is hot tomorrow.</em> Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Kolega z Anglii przyjeżdża do ciebie na weekend. Napisz mu cztery zdania o planach: dwa, jeśli będzie ładnie, i dwa, jeśli będzie padać.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>If the weather is nice, we’ll ride our bikes to the forest. If it’s really hot, we can swim in the lake. If it rains, I’ll teach you a Polish card game. We’ll also bake a cake if you like cooking.</em> Po <strong>1 pkt</strong> za poprawne zdanie warunkowe.</p>
+</details>
 </section>
-<section id="e8">
-<div class="part-heading"><span class="part-num">10</span> Zadanie w formule E8</div>
-<p>Dokończ zdania, stosując właściwy okres:</p>
-<ol>
-<li>If you heat ice, it ______ (melt).</li>
-<li>If it snows tomorrow, we ______ (go) skiing.</li>
-<li>If I ______ (win) the lottery, I would travel the world.</li>
-<li>Unless you ______ (hurry), you will be late.</li>
-<li>You can go out as long as you ______ (be) home by nine.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>melts · 2. will go · 3. won · 4. hurry · 5. are</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">10</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Typ II: gdyby <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Typu II <strong>nie ma</strong> na liście egzaminu ósmoklasisty, ale przydaje się w rozmowie i na konkursach. Mówi o tym, co wyobrażone.</p>
+<p><em>If + Past Simple, would + forma podstawowa</em></p>
+<p><em>If I <strong>had</strong> a boat, I <strong>would sail</strong> to Sweden.</em> Nie mam łodzi. Forma przeszła nie oznacza tu przeszłości, tylko <strong>odległość od rzeczywistości</strong>.</p>
+<p>Rada: <em>If I <strong>were</strong> you, I would tell her.</em> Na twoim miejscu powiedziałbym jej. W tym zwrocie staranny angielski używa <em>were</em>, nie <em>was</em>.</p>
+</div></details>
+<details class="adv"><summary>Unless, as long as, wish i typ III <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<ul>
+<li><strong><em>Unless</strong></em> = jeśli nie: <em>Unless you hurry, you’ll be late.</em> Bez drugiego <em>not</em>.</li>
+<li><strong><em>As long as</strong></em> = pod warunkiem że: <em>You can go as long as you’re back by nine.</em></li>
+<li><strong><em>I wish I had</strong> more time.</em> Szkoda, że nie mam.</li>
+<li><strong>Typ III</strong>, żal o przeszłość: <em>If I <strong>had known</strong>, I <strong>would have come</strong>.</em> Gdybym był wiedział, przyszedłbym.</li>
+</ul>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Dopisz drugie zdanie o tym samym znaczeniu: a) <em>I don’t have a car, so I can’t drive you.</em> → <em>If I…</em> b) <em>You should apologise.</em> → <em>If I were…</em> c) <em>Come early or you won’t get a seat.</em> → <em>Unless…</em> d) <em>I didn’t study, so I failed.</em> → <em>If I…</em></p>
+<p><strong>Rozwiązanie.</strong> a) <em>If I had a car, I could drive you.</em> b) <em>If I were you, I would apologise.</em> c) <em>Unless you come early, you won’t get a seat.</em> d) <em>If I had studied, I wouldn’t have failed.</em></p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> w a) i d) zmienia się znak: <em>nie mam</em> zamienia się w <em>gdybym miał</em>.</p>
+</div></details>
 </section>
-<section id="trzeci">
-<div class="part-heading"><span class="part-num">11</span> Warstwa olimpijska — okres trzeci</div>
-<p><strong>Schemat:</strong> if + Past Perfect, would have + V3.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>If I had known, I would have come.</em></td><td>Gdybym wiedział, przyszedłbym.</td></tr>
-<tr><td><em>If she had studied, she would have passed.</em></td><td>Gdyby się uczyła, zdałaby.</td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> okres trzeci dotyczy przeszłości, której już nie zmienimy. Inwersja w tym okresie została omówiona w lekcji L021.</p>
-<hr class="lk-hr"/>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Po if Present Simple, a Kate to she."><h5>1. <em>If Kate ______ the bus, she’ll take a taxi.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">will miss</button><button type="button" class="quiz-opt" data-a="2">miss</button><button type="button" class="quiz-opt" data-a="0">misses</button><button type="button" class="quiz-opt" data-a="3">missed</button></div></div><div class="quiz-q" data-ok="0" data-fb="Fakt, typ 0."><h5>2. <em>If you ______ water, it boils.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">heats</button><button type="button" class="quiz-opt" data-a="1">will heat</button><button type="button" class="quiz-opt" data-a="2">heated</button><button type="button" class="quiz-opt" data-a="0">heat</button></div></div><div class="quiz-q" data-ok="0" data-fb="Przecinek stoi, gdy zdanie zaczyna się od if."><h5>3. W którym zdaniu przecinek jest poprawny?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">If I’m free, I’ll visit you.</button><button type="button" class="quiz-opt" data-a="2">If, I’m free I’ll visit you.</button><button type="button" class="quiz-opt" data-a="1">I’ll visit you, if I’m free.</button><button type="button" class="quiz-opt" data-a="3">I’ll, visit you if I’m free.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Lekcja na pewno się skończy."><h5>4. <em>______ the lesson ends, I’ll show you my new phone.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">If</button><button type="button" class="quiz-opt" data-a="0">When</button><button type="button" class="quiz-opt" data-a="3">Will</button><button type="button" class="quiz-opt" data-a="2">Unless</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jedno will, w skutku."><h5>5. „Jeśli będę miał czas, zadzwonię”.</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">If I have time, I’ll call.</button><button type="button" class="quiz-opt" data-a="3">If I have time, I call you tomorrow will.</button><button type="button" class="quiz-opt" data-a="2">If I’ll have time, I call.</button><button type="button" class="quiz-opt" data-a="1">If I will have time, I’ll call.</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
-<section id="misja">
-<div class="part-heading"><span class="part-num">12</span> Test końcowy — MISJA</div>
-<ol>
-<li>If you cool water to zero, it ______ (freeze).</li>
-<li>If it rains tomorrow, we ______ (stay) home.</li>
-<li>If I ______ (have) time, I would help.</li>
-<li>Unless you ______ (hurry), you will be late.</li>
-<li>If I ______ (be) you, I would apologise.</li>
-<li>If you study, you ______ (pass).</li>
-<li>If she ______ (know), she would come.</li>
-<li>If I had known, I would ______ (come).</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>freezes · 2. will stay · 3. had · 4. hurry · 5. were · 6. will pass · 7. knew · 8. have come</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">12</span> Słownik</div>
+<dl><div class="def-item"><dt>conditional</dt><dd>zdanie warunkowe</dd></div><div class="def-item"><dt>if</dt><dd>jeśli, jeżeli (a także: czy)</dd></div><div class="def-item"><dt>when</dt><dd>kiedy, gdy (na pewno)</dd></div><div class="def-item"><dt>as soon as</dt><dd>jak tylko</dd></div><div class="def-item"><dt>hurry up</dt><dd>pospiesz się</dd></div><div class="def-item"><dt>be late for</dt><dd>spóźnić się na</dd></div><div class="def-item"><dt>miss the bus</dt><dd>spóźnić się na autobus</dd></div><div class="def-item"><dt>stay at home</dt><dd>zostać w domu</dd></div><div class="def-item"><dt>weather forecast</dt><dd>prognoza pogody</dd></div></dl>
 </section>
 <section id="fiszki">
 <div class="part-heading"><span class="part-num">13</span> Fiszki</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th></tr></thead>
-<tbody>
-<tr><td><em>if + Present Simple, Present Simple</em></td><td>okres zerowy: fakty</td></tr>
-<tr><td><em>if + Present Simple, will + V1</em></td><td>okres pierwszy: realna przyszłość</td></tr>
-<tr><td><em>if + Past Simple, would + V1</em></td><td>okres drugi: nierealne teraz</td></tr>
-<tr><td><em>if + Past Perfect, would have + V3</em></td><td>okres trzeci: nierealne w przeszłości</td></tr>
-<tr><td><em>unless</em></td><td>chyba że</td></tr>
-<tr><td><em>as long as / provided that</em></td><td>pod warunkiem, że</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Wzór typu 0</span><span class="back">if + Present Simple, Present Simple</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Wzór typu I</span><span class="back">if + Present Simple, will + forma podstawowa</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Typy na egzaminie</span><span class="back">0 i I</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">jeśli będzie padać</span><span class="back">if it rains</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">jeśli będę miał czas</span><span class="back">if I have time</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">kiedy wrócę do domu</span><span class="back">when I get home</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Przecinek, gdy if jest w środku</span><span class="back">nie</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">if a when</span><span class="back">może; na pewno</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">Co zrobisz, jeśli przegrasz?</span><span class="back">What will you do if you lose?</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Jeśli zobaczysz Kate, powiedz jej</span><span class="back">If you see Kate, tell her</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">If I were you</span><span class="back">na twoim miejscu</span><span class="card-tag tag-extra">konkurs</span></button><button class="flashcard" type="button"><span class="front">unless</span><span class="back">jeśli nie, chyba że</span><span class="card-tag tag-extra">konkurs</span></button></div>
 </section>
 <section id="ciekawostki">
-<div class="part-heading"><span class="part-num">14</span> Ciekawostki</div>
-<ul>
-<li>Okres zerowy może używać <em>when</em> zamiast <em>if</em> bez zmiany znaczenia, np. <em>When you heat water, it boils.</em></li>
-<li><em>If I were you</em> to jeden z najczęstszych zwrotów w języku angielskim i jest stałym wyrażeniem doradzania.</li>
-<li>W mowie potocznej słychać <em>If I was</em>, ale w zdaniach egzaminacyjnych trzymaj się <em>were</em>.</li>
-</ul>
+<div class="part-heading"><span class="part-num">14</span> Mosty i ciekawostki</div>
+<p><strong>Informatyka:</strong> programy też składają się z <em>if</em>: <em>if score > 10, show „You win”</em>. Komputer sprawdza warunek i wykonuje skutek. <strong>Fizyka i chemia:</strong> prawa przyrody to gotowe zdania typu 0. <strong>Matematyka:</strong> „jeżeli…, to…” to budowa twierdzenia.</p>
+<div class="card card-extra">
+<span class="card-label">An apple a day</span>
+<p>Angielskie przysłowie <em>An apple a day keeps the doctor away</em> („jedno jabłko dziennie trzyma lekarza z daleka”) to ukryty typ 0: <em>If you eat an apple every day, you don’t need a doctor.</em></p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Jedno słowo od Sparty</span>
+<p>Podobno król Macedonii zagroził Spartanom: „Jeśli wejdę do waszego kraju, zniszczę wasze miasto”. Odpowiedzieli jednym słowem: „Jeśli”. Od nazwy ich krainy, Lakonii, mówimy, że ktoś odpowiada lakonicznie.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Prawo Murphy’ego</span>
+<p><em>If anything can go wrong, it will.</em> „Jeśli coś może pójść źle, to pójdzie”. Żartobliwe prawo przypisuje się amerykańskiemu inżynierowi, który nazywał się Edward Murphy.</p>
+</div>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L013.strona_bierna.html"><small>Poprzednia</small>Strona bierna (passive voice)</a><a class="lk-nast" href="ANG.01.L015.zdania_wzgledne.html"><small>Następna</small>Zdania względne (who, which, that, whose, where, when)</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja L014 (tymczasowo) – Zdania warunkowe • wersja robocza (numeracja do ustalenia) • 2026-10-15</p></footer>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">15</span> Źródła</div>
+<ul>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”: na liście struktur są tylko typy 0 i I (kopia na zspptaszkowa.gminagrybow.pl, odczyt 2026-12-23; streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>Ta sama lekcja w wersji roboczej z 2026-10-15: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
+</ul>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
+<ul>
+<li>Przebudowa od zera. Podstawą są typy 0 i I. Typ II, III, unless, as long as i wish przeniesione do rozszerzenia. Dodane: if a when, if w znaczeniu „czy”, polecenie w skutku, tłumaczenia, parafrazy, układanie zdań, test, słownik.</li>
+<li>Nowe klocki <code>ang-warunki</code> i zestawy <code>warunki</code>, <code>gdy</code> w <code>ang-wybor</code> (<code>ang_gramatyka.js</code>).</li>
+</ul>
+</details>
+</details>
+</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L013.strona_bierna.html"><small>Poprzednia</small>Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił</a><a class="lk-nast" href="ANG.01.L015.zdania_wzgledne.html"><small>Następna</small>Zdania względne (who, which, that, whose, where, when)</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język angielski · lekcja L014</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

@@ -1,0 +1,32 @@
+"""Klocki angielskiego: przechodzi wszystkie zestawy ang-wybor i przełącza modele. Użycie: klocki_ang.py plik.html … ; kolaż i.png w bieżącym katalogu."""
+import sys
+from playwright.sync_api import sync_playwright
+from PIL import Image
+im=[]
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
+    for f in sys.argv[1:]:
+        pg=b.new_page(viewport={'width':360,'height':900});er=[];pg.on('pageerror',lambda e:er.append(str(e)));pg.goto('file://'+f)
+        for x in pg.query_selector_all('.quiz-q'):x.evaluate("x=>x.querySelector('.quiz-opt[data-a=\"'+x.dataset.ok+'\"]').click()")
+        for h in pg.query_selector_all('[data-klocek]'):
+            h.scroll_into_view_if_needed();pg.wait_for_timeout(150);nm=h.get_attribute('data-klocek')
+            def s():
+                h.screenshot(path='t.png');im.append(Image.open('t.png').convert('RGB'))
+            if nm=='ang-wybor':
+                n=0
+                while 1:
+                    if n==1:s()
+                    h.query_selector_all('.b button')[1].click();n+=1;print('  ',h.query_selector('.z').inner_text())
+                    if n==1:s()
+                    g=h.query_selector('.b button')
+                    if g.inner_text()!='Następne':break
+                    g.click()
+            else:
+                for c in h.query_selector_all('button'):c.click();print('  ',h.query_selector('.z').inner_text().replace('\n',' '))
+                s()
+        print(f[-40:],pg.inner_text('.quiz-score')[:14],er,pg.evaluate("[document.documentElement.scrollWidth,[...document.querySelectorAll('a[href^=\"#\"]')].filter(a=>a.hash.length>1&&!document.getElementById(a.hash.slice(1))).length]"))
+        for a in('czasy','typ1','rozszerzenie'):
+            if pg.query_selector('#'+a):pg.evaluate("a=>document.getElementById(a).scrollIntoView()",a);pg.wait_for_timeout(600);pg.screenshot(path='t.png');im.append(Image.open('t.png').convert('RGB'))
+o=Image.new('RGB',(366*len(im),max(i.height for i in im)),'#888')
+for k,i in enumerate(im):o.paste(i,(k*366,0))
+o.save('i.png')

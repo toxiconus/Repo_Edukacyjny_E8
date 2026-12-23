@@ -15,15 +15,18 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (148)
+## Wszystkie klocki (151)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
 | `acid-rain-v01` | acid_rain.js | Kwaśne deszcze — obieg SO₂/NOₓ → opad → skutki · v0.01 | (port; opcje z widoku) | N04×1 |
+| `ang-bierna` | ang_gramatyka.js | Zamiana zdania czynnego na bierne: czas, liczba i wykonawca. | {} | — |
 | `ang-email` | ang_egzamin.js | E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {f: 'mail'} | — |
 | `ang-punkty` | ang_egzamin.js | Punkty za treść wypowiedzi pisemnej według tabeli CKE: każdy podpunkt pominięty, wspomniany albo rozwinięty; skutki dla pozostałych kryteriów i zasada 40 wyrazów. | {} | — |
 | `ang-transformacje` | ang_egzamin.js | Transformacje zdań: znaczenie, wzór dla wyrazu-klucza, złożenie odpowiedzi z klocków i policzenie wyrazów. | {} | — |
+| `ang-warunki` | ang_gramatyka.js | Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek. | {} | — |
 | `ang-wersje` | ang_egzamin.js | Ten sam temat w trzech wersjach: słaba, średnia i pełna; kolory podpunktów, podkreślone dopiski, liczba wyrazów i punkty za treść według CKE. | {f: 'mail'} | — |
+| `ang-wybor` | ang_gramatyka.js | Luka w zdaniu, trzy odpowiedzi i wyjaśnienie. | {t: 'warunki'} | — |
 | `bilans-rownania` | bilans_rownania.js | Dobieranie współczynników w równaniu reakcji z tabelą bilansu atomów. | {rownanie: 'H2 + O2 -> H2O', przyklady: 'H2 + O2 -> H2O; Mg + O2 -> Mg | C1c×1, C3×1, F17×1, LKO×2 |
 | `bilans-spalania` | bilans_spalania.js | Bilans spalania całkowitego alkanu: współczynniki z n i liczba atomów C, H, O po obu stronach równania. | {n: 3, szer: 560, wys: 330} | LKO×1 |
 | `bryla-ostroslup` | mat_bryly.js | Ostrosłup prawidłowy czworokątny: ukryty trójkąt prostokątny z wysokością bryły i wysokością ściany, pole powierzchni i objętość jako jedna trzecia graniastosłupa. | {o: 'a'} | — |

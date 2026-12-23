@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L013 · Strona bierna (passive voice)</title>
+<title>ANG-L013 · Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,248 +715,595 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L013 Strona bierna (passive voice)</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L013 Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L013</div><h1>Strona bierna (passive voice)</h1><p class="lead">Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L013 (tymczasowo) – budowa strony biernej w czasach podstawowych, modalnych i perfekcie; użycie by</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#spis-tresci">Spis treści</a><a class="toc-link" href="#cel-test">1. Cel lekcji i test wstępny</a><a class="toc-link" href="#wyklad">2. Wykład — czym jest strona bierna</a><a class="toc-link" href="#budowa">3. Budowa: be + V3</a><a class="toc-link" href="#czasy">4. Strona bierna w czasach</a><a class="toc-link" href="#modalne">5. Strona bierna z czasownikami modalnymi</a><a class="toc-link" href="#by">6. Kiedy używamy by</a><a class="toc-link" href="#dwa-dopelnienia">7. Strona bierna z dwoma dopełnieniami</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#cwiczenia">9. Ćwiczenia</a><a class="toc-link" href="#e8">10. Zadanie w formule E8</a><a class="toc-link" href="#misja">11. Test końcowy — MISJA</a><a class="toc-link" href="#fiszki">12. Fiszki</a><a class="toc-link" href="#ciekawostki">13. Ciekawostki</a></nav></details>
-<section id="spis-tresci">
-<div class="part-heading">Spis treści</div>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L013</div><h1>Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił</h1><p class="lead">„Skradziono mi rower”. Nie wiadomo kto, wiadomo co. Po angielsku robi się to jednym wzorem: be i trzecia forma.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">PARAFRAZY I LUKI</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: strona bierna w Present Simple, Past Simple i Future Simple; pozostałe czasy i czasowniki modalne jako rozszerzenie</span><span><b>Powiązania:</b> Present Perfect (L003), Past Simple (L004), Future Simple (L005), zdania warunkowe (L014), próbny egzamin (ANG-E01)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — kamera na rzecz</a><a class="toc-link" href="#czasy">2. Trzy czasy na egzaminie</a><a class="toc-link" href="#kroki">3. Od czynnej do biernej w czterech krokach</a><a class="toc-link" href="#by">4. by, with i nic</a><a class="toc-link" href="#pytania">5. Pytania i przeczenia</a><a class="toc-link" href="#sens">6. Wykład — kto tu właściwie działa?</a><a class="toc-link" href="#parafraza">7. Parafraza i tłumaczenie</a><a class="toc-link" href="#klinika">8. Klinika błędów</a><a class="toc-link" href="#mapa">9. Mapa pojęć</a><a class="toc-link" href="#zadania">10. Zadania</a><a class="toc-link" href="#konkurs">11. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">12. Test</a><a class="toc-link" href="#slownik">13. Słownik</a><a class="toc-link" href="#fiszki">14. Fiszki</a><a class="toc-link" href="#ciekawostki">15. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">16. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 7 punktów</h3>
 <ol>
-<li>Cel lekcji i test wstępny</li>
-<li>Wykład — czym jest strona bierna</li>
-<li>Budowa: be + V3</li>
-<li>Strona bierna w czasach</li>
-<li>Strona bierna z czasownikami modalnymi</li>
-<li>Kiedy używamy by</li>
-<li>Strona bierna z dwoma dopełnieniami</li>
-<li>Klinika błędów</li>
-<li>Ćwiczenia</li>
-<li>Zadanie w formule E8</li>
-<li>Test końcowy — MISJA</li>
-<li>Fiszki</li>
-<li>Ciekawostki</li>
+<li>Wzór: <strong>be + III forma</strong> (<em>is made, was made, will be made</em>).</li>
+<li>O czasie mówi <strong>be</strong>, a III forma się nie zmienia.</li>
+<li><em>is</em> i <em>was</em> do jednej rzeczy, <em>are</em> i <em>were</em> do wielu.</li>
+<li>Wykonawcę dodaję po <strong>by</strong>, ale tylko wtedy, gdy jest ważny.</li>
+<li>Pytanie: <strong>be na początek</strong> (<em>Was it made here?</em>). Przeczenie: <strong>be + not</strong>.</li>
+<li>Nie mylę III formy z drugą: <em>was broken</em>, a nie <em>was broke</em>.</li>
+<li>Sprawdzam sens: czy podmiot <strong>robi</strong>, czy <strong>jest robiony</strong>.</li>
 </ol>
-<hr class="lk-hr"/>
 </section>
-<section id="cel-test">
-<div class="part-heading"><span class="part-num">1</span> Cel lekcji i test wstępny</div>
-<p>Po tej lekcji będziesz potrafić:</p>
-<ul>
-<li>zbudować stronę bierną w czasach podstawowych,</li>
-<li>zbudować stronę bierną z czasownikiem modalnym i w czasie perfect,</li>
-<li>decydować, kiedy strona bierna jest lepsza od czynnej,</li>
-<li>używać <em>by</em> tylko wtedy, gdy wykonawca jest ważny.</li>
-</ul>
-<p><strong>Test wstępny:</strong></p>
-<ol>
-<li>The letter ______ (write) by Anna yesterday.</li>
-<li>The bridge ______ (build) in 1990.</li>
-<li>The cake ______ (eat) by the children now.</li>
-<li>The keys ______ (lose). Nobody can find them.</li>
-<li>The homework ______ (must / finish) before dinner.</li>
-<li>Popraw: <em>The window was broke by the wind.</em></li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>was written · 2. was built · 3. is being eaten · 4. have been lost · 5. must be finished · 6. <em>The window was broken by the wind.</em></li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>strona czynna</strong></td><td>podmiot sam coś robi</td><td><em>Tom broke the window.</em></td></tr>
+<tr><td><strong>strona bierna</strong></td><td>z podmiotem coś się dzieje</td><td><em>The window was broken.</em></td></tr>
+<tr><td><strong>III forma</strong> (V3)</td><td>trzecia kolumna w tabeli czasowników; dla regularnych końcówka -ed</td><td><em>write, wrote, <strong>written</strong></em></td></tr>
+<tr><td><strong>wykonawca</strong></td><td>ten, kto robi</td><td><em>by Tom</em></td></tr>
+<tr><td><strong>parafraza</strong></td><td>to samo innymi słowami</td><td>typ zadania na egzaminie</td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Podaj III formę: <em>make, take, build, steal, clean</em>.</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>made, taken, built, stolen, cleaned</em>. Jeśli dwie lub więcej nie przyszły od razu, zajrzyj najpierw do lekcji L003.</p>
+</details>
 </section>
 <section id="wyklad">
-<div class="part-heading"><span class="part-num">2</span> Wykład — czym jest strona bierna</div>
-<p><strong>Od zera.</strong> W zdaniu czynnym podmiot wykonuje czynność: <em>Anna wrote the letter.</em> W zdaniu biernym podmiot ją <strong>przyjmuje</strong>: <em>The letter was written by Anna.</em> Interesuje nas wtedy to, co się stało z rzeczą, a nie kto to zrobił. Dlatego strona bierna jest typowa dla tekstów opisowych, np. w instrukcjach, informacjach i artykułach.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Strona czynna</th><th>Strona bierna</th></tr></thead>
-<tbody>
-<tr><td><em>Anna wrote the letter.</em></td><td><em>The letter was written (by Anna).</em></td></tr>
-<tr><td><em>They built this bridge in 1990.</em></td><td><em>This bridge was built in 1990.</em></td></tr>
-<tr><td><em>Someone has stolen my bike.</em></td><td><em>My bike has been stolen.</em></td></tr>
-</tbody></table></div>
-<p><strong>Zasada:</strong> obiekt zdania czynnego staje się podmiotem zdania biernego. Osoba wykonująca czynność (<em>by Anna</em>) jest często pomijana, bo jest nieistotna lub nieznana.</p>
-<details>
-<summary><strong>Mini-wykład — kiedy pomijamy by?</strong></summary>
-<p>Najczęściej pomijamy <em>by</em> w zdaniach typu <em>The city was founded in 1200.</em> (nie wiemy ani nie interesuje nas, kto je założył). Dodajemy <em>by</em>, gdy wykonawca jest ważny, np. <em>The Lord of the Rings was written by J.R.R. Tolkien.</em> — tu autor jest kluczową informacją.</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="budowa">
-<div class="part-heading"><span class="part-num">3</span> Budowa: be + V3</div>
-<p><strong>Schemat:</strong> <em>podmiot + be (w odpowiednim czasie) + V3 (czasownik trzeciej formy)</em>.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Czas</th><th>Strona czynna</th><th>Strona bierna</th></tr></thead>
-<tbody>
-<tr><td>Present Simple</td><td><em>They make cars here.</em></td><td><em>Cars are made here.</em></td></tr>
-<tr><td>Past Simple</td><td><em>They made cars here.</em></td><td><em>Cars were made here.</em></td></tr>
-<tr><td>Future Simple</td><td><em>They will make cars here.</em></td><td><em>Cars will be made here.</em></td></tr>
-<tr><td>Present Perfect</td><td><em>They have made many cars.</em></td><td><em>Many cars have been made.</em></td></tr>
-<tr><td>Present Continuous</td><td><em>They are making a cake.</em></td><td><em>A cake is being made.</em></td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> <em>be</em> zmienia się zgodnie z czasem, a V3 pozostaje takie samo. Stąd <em>is made</em>, <em>was made</em>, <em>has been made</em>.</p>
-<hr class="lk-hr"/>
+<div class="part-heading"><span class="part-num">1</span> Wykład — kamera na rzecz</div>
+<p>Wyobraź sobie, że kręcisz film o zbitym oknie. Możesz ustawić kamerę na <strong>Tomka</strong>: biegnie, kopie piłkę, bum. <em>Tom broke the window.</em> Możesz też ustawić ją na <strong>okno</strong>. Tomka nie widać, może nikt go nawet nie zauważył. <em>The window was broken.</em></p>
+<p>To jest cała różnica. Strona czynna patrzy na tego, kto działa. Strona bierna patrzy na <strong>rzecz</strong>.</p>
+<p>Kiedy kamera idzie na rzecz?</p>
+<ol>
+<li><strong>Nie wiadomo, kto to zrobił:</strong> <em>My bike was stolen.</em></li>
+<li><strong>Wszyscy wiedzą, kto:</strong> <em>The thief was caught.</em> Jasne, że przez policję.</li>
+<li><strong>To nieważne:</strong> <em>These shoes are made in Italy.</em></li>
+</ol>
+<p>Po polsku mówimy podobnie na trzy sposoby: „buty <strong>są robione</strong>”, „buty <strong>robi się</strong>”, „buty <strong>zrobiono</strong>”. Angielski załatwia to jednym wzorem.</p>
+<div class="card card-basic">
+<span class="card-label">Jeden wzór</span>
+<p><strong>rzecz + be + III forma</strong>
+<em>The shoes + are + made in Italy.</em></p>
+</div>
 </section>
 <section id="czasy">
-<div class="part-heading"><span class="part-num">4</span> Strona bierna w czasach</div>
+<div class="part-heading"><span class="part-num">2</span> Trzy czasy na egzaminie</div>
+<p>Na liście CKE są trzy: Present Simple, Past Simple i Future Simple. Zmienia się tylko <strong>be</strong>.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Czas</th></tr></thead>
+<thead><tr><th>Czas</th><th>be</th><th>Przykład</th><th>Po polsku</th></tr></thead>
 <tbody>
-<tr><td><em>English is spoken in many countries.</em></td><td>Present Simple</td></tr>
-<tr><td><em>The room is being cleaned right now.</em></td><td>Present Continuous</td></tr>
-<tr><td><em>The package was delivered yesterday.</em></td><td>Past Simple</td></tr>
-<tr><td><em>The results will be announced on Monday.</em></td><td>Future Simple</td></tr>
-<tr><td><em>The task has been finished.</em></td><td>Present Perfect</td></tr>
+<tr><td><strong>Present Simple</strong></td><td>is / are</td><td><em>Bread <strong>is baked</strong> every day.</em></td><td>Chleb piecze się codziennie.</td></tr>
+<tr><td><strong>Past Simple</strong></td><td>was / were</td><td><em>Bread <strong>was baked</strong> yesterday.</em></td><td>Chleb upieczono wczoraj.</td></tr>
+<tr><td><strong>Future Simple</strong></td><td>will be</td><td><em>Bread <strong>will be baked</strong> tomorrow.</em></td><td>Chleb zostanie upieczony jutro.</td></tr>
 </tbody></table></div>
-<p><strong>Uwaga:</strong> w Present Continuous używamy <em>is/are being + V3</em>, a w Past Continuous <em>was/were being + V3</em>. To rzadziej spotykane, ale poprawne.</p>
-<hr class="lk-hr"/>
+<figure class="lk-fig" data-klocek="ang-bierna" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Zmień czas, rzecz i wykonawcę</figcaption></figure>
+<!-- OPIS: Trzy rzędy przycisków: czas (Present, Past, Future Simple), rzecz (jedna, kilka, niepoliczalna) i wykonawca (bez albo z by). Pod nimi zdanie czynne i bierne złożone z kolorowych klocków: fioletowy wykonawca, niebieska rzecz, pomarańczowe be, zielona trzecia forma. Przy zmianie czasu zmienia się tylko pomarańczowy klocek, a rzecz przechodzi z końca zdania na początek. Niżej polskie tłumaczenie. Wniosek: be niesie czas i liczbę, a trzecia forma pozostaje taka sama. -->
+<p>Zrób próbę: ustaw „kilka rzeczy” i przełączaj czasy. Policz, ile klocków się zmienia.</p>
 </section>
-<section id="modalne">
-<div class="part-heading"><span class="part-num">5</span> Strona bierna z czasownikami modalnymi</div>
-<p><strong>Schemat:</strong> <em>modalny + be + V3.</em></p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>The door can be opened with this key.</em></td><td>Drzwi można otworzyć tym kluczem.</td></tr>
-<tr><td><em>The homework must be finished by Friday.</em></td><td>Zadanie musi być skończone do piątku.</td></tr>
-<tr><td><em>The package should be delivered tomorrow.</em></td><td>Paczka powinna zostać dostarczona jutro.</td></tr>
-</tbody></table></div>
-<p><strong>Ważne:</strong> po modalnym zawsze <em>be</em>, a potem V3. ❌ <em>The door can opened.</em> ✅ <em>The door can be opened.</em></p>
-<hr class="lk-hr"/>
+<section id="kroki">
+<div class="part-heading"><span class="part-num">3</span> Od czynnej do biernej w czterech krokach</div>
+<p><em>Mr Brown wrote these letters.</em> → ?</p>
+<ol>
+<li><strong>Co było robione?</strong> <em>these letters</em>. To idzie na początek.</li>
+<li><strong>Jaki czas?</strong> <em>wrote</em> to Past Simple, więc <em>was</em> albo <em>were</em>.</li>
+<li><strong>Jedna czy wiele?</strong> <em>letters</em> to wiele: <strong>were</strong>.</li>
+<li><strong>III forma:</strong> <em>write, wrote,</em> <strong>written</strong>.</li>
+</ol>
+<p><em>These letters <strong>were written</strong> by Mr Brown.</em></p>
+<div class="card card-warning">
+<span class="card-label">Zaimki się zmieniają</span>
+<p><em>Somebody saw <strong>him</strong>.</em> → <strong><em>He</strong> was seen.</em> Gdy <em>him, her, them, me</em> przechodzi na początek, zmienia się w <em>he, she, they, I</em>.</p>
+</div>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;bierna&quot;}"><div class="lk-fig-body"></div><figcaption>Sześć luk</figcaption></figure>
+<!-- OPIS: Sześć zdań z luką i trzema odpowiedziami, na przykład These cars … in Japan (is made, are made, are make). Po wyborze luka wypełnia się poprawną formą na zielono i pojawia się wyjaśnienie: liczba, czas, trzecia forma albo by. Na końcu liczba trafień. Wniosek: najczęstsze błędy to zła liczba be, druga forma zamiast trzeciej i brak be po will. -->
 </section>
 <section id="by">
-<div class="part-heading"><span class="part-num">6</span> Kiedy używamy by</div>
-<p><em>By</em> wprowadza wykonawcę czynności. Używamy go, gdy wykonawca jest ważny albo nowy w kontekście.</p>
+<div class="part-heading"><span class="part-num">4</span> by, with i nic</div>
 <div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Uwaga</th></tr></thead>
+<thead><tr><th>Kiedy</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td><em>The painting was made by a famous artist.</em></td><td>autor jest ważny</td></tr>
-<tr><td><em>The window was broken.</em></td><td>wykonawca nieznany — bez <em>by</em></td></tr>
-<tr><td><em>The meeting was cancelled by the director.</em></td><td>informacja o sprawcy jest istotna</td></tr>
+<tr><td><strong>by</strong>: kto to zrobił</td><td><em>The song was written <strong>by</strong> Adele.</em></td></tr>
+<tr><td><strong>with</strong>: czym, jakim narzędziem</td><td><em>The door was opened <strong>with</strong> a key.</em></td></tr>
+<tr><td><strong>nic</strong>: nieważne albo nie wiadomo</td><td><em>The door was opened.</em></td></tr>
 </tbody></table></div>
-<hr class="lk-hr"/>
+<p>Nie dodawaj <em>by somebody, by people</em>. <em>English is spoken by people here</em> brzmi tak samo dziwnie jak „tu się mówi po angielsku przez ludzi”.</p>
 </section>
-<section id="dwa-dopelnienia">
-<div class="part-heading"><span class="part-num">7</span> Strona bierna z dwoma dopełnieniami</div>
-<p>Czasownik z dwoma dopełnieniami (np. <em>give, send, show, tell</em>) może mieć dwie strony biernej.</p>
+<section id="pytania">
+<div class="part-heading"><span class="part-num">5</span> Pytania i przeczenia</div>
+<p><em>Be</em> umie wszystko samo, bez <em>do</em> i <em>did</em>.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Strona czynna</th><th>Strona bierna (1)</th><th>Strona bierna (2)</th></tr></thead>
+<thead><tr><th></th><th>Zdanie</th><th>Pytanie</th><th>Przeczenie</th></tr></thead>
 <tbody>
-<tr><td><em>They gave him a prize.</em></td><td><em>He was given a prize.</em></td><td><em>A prize was given to him.</em></td></tr>
-<tr><td><em>She sent me a letter.</em></td><td><em>I was sent a letter.</em></td><td><em>A letter was sent to me.</em></td></tr>
+<tr><td>Present</td><td><em>It is made here.</em></td><td><strong><em>Is</strong> it made here?</em></td><td><em>It <strong>isn’t</strong> made here.</em></td></tr>
+<tr><td>Past</td><td><em>They were invited.</em></td><td><strong><em>Were</strong> they invited?</em></td><td><em>They <strong>weren’t</strong> invited.</em></td></tr>
+<tr><td>Future</td><td><em>It will be finished.</em></td><td><strong><em>Will</strong> it <strong>be</strong> finished?</em></td><td><em>It <strong>won’t be</strong> finished.</em></td></tr>
 </tbody></table></div>
-<p><strong>Zasada:</strong> podmiot zdania biernego to ta osoba, która dostaje, ale częściej słyszymy wersję z osobą jako podmiotem.</p>
-<hr class="lk-hr"/>
+<p>Pytanie ze słówkiem: <strong><em>When</strong> was this school <strong>built</strong>?</em> <strong><em>Where</strong> are these phones <strong>made</strong>?</em></p>
+</section>
+<section id="sens">
+<div class="part-heading"><span class="part-num">6</span> Wykład — kto tu właściwie działa?</div>
+<p>Najtrudniejsze zadania nie pytają o formę. Dają sześć zdań i każą <strong>samemu</strong> zauważyć, że potrzebna jest strona bierna. Pomaga jedno pytanie: <strong>czy podmiot to robi, czy ktoś robi to z nim?</strong></p>
+<ul>
+<li><em>The cat ______ the fish.</em> (eat) Kot je. Czynna: <em>ate</em>.</li>
+<li><em>The fish ______ by the cat.</em> (eat) Ryba nie je. Bierna: <em>was eaten</em>.</li>
+</ul>
+<p>Uważaj na polskie „się”. <em>Muzeum otwiera <strong>się</strong> o dziesiątej</em> to po angielsku <em>The museum opens at ten</em>, strona czynna. Ale <em>ryż je <strong>się</strong> w Azji</em> to <em>Rice is eaten in Asia</em>, bo ryż sam niczego nie zje.</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;bycbierna&quot;}"><div class="lk-fig-body"></div><figcaption>Czynna czy bierna?</figcaption></figure>
+<!-- OPIS: Sześć zdań, w których trzeba zdecydować, czy podmiot działa, czy coś się z nim dzieje: muzeum, zdjęcie, siostra robiąca zdjęcie, ryż, zwycięzca i nowa szkoła. Trzy odpowiedzi do wyboru, po kliknięciu poprawna forma i wyjaśnienie. Wniosek: o stronie decyduje sens zdania, a nie samo słowo by. -->
+<div class="card card-understand">
+<span class="card-label">W skrócie — trzy podpowiedzi w zdaniu</span>
+<p>Słowo <strong>by</strong> po luce. <strong>Rzecz</strong> jako podmiot: <em>letter, house, car</em>. Brak <strong>dopełnienia</strong> po luce: <em>The house ___ in 1990</em> kończy się od razu, więc dom był budowany.</p>
+</div>
+</section>
+<section id="parafraza">
+<div class="part-heading"><span class="part-num">7</span> Parafraza i tłumaczenie</div>
+<p>Na egzaminie strona bierna przydaje się w zadaniach otwartych. Pisz dokładnie: błąd w pisowni może kosztować punkt.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Polecenie</th><th>Odpowiedź</th></tr></thead>
+<tbody>
+<tr><td><em>Someone stole my phone.</em> <strong>WAS</strong> → <em>My phone ______.</em></td><td><em>was stolen</em></td></tr>
+<tr><td><em>They make this cheese in France.</em> <strong>IS</strong> → <em>This cheese ______ in France.</em></td><td><em>is made</em></td></tr>
+<tr><td>Ten most <em>(został zbudowany)</em> ______ in 1960.</td><td><em>was built</em></td></tr>
+<tr><td>Wyniki <em>(zostaną podane)</em> ______ on Friday.</td><td><em>will be given</em></td></tr>
+</tbody></table></div>
+<p><strong>Polskie podpowiedzi:</strong> „jest robiony, robi się” → <em>is/are</em>; „został zrobiony, zrobiono” → <em>was/were</em>; „zostanie zrobiony” → <em>will be</em>.</p>
 </section>
 <section id="klinika">
 <div class="part-heading"><span class="part-num">8</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>The window was broke.</em></td><td class="col-ok" data-label="Poprawa"><em>The window was broken.</em></td><td data-label="Dlaczego">Po be stoi III forma, a nie druga.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>The letters was sent.</em></td><td class="col-ok" data-label="Poprawa"><em>The letters were sent.</em></td><td data-label="Dlaczego">Wiele listów: were.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It will built next year.</em></td><td class="col-ok" data-label="Poprawa"><em>It will be built next year.</em></td><td data-label="Dlaczego">Po will brakuje be.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>This car made in Japan.</em></td><td class="col-ok" data-label="Poprawa"><em>This car is made in Japan.</em></td><td data-label="Dlaczego">Bez be samochód sam coś zrobił.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>Did the cake eaten?</em></td><td class="col-ok" data-label="Poprawa"><em>Was the cake eaten?</em></td><td data-label="Dlaczego">Pyta be, a nie did.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It was written from Tolkien.</em></td><td class="col-ok" data-label="Poprawa"><em>It was written by Tolkien.</em></td><td data-label="Dlaczego">„Przez” to by.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I was born by my mum in 2012.</em></td><td class="col-ok" data-label="Poprawa"><em>I was born in 2012.</em></td><td data-label="Dlaczego">By jest tu zbędne.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Strona bierna to czas przeszły.</p><p class="myth-ok"><span>Poprawnie</span>Może być w każdym czasie. O czasie mówi be.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Zdanie bierne musi mieć „by”.</p><p class="myth-ok"><span>Poprawnie</span>Zwykle go nie ma.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Trzeba umieć stronę bierną we wszystkich czasach.</p><p class="myth-ok"><span>Poprawnie</span>Na egzaminie wymagane są trzy.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">9</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Strona bierna</span><ul><li><span>wzór: be + III forma</span></li><li><span>czas niesie be</span><ul><li><span>is, are</span></li><li><span>was, were</span></li><li><span>will be</span></li></ul></li><li><span>wykonawca</span><ul><li><span>by: kto</span></li><li><span>with: czym</span></li><li><span>zwykle pominięty</span></li></ul></li><li><span>sygnały</span><ul><li><span>rzecz jest podmiotem</span></li><li><span>nic po luce</span></li><li><span>by</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">10</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–4)</span>
+<p>Uzupełnij luki czasownikiem z nawiasu w odpowiedniej formie.</p>
+<p>a) <em>The Eiffel Tower ______ (build) in 1889.</em></p>
+<p>b) <em>Tea ______ (grow) in India.</em></p>
+<p>c) <em>The party ______ (organise) next month by our class.</em></p>
+<p>d) <em>Mum ______ (make) this cake yesterday.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>was built</em>, b) <em>is grown</em>, c) <em>will be organised</em>, d) <em>made</em>, bo mama sama robi tort: strona czynna. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–3)</span>
+<p>Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa. Najwyżej 4 wyrazy.</p>
+<p>a) <em>Somebody cleans the classrooms every day.</em> <strong>ARE</strong> → <em>The classrooms ______ every day.</em></p>
+<p>b) <em>A famous artist painted this picture.</em> <strong>BY</strong> → <em>This picture ______ a famous artist.</em></p>
+<p>c) <em>They will not finish the bridge this year.</em> <strong>BE</strong> → <em>The bridge ______ this year.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>are cleaned</em>, b) <em>was painted by</em>, c) <em>won’t be finished</em> (<em>will not be finished</em>). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–3)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>This film ______ (został nakręcony) in Poland.</em></p>
+<p>b) <em>______ (Czy byłeś zaproszony) to the party?</em></p>
+<p>c) <em>These phones ______ (nie są produkowane) in Europe.</em></p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p>a) <em>was made</em> (<em>was shot, was filmed</em>), b) <em>Were you invited</em>, c) <em>are not made</em> (<em>aren’t produced</em>). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Ułóż zdania z podanych wyrazów. Dodaj, czego brakuje.</p>
+<p>a) <em>this / book / write / 2020</em></p>
+<p>b) <em>when / your / school / open / ?</em> (pytasz o datę otwarcia nowej szkoły)</p>
+<p>c) <em>English / speak / many countries</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>This book was written in 2020.</em> b) <em>When was your school opened?</em> c) <em>English is spoken in many countries.</em> Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Opisz w czterech zdaniach, jak powstaje pizza. Użyj strony biernej. Pomocne słowa: <em>mix, add, cover, bake, eat</em>.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>First, the flour and water are mixed. Then the dough is covered with tomato sauce and cheese is added. The pizza is baked in a hot oven. Finally, it is eaten in five minutes!</em> Po <strong>1 pkt</strong> za poprawne zdanie bierne.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">11</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Pozostałe czasy i czasowniki modalne <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Tych form <strong>nie ma</strong> na liście egzaminu ósmoklasisty, ale spotkasz je w tekstach i na konkursach.</p>
 <div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
+<thead><tr><th>Forma</th><th>Przykład</th></tr></thead>
 <tbody>
-<tr><td>❌ <em>The window was broke.</em></td><td>✅ <em>The window was broken.</em></td><td>V3 zamiast V2</td></tr>
-<tr><td>❌ <em>The door can opened.</em></td><td>✅ <em>The door can be opened.</em></td><td>po modalnym <em>be</em> + V3</td></tr>
-<tr><td>❌ <em>Cars are make here.</em></td><td>✅ <em>Cars are made here.</em></td><td>po <em>be</em> V3</td></tr>
-<tr><td>❌ <em>The letter was wrote.</em></td><td>✅ <em>The letter was written.</em></td><td>nieregularne V3</td></tr>
-<tr><td>❌ <em>It has been finish.</em></td><td>✅ <em>It has been finished.</em></td><td>po <em>been</em> V3</td></tr>
+<tr><td>Present Perfect</td><td><em>My bike <strong>has been stolen</strong>.</em></td></tr>
+<tr><td>Present Continuous</td><td><em>The room <strong>is being cleaned</strong>.</em></td></tr>
+<tr><td>can, must, should</td><td><em>It <strong>can be opened</strong> with a key.</em></td></tr>
+<tr><td>dwa dopełnienia</td><td><em>I <strong>was given</strong> a present.</em> = <em>A present <strong>was given</strong> to me.</em></td></tr>
 </tbody></table></div>
-<hr class="lk-hr"/>
+<p><strong>Zasada bez zmian:</strong> jest be w odpowiedniej formie i III forma.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Przekształć: a) <em>Someone has eaten my sandwich.</em> b) <em>You must finish the project by Friday.</em> c) <em>They are repairing our road.</em> d) <em>They showed us the castle.</em> (zacznij od <em>We</em>)</p>
+<p><strong>Rozwiązanie.</strong> a) <em>My sandwich has been eaten.</em> b) <em>The project must be finished by Friday.</em> c) <em>Our road is being repaired.</em> d) <em>We were shown the castle.</em></p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> w b) <em>by Friday</em> znaczy „do piątku”, a nie wykonawcę.</p>
+</div></details>
 </section>
-<section id="cwiczenia">
-<div class="part-heading"><span class="part-num">9</span> Ćwiczenia</div>
-<p><strong>Ćwiczenie 1 — zamień na stronę bierną:</strong></p>
-<ol>
-<li>They sell bread here.</li>
-<li>Someone stole my bike.</li>
-<li>They will announce the winner tomorrow.</li>
-<li>She has finished the report.</li>
-<li>Students must complete the form.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>Bread is sold here. · 2. My bike was stolen. · 3. The winner will be announced tomorrow. · 4. The report has been finished. · 5. The form must be completed by students.</li>
-</ol>
-<p></details></p>
-<p><strong>Ćwiczenie 2 — uzupełnij czasownikiem w nawiasie:</strong></p>
-<ol>
-<li>The bridge ______ (build) in 1990.</li>
-<li>English ______ (speak) in many countries.</li>
-<li>The room ______ (clean) right now.</li>
-<li>The keys ______ (lose).</li>
-<li>The task ______ (must / finish) before dinner.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>was built · 2. is spoken · 3. is being cleaned · 4. have been lost · 5. must be finished</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="test">
+<div class="part-heading"><span class="part-num">12</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Wiele domów i data z przeszłości."><h5>1. <em>These houses ______ in 1995.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">built</button><button type="button" class="quiz-opt" data-a="0">were built</button><button type="button" class="quiz-opt" data-a="1">was built</button><button type="button" class="quiz-opt" data-a="3">are built</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dziadek działa sam: strona czynna."><h5>2. <em>My grandfather ______ this chair.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">will be made</button><button type="button" class="quiz-opt" data-a="1">was made</button><button type="button" class="quiz-opt" data-a="0">made</button><button type="button" class="quiz-opt" data-a="2">is made</button></div></div><div class="quiz-q" data-ok="0" data-fb="will + be + III forma."><h5>3. <em>The new cinema ______ next spring.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">will opened</button><button type="button" class="quiz-opt" data-a="0">will be opened</button><button type="button" class="quiz-opt" data-a="3">is open</button><button type="button" class="quiz-opt" data-a="2">will open by</button></div></div><div class="quiz-q" data-ok="0" data-fb="Be przed podmiotem, III forma na końcu."><h5>4. Jak zapytasz, gdzie robi się te buty?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">Where are these shoes made?</button><button type="button" class="quiz-opt" data-a="3">Where are made these shoes?</button><button type="button" class="quiz-opt" data-a="1">Where do these shoes made?</button><button type="button" class="quiz-opt" data-a="2">Where these shoes are made?</button></div></div><div class="quiz-q" data-ok="0" data-fb="Klucz to narzędzie, a nie wykonawca."><h5>5. <em>The door was opened ______ an old key.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">from</button><button type="button" class="quiz-opt" data-a="0">with</button><button type="button" class="quiz-opt" data-a="3">of</button><button type="button" class="quiz-opt" data-a="1">by</button></div></div></div><div class="quiz-score" id="quizScore"></div>
 </section>
-<section id="e8">
-<div class="part-heading"><span class="part-num">10</span> Zadanie w formule E8</div>
-<p>Przekształć zdania na stronę bierną:</p>
-<ol>
-<li>They built this school in 1950.</li>
-<li>Someone has painted the fence.</li>
-<li>Anna will write the report.</li>
-<li>You can find the answer on page 5.</li>
-<li>She gave me a present.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>This school was built in 1950. · 2. The fence has been painted. · 3. The report will be written (by Anna). · 4. The answer can be found on page 5. · 5. I was given a present. (lub: A present was given to me.)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="misja">
-<div class="part-heading"><span class="part-num">11</span> Test końcowy — MISJA</div>
-<ol>
-<li>The letter ______ (write) yesterday.</li>
-<li>The bridge ______ (build) last year.</li>
-<li>The cake ______ (eat) now.</li>
-<li>The keys ______ (lose).</li>
-<li>The homework ______ (must / finish).</li>
-<li>The door can ______ (open) with this key.</li>
-<li>The package ______ (deliver) tomorrow.</li>
-<li>The window was ______ (break) by the wind.</li>
-</ol>
-<details><summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>was written · 2. was built · 3. is being eaten · 4. have been lost · 5. must be finished · 6. be opened · 7. will be delivered · 8. broken</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">13</span> Słownik</div>
+<dl><div class="def-item"><dt>passive voice</dt><dd>strona bierna</dd></div><div class="def-item"><dt>active voice</dt><dd>strona czynna</dd></div><div class="def-item"><dt>past participle</dt><dd>trzecia forma czasownika (V3)</dd></div><div class="def-item"><dt>be made of</dt><dd>być zrobionym z (materiału), np. of wood</dd></div><div class="def-item"><dt>be made in</dt><dd>być zrobionym w (miejscu), np. in Poland</dd></div><div class="def-item"><dt>be born</dt><dd>urodzić się</dd></div><div class="def-item"><dt>be called</dt><dd>nazywać się</dd></div><div class="def-item"><dt>steal, stole, stolen</dt><dd>kraść</dd></div><div class="def-item"><dt>build, built, built</dt><dd>budować</dd></div></dl>
 </section>
 <section id="fiszki">
-<div class="part-heading"><span class="part-num">12</span> Fiszki</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th></tr></thead>
-<tbody>
-<tr><td><em>be + V3</em></td><td>strona bierna</td></tr>
-<tr><td><em>is made</em></td><td>Present Simple, bierna</td></tr>
-<tr><td><em>was made</em></td><td>Past Simple, bierna</td></tr>
-<tr><td><em>will be made</em></td><td>Future Simple, bierna</td></tr>
-<tr><td><em>has been made</em></td><td>Present Perfect, bierna</td></tr>
-<tr><td><em>can be done</em></td><td>modalny + strona bierna</td></tr>
-<tr><td><em>by + wykonawca</em></td><td>kto wykonuje czynność</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
+<div class="part-heading"><span class="part-num">14</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Wzór strony biernej</span><span class="back">be + III forma</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">piecze się codziennie (bread)</span><span class="back">Bread is baked every day</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">zbudowano w 1990 (it)</span><span class="back">It was built in 1990</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">zostanie otwarty (it)</span><span class="back">It will be opened</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Skradziono mi rower</span><span class="back">My bike was stolen</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Czasy bierne na egzaminie</span><span class="back">Present, Past, Future Simple</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">kto? czym?</span><span class="back">by; with</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Czy to jest robione tutaj?</span><span class="back">Is it made here?</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Zostali zaproszeni</span><span class="back">They were invited</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">break: II i III forma</span><span class="back">broke, broken</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Urodziłem się w 2012</span><span class="back">I was born in 2012</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">zrobiony z drewna</span><span class="back">made of wood</span><span class="card-tag tag-understand">słownictwo</span></button><button class="flashcard" type="button"><span class="front">nazywa się Rex (the dog)</span><span class="back">The dog is called Rex</span><span class="card-tag tag-understand">słownictwo</span></button></div>
 </section>
 <section id="ciekawostki">
-<div class="part-heading"><span class="part-num">13</span> Ciekawostki</div>
-<ul>
-<li>Angielska strona bierna jest znacznie częstsza w tekstach naukowych i urzędowych niż w rozmowie.</li>
-<li>Strona bierna z <em>get</em> (<em>I got hurt</em>) jest bardziej potoczna i znaczy zwykle „zdarzyło się mi”.</li>
-<li>W niektórych tekstach technicznych używa się bierny z <em>be</em> + V3 nawet przy czynnościach, które robi sam system (<em>The file is saved automatically</em>).</li>
-</ul>
+<div class="part-heading"><span class="part-num">15</span> Mosty i ciekawostki</div>
+<p><strong>Polski:</strong> ten sam mechanizm, <em>Tomek zbił okno</em> i <em>Okno zostało zbite</em> (POL-D10, przekształcanie). <strong>Chemia i biologia:</strong> opisy doświadczeń po angielsku są bierne: <em>The water is heated</em>. Liczy się woda, a nie laborant.</p>
+<div class="card card-extra">
+<span class="card-label">Urodziłem się, czyli zostałem urodzony</span>
+<p><em>I was born</em> to strona bierna. Czasownik <em>bear</em> znaczy między innymi „rodzić”, więc dosłownie mówisz „zostałem urodzony”. Dlatego jest <em>was</em>, a nie <em>am</em>.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Mistakes were made</span>
+<p>„Popełniono błędy” to słynne zdanie polityków. Strona bierna pozwala przyznać się do błędu i nie powiedzieć, kto go zrobił.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Made in…</span>
+<p>Napisy <em>Made in Germany</em> wprowadzono w Wielkiej Brytanii w 1887 roku, żeby kupujący odróżniali towary zagraniczne od brytyjskich. Z ostrzeżenia zrobiła się reklama dobrej jakości.</p>
+</div>
 </section>
-<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L012.zaimki.html"><small>Poprzednia</small>Zaimki</a><a class="lk-nast" href="ANG.01.L014.zdania_warunkowe.html"><small>Następna</small>Zdania warunkowe (conditionals 0, 1, 2; warstwa 3)</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja L013 (tymczasowo) – Strona bierna • wersja robocza (numeracja do ustalenia) • 2026-10-15</p></footer>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">16</span> Źródła</div>
+<ul>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”, lista struktur i typy zadań (kopia na zspptaszkowa.gminagrybow.pl, odczyt 2026-12-23; streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>Ta sama lekcja w wersji roboczej z 2026-10-15: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
+</ul>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
+<ul>
+<li>Przebudowa od zera. Podstawą są trzy czasy z listy CKE. Present Perfect, Continuous, czasowniki modalne i dwa dopełnienia przeniesione do rozszerzenia. Dodane: wykład o wyborze strony, parafrazy, tłumaczenia, układanie zdań, test, słownik.</li>
+<li>Nowe klocki <code>ang-bierna</code> i <code>ang-wybor</code> (<code>ang_gramatyka.js</code>).</li>
+</ul>
+</details>
+</details>
+</section>
+<nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L012.zaimki.html"><small>Poprzednia</small>Zaimki</a><a class="lk-nast" href="ANG.01.L014.zdania_warunkowe.html"><small>Następna</small>Zdania warunkowe: jeśli to, to tamto</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
+<footer class="footer"><p>Język angielski · lekcja L013</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

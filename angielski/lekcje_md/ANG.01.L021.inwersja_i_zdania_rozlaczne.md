@@ -2,7 +2,8 @@
 kod: L021
 przedmiot: angielski
 tytul: Inwersja i zdania rozłączne (cleft sentences) — poziom olimpijski
-lead: Egzamin ósmoklasisty · warstwa olimpijska — Lekcja L021 (tymczasowo) – inwersja po wyrażeniach przeczących, zdania rozłączne It was… who / What… is
+lead: Rozszerzenie: tego tematu nie ma na liście egzaminu ósmoklasisty od 2025 roku. Najpierw zrób lekcje z listy, tę zostaw na konkurs albo liceum.
+plakietki: [[extra:ROZSZERZENIE]]
 stopka: Lekcja L021 (tymczasowo) – Inwersja i zdania rozłączne • wersja robocza (numeracja do ustalenia) • 2026-10-15
 zrodlo: materiał zbiorczy z uploadu 2026-10-15 (lekcja 24, plik bd9602d5), przebudowany na schemat kursu; część zdań z lekcji 31 (07aaa12f) pominięta jako duplikat
 stan: ROBOCZA — numeracja tymczasowa; poziom olimpijski; do W1 FULL

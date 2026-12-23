@@ -1,269 +1,349 @@
 ---
-kod: L014
-przedmiot: angielski
-tytul: Zdania warunkowe (conditionals 0, 1, 2; warstwa 3)
-lead: Egzamin ósmoklasisty · kompleksowe przygotowanie — Lekcja L014 (tymczasowo) – zdania warunkowe zero, pierwszy i drugi; trzeci okres w warstwie olimpijskiej
-stopka: Lekcja L014 (tymczasowo) – Zdania warunkowe • wersja robocza (numeracja do ustalenia) • 2026-10-15
-zrodlo: nowa lekcja wg planu audytu AUDYT_EN_kurs_2026-10-15 (pkt 3.2 braków); trzeci okres z propozycji L006, przypisany tu do warstwy olimpijskiej
-stan: ROBOCZA — numeracja tymczasowa; do W1 FULL (wykład, mini-wykłady, ciekawostki sprawdzić)
+kod: ANG-L014
+tytul: Zdania warunkowe: jeśli to, to tamto
+lead: Jeśli jutro będzie padać, zostaniemy w domu. Po polsku dwa razy czas przyszły, po angielsku tylko raz. Na tym polega cała sztuka.
+plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I PARAFRAZY]]
+zakres: egzamin ósmoklasisty od 2024/2025: zdania warunkowe typu 0 i I; typ II, III, unless i wish jako rozszerzenie
+powiazania: Present Simple (L002), Future Simple (L005), zdania czasowe (L024), strona bierna (L013), próbny egzamin (ANG-E01)
+poziom: E8 + rozszerzenie
+wymaga: Present Simple z końcówką -s, will i forma podstawowa
+opis: Typ 0 i typ I od zera, brak will po if, przecinek, if a when, polecenia w skutku, pytania, parafrazy, rozszerzenie z typem II i III, zadania z kluczem
+zrodla: Informator CKE z języka angielskiego od 2024/2025, wersja robocza tej lekcji z 2026-10-15
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-23; W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L014
 ---
 
-## Spis treści {#spis-tresci}
+::: minimum | Muszę umieć — 7 punktów
+1. Zdanie ma dwie części: **warunek** (z *if*) i **skutek**.
+2. **Typ 0**, zawsze prawda: *If you heat ice, it melts.*
+3. **Typ I**, możliwa przyszłość: *If it rains, we will stay at home.*
+4. Po *if* **nie ma will**, nawet gdy mowa o jutrze.
+5. *He, she, it* po *if* nadal ma **-s**: *if she calls*.
+6. Przecinek tylko wtedy, gdy *if* stoi **na początku**.
+7. **If** = nie wiem, czy. **When** = na pewno, pytanie tylko kiedy.
+:::
 
-1. Cel lekcji i test wstępny
-2. Wykład — co to jest zdanie warunkowe
-3. Okres zerowy — fakty i prawa
-4. Okres pierwszy — realna przyszłość
-5. Okres drugi — sytuacja nierealna
-6. Unless, as long as, provided that
-7. Klinika błędów
-8. Ćwiczenia
-9. Wish i if only
-9. Zadanie w formule E8
-10. Warstwa olimpijska — okres trzeci
-11. Test końcowy — MISJA
-12. Fiszki
-13. Ciekawostki
+## Pojęcia i oznaczenia {#pojecia}
 
----
-
-## 1 | Cel lekcji i test wstępny {#cel-test}
-
-Po tej lekcji będziesz potrafić:
-
-- rozpoznać typ zdania warunkowego po sensie,
-- zbudować zdanie z *if* w okresie zerowym, pierwszym i drugim,
-- stosować *unless* i *as long as*,
-- unikać błędu *will* po *if*.
-
-**Test wstępny:**
-
-1. If you heat water, it ______ (boil).
-2. If it rains tomorrow, we ______ (stay) at home.
-3. If I ______ (have) a million dollars, I would buy a house.
-4. Popraw: *If it will rain, we will stay at home.*
-5. Popraw: *If I would have time, I would help you.*
-
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-
-1. boils · 2. will stay · 3. had · 4. *If it rains tomorrow, we will stay at home.* · 5. *If I had time, I would help you.*
-
-</details>
-
----
-
-## 2 | Wykład — co to jest zdanie warunkowe {#wyklad}
-
-**Od zera.** Zdanie warunkowe składa się z dwóch części: **warunku** (zaczyna się od *if*) i **skutku** (to, co się wydarzy). Sposób zbudowania zależy od tego, czy sytuacja jest prawdziwa, możliwa w przyszłości, czy wyobrażona.
-
-| Okres | Sens | Schemat |
+| Słowo | Co znaczy | Przykład |
 |---|---|---|
-| zerowy | zawsze prawdziwe (fakty, prawa natury) | if + Present Simple, Present Simple |
-| pierwszy | realne w przyszłości | if + Present Simple, will + V1 |
-| drugi | nierealne w teraźniejszości | if + Past Simple, would + V1 |
-| trzeci (olimpijski) | nierealne w przeszłości | if + Past Perfect, would have + V3 |
+| **warunek** | co musi się stać | *If it rains* |
+| **skutek** | co wtedy nastąpi | *we will stay at home* |
+| **typ 0** | tak jest zawsze | fakty, przyzwyczajenia, instrukcje |
+| **typ I** | może się zdarzyć | plany, obietnice, ostrzeżenia |
+| **forma podstawowa** | czasownik bez końcówek | *go, be, have* |
 
-**Zasada:** po *if* nigdy nie stawiamy *will* ani *would* w zdaniu warunkowym (w warunku).
+## Przypomnienie {#przypomnienie}
 
-<details>
-<summary><strong>Mini-wykład — kolejność części</strong></summary>
+Uzupełnij: a) *She ______ (go) to school by bus.* b) *I think it ______ (be) cold tomorrow.*
 
-Zdanie może zaczynać się od części z *if* albo od skutku. Gdy zaczyna się od skutku, nie stawiamy przecinka: *We will stay at home if it rains.* Gdy zaczyna się od *if*, przecinek jest obowiązkowy: *If it rains, we will stay at home.*
+::: odp | Sprawdź
+a) *goes*, bo she. b) *will be*, przewidywanie. Te dwie formy wystarczą do całej lekcji.
+:::
 
-</details>
+## 1 | Wykład — kostki domina {#wyklad}
 
----
+Ustaw dwie kostki domina. Popychasz pierwszą, przewraca się druga. Pierwsza to **warunek**, druga to **skutek**. Bez pierwszej druga stoi.
 
-## 3 | Okres zerowy — fakty i prawa {#zero}
+Czasem domino działa **za każdym razem**. Podgrzewasz lód, lód się topi. Nie ma znaczenia, czy to wczoraj, dziś, czy za rok. Dlatego w obu częściach stoi zwykły Present Simple: *If you heat ice, it melts.* To jest **typ 0**.
 
-**Schemat:** if + Present Simple, Present Simple.
+Czasem domino dopiero **czeka**. Jutro może padać albo nie. Jeśli będzie, zostaniemy w domu. Skutek leży w przyszłości, więc dostaje *will*: *If it rains tomorrow, we will stay at home.* To jest **typ I**.
 
-| Przykład | Znaczenie |
+A co z deszczem? Też będzie jutro! Polak mówi „jeśli **będzie** padać”. Anglik uważa, że samo *if* i słowo *tomorrow* już wystarczą. Drugie *will* byłoby jak dwa szaliki na jednej szyi.
+
+::: karta basic | Dwa wzory
+**Typ 0:** *if* + Present Simple, Present Simple
+**Typ I:** *if* + Present Simple, *will* + forma podstawowa
+
+Część z *if* wygląda **tak samo**. Różni się tylko skutek.
+:::
+
+## 2 | Zobacz, jak to się składa {#model}
+
+@klocek ang-warunki {} | Wybierz typ i zamień kolejność
+@opis Trzy przyciski: typ 0 zawsze, typ I możliwe, typ II wyobrażone. Pod nimi zdanie złożone z dwóch klocków: niebieskiego warunku z if i zielonego skutku, z czerwonym przecinkiem między nimi. Przycisk Zamień kolejność przestawia części i wtedy przecinek znika. Drugi przycisk zmienia przykład. Niżej tłumaczenie, wzór i informacja, kiedy używa się danego typu. Wniosek: w typach 0 i I po if stoi Present Simple, a przecinek zależy od kolejności.
+
+::: karta warning | Końcówka -s nie znika
+*If Tom **comes**, I’ll tell him.* Przyszłość w znaczeniu, ale Present Simple w formie. Dla *he, she, it* potrzebne jest **-s**, a w przeczeniu **doesn’t**: *If he doesn’t come…*
+:::
+
+## 3 | Typ 0: tak jest zawsze {#typ0}
+
+| Do czego | Przykład |
 |---|---|
-| *If you heat water, it boils.* | Jeśli podgrzejesz wodę, zaczyna wrzeć. |
-| *If I don’t sleep, I feel tired.* | Jeśli nie śpię, czuję się zmęczony. |
-| *If it is cold, water freezes.* | Jeśli jest zimno, woda zamarza. |
+| prawa przyrody | *If you mix red and yellow, you get orange.* |
+| przyzwyczajenia | *If I drink coffee, I can’t sleep.* |
+| zasady i instrukcje | *If the light is red, you have to stop.* |
 
-**Ważne:** w okresie zerowym zamiast *if* można użyć *when*: *When you heat water, it boils.*
+**Test:** wstaw *when*. Jeśli sens się nie zmienia, to typ 0. *When you mix red and yellow, you get orange.* Pasuje.
 
----
+## 4 | Typ I: to się może zdarzyć {#typ1}
 
-## 4 | Okres pierwszy — realna przyszłość {#pierwszy}
-
-**Schemat:** if + Present Simple, will + V1.
-
-| Przykład | Znaczenie |
+| Do czego | Przykład |
 |---|---|
-| *If it rains tomorrow, we will stay at home.* | Jeśli jutro będzie padać, zostaniemy w domu. |
-| *If you study, you will pass the exam.* | Jeśli będziesz się uczyć, zdasz egzamin. |
-| *If she calls, I will answer.* | Jeśli zadzwoni, odbiorę. |
+| plan | *If the weather is good, we’ll go to the lake.* |
+| obietnica | *I’ll help you if you ask me.* |
+| ostrzeżenie | *If you touch it, you’ll burn your hand.* |
 
-**Ważne:** po *if* Present Simple, nawet gdy mówimy o przyszłości. ❌ *If it will rain…* ✅ *If it rains…*
+Zamiast *will* w skutku może stać:
 
----
+- **polecenie:** *If you see Kate, **tell** her about the party.*
+- **can, must, should:** *If you finish early, you **can go** home.*
 
-## 5 | Okres drugi — sytuacja nierealna {#drugi}
+**Pytania** tworzysz w skutku: *What **will you do** if it rains?* **Przeczenia** mogą być w każdej części: *If you **don’t** hurry, we **won’t** catch the train.*
 
-**Schemat:** if + Past Simple, would + V1.
+@klocek ang-wybor {t="warunki"} | Sześć luk
+@opis Sześć zdań warunkowych z luką i trzema odpowiedziami, na przykład If it … tomorrow, we’ll go to the lake (will be sunny, is sunny, was sunny). Po wyborze luka wypełnia się poprawną formą i widać wyjaśnienie, na końcu liczba trafień. W zestawie są też pytanie, przeczenie z doesn’t i polecenie w skutku. Wniosek: najpierw ustal, czy luka jest w warunku, czy w skutku.
 
-| Przykład | Znaczenie |
+## 5 | If czy when? {#when}
+
+- *If I win, I’ll buy a bike.* Może wygram, może nie.
+- *When I get home, I’ll call you.* Na pewno wrócę.
+
+*If I get home* brzmi niepokojąco, jakby groziło ci coś po drodze.
+
+Po *when* działa **ta sama zasada**: bez *will*. *When I **get** home*, a nie *When I will get home*. Tak samo po *before, after, as soon as* (lekcja L024).
+
+@klocek ang-wybor {t="gdy"} | If, when czy unless?
+@opis Cztery zdania do uzupełnienia słowem if, when albo unless: powrót do domu, wygrana w konkursie, taksówka i koniec filmu. Po wyborze pojawia się wyjaśnienie. Wniosek: when oznacza pewność, if niepewność, a unless znaczy jeśli nie.
+
+::: karta understand | W skrócie — pytanie kontrolne
+Czy to się wydarzy na pewno? **Tak:** when. **Nie wiadomo:** if.
+:::
+
+## 6 | Pułapka „jeśli będzie” {#pulapka}
+
+W zadaniu z tłumaczeniem polskie zdanie podpowiada błąd.
+
+| Po polsku | Po angielsku |
 |---|---|
-| *If I had a million dollars, I would buy a house.* | Gdybym miał milion dolarów, kupiłbym dom. |
-| *If she lived closer, she would visit us often.* | Gdyby mieszkała bliżej, odwiedzałaby nas często. |
-| *If I were you, I would apologise.* | Na twoim miejscu przeprosiłbym. |
+| jeśli **będę** miał czas | *if I **have** time* |
+| jeśli **przyjdziesz** | *if you **come*** |
+| jeśli nie **będzie** padać | *if it **doesn’t rain*** |
+| jeśli **będziesz** grzeczny | *if you **are** good* |
 
-**Ważne:** w *if I were* używamy *were* dla wszystkich osób (formalnie i powszechnie). Po *if* Past Simple, a nie *would*.
+Zanim napiszesz, zakryj palcem słowo *if* i sprawdź, czy obok niego nie stoi *will*.
 
-<details>
-<summary><strong>Mini-wykład — dlaczego „had”, a nie „have”?</strong></summary>
-
-W okresie drugim czasownik cofa się o jeden krok, żeby pokazać dystans od rzeczywistości. *Have* w teraźniejszości jest prawdziwe, *had* mówi „gdyby”. To ten sam mechanizm co w mowie zależnej: forma przeszła sygnalizuje, że sytuacja nie jest faktem.
-
-</details>
-
----
-
-## 6 | Unless, as long as, provided that {#inne}
-
-| Spójnik | Znaczenie | Przykład |
-|---|---|---|
-| unless | chyba że, o ile nie | *Unless you hurry, you will miss the bus.* |
-| as long as | pod warunkiem, że | *You can go as long as you come back by ten.* |
-| provided that | pod warunkiem, że (formalnie) | *Provided that the weather is good, we will go.* |
-
-**Ważne:** *unless* już zawiera przeczenie, więc nie dodajemy *not*. ❌ *Unless you don’t hurry…* ✅ *Unless you hurry…*
-
----
+::: karta warning | „If” w znaczeniu „czy”
+*I don’t know **if** he will come.* Tu *if* znaczy „czy”, to nie jest warunek, więc *will* jest poprawne. Sprawdzian: podstaw „czy”. Pasuje? Wtedy zasada z tej lekcji nie działa.
+:::
 
 ## 7 | Klinika błędów {#klinika}
 
-| Błąd | Poprawnie | Dlaczego? |
-|---|---|---|
-| ❌ *If it will rain, we will stay.* | ✅ *If it rains, we will stay.* | po *if* Present Simple |
-| ❌ *If I would have time, I would help.* | ✅ *If I had time, I would help.* | po *if* Past Simple |
-| ❌ *If I was you, …* | ✅ *If I were you, …* | *were* w okresie drugim |
-| ❌ *Unless you don’t hurry…* | ✅ *Unless you hurry…* | *unless* już przeczy |
-| ❌ *If you will study, you will pass.* | ✅ *If you study, you will pass.* | *will* nie w warunku |
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| *If it will rain, we’ll stay.* | *If it rains, we’ll stay.* | Po if nie ma will. |
+| *If she call, I’ll answer.* | *If she calls, I’ll answer.* | She: końcówka -s. |
+| *If you study, you will to pass.* | *If you study, you will pass.* | Po will forma bez to. |
+| *We’ll go, if it’s sunny.* | *We’ll go if it’s sunny.* | If w środku: bez przecinka. |
+| *When I’ll be home, I’ll call.* | *When I’m home, I’ll call.* | Po when też bez will. |
+| *If I will have time…* | *If I have time…* | Kalka z polskiego. |
+| *What you will do if…?* | *What will you do if…?* | Szyk pytania. |
+:::
 
----
+::: mity
+Typ 0 i typ I znaczą to samo. || Typ 0 mówi, jak jest zawsze, typ I, co się stanie tym razem.
+„If” musi stać na początku. || Może stać w środku, wtedy znika przecinek.
+Na egzaminie są wszystkie typy. || Wymagane są tylko typ 0 i typ I.
+:::
 
-## 8 | Ćwiczenia {#cwiczenia}
+## 8 | Mapa pojęć {#mapa}
 
-**Ćwiczenie 1 — okres zerowy:** dopisz zakończenie.
+::: drzewo
+- Zdania warunkowe
+  - typ 0
+    - Present, Present
+    - fakty, instrukcje
+  - typ I
+    - Present, will
+    - polecenie, can, must
+  - po if
+    - bez will
+    - końcówka -s
+  - przecinek
+    - if na początku: tak
+    - if w środku: nie
+  - if a when
+    - może
+    - na pewno
+:::
 
-1. If you cool water to zero degrees, it ______ (freeze).
-2. If I don’t eat, I ______ (feel) hungry.
+## 9 | Zadania {#zadania}
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+::: karta exam | Zadanie 1 (0–4)
+Uzupełnij luki czasownikami z nawiasów w odpowiedniej formie.
 
-1. freezes · 2. feel
+a) *If you ______ (not / water) plants, they die.*
 
-</details>
+b) *We ______ (miss) the film if the bus is late.*
 
-**Ćwiczenie 2 — okres pierwszy:**
+c) *If my brother ______ (find) your keys, he’ll call you.*
 
-1. If it rains, we ______ (stay) home.
-2. If you study, you ______ (pass) the exam.
-3. If she calls, I ______ (answer).
+d) *What will you say if she ______ (ask) you about it?*
+:::
+::: odp | Rozwiązanie
+a) *don’t water*, b) *will miss*, c) *finds*, d) *asks*. Po **1 pkt**. W c) i d) najczęściej ginie -s.
+:::
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+::: karta exam | Zadanie 2 (0–3)
+Przetłumacz fragmenty w nawiasach.
 
-1. will stay · 2. will pass · 3. will answer
+a) *______ (Jeśli nie będzie padać), we’ll have a barbecue.*
 
-</details>
+b) *If you feel ill, ______ (zostań) at home.*
 
-**Ćwiczenie 3 — okres drugi:**
+c) *I’ll show you the photos ______ (kiedy wrócę).*
+:::
+::: odp | Przykładowe rozwiązanie
+a) *If it doesn’t rain*, b) *stay*, c) *when I come back* (*when I get back, when I return*). Po **1 pkt**.
+:::
 
-1. If I ______ (have) a million dollars, I would buy a house.
-2. If she ______ (live) closer, she would visit us often.
-3. If I ______ (be) you, I would apologise.
+::: karta exam | Zadanie 3 (0–3)
+Uzupełnij drugie zdanie tak, żeby znaczyło to samo. Użyj podanego słowa. Najwyżej 4 wyrazy.
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+a) *Hurry up or you will be late.* **DON’T** → *If ______, you will be late.*
 
-1. had · 2. lived · 3. were
+b) *Maybe Sam will come. Then we’ll play cards.* **COMES** → *We’ll play cards ______.*
 
-</details>
+c) *Water changes into ice at 0°C.* **GET** → *If you cool water to 0°C, ______ ice.*
+:::
+::: odp | Rozwiązanie
+a) *you don’t hurry*, b) *if Sam comes*, c) *you get*. Po **1 pkt**.
+:::
 
----
+::: karta exam | Zadanie 4 (0–2)
+Ułóż zdania z podanych wyrazów. Dodaj, czego brakuje.
 
-## 9 | Wish i if only {#wish}
+a) *if / she / be / tired / she / go / to bed / early* (zawsze tak robi)
 
-**Wish** i **if only** wyrażają życzenie, którego nie da się spełnić teraz lub nie da się cofnąć w przeszłości.
+b) *I / buy / ice cream / if / it / be / hot / tomorrow*
+:::
+::: odp | Rozwiązanie
+a) *If she is tired, she goes to bed early.* b) *I will buy ice cream if it is hot tomorrow.* Po **1 pkt**.
+:::
 
-| Typ | Schemat | Przykład |
-|---|---|---|
-| teraz (nierealne) | wish + Past Simple | *I wish I had more time.* (nie mam) |
-| przeszłość (żal) | wish + Past Perfect | *I wish I hadn’t said that.* |
-| mocne życzenie | if only + Past Simple / Past Perfect | *If only I could fly!* / *If only I had listened.* |
+::: karta exam | Zadanie 5 (0–4)
+Kolega z Anglii przyjeżdża do ciebie na weekend. Napisz mu cztery zdania o planach: dwa, jeśli będzie ładnie, i dwa, jeśli będzie padać.
+:::
+::: odp | Przykładowe rozwiązanie
+*If the weather is nice, we’ll ride our bikes to the forest. If it’s really hot, we can swim in the lake. If it rains, I’ll teach you a Polish card game. We’ll also bake a cake if you like cooking.* Po **1 pkt** za poprawne zdanie warunkowe.
+:::
 
-**Ważne:** po *wish* dla własnej sytuacji nie używamy *would*. ❌ *I wish I would have more time.* ✅ *I wish I had more time.* *Would* ma sens przy cudzym zachowaniu: *I wish you would stop.*
+## 10 | Rozszerzenie i konkurs {#konkurs}
 
-## 10 | Zadanie w formule E8 {#e8}
+::: adv | Typ II: gdyby | konkurs
+Typu II **nie ma** na liście egzaminu ósmoklasisty, ale przydaje się w rozmowie i na konkursach. Mówi o tym, co wyobrażone.
 
-Dokończ zdania, stosując właściwy okres:
+*If + Past Simple, would + forma podstawowa*
 
-1. If you heat ice, it ______ (melt).
-2. If it snows tomorrow, we ______ (go) skiing.
-3. If I ______ (win) the lottery, I would travel the world.
-4. Unless you ______ (hurry), you will be late.
-5. You can go out as long as you ______ (be) home by nine.
+*If I **had** a boat, I **would sail** to Sweden.* Nie mam łodzi. Forma przeszła nie oznacza tu przeszłości, tylko **odległość od rzeczywistości**.
 
-<details><summary><strong>Odpowiedzi</strong></summary>
+Rada: *If I **were** you, I would tell her.* Na twoim miejscu powiedziałbym jej. W tym zwrocie staranny angielski używa *were*, nie *was*.
+:::
 
-1. melts · 2. will go · 3. won · 4. hurry · 5. are
+::: adv | Unless, as long as, wish i typ III | konkurs
+- ***Unless*** = jeśli nie: *Unless you hurry, you’ll be late.* Bez drugiego *not*.
+- ***As long as*** = pod warunkiem że: *You can go as long as you’re back by nine.*
+- ***I wish I had** more time.* Szkoda, że nie mam.
+- **Typ III**, żal o przeszłość: *If I **had known**, I **would have come**.* Gdybym był wiedział, przyszedłbym.
+:::
 
-</details>
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Dopisz drugie zdanie o tym samym znaczeniu: a) *I don’t have a car, so I can’t drive you.* → *If I…* b) *You should apologise.* → *If I were…* c) *Come early or you won’t get a seat.* → *Unless…* d) *I didn’t study, so I failed.* → *If I…*
 
----
+**Rozwiązanie.** a) *If I had a car, I could drive you.* b) *If I were you, I would apologise.* c) *Unless you come early, you won’t get a seat.* d) *If I had studied, I wouldn’t have failed.*
 
-## 11 | Warstwa olimpijska — okres trzeci {#trzeci}
+**Punktacja:** po 1 pkt. **Pułapka:** w a) i d) zmienia się znak: *nie mam* zamienia się w *gdybym miał*.
+:::
 
-**Schemat:** if + Past Perfect, would have + V3.
+## 11 | Test {#test}
 
-| Przykład | Znaczenie |
-|---|---|
-| *If I had known, I would have come.* | Gdybym wiedział, przyszedłbym. |
-| *If she had studied, she would have passed.* | Gdyby się uczyła, zdałaby. |
+::: test
+? *If Kate ______ the bus, she’ll take a taxi.*
++ misses
+- will miss
+- miss
+- missed
+! Po if Present Simple, a Kate to she.
+? *If you ______ water, it boils.*
++ heat
+- will heat
+- heated
+- heats
+! Fakt, typ 0.
+? W którym zdaniu przecinek jest poprawny?
++ If I’m free, I’ll visit you.
+- I’ll visit you, if I’m free.
+- If, I’m free I’ll visit you.
+- I’ll, visit you if I’m free.
+! Przecinek stoi, gdy zdanie zaczyna się od if.
+? *______ the lesson ends, I’ll show you my new phone.*
++ When
+- If
+- Unless
+- Will
+! Lekcja na pewno się skończy.
+? „Jeśli będę miał czas, zadzwonię”.
++ If I have time, I’ll call.
+- If I will have time, I’ll call.
+- If I’ll have time, I call.
+- If I have time, I call you tomorrow will.
+! Jedno will, w skutku.
+:::
 
-**Ważne:** okres trzeci dotyczy przeszłości, której już nie zmienimy. Inwersja w tym okresie została omówiona w lekcji L021.
+## 12 | Słownik {#slownik}
 
----
-
-## 12 | Test końcowy — MISJA {#misja}
-
-1. If you cool water to zero, it ______ (freeze).
-2. If it rains tomorrow, we ______ (stay) home.
-3. If I ______ (have) time, I would help.
-4. Unless you ______ (hurry), you will be late.
-5. If I ______ (be) you, I would apologise.
-6. If you study, you ______ (pass).
-7. If she ______ (know), she would come.
-8. If I had known, I would ______ (come).
-
-<details><summary><strong>Odpowiedzi</strong></summary>
-
-1. freezes · 2. will stay · 3. had · 4. hurry · 5. were · 6. will pass · 7. knew · 8. have come
-
-</details>
-
----
+::: slownik
+conditional :: zdanie warunkowe
+if :: jeśli, jeżeli (a także: czy)
+when :: kiedy, gdy (na pewno)
+as soon as :: jak tylko
+hurry up :: pospiesz się
+be late for :: spóźnić się na
+miss the bus :: spóźnić się na autobus
+stay at home :: zostać w domu
+weather forecast :: prognoza pogody
+:::
 
 ## 13 | Fiszki {#fiszki}
 
-| Przód | Tył |
-|---|---|
-| *if + Present Simple, Present Simple* | okres zerowy: fakty |
-| *if + Present Simple, will + V1* | okres pierwszy: realna przyszłość |
-| *if + Past Simple, would + V1* | okres drugi: nierealne teraz |
-| *if + Past Perfect, would have + V3* | okres trzeci: nierealne w przeszłości |
-| *unless* | chyba że |
-| *as long as / provided that* | pod warunkiem, że |
+::: fiszki
+Wzór typu 0 | if + Present Simple, Present Simple | basic:podstawa
+Wzór typu I | if + Present Simple, will + forma podstawowa | basic:podstawa
+Typy na egzaminie | 0 i I | exam:egzamin
+jeśli będzie padać | if it rains | exam:pułapka
+jeśli będę miał czas | if I have time | exam:pułapka
+kiedy wrócę do domu | when I get home | exam:pułapka
+Przecinek, gdy if jest w środku | nie | exam:egzamin
+if a when | może; na pewno | understand:rozumienie
+Co zrobisz, jeśli przegrasz? | What will you do if you lose? | basic:podstawa
+Jeśli zobaczysz Kate, powiedz jej | If you see Kate, tell her | basic:podstawa
+If I were you | na twoim miejscu | extra:konkurs
+unless | jeśli nie, chyba że | extra:konkurs
+:::
 
----
+## 14 | Mosty i ciekawostki {#ciekawostki}
 
-## 14 | Ciekawostki {#ciekawostki}
+**Informatyka:** programy też składają się z *if*: *if score > 10, show „You win”*. Komputer sprawdza warunek i wykonuje skutek. **Fizyka i chemia:** prawa przyrody to gotowe zdania typu 0. **Matematyka:** „jeżeli…, to…” to budowa twierdzenia.
 
-- Okres zerowy może używać *when* zamiast *if* bez zmiany znaczenia, np. *When you heat water, it boils.*
-- *If I were you* to jeden z najczęstszych zwrotów w języku angielskim i jest stałym wyrażeniem doradzania.
-- W mowie potocznej słychać *If I was*, ale w zdaniach egzaminacyjnych trzymaj się *were*.
+::: karta extra | An apple a day
+Angielskie przysłowie *An apple a day keeps the doctor away* („jedno jabłko dziennie trzyma lekarza z daleka”) to ukryty typ 0: *If you eat an apple every day, you don’t need a doctor.*
+:::
+
+::: karta extra | Jedno słowo od Sparty
+Podobno król Macedonii zagroził Spartanom: „Jeśli wejdę do waszego kraju, zniszczę wasze miasto”. Odpowiedzieli jednym słowem: „Jeśli”. Od nazwy ich krainy, Lakonii, mówimy, że ktoś odpowiada lakonicznie.
+:::
+
+::: karta extra | Prawo Murphy’ego
+*If anything can go wrong, it will.* „Jeśli coś może pójść źle, to pójdzie”. Żartobliwe prawo przypisuje się amerykańskiemu inżynierowi, który nazywał się Edward Murphy.
+:::
+
+## 15 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025”: na liście struktur są tylko typy 0 i I (kopia na zspptaszkowa.gminagrybow.pl, odczyt 2026-12-23; streszczenie w `angielski/plany/ZAKRES_CKE_2025.md`).
+- Ta sama lekcja w wersji roboczej z 2026-10-15: `angielski/plany/niewykorzystane/`.
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-23
+
+- Przebudowa od zera. Podstawą są typy 0 i I. Typ II, III, unless, as long as i wish przeniesione do rozszerzenia. Dodane: if a when, if w znaczeniu „czy”, polecenie w skutku, tłumaczenia, parafrazy, układanie zdań, test, słownik.
+- Nowe klocki `ang-warunki` i zestawy `warunki`, `gdy` w `ang-wybor` (`ang_gramatyka.js`).

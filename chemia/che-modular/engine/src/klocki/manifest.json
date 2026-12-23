@@ -100,7 +100,8 @@
     "pol_korekta.js": "polski: lek-scena (jedna scena, trzy tematy), pis-korekta (znajdź błędy w tekście); t = rozprawka | opowiadanie | jezyk",
     "pol_czytanie.js": "polski: czytanie — czyt-dowod (wskaż zdanie-dowód), czyt-skrot (wykreśl szczegóły), czyt-luki (streszczenie z lukami)",
     "pol_dane.js": "polski: czyt-dane — wykres z uciętą osią, suma a średnia na dzień",
-    "pol_wynik.js": "polski: pis-wynik — karta punktów po arkuszu z diagnozą"
+    "pol_wynik.js": "polski: pis-wynik — karta punktów po arkuszu z diagnozą",
+    "ang_gramatyka.js": "angielski: ang-bierna, ang-warunki, ang-wybor (luki z wyjaśnieniem; zestawy bierna, bycbierna, warunki, gdy)"
   },
   "lekcje": {
     "P01": [
@@ -954,6 +955,18 @@
       "pomocnicze.js",
       "ui_klocki.js",
       "pol_wynik.js"
+    ],
+    "ANG-L013": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js"
+    ],
+    "ANG-L014": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js"
     ]
   },
   "css": [
