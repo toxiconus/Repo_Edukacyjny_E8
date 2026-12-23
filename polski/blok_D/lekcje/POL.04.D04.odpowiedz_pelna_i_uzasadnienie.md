@@ -4,7 +4,7 @@ tytul: Odpowiedź, która dostaje punkt: „wyjaśnij” i „uzasadnij”
 lead: Wiele punktów przepada, choć uczeń znał odpowiedź. Zabrakło jednego zdania: skąd to wiem i co z tego wynika.
 plakietki: [[basic:E8]] [[understand:ZADANIA OTWARTE]] [[exam:CZĘŚĆ PIERWSZA]]
 zakres: podstawa programowa: czytanie utworów i tekstów, wyszukiwanie informacji, wnioskowanie, argumentowanie, cytat i parafraza; zadania otwarte krótkiej odpowiedzi
-powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), rozprawka (D05), krótkie formy (D09), lektura jako dowód (D11), próbny egzamin (E01)
+powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), rozprawka (D05), krótkie formy (D09), lektura jako dowód (D11), próbny egzamin (E01), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: czytanie ze zrozumieniem (D01)
 opis: Rozbiór polecenia, czasowniki operacyjne, wzór odpowiedzi z uzasadnieniem, cytat i parafraza, porównanie dwóch tekstów, granice wnioskowania, ocenianie odpowiedzi, zadania z kluczem
@@ -319,6 +319,7 @@ Psychologowie nazywają tak zjawisko, w którym ktoś, kto coś wie, nie umie so
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0. Przeniesione: czasowniki polecenia, trzy poziomy odpowiedzi (podpisy pod zdjęciami), cytat i parafraza, ograniczenia polecenia, tekst o kiermaszu, przykład z biblioteką (następstwo a przyczyna). Dodane: wykłady, lektura jako dowód, zadania z punktacją, test, fiszki, słownik.
 - Zestaw `odpowiedz` w klocku `pis-ocena`.
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D04.odpowiedz_pelna_i_uzasadnienie_v3.0.md`.

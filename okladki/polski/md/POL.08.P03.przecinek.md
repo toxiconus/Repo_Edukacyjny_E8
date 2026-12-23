@@ -4,7 +4,7 @@ tytul: Przecinek bez zgadywania: znajdź orzeczenia
 lead: Przecinka nie stawia się tam, gdzie bierzesz oddech. Stawia się go na granicy zdań. Kto umie znaleźć orzeczenia, ten umie postawić większość przecinków.
 plakietki: [[basic:E8]] [[understand:INTERPUNKCJA]] [[exam:WYPRACOWANIE]]
 zakres: podstawa programowa: interpunkcja (przecinek w zdaniu pojedynczym i złożonym, przy imiesłowach, w wyliczeniu i przy wołaczu)
-powiazania: zdania współrzędne (G15), zdania podrzędne (G16), imiesłowy (G06), zapis dialogu (D06), ortografia (P01), korekta (D12)
+powiazania: zdania współrzędne (G15), zdania podrzędne (G16), imiesłowy (G06), zapis dialogu (D06), ortografia (P01), korekta (D12), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: rozpoznawanie orzeczenia (G12) i spójnika (G09)
 opis: Metoda orzeczeń, spójniki z przecinkiem i bez, zdania z „który”, imiesłowowy równoważnik zdania, pułapki, stawianie przecinków dotknięciem, zadania z kluczem
@@ -331,5 +331,6 @@ W starych tekstach przecinki stawiano częściej według mowy, czyli tam, gdzie 
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Pełna lekcja zamiast wstępnej: metoda orzeczeń, dwie listy spójników, pułapki, zadania z punktacją, test, fiszki, słownik. Zachowane wszystkie zagadnienia ze szkicu: współrzędne, podrzędne, „który”, imiesłowy, wyliczenia, mimo że, niż, wołacz.
 - Nowy klocek `pis-przecinek` (pięć zestawów, 23 przykłady).

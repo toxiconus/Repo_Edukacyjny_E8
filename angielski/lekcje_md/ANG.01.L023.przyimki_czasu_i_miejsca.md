@@ -4,7 +4,7 @@ tytul: Przyimki czasu i miejsca: in, on, at i cała reszta
 lead: „W poniedziałek, w lipcu, w domu”: po polsku ciągle „w”, po angielsku za każdym razem inaczej. Na szczęście stoi za tym prosty obraz.
 plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I TŁUMACZENIA]]
 zakres: egzamin ósmoklasisty od 2024/2025: przyimki miejsca, kierunku, czasu, sposobu oraz po wybranych czasownikach i przymiotnikach
-powiazania: przedimki (L009), Present Perfect z for i since (L003), there is (L025), zdania czasowe (L024), phrasal verbs (L007)
+powiazania: przedimki (L009), Present Perfect z for i since (L003), there is (L025), zdania czasowe (L024), phrasal verbs (L007), więcej ćwiczeń z kluczem (L030)
 poziom: E8 + rozszerzenie
 wymaga: dni tygodnia, miesiące, godziny
 opis: Przyimki in, on, at w czasie i miejscu, model piłki i pudełka, for i since, during, by i until, kierunek i środki transportu, przyimki po czasownikach i przymiotnikach, zadania z kluczem
@@ -356,5 +356,6 @@ Jedno z wyjaśnień, dlaczego mówi się *on a bus*, sięga dawnych pojazdów: n
 
 ## LOG ZMIAN — 2026-12-23
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **ANG-L030**.
 - Przebudowa od zera. Zakres poszerzony o to, czego brakowało wobec informatora: kierunek, środki transportu, przyimki po czasownikach i przymiotnikach, pozostałe przyimki miejsca. Dodane: modele, test, zadania egzaminacyjne, słownik.
 - Nowy klocek `ang-przyimki` (`ang_male_slowa.js`), zestawy `czas`, `okres`, `miejsce` w `ang-wybor`.

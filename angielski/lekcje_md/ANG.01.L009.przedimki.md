@@ -4,7 +4,7 @@ tytul: Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł
 lead: Po polsku mówisz „widzę psa” i już. Anglik chce jeszcze wiedzieć: jakiegoś czy tego? Trzy pytania wystarczą, żeby prawie zawsze trafić.
 plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I TŁUMACZENIA]]
 zakres: egzamin ósmoklasisty od 2024/2025: przedimek nieokreślony, określony i zerowy; nazwy geograficzne jako rozszerzenie
-powiazania: rzeczownik policzalny i niepoliczalny (L008), stopniowanie przymiotników (L010), there is i some, any (L025), przyimki (L023)
+powiazania: rzeczownik policzalny i niepoliczalny (L008), stopniowanie przymiotników (L010), there is i some, any (L025), przyimki (L023), więcej ćwiczeń z kluczem (L030)
 poziom: E8 + rozszerzenie
 wymaga: liczba pojedyncza i mnoga rzeczownika
 opis: a, an, the i brak przedimka od zera, drzewo decyzji, dźwięk zamiast litery, stałe wyrażenia, go to school a go to the school, nazwy geograficzne, zadania z kluczem
@@ -341,5 +341,6 @@ Dawniej mówiono *a napron*. Ludzie źle dzielili wyrazy i zrobiło się *an apr
 
 ## LOG ZMIAN — 2026-12-23
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **ANG-L030**.
 - Przebudowa od zera: drzewo decyzji zamiast długiej listy reguł. Przeniesione: dźwięk a litera, zawody, pierwsze i drugie wspomnienie, stałe połączenia, school i the school, nazwy geograficzne (do rozszerzenia), najczęstsze błędy Polaków. Dodane: test, zadania w formie egzaminacyjnej, słownik.
 - Nowy klocek `ang-przedimek` (`ang_male_slowa.js`), zestawy `przedimki` i `dzwiek` w `ang-wybor`.

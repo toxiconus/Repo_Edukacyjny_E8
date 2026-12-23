@@ -4,7 +4,7 @@ tytul: Opowiadanie na egzamin: bohater lektury, akcja, puenta
 lead: Dobre opowiadanie nie potrzebuje smoków ani wybuchów. Potrzebuje bohatera, który czegoś chce, przeszkody i decyzji. Reszta to sześć elementów z listy.
 plakietki: [[basic:E8]] [[understand:PISANIE]] [[exam:20 PUNKTÓW]]
 zakres: podstawa programowa: tworzenie wypowiedzi (opowiadanie twórcze), narrator, akcja, elementy świata przedstawionego; druga część arkusza, wypracowanie twórcze
-powiazania: rozprawka (D05), kontrola języka (D12), karty lektur (K00), Mały Książę (K09), Zemsta (K06), próbny egzamin (E01)
+powiazania: rozprawka (D05), kontrola języka (D12), karty lektur (K00), Mały Książę (K09), Zemsta (K06), próbny egzamin (E01), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: znajomość co najmniej dwóch lektur obowiązkowych z klas VII–VIII
 opis: Punktacja opowiadania, dziesięć elementów twórczych, plan akcji, narrator, dialog i jego zapis, bohater lektury w fabule, wzorcowe opowiadanie z komentarzem, warsztat pisania
@@ -385,6 +385,7 @@ Zachowane rękopisy pokazują, że nawet najsłynniejsi autorzy zmieniali zdania
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Przebudowa wersji 3.0: dodane oficjalne kryteria i lista dziesięciu elementów, bohater lektury obowiązkowej (stary model go nie miał, więc na egzaminie dostałby 0 punktów), zapis dialogu, wykłady, zadania z kluczem, warsztat, test, fiszki, słownik. Stara wersja zachowana w `polski/niewykorzystane/POL.04.D06.opowiadanie_tworcze_v3.0.md`.
 - Przeniesione: cel, przeszkoda, stawka i decyzja, przypadkowy ratunek jako błąd, funkcja dialogu, punkt widzenia narratora.
 - Klocki `pis-model`, `pis-ocena`, `pis-warsztat` (plik `pol_wypracowanie.js`).

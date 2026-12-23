@@ -4,7 +4,7 @@ tytul: Ortografia na egzaminie: „nie”, „by”, wielkie litery i zasady z 2
 lead: Od stycznia 2026 roku piszemy „nienajlepszy” i „Plac Zbawiciela”. Zobacz, co się zmieniło, co zostało po staremu i jak uzasadnić pisownię w zadaniu.
 plakietki: [[basic:E8]] [[understand:ORTOGRAFIA]] [[exam:ZASADY 2026]]
 zakres: podstawa programowa: pisownia „nie” z różnymi częściami mowy, wielka i mała litera, pisownia łączna i rozdzielna, uzasadnianie pisowni; zmiany Rady Języka Polskiego od 1.01.2026
-powiazania: imiesłowy (G06), przysłówek (G07), przymiotnik (G03), przecinek (P03), rozprawka (D05), korekta (D12)
+powiazania: imiesłowy (G06), przysłówek (G07), przymiotnik (G03), przecinek (P03), rozprawka (D05), korekta (D12), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: rozpoznawanie części mowy (L007)
 opis: Pisownia „nie” z częściami mowy, cząstka „by”, wielkie litery, lista zmian ortografii od 2026 roku, zasady oceniania w okresie przejściowym, uzasadnianie pisowni rz, ó, ż, ch
@@ -346,6 +346,7 @@ Litera ó oznaczała dawniej długie o. Z czasem zaczęto wymawiać je jak u, al
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Jedna pełna lekcja zamiast dwóch wstępnych (P01 „nie” i P02 zasady 2026).
 - Uwzględnione wycofanie zmiany w nazwach geograficznych (komunikat RJP z 7.11.2025), którego nie ma w wielu opracowaniach.
 - Poprawiony błąd wersji wstępnej P01: podawała pisownię rozdzielną w stopniu wyższym i najwyższym (*nie lepiej*), a od 2026 roku obowiązuje łączna.

@@ -3,12 +3,12 @@
 ⚠ = ponad 50 KB: tylko `grep -n` + `sed -n a,bp`. ⛔ = nie czytać (wynik builda / zamrożone / historia).
 Pominięte: .specstory/, .vscode/, .claude/
 
-## .  (20 pl., 812 KB)
+## .  (20 pl., 814 KB)
 - (zwinięte; `ls .`) — duże:
 - ⚠`INDEKS.html` 54 KB
 - ⚠`SPIS_WSZYSTKICH.md` 61 KB
 - ⚠`WERYFIKACJA.md` 116 KB
-- ⚠`index.html` 233 KB
+- ⚠`index.html` 234 KB
 - ⚠`przeglad_lekcji.json` 146 KB
 
 ## angielski  (11 pl., 2.3 MB)
@@ -35,7 +35,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## angielski/lekcje_md  (30 pl., 781 KB)
+## angielski/lekcje_md  (30 pl., 782 KB)
 - (zwinięte; `ls angielski/lekcje_md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -52,15 +52,19 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ULEPSZ_OLI_L004_2026-10-11.md` 55 KB
 - ⚠`ULEPSZ_OLI_L006_2026-10-11.md` 55 KB
 
-## angielski/plany/niewykorzystane  (3 pl., 26 KB)
+## angielski/plany/niewykorzystane  (5 pl., 52 KB)
+- `ANG-L009_przedimki_robocza_v1.md` 18 KB
 - `ANG-L013_strona_bierna_robocza_v1.md` 9 KB
 - `ANG-L014_zdania_warunkowe_robocza_v1.md` 10 KB
+- `ANG-L023_przyimki_robocza_v1.md` 8 KB
 - `ANG-L026_materialy_robocze_v1.md` 8 KB
 
-## angielski/slowniki  (6 pl., 3 KB)
+## angielski/slowniki  (8 pl., 4 KB)
 - `ANG-E01_slownik.md` 1 KB
+- `ANG-L009_slownik.md` 0 KB
 - `ANG-L013_slownik.md` 0 KB
 - `ANG-L014_slownik.md` 0 KB
+- `ANG-L023_slownik.md` 0 KB
 - `ANG-L026_slownik.md` 1 KB
 - `ANG-L028_slownik.md` 0 KB
 - `ANG-L029_slownik.md` 0 KB
@@ -218,7 +222,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## chemia/che-modular  (17 pl., 224 KB)
 - (zwinięte; `ls chemia/che-modular`) — duże:
-- ⚠`PROGRESS.md` 86 KB
+- ⚠`PROGRESS.md` 87 KB
 
 ## chemia/che-modular/engine/docs  (1 pl., 5 KB)
 - `ARCHITEKTURA.md` 5 KB
@@ -369,7 +373,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (107 pl., 1.2 MB)
+## chemia/che-modular/engine/src/klocki  (108 pl., 1.2 MB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -783,7 +787,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
-## eksport/paczki_W1  (31 pl., 1.4 MB)
+## eksport/paczki_W1  (32 pl., 1.5 MB)
 - (zwinięte; `ls eksport/paczki_W1`) — duże:
 - ⚠`W1_BIOLOGIA_GENETYKA_OD_NOWA.md` 75 KB
 - ⚠`W1_CHEMIA_TLUSZCZE_BIALKA.md` 55 KB
@@ -840,15 +844,15 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `kurs_odnosniki.py` 1 KB
 - `strony_360.py` 1 KB
 
-## okladki  (8 pl., 227 KB)
-- ⚠`index.html` 111 KB
-- `okladka_angielski.html` 13 KB
+## okladki  (8 pl., 229 KB)
+- ⚠`index.html` 112 KB
+- `okladka_angielski.html` 14 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
 - `okladka_matematyka.html` 8 KB
 - `okladka_olimpiada.html` 5 KB
-- `okladka_polski.html` 27 KB
+- `okladka_polski.html` 28 KB
 
 ## okladki/angielski/html  (30 pl., 3.8 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
@@ -861,7 +865,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## okladki/angielski/md  (30 pl., 781 KB)
+## okladki/angielski/md  (30 pl., 782 KB)
 - (zwinięte; `ls okladki/angielski/md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -1153,7 +1157,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## polski/blok_D/audyty  (13 pl., 13 KB)
 - (zwinięte; `ls polski/blok_D/audyty`)
 
-## polski/blok_D/lekcje  (13 pl., 223 KB)
+## polski/blok_D/lekcje  (13 pl., 224 KB)
 - (zwinięte; `ls polski/blok_D/lekcje`)
 
 ## polski/blok_G  (1 pl., 7 KB)
@@ -1202,7 +1206,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## polski/niewykorzystane  (42 pl., 383 KB)
 - (zwinięte; `ls polski/niewykorzystane`)
 
-## polski/plany  (3 pl., 61 KB)
+## polski/plany  (3 pl., 62 KB)
 - `POL_KATALOG.md` 17 KB
 - `POL_SPIS_TRESCI_v2.md` 40 KB
 - `PROMPT_PERPLEXITY_JEZYK.md` 5 KB
@@ -1383,7 +1387,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (107 pl., 1.2 MB)
+## wizualizacje-projekty/baza-mala/klocki  (108 pl., 1.2 MB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 

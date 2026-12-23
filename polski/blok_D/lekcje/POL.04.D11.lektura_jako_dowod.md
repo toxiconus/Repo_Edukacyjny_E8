@@ -4,7 +4,7 @@ tytul: Lektura jako dowód: jedna scena, wiele tematów
 lead: Nie musisz pamiętać całej książki. Wystarczą dwie, trzy sceny, które znasz na pewno, i umiejętność powiedzenia, co z nich wynika.
 plakietki: [[basic:E8]] [[understand:LEKTURY]] [[exam:WYPRACOWANIE]]
 zakres: podstawa programowa: interpretowanie i wykorzystywanie utworów literackich, argumentowanie z odwołaniem do lektury; lektury obowiązkowe klas VII–VIII
-powiazania: karty lektur (K00), odpowiedź z uzasadnieniem (D04), rozprawka (D05), opowiadanie (D06), Balladyna (K07), Opowieść wigilijna (K08), Mały Książę (K09), Kamienie na szaniec (K13)
+powiazania: karty lektur (K00), odpowiedź z uzasadnieniem (D04), rozprawka (D05), opowiadanie (D06), Balladyna (K07), Opowieść wigilijna (K08), Mały Książę (K09), Kamienie na szaniec (K13), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: przeczytane co najmniej dwie lektury obowiązkowe; budowa argumentu (D05)
 opis: Fakt, interpretacja i wniosek, wybór sceny do tematu, jedna scena w wielu tematach, błędy rzeczowe, wprowadzanie przykładu do tekstu, karta sceny, zadania z kluczem
@@ -320,6 +320,7 @@ Część II i IV ukazały się w 1823 roku, a część III dopiero w 1832. Kolej
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Przebudowa wersji 3.0. Przeniesione: fakt, interpretacja i ocena, wybór lektury od tematu, trzy nadużycia lektury, model ze Scrooge’em, zasada „nie pamiętam, nie zmyślam”, tabela pytań do przykładu (teraz karta sceny). Dodane: jedna scena w wielu tematach, sprawdzian faktów, zadania z punktacją, test, fiszki, słownik.
 - Nowy klocek `lek-scena` (`pol_korekta.js`), zestaw `fakty` w `pis-ocena`, użyty istniejący `lek-motyw`.
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D11.lektura_jako_dowod_v3.0.md`.

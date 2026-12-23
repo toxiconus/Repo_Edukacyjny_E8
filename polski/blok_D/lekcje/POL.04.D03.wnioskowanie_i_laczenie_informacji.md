@@ -4,7 +4,7 @@ tytul: Wnioskowanie: ile wolno powiedzieć na podstawie danych
 lead: Dobry wniosek jest jak dobrze dopasowany but: nie za ciasny i nie za duży. Nauczysz się mówić dokładnie tyle, ile wynika z tekstu, tabeli i wykresu.
 plakietki: [[basic:E8]] [[understand:WNIOSKI]] [[exam:DWA TEKSTY]]
 zakres: podstawa programowa: wyciąganie wniosków, porównywanie informacji z różnych tekstów, odczytywanie danych z tabel i wykresów, krytyczne czytanie
-powiazania: czytanie (D01), fakt i opinia (D02), odpowiedź z uzasadnieniem (D04), mapa i wykresy (matematyka), próbny egzamin (E01)
+powiazania: czytanie (D01), fakt i opinia (D02), odpowiedź z uzasadnieniem (D04), mapa i wykresy (matematyka), próbny egzamin (E01), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: fakt, opinia i wniosek (D02), procenty na podstawowym poziomie
 opis: Cztery stopnie pewności, następstwo a przyczyna, porównywanie dwóch tekstów, tabela i wykres, ucięta oś, suma a średnia, ostrożny język wniosków, zadania z kluczem
@@ -307,6 +307,7 @@ Słynna pielęgniarka z wojny krymskiej przekonała urzędników do zmian w szpi
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0. Przeniesione: cztery poziomy pewności, następstwo i przyczyna, porównywalność dwóch źródeł (skrócona do trzech pytań), wypożyczalnia gier, tabela marzec i kwiecień ze średnią na dzień, wnioskowanie z przemilczeń, oznaczenia w bibliotece. Dodane: wykres z uciętą osią, wnioski z tekstu literackiego, wspólna przyczyna, zadania z punktacją, test, fiszki, słownik.
 - Nowy klocek `czyt-dane` (`pol_dane.js`), zestaw `granica` w `pis-ocena`.
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D03.wnioskowanie_i_laczenie_informacji_v3.0.md`.

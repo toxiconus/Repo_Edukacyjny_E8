@@ -4,7 +4,7 @@ tytul: Rozprawka na egzamin: teza, argumenty, 200 wyrazów
 lead: Rozprawka to rozmowa z kimś, kto pyta „dlaczego tak uważasz?”. Zobaczysz, jak odpowiedzieć tak, żeby zebrać komplet punktów.
 plakietki: [[basic:E8]] [[understand:PISANIE]] [[exam:20 PUNKTÓW]]
 zakres: podstawa programowa: tworzenie wypowiedzi, elementy retoryki (teza, hipoteza, argument, przykład, wniosek); druga część arkusza, wypracowanie argumentacyjne
-powiazania: opowiadanie twórcze (D06), przemówienie (D07), lektura jako dowód (D11), kontrola języka (D12), karty lektur (K00), próbny egzamin (E01)
+powiazania: opowiadanie twórcze (D06), przemówienie (D07), lektura jako dowód (D11), kontrola języka (D12), karty lektur (K00), próbny egzamin (E01), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: znajomość co najmniej dwóch lektur obowiązkowych z klas VII–VIII
 opis: Punktacja wypracowania, rozkodowanie tematu, teza i hipoteza, budowa argumentu, argument powierzchowny i pogłębiony, wzorcowa rozprawka z komentarzem, warsztat pisania z licznikiem wyrazów
@@ -389,6 +389,7 @@ Oko poprawia błędy samo i widzi to, co powinno być napisane. Ucho jest mniej 
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Przebudowa wersji 3.0: ćwiczenia bez klucza zastąpione zadaniami z kluczem i punktacją, dodane oficjalne kryteria CKE, wykłady, wzorcowa praca z komentarzem, warsztat, test, fiszki, słownik. Stara wersja zachowana w `polski/niewykorzystane/POL.04.D05.rozprawka_v3.0.md`.
 - Przeniesione: rozkodowanie tematu i słowo „zawsze”, różnorodność argumentów, kontrargument, samoocena literami, przykład Scrooge’a.
 - Klocki `pis-model`, `pis-ocena`, `pis-warsztat` (plik `pol_wypracowanie.js`).

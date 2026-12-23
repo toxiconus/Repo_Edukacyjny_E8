@@ -1,10 +1,10 @@
 # Język polski — katalog lekcji (kanon v2)
 
-Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręcznie. Kanon (plan tematów, warstwy W0–W3, kolejność): `polski/plany/POL_SPIS_TRESCI_v2.md`.
+Generowany 2026-12-23: `python3 narzedzia/spis_polski.py` — nie edytować ręcznie. Kanon (plan tematów, warstwy W0–W3, kolejność): `polski/plany/POL_SPIS_TRESCI_v2.md`.
 
 **Plan** = temat w kanonie; **lekcja** = plik w repo. Plik: najnowszy md (HTML tylko gdy brak md); KB = rozmiar; stan = pole `stan:` z nagłówka md.
 
-**Stan:** 106 tematów w kanonie · 79 z plikiem · 12 z audytem W1.
+**Stan:** 106 tematów w kanonie · 81 z plikiem · 12 z audytem W1.
 
 **Priorytety produkcji:** 1: K02-K14 T01-T03 M05 · 2: R01-R08 · 3: J01-J03 P01-P04 D16 · 4: D14 M01-M02 T04 G20 J04-J06 · 5: B01-B08 S07-S08 D15 M03-M04 M06 G18-G19 K15
 
@@ -70,13 +70,13 @@ Generowany 2026-12-22: `python3 narzedzia/spis_polski.py` — nie edytować ręc
 | D06 | Opowiadanie twórcze | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D06.opowiadanie_tworcze.md` (+1) | 20 | PRZEBUDOWANA | — |
 | D07 | Przemówienie | ISTNIEJE | `polski/blok_D/audyty/D07_AUDYT.md` | 0 | ? | — |
 | D08 | List oficjalny | ISTNIEJE | `polski/blok_D/audyty/D08_AUDYT.md` | 0 | ? | — |
-| D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D09.krotkie_formy_uzytkowe.md` (+1) | 18 | PRZEBUDOWANA | — |
+| D09 | Krótkie formy użytkowe | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D09.krotkie_formy_uzytkowe.md` (+1) | 19 | PRZEBUDOWANA | — |
 | D10 | Streszczenie i przekształcanie tekstu | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D10.streszczenie_i_przeksztalcanie.md` (+1) | 16 | PRZEBUDOWANA | — |
 | D11 | Lektura jako dowód w odpowiedzi | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D11.lektura_jako_dowod.md` (+1) | 18 | PRZEBUDOWANA | — |
 | D12 | Kontrola języka, ortografii i interpunkcji | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D12.kontrola_jezyka_i_zapisu.md` (+1) | 17 | PRZEBUDOWANA | — |
 | D13 | Zadania przekrojowe i pułapki | ISTNIEJE | `polski/blok_D/lekcje/POL.04.D13.zadania_przekrojowe_i_pulapki.md` (+1) | 20 | PRZEBUDOWANA | — |
-| D14 | Teksty kultury: plakat, reprodukcja obrazu, film, instrukcja, schemat | NOWA — E8 wprost sprawdza plakat/reprodu | — | — | BRAK | — |
-| D15 | Porównywanie tekstów (właściciel teorii — konsumenci: M04, B05) | NOWA | — | — | BRAK | — |
+| D14 | Teksty kultury: plakat, reprodukcja obrazu, film, instrukcja, schemat | NOWA — E8 wprost sprawdza plakat/reprodu | `polski/blok_D/lekcje/POL.04.D14.zbior_zadan_czytanie.md` | 56 | ZBIÓR | — |
+| D15 | Porównywanie tekstów (właściciel teorii — konsumenci: M04, B05) | NOWA | `polski/blok_D/lekcje/POL.04.D15.zbior_zadan_pisanie.md` | 38 | ZBIÓR | — |
 | D16 | Opis, charakterystyka i sprawozdanie — formy szkolne | NOWA — formy wymagane na sprawdzianach,  | — | — | BRAK | — |
 
 ## POL.05 LEK7 — lektury klas VII–VIII

@@ -4,7 +4,7 @@ tytul: Strona bierna: kiedy ważne jest, co się stało, a nie kto to zrobił
 lead: „Skradziono mi rower”. Nie wiadomo kto, wiadomo co. Po angielsku robi się to jednym wzorem: be i trzecia forma.
 plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:PARAFRAZY I LUKI]]
 zakres: egzamin ósmoklasisty od 2024/2025: strona bierna w Present Simple, Past Simple i Future Simple; pozostałe czasy i czasowniki modalne jako rozszerzenie
-powiazania: Present Perfect (L003), Past Simple (L004), Future Simple (L005), zdania warunkowe (L014), próbny egzamin (ANG-E01)
+powiazania: Present Perfect (L003), Past Simple (L004), Future Simple (L005), zdania warunkowe (L014), próbny egzamin (ANG-E01), więcej ćwiczeń z kluczem (L030)
 poziom: E8 + rozszerzenie
 wymaga: be w czasach teraźniejszym, przeszłym i przyszłym; trzecia forma czasownika
 opis: Strona bierna od zera, trzy czasy z listy CKE, by i with, pytania i przeczenia, parafrazy i tłumaczenie fragmentów, rozpoznawanie strony czynnej i biernej, zadania z kluczem
@@ -358,5 +358,6 @@ Napisy *Made in Germany* wprowadzono w Wielkiej Brytanii w 1887 roku, żeby kupu
 
 ## LOG ZMIAN — 2026-12-23
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **ANG-L030**.
 - Przebudowa od zera. Podstawą są trzy czasy z listy CKE. Present Perfect, Continuous, czasowniki modalne i dwa dopełnienia przeniesione do rozszerzenia. Dodane: wykład o wyborze strony, parafrazy, tłumaczenia, układanie zdań, test, słownik.
 - Nowe klocki `ang-bierna` i `ang-wybor` (`ang_gramatyka.js`).

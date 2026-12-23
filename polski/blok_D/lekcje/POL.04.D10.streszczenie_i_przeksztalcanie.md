@@ -4,7 +4,7 @@ tytul: Streszczenie: co zostaje, a co wypada
 lead: Streszczać umie każdy, kto opowiadał film koledze w jednej minucie. Trzeba tylko wiedzieć, co wyrzucić, i nie dodać nic od siebie.
 plakietki: [[basic:E8]] [[understand:STRESZCZENIE]] [[exam:2 PUNKTY]]
 zakres: podstawa programowa: streszczenie, parafraza, przekształcanie tekstu, hierarchia informacji, spójność; streszczenie z lukami
-powiazania: czytanie (D01), odpowiedź z uzasadnieniem (D04), mowa zależna (G17), karty lektur (K00), próbny egzamin (E01)
+powiazania: czytanie (D01), odpowiedź z uzasadnieniem (D04), mowa zależna (G17), karty lektur (K00), próbny egzamin (E01), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: temat i główna myśl tekstu (D01)
 opis: Informacje ważne i szczegóły, uogólnianie, streszczenie z lukami jak na egzaminie, streszczenie a parafraza, cytat i interpretacja, słowa, których nie wolno zgubić, ćwiczenia z wykreślaniem
@@ -320,6 +320,7 @@ Tak mówimy o tekście bardzo zwięzłym. Słowo pochodzi od łacińskiego *lapi
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0. Przeniesione: cytat, parafraza, streszczenie i interpretacja, zachowanie warunku i zastrzeżenia, tekst „Książka w podróży” (skrócony), brak danych a brak efektu, mowa zależna i zmiana stylu, streszczenie sporu. Dodane: streszczenie z lukami, wykreślanie, uogólnianie, streszczenie lektury, zadania z punktacją, test, fiszki, słownik.
 - Nowe klocki `czyt-skrot` i `czyt-luki` (`pol_czytanie.js`).
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D10.streszczenie_i_przeksztalcanie_v3.0.md`.

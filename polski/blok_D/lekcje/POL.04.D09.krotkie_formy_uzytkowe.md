@@ -4,7 +4,7 @@ tytul: Zaproszenie i ogłoszenie: 3 punkty z listy
 lead: To najbardziej przewidywalne zadanie w całym arkuszu. Pięć elementów, dwa argumenty i mało błędów. Naucz się listy, a punkty zostaną z tobą.
 plakietki: [[basic:E8]] [[understand:KRÓTKIE FORMY]] [[exam:3 PUNKTY]]
 zakres: podstawa programowa: tworzenie wypowiedzi, formy użytkowe (zaproszenie, ogłoszenie), dostosowanie do odbiorcy; podziękowanie i życzenia jako uzupełnienie
-powiazania: odpowiedź z uzasadnieniem (D04), przemówienie (D07), list oficjalny (D08), przecinek (P03), ortografia (P01), próbny egzamin (E01)
+powiazania: odpowiedź z uzasadnieniem (D04), przemówienie (D07), list oficjalny (D08), przecinek (P03), ortografia (P01), próbny egzamin (E01), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: różnica między faktem a opinią (D02)
 opis: Punktacja zaproszenia i ogłoszenia według CKE, pięć elementów, dobre argumenty, gotowe wzory, zapis dat i zwrotów, podziękowanie i życzenia, ćwiczenie z oceną elementów
@@ -346,6 +346,7 @@ Skrót na eleganckich zaproszeniach pochodzi z francuskiego i znaczy „proszę 
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Przebudowa wersji 3.0. Przeniesione: cztery formy, porównanie form, wymiana książek, podziękowanie z konkretem, „Zapraszamy, będzie fajnie” jako błąd. Dodane: kryteria CKE, rodzaje argumentów, wzory, zapis dat i zwrotów, zadania z punktacją, test, fiszki, słownik.
 - Nowy klocek `pis-elementy` (`pol_formy.js`) i zestaw `zacheta` w `pis-ocena`.
 - Do W1: czy w arkuszu 2026 limit błędów wynosił 2 czy 3; ocena pracy z 5 elementami i bez argumentów (przyjęto 0 pkt jako treść niezgodną z poleceniem); opis szpady Papkina i jego przydomków w „Zemście”.

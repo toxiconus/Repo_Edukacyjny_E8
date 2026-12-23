@@ -45,6 +45,7 @@ Każdy model (Haiku, Sonnet, zewnętrzne AI) przy tworzeniu i audycie lekcji **m
 
 ## Jedna najlepsza wersja (zasada stała, od 2026-10-20)
 - Każda lekcja, grafika i narzędzie ma w repo **jedną najlepszą wersję**. Przed utworzeniem czegoś sprawdź, czy już istnieje (`ls`, katalogi, KATALOG_GRAFIK_BIO); nie twórz drugiej wersji — rozbuduj istniejącą.
+- **Przenosimy, nie usuwamy (polecenie autora, 2026-12-23):** przy przebudowie lekcji unikalne ćwiczenia, teksty, wzory, tabele i pytania dopisujemy do innej **żywej** lekcji: tematycznie bliskiej albo zbioru zadań (`POL-D14` czytanie, `POL-D15` pisanie, `ANG-L030` gramatyka; dla innych działów tworzymy podobny). `niewykorzystane/` to tylko kopia zapasowa. W LOG ZMIAN piszemy, co dokąd poszło. Wolno pominąć: powtórzenia, meta (audyty, kontrole), plany czasowe i treści błędne, zawsze z podanym powodem.
 - Dubel: porównaj (rozmiar, nagłówki, viz, data, zawartość); lepsza zostaje, unikalne treści gorszej dopisz do lepszej albo przenieś do `niewykorzystane/` (biologia/niewykorzystane, chemia/plany/niewykorzystane). Identyczne kopie usuwaj od razu. Nic nie ginie bez porównania.
 - Po zmianach: `python3 narzedzia/odswiez_wszystko.py`.
 

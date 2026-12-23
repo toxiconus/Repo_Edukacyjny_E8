@@ -4,7 +4,7 @@ tytul: Zdania warunkowe: jeśli to, to tamto
 lead: Jeśli jutro będzie padać, zostaniemy w domu. Po polsku dwa razy czas przyszły, po angielsku tylko raz. Na tym polega cała sztuka.
 plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I PARAFRAZY]]
 zakres: egzamin ósmoklasisty od 2024/2025: zdania warunkowe typu 0 i I; typ II, III, unless i wish jako rozszerzenie
-powiazania: Present Simple (L002), Future Simple (L005), zdania czasowe (L024), strona bierna (L013), próbny egzamin (ANG-E01)
+powiazania: Present Simple (L002), Future Simple (L005), zdania czasowe (L024), strona bierna (L013), próbny egzamin (ANG-E01), więcej ćwiczeń z kluczem (L030)
 poziom: E8 + rozszerzenie
 wymaga: Present Simple z końcówką -s, will i forma podstawowa
 opis: Typ 0 i typ I od zera, brak will po if, przecinek, if a when, polecenia w skutku, pytania, parafrazy, rozszerzenie z typem II i III, zadania z kluczem
@@ -345,5 +345,6 @@ Podobno król Macedonii zagroził Spartanom: „Jeśli wejdę do waszego kraju, 
 
 ## LOG ZMIAN — 2026-12-23
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **ANG-L030**.
 - Przebudowa od zera. Podstawą są typy 0 i I. Typ II, III, unless, as long as i wish przeniesione do rozszerzenia. Dodane: if a when, if w znaczeniu „czy”, polecenie w skutku, tłumaczenia, parafrazy, układanie zdań, test, słownik.
 - Nowe klocki `ang-warunki` i zestawy `warunki`, `gdy` w `ang-wybor` (`ang_gramatyka.js`).

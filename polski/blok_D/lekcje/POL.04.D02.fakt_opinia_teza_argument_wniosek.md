@@ -4,7 +4,7 @@ tytul: Fakt, opinia, teza, argument: kto tu próbuje cię przekonać
 lead: Reklama, polityk i kolega z klasy mają coś wspólnego: chcą, żebyś im uwierzył. Zobacz, z czego budują swoje słowa i kiedy grają nieuczciwie.
 plakietki: [[basic:E8]] [[understand:ARGUMENTACJA]] [[exam:CZYTANIE I ROZPRAWKA]]
 zakres: podstawa programowa: odróżnianie informacji od opinii, elementy retoryki (teza, argument, przykład, wniosek), rozpoznawanie manipulacji językowej
-powiazania: czytanie (D01), wnioskowanie (D03), odpowiedź z uzasadnieniem (D04), rozprawka (D05), przemówienie (D07)
+powiazania: czytanie (D01), wnioskowanie (D03), odpowiedź z uzasadnieniem (D04), rozprawka (D05), przemówienie (D07), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: czytanie krótkiego tekstu (D01)
 opis: Fakt i opinia, fakt nieprawdziwy, rola zdania w wypowiedzi, teza, argument, przykład i wniosek, uczciwe argumenty i chwyty manipulacyjne, zadania z kluczem
@@ -294,6 +294,7 @@ Gdy ktoś jest sympatyczny lub ładny, łatwiej uznajemy, że ma też rację. Re
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0. Przeniesione: pytania kontrolne do pojęć, zależność roli od kontekstu, twierdzenie sprawdzalne a prawdziwe, argumenty pozorne, tekst o dniu bez sprawdzianów, poprawianie wypowiedzi o zajęciach terenowych. Dodane: wykłady, siedem chwytów, zadania z punktacją, test, fiszki, słownik.
 - Zestawy `fakt`, `rola`, `chwyt` w klocku `pis-ocena`.
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D02.fakt_opinia_teza_argument_wniosek_v3.0.md`.

@@ -4,7 +4,7 @@ tytul: Korekta: jak znaleźć własne błędy
 lead: Za język, ortografię i przecinki jest w wypracowaniu 7 punktów. Część z nich odzyskasz w ostatnich minutach, jeśli wiesz, czego szukać.
 plakietki: [[basic:E8]] [[understand:KOREKTA]] [[exam:7 PUNKTÓW]]
 zakres: podstawa programowa: poprawność językowa, ortograficzna i interpunkcyjna, redagowanie i poprawianie własnego tekstu
-powiazania: rozprawka (D05), opowiadanie (D06), przecinek (P03), ortografia i zasady 2026 (P01), zaimek (G05), czasownik (G02)
+powiazania: rozprawka (D05), opowiadanie (D06), przecinek (P03), ortografia i zasady 2026 (P01), zaimek (G05), czasownik (G02), więcej ćwiczeń z kluczem (D15)
 poziom: E8 + konkurs
 wymaga: przecinek (P03) i pisownia „nie” (P01)
 opis: Rodzaje błędów i punkty, kolejność korekty, najczęstsze błędy językowe, niejasne zaimki, powtórzenia, szukanie błędów w tekstach uczniów, własna lista błędów
@@ -337,6 +337,7 @@ To lista błędów dołączona do wydrukowanej już książki. Słowo jest łaci
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D15**.
 - Przebudowa wersji 3.0. Przeniesione: kolejność od treści do znaków, cztery przejścia, korekta awaryjna, niejasny zaimek (Ania i Ola), tekst o bibliotece, styl niepasujący do formy, dziennik błędów (skrócony do pięciu pozycji). Usunięty podział na minuty. Dodane: punktacja, pewniaki językowe, błąd imiesłowu, trzy teksty do poprawy, zadania z punktacją, test, fiszki, słownik.
 - Nowy klocek `pis-korekta` (`pol_korekta.js`).
 - Do W1: progi za język (informator CKE), status „tą książkę” w normie użytkowej.

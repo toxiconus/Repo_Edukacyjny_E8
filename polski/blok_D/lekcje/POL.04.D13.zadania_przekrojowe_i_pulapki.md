@@ -5,7 +5,7 @@ lead: Cały egzamin w pigułce. Dwa krótkie teksty o czasie, zadania każdego t
 plakietki: [[basic:E8]] [[understand:POWTÓRKA]] [[exam:45 PUNKTÓW]]
 typ: test
 zakres: podstawa programowa: czytanie, interpretacja, kształcenie językowe, krótka forma użytkowa, streszczenie, lektura obowiązkowa, wypracowanie; układ punktów jak w arkuszu egzaminu ósmoklasisty
-powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), odpowiedź (D04), rozprawka (D05), opowiadanie (D06), krótkie formy (D09), streszczenie (D10), lektura (D11), korekta (D12), próbny egzamin (E01)
+powiazania: czytanie (D01), fakt i opinia (D02), wnioskowanie (D03), odpowiedź (D04), rozprawka (D05), opowiadanie (D06), krótkie formy (D09), streszczenie (D10), lektura (D11), korekta (D12), próbny egzamin (E01), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: lekcje D01–D06 i D09–D12
 opis: Autorski arkusz ćwiczeniowy z dwoma tekstami, 17 zadaniami za 25 punktów i dwoma tematami wypracowania, klucz z punktacją, karta wyników z diagnozą, pułapki w poleceniach
@@ -367,6 +367,7 @@ Włosi mają na to określenie: *dolce far niente*, czyli „słodkie nicnierobi
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0: zamiast zestawu osobnych poleceń jeden spójny arkusz z punktacją. Przeniesione: lista pułapek, analiza polecenia, diagnoza błędów według umiejętności i mapa lekcji do powtórki (teraz liczy ją klocek), strategia dla trudnych zadań.
 - Nowy klocek `pis-wynik` (`pol_wynik.js`).
 - Do W1: jednoznaczność zadań 2, 6, 10 i 14 oraz dopuszczalne odpowiedzi w zadaniu 16.

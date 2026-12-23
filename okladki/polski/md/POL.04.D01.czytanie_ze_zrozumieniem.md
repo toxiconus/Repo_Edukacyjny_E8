@@ -4,7 +4,7 @@ tytul: Czytanie ze zrozumieniem: pokaż palcem, skąd wiesz
 lead: Odpowiedź prawie zawsze jest w tekście. Trzeba ją znaleźć, a nie zgadnąć. Nauczysz się czytać jak detektyw, który ma dowód na każde zdanie.
 plakietki: [[basic:E8]] [[understand:CZYTANIE]] [[exam:CZĘŚĆ PIERWSZA]]
 zakres: podstawa programowa: odbiór tekstów nieliterackich, wyszukiwanie informacji jawnych i ukrytych, temat i główna myśl, funkcja tekstu, fakt i opinia, znaczenie słowa w kontekście
-powiazania: fakt i opinia (D02), wnioskowanie (D03), odpowiedź z uzasadnieniem (D04), streszczenie (D10), próbny egzamin (E01)
+powiazania: fakt i opinia (D02), wnioskowanie (D03), odpowiedź z uzasadnieniem (D04), streszczenie (D10), próbny egzamin (E01), więcej ćwiczeń z kluczem (D14)
 poziom: E8 + konkurs
 wymaga: płynne czytanie krótkiego artykułu
 opis: Trzy przeczytania tekstu, dowód w tekście, informacja wprost, wniosek i domysł, główna myśl, cel autora, słowa drogowskazy, zadania prawda i fałsz, praca z tekstem o bibliotece rzeczy
@@ -335,6 +335,7 @@ Zielona Dolina jest zmyślona, ale miejsca, w których pożycza się narzędzia 
 
 ## LOG ZMIAN — 2026-12-22
 
+- 2026-12-23: ćwiczenia, teksty i wzory z poprzedniej wersji, których nie ma w tej lekcji, są teraz w zbiorze **POL-D14**.
 - Przebudowa wersji 3.0. Przeniesione: temat, główna myśl i problem, informacja jawna, wniosek i domysł, cel autora, stanowisko autora a osoby cytowanej, wyrazy sygnalizujące relacje, znaczenie z kontekstu, teksty o bateriach, cichej przerwie i spotkaniach autorskich (skrócone). Tabela czasowników polecenia jest teraz w D04, dane liczbowe i porównywanie źródeł w D03.
 - Nowy klocek `czyt-dowod` (`pol_czytanie.js`), zestaw `wniosek` w `pis-ocena`.
 - Stara wersja zachowana w `polski/niewykorzystane/POL.04.D01.czytanie_ze_zrozumieniem_v3.0.md`.
