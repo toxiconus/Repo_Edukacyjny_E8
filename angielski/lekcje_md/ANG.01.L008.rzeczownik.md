@@ -1,793 +1,383 @@
 ---
-kod: L008
-przedmiot: angielski
-tytul: Rzeczownik
-lead: Policzalne i niepoliczalne; liczba pojedyncza i mnoga; many, much, few, little, some, any, no; forma dzierżawcza.
-stopka: Lekcja 8 – Rzeczownik • Pakiet gramatyki angielskiej • 2026-10-15
-zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 7 – RZECZOWNIK”), wydzielono 2026-10-15
-stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+kod: ANG-L008
+tytul: Rzeczownik: liczba mnoga, porcje i apostrof
+lead: Jedna literka s ma w angielskim trzy różne prace. Po tej lekcji nie pomylisz brothers, brother’s i brothers’.
+plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I PISOWNIA]]
+zakres: egzamin ósmoklasisty od 2024/2025: liczba mnoga regularna i nieregularna, rzeczowniki policzalne i niepoliczalne, forma dzierżawcza, rzeczowniki tylko w liczbie mnogiej
+powiazania: przedimki (L009), some, any, much, many, a few, a little (L025), my i mine, whose (L012, L015), słowotwórstwo (L020), więcej ćwiczeń z kluczem (L032)
+poziom: E8 + rozszerzenie
+wymaga: czasownik be: is, are
+opis: Liczba mnoga i jej pisownia, formy nieregularne, rzeczowniki niepoliczalne i ich porcje, news i trousers, zmiana znaczenia, apostrof przy jednym i kilku właścicielach, zadania z kluczem
+zrodla: Informator CKE z języka angielskiego od 2024/2025; British Council LearnEnglish, Possessives: nouns; wersja robocza tej lekcji z 2026-10-15
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-23; W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L008
 ---
 
-[MEMORY ANCHOR: Rzeczownik — policzalny vs niepoliczalny]
-POLICZALNY: one cat, two cats (a/an/the/liczby)
-- a cat / the cats / 3 cats
+::: minimum | Muszę umieć — 8 punktów
+1. Zwykle **-s**: *books*. Po *-s, -x, -ch, -sh* **-es**: *buses, boxes, watches*.
+2. *city → cit**ies***, ale *boy → boy**s***. *knife → kni**ves***.
+3. Na pamięć: *men, women, children, people, feet, teeth, mice, sheep, fish*.
+4. Niepoliczalne **nie mają** *-s* ani *a / an*: *advice, information, homework, money, furniture, news*.
+5. Porcja: *a **piece of** advice, a **bottle of** water, a **slice of** bread*.
+6. *trousers, jeans, glasses, scissors* są zawsze w liczbie mnogiej: *My jeans **are** new.*
+7. Jeden właściciel: ***’s*** (*my brother**’s** room*). Kilku: ***s’*** (*my brothers**’** room*).
+8. Zwykła liczba mnoga **nigdy** nie ma apostrofu: *two cats*.
+:::
 
-NIEPOLICZALNY: water, information, advice (bez a/an w j.poj.)
-- some water / the information / much advice
+## Pojęcia i oznaczenia {#pojecia}
 
-FORMA DZIERŻAWCZA: cat's toy (kociego zabawka), John's house
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **rzeczownik** | nazwa osoby, rzeczy, miejsca, pojęcia | *girl, phone, park, luck* |
+| **policzalny** | można powiedzieć: jeden, dwa, trzy | *egg, idea* |
+| **niepoliczalny** | nie da się policzyć na sztuki | *milk, advice* |
+| **forma dzierżawcza** | mówi, do kogo coś należy | *Tom’s bag* |
+| **apostrof** | znak ’ przy literze s | *mum’s* |
 
-<!-- UI: PROGRESS -->
+## Przypomnienie {#przypomnienie}
 
----
+Które zdanie mówi o jednym psie, a które o kilku: *The dog is hungry. The dogs are hungry.* Po czym poznajesz?
 
-## 0. Cel lekcji
+::: odp | Sprawdź
+Po **dwóch** rzeczach: *-s* przy rzeczowniku i *are* zamiast *is*. Przy słowach takich jak *sheep* zostaje tylko ta druga wskazówka.
+:::
 
-Po tej lekcji:
-- rozpoznasz rzeczowniki policzalne i niepoliczalne,
-- poprawnie utworzysz liczbę mnogą (regularną i nieregularną),
-- zastosujesz *much, many, a lot of, a few, a little*,
-- użyjesz jednostek i pojemników: *a bottle of, a piece of*,
-- utworzysz poprawną formę dzierżawczą,
-- unikniesz typowych błędów Polaków na egzaminie E8.
+## 1 | Wykład — trzy prace jednej litery {#wyklad}
 
----
+Po polsku końcówek jest mnóstwo: „psy, psów, psom, psami”. Angielski rzeczownik prawie się nie odmienia. Ma za to jedną pracowitą literę ***s***, która robi trzy różne rzeczy:
 
-## 1. Zanim zaczniesz – szybki test
+| Praca | Przykład | Co znaczy |
+|---|---|---|
+| **więcej niż jeden** | *two brother**s*** | dwaj bracia |
+| **należy do** | *my brother**’s** phone* | telefon brata |
+| **skrót od is lub has** | *My brother**’s** tall.* | brat jest wysoki |
 
-<!-- UI: CLOZE --> <!-- UI: CHOICE -->
+W mowie brzmią tak samo. W piśmie odróżnia je **apostrof**. Dlatego zanim go postawisz, zapytaj:
 
-Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.
+1. Czy to po prostu **kilka** rzeczy? Bez apostrofu.
+2. Czy coś do kogoś **należy**? Apostrof, a zaraz dalej stoi ta rzecz.
+3. Czy mogę powiedzieć *is* albo *has*? Apostrof, bo wypadły litery.
 
-1. Rzeczownik policzalny to taki, który mogę policzyć: one, two, three... Przykłady: _______, _______, _______
-2. Rzeczownik niepoliczalny to taki, którego nie mogę policzyć: Przykłady: _______, _______, _______
-3. Uzupełnij: *many* → rzeczowniki _______ ; *much* → rzeczowniki _______ ; *a lot of* → _______
-4. Jak powiesz po angielsku: butelka wody → _______ ; kawałek ciasta → _______
-5. Które zdanie jest poprawne? a) I need an advice. b) I need a piece of advice.
+Sprawdź trzy zdania: *My cats are lazy. My cat’s tail is long. My cat’s asleep.*
 
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
+::: odp | Sprawdź
+Kolejno: kilka kotów; ogon kota; *My cat **is** asleep*, kot śpi.
+:::
 
-1. (przykłady) apple, book, person / student, cat, chair
-2. water, advice, information / homework, furniture, milk
-3. policzalne / niepoliczalne / oba
-4. a bottle of water / a piece of cake
-5. b) I need a piece of advice.
+## 2 | Liczba mnoga {#mnoga}
 
-</details>
+@klocek ang-mnoga {} | Jeden, dwa…
+@opis Dziewięć rzeczowników do wyboru: book, bus, city, boy, leaf, potato, child, foot, sheep. Pod spodem zapis: one book, strzałka, two books. Dodana końcówka jest zielona, a litery, które się zmieniły, czerwone. Niżej jednozdaniowa reguła i inne słowa z tej samej grupy. Wniosek: większość bierze -s, a zmiany pisowni pomagają słowo wymówić; kilka częstych słów trzeba znać na pamięć.
 
----
+| Reguła | Przykłady |
+|---|---|
+| zwykle **-s** | *cars, phones, days* |
+| *-s, -x, -ch, -sh* → **-es** | *classes, foxes, sandwiches, dishes* |
+| spółgłoska + *y* → **-ies** | *parties, stories, families* |
+| *-f, -fe* → często **-ves** | *wolves, shelves, lives, wives* (ale *roofs*) |
+| *-o* → **-es** lub **-s** | *potatoes, tomatoes, heroes*; *photos, radios, pianos* |
 
-## 2. Policzalne i niepoliczalne
+**Nieregularne, najczęstsze na egzaminie:**
 
-[POZIOM E8]
+| Jeden | Kilka | Jeden | Kilka |
+|---|---|---|---|
+| *man* | *men* | *foot* | *feet* |
+| *woman* | *women* | *tooth* | *teeth* |
+| *child* | *children* | *mouse* | *mice* |
+| *person* | *people* | *sheep, fish* | *sheep, fish* |
 
-**DLACZEGO rozróżnianie policzalnych i niepoliczalnych?**
+*People* to już „ludzie”, więc *people **are***, nigdy *peoples is*.
+
+## 3 | Niepoliczalne i ich porcje {#porcje}
 
-Po polsku mówimy: "Potrzebuję wody. Potrzebuję jabłek. Potrzebuję informacji." — wszyscy rozumieją.
-W angielskim każdy rzeczownik wymaga PRECYZJI:
-- *Water* (niepoliczalne) → *I need water.* (nie: *a water*)
-- *Apples* (policzalne) → *I need apples.* lub *I need some apples.*
-- *Information* (niepoliczalne) → *I need information.* (nie: *an information*)
+Niektórych rzeczy angielski **nie liczy**, choć po polsku mówimy „dwie rady” albo „trzy informacje”:
 
-Angielski wymaga, byś wiedzial, czy możesz POLICZYĆ rzeczownik, czy nie. To determinuje wybór słów: *many/much*, *a few/a little*, *an/a*.
+***advice, information, homework, money, furniture, news, luggage, bread, weather***
 
-### 2.1. Najprostsza zasada
+Gdy chcesz je policzyć, liczysz **porcje**. Tak samo jak po polsku: nie „dwie wody”, tylko „dwie butelki wody”.
 
-Jeśli możesz policzyć pojedyncze sztuki (one, two, three...) – rzeczownik jest policzalny. Jeśli nie możesz – jest niepoliczalny.
+| Porcja | Do czego |
+|---|---|
+| *a **piece** of* | *cake, advice, information, furniture, paper* |
+| *a **slice** of* | *bread, pizza, cheese* |
+| *a **loaf** of* | *bread* (bochenek; dwa: *two loaves*) |
+| *a **bottle / glass / cup** of* | *water / milk / tea* |
+| *a **bar** of* | *chocolate, soap* |
+| *a **packet / tin / jar** of* | *crisps / tomatoes / honey* |
 
-| Policzalne | Niepoliczalne |
-|------------|---------------|
-| one apple, two apples | water |
-| one book, three books | information |
-| one person, two people | advice |
-| one child, two children | homework |
-| one chair, five chairs | furniture |
-| one car, two cars | milk |
+Mnoży się porcja, a nie zawartość: *two **bottles** of water*, *three **pieces** of advice*.
 
-<!-- UI: AUDIO --> *one apple, two apples / one book, three books / one person, two people*
+O *much, many, a few* i *a little* jest lekcja L025.
 
-### 2.2. Dlaczego ta zasada czasami nie wystarcza?
+::: karta understand | W skrócie — gdy słowo zmienia zdanie
+*I like **chicken**.* To mięso. *I saw **a chicken**.* To żywa kura. Podobnie: *glass* (szkło) i *a glass* (szklanka), *hair* (włosy) i *a hair* (jeden włos), *time* (czas) i *three times* (trzy razy). Gdy pojawia się *a* albo *-s*, z materiału robi się sztuka.
+:::
 
-Niektóre rzeczowniki zmieniają znaczenie w zależności od tego, czy są policzalne, czy nie.
+## 4 | Podstępne: news i trousers {#podstepne}
+
+| Wygląda na | Jest naprawdę | Przykład |
+|---|---|---|
+| liczbę mnogą, bo ma *-s* | **pojedyncza** | *The **news is** great! **Maths is** easy.* |
+| jedną rzecz | **mnoga** | *My **trousers are** wet. Where **are** my **glasses**?* |
+
+Spodnie, okulary i nożyczki mają dwie połówki. Polski robi z nimi dokładnie to samo, więc tu wystarczy zaufać polszczyźnie. Jedna sztuka to ***a pair of** jeans*.
 
-| Rzeczownik | Niepoliczalne | Policzalne |
-|------------|---------------|------------|
-| **paper** | papier (materiał) | a paper = gazeta, referat |
-| **coffee** | kawa (napój) | two coffees = dwie kawy |
-| **glass** | szkło (materiał) | a glass = szklanka |
-| **chicken** | mięso z kurczaka | a chicken = kura |
-| **time** | czas | a time = raz, okres |
+@klocek ang-wybor {t="mnoga"} | Siedem luk z liczbą mnogą
+@opis Siedem zdań z luką i trzema odpowiedziami: women, cities, teeth, news z is, trousers z are, knives, advice. Po wyborze widać poprawne zdanie i powód. Na końcu liczba trafień. Wniosek: patrz nie tylko na końcówkę, ale też na to, czy słowo w ogóle da się policzyć.
 
-<!-- UI: AUDIO --> *I like chicken. / There are three chickens. / I like coffee. / Two coffees, please.*
+## 5 | Czyje to? Apostrof {#apostrof}
 
-**Dlaczego to ważne na E8?**  
-Na egzaminie pojawiają się zdania, w których znaczenie zależy od tego, czy rzeczownik jest policzalny, czy nie.
+Najpierw napisz **właściciela** w całości, a dopiero potem dokładaj znak.
 
-### 2.3. Rzeczowniki typowo policzalne
+| Właściciel | Ma *s* na końcu? | Dokładasz | Wynik |
+|---|---|---|---|
+| *my brother* | nie | ***’s*** | *my brother**’s** room* |
+| *my brothers* | tak, liczba mnoga | ***’*** | *my brothers**’** room* |
+| *the children* | nie | ***’s*** | *the children**’s** room* |
 
-| Kategoria | Przykłady |
-|-----------|-----------|
-| osoby | a student, two teachers, three friends |
-| zwierzęta | a cat, a dog, two birds |
-| przedmioty | a chair, a table, a phone |
-| pojazdy | a car, a bus, two bikes |
+@klocek ang-apostrof {} | Ilu właścicieli, ile piłek
+@opis Po lewej niebieskie postacie, czyli właściciele, po prawej pomarańczowe piłki, a między nimi strzałka. Do wyboru: jeden brat, dwóch braci albo troje dzieci oraz jedna lub trzy piłki. Pod rysunkiem napis angielski z czerwonym apostrofem, na przykład my brother's ball, my brothers' balls, the children's ball, polskie tłumaczenie i wyjaśnienie. Wniosek: o miejscu apostrofu decyduje liczba właścicieli, a nie liczba rzeczy.
 
-**Uwaga o posiłkach:** Posiłki jako czynności (breakfast, lunch, dinner) są zwykle **niepoliczalne** i występują bez przedimka.
+**Kolejność jest odwrotna niż po polsku:** „telefon mamy” to *mum’s phone*. Najpierw kto, potem co.
 
-<!-- UI: AUDIO --> *a student, two teachers / a cat, two dogs / a chair, three chairs*
+Rzeczy zwykle nie „posiadają”, więc przy nich użyj ***of***: *the end **of** the film, the name **of** the street*. Przy osobach i zwierzętach *’s*.
 
-### 2.4. Rzeczowniki typowo niepoliczalne
+Gdy wiadomo, o czym mowa, rzecz można pominąć: *Whose bag is it? – It’s **Kate’s**.* Tak powstają też miejsca: *at my **grandma’s*** (u babci).
 
-| Kategoria | Przykłady |
-|-----------|-----------|
-| płyny | water, milk, juice, oil, tea |
-| materiały | wood, plastic, glass, paper |
-| jedzenie (masowe) | bread, cheese, meat, rice, sugar |
-| abstrakcyjne | information, advice, homework, knowledge, luck |
-| języki | English, Spanish, Polish |
+@klocek ang-wybor {t="apostrof"} | Pięć luk z apostrofem
+@opis Pięć zdań z luką i trzema odpowiedziami: sister's, grandparents' o dwojgu dziadkach, children's, zwykłe cats bez apostrofu i Tom and Ania's przy wspólnym psie. Po wyborze widać poprawne zdanie i wyjaśnienie. Wniosek: najpierw ustal, czy coś do kogoś należy, potem ilu jest właścicieli.
 
-*Nazwy przedmiotów szkolnych i sportów (*maths, history, football*) stosujemy bez przedimka i bez liczby mnogiej: *I like maths. She plays football.* Nie zaliczamy ich do rzeczowników niepoliczalnych w tabeli powyżej — to osobna, prosta reguła.
+## 6 | Klinika błędów {#klinika}
 
-<!-- UI: AUDIO --> *water, milk, juice / information, advice, homework*
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| *I have two cat’s.* | *I have two cats.* | Kilka, a nie „należy do”. |
+| *It’s my parents car.* | *It’s my parents’ car.* | Kilku właścicieli: s’. |
+| *the car of my brother* | *my brother’s car* | Przy osobach ’s. |
+| *She gave me a good advice.* | *She gave me some good advice.* | Niepoliczalne. |
+| *We have two homeworks.* | *We have a lot of homework.* | Bez -s. |
+| *The childs are playing.* | *The children are playing.* | Nieregularne. |
+| *My hair are long.* | *My hair is long.* | Włosy jako całość: is. |
+| *The news are bad.* | *The news is bad.* | Pojedyncza mimo -s. |
+| *three bottle of waters* | *three bottles of water* | Mnożysz porcję. |
+:::
 
-### 2.5. Rzeczowniki zmieniające znaczenie – pułapka E8
+::: mity
+Money to dużo monet, więc liczba mnoga. || Money is. „Pieniądze są na stole” to The money is on the table.
+Apostrof stawia się przed każdym s. || Tylko przy „należy do” i w skrótach.
+Fish nie ma liczby mnogiej. || Ma, tylko wygląda tak samo: one fish, two fish.
+:::
 
-| Rzeczownik | Niepoliczalne | Policzalne |
-|------------|---------------|------------|
-| **work** | praca (czynność) | a work = dzieło sztuki, utwór literacki, dzieło muzyczne |
-| **room** | przestrzeń, miejsce | a room = pokój |
-| **light** | światło | a light = lampa |
-| **hair** | włosy (jako całość) | a hair = pojedynczy włos |
+## 7 | Mapa pojęć {#mapa}
 
-<!-- UI: AUDIO --> *I need more room. / There are three rooms. / She has beautiful hair. / There's a hair on the floor.*
+::: drzewo
+- Rzeczownik
+  - policzalny
+    - jeden: a, an
+    - kilka
+      - regularnie: -s, -es, -ies, -ves
+      - nieregularnie: men, feet, children
+      - bez zmian: sheep, fish
+  - niepoliczalny
+    - bez -s i bez a
+    - liczę porcje: a piece of
+  - podstępny
+    - news is, maths is
+    - trousers are, glasses are
+  - właściciel
+    - jeden: ’s
+    - kilku: s’
+    - children’s, women’s
+:::
 
-**Zadanie diagnostyczne**
+## 8 | Zadania {#zadania}
 
-<!-- UI: CHOICE -->
+::: karta exam | Zadanie 1 (0–5)
+Wpisz słowo z nawiasu w liczbie mnogiej, jeśli to możliwe.
 
-Wybierz poprawną formę:
+*Three (1) ___ (person) work on this farm. They look after fifty (2) ___ (sheep) and two (3) ___ (pony). In autumn the ground is covered with (4) ___ (leaf). The work is hard, but they always have good (5) ___ (advice) for visitors.*
+:::
+::: odp | Rozwiązanie
+1 *people*, 2 *sheep*, 3 *ponies*, 4 *leaves*, 5 *advice*. Po **1 pkt**.
+:::
 
-1. I need a piece of ______. (advice / advices)
-2. Can you give me some ______? (information / informations)
-3. She has beautiful ______. (hair / hairs)
-4. There is a ______ on the floor. (hair / hairs)
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. advice – niepoliczalne
-2. information – niepoliczalne
-3. hair – jako całość
-4. hair – pojedynczy włos
-
-</details>
-
----
-
-## 3. Liczba pojedyncza i mnoga
-
-[POZIOM E8]
-
-### 3.1. Zasada podstawowa: -s
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a book | books |
-| a pen | pens |
-| a car | cars |
-| a dog | dogs |
-
-<!-- UI: AUDIO --> *a book – books / a pen – pens / a car – cars*
-
-### 3.2. -es
-
-Dodajemy **-es**, gdy rzeczownik kończy się na: **-s, -ss, -sh, -ch, -x, -o** (większość).
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a bus | buses |
-| a glass | glasses |
-| a brush | brushes |
-| a watch | watches |
-| a box | boxes |
-| a potato | potatoes |
-| a tomato | tomatoes |
-
-Wyjątki: *photo → photos, piano → pianos, radio → radios*
-
-<!-- UI: AUDIO --> *a bus – buses / a watch – watches / a box – boxes*
-
-### 3.3. -y → -ies
-
-Jeśli rzeczownik kończy się na **spółgłoskę + y** → zmieniamy **y** na **i** i dodajemy **-es**.
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a baby | babies |
-| a city | cities |
-| a country | countries |
-
-Jeśli kończy się na **samogłoskę + y** → dodajemy tylko **-s**.
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a boy | boys |
-| a day | days |
-| a toy | toys |
-
-<!-- UI: AUDIO --> *a baby – babies / a city – cities / a boy – boys*
-
-### 3.4. -f / -fe → -ves
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a leaf | leaves |
-| a knife | knives |
-| a wife | wives |
-| a shelf | shelves |
-| a wolf | wolves |
-
-Wyjątki: *roof → roofs, chief → chiefs, safe → safes*  
-*(Poprawione: dodano wyjątki)*
-
-<!-- UI: AUDIO --> *a leaf – leaves / a knife – knives / a wolf – wolves*
-
-### 3.5. Nieregularne – do nauki na pamięć
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a man | men |
-| a woman | women |
-| a child | children |
-| a person | people |
-| a foot | feet |
-| a tooth | teeth |
-| a mouse | mice |
-| a goose | geese |
-| an ox | oxen |
-| a sheep | sheep |
-| a fish | fish* |
-| a deer | deer |
-| a species | species |
-
-*Uwaga: *fishes* może oznaczać różne gatunki ryb, ale *fish* jest podstawową formą liczby mnogiej.
-
-<!-- UI: AUDIO --> *a man – men / a child – children / a person – people / a foot – feet*
-
-### 3.6. Rzeczowniki zakończone na -s
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a series | series |
-| a species | species |
-| a crossroads | crossroads |
-
-### 3.7. People / Person
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| a person (jedna osoba) | people (ludzie) |
-| a people (naród) | peoples (narody) |
-
----
-
-
-
-
-## 4. Many / Much / A lot of
-
-<!-- UI: COMPARE -->
-
-[POZIOM E8]
-
-| Wyraz | Użycie | Przykład |
-|-------|--------|----------|
-| **many** | rzeczowniki policzalne (l. mnoga) | many books, many people |
-| **much** | rzeczowniki niepoliczalne | much water, much advice |
-| **a lot of** | zarówno policzalne, jak i niepoliczalne | a lot of books / water |
-
-<!-- UI: AUDIO --> *many books / much water / a lot of people*
-
-*Much* jest typowe dla pytań i przeczeń. W zdaniach twierdzących w codziennym angielskim częściej używa się *a lot of*:  
-❌ *I have much homework.* (możliwe, ale formalne) → ✅ *I have a lot of homework.* (bardziej naturalne)  
-*(Poprawione: dodano to wyjaśnienie)*
-
----
-
-## 5. How many / How much
-
-[POZIOM E8]
-
-| Pytanie | Użycie |
-|---------|--------|
-| **How many** | + rzeczownik policzalny (l. mnoga) |
-| **How much** | + rzeczownik niepoliczalny |
-
-<!-- UI: AUDIO --> *How many apples do you need? / How much water do you drink?*
-
----
-
-## 6. A few / Few / A little / Little
-
-[POZIOM E8 – *a few / a little* są kluczowe; *few / little* są ambitne]
-
-| Wyraz | Użycie | Znaczenie | Przykład | Poziom |
-|-------|--------|-----------|----------|--------|
-| **a few** | policzalne | kilka (jest trochę) | I have a few friends. | **E8** |
-| **few** | policzalne | niewiele (prawie wcale) | I have few friends. | **ambitny** |
-| **a little** | niepoliczalne | trochę (jest trochę) | I have a little time. | **E8** |
-| **little** | niepoliczalne | niewiele (prawie wcale) | I have little time. | **ambitny** |
-
-*a few / a little* → pozytywne (coś jest)  
-*few / little* → negatywne (prawie nic nie ma)
-
-<!-- UI: AUDIO --> *I have a few friends. / I have few friends. / I have a little time. / I have little time.*
-
----
-
-## 7. Some / Any
-
-[POZIOM E8]
-
-| Wyraz | Użycie | Przykład |
-|-------|--------|----------|
-| **some** | zdania twierdzące, prośby, oferty | I have some water. Would you like some tea? |
-| **any** | pytania, przeczenia | Do you have any milk? I don't have any money. |
-
-<!-- UI: AUDIO --> *I have some water. / Do you have any milk? – No, I don't have any.*
-
----
-
-## 8. No / None
-
-[POZIOM E8]
-
-| Wyraz | Użycie | Przykład |
-|-------|--------|----------|
-| **no** | przed rzeczownikiem | I have no money. |
-| **none** | samodzielnie | How much money do you have? None. |
-
-<!-- UI: AUDIO --> *I have no money. / How much money do you have? – None.*
-
----
-
-## 9. Jednostki i pojemniki
-
-[POZIOM E8]
-
-| Jednostka | Przykład |
-|-----------|----------|
-| a bottle of | a bottle of water |
-| a glass of | a glass of milk |
-| a cup of | a cup of coffee |
-| a piece of | a piece of cake / advice / information |
-| a loaf of | a loaf of bread |
-| a slice of | a slice of pizza / bread |
-| a bar of | a bar of chocolate / soap |
-| a carton of | a carton of juice / milk |
-| a jar of | a jar of honey |
-| a tin of | a tin of tomatoes |
-| a tube of | a tube of toothpaste |
-| a kilo of | a kilo of apples |
-| a litre of | a litre of water |
-
-<!-- UI: AUDIO --> *a bottle of water / a piece of cake / a loaf of bread / a slice of pizza*
-
-**ZAPAMIĘTAJ NA EGZAMIN:**  
-❌ *I need an advice.* → ✅ *I need a piece of advice.* / *I need some advice.*  
-❌ *Can you give me an information?* → ✅ *Can you give me a piece of information?* / *Can you give me some information?*
-
-*(Poprawione: dodano te przykłady)*
-
----
-
-## 10. Information / Advice / Homework / Furniture
-
-[POZIOM E8]
-
-To są rzeczowniki **niepoliczalne**:
-
-| Rzeczownik | Błędna forma | Poprawna forma ilości |
-|------------|--------------|-----------------------|
-| information | informations | a piece of information / some information |
-| advice | advices | a piece of advice / some advice |
-| homework | homeworks | two pieces of homework / two homework assignments |
-| furniture | furnitures | a piece of furniture |
-
-<!-- UI: AUDIO --> *I need some advice. / Can you give me some information? / I have a lot of homework.*
-
----
-
-## 11. Forma dzierżawcza
-
-[POZIOM E8]
-
-### 11.1. 's – osoba + 's
-- *John's car*
-- *Mary's bag*
-- *my mother's house*
-
-### 11.2. s' – liczba mnoga zakończona na -s
-- *my parents' car*
-- *the students' books*
-
-### 11.3. Nieregularna liczba mnoga + 's
-- *the children's toys*
-- *the men's room*
-- *the women's clothes*
-
-### 11.4. Wspólna i osobna własność
-- *Tom and Mary's car* → jeden wspólny samochód
-- *Tom's and Mary's cars* → dwa osobne samochody
-
-### 11.5. Nie myl 's dzierżawczego z is / has
-Po dzierżawczym **'s** zawsze stoi rzeczownik: *John's book.*
-
-<!-- UI: AUDIO --> *John's car / my parents' car / the children's toys / Tom and Mary's car*
-
----
-
-## 12. Rzeczowniki złożone
-
-[POZIOM E8]
-
-Liczbę mnogą tworzymy na **głównym rzeczowniku**:
-
-| Liczba pojedyncza | Liczba mnoga |
-|-------------------|--------------|
-| mother-in-law | mothers-in-law |
-| sister-in-law | sisters-in-law |
-| passer-by | passers-by |
-| runner-up | runners-up |
-| grown-up | grown-ups |
-
-<!-- UI: AUDIO --> *mother-in-law – mothers-in-law / passer-by – passers-by*
-
----
-
-## 13. Pułapki egzaminacyjne – podsumowanie
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-| Błąd | Poprawnie | Dlaczego? |
-|------|-----------|-----------|
-| advices | advice | niepoliczalne |
-| informations | information | niepoliczalne |
-| homeworks | homework | niepoliczalne |
-| furnitures | furniture | niepoliczalne |
-| I have much friends | I have many friends | many + policzalne |
-| I have many money | I have much money | much + niepoliczalne |
-| I have much homework | I have a lot of homework | naturalny angielski |
-| a advice | a piece of advice / some advice | advice jest niepoliczalne |
-| Johns car | John's car | brak apostrofu |
-| my parents's car | my parents' car | zła forma dzierżawcza |
-
-<!-- UI: AUDIO --> *I need some advice (nie: advices). / John's car (nie: Johns car).*
-
-**ZAPAMIĘTAJ NA EGZAMIN:**
-- ❌ *an advice / advices / informations / homeworks / furnitures*  
-- ✅ *some advice / a piece of advice / some information / a lot of homework*
-
----
-
-## 14. Zadania egzaminacyjne (E8)
-
-<!-- UI: EXAM --> <!-- UI: CLOZE -->
-
-### Poziom podstawowy
-
-[POZIOM E8]
-
-**Zadanie 1.** Wstaw *many / much / a lot of*:
-
-1. How ______ apples do you need?
-2. There isn't ______ water in the glass.
-3. I have ______ books at home.
-4. She doesn't eat ______ sugar.
-5. We need ______ chairs for the party.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. many – policzalne
-2. much – niepoliczalne
-3. a lot of / many – policzalne
-4. much – niepoliczalne
-5. a lot of / many – policzalne
-
-</details>
-
-**Zadanie 2.** Wybierz poprawną formę:
-
-1. Can you give me (a / some) advice?
-2. I need (a / some / a piece of) information about the train.
-3. She has (a lot of / many) furniture in her room.
-4. How (much / many) students are there?
-5. I have (a little / a few) time, so I can help you.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. some – advice niepoliczalne
-2. some / a piece of – information niepoliczalne
-3. a lot of – furniture niepoliczalne
-4. many – students policzalne
-5. a little – time niepoliczalne
-
-</details>
-
----
-
-### Poziom średni
-
-[POZIOM E8]
-
-**Zadanie 3.** Wstaw *a few / few / a little / little*:
-
-1. I have ______ money, so I can't buy anything.
-2. She has ______ friends, so she's happy.
-3. There's ______ sugar in the bowl.
-4. He has ______ patience, so he gets angry easily.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. little – prawie wcale (negatywne)
-2. a few – kilka (pozytywne)
-3. a little – trochę (pozytywne)
-4. little – prawie wcale (negatywne)
-
-</details>
-
-**Zadanie 4.** Przetłumacz na angielski:
-
-1. Potrzebuję kawałek rady.
-2. Oni mają dużo pieniędzy.
-3. Jak dużo wody wypijasz?
-4. To są meble z drewna.
-5. To jest książka mojego brata.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. I need a piece of advice. / I need some advice.
-2. They have a lot of / much money.
-3. How much water do you drink?
-4. This is wooden furniture. / These are pieces of wooden furniture.
-5. This is my brother's book.
-
-</details>
-
----
-
-### Master
-
-[POZIOM E8]
-
-**Zadanie 5.** Popraw błędy:
-
-1. I need an advice about this problem.
-2. How much apples do you need?
-3. She has a lot of informations about the exam.
-4. This is my parents's car.
-5. I have a few water in my bottle.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. I need a piece of advice / some advice about this problem.
-2. How many apples do you need?
-3. She has a lot of information about the exam.
-4. This is my parents' car.
-5. I have a little water in my bottle.
-
-</details>
-
-**Zadanie 6.** Uzupełnij tekst:
-
-I have ______ (a lot of / many) homework today. I need ______ (some / any) help from my teacher. She gave me ______ (a few / a little) tips. I also need ______ (a / some) information about the test. I don't have ______ (much / many) time, so I must hurry.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-a lot of / some / a few / some / much
-
-</details>
-
----
-
-## 15. Mini-tekst
-
-[POZIOM E8]
-
-Przeczytaj i wstaw brakujące słowa:
-
-*My sister has ______ (a lot of / many) toys. She also has ______ (a few / a little) books. She doesn't have ______ (much / many) time to play because she has ______ (much / many) homework. She needs ______ (a / some) advice about her school project. My mum gives her ______ (a few / a little) tips every day.*
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-a lot of / a few / much / a lot of (lub much) / some / a few
-
-</details>
-
----
-
-## 16. Writing
-
-[POZIOM E8]
-
-Napisz 8–10 zdań o swoim pokoju lub kuchni. Użyj: rzeczowników policzalnych i niepoliczalnych, *some, any, much, many, a lot of*, formy dzierżawczej, jednostek: *a bottle of, a piece of*.
-
-<details>
-<summary><strong>Przykładowa odpowiedź</strong></summary>
-
-In my room there is a lot of furniture. I have some books on my desk. I don't have many posters on the wall. My brother's room is bigger than mine. There is a bottle of water on the table. I also have a piece of cake from yesterday. My parents' room is next to mine. We have a lot of photos on the shelves.
-
-</details>
-
----
-
-## 17. Speaking – Dialogi w parach
-
-<!-- UI: SPEAK -->
-
-### Ćwiczenie A – Uzupełnij dialog i odegraj go.
-
-[POZIOM E8]
-
-A: How ______ (much / many) apples do we need for the cake?  
-B: We need ______ (a few / a little). About five.  
-A: And how ______ (much / many) flour?  
-B: We need ______ (a few / a little), maybe 200 grams.  
-A: Do we have ______ (some / any) sugar?  
-B: Yes, we have ______ (some / any) in the cupboard.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-many / a few / much / a little / any / some
-
-</details>
-
-### Ćwiczenie B
-
-Stwórz własny dialog w sklepie spożywczym. Użyj: *How much, How many, a lot of, some, any, a bottle of, a piece of.*
-
-<!-- UI: AUDIO --> *How many apples do we need? – We need a few. / How much flour? – A little.*
-
----
-
-## 18. Podsumowanie
-
-<!-- UI: COMPARE -->
-
-[POZIOM E8]
-
-| Zagadnienie | Zasada |
-|-------------|--------|
-| policzalne vs niepoliczalne | Czy mogę policzyć 1, 2, 3? |
-| **many** | policzalne (liczba mnoga) |
-| **much** | niepoliczalne |
-| **a lot of** | wszystko (bezpieczna opcja) |
-| **a few / a little** | kilka / trochę (pozytywne) |
-| **few / little** | niewiele / prawie wcale (negatywne) – ambitny |
-| **some** | twierdzenia, prośby, oferty |
-| **any** | pytania, przeczenia |
-| **'s** | osoba + 's (John's book) |
-| **s'** | liczba mnoga + ' (parents' car) |
-| **jednostki** | a piece of advice, a bottle of water |
-
-<!-- UI: AUDIO --> *I have many books. / I have much water. / I have a lot of friends.*
-
----
-
-## 19. Fiszki
-
-<!-- UI: FISZKI -->
-
-[POZIOM E8]
-
-| Przód | Tył | Poziom |
-|-------|-----|--------|
-| I need ______ advice. | ✅ a piece of advice ❌ an advice / advices | **E8** |
-| How ______ water do you drink? | ✅ much (woda jest niepoliczalna) | **E8** |
-| I have ______ friends, so I'm not lonely. | ✅ a few (kilka = jest trochę) | **E8** |
-| This is ______ car. | ✅ my parents' car ❌ my parents's car | **E8** |
-| I have ______ money, so I can't buy anything. | little (prawie wcale) – ambitny | **ambitny** |
-| Can you give me ______ advice? | some (advice jest niepoliczalne) | **E8** |
-| How ______ apples do you need? | many (apples są policzalne) | **E8** |
-| John's car = ? | samochód Johna | **E8** |
-| my parents' car = ? | samochód moich rodziców | **E8** |
-| a bottle of ______ | water / milk / juice | **E8** |
-| I need ______ advice. | **a piece of / some** advice | **E8** |
-| Can you give me ______ information? | **some / a piece of** information | **E8** |
-| many + ? | rzeczowniki **policzalne** (l. mnoga) | **E8** |
-| much + ? | rzeczowniki **niepoliczalne** | **E8** |
-| a few + ? | policzalne (kilka = jest trochę) | **E8** |
-| a little + ? | niepoliczalne (trochę = jest trochę) | **E8** |
-
----
-
-## 20. FAQ – najczęstsze wątpliwości
-
-<!-- UI: FAQ -->
-
-1. **Jak odróżnić rzeczownik policzalny od niepoliczalnego?**  
-   Zadaj sobie pytanie: czy mogę policzyć pojedyncze sztuki? Jeśli tak – policzalny. Jeśli nie – niepoliczalny.
-
-2. **Czy informacja jest policzalna?**  
-   Nie. *Information* jest niepoliczalne. Mówimy *some information* lub *a piece of information*.
-
-3. **Czy advice jest policzalne?**  
-   Nie. *Advice* jest niepoliczalne. Mówimy *some advice* lub *a piece of advice*.
-
-4. **Czy homework jest policzalne?**  
-   Nie. *Homework* jest niepoliczalne. Mówimy *a lot of homework* lub *two pieces of homework*.
-
-5. **Kiedy używamy many, a kiedy much?**  
-   *Many* z rzeczownikami policzalnymi (*many books*). *Much* z niepoliczalnymi (*much water*).
-
-6. **Kiedy używamy a few, a kiedy a little?**  
-   *A few* z policzalnymi (*a few apples*). *A little* z niepoliczalnymi (*a little water*).
-
-7. **Jaka jest różnica między some a any?**  
-   *Some* w twierdzeniach, prośbach i ofertach. *Any* w pytaniach i przeczeniach.
-
-8. **Jaka jest różnica między 's a s'?**  
-   *'s* – dla osoby (*John's car*). *s'* – dla liczby mnogiej zakończonej na -s (*parents' car*).
-
-9. **Czy no i none to to samo?**  
-   *No* stoi przed rzeczownikiem (*no money*). *None* stoi samodzielnie (*How much? – None*).
-
-10. **Jak tworzymy liczbę mnogą rzeczowników złożonych?**  
-    Na głównym rzeczowniku: *mother-in-law → mothers-in-law*.
-
-11. **Czy *few* i *little* (bez *a*) są ważne na E8?**  
-    Rzadziej niż *a few* i *a little*. Warto je znać, ale *a few / a little* są kluczowe.
-
----
-
-## 21. Odnośniki do powiązanych lekcji
-
-- **Lekcja 9** – Przedimki: użycie *a/an* z rzeczownikami policzalnymi.
-- **Lekcja 10** – Przymiotniki: stopniowanie przymiotników.
-- **Lekcja 11** – Przysłówek: tworzenie przysłówków od przymiotników.
-
----
-
-## 22. Test wyjściowy – sprawdź swój postęp
-
-<!-- UI: PROGRESS -->
-
-1. Rzeczownik policzalny to taki, który mogę policzyć: one, two, three... Przykłady: _______, _______, _______
-2. Rzeczownik niepoliczalny to taki, którego nie mogę policzyć: Przykłady: _______, _______, _______
-3. Uzupełnij: *many* → rzeczowniki _______ ; *much* → rzeczowniki _______ ; *a lot of* → _______
-4. Jak powiesz po angielsku: butelka wody → _______ ; kawałek ciasta → _______
-5. Które zdanie jest poprawne? a) I need an advice. b) I need a piece of advice.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. (przykłady) apple, book, person / student, cat, chair
-2. water, advice, information / homework, furniture, milk
-3. policzalne / niepoliczalne / oba
-4. a bottle of water / a piece of cake
-5. b) I need a piece of advice.
-
-Porównaj swój wynik z testem wstępnym. Czy jest lepiej?
-
-</details>
-
----
-
-**Koniec Lekcji 8 (wersja poprawiona 8.1)**
-
----
-```markdown
-# Część 4 – Lekcje 9–12 oraz Lekcje Dodatkowe 1–2 (wersja poprawiona 8.1)
-
----
+::: karta exam | Zadanie 2 (0–4)
+Przetłumacz fragmenty w nawiasach.
+
+a) *Is this ______ (kurtka twojego taty)?*
+
+b) *We stayed at ______ (domu moich kuzynów) in July.*
+
+c) *Can I have ______ (dwie kromki chleba)?*
+
+d) *Where ______ (są moje okulary)?*
+:::
+::: odp | Rozwiązanie
+a) *your dad’s jacket*, b) *my cousins’ house* (*my cousins’*), c) *two slices of bread*, d) *are my glasses*. Po **1 pkt**. W b jest kilkoro kuzynów, więc apostrof stoi **po** s.
+:::
+
+::: karta exam | Zadanie 3 (0–4)
+Wstaw brakujące apostrofy. W jednym zdaniu nie brakuje żadnego.
+
+a) *My friends name is Leo.* (jeden przyjaciel)
+
+b) *The girls are in the garden.*
+
+c) *Those are the players shirts.* (kilku graczy)
+
+d) *Its my mums birthday today.*
+:::
+::: odp | Rozwiązanie
+a) *friend’s*, b) nic, c) *players’*, d) *It’s* oraz *mum’s*. Po **1 pkt** za zdanie. W d były dwa miejsca: skrót i właściciel.
+:::
+
+::: karta exam | Zadanie 4 (0–3)
+Wyjaśnij różnicę.
+
+a) *my brother’s friends* / *my brothers’ friends*
+
+b) *There’s a hair in my soup.* / *She has long hair.*
+
+c) *I’d like some chocolate.* / *I’d like a chocolate.*
+:::
+::: odp | Rozwiązanie
+a) koledzy jednego brata / kilku braci, b) jeden włos / włosy, c) trochę czekolady / jedna czekoladka. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 5 (0–4)
+Napisz listę zakupów na urodziny: cztery produkty, każdy z porcją (*a bottle of, two packets of…*). Potem jedno zdanie o prezencie, z formą *’s*.
+:::
+::: odp | Przykładowe rozwiązanie
+*Two bottles of juice, three packets of crisps, a loaf of bread, a bar of chocolate. My sister’s present is a book about horses.* Po **1 pkt** za dwie poprawne porcje, **2 pkt** za zdanie: apostrof i właściwa kolejność.
+:::
+
+## 9 | Rozszerzenie i konkurs {#konkurs}
+
+::: adv | Rzeczowniki z kilku słów | konkurs
+Liczba mnoga idzie na **najważniejsze** słowo: *mothers-in-law* (teściowe), *passers-by* (przechodnie), *runners-up* (zdobywcy drugiego miejsca). Ale *grown-ups* (dorośli), bo nie ma tam rzeczownika.
+:::
+
+::: adv | Wspólne czy osobne | konkurs
+*Tom and Ola’s dog* to **jeden** wspólny pies: apostrof tylko przy ostatniej osobie. *Tom’s and Ola’s dogs* to psy osobne, każde ma swojego.
+:::
+
+::: adv | Kilka uczonych form | konkurs
+*a series, two series; a species, two species* bez zmian. Z łaciny i greki: *phenomenon, phenomena; crisis, crises*. *Peoples* istnieje, ale znaczy „narody”.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Popraw po jednym błędzie w każdym zdaniu.
+
+a) *The informations on this website are wrong.*
+
+b) *Both my brother-in-laws are doctors.*
+
+c) *It was a two-hours journey.*
+
+d) *The womens’ team won the match.*
+
+**Rozwiązanie.** a) *The information … is wrong*, b) *Both my **brothers-in-law***, c) *a two-**hour** journey*, d) *The **women’s** team*.
+
+**Punktacja:** po 1 pkt. **Pułapka:** w c liczba przed rzeczownikiem działa jak przymiotnik, a przymiotnik nie ma liczby mnogiej.
+:::
+
+## 10 | Test {#test}
+
+::: test
+? *The ______ toys are under the bed.*
++ children’s
+- childrens’
+- childrens
+- childs’
+! Children nie ma s, więc ’s.
+? Które zdanie jest poprawne?
++ I need some information.
+- I need an information.
+- I need some informations.
+- I need a informations.
+! Niepoliczalne: bez an i bez -s.
+? *My ______ names are Adam and Kuba.*
++ brothers’
+- brother’s
+- brothers
+- brothers’s
+! Dwaj bracia: s już jest, dokładasz apostrof.
+? *Your jeans ______ on the chair.*
++ are
+- is
+- was
+- has
+! Jeans, jak „dżinsy”, są w liczbie mnogiej.
+? *There are two ______ in the kitchen!*
++ mice
+- mouses
+- mices
+- mouse
+! Mouse, mice.
+:::
+
+## 11 | Słownik {#slownik}
+
+::: slownik
+advice :: rada, rady
+a piece of advice :: jedna rada
+furniture :: meble
+luggage :: bagaż
+news :: wiadomość, wiadomości
+a slice of :: kromka, plasterek
+a loaf of bread :: bochenek chleba
+a pair of jeans :: para dżinsów
+scissors :: nożyczki
+at my grandma’s :: u babci
+people :: ludzie
+teeth :: zęby
+:::
+
+## 12 | Fiszki {#fiszki}
+
+::: fiszki
+dzieci | children | basic:podstawa
+kobiety | women | basic:podstawa
+stopy | feet | basic:podstawa
+zęby | teeth | basic:podstawa
+imprezy | parties | exam:pisownia
+noże | knives | exam:pisownia
+zdjęcia | photos | exam:pisownia
+Potrzebuję rady | I need some advice | exam:pułapka
+dużo pracy domowej | a lot of homework | exam:pułapka
+dwie butelki wody | two bottles of water | basic:podstawa
+pokój mojej siostry | my sister’s room | exam:egzamin
+dom moich rodziców | my parents’ house | exam:pułapka
+Jej włosy są ciemne | Her hair is dark | exam:pułapka
+To dobra wiadomość | That’s good news | exam:pułapka
+u Toma (w domu) | at Tom’s | understand:rozumienie
+przechodnie | passers-by | extra:konkurs
+:::
+
+## 13 | Mosty i ciekawostki {#ciekawostki}
+
+**Biologia:** *bacteria* to liczba mnoga, jedna to *bacterium*. **Polski:** „spodnie, drzwi, nożyczki” też nie mają liczby pojedynczej, ale angielskie *a door* już ma. **Fizyka:** „ile wody” mierzysz w litrach, a nie w sztukach, i to jest cały sekret niepoliczalnych.
+
+::: karta extra | Skąd feet i teeth
+Dawniej wiele angielskich słów tworzyło liczbę mnogą przez zmianę środka. Zostało ich kilka, za to bardzo częstych. Niemiecki robi to do dziś: *Fuß, Füße*.
+:::
+
+::: karta extra | Apostrof z targu
+W Anglii na straganach można zobaczyć napisy w rodzaju *apple’s 50p*. To błąd tak częsty, że ma własną nazwę: *greengrocer’s apostrophe*, apostrof sprzedawcy warzyw.
+:::
+
+::: karta extra | Świnia i wieprzowina
+Zwierzę na polu ma nazwę staroangielską (*pig, cow, sheep*), a mięso na talerzu francuską (*pork, beef, mutton*). To pamiątka po czasach, gdy w Anglii rządzili Normanowie.
+:::
+
+## 14 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w `angielski/plany/ZAKRES_CKE_2025.md`).
+- British Council LearnEnglish, „Possessives: nouns”: ’s przy jednej osobie, sam apostrof po -s, ’s przy men, women, children, people, wspólna własność (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-23
+
+- Przebudowa od zera: trzy prace litery s, apostrof według liczby właścicieli, porcje, news i trousers. Dodane: of przy rzeczach, *at my grandma’s*, zadania na apostrof.
+- *Much, many, some, any, a few, a little* są teraz w jednym miejscu, w **ANG-L025**.
+- Przeniesione do **ANG-L032**: zadania 1–6, mini-tekst, pisanie, dialogi, *no* i *none*, słowa zmieniające znaczenie, pełna lista porcji. Test wyjściowy pominięty, bo był identyczny z wstępnym. Kopia: `angielski/plany/niewykorzystane/`.
+- Nowe klocki `ang-mnoga`, `ang-apostrof` (`ang_slowa.js`), zestawy `mnoga` i `apostrof` w `ang-wybor`.

@@ -15,14 +15,17 @@ Przed napisaniem nowego klocka sprawdź tu rodzinę i użycia — nie twórz dub
 | Wzory cząsteczek 2D | `wzor-2d` | jeden klocek (SMILES, grupy, kwaśny H, kulki, kąty); dawny molekula-2d scalony i usunięty |
 | Reszty kwasowe / właściwości kwasów | `kwasy-reszty`, `kwasy-rozcienczanie` | odpowiedniki kw-reszty-v01, kw-wlasciwosci-v01 z dużego silnika (nieprzeniesione) |
 
-## Wszystkie klocki (159)
+## Wszystkie klocki (162)
 
 | Klocek | Plik | Opis | Domyślne | Użycia (lekcja×liczba) |
 |---|---|---|---|---|
 | `acid-rain-v01` | acid_rain.js | Kwaśne deszcze — obieg SO₂/NOₓ → opad → skutki · v0.01 | (port; opcje z widoku) | N04×1 |
+| `ang-apostrof` | ang_slowa.js | Apostrof po jednym albo po kilku właścicielach. | {} | — |
 | `ang-bierna` | ang_gramatyka.js | Zamiana zdania czynnego na bierne: czas, liczba i wykonawca. | {} | — |
+| `ang-czestosc` | ang_slowa.js | Jak często i w którym miejscu zdania. | {} | — |
 | `ang-email` | ang_egzamin.js | E-mail albo wpis na blogu składany z trzech podpunktów: każdy trzeba wspomnieć i rozwinąć; licznik wyrazów 50–120, także dla własnego tekstu. | {f: 'mail'} | — |
 | `ang-lodowka` | ang_zdania.js | Ile jest w lodówce: there is, there are i słowa ilości. | {} | — |
+| `ang-mnoga` | ang_slowa.js | Tworzenie liczby mnogiej rzeczownika. | {} | — |
 | `ang-osoby` | ang_porownania.js | Pięć zaimków jednej osoby w krótkiej historii. | {} | — |
 | `ang-porownanie` | ang_porownania.js | Porównywanie dwóch rzeczy: ten sam fakt trzema sposobami. | {} | — |
 | `ang-przedimek` | ang_male_slowa.js | Wybór przedimka przez trzy pytania. | {} | — |

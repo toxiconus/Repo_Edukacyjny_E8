@@ -49,6 +49,14 @@ with sync_playwright() as p:
                         h.query_selector('.b button').click()
                         if i==1:s()
                     print('  ',h.query_selector('.z').inner_text().split(chr(10))[0]);s()
+            elif nm in('ang-mnoga','ang-apostrof','ang-czestosc'):
+                R=h.query_selector_all('.i button') or [None]
+                for j,c in enumerate(h.query_selector_all('.a button')):
+                    c.click()
+                    for i,e in enumerate(R):
+                        if e:e.click()
+                        print('  ',h.query_selector('.z').inner_text().replace(chr(10),' ')[:150])
+                        if nm=='ang-apostrof' and i==j%2 or nm!='ang-apostrof' and j in(2,5):s()
             elif nm=='ang-przyimki':
                 for c in h.query_selector_all('.c button'):c.click();s()
             else:

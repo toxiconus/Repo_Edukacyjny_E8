@@ -1,914 +1,368 @@
 ---
-kod: L011
-przedmiot: angielski
-tytul: Przysłówek
-lead: Tworzenie przysłówków; good/well, hard/hardly, late/lately; too i enough; przysłówki częstotliwości, sposobu i prawdopodobieństwa.
-stopka: Lekcja 11 – Przysłówek • Pakiet gramatyki angielskiej • 2026-10-15
-zrodlo: L006-EN-Wszystkie-lekcje.md (sekcja „LEKCJA 10 – PRZYSŁÓWEK”), wydzielono 2026-10-15
-stan: pełna lekcja (wydzielona z pakietu) — 2026-10-15, do W1
+kod: ANG-L011
+tytul: Przysłówek: jak, jak często i w którym miejscu zdania
+lead: „Ona ładnie śpiewa”, a nie „ona ładna śpiewa”. Tę samą różnicę Anglicy robią końcówką -ly.
+plakietki: [[basic:E8]] [[understand:GRAMATYKA]] [[exam:LUKI I SŁOWOTWÓRSTWO]]
+zakres: egzamin ósmoklasisty od 2024/2025: przysłówki sposobu, częstości, miejsca i czasu, stopniowanie przysłówków, szyk
+powiazania: przymiotniki i stopniowanie (L010), Present Simple (L002), Present Perfect (L003), słowotwórstwo (L020), too i enough (L010, L022), więcej ćwiczeń z kluczem (L032)
+poziom: E8 + rozszerzenie
+wymaga: przymiotniki (L010), Present Simple
+opis: Różnica między przymiotnikiem a przysłówkiem, tworzenie -ly, good i well, fast, hard i hardly, late i lately, czasowniki look, smell, sound, miejsce przysłówków częstości, sposób miejsce czas, stopniowanie przysłówków, zadania z kluczem
+zrodla: Informator CKE z języka angielskiego od 2024/2025; British Council, Adverbs of frequency; wersja robocza tej lekcji z 2026-10-15
+stan: PRZEBUDOWANA — Claude Opus 5.6, 2026-12-23; W1 zewnętrzny do zrobienia
+stopka: Język angielski · lekcja L011
 ---
 
-[MEMORY ANCHOR: Przysłówek — opisuje czasownik/przymiotnik]
-FORMA: przymiotnik + -ly
-- quick → quickly / beautiful → beautifully
+::: minimum | Muszę umieć — 8 punktów
+1. Pytam **jaki?** → przymiotnik (*a **quick** answer*). Pytam **jak?** → przysłówek (*answer **quickly***).
+2. Zwykle **-ly**: *slow**ly***, *happ**ily***, *terrib**ly***.
+3. ***good → well***. *She sings **well**.*
+4. Bez zmian: ***fast, hard, early, late***.
+5. ***hardly*** = prawie nie. ***lately*** = ostatnio.
+6. Po *look, feel, sound, taste, smell* **przymiotnik**: *It sounds **great**.*
+7. *always, often, never*: **przed** zwykłym czasownikiem, **po** *be*.
+8. Kolejność na końcu zdania: **jak, gdzie, kiedy**.
+:::
 
-POZYCJA: zazwyczaj po czasowniku
-- She runs quickly (nie: She quickly runs)
+## Pojęcia i oznaczenia {#pojecia}
 
-WYJĄTKI: good→well, fast→fast, hard→hard
-- She speaks well (nie: she speaks good)
+| Słowo | Co znaczy | Przykład |
+|---|---|---|
+| **przysłówek** | mówi: jak, kiedy, gdzie, jak często | *slowly, today, here, often* |
+| **przymiotnik** | mówi: jaki | *slow* |
+| **przysłówek częstości** | mówi, jak często | *always, never* |
+| **główny czasownik** | niesie znaczenie czynności | *She can **swim**.* |
 
-<!-- UI: PROGRESS -->
+## Przypomnienie {#przypomnienie}
 
----
+Jak brzmi stopień wyższy od *easy, good, dangerous*?
 
-## 0. Cel lekcji
+::: odp | Sprawdź
+*easier, better, more dangerous*. Przyda się za chwilę, bo przysłówki porównuje się podobnie.
+:::
 
-Po tej lekcji:
-- poprawnie utworzysz przysłówki od przymiotników,
-- rozróżnisz przymiotniki i przysłówki,
-- użyjesz przysłówków częstotliwości, sposobu, miejsca i czasu,
-- zastosujesz *too* i *enough*,
-- rozróżnisz *hard* i *hardly* oraz *late* i *lately*,
-- unikniesz typowych błędów Polaków na egzaminie E8.
+## 1 | Wykład — do kogo należy to słowo {#wyklad}
 
----
+Porównaj dwa polskie zdania:
 
-## 1. Zanim zaczniesz – szybki test
+- „To **wolny** autobus”.
+- „Autobus jedzie **wolno**”.
 
-<!-- UI: CLOZE --> <!-- UI: CHOICE --> <!-- UI: ERROR -->
+W pierwszym słowo przyczepia się do **autobusu**. W drugim do **jazdy**. Po polsku robisz to bez zastanowienia: „wolny” i „wolno”, „ładny” i „ładnie”, „ostrożny” i „ostrożnie”.
 
-Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.
+Angielski ma na to jedną końcówkę, ***-ly***, i to samo pytanie kontrolne:
 
-1. Przymiotnik → przysłówek: quick → _______
-2. Popraw: She speaks English good.
-3. Uzupełnij: He works very ______. (hard / hardly)
-4. Przetłumacz: Ona przyjechała późno.
-5. Uzupełnij: The water is ______ cold. (too / enough)
-6. Popraw: I have seen her hardly.
+| Do czego przyczepiam? | Pytanie | Słowo | Przykład |
+|---|---|---|---|
+| do osoby lub rzeczy | **jaki?** | przymiotnik | *He’s a **careful** driver.* |
+| do czynności | **jak?** | przysłówek | *He drives **carefully**.* |
 
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
+Zanim wpiszesz słowo w lukę, przetłumacz zdanie w głowie. Jeśli po polsku wychodzi końcówka **-o** albo **-e** („cicho”, „pięknie”), potrzebujesz przysłówka.
 
-1. quickly
-2. She speaks English well.
-3. hard (hardly = prawie wcale)
-4. She arrived late.
-5. too
-6. I have hardly seen her. (hardly = prawie wcale)
+Wybierz: *The children are (quiet / quietly). The children are playing (quiet / quietly).*
 
-</details>
+::: odp | Sprawdź
+Dzieci są **ciche**: *quiet*. Bawią się **cicho**: *quietly*.
+:::
 
----
+## 2 | Jak go zrobić {#tworzenie}
 
-## 2. Co to jest przysłówek?
+| Reguła | Przykład |
+|---|---|
+| zwykle **-ly** | *slow, slowly* · *careful, careful**l**y* |
+| *-y* → **-ily** | *happy, happily* · *angry, angrily* |
+| *-le* po spółgłosce → **-ly** | *terrible, terribly* · *simple, simply* |
+| **inne słowo** | *good, **well*** |
+| **bez zmian** | *fast, hard, early, late* |
 
-**DLACZEGO przysłówki?**
+Uwaga na wyjątki w drugą stronę: ***friendly, lovely, silly, lonely*** kończą się na *-ly*, a są **przymiotnikami**: *a friendly dog*. „Przyjaźnie” to *in a friendly way*.
 
-Po polsku: "Śpiewa pięknie. Pracuje ciężko. Zawsze się spóźnia." — mówimy naturalnie.
-W angielskim musisz WYRAŹNIE wskazać, czy opisujesz rzecz czy działanie:
-- *She is **beautiful**.* (przymiotnik — opisuje ją, osobę)
-- *She sings **beautifully**.* (przysłówek — opisuje SPOSÓB śpiewania)
+::: karta warning | Pułapka: zmysły
+*You look **beautiful**. It smells **good**. That sounds **interesting**.* Po polsku mówisz „wygląda pięknie, pachnie dobrze”, ale po angielsku słowo opisuje **osobę lub rzecz**, a nie czynność. Możesz sprawdzić: zamień czasownik na *is*. *It **is** good* ma sens, więc przymiotnik.
+:::
 
-Polak często mówi "She speaks English good" — ale angielski wymaga "She speaks English **well**". To KLUCZOWA różnica do zdaży E8.
+@klocek ang-wybor {t="jakijak"} | Jaki czy jak?
+@opis Siedem zdań z luką i trzema odpowiedziami: beautifully, careful przed driver, well, delicious po smells, fast, correctly, more quietly. Po wyborze widać poprawne zdanie i powód. Na końcu liczba trafień. Wniosek: o formie decyduje to, czy słowo opisuje rzecz, czy czynność.
 
-Przysłówek opisuje **czasownik**, **przymiotnik** lub inny **przysłówek**. Odpowiada na pytania: **jak? gdzie? kiedy? jak często?**  
-Przykłady:
-- *She sings **beautifully**.* (jak śpiewa?)
-- *He runs **fast**.* (jak biegnie?)
-- *I **always** get up early.* (jak często?)
+## 3 | Pary, które zmieniają sens {#pary}
 
-<!-- UI: AUDIO --> *She sings beautifully. / He runs fast. / I always get up early.*
+| Słowo | Znaczenie | Przykład |
+|---|---|---|
+| **hard** | ciężko, mocno | *She works **hard**.* |
+| **hardly** | prawie nie, ledwo | *She **hardly** works.* (prawie nie pracuje!) |
+| **late** | późno | *He came **late**.* |
+| **lately** | ostatnio | *I’ve been tired **lately**.* |
+| **near** | blisko | *They live **near** here.* |
+| **nearly** | prawie | *I **nearly** fell.* |
 
----
+*Hardly* już przeczy, dlatego nie łączysz go z *not*: *I can hardly hear you*, a nie *can’t hardly*. Częste zestawy: ***hardly ever*** (prawie nigdy), ***hardly anyone*** (prawie nikt).
 
-## 3. Tworzenie przysłówków od przymiotników
+@klocek ang-wybor {t="hardly"} | Hard, hardly, late, lately
+@opis Pięć zdań z luką i trzema odpowiedziami: hard przy nauce, hardly przy słabym słyszeniu, late przy autobusie, lately przy filmach, hardly ever przy mięsie. Po wyborze widać poprawne zdanie i polskie znaczenie. Wniosek: końcówka -ly zmienia tu znaczenie, a nie tylko część mowy.
 
-<!-- UI: DIAGRAM -->
+## 4 | Jak często: always, often, never {#czestosc}
 
-**Czy przymiotnik kończy się na -y?**  
-→ TAK → zmień -y na -ily: *happy → happily*  
-→ NIE → **Czy kończy się na -ble?**  
-→ TAK → zmień na -bly: *terrible → terribly*  
-→ NIE → **Czy jest nieregularny?**  
-→ TAK → *good → well, fast → fast, hard → hard, early → early, late → late*  
-→ NIE → dodaj -ly: *quick → quickly*
+@klocek ang-czestosc {} | Ustaw częstość i zobacz miejsce w zdaniu
+@opis Sześć słów do wyboru: never, hardly ever, sometimes, often, usually, always. Pod nimi siedem kratek z dniami tygodnia; zielonych jest tyle, ile razy coś się zwykle dzieje, od zera do siedmiu. Niżej trzy zdania z tym samym słowem: przed czasownikiem walks, po is i po can. Pod nimi polskie znaczenie, a przy never i hardly ever uwaga, że te słowa już przeczą. Wniosek: słowo częstości stoi przed zwykłym czasownikiem, ale po be i po czasowniku pomocniczym.
 
-### 3.1. Zasada podstawowa: przymiotnik + -ly
+| Zdanie | Miejsce | Przykład |
+|---|---|---|
+| zwykły czasownik | **przed** nim | *I **often** read in bed.* |
+| *be* | **po** nim | *I’m **often** tired.* |
+| *can, will, have* + czasownik | **pomiędzy** | *I’ve **never** been to Rome.* |
+| pytanie | po osobie | *Do you **usually** walk to school?* |
 
-| Przymiotnik | Przysłówek | Tłumaczenie |
-|-------------|------------|-------------|
-| quick | quickly | szybko |
-| slow | slowly | wolno |
-| careful | carefully | ostrożnie |
-| loud | loudly | głośno |
-| quiet | quietly | cicho |
-| bad | badly | źle |
-| beautiful | beautifully | pięknie |
+Dłuższe wyrażenia idą na **koniec**: *every day, twice a week, once a month*. *I swim **twice a week**.*
 
-<!-- UI: AUDIO --> *quick – quickly / slow – slowly / careful – carefully*
+***Never*** już przeczy: *I never eat meat*, a nie *I don’t never eat meat*.
 
-### 3.2. Przymiotniki zakończone na -y
+## 5 | Jak, gdzie, kiedy {#kolejnosc}
 
-| Przymiotnik | Przysłówek | Zasada |
-|-------------|------------|--------|
-| happy | happily | -y → -ily |
-| easy | easily | -y → -ily |
-| angry | angrily | -y → -ily |
-| lucky | luckily | -y → -ily |
+Gdy na końcu zdania spotka się kilka informacji, ustaw je w kolejności **jak → gdzie → kiedy**:
 
-<!-- UI: AUDIO --> *happy – happily / easy – easily*
+*She sang **beautifully** / **at school** / **yesterday**.*
 
-### 3.3. Przymiotniki zakończone na -ble
+Czas może też przeskoczyć na sam początek: ***Yesterday** she sang beautifully at school.*
 
-| Przymiotnik | Przysłówek | Zasada |
-|-------------|------------|--------|
-| terrible | terribly | -ble → -bly |
-| horrible | horribly | -ble → -bly |
-| comfortable | comfortably | -ble → -bly |
+::: karta understand | W skrócie — nie rozdzielaj pary
+Czasownik i jego rzecz trzymają się razem. „Lubię bardzo pizzę” to *I like pizza **very much***, a nie *like very much pizza*. „On mówi dobrze po angielsku” to *He speaks English **well***. Przysłówek czeka, aż przejdzie rzecz.
+:::
 
-<!-- UI: AUDIO --> *terrible – terribly / comfortable – comfortably*
+## 6 | Szybciej, najszybciej {#stopniowanie}
 
-### 3.4. Przysłówki nieregularne – do zapamiętania!
+| Przysłówek | Wyższy | Najwyższy |
+|---|---|---|
+| krótki: *fast, hard, early, late* | ***faster***, *harder, earlier, later* | *the fastest* |
+| na *-ly*: *slowly, carefully* | ***more** slowly* | *the most slowly* |
+| *well* | ***better*** | *the best* |
+| *badly* | ***worse*** | *the worst* |
 
-Niektóre przysłówki mają taką samą formę jak przymiotnik – to nie jest "nieregularność" w takim sensie jak *good → well*, ale warto je zapamiętać jako wyjątki od zasady dodawania -ly.
+*Ola runs **faster than** me. Can you speak **more slowly**, please? I don’t sing **as well as** you.*
 
-| Przymiotnik | Przysłówek | Znaczenie | Typowy błąd |
-|-------------|------------|-----------|-------------|
-| **good** | **well** | dobrze | ✗ She speaks English *good*. |
-| **fast** | **fast** | szybko | (bez zmian – ta sama forma) |
-| **hard** | **hard** | ciężko / mocno | ✗ He works *hardly*. |
-| **early** | **early** | wcześnie | (bez zmian – ta sama forma) |
-| **late** | **late** | późno | ✗ She arrived *lately*. |
+## 7 | Klinika błędów {#klinika}
 
-<!-- UI: AUDIO --> *good – well / fast – fast / hard – hard*
+::: klinika | Błąd | Poprawnie | Dlaczego?
+| *He plays football very good.* | *He plays football very well.* | Jak gra? Well. |
+| *She drives fastly.* | *She drives fast.* | Fast się nie zmienia. |
+| *I worked hardly all day.* | *I worked hard all day.* | Hardly to „prawie nie”. |
+| *I like very much this song.* | *I like this song very much.* | Nie rozdzielaj pary. |
+| *I go always by bus.* | *I always go by bus.* | Przed zwykłym czasownikiem. |
+| *She always is late.* | *She is always late.* | Po be. |
+| *It tastes well.* | *It tastes good.* | Smak opisuje jedzenie. |
+| *He never doesn’t help.* | *He never helps.* | Jedno przeczenie. |
+| *Speak slowlier, please.* | *Speak more slowly, please.* | Na -ly: more. |
+:::
 
----
+::: mity
+Każde słowo na -ly to przysłówek. || Friendly, lovely, silly i lonely to przymiotniki.
+Feel well i feel good to to samo. || Feel well: jestem zdrowy. Feel good: mam dobry nastrój.
+Sometimes stoi tylko w środku zdania. || Może też zacząć lub skończyć zdanie: Sometimes I walk.
+:::
 
+## 8 | Mapa pojęć {#mapa}
 
+::: drzewo
+- Przysłówek
+  - jak?
+    - zwykle: -ly
+    - inne: well
+    - bez zmian: fast, hard, late, early
+  - jak często?
+    - przed zwykłym czasownikiem
+    - po be, can, have
+    - na końcu: every day, twice a week
+  - gdzie? kiedy?
+    - na końcu: jak, gdzie, kiedy
+  - porównuję
+    - faster, more slowly, better
+:::
 
+## 9 | Zadania {#zadania}
 
-## 4. Przysłówek vs przymiotnik – kluczowa różnica
+::: karta exam | Zadanie 1 (0–5)
+Uzupełnij tekst. Utwórz właściwą formę słowa z nawiasu.
 
-| Przymiotnik | Przysłówek |
-|-------------|------------|
-| opisuje **rzeczownik** | opisuje **czasownik**, **przymiotnik** lub inny **przysłówek** |
-| *She is **beautiful**.* (jaka jest?) | *She sings **beautifully**.* (jak śpiewa?) |
-| *He is a **quick** runner.* (jaki biegacz?) | *He runs **quickly**.* (jak biegnie?) |
-| *This is **easy**.* (jaki jest test?) | *I can do it **easily**.* (jak mogę to zrobić?) |
+*My uncle is a very (1) ___ (good) cook. He works (2) ___ (quick) and never looks (3) ___ (angry). Last Sunday he (4) ___ (easy) made lunch for twenty people. The soup tasted (5) ___ (wonderful)!*
+:::
+::: odp | Rozwiązanie
+1 *good*, 2 *quickly*, 3 *angry*, 4 *easily*, 5 *wonderful*. Po **1 pkt**. W lukach 3 i 5 stoją *look* i *taste*, więc zostaje przymiotnik.
+:::
 
-**Zapamiętaj:**  
-- Po czasowniku **be** używamy **przymiotnika**: *She is **beautiful**.*  
-- Po czasownikach czynności używamy **przysłówka**: *She sings **beautifully**.*
+::: karta exam | Zadanie 2 (0–4)
+Wstaw słowo z nawiasu we właściwe miejsce.
 
-**Uwaga o czasownikach łącznikowych:** Po czasownikach takich jak *feel, look, smell, taste, sound* używamy przymiotnika, nie przysłówka, ponieważ opisują one stan podmiotu, a nie sposób wykonania czynności.
+a) *I have breakfast at home.* (usually)
 
-| Czasownik łącznikowy | Przykład |
-|----------------------|----------|
-| be | *She is happy.* |
-| feel | *I feel good.* |
-| look | *You look tired.* |
-| smell | *The soup smells good.* |
-| taste | *It tastes delicious.* |
-| sound | *That sounds great.* |
-
-<!-- UI: AUDIO --> *She is beautiful. / She sings beautifully. / He is a quick runner. / He runs quickly. / I feel good.*
-
----
-
-## 5. Good vs Well – najczęstsza pułapka
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-| BŁĄD | POPRAWNIE | DLACZEGO? |
-|------|-----------|-----------|
-| She speaks English good. | She speaks English **well**. | *good* = przymiotnik, *well* = przysłówek |
-| I did good in the test. | I did **well** in the test. | po czasowniku czynności → przysłówek |
-| She is a well student. | She is a **good** student. | przed rzeczownikiem → przymiotnik |
-
-| Wyrażenie | Znaczenie | Przykład |
-|-----------|-----------|----------|
-| **feel good** | dobre samopoczucie emocjonalne / ogólne | *I feel good today.* |
-| **feel well** | zdrowie, brak choroby | *I feel well.* |
-
-<!-- UI: AUDIO --> *She speaks English well. / I feel good today. / I feel well.*
-
----
-
-## 6. Hard vs Hardly – pułapka egzaminacyjna
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-| BŁĄD | POPRAWNIE | DLACZEGO? |
-|------|-----------|-----------|
-| He works hardly. | He works **hard**. | *hard* = ciężko; *hardly* = prawie wcale |
-| She tried hardly. | She tried **hard**. | *hard* = mocno / ciężko |
-| I have seen her hardly. | I have **hardly** seen her. | *hardly* = prawie nigdy / prawie wcale |
-
-| Wyrażenie | Znaczenie | Przykład |
-|-----------|-----------|----------|
-| **hard** | ciężko, mocno | *He works hard every day.* |
-| **hardly** | prawie wcale, ledwo | *I hardly know her.* |
-| **hardly ever** | prawie nigdy | *He hardly ever goes out.* |
-| **hardly anyone** | prawie nikt | *Hardly anyone came.* |
-| **hardly anything** | prawie nic | *I have hardly anything to eat.* |
-
-<!-- UI: AUDIO --> *He works hard. / I hardly know her. / He hardly ever goes out.*
-
-**ZAPAMIĘTAJ NA EGZAMIN:**
-- *He works **hard*** = On ciężko pracuje.
-- *He **hardly** works* = On prawie wcale nie pracuje.
-
----
-
-## 7. Late vs Lately – pułapka egzaminacyjna
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-| BŁĄD | POPRAWNIE | DLACZEGO? |
-|------|-----------|-----------|
-| I have seen her late. (gdy chodzi o "ostatnio") | I have seen her **lately**. | *lately* = ostatnio; *late* = późno |
-| She arrived lately. | She arrived **late**. | *late* = późno (czas) |
-
-| Wyrażenie | Znaczenie | Przykład |
-|-----------|-----------|----------|
-| **late** | późno | *She arrived late.* |
-| **lately** | ostatnio | *I haven't seen her lately.* |
-| **be late for school** | spóźnić się do szkoły | *Don't be late for school.* |
-| **stay up late** | siedzieć do późna | *I stayed up late yesterday.* |
-| **late last night** | późno w nocy | *I saw her late last night.* |
-
-<!-- UI: AUDIO --> *She arrived late. / I haven't seen her lately. / I saw her late last night.*
-
----
-
-## 8. Too i Enough
-
-<!-- UI: DIAGRAM -->
-
-[POZIOM E8]
-
-**Czy chcesz powiedzieć "za bardzo" (problem)?**  
-→ TAK → **too + przymiotnik/przysłówek**: *too expensive*
-
-**Czy chcesz powiedzieć "wystarczająco"?**  
-→ TAK → **przymiotnik/przysłówek + enough**: *old enough*  
-→ LUB → **enough + rzeczownik**: *enough time*
-
-### 8.1. Too – za bardzo (negatywne)
-
-| Konstrukcja | Przykład | Znaczenie |
-|-------------|----------|-----------|
-| **too** + przymiotnik | *The water is **too cold**.* | za zimno (problem) |
-| **too** + przymiotnik + to + czasownik | *He is **too young to drive**.* | za młody, żeby prowadzić |
-
-<!-- UI: AUDIO --> *The water is too cold. / He is too young to drive.*
-
-### 8.2. Enough – wystarczająco
-
-| Konstrukcja | Przykład | Znaczenie |
-|-------------|----------|-----------|
-| przymiotnik + **enough** | *She is old **enough to drive**.* | wystarczająco stara, żeby prowadzić |
-| **enough** + rzeczownik | *We have **enough time**.* | wystarczająco czasu |
-
-<!-- UI: AUDIO --> *She is old enough to drive. / We have enough time.*
-
-### 8.3. Porównanie too vs enough
-
-| Przykład | Znaczenie |
-|----------|-----------|
-| *The water is **too cold**.* | za zimno (problem) |
-| *The water is warm **enough**.* | wystarczająco ciepłe (ok) |
-| *He is **too young** to drive.* | za młody (problem) |
-| *She is old **enough** to drive.* | wystarczająco stara (ok) |
-| *We have **enough** time.* | wystarczająco czasu |
-
-<!-- UI: AUDIO --> *The water is too cold. / The water is warm enough.*
-
----
-
-## 9. Przysłówki częstotliwości
-
-[POZIOM E8]
-
-| Przysłówek | Znaczenie | Przykład | Zasada |
-|------------|-----------|----------|--------|
-| **always** | zawsze | *She **always** gets up early.* | przed czasownikiem głównym |
-| **usually** | zazwyczaj | *They **are** usually **late**.* | po be |
-| **often** | często | *I **often** read books.* | przed czasownikiem głównym |
-| **sometimes** | czasami | *He **sometimes** works late.* | przed czasownikiem głównym |
-| **rarely** | rzadko | *I **rarely** eat meat.* | przed czasownikiem głównym |
-| **never** | nigdy | *I have **never** been there.* | po have/has w Present Perfect |
-
-<!-- UI: AUDIO --> *She always gets up early. / I have never been there.*
-
-**Pozycja w zdaniu:**  
-- Przed czasownikiem głównym: *She **often** reads.*  
-- Po czasowniku be: *She **is** often **tired**.*  
-- W Present Perfect: *I have **never** been.*
-
----
-
-## 10. Przysłówki sposobu
-
-[POZIOM E8]
-
-| Przysłówek | Znaczenie | Kolokacje (użyj z:) | Przykład E8 |
-|------------|-----------|---------------------|-------------|
-| **carefully** | ostrożnie, starannie | drive, write, work, speak | *Drive carefully! It's raining.* |
-| **quickly** | szybko | run, finish, answer | *He quickly finished his homework.* |
-| **slowly** | wolno | walk, speak, drive | *Please speak slowly.* |
-| **well** | dobrze | do, play, speak, work | *She did well in the test.* |
-| **badly** | źle | do, behave, perform | *He did badly in the exam.* |
-| **hard** | ciężko, mocno | work, try, study | *You must work hard.* |
-| **easily** | łatwo | pass, win, do | *She passed the test easily.* |
-| **loudly** | głośno | speak, sing, laugh | *Don't speak so loudly.* |
-| **quietly** | cicho | speak, leave, sit | *Please sit quietly.* |
-
-<!-- UI: AUDIO --> *Drive carefully! / She did well in the test. / You must work hard.*
-
----
-
-## 11. Przysłówki prawdopodobieństwa
-
-[POZIOM AMBITNY – przydatne]
-
-| Przysłówek | Znaczenie | Przykład | Zasada |
-|------------|-----------|----------|--------|
-| **probably** | prawdopodobnie | *She **probably** knows.* | przed czasownikiem głównym |
-| **certainly** | na pewno | *He is **certainly** right.* | po be |
-| **definitely** | zdecydowanie | *They will **definitely** come.* | po will |
-
-<!-- UI: AUDIO --> *She probably knows. / He is certainly right. / They will definitely come.*
-
----
-
-## 12. Kolejność przysłówków w zdaniu
-
-[POZIOM E8]
-
-| Kolejność | Przykład | Tłumaczenie |
-|-----------|----------|-------------|
-| sposób → miejsce → czas | *She sang **beautifully** in the concert hall **yesterday**.* | Śpiewała pięknie w sali koncertowej wczoraj. |
-| sposób → miejsce → czas | *He drove **carefully** home **last night**.* | Jechał ostrożnie do domu zeszłej nocy. |
-
-**Uwaga:** Typowa kolejność to sposób → miejsce → czas, ale szyk może się zmieniać dla podkreślenia informacji.
-
-**❌ Błąd (stylistycznie mniej typowy):** *She sang yesterday beautifully in the concert hall.*  
-**✅ Poprawnie (typowy szyk):** *She sang beautifully in the concert hall yesterday.*
-
----
-
-## 13. Słownictwo – przysłówki w praktyce
-
-<!-- UI: VOCAB -->
-
-### Przysłówki sposobu z kolokacjami egzaminacyjnymi
-
-[POZIOM E8]
-
-| Przysłówek | Znaczenie | Kolokacje (użyj z:) | Przykład E8 |
-|------------|-----------|---------------------|-------------|
-| **carefully** | ostrożnie, starannie | drive, write, work, speak | *Drive carefully! It's raining.* |
-| **quickly** | szybko | run, finish, answer | *He quickly finished his homework.* |
-| **slowly** | wolno | walk, speak, drive | *Please speak slowly.* |
-| **well** | dobrze | do, play, speak, work | *She did well in the test.* |
-| **badly** | źle | do, behave, perform | *He did badly in the exam.* |
-| **hard** | ciężko, mocno | work, try, study | *You must work hard.* |
-| **easily** | łatwo | pass, win, do | *She passed the test easily.* |
-| **loudly** | głośno | speak, sing, laugh | *Don't speak so loudly.* |
-| **quietly** | cicho | speak, leave, sit | *Please sit quietly.* |
-
-### Przysłówki częstotliwości z kolokacjami egzaminacyjnymi
-
-[POZIOM E8]
-
-| Przysłówek | Znaczenie | Kolokacje (użyj z:) | Przykład E8 |
-|------------|-----------|---------------------|-------------|
-| **always** | zawsze | get up, be, go, have | *I always get up at 7.* |
-| **usually** | zazwyczaj | take, have, go | *I usually take the bus.* |
-| **often** | często | go, read, visit | *We often go to the cinema.* |
-| **sometimes** | czasami | work, meet, eat out | *I sometimes eat out.* |
-| **rarely** | rzadko | go, see, meet | *I rarely see her.* |
-| **never** | nigdy | smoke, be, go | *I have never been to London.* |
-
-### Przysłówki prawdopodobieństwa z kolokacjami egzaminacyjnymi
-
-[POZIOM AMBITNY]
-
-| Przysłówek | Znaczenie | Kolokacje (użyj z:) | Przykład E8 |
-|------------|-----------|---------------------|-------------|
-| **probably** | prawdopodobnie | know, come, rain | *She probably knows the answer.* |
-| **certainly** | na pewno | be, remember, help | *He is certainly right.* |
-| **definitely** | zdecydowanie | come, win, go | *They will definitely come.* |
-
-### Typowe wyrażenia E8 z przysłówkami
-
-[POZIOM E8]
-
-| Wyrażenie | Znaczenie | Przykład E8 |
-|-----------|-----------|-------------|
-| **do well / badly in a test** | dobrze / źle napisać sprawdzian | *She did well in the test.* |
-| **work hard** | ciężko pracować | *He works hard every day.* |
-| **try hard** | bardzo się starać | *Try hard and you'll succeed.* |
-| **hardly ever** | prawie nigdy | *He hardly ever goes out.* |
-| **hardly anyone** | prawie nikt | *Hardly anyone came.* |
-| **hardly anything** | prawie nic | *I have hardly anything to eat.* |
-| **arrive late** | przyjechać późno | *She arrived late.* |
-| **be late for school** | spóźnić się do szkoły | *Don't be late for school.* |
-| **stay up late** | siedzieć do późna | *I stayed up late yesterday.* |
-| **late last night** | późno w nocy | *I saw her late last night.* |
-| **lately** | ostatnio | *I haven't seen her lately.* |
-| **recently** | ostatnio | *I've been busy recently.* |
-
-<!-- UI: AUDIO --> *I always get up at 7. / I have never been to London. / She probably knows the answer.*
-
----
-
-## 14. Ćwiczenia
-
-<!-- UI: CHOICE --> <!-- UI: CLOZE --> <!-- UI: TRANSLATE --> <!-- UI: ERROR -->
-
-### Ćwiczenie 1 – Przymiotnik czy przysłówek?
-
-[POZIOM E8]
-
-Wybierz poprawną formę:
-
-1. She sings (beautiful / beautifully).
-2. He is a (careful / carefully) driver.
-3. Please speak (slow / slowly).
-4. This test is (easy / easily).
-5. I can do it (easy / easily).
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. beautifully – opisuje czasownik (jak śpiewa?)
-2. careful – opisuje rzeczownik (driver)
-3. slowly – opisuje czasownik (jak mówić?)
-4. easy – opisuje rzeczownik (test)
-5. easily – opisuje czasownik (jak mogę to zrobić?)
-
-</details>
-
----
-
-### Ćwiczenie 2 – Utwórz przysłówek
-
-[POZIOM E8]
-
-1. quick → _______
-2. happy → _______
-3. terrible → _______
-4. good → _______
-5. fast → _______
-6. careful → _______
-7. easy → _______
-8. loud → _______
-9. quiet → _______
-10. hard → _______
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. quickly – dodajemy -ly
-2. happily – -y → -ily
-3. terribly – -ble → -bly
-4. well – nieregularny
-5. fast – bez zmian
-6. carefully – -ly
-7. easily – -y → -ily
-8. loudly – -ly
-9. quietly – -ly
-10. hard – bez zmian
-
-</details>
-
----
-
-### Ćwiczenie 3 – Uzupełnij hard / hardly / late / lately
-
-[POZIOM E8]
-
-1. He works very ______.
-2. I ______ know her. We've only met once.
-3. She arrived ______ for the meeting.
-4. I haven't seen him ______.
-5. He tried ______, but he didn't succeed.
-6. Don't be ______ for school!
-7. I have ______ ever eaten sushi.
-8. She has been very busy ______.
-9. I saw her ______ last night.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. hard – ciężko
-2. hardly – prawie wcale
-3. late – późno
-4. lately – ostatnio
-5. hard – ciężko
-6. late – spóźniony
-7. hardly – prawie nigdy
-8. lately – ostatnio
-9. late – późno (w nocy)
-
-</details>
-
----
-
-### Ćwiczenie 4 – Popraw błędy
-
-<!-- UI: ERROR -->
-
-[POZIOM E8]
-
-1. ❌ She speaks English good. → ✅ ___________________
-2. ❌ He works hardly. → ✅ ___________________
-3. ❌ She arrived lately. → ✅ ___________________
-4. ❌ I have seen her hardly. → ✅ ___________________
-5. ❌ He is a well student. → ✅ ___________________
-6. ❌ Please speak slow. → ✅ ___________________
-7. ❌ This is a beautifully picture. → ✅ ___________________
-8. ❌ She sings beautiful. → ✅ ___________________
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. ✅ She speaks English well. (good to przymiotnik)
-2. ✅ He works hard. (hardly = prawie wcale)
-3. ✅ She arrived late. (lately = ostatnio)
-4. ✅ I have hardly seen her. (hardly = prawie wcale)
-5. ✅ He is a good student. (well to przysłówek)
-6. ✅ Please speak slowly. (slowly to przysłówek)
-7. ✅ This is a beautiful picture. (przymiotnik przed rzeczownikiem)
-8. ✅ She sings beautifully. (przysłówek po czasowniku)
-
-</details>
-
----
-
-### Ćwiczenie 5 – Too czy enough?
-
-[POZIOM E8]
-
-1. The coffee is ______ hot to drink. (za gorąca)
-2. She is old ______ to drive. (wystarczająco stara)
-3. We don't have ______ time. (wystarczająco)
-4. He is ______ young to vote. (za młody)
-5. The soup is warm ______. (wystarczająco ciepła)
-6. I have ______ money to buy it. (wystarczająco)
-7. She is ______ tired to go out. (za zmęczona)
-8. The room is big ______ for everyone. (wystarczająco duży)
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. too – za gorąca (problem)
-2. enough – wystarczająco stara
-3. enough – wystarczająco czasu
-4. too – za młody (problem)
-5. enough – wystarczająco ciepła
-6. enough – wystarczająco pieniędzy
-7. too – za zmęczona (problem)
-8. enough – wystarczająco duży
-
-</details>
-
----
-
-### Ćwiczenie 6 – Przetłumacz na angielski
-
-[POZIOM E8]
-
-1. Ona śpiewa pięknie.
-2. Jestem bardzo zmęczony.
-3. On pracuje ciężko.
-4. Prawie nigdy nie wychodzę.
-5. Ona przyjechała późno.
-6. Nie widziałem jej ostatnio.
-7. Woda jest za zimna.
-8. Mam wystarczająco dużo czasu.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. She sings beautifully.
-2. I am very tired.
-3. He works hard.
-4. I hardly ever go out.
-5. She arrived late.
-6. I haven't seen her lately.
-7. The water is too cold.
-8. I have enough time.
-
-</details>
-
----
-
-### Ćwiczenie 7 – Uzupełnij zdania odpowiednim przysłówkiem
-
-[POZIOM E8]
-
-Wybierz z: *carefully, quickly, slowly, well, badly, hard, easily, loudly, quietly*
-
-1. Please drive ______. The road is dangerous.
-2. She did ______ in the test – she got an A.
-3. He did ______ in the exam – he failed.
-4. You must work ______ if you want to pass.
-5. Please speak ______ – I can't hear you.
-6. She passed the test ______ – it was very easy.
-7. Please sit ______ – the baby is sleeping.
-8. He finished his homework ______ and went out.
-9. Please walk ______ – I can't keep up with you.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. carefully – ostrożnie
-2. well – dobrze
-3. badly – źle
-4. hard – ciężko
-5. loudly – głośno
-6. easily – łatwo
-7. quietly – cicho
-8. quickly – szybko
-9. slowly – wolno
-
-</details>
-
----
-
-## 15. Ważne! – 8 kluczowych zasad
-
-[POZIOM E8]
-
-1. Przysłówki tworzymy od przymiotników przez dodanie **-ly**: *quick → quickly*
-2. Wyjątki: *good → well, fast → fast, hard → hard, early → early, late → late*
-3. **Hard** = ciężko / mocno; **hardly** = prawie wcale.  
-   *He works **hard**.* = On ciężko pracuje.  
-   *He **hardly** works.* = On prawie wcale nie pracuje.
-4. **Late** = późno; **lately** = ostatnio.
-5. **Too** = za (problem); **enough** = wystarczająco.
-6. *enough* stoi **po** przymiotniku (*old enough*), ale **przed** rzeczownikiem (*enough time*).
-7. Przysłówki częstotliwości stoją **przed** czasownikiem głównym, ale **po** czasowniku *be*.
-8. **Tip:** Sprawdź, co określa słowo. Rzeczownik → przymiotnik, czynność → przysłówek.
-
----
-
-## 16. Ściąga egzaminacyjna
-
-<!-- UI: COMPARE -->
-
-[POZIOM E8]
-
-**Tworzenie przysłówków**  
-- przymiotnik + **-ly**: quick → quickly  
-- -y → -ily: happy → happily  
-- -ble → -bly: terrible → terribly  
-- nieregularne: good → well, fast → fast, hard → hard, early → early, late → late
-
-**Najczęstsze pułapki**  
-- *good* vs *well*: She speaks English **well**. (nie: good)  
-- *hard* vs *hardly*: He works **hard**. (nie: hardly)  
-- *late* vs *lately*: She arrived **late**. (nie: lately)
-
-**Too vs Enough**  
-- **too** + przymiotnik: too cold (problem)  
-- przymiotnik + **enough**: old enough (wystarczająco)  
-- **enough** + rzeczownik: enough time
-
-**Pozycja przysłówków**  
-- częstotliwości: przed czasownikiem, po be  
-- sposobu: po czasowniku lub po dopełnieniu  
-- kolejność: sposób → miejsce → czas (typowa)
-
----
-
-## 17. Test końcowy – MISJA
-
-<!-- UI: EXAM -->
-
-[POZIOM E8]
-
-1. She sings (beautiful / beautifully).
-2. He is a (careful / carefully) driver.
-3. She speaks English (good / well).
-4. He works very (hard / hardly).
-5. I (hard / hardly) know her.
-6. She arrived (late / lately).
-7. I haven't seen her (late / lately).
-8. The coffee is ______ hot to drink. (too / enough)
-9. She is old ______ to drive. (too / enough)
-10. We don't have ______ time. (too / enough)
-11. Please speak (slow / slowly).
-12. This is a (beautiful / beautifully) picture.
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. beautifully – opisuje czasownik
-2. careful – opisuje rzeczownik
-3. well – good to przymiotnik
-4. hard – hardly = prawie wcale
-5. hardly – prawie wcale
-6. late – lately = ostatnio
-7. lately – ostatnio
-8. too – za gorąca (problem)
-9. enough – wystarczająco stara
-10. enough – wystarczająco czasu
-11. slowly – przysłówek
-12. beautiful – przed rzeczownikiem
-
-</details>
-
----
-
-## 18. Mini-test podsumowujący (6 pytań)
-
-<!-- UI: EXAM -->
-
-[POZIOM E8]
-
-**Zaznacz poprawną odpowiedź:**
-
-1. She speaks English ______.  
-   a) good b) well c) nice
-
-2. He works very ______.  
-   a) hard b) hardly c) harder
-
-3. She arrived ______ for the meeting.  
-   a) late b) lately c) later
-
-4. The water is ______ cold to swim.  
-   a) enough b) too c) very
-
-5. She is old ______ to vote.  
-   a) too b) enough c) very
-
-6. Please speak ______.  
-   a) slow b) slowly c) slower
-
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-
-1. b – well (przysłówek)
-2. a – hard (hardly = prawie wcale)
-3. a – late (lately = ostatnio)
-4. b – too (za zimno = problem)
-5. b – enough (wystarczająco stara)
-6. b – slowly (przysłówek)
-
-</details>
-
----
-
-## 19. Ćwiczenia mieszane – sprawdź wszystko naraz
-
-<!-- UI: MASTER -->
-
-[POZIOM E8]
-
-**Przetłumacz na angielski:**
-
-1. On mówi po angielsku bardzo dobrze.
-2. Ona jest zbyt młoda, żeby prowadzić samochód.
-3. Mamy wystarczająco dużo czasu.
-4. On jeździ ostrożnie.
-5. Nigdy nie widziałem tak pięknego widoku.
-6. On pracuje ciężko, ale prawie wcale nie zarabia.
-7. Przyjechałem późno, ale ostatnio zawsze jestem na czas.
-8. Ona prawdopodobnie zna odpowiedź. (ambitny)
-9. On na pewno ma rację. (ambitny)
-10. Zdecydowanie przyjdą. (ambitny)
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. He speaks English very well.
-2. She is too young to drive.
-3. We have enough time.
-4. He drives carefully.
-5. I have never seen such a beautiful view.
-6. He works hard, but he hardly earns any money.
-7. I arrived late, but lately I'm always on time.
-8. She probably knows the answer.
-9. He is certainly right.
-10. They will definitely come.
-
-</details>
-
----
-
-## 20. FAQ – najczęstsze wątpliwości
-
-<!-- UI: FAQ -->
-
-1. **Jaka jest różnica między przymiotnikiem a przysłówkiem?**  
-   Przymiotnik opisuje rzeczownik (*a beautiful picture*). Przysłówek opisuje czasownik, przymiotnik lub inny przysłówek (*she sings beautifully*).
-
-2. **Kiedy używamy good, a kiedy well?**  
-   *Good* to przymiotnik (*a good student*). *Well* to przysłówek (*she speaks well*). Wyjątek: *feel good* (samopoczucie emocjonalne) vs *feel well* (zdrowie).
-
-3. **Jaka jest różnica między hard a hardly?**  
-   *Hard* = ciężko, mocno (*he works hard*). *Hardly* = prawie wcale (*I hardly know her*).
-
-4. **Jaka jest różnica między late a lately?**  
-   *Late* = późno (*she arrived late*). *Lately* = ostatnio (*I haven't seen her lately*).
-
-5. **Jaka jest różnica między too a enough?**  
-   *Too* = za (problem): *too cold*. *Enough* = wystarczająco: *old enough, enough time*.
-
-6. **Gdzie stawiamy enough w zdaniu?**  
-   Po przymiotniku (*old enough*), ale przed rzeczownikiem (*enough time*).
-
-7. **Gdzie stawiamy przysłówki częstotliwości?**  
-   Przed czasownikiem głównym (*she often reads*), ale po czasowniku be (*she is often tired*).
-
-8. **Czy można powiedzieć "very well"?**  
-   Tak. *Very* to przysłówek wzmacniający, który może stać przed innymi przysłówkami.
-
-9. **Jaka jest typowa kolejność przysłówków w zdaniu?**  
-   Sposób → miejsce → czas: *She sang beautifully in the concert hall yesterday.*
-
-10. **Czy "I feel well" i "I feel good" znaczą to samo?**  
-    Nie do końca. *I feel well* = czuję się zdrowo (brak choroby). *I feel good* = czuję się dobrze emocjonalnie / ogólnie.
-
----
-
-## 21. Odnośniki do powiązanych lekcji
-
-- **Lekcja 10** – Przymiotniki: przysłówki tworzymy od przymiotników.
-- **Lekcja 2** – Czasy teraźniejsze i przeszłe: przysłówki częstotliwości w Present Simple.
-- **Lekcja 3** – Present Perfect: *ever, never, just, already, yet* to przysłówki.
-
----
-
-## 22. Test wyjściowy – sprawdź swój postęp
-
-<!-- UI: PROGRESS -->
-
-1. Przymiotnik → przysłówek: quick → _______
-2. Popraw: She speaks English good.
-3. Uzupełnij: He works very ______. (hard / hardly)
-4. Przetłumacz: Ona przyjechała późno.
-5. Uzupełnij: The water is ______ cold. (too / enough)
-6. Popraw: I have seen her hardly.
-
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-
-1. quickly
-2. She speaks English well.
-3. hard
-4. She arrived late.
-5. too
-6. I have hardly seen her.
-
-Porównaj swój wynik z testem wstępnym. Czy jest lepiej?
-
-</details>
-
----
-
-## 23. Fiszki
-
-<!-- UI: FISZKI -->
-
-| Przód | Tył | Poziom |
-|-------|-----|--------|
-| quick → ? | quickly | **E8** |
-| happy → ? | happily | **E8** |
-| good → ? | well | **E8** |
-| fast → ? | fast | **E8** |
-| hard → ? | hard | **E8** |
-| She speaks English good → ? | She speaks English well. | **E8** |
-| He works hardly → ? | He works hard. | **E8** |
-| She arrived lately → ? | She arrived late. | **E8** |
-| I have seen her hardly → ? | I have hardly seen her. | **E8** |
-| too + ? | przymiotnik (too cold) | **E8** |
-| ? + enough | przymiotnik (old enough) | **E8** |
-| enough + ? | rzeczownik (enough time) | **E8** |
-| hardly ever = ? | prawie nigdy | **E8** |
-| lately = ? | ostatnio | **E8** |
-| late = ? | późno | **E8** |
-| hard = ? | ciężko / mocno | **E8** |
-| She speaks English ______. (good/well) | **well** | **E8** |
-| He works ______. (hard/hardly) | **hard** | **E8** |
-| I have ______ seen her. (hard/hardly) | **hardly** | **E8** |
-| The coffee is ______ hot. (too/enough) | **too** | **E8** |
-| She is old ______ to drive. (too/enough) | **enough** | **E8** |
-
----
-
-**Koniec Lekcji 11 (wersja poprawiona 8.1)**
-
----
+b) *My brother is hungry.* (always)
+
+c) *We have seen a whale.* (never)
+
+d) *Do you go to the theatre?* (often)
+:::
+::: odp | Rozwiązanie
+a) *I **usually** have…*, b) *My brother is **always** hungry.* c) *We have **never** seen…*, d) *Do you **often** go…?* Po **1 pkt**. W a *have* jest zwykłym czasownikiem (jeść), a w c pomocniczym.
+:::
+
+::: karta exam | Zadanie 3 (0–4)
+Uzupełnij drugie zdanie tak, żeby znaczyło to samo.
+
+a) *Kate is a good dancer.* → *Kate dances ______.*
+
+b) *He’s a dangerous driver.* → *He drives ______.*
+
+c) *I almost never watch TV.* → *I ______ ever watch TV.*
+
+d) *Leo runs faster than Max.* → *Max doesn’t run as ______ Leo.*
+:::
+::: odp | Rozwiązanie
+a) *well*, b) *dangerously*, c) *hardly*, d) *fast as*. Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 4 (0–4)
+Przetłumacz fragmenty w nawiasach.
+
+a) *Could you speak ______ (wolniej), please?*
+
+b) *I don’t ______ (czuję się dobrze) today. I’ve got a headache.*
+
+c) *She ______ (rzadko się spóźnia).*
+
+d) *I ______ (bardzo lubię tę grę).*
+:::
+::: odp | Rozwiązanie
+a) *more slowly* (*slower* w mowie), b) *feel well* (*feel good*), c) *is rarely late* (*is hardly ever late*), d) *like this game very much* (*like this game a lot, really like this game*). Po **1 pkt**.
+:::
+
+::: karta exam | Zadanie 5 (0–4)
+Napisz cztery zdania o swoim tygodniu. Użyj: *usually, hardly ever*, jednego wyrażenia typu *twice a week* i jednego przysłówka na *-ly*.
+:::
+::: odp | Przykładowe rozwiązanie
+*I usually get up at seven. I hardly ever drink milk. I play volleyball twice a week. I do my homework quickly, because I want to go out.* Po **1 pkt**.
+:::
+
+## 10 | Rozszerzenie i konkurs {#konkurs}
+
+::: adv | Jak bardzo jestem pewny | konkurs
+*probably* (prawdopodobnie), *certainly, definitely* (na pewno) stoją tam, gdzie *always*: *She **probably** knows. He’s **certainly** right. They’ll **definitely** come.* W przeczeniu **przed** *not*: *She **probably won’t** come.*
+:::
+
+::: adv | Przysłówek na początku zdania | konkurs
+*Luckily, unfortunately, surprisingly, honestly* komentują **całe** zdanie i oddziela je przecinek: ***Unfortunately,** we missed the train.* W e-mailu brzmi to bardzo naturalnie.
+:::
+
+::: adv | Zadanie K1 (4 pkt) | konkurs
+Utwórz właściwą formę słowa z nawiasu. Uważaj na przeczenie.
+
+a) *He behaved very ______ (polite) and everybody was angry with him.*
+
+b) *______ (luck), nobody was hurt in the accident.*
+
+c) *The film was ______ (surprise) good.*
+
+d) *She answered all the questions ______ (success).*
+
+**Rozwiązanie.** a) *impolitely*, b) *Luckily*, c) *surprisingly*, d) *successfully*.
+
+**Punktacja:** po 1 pkt. **Pułapka:** w a wszyscy się złościli, więc trzeba dodać *im-*. Zawsze czytaj zdanie do końca.
+:::
+
+## 11 | Test {#test}
+
+::: test
+? *Please drive ______. The road is icy.*
++ carefully
+- careful
+- care
+- more careful
+! Jak prowadzić? Ostrożnie.
+? Które zdanie jest poprawne?
++ I have always liked cats.
+- I always have liked cats.
+- Always I have liked cats.
+- I have liked always cats.
+! Po have, przed głównym czasownikiem.
+? *„Hardly anyone came to the party”* znaczy:
++ Prawie nikt nie przyszedł.
+- Ciężko było przyjść.
+- Wszyscy przyszli późno.
+- Przyszło bardzo dużo ludzi.
+! Hardly: prawie nie.
+? *This cake looks ______.*
++ delicious
+- deliciously
+- well
+- wonderfully
+! Ciasto jest pyszne. Po look przymiotnik.
+? *Ania plays the piano ______ than I do.*
++ better
+- more well
+- gooder
+- best
+! Well, better, the best.
+:::
+
+## 12 | Słownik {#slownik}
+
+::: slownik
+well :: dobrze
+hardly ever :: prawie nigdy
+lately :: ostatnio
+nearly :: prawie
+rarely :: rzadko
+twice a week :: dwa razy w tygodniu
+more slowly :: wolniej
+feel well :: czuć się zdrowo
+stay up late :: siedzieć do późna
+luckily :: na szczęście
+unfortunately :: niestety
+friendly :: przyjazny
+:::
+
+## 13 | Fiszki {#fiszki}
+
+::: fiszki
+Ona dobrze gotuje | She cooks well | exam:pułapka
+szybko biegać | run fast | exam:pułapka
+ciężko pracować | work hard | basic:podstawa
+Ledwo cię słyszę | I can hardly hear you | exam:pułapka
+ostatnio | lately | exam:pułapka
+szczęśliwie, wesoło | happily | exam:pisownia
+łatwo | easily | exam:pisownia
+Zawsze jestem głodny | I’m always hungry | exam:egzamin
+Nigdy nie jem ryb | I never eat fish | exam:egzamin
+Zwykle chodzę pieszo | I usually walk | basic:podstawa
+raz w miesiącu | once a month | basic:podstawa
+To brzmi świetnie | That sounds great | exam:pułapka
+Bardzo lubię tę piosenkę | I like this song very much | exam:pułapka
+ostrożniej | more carefully | exam:egzamin
+Niestety, spóźniliśmy się | Unfortunately, we were late | extra:konkurs
+:::
+
+## 14 | Mosty i ciekawostki {#ciekawostki}
+
+**Polski:** przysłówki na -o i -e też pochodzą od przymiotników: „cichy, cicho”. **Hiszpański i francuski:** robią to końcówką *-mente* i *-ment*. **Niemiecki:** ma najprościej, bo przymiotnik i przysłówek wyglądają tak samo: *gut*.
+
+::: karta extra | Skąd się wzięło -ly
+Końcówka *-ly* to dalsza kuzynka słowa *like*, „podobny do”. *Friendly* znaczyło więc kiedyś „podobny do przyjaciela”.
+:::
+
+::: karta extra | Go slow
+Na brytyjskich drogach zobaczysz napis *SLOW*, a na znakach *Go slow*. *Slow* jako przysłówek jest stare i żywe, ale w szkolnym zdaniu pewniejsze będzie *slowly*.
+:::
+
+::: karta extra | Skąd się wzięło goodbye
+*Goodbye* to ściśnięte dawne życzenie *God be with you*. *God* zamieniło się w *good* zapewne przez podobieństwo do *good day*.
+:::
+
+## 15 | Źródła {#zrodla}
+
+- CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w `angielski/plany/ZAKRES_CKE_2025.md`).
+- British Council, „Adverbs of frequency” (LearnEnglish, LearnEnglish Teens, blog): miejsce przed czasownikiem, po be i po czasowniku pomocniczym (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).
+- Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.
+
+## LOG ZMIAN — 2026-12-23
+
+- Przebudowa od zera: pytanie „jaki czy jak”, sprawdzian z *is* po look i smell, miejsce przysłówków częstości, stopniowanie przysłówków (wcześniej go brakowało), szyk z dopełnieniem.
+- *Too* i *enough* są w **ANG-L010** i **ANG-L022**.
+- Przeniesione do **ANG-L032**: ćwiczenia 1–7, tłumaczenia mieszane, oba testy, tabele słownictwa. Test wyjściowy pominięty, bo był identyczny z wstępnym. Kopia: `angielski/plany/niewykorzystane/`.
+- Nowy klocek `ang-czestosc` (`ang_slowa.js`), zestawy `jakijak` i `hardly` w `ang-wybor`.

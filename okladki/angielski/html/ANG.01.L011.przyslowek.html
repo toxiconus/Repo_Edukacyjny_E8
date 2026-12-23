@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L011 · Przysłówek</title>
+<title>ANG-L011 · Przysłówek: jak, jak często i w którym miejscu zdania</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,876 +715,778 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L011 Przysłówek</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L011 Przysłówek: jak, jak często i w którym miejscu zdania</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L011</div><h1>Przysłówek</h1><p class="lead">Tworzenie przysłówków; good/well, hard/hardly, late/lately; too i enough; przysłówki częstotliwości, sposobu i prawdopodobieństwa.</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel lekcji</a><a class="toc-link" href="#s2">1. Zanim zaczniesz – szybki test</a><a class="toc-link" href="#s3">2. Co to jest przysłówek?</a><a class="toc-link" href="#s4">3. Tworzenie przysłówków od przymiotników</a><a class="toc-link" href="#s5">4. Przysłówek vs przymiotnik – kluczowa różnica</a><a class="toc-link" href="#s6">5. Good vs Well – najczęstsza pułapka</a><a class="toc-link" href="#s7">6. Hard vs Hardly – pułapka egzaminacyjna</a><a class="toc-link" href="#s8">7. Late vs Lately – pułapka egzaminacyjna</a><a class="toc-link" href="#s9">8. Too i Enough</a><a class="toc-link" href="#s10">9. Przysłówki częstotliwości</a><a class="toc-link" href="#s11">10. Przysłówki sposobu</a><a class="toc-link" href="#s12">11. Przysłówki prawdopodobieństwa</a><a class="toc-link" href="#s13">12. Kolejność przysłówków w zdaniu</a><a class="toc-link" href="#s14">13. Słownictwo – przysłówki w praktyce</a><a class="toc-link" href="#s15">14. Ćwiczenia</a><a class="toc-link" href="#s16">15. Ważne! – 8 kluczowych zasad</a><a class="toc-link" href="#s17">16. Ściąga egzaminacyjna</a><a class="toc-link" href="#s18">17. Test końcowy – MISJA</a><a class="toc-link" href="#s19">18. Mini-test podsumowujący (6 pytań)</a><a class="toc-link" href="#s20">19. Ćwiczenia mieszane – sprawdź wszystko naraz</a><a class="toc-link" href="#s21">20. FAQ – najczęstsze wątpliwości</a><a class="toc-link" href="#s22">21. Odnośniki do powiązanych lekcji</a><a class="toc-link" href="#s23">22. Test wyjściowy – sprawdź swój postęp</a><a class="toc-link" href="#s24">23. Fiszki</a></nav></details>
-<div class="card card-understand">
-<span class="card-label">Zapamiętaj: Przysłówek — opisuje czasownik/przymiotnik</span>
-<p>FORMA: przymiotnik + -ly</p>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L011</div><h1>Przysłówek: jak, jak często i w którym miejscu zdania</h1><p class="lead">„Ona ładnie śpiewa”, a nie „ona ładna śpiewa”. Tę samą różnicę Anglicy robią końcówką -ly.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">LUKI I SŁOWOTWÓRSTWO</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: przysłówki sposobu, częstości, miejsca i czasu, stopniowanie przysłówków, szyk</span><span><b>Powiązania:</b> przymiotniki i stopniowanie (L010), Present Simple (L002), Present Perfect (L003), słowotwórstwo (L020), too i enough (L010, L022), więcej ćwiczeń z kluczem (L032)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — do kogo należy to słowo</a><a class="toc-link" href="#tworzenie">2. Jak go zrobić</a><a class="toc-link" href="#pary">3. Pary, które zmieniają sens</a><a class="toc-link" href="#czestosc">4. Jak często: always, often, never</a><a class="toc-link" href="#kolejnosc">5. Jak, gdzie, kiedy</a><a class="toc-link" href="#stopniowanie">6. Szybciej, najszybciej</a><a class="toc-link" href="#klinika">7. Klinika błędów</a><a class="toc-link" href="#mapa">8. Mapa pojęć</a><a class="toc-link" href="#zadania">9. Zadania</a><a class="toc-link" href="#konkurs">10. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">11. Test</a><a class="toc-link" href="#slownik">12. Słownik</a><a class="toc-link" href="#fiszki">13. Fiszki</a><a class="toc-link" href="#ciekawostki">14. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">15. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
+<ol>
+<li>Pytam <strong>jaki?</strong> → przymiotnik (<em>a <strong>quick</strong> answer</em>). Pytam <strong>jak?</strong> → przysłówek (<em>answer <strong>quickly</strong></em>).</li>
+<li>Zwykle <strong>-ly</strong>: <em>slow<strong>ly</strong></em>, <em>happ<strong>ily</strong></em>, <em>terrib<strong>ly</strong></em>.</li>
+<li><strong><em>good → well</strong></em>. <em>She sings <strong>well</strong>.</em></li>
+<li>Bez zmian: <strong><em>fast, hard, early, late</strong></em>.</li>
+<li><strong><em>hardly</strong></em> = prawie nie. <strong><em>lately</strong></em> = ostatnio.</li>
+<li>Po <em>look, feel, sound, taste, smell</em> <strong>przymiotnik</strong>: <em>It sounds <strong>great</strong>.</em></li>
+<li><em>always, often, never</em>: <strong>przed</strong> zwykłym czasownikiem, <strong>po</strong> <em>be</em>.</li>
+<li>Kolejność na końcu zdania: <strong>jak, gdzie, kiedy</strong>.</li>
+</ol>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>przysłówek</strong></td><td>mówi: jak, kiedy, gdzie, jak często</td><td><em>slowly, today, here, often</em></td></tr>
+<tr><td><strong>przymiotnik</strong></td><td>mówi: jaki</td><td><em>slow</em></td></tr>
+<tr><td><strong>przysłówek częstości</strong></td><td>mówi, jak często</td><td><em>always, never</em></td></tr>
+<tr><td><strong>główny czasownik</strong></td><td>niesie znaczenie czynności</td><td><em>She can <strong>swim</strong>.</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Jak brzmi stopień wyższy od <em>easy, good, dangerous</em>?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p><em>easier, better, more dangerous</em>. Przyda się za chwilę, bo przysłówki porównuje się podobnie.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — do kogo należy to słowo</div>
+<p>Porównaj dwa polskie zdania:</p>
 <ul>
-<li>quick → quickly / beautiful → beautifully</li>
+<li>„To <strong>wolny</strong> autobus”.</li>
+<li>„Autobus jedzie <strong>wolno</strong>”.</li>
 </ul>
-<p>POZYCJA: zazwyczaj po czasowniku</p>
-<ul>
-<li>She runs quickly (nie: She quickly runs)</li>
-</ul>
-<p>WYJĄTKI: good→well, fast→fast, hard→hard</p>
-<ul>
-<li>She speaks well (nie: she speaks good)</li>
-</ul>
+<p>W pierwszym słowo przyczepia się do <strong>autobusu</strong>. W drugim do <strong>jazdy</strong>. Po polsku robisz to bez zastanowienia: „wolny” i „wolno”, „ładny” i „ładnie”, „ostrożny” i „ostrożnie”.</p>
+<p>Angielski ma na to jedną końcówkę, <strong><em>-ly</strong></em>, i to samo pytanie kontrolne:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Do czego przyczepiam?</th><th>Pytanie</th><th>Słowo</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>do osoby lub rzeczy</td><td><strong>jaki?</strong></td><td>przymiotnik</td><td><em>He’s a <strong>careful</strong> driver.</em></td></tr>
+<tr><td>do czynności</td><td><strong>jak?</strong></td><td>przysłówek</td><td><em>He drives <strong>carefully</strong>.</em></td></tr>
+</tbody></table></div>
+<p>Zanim wpiszesz słowo w lukę, przetłumacz zdanie w głowie. Jeśli po polsku wychodzi końcówka <strong>-o</strong> albo <strong>-e</strong> („cicho”, „pięknie”), potrzebujesz przysłówka.</p>
+<p>Wybierz: <em>The children are (quiet / quietly). The children are playing (quiet / quietly).</em></p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>Dzieci są <strong>ciche</strong>: <em>quiet</em>. Bawią się <strong>cicho</strong>: <em>quietly</em>.</p>
+</details>
+</section>
+<section id="tworzenie">
+<div class="part-heading"><span class="part-num">2</span> Jak go zrobić</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Reguła</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>zwykle <strong>-ly</strong></td><td><em>slow, slowly</em> · <em>careful, careful<strong>l</strong>y</em></td></tr>
+<tr><td><em>-y</em> → <strong>-ily</strong></td><td><em>happy, happily</em> · <em>angry, angrily</em></td></tr>
+<tr><td><em>-le</em> po spółgłosce → <strong>-ly</strong></td><td><em>terrible, terribly</em> · <em>simple, simply</em></td></tr>
+<tr><td><strong>inne słowo</strong></td><td><em>good, <strong>well</strong></em></td></tr>
+<tr><td><strong>bez zmian</strong></td><td><em>fast, hard, early, late</em></td></tr>
+</tbody></table></div>
+<p>Uwaga na wyjątki w drugą stronę: <strong><em>friendly, lovely, silly, lonely</strong></em> kończą się na <em>-ly</em>, a są <strong>przymiotnikami</strong>: <em>a friendly dog</em>. „Przyjaźnie” to <em>in a friendly way</em>.</p>
+<div class="card card-warning">
+<span class="card-label">Pułapka: zmysły</span>
+<p><em>You look <strong>beautiful</strong>. It smells <strong>good</strong>. That sounds <strong>interesting</strong>.</em> Po polsku mówisz „wygląda pięknie, pachnie dobrze”, ale po angielsku słowo opisuje <strong>osobę lub rzecz</strong>, a nie czynność. Możesz sprawdzić: zamień czasownik na <em>is</em>. <em>It <strong>is</strong> good</em> ma sens, więc przymiotnik.</p>
 </div>
-<!-- UI: PROGRESS -->
-<hr class="lk-hr"/>
-<section id="s1">
-<div class="part-heading"><span class="part-num">0</span> Cel lekcji</div>
-<p>Po tej lekcji:</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;jakijak&quot;}"><div class="lk-fig-body"></div><figcaption>Jaki czy jak?</figcaption></figure>
+<!-- OPIS: Siedem zdań z luką i trzema odpowiedziami: beautifully, careful przed driver, well, delicious po smells, fast, correctly, more quietly. Po wyborze widać poprawne zdanie i powód. Na końcu liczba trafień. Wniosek: o formie decyduje to, czy słowo opisuje rzecz, czy czynność. -->
+</section>
+<section id="pary">
+<div class="part-heading"><span class="part-num">3</span> Pary, które zmieniają sens</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>hard</strong></td><td>ciężko, mocno</td><td><em>She works <strong>hard</strong>.</em></td></tr>
+<tr><td><strong>hardly</strong></td><td>prawie nie, ledwo</td><td><em>She <strong>hardly</strong> works.</em> (prawie nie pracuje!)</td></tr>
+<tr><td><strong>late</strong></td><td>późno</td><td><em>He came <strong>late</strong>.</em></td></tr>
+<tr><td><strong>lately</strong></td><td>ostatnio</td><td><em>I’ve been tired <strong>lately</strong>.</em></td></tr>
+<tr><td><strong>near</strong></td><td>blisko</td><td><em>They live <strong>near</strong> here.</em></td></tr>
+<tr><td><strong>nearly</strong></td><td>prawie</td><td><em>I <strong>nearly</strong> fell.</em></td></tr>
+</tbody></table></div>
+<p><em>Hardly</em> już przeczy, dlatego nie łączysz go z <em>not</em>: <em>I can hardly hear you</em>, a nie <em>can’t hardly</em>. Częste zestawy: <strong><em>hardly ever</strong></em> (prawie nigdy), <strong><em>hardly anyone</strong></em> (prawie nikt).</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;hardly&quot;}"><div class="lk-fig-body"></div><figcaption>Hard, hardly, late, lately</figcaption></figure>
+<!-- OPIS: Pięć zdań z luką i trzema odpowiedziami: hard przy nauce, hardly przy słabym słyszeniu, late przy autobusie, lately przy filmach, hardly ever przy mięsie. Po wyborze widać poprawne zdanie i polskie znaczenie. Wniosek: końcówka -ly zmienia tu znaczenie, a nie tylko część mowy. -->
+</section>
+<section id="czestosc">
+<div class="part-heading"><span class="part-num">4</span> Jak często: always, often, never</div>
+<figure class="lk-fig" data-klocek="ang-czestosc" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Ustaw częstość i zobacz miejsce w zdaniu</figcaption></figure>
+<!-- OPIS: Sześć słów do wyboru: never, hardly ever, sometimes, often, usually, always. Pod nimi siedem kratek z dniami tygodnia; zielonych jest tyle, ile razy coś się zwykle dzieje, od zera do siedmiu. Niżej trzy zdania z tym samym słowem: przed czasownikiem walks, po is i po can. Pod nimi polskie znaczenie, a przy never i hardly ever uwaga, że te słowa już przeczą. Wniosek: słowo częstości stoi przed zwykłym czasownikiem, ale po be i po czasowniku pomocniczym. -->
+<div class="table-wrap"><table>
+<thead><tr><th>Zdanie</th><th>Miejsce</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>zwykły czasownik</td><td><strong>przed</strong> nim</td><td><em>I <strong>often</strong> read in bed.</em></td></tr>
+<tr><td><em>be</em></td><td><strong>po</strong> nim</td><td><em>I’m <strong>often</strong> tired.</em></td></tr>
+<tr><td><em>can, will, have</em> + czasownik</td><td><strong>pomiędzy</strong></td><td><em>I’ve <strong>never</strong> been to Rome.</em></td></tr>
+<tr><td>pytanie</td><td>po osobie</td><td><em>Do you <strong>usually</strong> walk to school?</em></td></tr>
+</tbody></table></div>
+<p>Dłuższe wyrażenia idą na <strong>koniec</strong>: <em>every day, twice a week, once a month</em>. <em>I swim <strong>twice a week</strong>.</em></p>
+<p><strong><em>Never</strong></em> już przeczy: <em>I never eat meat</em>, a nie <em>I don’t never eat meat</em>.</p>
+</section>
+<section id="kolejnosc">
+<div class="part-heading"><span class="part-num">5</span> Jak, gdzie, kiedy</div>
+<p>Gdy na końcu zdania spotka się kilka informacji, ustaw je w kolejności <strong>jak → gdzie → kiedy</strong>:</p>
+<p><em>She sang <strong>beautifully</strong> / <strong>at school</strong> / <strong>yesterday</strong>.</em></p>
+<p>Czas może też przeskoczyć na sam początek: <strong><em>Yesterday</strong> she sang beautifully at school.</em></p>
+<div class="card card-understand">
+<span class="card-label">W skrócie — nie rozdzielaj pary</span>
+<p>Czasownik i jego rzecz trzymają się razem. „Lubię bardzo pizzę” to <em>I like pizza <strong>very much</strong></em>, a nie <em>like very much pizza</em>. „On mówi dobrze po angielsku” to <em>He speaks English <strong>well</strong></em>. Przysłówek czeka, aż przejdzie rzecz.</p>
+</div>
+</section>
+<section id="stopniowanie">
+<div class="part-heading"><span class="part-num">6</span> Szybciej, najszybciej</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Przysłówek</th><th>Wyższy</th><th>Najwyższy</th></tr></thead>
+<tbody>
+<tr><td>krótki: <em>fast, hard, early, late</em></td><td><strong><em>faster</strong></em>, <em>harder, earlier, later</em></td><td><em>the fastest</em></td></tr>
+<tr><td>na <em>-ly</em>: <em>slowly, carefully</em></td><td><strong><em>more</strong> slowly</em></td><td><em>the most slowly</em></td></tr>
+<tr><td><em>well</em></td><td><strong><em>better</strong></em></td><td><em>the best</em></td></tr>
+<tr><td><em>badly</em></td><td><strong><em>worse</strong></em></td><td><em>the worst</em></td></tr>
+</tbody></table></div>
+<p><em>Ola runs <strong>faster than</strong> me. Can you speak <strong>more slowly</strong>, please? I don’t sing <strong>as well as</strong> you.</em></p>
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">7</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>He plays football very good.</em></td><td class="col-ok" data-label="Poprawa"><em>He plays football very well.</em></td><td data-label="Dlaczego">Jak gra? Well.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She drives fastly.</em></td><td class="col-ok" data-label="Poprawa"><em>She drives fast.</em></td><td data-label="Dlaczego">Fast się nie zmienia.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I worked hardly all day.</em></td><td class="col-ok" data-label="Poprawa"><em>I worked hard all day.</em></td><td data-label="Dlaczego">Hardly to „prawie nie”.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I like very much this song.</em></td><td class="col-ok" data-label="Poprawa"><em>I like this song very much.</em></td><td data-label="Dlaczego">Nie rozdzielaj pary.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I go always by bus.</em></td><td class="col-ok" data-label="Poprawa"><em>I always go by bus.</em></td><td data-label="Dlaczego">Przed zwykłym czasownikiem.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She always is late.</em></td><td class="col-ok" data-label="Poprawa"><em>She is always late.</em></td><td data-label="Dlaczego">Po be.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It tastes well.</em></td><td class="col-ok" data-label="Poprawa"><em>It tastes good.</em></td><td data-label="Dlaczego">Smak opisuje jedzenie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>He never doesn’t help.</em></td><td class="col-ok" data-label="Poprawa"><em>He never helps.</em></td><td data-label="Dlaczego">Jedno przeczenie.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>Speak slowlier, please.</em></td><td class="col-ok" data-label="Poprawa"><em>Speak more slowly, please.</em></td><td data-label="Dlaczego">Na -ly: more.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Każde słowo na -ly to przysłówek.</p><p class="myth-ok"><span>Poprawnie</span>Friendly, lovely, silly i lonely to przymiotniki.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Feel well i feel good to to samo.</p><p class="myth-ok"><span>Poprawnie</span>Feel well: jestem zdrowy. Feel good: mam dobry nastrój.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Sometimes stoi tylko w środku zdania.</p><p class="myth-ok"><span>Poprawnie</span>Może też zacząć lub skończyć zdanie: Sometimes I walk.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">8</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Przysłówek</span><ul><li><span>jak?</span><ul><li><span>zwykle: -ly</span></li><li><span>inne: well</span></li><li><span>bez zmian: fast, hard, late, early</span></li></ul></li><li><span>jak często?</span><ul><li><span>przed zwykłym czasownikiem</span></li><li><span>po be, can, have</span></li><li><span>na końcu: every day, twice a week</span></li></ul></li><li><span>gdzie? kiedy?</span><ul><li><span>na końcu: jak, gdzie, kiedy</span></li></ul></li><li><span>porównuję</span><ul><li><span>faster, more slowly, better</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">9</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–5)</span>
+<p>Uzupełnij tekst. Utwórz właściwą formę słowa z nawiasu.</p>
+<p><em>My uncle is a very (1) ___ (good) cook. He works (2) ___ (quick) and never looks (3) ___ (angry). Last Sunday he (4) ___ (easy) made lunch for twenty people. The soup tasted (5) ___ (wonderful)!</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>1 <em>good</em>, 2 <em>quickly</em>, 3 <em>angry</em>, 4 <em>easily</em>, 5 <em>wonderful</em>. Po <strong>1 pkt</strong>. W lukach 3 i 5 stoją <em>look</em> i <em>taste</em>, więc zostaje przymiotnik.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–4)</span>
+<p>Wstaw słowo z nawiasu we właściwe miejsce.</p>
+<p>a) <em>I have breakfast at home.</em> (usually)</p>
+<p>b) <em>My brother is hungry.</em> (always)</p>
+<p>c) <em>We have seen a whale.</em> (never)</p>
+<p>d) <em>Do you go to the theatre?</em> (often)</p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>I <strong>usually</strong> have…</em>, b) <em>My brother is <strong>always</strong> hungry.</em> c) <em>We have <strong>never</strong> seen…</em>, d) <em>Do you <strong>often</strong> go…?</em> Po <strong>1 pkt</strong>. W a <em>have</em> jest zwykłym czasownikiem (jeść), a w c pomocniczym.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–4)</span>
+<p>Uzupełnij drugie zdanie tak, żeby znaczyło to samo.</p>
+<p>a) <em>Kate is a good dancer.</em> → <em>Kate dances ______.</em></p>
+<p>b) <em>He’s a dangerous driver.</em> → <em>He drives ______.</em></p>
+<p>c) <em>I almost never watch TV.</em> → <em>I ______ ever watch TV.</em></p>
+<p>d) <em>Leo runs faster than Max.</em> → <em>Max doesn’t run as ______ Leo.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>well</em>, b) <em>dangerously</em>, c) <em>hardly</em>, d) <em>fast as</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–4)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>Could you speak ______ (wolniej), please?</em></p>
+<p>b) <em>I don’t ______ (czuję się dobrze) today. I’ve got a headache.</em></p>
+<p>c) <em>She ______ (rzadko się spóźnia).</em></p>
+<p>d) <em>I ______ (bardzo lubię tę grę).</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>more slowly</em> (<em>slower</em> w mowie), b) <em>feel well</em> (<em>feel good</em>), c) <em>is rarely late</em> (<em>is hardly ever late</em>), d) <em>like this game very much</em> (<em>like this game a lot, really like this game</em>). Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Napisz cztery zdania o swoim tygodniu. Użyj: <em>usually, hardly ever</em>, jednego wyrażenia typu <em>twice a week</em> i jednego przysłówka na <em>-ly</em>.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>I usually get up at seven. I hardly ever drink milk. I play volleyball twice a week. I do my homework quickly, because I want to go out.</em> Po <strong>1 pkt</strong>.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">10</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Jak bardzo jestem pewny <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p><em>probably</em> (prawdopodobnie), <em>certainly, definitely</em> (na pewno) stoją tam, gdzie <em>always</em>: <em>She <strong>probably</strong> knows. He’s <strong>certainly</strong> right. They’ll <strong>definitely</strong> come.</em> W przeczeniu <strong>przed</strong> <em>not</em>: <em>She <strong>probably won’t</strong> come.</em></p>
+</div></details>
+<details class="adv"><summary>Przysłówek na początku zdania <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p><em>Luckily, unfortunately, surprisingly, honestly</em> komentują <strong>całe</strong> zdanie i oddziela je przecinek: <strong><em>Unfortunately,</strong> we missed the train.</em> W e-mailu brzmi to bardzo naturalnie.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Utwórz właściwą formę słowa z nawiasu. Uważaj na przeczenie.</p>
+<p>a) <em>He behaved very ______ (polite) and everybody was angry with him.</em></p>
+<p>b) <em>______ (luck), nobody was hurt in the accident.</em></p>
+<p>c) <em>The film was ______ (surprise) good.</em></p>
+<p>d) <em>She answered all the questions ______ (success).</em></p>
+<p><strong>Rozwiązanie.</strong> a) <em>impolitely</em>, b) <em>Luckily</em>, c) <em>surprisingly</em>, d) <em>successfully</em>.</p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> w a wszyscy się złościli, więc trzeba dodać <em>im-</em>. Zawsze czytaj zdanie do końca.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">11</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Jak prowadzić? Ostrożnie."><h5>1. <em>Please drive ______. The road is icy.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">careful</button><button type="button" class="quiz-opt" data-a="3">more careful</button><button type="button" class="quiz-opt" data-a="2">care</button><button type="button" class="quiz-opt" data-a="0">carefully</button></div></div><div class="quiz-q" data-ok="0" data-fb="Po have, przed głównym czasownikiem."><h5>2. Które zdanie jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">Always I have liked cats.</button><button type="button" class="quiz-opt" data-a="0">I have always liked cats.</button><button type="button" class="quiz-opt" data-a="3">I have liked always cats.</button><button type="button" class="quiz-opt" data-a="1">I always have liked cats.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Hardly: prawie nie."><h5>3. <em>„Hardly anyone came to the party”</em> znaczy:</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">Ciężko było przyjść.</button><button type="button" class="quiz-opt" data-a="3">Przyszło bardzo dużo ludzi.</button><button type="button" class="quiz-opt" data-a="0">Prawie nikt nie przyszedł.</button><button type="button" class="quiz-opt" data-a="2">Wszyscy przyszli późno.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Ciasto jest pyszne. Po look przymiotnik."><h5>4. <em>This cake looks ______.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="1">deliciously</button><button type="button" class="quiz-opt" data-a="3">wonderfully</button><button type="button" class="quiz-opt" data-a="2">well</button><button type="button" class="quiz-opt" data-a="0">delicious</button></div></div><div class="quiz-q" data-ok="0" data-fb="Well, better, the best."><h5>5. <em>Ania plays the piano ______ than I do.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">gooder</button><button type="button" class="quiz-opt" data-a="0">better</button><button type="button" class="quiz-opt" data-a="3">best</button><button type="button" class="quiz-opt" data-a="1">more well</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">12</span> Słownik</div>
+<dl><div class="def-item"><dt>well</dt><dd>dobrze</dd></div><div class="def-item"><dt>hardly ever</dt><dd>prawie nigdy</dd></div><div class="def-item"><dt>lately</dt><dd>ostatnio</dd></div><div class="def-item"><dt>nearly</dt><dd>prawie</dd></div><div class="def-item"><dt>rarely</dt><dd>rzadko</dd></div><div class="def-item"><dt>twice a week</dt><dd>dwa razy w tygodniu</dd></div><div class="def-item"><dt>more slowly</dt><dd>wolniej</dd></div><div class="def-item"><dt>feel well</dt><dd>czuć się zdrowo</dd></div><div class="def-item"><dt>stay up late</dt><dd>siedzieć do późna</dd></div><div class="def-item"><dt>luckily</dt><dd>na szczęście</dd></div><div class="def-item"><dt>unfortunately</dt><dd>niestety</dd></div><div class="def-item"><dt>friendly</dt><dd>przyjazny</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">13</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">Ona dobrze gotuje</span><span class="back">She cooks well</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">szybko biegać</span><span class="back">run fast</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">ciężko pracować</span><span class="back">work hard</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">Ledwo cię słyszę</span><span class="back">I can hardly hear you</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">ostatnio</span><span class="back">lately</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">szczęśliwie, wesoło</span><span class="back">happily</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">łatwo</span><span class="back">easily</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">Zawsze jestem głodny</span><span class="back">I’m always hungry</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Nigdy nie jem ryb</span><span class="back">I never eat fish</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Zwykle chodzę pieszo</span><span class="back">I usually walk</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">raz w miesiącu</span><span class="back">once a month</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">To brzmi świetnie</span><span class="back">That sounds great</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Bardzo lubię tę piosenkę</span><span class="back">I like this song very much</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">ostrożniej</span><span class="back">more carefully</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">Niestety, spóźniliśmy się</span><span class="back">Unfortunately, we were late</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">14</span> Mosty i ciekawostki</div>
+<p><strong>Polski:</strong> przysłówki na -o i -e też pochodzą od przymiotników: „cichy, cicho”. <strong>Hiszpański i francuski:</strong> robią to końcówką <em>-mente</em> i <em>-ment</em>. <strong>Niemiecki:</strong> ma najprościej, bo przymiotnik i przysłówek wyglądają tak samo: <em>gut</em>.</p>
+<div class="card card-extra">
+<span class="card-label">Skąd się wzięło -ly</span>
+<p>Końcówka <em>-ly</em> to dalsza kuzynka słowa <em>like</em>, „podobny do”. <em>Friendly</em> znaczyło więc kiedyś „podobny do przyjaciela”.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Go slow</span>
+<p>Na brytyjskich drogach zobaczysz napis <em>SLOW</em>, a na znakach <em>Go slow</em>. <em>Slow</em> jako przysłówek jest stare i żywe, ale w szkolnym zdaniu pewniejsze będzie <em>slowly</em>.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Skąd się wzięło goodbye</span>
+<p><em>Goodbye</em> to ściśnięte dawne życzenie <em>God be with you</em>. <em>God</em> zamieniło się w <em>good</em> zapewne przez podobieństwo do <em>good day</em>.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">15</span> Źródła</div>
 <ul>
-<li>poprawnie utworzysz przysłówki od przymiotników,</li>
-<li>rozróżnisz przymiotniki i przysłówki,</li>
-<li>użyjesz przysłówków częstotliwości, sposobu, miejsca i czasu,</li>
-<li>zastosujesz <em>too</em> i <em>enough</em>,</li>
-<li>rozróżnisz <em>hard</em> i <em>hardly</em> oraz <em>late</em> i <em>lately</em>,</li>
-<li>unikniesz typowych błędów Polaków na egzaminie E8.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>British Council, „Adverbs of frequency” (LearnEnglish, LearnEnglish Teens, blog): miejsce przed czasownikiem, po be i po czasowniku pomocniczym (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">1</span> Zanim zaczniesz – szybki test</div>
-<!-- UI: CLOZE --> <!-- UI: CHOICE --> <!-- UI: ERROR -->
-<p>Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.</p>
-<ol>
-<li>Przymiotnik → przysłówek: quick → _______</li>
-<li>Popraw: She speaks English good.</li>
-<li>Uzupełnij: He works very ______. (hard / hardly)</li>
-<li>Przetłumacz: Ona przyjechała późno.</li>
-<li>Uzupełnij: The water is ______ cold. (too / enough)</li>
-<li>Popraw: I have seen her hardly.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>quickly</li>
-<li>She speaks English well.</li>
-<li>hard (hardly = prawie wcale)</li>
-<li>She arrived late.</li>
-<li>too</li>
-<li>I have hardly seen her. (hardly = prawie wcale)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">2</span> Co to jest przysłówek?</div>
-<p><strong>DLACZEGO przysłówki?</strong></p>
-<p>Po polsku: "Śpiewa pięknie. Pracuje ciężko. Zawsze się spóźnia." — mówimy naturalnie.
-W angielskim musisz WYRAŹNIE wskazać, czy opisujesz rzecz czy działanie:</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
 <ul>
-<li><em>She is <strong>beautiful</strong>.</em> (przymiotnik — opisuje ją, osobę)</li>
-<li><em>She sings <strong>beautifully</strong>.</em> (przysłówek — opisuje SPOSÓB śpiewania)</li>
+<li>Przebudowa od zera: pytanie „jaki czy jak”, sprawdzian z <em>is</em> po look i smell, miejsce przysłówków częstości, stopniowanie przysłówków (wcześniej go brakowało), szyk z dopełnieniem.</li>
+<li><em>Too</em> i <em>enough</em> są w <strong>ANG-L010</strong> i <strong>ANG-L022</strong>.</li>
+<li>Przeniesione do <strong>ANG-L032</strong>: ćwiczenia 1–7, tłumaczenia mieszane, oba testy, tabele słownictwa. Test wyjściowy pominięty, bo był identyczny z wstępnym. Kopia: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Nowy klocek <code>ang-czestosc</code> (<code>ang_slowa.js</code>), zestawy <code>jakijak</code> i <code>hardly</code> w <code>ang-wybor</code>.</li>
 </ul>
-<p>Polak często mówi "She speaks English good" — ale angielski wymaga "She speaks English <strong>well</strong>". To KLUCZOWA różnica do zdaży E8.</p>
-<p>Przysłówek opisuje <strong>czasownik</strong>, <strong>przymiotnik</strong> lub inny <strong>przysłówek</strong>. Odpowiada na pytania: <strong>jak? gdzie? kiedy? jak często?</strong>
-Przykłady:</p>
-<ul>
-<li><em>She sings <strong>beautifully</strong>.</em> (jak śpiewa?)</li>
-<li><em>He runs <strong>fast</strong>.</em> (jak biegnie?)</li>
-<li><em>I <strong>always</strong> get up early.</em> (jak często?)</li>
-</ul>
-<!-- UI: AUDIO --> *She sings beautifully. / He runs fast. / I always get up early.*
-<hr class="lk-hr"/>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">3</span> Tworzenie przysłówków od przymiotników</div>
-<!-- UI: DIAGRAM -->
-<p><strong>Czy przymiotnik kończy się na -y?</strong>
-→ TAK → zmień -y na -ily: <em>happy → happily</em>
-→ NIE → <strong>Czy kończy się na -ble?</strong>
-→ TAK → zmień na -bly: <em>terrible → terribly</em>
-→ NIE → <strong>Czy jest nieregularny?</strong>
-→ TAK → <em>good → well, fast → fast, hard → hard, early → early, late → late</em>
-→ NIE → dodaj -ly: <em>quick → quickly</em></p>
-<h3>3.1. Zasada podstawowa: przymiotnik + -ly</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik</th><th>Przysłówek</th><th>Tłumaczenie</th></tr></thead>
-<tbody>
-<tr><td>quick</td><td>quickly</td><td>szybko</td></tr>
-<tr><td>slow</td><td>slowly</td><td>wolno</td></tr>
-<tr><td>careful</td><td>carefully</td><td>ostrożnie</td></tr>
-<tr><td>loud</td><td>loudly</td><td>głośno</td></tr>
-<tr><td>quiet</td><td>quietly</td><td>cicho</td></tr>
-<tr><td>bad</td><td>badly</td><td>źle</td></tr>
-<tr><td>beautiful</td><td>beautifully</td><td>pięknie</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *quick – quickly / slow – slowly / careful – carefully*
-<h3>3.2. Przymiotniki zakończone na -y</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik</th><th>Przysłówek</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td>happy</td><td>happily</td><td>-y → -ily</td></tr>
-<tr><td>easy</td><td>easily</td><td>-y → -ily</td></tr>
-<tr><td>angry</td><td>angrily</td><td>-y → -ily</td></tr>
-<tr><td>lucky</td><td>luckily</td><td>-y → -ily</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *happy – happily / easy – easily*
-<h3>3.3. Przymiotniki zakończone na -ble</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik</th><th>Przysłówek</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td>terrible</td><td>terribly</td><td>-ble → -bly</td></tr>
-<tr><td>horrible</td><td>horribly</td><td>-ble → -bly</td></tr>
-<tr><td>comfortable</td><td>comfortably</td><td>-ble → -bly</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *terrible – terribly / comfortable – comfortably*
-<h3>3.4. Przysłówki nieregularne – do zapamiętania!</h3>
-<p>Niektóre przysłówki mają taką samą formę jak przymiotnik – to nie jest "nieregularność" w takim sensie jak <em>good → well</em>, ale warto je zapamiętać jako wyjątki od zasady dodawania -ly.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik</th><th>Przysłówek</th><th>Znaczenie</th><th>Typowy błąd</th></tr></thead>
-<tbody>
-<tr><td><strong>good</strong></td><td><strong>well</strong></td><td>dobrze</td><td>✗ She speaks English <em>good</em>.</td></tr>
-<tr><td><strong>fast</strong></td><td><strong>fast</strong></td><td>szybko</td><td>(bez zmian – ta sama forma)</td></tr>
-<tr><td><strong>hard</strong></td><td><strong>hard</strong></td><td>ciężko / mocno</td><td>✗ He works <em>hardly</em>.</td></tr>
-<tr><td><strong>early</strong></td><td><strong>early</strong></td><td>wcześnie</td><td>(bez zmian – ta sama forma)</td></tr>
-<tr><td><strong>late</strong></td><td><strong>late</strong></td><td>późno</td><td>✗ She arrived <em>lately</em>.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *good – well / fast – fast / hard – hard*
-<hr class="lk-hr"/>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">4</span> Przysłówek vs przymiotnik – kluczowa różnica</div>
-<div class="table-wrap"><table>
-<thead><tr><th>Przymiotnik</th><th>Przysłówek</th></tr></thead>
-<tbody>
-<tr><td>opisuje <strong>rzeczownik</strong></td><td>opisuje <strong>czasownik</strong>, <strong>przymiotnik</strong> lub inny <strong>przysłówek</strong></td></tr>
-<tr><td><em>She is <strong>beautiful</strong>.</em> (jaka jest?)</td><td><em>She sings <strong>beautifully</strong>.</em> (jak śpiewa?)</td></tr>
-<tr><td><em>He is a <strong>quick</strong> runner.</em> (jaki biegacz?)</td><td><em>He runs <strong>quickly</strong>.</em> (jak biegnie?)</td></tr>
-<tr><td><em>This is <strong>easy</strong>.</em> (jaki jest test?)</td><td><em>I can do it <strong>easily</strong>.</em> (jak mogę to zrobić?)</td></tr>
-</tbody></table></div>
-<p><strong>Zapamiętaj:</strong></p>
-<ul>
-<li>Po czasowniku <strong>be</strong> używamy <strong>przymiotnika</strong>: <em>She is <strong>beautiful</strong>.</em></li>
-<li>Po czasownikach czynności używamy <strong>przysłówka</strong>: <em>She sings <strong>beautifully</strong>.</em></li>
-</ul>
-<p><strong>Uwaga o czasownikach łącznikowych:</strong> Po czasownikach takich jak <em>feel, look, smell, taste, sound</em> używamy przymiotnika, nie przysłówka, ponieważ opisują one stan podmiotu, a nie sposób wykonania czynności.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Czasownik łącznikowy</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>be</td><td><em>She is happy.</em></td></tr>
-<tr><td>feel</td><td><em>I feel good.</em></td></tr>
-<tr><td>look</td><td><em>You look tired.</em></td></tr>
-<tr><td>smell</td><td><em>The soup smells good.</em></td></tr>
-<tr><td>taste</td><td><em>It tastes delicious.</em></td></tr>
-<tr><td>sound</td><td><em>That sounds great.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is beautiful. / She sings beautifully. / He is a quick runner. / He runs quickly. / I feel good.*
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">5</span> Good vs Well – najczęstsza pułapka</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>BŁĄD</th><th>POPRAWNIE</th><th>DLACZEGO?</th></tr></thead>
-<tbody>
-<tr><td>She speaks English good.</td><td>She speaks English <strong>well</strong>.</td><td><em>good</em> = przymiotnik, <em>well</em> = przysłówek</td></tr>
-<tr><td>I did good in the test.</td><td>I did <strong>well</strong> in the test.</td><td>po czasowniku czynności → przysłówek</td></tr>
-<tr><td>She is a well student.</td><td>She is a <strong>good</strong> student.</td><td>przed rzeczownikiem → przymiotnik</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>feel good</strong></td><td>dobre samopoczucie emocjonalne / ogólne</td><td><em>I feel good today.</em></td></tr>
-<tr><td><strong>feel well</strong></td><td>zdrowie, brak choroby</td><td><em>I feel well.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She speaks English well. / I feel good today. / I feel well.*
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">6</span> Hard vs Hardly – pułapka egzaminacyjna</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>BŁĄD</th><th>POPRAWNIE</th><th>DLACZEGO?</th></tr></thead>
-<tbody>
-<tr><td>He works hardly.</td><td>He works <strong>hard</strong>.</td><td><em>hard</em> = ciężko; <em>hardly</em> = prawie wcale</td></tr>
-<tr><td>She tried hardly.</td><td>She tried <strong>hard</strong>.</td><td><em>hard</em> = mocno / ciężko</td></tr>
-<tr><td>I have seen her hardly.</td><td>I have <strong>hardly</strong> seen her.</td><td><em>hardly</em> = prawie nigdy / prawie wcale</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>hard</strong></td><td>ciężko, mocno</td><td><em>He works hard every day.</em></td></tr>
-<tr><td><strong>hardly</strong></td><td>prawie wcale, ledwo</td><td><em>I hardly know her.</em></td></tr>
-<tr><td><strong>hardly ever</strong></td><td>prawie nigdy</td><td><em>He hardly ever goes out.</em></td></tr>
-<tr><td><strong>hardly anyone</strong></td><td>prawie nikt</td><td><em>Hardly anyone came.</em></td></tr>
-<tr><td><strong>hardly anything</strong></td><td>prawie nic</td><td><em>I have hardly anything to eat.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *He works hard. / I hardly know her. / He hardly ever goes out.*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong></p>
-<ul>
-<li><em>He works <strong>hard</strong></em> = On ciężko pracuje.</li>
-<li><em>He <strong>hardly</strong> works</em> = On prawie wcale nie pracuje.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">7</span> Late vs Lately – pułapka egzaminacyjna</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>BŁĄD</th><th>POPRAWNIE</th><th>DLACZEGO?</th></tr></thead>
-<tbody>
-<tr><td>I have seen her late. (gdy chodzi o "ostatnio")</td><td>I have seen her <strong>lately</strong>.</td><td><em>lately</em> = ostatnio; <em>late</em> = późno</td></tr>
-<tr><td>She arrived lately.</td><td>She arrived <strong>late</strong>.</td><td><em>late</em> = późno (czas)</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>late</strong></td><td>późno</td><td><em>She arrived late.</em></td></tr>
-<tr><td><strong>lately</strong></td><td>ostatnio</td><td><em>I haven't seen her lately.</em></td></tr>
-<tr><td><strong>be late for school</strong></td><td>spóźnić się do szkoły</td><td><em>Don't be late for school.</em></td></tr>
-<tr><td><strong>stay up late</strong></td><td>siedzieć do późna</td><td><em>I stayed up late yesterday.</em></td></tr>
-<tr><td><strong>late last night</strong></td><td>późno w nocy</td><td><em>I saw her late last night.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She arrived late. / I haven't seen her lately. / I saw her late last night.*
-<hr class="lk-hr"/>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">8</span> Too i Enough</div>
-<!-- UI: DIAGRAM -->
-<p>[POZIOM E8]</p>
-<p><strong>Czy chcesz powiedzieć "za bardzo" (problem)?</strong>
-→ TAK → <strong>too + przymiotnik/przysłówek</strong>: <em>too expensive</em></p>
-<p><strong>Czy chcesz powiedzieć "wystarczająco"?</strong>
-→ TAK → <strong>przymiotnik/przysłówek + enough</strong>: <em>old enough</em>
-→ LUB → <strong>enough + rzeczownik</strong>: <em>enough time</em></p>
-<h3>8.1. Too – za bardzo (negatywne)</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Konstrukcja</th><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><strong>too</strong> + przymiotnik</td><td><em>The water is <strong>too cold</strong>.</em></td><td>za zimno (problem)</td></tr>
-<tr><td><strong>too</strong> + przymiotnik + to + czasownik</td><td><em>He is <strong>too young to drive</strong>.</em></td><td>za młody, żeby prowadzić</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *The water is too cold. / He is too young to drive.*
-<h3>8.2. Enough – wystarczająco</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Konstrukcja</th><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td>przymiotnik + <strong>enough</strong></td><td><em>She is old <strong>enough to drive</strong>.</em></td><td>wystarczająco stara, żeby prowadzić</td></tr>
-<tr><td><strong>enough</strong> + rzeczownik</td><td><em>We have <strong>enough time</strong>.</em></td><td>wystarczająco czasu</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She is old enough to drive. / We have enough time.*
-<h3>8.3. Porównanie too vs enough</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Przykład</th><th>Znaczenie</th></tr></thead>
-<tbody>
-<tr><td><em>The water is <strong>too cold</strong>.</em></td><td>za zimno (problem)</td></tr>
-<tr><td><em>The water is warm <strong>enough</strong>.</em></td><td>wystarczająco ciepłe (ok)</td></tr>
-<tr><td><em>He is <strong>too young</strong> to drive.</em></td><td>za młody (problem)</td></tr>
-<tr><td><em>She is old <strong>enough</strong> to drive.</em></td><td>wystarczająco stara (ok)</td></tr>
-<tr><td><em>We have <strong>enough</strong> time.</em></td><td>wystarczająco czasu</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *The water is too cold. / The water is warm enough.*
-<hr class="lk-hr"/>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">9</span> Przysłówki częstotliwości</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Przykład</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td><strong>always</strong></td><td>zawsze</td><td><em>She <strong>always</strong> gets up early.</em></td><td>przed czasownikiem głównym</td></tr>
-<tr><td><strong>usually</strong></td><td>zazwyczaj</td><td><em>They <strong>are</strong> usually <strong>late</strong>.</em></td><td>po be</td></tr>
-<tr><td><strong>often</strong></td><td>często</td><td><em>I <strong>often</strong> read books.</em></td><td>przed czasownikiem głównym</td></tr>
-<tr><td><strong>sometimes</strong></td><td>czasami</td><td><em>He <strong>sometimes</strong> works late.</em></td><td>przed czasownikiem głównym</td></tr>
-<tr><td><strong>rarely</strong></td><td>rzadko</td><td><em>I <strong>rarely</strong> eat meat.</em></td><td>przed czasownikiem głównym</td></tr>
-<tr><td><strong>never</strong></td><td>nigdy</td><td><em>I have <strong>never</strong> been there.</em></td><td>po have/has w Present Perfect</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She always gets up early. / I have never been there.*
-<p><strong>Pozycja w zdaniu:</strong></p>
-<ul>
-<li>Przed czasownikiem głównym: <em>She <strong>often</strong> reads.</em></li>
-<li>Po czasowniku be: <em>She <strong>is</strong> often <strong>tired</strong>.</em></li>
-<li>W Present Perfect: <em>I have <strong>never</strong> been.</em></li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">10</span> Przysłówki sposobu</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Kolokacje (użyj z:)</th><th>Przykład E8</th></tr></thead>
-<tbody>
-<tr><td><strong>carefully</strong></td><td>ostrożnie, starannie</td><td>drive, write, work, speak</td><td><em>Drive carefully! It's raining.</em></td></tr>
-<tr><td><strong>quickly</strong></td><td>szybko</td><td>run, finish, answer</td><td><em>He quickly finished his homework.</em></td></tr>
-<tr><td><strong>slowly</strong></td><td>wolno</td><td>walk, speak, drive</td><td><em>Please speak slowly.</em></td></tr>
-<tr><td><strong>well</strong></td><td>dobrze</td><td>do, play, speak, work</td><td><em>She did well in the test.</em></td></tr>
-<tr><td><strong>badly</strong></td><td>źle</td><td>do, behave, perform</td><td><em>He did badly in the exam.</em></td></tr>
-<tr><td><strong>hard</strong></td><td>ciężko, mocno</td><td>work, try, study</td><td><em>You must work hard.</em></td></tr>
-<tr><td><strong>easily</strong></td><td>łatwo</td><td>pass, win, do</td><td><em>She passed the test easily.</em></td></tr>
-<tr><td><strong>loudly</strong></td><td>głośno</td><td>speak, sing, laugh</td><td><em>Don't speak so loudly.</em></td></tr>
-<tr><td><strong>quietly</strong></td><td>cicho</td><td>speak, leave, sit</td><td><em>Please sit quietly.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *Drive carefully! / She did well in the test. / You must work hard.*
-<hr class="lk-hr"/>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">11</span> Przysłówki prawdopodobieństwa</div>
-<p>[POZIOM AMBITNY – przydatne]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Przykład</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td><strong>probably</strong></td><td>prawdopodobnie</td><td><em>She <strong>probably</strong> knows.</em></td><td>przed czasownikiem głównym</td></tr>
-<tr><td><strong>certainly</strong></td><td>na pewno</td><td><em>He is <strong>certainly</strong> right.</em></td><td>po be</td></tr>
-<tr><td><strong>definitely</strong></td><td>zdecydowanie</td><td><em>They will <strong>definitely</strong> come.</em></td><td>po will</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *She probably knows. / He is certainly right. / They will definitely come.*
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">12</span> Kolejność przysłówków w zdaniu</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Kolejność</th><th>Przykład</th><th>Tłumaczenie</th></tr></thead>
-<tbody>
-<tr><td>sposób → miejsce → czas</td><td><em>She sang <strong>beautifully</strong> in the concert hall <strong>yesterday</strong>.</em></td><td>Śpiewała pięknie w sali koncertowej wczoraj.</td></tr>
-<tr><td>sposób → miejsce → czas</td><td><em>He drove <strong>carefully</strong> home <strong>last night</strong>.</em></td><td>Jechał ostrożnie do domu zeszłej nocy.</td></tr>
-</tbody></table></div>
-<p><strong>Uwaga:</strong> Typowa kolejność to sposób → miejsce → czas, ale szyk może się zmieniać dla podkreślenia informacji.</p>
-<p><strong>❌ Błąd (stylistycznie mniej typowy):</strong> <em>She sang yesterday beautifully in the concert hall.</em>
-<strong>✅ Poprawnie (typowy szyk):</strong> <em>She sang beautifully in the concert hall yesterday.</em></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">13</span> Słownictwo – przysłówki w praktyce</div>
-<!-- UI: VOCAB -->
-<h3>Przysłówki sposobu z kolokacjami egzaminacyjnymi</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Kolokacje (użyj z:)</th><th>Przykład E8</th></tr></thead>
-<tbody>
-<tr><td><strong>carefully</strong></td><td>ostrożnie, starannie</td><td>drive, write, work, speak</td><td><em>Drive carefully! It's raining.</em></td></tr>
-<tr><td><strong>quickly</strong></td><td>szybko</td><td>run, finish, answer</td><td><em>He quickly finished his homework.</em></td></tr>
-<tr><td><strong>slowly</strong></td><td>wolno</td><td>walk, speak, drive</td><td><em>Please speak slowly.</em></td></tr>
-<tr><td><strong>well</strong></td><td>dobrze</td><td>do, play, speak, work</td><td><em>She did well in the test.</em></td></tr>
-<tr><td><strong>badly</strong></td><td>źle</td><td>do, behave, perform</td><td><em>He did badly in the exam.</em></td></tr>
-<tr><td><strong>hard</strong></td><td>ciężko, mocno</td><td>work, try, study</td><td><em>You must work hard.</em></td></tr>
-<tr><td><strong>easily</strong></td><td>łatwo</td><td>pass, win, do</td><td><em>She passed the test easily.</em></td></tr>
-<tr><td><strong>loudly</strong></td><td>głośno</td><td>speak, sing, laugh</td><td><em>Don't speak so loudly.</em></td></tr>
-<tr><td><strong>quietly</strong></td><td>cicho</td><td>speak, leave, sit</td><td><em>Please sit quietly.</em></td></tr>
-</tbody></table></div>
-<h3>Przysłówki częstotliwości z kolokacjami egzaminacyjnymi</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Kolokacje (użyj z:)</th><th>Przykład E8</th></tr></thead>
-<tbody>
-<tr><td><strong>always</strong></td><td>zawsze</td><td>get up, be, go, have</td><td><em>I always get up at 7.</em></td></tr>
-<tr><td><strong>usually</strong></td><td>zazwyczaj</td><td>take, have, go</td><td><em>I usually take the bus.</em></td></tr>
-<tr><td><strong>often</strong></td><td>często</td><td>go, read, visit</td><td><em>We often go to the cinema.</em></td></tr>
-<tr><td><strong>sometimes</strong></td><td>czasami</td><td>work, meet, eat out</td><td><em>I sometimes eat out.</em></td></tr>
-<tr><td><strong>rarely</strong></td><td>rzadko</td><td>go, see, meet</td><td><em>I rarely see her.</em></td></tr>
-<tr><td><strong>never</strong></td><td>nigdy</td><td>smoke, be, go</td><td><em>I have never been to London.</em></td></tr>
-</tbody></table></div>
-<h3>Przysłówki prawdopodobieństwa z kolokacjami egzaminacyjnymi</h3>
-<p>[POZIOM AMBITNY]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przysłówek</th><th>Znaczenie</th><th>Kolokacje (użyj z:)</th><th>Przykład E8</th></tr></thead>
-<tbody>
-<tr><td><strong>probably</strong></td><td>prawdopodobnie</td><td>know, come, rain</td><td><em>She probably knows the answer.</em></td></tr>
-<tr><td><strong>certainly</strong></td><td>na pewno</td><td>be, remember, help</td><td><em>He is certainly right.</em></td></tr>
-<tr><td><strong>definitely</strong></td><td>zdecydowanie</td><td>come, win, go</td><td><em>They will definitely come.</em></td></tr>
-</tbody></table></div>
-<h3>Typowe wyrażenia E8 z przysłówkami</h3>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyrażenie</th><th>Znaczenie</th><th>Przykład E8</th></tr></thead>
-<tbody>
-<tr><td><strong>do well / badly in a test</strong></td><td>dobrze / źle napisać sprawdzian</td><td><em>She did well in the test.</em></td></tr>
-<tr><td><strong>work hard</strong></td><td>ciężko pracować</td><td><em>He works hard every day.</em></td></tr>
-<tr><td><strong>try hard</strong></td><td>bardzo się starać</td><td><em>Try hard and you'll succeed.</em></td></tr>
-<tr><td><strong>hardly ever</strong></td><td>prawie nigdy</td><td><em>He hardly ever goes out.</em></td></tr>
-<tr><td><strong>hardly anyone</strong></td><td>prawie nikt</td><td><em>Hardly anyone came.</em></td></tr>
-<tr><td><strong>hardly anything</strong></td><td>prawie nic</td><td><em>I have hardly anything to eat.</em></td></tr>
-<tr><td><strong>arrive late</strong></td><td>przyjechać późno</td><td><em>She arrived late.</em></td></tr>
-<tr><td><strong>be late for school</strong></td><td>spóźnić się do szkoły</td><td><em>Don't be late for school.</em></td></tr>
-<tr><td><strong>stay up late</strong></td><td>siedzieć do późna</td><td><em>I stayed up late yesterday.</em></td></tr>
-<tr><td><strong>late last night</strong></td><td>późno w nocy</td><td><em>I saw her late last night.</em></td></tr>
-<tr><td><strong>lately</strong></td><td>ostatnio</td><td><em>I haven't seen her lately.</em></td></tr>
-<tr><td><strong>recently</strong></td><td>ostatnio</td><td><em>I've been busy recently.</em></td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I always get up at 7. / I have never been to London. / She probably knows the answer.*
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">14</span> Ćwiczenia</div>
-<!-- UI: CHOICE --> <!-- UI: CLOZE --> <!-- UI: TRANSLATE --> <!-- UI: ERROR -->
-<h3>Ćwiczenie 1 – Przymiotnik czy przysłówek?</h3>
-<p>[POZIOM E8]</p>
-<p>Wybierz poprawną formę:</p>
-<ol>
-<li>She sings (beautiful / beautifully).</li>
-<li>He is a (careful / carefully) driver.</li>
-<li>Please speak (slow / slowly).</li>
-<li>This test is (easy / easily).</li>
-<li>I can do it (easy / easily).</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>beautifully – opisuje czasownik (jak śpiewa?)</li>
-<li>careful – opisuje rzeczownik (driver)</li>
-<li>slowly – opisuje czasownik (jak mówić?)</li>
-<li>easy – opisuje rzeczownik (test)</li>
-<li>easily – opisuje czasownik (jak mogę to zrobić?)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 2 – Utwórz przysłówek</h3>
-<p>[POZIOM E8]</p>
-<ol>
-<li>quick → _______</li>
-<li>happy → _______</li>
-<li>terrible → _______</li>
-<li>good → _______</li>
-<li>fast → _______</li>
-<li>careful → _______</li>
-<li>easy → _______</li>
-<li>loud → _______</li>
-<li>quiet → _______</li>
-<li>hard → _______</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>quickly – dodajemy -ly</li>
-<li>happily – -y → -ily</li>
-<li>terribly – -ble → -bly</li>
-<li>well – nieregularny</li>
-<li>fast – bez zmian</li>
-<li>carefully – -ly</li>
-<li>easily – -y → -ily</li>
-<li>loudly – -ly</li>
-<li>quietly – -ly</li>
-<li>hard – bez zmian</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 3 – Uzupełnij hard / hardly / late / lately</h3>
-<p>[POZIOM E8]</p>
-<ol>
-<li>He works very ______.</li>
-<li>I ______ know her. We've only met once.</li>
-<li>She arrived ______ for the meeting.</li>
-<li>I haven't seen him ______.</li>
-<li>He tried ______, but he didn't succeed.</li>
-<li>Don't be ______ for school!</li>
-<li>I have ______ ever eaten sushi.</li>
-<li>She has been very busy ______.</li>
-<li>I saw her ______ last night.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>hard – ciężko</li>
-<li>hardly – prawie wcale</li>
-<li>late – późno</li>
-<li>lately – ostatnio</li>
-<li>hard – ciężko</li>
-<li>late – spóźniony</li>
-<li>hardly – prawie nigdy</li>
-<li>lately – ostatnio</li>
-<li>late – późno (w nocy)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 4 – Popraw błędy</h3>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<ol>
-<li>❌ She speaks English good. → ✅ ___________________</li>
-<li>❌ He works hardly. → ✅ ___________________</li>
-<li>❌ She arrived lately. → ✅ ___________________</li>
-<li>❌ I have seen her hardly. → ✅ ___________________</li>
-<li>❌ He is a well student. → ✅ ___________________</li>
-<li>❌ Please speak slow. → ✅ ___________________</li>
-<li>❌ This is a beautifully picture. → ✅ ___________________</li>
-<li>❌ She sings beautiful. → ✅ ___________________</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>✅ She speaks English well. (good to przymiotnik)</li>
-<li>✅ He works hard. (hardly = prawie wcale)</li>
-<li>✅ She arrived late. (lately = ostatnio)</li>
-<li>✅ I have hardly seen her. (hardly = prawie wcale)</li>
-<li>✅ He is a good student. (well to przysłówek)</li>
-<li>✅ Please speak slowly. (slowly to przysłówek)</li>
-<li>✅ This is a beautiful picture. (przymiotnik przed rzeczownikiem)</li>
-<li>✅ She sings beautifully. (przysłówek po czasowniku)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 5 – Too czy enough?</h3>
-<p>[POZIOM E8]</p>
-<ol>
-<li>The coffee is ______ hot to drink. (za gorąca)</li>
-<li>She is old ______ to drive. (wystarczająco stara)</li>
-<li>We don't have ______ time. (wystarczająco)</li>
-<li>He is ______ young to vote. (za młody)</li>
-<li>The soup is warm ______. (wystarczająco ciepła)</li>
-<li>I have ______ money to buy it. (wystarczająco)</li>
-<li>She is ______ tired to go out. (za zmęczona)</li>
-<li>The room is big ______ for everyone. (wystarczająco duży)</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>too – za gorąca (problem)</li>
-<li>enough – wystarczająco stara</li>
-<li>enough – wystarczająco czasu</li>
-<li>too – za młody (problem)</li>
-<li>enough – wystarczająco ciepła</li>
-<li>enough – wystarczająco pieniędzy</li>
-<li>too – za zmęczona (problem)</li>
-<li>enough – wystarczająco duży</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 6 – Przetłumacz na angielski</h3>
-<p>[POZIOM E8]</p>
-<ol>
-<li>Ona śpiewa pięknie.</li>
-<li>Jestem bardzo zmęczony.</li>
-<li>On pracuje ciężko.</li>
-<li>Prawie nigdy nie wychodzę.</li>
-<li>Ona przyjechała późno.</li>
-<li>Nie widziałem jej ostatnio.</li>
-<li>Woda jest za zimna.</li>
-<li>Mam wystarczająco dużo czasu.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>She sings beautifully.</li>
-<li>I am very tired.</li>
-<li>He works hard.</li>
-<li>I hardly ever go out.</li>
-<li>She arrived late.</li>
-<li>I haven't seen her lately.</li>
-<li>The water is too cold.</li>
-<li>I have enough time.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Ćwiczenie 7 – Uzupełnij zdania odpowiednim przysłówkiem</h3>
-<p>[POZIOM E8]</p>
-<p>Wybierz z: <em>carefully, quickly, slowly, well, badly, hard, easily, loudly, quietly</em></p>
-<ol>
-<li>Please drive ______. The road is dangerous.</li>
-<li>She did ______ in the test – she got an A.</li>
-<li>He did ______ in the exam – he failed.</li>
-<li>You must work ______ if you want to pass.</li>
-<li>Please speak ______ – I can't hear you.</li>
-<li>She passed the test ______ – it was very easy.</li>
-<li>Please sit ______ – the baby is sleeping.</li>
-<li>He finished his homework ______ and went out.</li>
-<li>Please walk ______ – I can't keep up with you.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>carefully – ostrożnie</li>
-<li>well – dobrze</li>
-<li>badly – źle</li>
-<li>hard – ciężko</li>
-<li>loudly – głośno</li>
-<li>easily – łatwo</li>
-<li>quietly – cicho</li>
-<li>quickly – szybko</li>
-<li>slowly – wolno</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">15</span> Ważne! – 8 kluczowych zasad</div>
-<p>[POZIOM E8]</p>
-<ol>
-<li>Przysłówki tworzymy od przymiotników przez dodanie <strong>-ly</strong>: <em>quick → quickly</em></li>
-<li>Wyjątki: <em>good → well, fast → fast, hard → hard, early → early, late → late</em></li>
-<li><strong>Hard</strong> = ciężko / mocno; <strong>hardly</strong> = prawie wcale.
-<em>He works <strong>hard</strong>.</em> = On ciężko pracuje.
-<em>He <strong>hardly</strong> works.</em> = On prawie wcale nie pracuje.</li>
-<li><strong>Late</strong> = późno; <strong>lately</strong> = ostatnio.</li>
-<li><strong>Too</strong> = za (problem); <strong>enough</strong> = wystarczająco.</li>
-<li><em>enough</em> stoi <strong>po</strong> przymiotniku (<em>old enough</em>), ale <strong>przed</strong> rzeczownikiem (<em>enough time</em>).</li>
-<li>Przysłówki częstotliwości stoją <strong>przed</strong> czasownikiem głównym, ale <strong>po</strong> czasowniku <em>be</em>.</li>
-<li><strong>Tip:</strong> Sprawdź, co określa słowo. Rzeczownik → przymiotnik, czynność → przysłówek.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">16</span> Ściąga egzaminacyjna</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<p><strong>Tworzenie przysłówków</strong></p>
-<ul>
-<li>przymiotnik + <strong>-ly</strong>: quick → quickly</li>
-<li>-y → -ily: happy → happily</li>
-<li>-ble → -bly: terrible → terribly</li>
-<li>nieregularne: good → well, fast → fast, hard → hard, early → early, late → late</li>
-</ul>
-<p><strong>Najczęstsze pułapki</strong></p>
-<ul>
-<li><em>good</em> vs <em>well</em>: She speaks English <strong>well</strong>. (nie: good)</li>
-<li><em>hard</em> vs <em>hardly</em>: He works <strong>hard</strong>. (nie: hardly)</li>
-<li><em>late</em> vs <em>lately</em>: She arrived <strong>late</strong>. (nie: lately)</li>
-</ul>
-<p><strong>Too vs Enough</strong></p>
-<ul>
-<li><strong>too</strong> + przymiotnik: too cold (problem)</li>
-<li>przymiotnik + <strong>enough</strong>: old enough (wystarczająco)</li>
-<li><strong>enough</strong> + rzeczownik: enough time</li>
-</ul>
-<p><strong>Pozycja przysłówków</strong></p>
-<ul>
-<li>częstotliwości: przed czasownikiem, po be</li>
-<li>sposobu: po czasowniku lub po dopełnieniu</li>
-<li>kolejność: sposób → miejsce → czas (typowa)</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">17</span> Test końcowy – MISJA</div>
-<!-- UI: EXAM -->
-<p>[POZIOM E8]</p>
-<ol>
-<li>She sings (beautiful / beautifully).</li>
-<li>He is a (careful / carefully) driver.</li>
-<li>She speaks English (good / well).</li>
-<li>He works very (hard / hardly).</li>
-<li>I (hard / hardly) know her.</li>
-<li>She arrived (late / lately).</li>
-<li>I haven't seen her (late / lately).</li>
-<li>The coffee is ______ hot to drink. (too / enough)</li>
-<li>She is old ______ to drive. (too / enough)</li>
-<li>We don't have ______ time. (too / enough)</li>
-<li>Please speak (slow / slowly).</li>
-<li>This is a (beautiful / beautifully) picture.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>beautifully – opisuje czasownik</li>
-<li>careful – opisuje rzeczownik</li>
-<li>well – good to przymiotnik</li>
-<li>hard – hardly = prawie wcale</li>
-<li>hardly – prawie wcale</li>
-<li>late – lately = ostatnio</li>
-<li>lately – ostatnio</li>
-<li>too – za gorąca (problem)</li>
-<li>enough – wystarczająco stara</li>
-<li>enough – wystarczająco czasu</li>
-<li>slowly – przysłówek</li>
-<li>beautiful – przed rzeczownikiem</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">18</span> Mini-test podsumowujący (6 pytań)</div>
-<!-- UI: EXAM -->
-<p>[POZIOM E8]</p>
-<p><strong>Zaznacz poprawną odpowiedź:</strong></p>
-<ol>
-<li>She speaks English ______.
-a) good b) well c) nice</li>
-</ol>
-<ol start="2" style="--od:2">
-<li>He works very ______.
-a) hard b) hardly c) harder</li>
-</ol>
-<ol start="3" style="--od:3">
-<li>She arrived ______ for the meeting.
-a) late b) lately c) later</li>
-</ol>
-<ol start="4" style="--od:4">
-<li>The water is ______ cold to swim.
-a) enough b) too c) very</li>
-</ol>
-<ol start="5" style="--od:5">
-<li>She is old ______ to vote.
-a) too b) enough c) very</li>
-</ol>
-<ol start="6" style="--od:6">
-<li>Please speak ______.
-a) slow b) slowly c) slower</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>b – well (przysłówek)</li>
-<li>a – hard (hardly = prawie wcale)</li>
-<li>a – late (lately = ostatnio)</li>
-<li>b – too (za zimno = problem)</li>
-<li>b – enough (wystarczająco stara)</li>
-<li>b – slowly (przysłówek)</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">19</span> Ćwiczenia mieszane – sprawdź wszystko naraz</div>
-<!-- UI: MASTER -->
-<p>[POZIOM E8]</p>
-<p><strong>Przetłumacz na angielski:</strong></p>
-<ol>
-<li>On mówi po angielsku bardzo dobrze.</li>
-<li>Ona jest zbyt młoda, żeby prowadzić samochód.</li>
-<li>Mamy wystarczająco dużo czasu.</li>
-<li>On jeździ ostrożnie.</li>
-<li>Nigdy nie widziałem tak pięknego widoku.</li>
-<li>On pracuje ciężko, ale prawie wcale nie zarabia.</li>
-<li>Przyjechałem późno, ale ostatnio zawsze jestem na czas.</li>
-<li>Ona prawdopodobnie zna odpowiedź. (ambitny)</li>
-<li>On na pewno ma rację. (ambitny)</li>
-<li>Zdecydowanie przyjdą. (ambitny)</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>He speaks English very well.</li>
-<li>She is too young to drive.</li>
-<li>We have enough time.</li>
-<li>He drives carefully.</li>
-<li>I have never seen such a beautiful view.</li>
-<li>He works hard, but he hardly earns any money.</li>
-<li>I arrived late, but lately I'm always on time.</li>
-<li>She probably knows the answer.</li>
-<li>He is certainly right.</li>
-<li>They will definitely come.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">20</span> FAQ – najczęstsze wątpliwości</div>
-<!-- UI: FAQ -->
-<ol>
-<li><strong>Jaka jest różnica między przymiotnikiem a przysłówkiem?</strong>
-Przymiotnik opisuje rzeczownik (<em>a beautiful picture</em>). Przysłówek opisuje czasownik, przymiotnik lub inny przysłówek (<em>she sings beautifully</em>).</li>
-</ol>
-<ol start="2" style="--od:2">
-<li><strong>Kiedy używamy good, a kiedy well?</strong>
-<em>Good</em> to przymiotnik (<em>a good student</em>). <em>Well</em> to przysłówek (<em>she speaks well</em>). Wyjątek: <em>feel good</em> (samopoczucie emocjonalne) vs <em>feel well</em> (zdrowie).</li>
-</ol>
-<ol start="3" style="--od:3">
-<li><strong>Jaka jest różnica między hard a hardly?</strong>
-<em>Hard</em> = ciężko, mocno (<em>he works hard</em>). <em>Hardly</em> = prawie wcale (<em>I hardly know her</em>).</li>
-</ol>
-<ol start="4" style="--od:4">
-<li><strong>Jaka jest różnica między late a lately?</strong>
-<em>Late</em> = późno (<em>she arrived late</em>). <em>Lately</em> = ostatnio (<em>I haven't seen her lately</em>).</li>
-</ol>
-<ol start="5" style="--od:5">
-<li><strong>Jaka jest różnica między too a enough?</strong>
-<em>Too</em> = za (problem): <em>too cold</em>. <em>Enough</em> = wystarczająco: <em>old enough, enough time</em>.</li>
-</ol>
-<ol start="6" style="--od:6">
-<li><strong>Gdzie stawiamy enough w zdaniu?</strong>
-Po przymiotniku (<em>old enough</em>), ale przed rzeczownikiem (<em>enough time</em>).</li>
-</ol>
-<ol start="7" style="--od:7">
-<li><strong>Gdzie stawiamy przysłówki częstotliwości?</strong>
-Przed czasownikiem głównym (<em>she often reads</em>), ale po czasowniku be (<em>she is often tired</em>).</li>
-</ol>
-<ol start="8" style="--od:8">
-<li><strong>Czy można powiedzieć "very well"?</strong>
-Tak. <em>Very</em> to przysłówek wzmacniający, który może stać przed innymi przysłówkami.</li>
-</ol>
-<ol start="9" style="--od:9">
-<li><strong>Jaka jest typowa kolejność przysłówków w zdaniu?</strong>
-Sposób → miejsce → czas: <em>She sang beautifully in the concert hall yesterday.</em></li>
-</ol>
-<ol start="10" style="--od:10">
-<li><strong>Czy "I feel well" i "I feel good" znaczą to samo?</strong>
-Nie do końca. <em>I feel well</em> = czuję się zdrowo (brak choroby). <em>I feel good</em> = czuję się dobrze emocjonalnie / ogólnie.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">21</span> Odnośniki do powiązanych lekcji</div>
-<ul>
-<li><strong>Lekcja 10</strong> – Przymiotniki: przysłówki tworzymy od przymiotników.</li>
-<li><strong>Lekcja 2</strong> – Czasy teraźniejsze i przeszłe: przysłówki częstotliwości w Present Simple.</li>
-<li><strong>Lekcja 3</strong> – Present Perfect: <em>ever, never, just, already, yet</em> to przysłówki.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s23">
-<div class="part-heading"><span class="part-num">22</span> Test wyjściowy – sprawdź swój postęp</div>
-<!-- UI: PROGRESS -->
-<ol>
-<li>Przymiotnik → przysłówek: quick → _______</li>
-<li>Popraw: She speaks English good.</li>
-<li>Uzupełnij: He works very ______. (hard / hardly)</li>
-<li>Przetłumacz: Ona przyjechała późno.</li>
-<li>Uzupełnij: The water is ______ cold. (too / enough)</li>
-<li>Popraw: I have seen her hardly.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>quickly</li>
-<li>She speaks English well.</li>
-<li>hard</li>
-<li>She arrived late.</li>
-<li>too</li>
-<li>I have hardly seen her.</li>
-</ol>
-<p>Porównaj swój wynik z testem wstępnym. Czy jest lepiej?</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s24">
-<div class="part-heading"><span class="part-num">23</span> Fiszki</div>
-<!-- UI: FISZKI -->
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th><th>Poziom</th></tr></thead>
-<tbody>
-<tr><td>quick → ?</td><td>quickly</td><td><strong>E8</strong></td></tr>
-<tr><td>happy → ?</td><td>happily</td><td><strong>E8</strong></td></tr>
-<tr><td>good → ?</td><td>well</td><td><strong>E8</strong></td></tr>
-<tr><td>fast → ?</td><td>fast</td><td><strong>E8</strong></td></tr>
-<tr><td>hard → ?</td><td>hard</td><td><strong>E8</strong></td></tr>
-<tr><td>She speaks English good → ?</td><td>She speaks English well.</td><td><strong>E8</strong></td></tr>
-<tr><td>He works hardly → ?</td><td>He works hard.</td><td><strong>E8</strong></td></tr>
-<tr><td>She arrived lately → ?</td><td>She arrived late.</td><td><strong>E8</strong></td></tr>
-<tr><td>I have seen her hardly → ?</td><td>I have hardly seen her.</td><td><strong>E8</strong></td></tr>
-<tr><td>too + ?</td><td>przymiotnik (too cold)</td><td><strong>E8</strong></td></tr>
-<tr><td>? + enough</td><td>przymiotnik (old enough)</td><td><strong>E8</strong></td></tr>
-<tr><td>enough + ?</td><td>rzeczownik (enough time)</td><td><strong>E8</strong></td></tr>
-<tr><td>hardly ever = ?</td><td>prawie nigdy</td><td><strong>E8</strong></td></tr>
-<tr><td>lately = ?</td><td>ostatnio</td><td><strong>E8</strong></td></tr>
-<tr><td>late = ?</td><td>późno</td><td><strong>E8</strong></td></tr>
-<tr><td>hard = ?</td><td>ciężko / mocno</td><td><strong>E8</strong></td></tr>
-<tr><td>She speaks English ______. (good/well)</td><td><strong>well</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>He works ______. (hard/hardly)</td><td><strong>hard</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>I have ______ seen her. (hard/hardly)</td><td><strong>hardly</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>The coffee is ______ hot. (too/enough)</td><td><strong>too</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>She is old ______ to drive. (too/enough)</td><td><strong>enough</strong></td><td><strong>E8</strong></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-<p><strong>Koniec Lekcji 11 (wersja poprawiona 8.1)</strong></p>
+</details>
+</details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L010.przymiotniki.html"><small>Poprzednia</small>Przymiotniki i porównania: wyższy, najwyższy, tak samo wysoki</a><a class="lk-nast" href="ANG.01.L012.zaimki.html"><small>Następna</small>Zaimki: I, me, my, mine, myself i cała rodzina</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja 11 – Przysłówek • Pakiet gramatyki angielskiej • 2026-10-15</p></footer>
+<footer class="footer"><p>Język angielski · lekcja L011</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"|"jest"|"ilosc"|"wzgledne"|"opuscic"|"mnoga"|"apostrof"|"jakijak"|"hardly"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    porownania: {pyt: 'Wybierz poprawną formę.', z: [
+      ['My brother is ___ than me.', ['more tall', 'taller', 'tallest'], 1, 'Krótkie słowo i than: taller.'],
+      ['This is ___ film I’ve ever seen.', ['the worst', 'the worse', 'the most bad'], 0, 'Najgorszy ze wszystkich: bad, worse, the worst.'],
+      ['Maths is ___ than history for me.', ['more easy', 'easyer', 'easier'], 2, 'Spółgłoska + y: y zmienia się w i. Easier.'],
+      ['The blue jacket is as ___ as the black one.', ['expensive', 'more expensive', 'expensiver'], 0, 'Między as i as stoi zwykła forma.'],
+      ['Today is ___ day of the year.', ['hotter', 'the hotest', 'the hottest'], 2, 'Jedna krótka samogłoska: podwójne t. I przedimek the.'],
+      ['Your phone is ___ than mine.', ['much better', 'more better', 'very better'], 0, 'Dużo lepszy: much better. Better to już stopień wyższy, więc bez more i bez very.']]},
+    ile: {pyt: 'Too, enough, so czy such?', z: [
+      ['I can’t buy this bike. It’s ___ expensive.', ['enough', 'too', 'such'], 1, 'Za drogi, przez to nie mogę go kupić: too.'],
+      ['He’s only twelve. He isn’t ___ to drive.', ['old enough', 'enough old', 'too old'], 0, 'Enough stoi po przymiotniku: old enough, wystarczająco dorosły.'],
+      ['We’ve got ___ chairs for everybody.', ['enough of', 'too', 'enough'], 2, 'Przed rzeczownikiem: enough chairs.'],
+      ['It was ___ a funny story!', ['so', 'such', 'how'], 1, 'Dalej jest rzeczownik (story): such a.'],
+      ['Your dog is ___ cute!', ['so', 'such', 'what'], 0, 'Sam przymiotnik: so cute.'],
+      ['___ a beautiful view!', ['How', 'So', 'What'], 2, 'Okrzyk z rzeczownikiem (view): What a …!']]},
+    zaimki: {pyt: 'Który zaimek?', z: [
+      ['Can you help ___, please?', ['we', 'our', 'us'], 2, 'Pomóc komu? Nam. Po czasowniku: us.'],
+      ['This isn’t my bag. ___ is black.', ['Mine', 'My', 'Me'], 0, 'Moja, bez rzeczownika: mine.'],
+      ['The cat is washing ___ paws.', ['it’s', 'its', 'itself'], 1, 'Jego łapy: its bez apostrofu. It’s znaczy it is.'],
+      ['Between you and ___, I don’t like this song.', ['me', 'I', 'my'], 0, 'Po przyimku (between) zawsze me.'],
+      ['Is that jacket ___?', ['her', 'she', 'hers'], 2, 'Dalej nie ma rzeczownika: hers.'],
+      ['Anna and ___ are in the same class.', ['me', 'I', 'mine'], 1, 'Kto jest w klasie? Usuń Annę i sprawdź: I am in the class.'],
+      ['These shoes are too small. Have you got bigger ___?', ['ones', 'one', 'them'], 0, 'Zastępuje shoes, czyli liczbę mnogą: ones.']]},
+    zwrotne: {pyt: 'Kto na kogo działa?', z: [
+      ['Be careful! You’ll hurt ___.', ['you', 'yourself', 'yours'], 1, 'Ty zranisz siebie: yourself.'],
+      ['We enjoyed ___ at the party.', ['us', 'each other', 'ourselves'], 2, 'Enjoy ourselves: dobrze się bawić.'],
+      ['Tom and Ola text ___ every day.', ['each other', 'themselves', 'them'], 0, 'On pisze do niej, a ona do niego: each other.'],
+      ['I ___ at seven every morning.', ['get up myself', 'get me up', 'get up'], 2, 'Polskie „wstaję” i tu nie ma zaimka: get up.'],
+      ['Did your brother make this cake ___?', ['himself', 'hisself', 'him'], 0, 'Sam, bez pomocy: himself.'],
+      ['Children, help ___ to some juice.', ['yourself', 'yourselves', 'you'], 1, 'Do kilku osób: yourselves. Help yourself znaczy „poczęstuj się”.']]},
+    ktos: {pyt: 'Some-, any-, no- czy every-?', z: [
+      ['There’s ___ at the door. Can you open it?', ['anyone', 'someone', 'no one'], 1, 'Ktoś jest, zdanie twierdzące: someone.'],
+      ['I’m bored. I haven’t got ___ to do.', ['nothing', 'something', 'anything'], 2, 'Jest już haven’t, więc anything. Drugie przeczenie byłoby błędem.'],
+      ['The room was empty. ___ was there.', ['Nobody', 'Anybody', 'Somebody'], 0, 'Nobody samo przeczy, dlatego czasownik jest twierdzący: was.'],
+      ['___ in my class has a phone.', ['All', 'Everyone', 'Every'], 1, 'Każdy: everyone, a czasownik w liczbie pojedynczej (has).'],
+      ['Have you seen my glasses ___?', ['anywhere', 'nowhere', 'everywhere is'], 0, 'Pytanie: anywhere, gdziekolwiek.']]},
+    jest: {pyt: 'Is, are, a może it?', z: [
+      ['There ___ two cinemas in my town.', ['is', 'are', 'have'], 1, 'Dwa kina, liczba mnoga: are.'],
+      ['There ___ some milk in the glass.', ['is', 'are', 'has'], 0, 'Mleko jest niepoliczalne: is, nawet z some.'],
+      ['___ there a park near your house?', ['Are', 'Does', 'Is'], 2, 'Pytanie: czasownik wskakuje przed there. Jeden park: Is.'],
+      ['There ___ a lot of people at the concert yesterday.', ['was', 'were', 'are'], 1, 'Yesterday i people (liczba mnoga): were.'],
+      ['Look at that house. ___ very old.', ['It’s', 'There’s', 'There are'], 0, 'O domu już mówisz, teraz go opisujesz: it’s. There is dopiero go przedstawia.'],
+      ['There ___ a school trip next month.', ['will have', 'will be', 'is be'], 1, 'Przyszłość: there will be.']]},
+    ilosc: {pyt: 'Które słowo ilości?', z: [
+      ['We haven’t got ___ bread. Can you buy some?', ['some', 'any', 'no'], 1, 'Przeczenie: any. No byłoby drugim przeczeniem.'],
+      ['How ___ sugar do you need?', ['many', 'few', 'much'], 2, 'Cukier jest niepoliczalny: much.'],
+      ['How ___ eggs do we need?', ['many', 'much', 'any'], 0, 'Jajka policzysz: many.'],
+      ['Would you like ___ tea?', ['any', 'a few', 'some'], 2, 'To propozycja, a nie zwykłe pytanie: some.'],
+      ['There are only ___ seats left.', ['a little', 'a few', 'much'], 1, 'Miejsca policzysz: a few, kilka.'],
+      ['There’s ___ time. We must go now!', ['no', 'any', 'many'], 0, 'Is jest twierdzące, więc przeczy samo no: nie ma czasu.'],
+      ['She’s got ___ friends.', ['much', 'a lot of', 'a lot'], 1, 'Przed rzeczownikiem a lot potrzebuje of.']]},
+    wzgledne: {pyt: 'Które słowo łączy?', z: [
+      ['The man ___ lives next door is a pilot.', ['which', 'who', 'where'], 1, 'Człowiek: who (albo that).'],
+      ['This is the hotel ___ we stayed last year.', ['which', 'who', 'where'], 2, 'Zatrzymaliśmy się tam: where. Po we stayed nie brakuje rzeczy, tylko miejsca.'],
+      ['This is the hotel ___ my uncle built.', ['which', 'where', 'whose'], 0, 'Wujek zbudował co? Hotel. Brakuje rzeczy: which albo that.'],
+      ['I’ve got a friend ___ dad is a chef.', ['who', 'whose', 'which'], 1, 'Czyj tata? Tata tej osoby: whose.'],
+      ['The film ___ we saw yesterday was great.', ['that', 'who', 'where'], 0, 'Film to rzecz: that albo which.'],
+      ['My brother, ___ is only six, can already swim.', ['that', 'which', 'who'], 2, 'Osoba i przecinek: who. Po przecinku nie stawiaj that.']]},
+    opuscic: {pyt: 'Czy słowo łączące można opuścić?', z: [
+      ['The book that I’m reading is funny.', ['można', 'nie można'], 0, 'Po that stoi nowa osoba (I), więc: The book I’m reading is funny.'],
+      ['The dog that bit me was small.', ['można', 'nie można'], 1, 'Po that od razu stoi czasownik (bit). Bez that nie wiadomo, kto gryzie.'],
+      ['The people who we met were friendly.', ['można', 'nie można'], 0, 'Dalej jest we: The people we met were friendly.'],
+      ['The teacher who helped me is retired.', ['można', 'nie można'], 1, 'Od razu czasownik (helped): who jest potrzebne.']]},
+    mnoga: {pyt: 'Wybierz poprawną formę.', z: [
+      ['Two ___ are waiting outside.', ['womans', 'women', 'womens'], 1, 'Woman, women. Nieregularne, bez s.'],
+      ['We visited three ___ last summer.', ['cities', 'citys', 'cityes'], 0, 'Spółgłoska + y: -ies.'],
+      ['I brush my ___ twice a day.', ['tooths', 'teeths', 'teeth'], 2, 'Tooth, teeth: zmienia się środek.'],
+      ['The news ___ good!', ['are', 'is', 'were'], 1, 'News ma s na końcu, ale to liczba pojedyncza: is.'],
+      ['Where ___ my trousers?', ['is', 'are', 'was'], 1, 'Trousers to zawsze liczba mnoga, tak jak polskie „spodnie”.'],
+      ['Put the ___ on the table, please.', ['knives', 'knifes', 'knive'], 0, 'Knife, knives: fe zmienia się w -ves.'],
+      ['Can you give me some ___?', ['advices', 'an advice', 'advice'], 2, 'Advice jest niepoliczalne: bez -s i bez an.']]},
+    apostrof: {pyt: 'Gdzie apostrof?', z: [
+      ['This is my ___ bike. (jedna siostra)', ['sisters', 'sister’s', 'sisters’'], 1, 'Jedna właścicielka: ’s.'],
+      ['My ___ house is near the forest. (oboje dziadków)', ['grandparents’', 'grandparent’s', 'grandparents'], 0, 'Dwie osoby, s już jest: sam apostrof na końcu.'],
+      ['The ___ room is upstairs.', ['childrens’', 'childrens', 'children’s'], 2, 'Children nie ma s na końcu, więc ’s.'],
+      ['I’ve got two ___.', ['cat’s', 'cats', 'cats’'], 1, 'To zwykła liczba mnoga. Nic do nikogo nie należy, więc bez apostrofu.'],
+      ['___ dog is very old. (pies Toma i Ani, wspólny)', ['Tom and Ania’s', 'Tom’s and Ania', 'Tom and Anias'], 0, 'Wspólna rzecz: jeden apostrof, po ostatnim imieniu.']]},
+    jakijak: {pyt: 'Jaki czy jak?', z: [
+      ['She sings ___.', ['beautiful', 'beautifully', 'beauty'], 1, 'Jak śpiewa? Pięknie: -ly.'],
+      ['He’s a ___ driver.', ['carefully', 'care', 'careful'], 2, 'Jaki kierowca? Ostrożny: przymiotnik przed rzeczownikiem.'],
+      ['My brother speaks English very ___.', ['well', 'good', 'goodly'], 0, 'Jak mówi? Dobrze: good, well.'],
+      ['This soup smells ___.', ['deliciously', 'delicious', 'deliciousness'], 1, 'Zupa jest pyszna. Po smell, look, taste, sound, feel stoi przymiotnik.'],
+      ['Usain Bolt ran very ___.', ['fastly', 'quick', 'fast'], 2, 'Fast ma jedną formę. Słowa „fastly” nie ma.'],
+      ['Tom answered the question ___.', ['correct', 'correctly', 'correcting'], 1, 'Jak odpowiedział? Poprawnie: -ly.'],
+      ['Ola speaks more ___ than her brother.', ['quietly', 'quiet', 'quieter'], 0, 'Jak mówi? Ciszej. Przysłówek na -ly stopniuje się przez more.']]},
+    hardly: {pyt: 'Hard, hardly, late, lately?', z: [
+      ['She works very ___ to pass the exam.', ['hardly', 'hard', 'harder'], 1, 'Ciężko pracuje: hard.'],
+      ['Speak up! I can ___ hear you.', ['hard', 'lately', 'hardly'], 2, 'Ledwo cię słyszę: hardly.'],
+      ['The bus came twenty minutes ___.', ['late', 'lately', 'later than'], 0, 'Spóźniony: late.'],
+      ['Have you seen any good films ___?', ['late', 'lately', 'hardly'], 1, 'Ostatnio: lately.'],
+      ['He ___ ever eats meat.', ['hard', 'never', 'hardly'], 2, 'Hardly ever: prawie nigdy.']]},
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    przedimki: {pyt: 'a, an, the czy nic?', z: [
+      ['My sister is ___ engineer.', ['a', 'an', 'nic'], 1, 'Zawód: zawsze a albo an. Engineer zaczyna się od samogłoski.'],
+      ['Can you close ___ window? It’s cold.', ['a', 'the', 'nic'], 1, 'Oboje wiecie, które okno: to w tym pokoju.'],
+      ['I love ___ music.', ['the', 'a', 'nic'], 2, 'Muzyka w ogóle, a nie jakaś konkretna.'],
+      ['We saw ___ film yesterday. It was great.', ['a', 'the', 'an'], 0, 'Pierwszy raz o nim mówisz, rozmówca nie wie, który to film.'],
+      ['Tom plays ___ football every Friday.', ['the', 'nic', 'a'], 1, 'Sporty bez przedimka.'],
+      ['Ola plays ___ piano really well.', ['nic', 'a', 'the'], 2, 'Instrumenty z the.'],
+      ['This is ___ best pizza in town!', ['a', 'the', 'nic'], 1, 'Stopień najwyższy: najlepsza jest tylko jedna, więc the.'],
+      ['Let’s go ___ home.', ['nic', 'to the', 'the'], 0, 'Go home, bez to i bez the.']]},
+    dzwiek: {pyt: 'a czy an? Powiedz na głos.', z: [
+      ['It takes ___ hour.', ['a', 'an'], 1, 'H jest nieme, słyszysz „ałe”: samogłoska.'],
+      ['He goes to ___ university in London.', ['a', 'an'], 0, 'Słyszysz „ju”: dźwięk j to spółgłoska.'],
+      ['She has got ___ old bike.', ['a', 'an'], 1, 'Liczy się słowo zaraz po przedimku: old, a nie bike.'],
+      ['We need ___ new umbrella.', ['a', 'an'], 0, 'Zaraz po przedimku stoi new. Bez niego byłoby: an umbrella.'],
+      ['I had ___ egg for breakfast.', ['a', 'an'], 1, 'Egg zaczyna się od samogłoski.'],
+      ['It was ___ European project.', ['a', 'an'], 0, 'European wymawiasz przez „ju”, tak jak university.']]},
+    czas: {pyt: 'at, on, in czy nic?', z: [
+      ['The lesson starts ___ half past eight.', ['on', 'at', 'in'], 1, 'Godzina to punkt: at.'],
+      ['My birthday is ___ 3rd May.', ['in', 'at', 'on'], 2, 'Data to konkretny dzień: on. Sam miesiąc byłby z in.'],
+      ['We go skiing ___ winter.', ['in', 'on', 'at'], 0, 'Pora roku to długi okres: in.'],
+      ['What are you doing ___ next weekend?', ['on', 'at', 'nic'], 2, 'Przed next, last, this i every nie ma przyimka.'],
+      ['I can’t sleep ___ night.', ['in', 'at', 'on'], 1, 'Wyjątek: in the morning, ale at night.'],
+      ['We met ___ Friday evening.', ['on', 'in', 'at'], 0, 'Jest nazwa dnia, więc on, choć sam wieczór to in the evening.'],
+      ['He was born ___ 2013.', ['at', 'on', 'in'], 2, 'Rok: in.']]},
+    okres: {pyt: 'for, since, during, by czy until?', z: [
+      ['I’ve known her ___ 2020.', ['for', 'since', 'during'], 1, 'Rok 2020 to początek: since.'],
+      ['I’ve known her ___ six years.', ['for', 'since', 'during'], 0, 'Sześć lat to długość: for.'],
+      ['My phone rang ___ the film.', ['for', 'by', 'during'], 2, 'W trakcie filmu: during i nazwa wydarzenia.'],
+      ['The shop is open ___ 8 p.m.', ['by', 'until', 'since'], 1, 'Cały czas otwarty, aż do ósmej: until.'],
+      ['Finish your project ___ Monday, please.', ['until', 'for', 'by'], 2, 'Najpóźniej w poniedziałek: by. To termin.']]},
+    miejsce: {pyt: 'Który przyimek?', z: [
+      ['There’s a spider ___ the wall!', ['in', 'on', 'at'], 1, 'Ściana to powierzchnia: on.'],
+      ['Dad is ___ the car.', ['in', 'on', 'at'], 0, 'W aucie siedzisz jak w pudełku: in.'],
+      ['I read a book ___ the bus.', ['in', 'at', 'on'], 2, 'Do autobusu, pociągu i samolotu się wsiada i można w nich chodzić: on.'],
+      ['Let’s meet ___ the bus stop.', ['on', 'at', 'in'], 1, 'Przystanek jako punkt spotkania: at.'],
+      ['My grandparents live ___ a small village.', ['in', 'at', 'on'], 0, 'Miejscowość ma granice: in.'],
+      ['Our flat is ___ the third floor.', ['in', 'at', 'on'], 2, 'Piętro: on.'],
+      ['The bank is ___ the school and the cinema.', ['next', 'between', 'behind of'], 1, 'Między dwiema rzeczami: between … and ….']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[1][z[2]] === 'nic' ? z[0].replace('___', '<b style="color:' + OK + '" title="bez wyrazu">–</b>') : z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+/* Angielski, rzeczownik i przysłówek:
+   ang-mnoga     jak zmienia się słowo w liczbie mnogiej
+   ang-apostrof  jeden albo kilku właścicieli, jedna albo kilka rzeczy: brother’s, brothers’, children’s
+   ang-czestosc  suwak częstości: never … always i miejsce słowa w zdaniu */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.7';
+  function b(t, k) { return '<b style="color:' + k + '">' + t + '</b>'; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  /* słowo, [bez zmian, zmienione, końcówka], przykład, reguła */
+  var M = [
+    ['book', ['book', '', 's'], 'two books', 'Zwykle dodajesz samo -s.'], ['bus', ['bus', '', 'es'], 'two buses', 'Po -s, -x, -ch, -sh dodajesz -es. Bez e nie dałoby się tego wymówić. Tak samo boxes, watches, brushes.'],
+    ['city', ['cit', 'i', 'es'], 'two cities', 'Spółgłoska + y: y zmienia się w i, potem -es. Tak samo babies, countries.'], ['boy', ['boy', '', 's'], 'two boys', 'Samogłoska + y: nic się nie zmienia. Tak samo days, toys, keys.'],
+    ['leaf', ['lea', 'v', 'es'], 'two leaves', 'Często f lub fe zmienia się w -ves. Tak samo knives, wolves, shelves. Ale: roofs.'], ['potato', ['potato', '', 'es'], 'two potatoes', 'Kilka słów na -o bierze -es: potatoes, tomatoes, heroes. Skróty i słowa obce samo -s: photos, pianos.'],
+    ['child', ['', 'children', ''], 'two children', 'Nieregularne: do zapamiętania. Tak samo person, people.'], ['foot', ['f', 'ee', 't'], 'two feet', 'Zmienia się środek. Tak samo tooth, teeth i goose, geese, a także man, men.'], ['sheep', ['sheep', '', ''], 'two sheep', 'Bez zmian. Tak samo fish i deer. Liczbę poznasz po is, are albo po liczebniku.']];
+  KLOCKI.def('ang-mnoga', {
+    opis: 'Tworzenie liczby mnogiej rzeczownika.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:19px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function rys(i) { var m = M[i], f = m[1]; q('z').innerHTML = 'one ' + m[0] + ' → two ' + f[0] + b(f[1], ZL) + (m[0] === 'foot' ? f[2] : b(f[2], OK)); q('w').textContent = m[3]; }
+      rzad(q('a'), M.map(function (m, i) { return [i, m[0]]; }), 0, rys); rys(0);
+    }
+  });
+
+  KLOCKI.def('ang-apostrof', {
+    opis: 'Apostrof po jednym albo po kilku właścicielach.', domyslne: {},
+    html: function (host) {
+      var o = 'b1', n = 1; host.innerHTML = '<div class="a"></div><div class="i"></div><div class="r"></div><div class="z" aria-live="polite" style="' + RAMKA + '"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      var W = {b1: ['my brother', '’s', 1, 'mojego brata', 'Jeden właściciel: słowo + ’s.'], b2: ['my brothers', '’', 2, 'moich braci', 'Kilku właścicieli i s już stoi na końcu: dokładasz sam apostrof.'], ch: ['the children', '’s', 3, 'dzieci', 'Liczba mnoga bez s na końcu: zachowuje się jak jedna osoba, ’s.']};
+      function rys() {
+        var w = W[o], s = '<svg viewBox="0 0 320 120" role="img" aria-label="Właściciele i piłki" style="width:100%;max-width:360px;display:block;margin:6px auto">', i, x, k = o === 'ch' ? .75 : 1;
+        for (i = 0; i < w[2]; i++) { x = 75 + (i - (w[2] - 1) / 2) * 42; s += '<g transform="translate(' + x + ' ' + (k < 1 ? 26 : 0) + ') scale(' + k + ')"><circle cx="0" cy="38" r="15" fill="' + NIEB + '"/><path d="M-20 100Q0 38 20 100Z" fill="' + NIEB + '" opacity=".75"/></g>'; }
+        s += '<path d="M146 70H180" stroke="currentColor" stroke-width="3"/><path d="M178 63l11 7-11 7z" fill="currentColor"/>';
+        for (i = 0; i < n; i++) { x = 264 + (i - (n - 1) / 2) * 36; s += '<circle cx="' + x + '" cy="84" r="16" fill="' + POM + '"/><path d="M' + (x - 16) + ' 84Q' + x + ' 72 ' + (x + 16) + ' 84M' + x + ' 68V100" stroke="#fff" stroke-width="2" fill="none"/>'; }
+        q('r').innerHTML = s + '</svg>';
+        q('z').innerHTML = '<div lang="en" style="font-size:19px">' + w[0] + b(w[1], ZL) + ' ' + b(n > 1 ? 'balls' : 'ball', POM) + '</div><div>' + (n > 1 ? 'piłki ' : 'piłka ') + w[3] + '</div><div style="font-size:14.5px;color:var(--text-soft,#51606e)">' + w[4] + ' Liczba piłek nie ma wpływu na apostrof.</div>';
+      }
+      rzad(q('a'), [['b1', 'jeden brat'], ['b2', 'dwóch braci'], ['ch', 'dzieci']], o, function (v) { o = v; rys(); }); rzad(q('i'), [[1, 'jedna piłka'], [3, 'trzy piłki']], n, function (v) { n = v; rys(); }); rys();
+    }
+  });
+
+  var C = [['never', 'nigdy'], ['hardly ever', 'prawie nigdy'], ['sometimes', 'czasami'], ['often', 'często'], ['usually', 'zwykle'], ['always', 'zawsze']];
+  KLOCKI.def('ang-czestosc', {
+    opis: 'Jak często i w którym miejscu zdania.', domyslne: {},
+    html: function (host) {
+      var i = 2; host.innerHTML = '<div class="a"></div><div class="r"></div><div class="z" lang="en" aria-live="polite" style="' + RAMKA + ';font-size:17px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function rys() {
+        var c = C[i], s = '<svg viewBox="0 0 320 62" role="img" aria-label="Siedem dni tygodnia, zaznaczone dni pokazują częstość" style="width:100%;max-width:360px;display:block;margin:6px auto">', ile = [0, 0, 2, 4, 6, 7][i], d = [2, 5, 0, 3, 6, 1, 4].slice(0, ile);
+        ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (t, j) { var on = d.indexOf(j) >= 0; s += '<rect x="' + (8 + j * 44) + '" y="6" width="38" height="50" rx="8" fill="' + (on ? OK : 'none') + '" stroke="' + (on ? OK : '#8896a3') + '" stroke-width="2"/><text x="' + (27 + j * 44) + '" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="' + (on ? '#fff' : 'currentColor') + '">' + t + '</text>'; });
+        q('r').innerHTML = s + '</svg>';
+        var A = b(c[0], FIO), m = '<small lang="pl" style="color:var(--text-soft,#51606e)">';
+        q('z').innerHTML = '<div>She ' + A + ' ' + b('walks', OK) + ' to school.<br>' + m + 'przed zwykłym czasownikiem</small></div><div>She ' + b('is', POM) + ' ' + A + ' late.<br>' + m + 'po be</small></div><div>She ' + b('can', POM) + ' ' + A + ' help me.<br>' + m + 'po can, will, have, czyli przed głównym czasownikiem</small></div>' + '<div lang="pl"><b>' + c[0] + '</b>: ' + c[1] + (i < 2 ? '. To słowo już przeczy, więc bez don’t i doesn’t.' : '.') + '</div>';
+      }
+      rzad(q('a'), C.map(function (c, j) { return [j, c[0]]; }), i, function (v) { i = v; rys(); }); rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

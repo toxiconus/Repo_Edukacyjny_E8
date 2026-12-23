@@ -104,7 +104,8 @@
     "ang_gramatyka.js": "angielski: ang-bierna, ang-warunki, ang-wybor (luki z wyjaśnieniem; zestawy bierna, bycbierna, warunki, gdy)",
     "ang_male_slowa.js": "angielski: ang-przedimek (drzewo decyzji a/an/the/nic), ang-przyimki (m = miejsce | czas)",
     "ang_porownania.js": "angielski: ang-porownanie (dwa słupki, than / as…as), ang-stopnie (budowa stopnia wyższego i najwyższego), ang-osoby (pięć zaimków osoby), ang-strzalki (herself, each other, themselves)",
-    "ang_zdania.js": "angielski: ang-lodowka (there is/are, some, any, much, many), ang-sklejanie (dwa zdania w zdanie względne)"
+    "ang_zdania.js": "angielski: ang-lodowka (there is/are, some, any, much, many), ang-sklejanie (dwa zdania w zdanie względne)",
+    "ang_slowa.js": "angielski: ang-mnoga (liczba mnoga), ang-apostrof (właściciel i rzecz), ang-czestosc (never … always i miejsce w zdaniu)"
   },
   "lekcje": {
     "P01": [
@@ -1012,6 +1013,20 @@
       "ui_klocki.js",
       "ang_gramatyka.js",
       "ang_zdania.js"
+    ],
+    "ANG-L008": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js",
+      "ang_slowa.js"
+    ],
+    "ANG-L011": [
+      "klocki.js",
+      "pomocnicze.js",
+      "ui_klocki.js",
+      "ang_gramatyka.js",
+      "ang_slowa.js"
     ]
   },
   "css": [

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>L008 · Rzeczownik</title>
+<title>ANG-L008 · Rzeczownik: liczba mnoga, porcje i apostrof</title>
 <style id="lekcja-css">
 /* baza.css — wspólna baza lekcji wszystkich przedmiotów (styl lekcji silnika CHE v0_57). Nie edytować — zmiany wspólne w ulepszenia.css, przedmiotowe w motywy/<kod>.css. */
 
@@ -715,719 +715,785 @@ main li,main p{overflow-wrap:anywhere}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}}
 :root[data-theme=dark]{--ka:#8ab4ff;--kb:#f5b266;--kc:#c4a5ff}
 
+/* Styl klocków laboratoryjnych (palniki, probówki, układ okresowy) — dobrany do motywu che:
+   jasna karta lekcji (--surface), akcent --accent, tekst --text. Scena z płótnem zostaje ciemna
+   (płomienie i poświaty wyglądają na ciemnym tle), reszta jak w sekcjach lekcji. */
+:root{--lab:#0e2326;--lab-tekst:var(--text,#1a2332);--lab-cisza:var(--text-muted,#8892a0);--lab-linia:var(--border,#e5e9ee)}
+.lab{background:var(--surface,#fff);color:var(--text,#1a2332);border:1px solid var(--border,#e5e9ee);border-radius:var(--r-lg,14px);padding:16px;box-shadow:var(--sh-sm,none);font-family:var(--tekst,Inter,system-ui,sans-serif)}
+.lab-pasek{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lab-pasek .btn{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+.lab-cisza{color:var(--text-muted,#8892a0);font-size:14px}
+.btn{appearance:none;cursor:pointer;border:1px solid var(--accent,#0d6868);background:var(--accent,#0d6868);color:var(--bg,#fff);border-radius:var(--r-md,10px);padding:8px 14px;font:600 13px var(--tekst,Inter,sans-serif)}
+.btn.jasny{background:var(--surface,#fff);color:var(--accent,#0d6868)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:2px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.stacje{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.st{display:flex;flex-direction:column;background:none;border:none;padding:0;min-width:0}
+.st-opis{margin-top:auto;display:flex;flex-direction:column;justify-content:flex-end}
+.st canvas,.rack canvas{display:block;width:100%;height:auto;cursor:pointer;background:var(--lab,#0e2326);border-radius:var(--r-md,10px);margin:6px 0 4px}
+.rack{margin:0 auto}
+.rack-kol{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}
+.rack-ce{padding:0 6px;min-width:0;display:flex;flex-direction:column}
+.rack-ce.st-opis{justify-content:flex-end}
+.rack .wyb-gr{display:none}
+.rack .rown{font-size:14px}
+.rack-ce .btn,.st .btn{padding:6px 10px;font-size:12px}
+.st-opis{font-size:14px;color:var(--text,#1a2332)}
+.st-opis p{margin:0 0 6px}
+.rown{font:600 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332)}
+.obs{font-size:14px;color:var(--text-soft,#4a5568)}
+.meta{font-size:12.5px;color:var(--text-muted,#8892a0);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
+.meta .pasek{background:var(--border,#e5e9ee);width:90px;height:8px;display:inline-block;vertical-align:middle;margin-left:6px;border-radius:99px;overflow:hidden}
+.meta .pasek i{display:block;height:100%;background:var(--accent,#0d6868)}
+.ostrz{color:var(--c-error,#b83a45);font-size:13px}
+.zak{display:flex;gap:10px;align-items:center;background:var(--c-warn-bg,#fcf4e6);border:1px solid var(--c-warn-line,#eed8a8);border-radius:var(--r-md,10px);padding:8px 10px;font-size:13px;line-height:1.35;margin:8px 0;color:var(--text,#1a2332)}
+.zak-ik{display:flex;gap:4px;flex:none}
+.el .tr{position:absolute;right:2px;bottom:2px;display:flex}
+.sz{position:relative}
+.sz .tr{position:absolute;top:2px;right:2px;display:flex}
+.tr2{display:flex;font-style:normal;margin-left:auto}
+.kol{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--text,#1a2332)}
+.sw{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:0 0 12px var(--glow,transparent)}
+.sw.pusty{border:2px dashed var(--border-strong,#cdd5dd)}
+.wyb-sym{position:relative;min-width:0}
+.wyb-sym>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font:700 15px var(--naglowek,Inter,sans-serif);color:var(--text,#1a2332);padding:4px 8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-sm,6px);background:var(--surface,#fff)}
+.wyb-sym>summary::-webkit-details-marker{display:none}
+.wyb-tri{display:inline-block;font-size:11px;color:var(--accent,#0d6868);transition:transform .15s}
+.wyb-sym[open] .wyb-tri{transform:rotate(90deg)}
+.wyb-lista{display:grid;gap:6px;margin:6px 0 8px;padding:8px;border:1px solid var(--border,#e5e9ee);border-radius:var(--r-md,10px);background:var(--surface,#fff)}
+.wyb-g{display:block;font-size:11px;color:var(--text-muted,#8892a0);margin-bottom:3px}
+.wyb-sy{appearance:none;cursor:pointer;border:1px solid var(--border-strong,#cdd5dd);background:var(--surface-soft,#f6f8fa);color:var(--text,#1a2332);border-radius:var(--r-sm,6px);padding:4px 9px;margin:0 4px 4px 0;font:600 13px var(--naglowek,Inter,sans-serif)}
+.wyb-sy[aria-pressed="true"]{background:var(--accent,#0d6868);border-color:var(--accent,#0d6868);color:var(--bg,#fff)}
+/* telefon: kilka stojaków obok siebie — węższy tekst, łamanie długich nazw */
+.kol{min-width:0}
+.kol b{overflow-wrap:anywhere;min-width:0}
+.st-opis{font-size:13px}
+.kol{font-size:14px}
+.stacje{gap:8px}
+.rack-kol{gap:6px}
+@media (max-width:480px){.st-opis .obs{font-size:12.5px}.st .btn,.rack-ce .btn{padding:5px 8px;font-size:12px}}
+.seria-przyciski{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.seria-btn[aria-pressed="false"]{background:transparent;color:var(--accent,#0d6868)}
+.seria-btn[aria-pressed="true"]{background:var(--accent,#0d6868);color:var(--bg,#fff)}
+.seria-opis{margin:0 0 10px;font-size:14px;color:var(--lab-cisza,#8892a0)}
+
+/* telefon: kilka stojaków obok siebie — nazwa pod kolorową kropką, łamanie tylko gdy konieczne */
+@media (max-width:480px){.rack .kol,.stacje .kol{flex-direction:column;align-items:flex-start;gap:4px}.rack .kol b,.stacje .kol b{overflow-wrap:break-word;hyphens:auto;font-size:13px}.rack .st-opis p,.stacje .st-opis p{overflow-wrap:break-word;hyphens:auto}}
+/* cele dotykowe: chipy i przyciski-pigułki min. 36 px wysokości na telefonie (małe pola tabel, np. układ okresowy, zostają) */
+@media (max-width:640px),(pointer:coarse){[data-klocek] button[style*="999px"],[data-klocek] button[style*="99px"],.rxl button.o,.che-port button:not(.che-prac-go){min-height:36px!important}.wyb-sy,.seria-btn,.rack-ce .btn,.st .btn{min-height:34px!important}[data-klocek] summary{min-height:36px;display:flex;align-items:center}[data-klocek] select,[data-klocek] input[type=number],[data-klocek] input[type=text]{min-height:34px}.kz button,.bil button,[data-klocek] .bar button{min-height:34px}}
+/* telefon: stojaki obok siebie — opisy od góry (równe początki), przyciski na dole, mniejszy tekst */
+@media (max-width:480px){.rack-ce.st-opis,.rack-ce{justify-content:flex-start}.rack-ce>.btn:last-child,.rack-ce>button:last-child{margin-top:auto}.rack .st-opis,.rack-ce .obs,.rack-ce p{font-size:12.5px;line-height:1.4}.rack .kol b,.stacje .kol b{font-size:12px}.rack-ce .sw{width:16px;height:16px}}
+@media (max-width:480px){.rack .st-opis{margin-top:0;justify-content:flex-start}}
+
+/* wskazówka przewijania poziomego tabel w klockach */
+[data-klocek] div[style*="overflow-x:auto"]{background:linear-gradient(to right,var(--surface,#fff) 30%,transparent),linear-gradient(to left,var(--surface,#fff) 30%,transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.30),transparent),radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.30),transparent) 100% 0;background-repeat:no-repeat;background-size:36px 100%,36px 100%,16px 100%,16px 100%;background-attachment:local,local,scroll,scroll}
+:where([data-klocek]) :where(select,input[type=number],input[type=text]){font:inherit;padding:5px 9px;border:1px solid var(--border-strong,#cdd5dd);border-radius:9px;background:var(--surface,#fff);color:var(--text,#18212b);max-width:100%;box-sizing:border-box}
+:where([data-klocek]) :where(select,input):focus-visible{outline:2px solid var(--accent,#0d6868);outline-offset:1px}
+
+
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Przejdź do treści</a>
-<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">L008 Rzeczownik</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
+<header class="lk-bar"><a class="lk-subj" href="index.html" aria-label="Wszystkie lekcje przedmiotu"><i></i>Język angielski</a><span class="lk-title">ANG-L008 Rzeczownik: liczba mnoga, porcje i apostrof</span><a class="lk-btn" href="#spis" aria-label="Spis treści">Spis</a><button class="lk-btn" id="lkMotyw" type="button" aria-label="Przełącz tryb jasny lub ciemny"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button><a class="lk-btn" href="#main" aria-label="Na górę">↑</a><span class="lk-prog" aria-hidden="true"></span></header>
 <main class="page" id="main">
-<section class="hero card"><div class="hero-kicker">Język angielski, lekcja L008</div><h1>Rzeczownik</h1><p class="lead">Policzalne i niepoliczalne; liczba pojedyncza i mnoga; many, much, few, little, some, any, no; forma dzierżawcza.</p><div class="tag-row"></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
-<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#s1">0. Cel lekcji</a><a class="toc-link" href="#s2">1. Zanim zaczniesz – szybki test</a><a class="toc-link" href="#s3">2. Policzalne i niepoliczalne</a><a class="toc-link" href="#s4">3. Liczba pojedyncza i mnoga</a><a class="toc-link" href="#s5">4. Many / Much / A lot of</a><a class="toc-link" href="#s6">5. How many / How much</a><a class="toc-link" href="#s7">6. A few / Few / A little / Little</a><a class="toc-link" href="#s8">7. Some / Any</a><a class="toc-link" href="#s9">8. No / None</a><a class="toc-link" href="#s10">9. Jednostki i pojemniki</a><a class="toc-link" href="#s11">10. Information / Advice / Homework / Furniture</a><a class="toc-link" href="#s12">11. Forma dzierżawcza</a><a class="toc-link" href="#s13">12. Rzeczowniki złożone</a><a class="toc-link" href="#s14">13. Pułapki egzaminacyjne – podsumowanie</a><a class="toc-link" href="#s15">14. Zadania egzaminacyjne (E8)</a><a class="toc-link" href="#s16">15. Mini-tekst</a><a class="toc-link" href="#s17">16. Writing</a><a class="toc-link" href="#s18">17. Speaking – Dialogi w parach</a><a class="toc-link" href="#s19">18. Podsumowanie</a><a class="toc-link" href="#s20">19. Fiszki</a><a class="toc-link" href="#s21">20. FAQ – najczęstsze wątpliwości</a><a class="toc-link" href="#s22">21. Odnośniki do powiązanych lekcji</a><a class="toc-link" href="#s23">22. Test wyjściowy – sprawdź swój postęp</a></nav></details>
+<section class="hero card"><div class="hero-kicker">Język angielski, lekcja ANG-L008</div><h1>Rzeczownik: liczba mnoga, porcje i apostrof</h1><p class="lead">Jedna literka s ma w angielskim trzy różne prace. Po tej lekcji nie pomylisz brothers, brother’s i brothers’.</p><div class="tag-row"><span class="level-badge level-basic">E8</span> <span class="level-badge level-understand">GRAMATYKA</span> <span class="level-badge level-exam">LUKI I PISOWNIA</span></div><div class="lk-meta"><span><b>Zakres:</b> egzamin ósmoklasisty od 2024/2025: liczba mnoga regularna i nieregularna, rzeczowniki policzalne i niepoliczalne, forma dzierżawcza, rzeczowniki tylko w liczbie mnogiej</span><span><b>Powiązania:</b> przedimki (L009), some, any, much, many, a few, a little (L025), my i mine, whose (L012, L015), słowotwórstwo (L020), więcej ćwiczeń z kluczem (L032)</span></div><button type="button" class="adv-toggle" id="advToggle" aria-pressed="false">Pokaż treści akademickie</button></section>
+<details class="toc-item" id="spis" open><summary class="toc-summary">Spis treści</summary><nav class="toc-links"><a class="toc-link" href="#minimum">Minimum E8</a><a class="toc-link" href="#pojecia">Pojęcia i oznaczenia</a><a class="toc-link" href="#przypomnienie">Przypomnienie</a><a class="toc-link" href="#wyklad">1. Wykład — trzy prace jednej litery</a><a class="toc-link" href="#mnoga">2. Liczba mnoga</a><a class="toc-link" href="#porcje">3. Niepoliczalne i ich porcje</a><a class="toc-link" href="#podstepne">4. Podstępne: news i trousers</a><a class="toc-link" href="#apostrof">5. Czyje to? Apostrof</a><a class="toc-link" href="#klinika">6. Klinika błędów</a><a class="toc-link" href="#mapa">7. Mapa pojęć</a><a class="toc-link" href="#zadania">8. Zadania</a><a class="toc-link" href="#konkurs">9. Rozszerzenie i konkurs</a><a class="toc-link" href="#test">10. Test</a><a class="toc-link" href="#slownik">11. Słownik</a><a class="toc-link" href="#fiszki">12. Fiszki</a><a class="toc-link" href="#ciekawostki">13. Mosty i ciekawostki</a><a class="toc-link" href="#zrodla">14. Źródła</a></nav></details>
+<section id="minimum" class="minimum-card"><h3>Muszę umieć — 8 punktów</h3>
+<ol>
+<li>Zwykle <strong>-s</strong>: <em>books</em>. Po <em>-s, -x, -ch, -sh</em> <strong>-es</strong>: <em>buses, boxes, watches</em>.</li>
+<li><em>city → cit<strong>ies</strong></em>, ale <em>boy → boy<strong>s</strong></em>. <em>knife → kni<strong>ves</strong></em>.</li>
+<li>Na pamięć: <em>men, women, children, people, feet, teeth, mice, sheep, fish</em>.</li>
+<li>Niepoliczalne <strong>nie mają</strong> <em>-s</em> ani <em>a / an</em>: <em>advice, information, homework, money, furniture, news</em>.</li>
+<li>Porcja: <em>a <strong>piece of</strong> advice, a <strong>bottle of</strong> water, a <strong>slice of</strong> bread</em>.</li>
+<li><em>trousers, jeans, glasses, scissors</em> są zawsze w liczbie mnogiej: <em>My jeans <strong>are</strong> new.</em></li>
+<li>Jeden właściciel: <strong><em>’s</strong></em> (<em>my brother<strong>’s</strong> room</em>). Kilku: <strong><em>s’</strong></em> (<em>my brothers<strong>’</strong> room</em>).</li>
+<li>Zwykła liczba mnoga <strong>nigdy</strong> nie ma apostrofu: <em>two cats</em>.</li>
+</ol>
+</section>
+<section id="pojecia">
+<div class="part-heading">Pojęcia i oznaczenia</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Słowo</th><th>Co znaczy</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td><strong>rzeczownik</strong></td><td>nazwa osoby, rzeczy, miejsca, pojęcia</td><td><em>girl, phone, park, luck</em></td></tr>
+<tr><td><strong>policzalny</strong></td><td>można powiedzieć: jeden, dwa, trzy</td><td><em>egg, idea</em></td></tr>
+<tr><td><strong>niepoliczalny</strong></td><td>nie da się policzyć na sztuki</td><td><em>milk, advice</em></td></tr>
+<tr><td><strong>forma dzierżawcza</strong></td><td>mówi, do kogo coś należy</td><td><em>Tom’s bag</em></td></tr>
+<tr><td><strong>apostrof</strong></td><td>znak ’ przy literze s</td><td><em>mum’s</em></td></tr>
+</tbody></table></div>
+</section>
+<section id="przypomnienie">
+<div class="part-heading">Przypomnienie</div>
+<p>Które zdanie mówi o jednym psie, a które o kilku: <em>The dog is hungry. The dogs are hungry.</em> Po czym poznajesz?</p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>Po <strong>dwóch</strong> rzeczach: <em>-s</em> przy rzeczowniku i <em>are</em> zamiast <em>is</em>. Przy słowach takich jak <em>sheep</em> zostaje tylko ta druga wskazówka.</p>
+</details>
+</section>
+<section id="wyklad">
+<div class="part-heading"><span class="part-num">1</span> Wykład — trzy prace jednej litery</div>
+<p>Po polsku końcówek jest mnóstwo: „psy, psów, psom, psami”. Angielski rzeczownik prawie się nie odmienia. Ma za to jedną pracowitą literę <strong><em>s</strong></em>, która robi trzy różne rzeczy:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Praca</th><th>Przykład</th><th>Co znaczy</th></tr></thead>
+<tbody>
+<tr><td><strong>więcej niż jeden</strong></td><td><em>two brother<strong>s</strong></em></td><td>dwaj bracia</td></tr>
+<tr><td><strong>należy do</strong></td><td><em>my brother<strong>’s</strong> phone</em></td><td>telefon brata</td></tr>
+<tr><td><strong>skrót od is lub has</strong></td><td><em>My brother<strong>’s</strong> tall.</em></td><td>brat jest wysoki</td></tr>
+</tbody></table></div>
+<p>W mowie brzmią tak samo. W piśmie odróżnia je <strong>apostrof</strong>. Dlatego zanim go postawisz, zapytaj:</p>
+<ol>
+<li>Czy to po prostu <strong>kilka</strong> rzeczy? Bez apostrofu.</li>
+<li>Czy coś do kogoś <strong>należy</strong>? Apostrof, a zaraz dalej stoi ta rzecz.</li>
+<li>Czy mogę powiedzieć <em>is</em> albo <em>has</em>? Apostrof, bo wypadły litery.</li>
+</ol>
+<p>Sprawdź trzy zdania: <em>My cats are lazy. My cat’s tail is long. My cat’s asleep.</em></p>
+<details class="answer"><summary>Sprawdź</summary>
+<p>Kolejno: kilka kotów; ogon kota; <em>My cat <strong>is</strong> asleep</em>, kot śpi.</p>
+</details>
+</section>
+<section id="mnoga">
+<div class="part-heading"><span class="part-num">2</span> Liczba mnoga</div>
+<figure class="lk-fig" data-klocek="ang-mnoga" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Jeden, dwa…</figcaption></figure>
+<!-- OPIS: Dziewięć rzeczowników do wyboru: book, bus, city, boy, leaf, potato, child, foot, sheep. Pod spodem zapis: one book, strzałka, two books. Dodana końcówka jest zielona, a litery, które się zmieniły, czerwone. Niżej jednozdaniowa reguła i inne słowa z tej samej grupy. Wniosek: większość bierze -s, a zmiany pisowni pomagają słowo wymówić; kilka częstych słów trzeba znać na pamięć. -->
+<div class="table-wrap"><table>
+<thead><tr><th>Reguła</th><th>Przykłady</th></tr></thead>
+<tbody>
+<tr><td>zwykle <strong>-s</strong></td><td><em>cars, phones, days</em></td></tr>
+<tr><td><em>-s, -x, -ch, -sh</em> → <strong>-es</strong></td><td><em>classes, foxes, sandwiches, dishes</em></td></tr>
+<tr><td>spółgłoska + <em>y</em> → <strong>-ies</strong></td><td><em>parties, stories, families</em></td></tr>
+<tr><td><em>-f, -fe</em> → często <strong>-ves</strong></td><td><em>wolves, shelves, lives, wives</em> (ale <em>roofs</em>)</td></tr>
+<tr><td><em>-o</em> → <strong>-es</strong> lub <strong>-s</strong></td><td><em>potatoes, tomatoes, heroes</em>; <em>photos, radios, pianos</em></td></tr>
+</tbody></table></div>
+<p><strong>Nieregularne, najczęstsze na egzaminie:</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Jeden</th><th>Kilka</th><th>Jeden</th><th>Kilka</th></tr></thead>
+<tbody>
+<tr><td><em>man</em></td><td><em>men</em></td><td><em>foot</em></td><td><em>feet</em></td></tr>
+<tr><td><em>woman</em></td><td><em>women</em></td><td><em>tooth</em></td><td><em>teeth</em></td></tr>
+<tr><td><em>child</em></td><td><em>children</em></td><td><em>mouse</em></td><td><em>mice</em></td></tr>
+<tr><td><em>person</em></td><td><em>people</em></td><td><em>sheep, fish</em></td><td><em>sheep, fish</em></td></tr>
+</tbody></table></div>
+<p><em>People</em> to już „ludzie”, więc <em>people <strong>are</strong></em>, nigdy <em>peoples is</em>.</p>
+</section>
+<section id="porcje">
+<div class="part-heading"><span class="part-num">3</span> Niepoliczalne i ich porcje</div>
+<p>Niektórych rzeczy angielski <strong>nie liczy</strong>, choć po polsku mówimy „dwie rady” albo „trzy informacje”:</p>
+<p><strong><em>advice, information, homework, money, furniture, news, luggage, bread, weather</strong></em></p>
+<p>Gdy chcesz je policzyć, liczysz <strong>porcje</strong>. Tak samo jak po polsku: nie „dwie wody”, tylko „dwie butelki wody”.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Porcja</th><th>Do czego</th></tr></thead>
+<tbody>
+<tr><td><em>a <strong>piece</strong> of</em></td><td><em>cake, advice, information, furniture, paper</em></td></tr>
+<tr><td><em>a <strong>slice</strong> of</em></td><td><em>bread, pizza, cheese</em></td></tr>
+<tr><td><em>a <strong>loaf</strong> of</em></td><td><em>bread</em> (bochenek; dwa: <em>two loaves</em>)</td></tr>
+<tr><td><em>a <strong>bottle / glass / cup</strong> of</em></td><td><em>water / milk / tea</em></td></tr>
+<tr><td><em>a <strong>bar</strong> of</em></td><td><em>chocolate, soap</em></td></tr>
+<tr><td><em>a <strong>packet / tin / jar</strong> of</em></td><td><em>crisps / tomatoes / honey</em></td></tr>
+</tbody></table></div>
+<p>Mnoży się porcja, a nie zawartość: <em>two <strong>bottles</strong> of water</em>, <em>three <strong>pieces</strong> of advice</em>.</p>
+<p>O <em>much, many, a few</em> i <em>a little</em> jest lekcja L025.</p>
 <div class="card card-understand">
-<span class="card-label">Zapamiętaj: Rzeczownik — policzalny vs niepoliczalny</span>
-<p>POLICZALNY: one cat, two cats (a/an/the/liczby)</p>
-<ul>
-<li>a cat / the cats / 3 cats</li>
-</ul>
-<p>NIEPOLICZALNY: water, information, advice (bez a/an w j.poj.)</p>
-<ul>
-<li>some water / the information / much advice</li>
-</ul>
-<p>FORMA DZIERŻAWCZA: cat's toy (kociego zabawka), John's house</p>
+<span class="card-label">W skrócie — gdy słowo zmienia zdanie</span>
+<p><em>I like <strong>chicken</strong>.</em> To mięso. <em>I saw <strong>a chicken</strong>.</em> To żywa kura. Podobnie: <em>glass</em> (szkło) i <em>a glass</em> (szklanka), <em>hair</em> (włosy) i <em>a hair</em> (jeden włos), <em>time</em> (czas) i <em>three times</em> (trzy razy). Gdy pojawia się <em>a</em> albo <em>-s</em>, z materiału robi się sztuka.</p>
 </div>
-<!-- UI: PROGRESS -->
-<hr class="lk-hr"/>
-<section id="s1">
-<div class="part-heading"><span class="part-num">0</span> Cel lekcji</div>
-<p>Po tej lekcji:</p>
+</section>
+<section id="podstepne">
+<div class="part-heading"><span class="part-num">4</span> Podstępne: news i trousers</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Wygląda na</th><th>Jest naprawdę</th><th>Przykład</th></tr></thead>
+<tbody>
+<tr><td>liczbę mnogą, bo ma <em>-s</em></td><td><strong>pojedyncza</strong></td><td><em>The <strong>news is</strong> great! <strong>Maths is</strong> easy.</em></td></tr>
+<tr><td>jedną rzecz</td><td><strong>mnoga</strong></td><td><em>My <strong>trousers are</strong> wet. Where <strong>are</strong> my <strong>glasses</strong>?</em></td></tr>
+</tbody></table></div>
+<p>Spodnie, okulary i nożyczki mają dwie połówki. Polski robi z nimi dokładnie to samo, więc tu wystarczy zaufać polszczyźnie. Jedna sztuka to <strong><em>a pair of</strong> jeans</em>.</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;mnoga&quot;}"><div class="lk-fig-body"></div><figcaption>Siedem luk z liczbą mnogą</figcaption></figure>
+<!-- OPIS: Siedem zdań z luką i trzema odpowiedziami: women, cities, teeth, news z is, trousers z are, knives, advice. Po wyborze widać poprawne zdanie i powód. Na końcu liczba trafień. Wniosek: patrz nie tylko na końcówkę, ale też na to, czy słowo w ogóle da się policzyć. -->
+</section>
+<section id="apostrof">
+<div class="part-heading"><span class="part-num">5</span> Czyje to? Apostrof</div>
+<p>Najpierw napisz <strong>właściciela</strong> w całości, a dopiero potem dokładaj znak.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Właściciel</th><th>Ma <em>s</em> na końcu?</th><th>Dokładasz</th><th>Wynik</th></tr></thead>
+<tbody>
+<tr><td><em>my brother</em></td><td>nie</td><td><strong><em>’s</strong></em></td><td><em>my brother<strong>’s</strong> room</em></td></tr>
+<tr><td><em>my brothers</em></td><td>tak, liczba mnoga</td><td><strong><em>’</strong></em></td><td><em>my brothers<strong>’</strong> room</em></td></tr>
+<tr><td><em>the children</em></td><td>nie</td><td><strong><em>’s</strong></em></td><td><em>the children<strong>’s</strong> room</em></td></tr>
+</tbody></table></div>
+<figure class="lk-fig" data-klocek="ang-apostrof" data-opt="{}"><div class="lk-fig-body"></div><figcaption>Ilu właścicieli, ile piłek</figcaption></figure>
+<!-- OPIS: Po lewej niebieskie postacie, czyli właściciele, po prawej pomarańczowe piłki, a między nimi strzałka. Do wyboru: jeden brat, dwóch braci albo troje dzieci oraz jedna lub trzy piłki. Pod rysunkiem napis angielski z czerwonym apostrofem, na przykład my brother's ball, my brothers' balls, the children's ball, polskie tłumaczenie i wyjaśnienie. Wniosek: o miejscu apostrofu decyduje liczba właścicieli, a nie liczba rzeczy. -->
+<p><strong>Kolejność jest odwrotna niż po polsku:</strong> „telefon mamy” to <em>mum’s phone</em>. Najpierw kto, potem co.</p>
+<p>Rzeczy zwykle nie „posiadają”, więc przy nich użyj <strong><em>of</strong></em>: <em>the end <strong>of</strong> the film, the name <strong>of</strong> the street</em>. Przy osobach i zwierzętach <em>’s</em>.</p>
+<p>Gdy wiadomo, o czym mowa, rzecz można pominąć: <em>Whose bag is it? – It’s <strong>Kate’s</strong>.</em> Tak powstają też miejsca: <em>at my <strong>grandma’s</strong></em> (u babci).</p>
+<figure class="lk-fig" data-klocek="ang-wybor" data-opt="{&quot;t&quot;: &quot;apostrof&quot;}"><div class="lk-fig-body"></div><figcaption>Pięć luk z apostrofem</figcaption></figure>
+<!-- OPIS: Pięć zdań z luką i trzema odpowiedziami: sister's, grandparents' o dwojgu dziadkach, children's, zwykłe cats bez apostrofu i Tom and Ania's przy wspólnym psie. Po wyborze widać poprawne zdanie i wyjaśnienie. Wniosek: najpierw ustal, czy coś do kogoś należy, potem ilu jest właścicieli. -->
+</section>
+<section id="klinika">
+<div class="part-heading"><span class="part-num">6</span> Klinika błędów</div>
+<table class="klinika-table"><thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead><tbody><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>I have two cat’s.</em></td><td class="col-ok" data-label="Poprawa"><em>I have two cats.</em></td><td data-label="Dlaczego">Kilka, a nie „należy do”.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>It’s my parents car.</em></td><td class="col-ok" data-label="Poprawa"><em>It’s my parents’ car.</em></td><td data-label="Dlaczego">Kilku właścicieli: s’.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>the car of my brother</em></td><td class="col-ok" data-label="Poprawa"><em>my brother’s car</em></td><td data-label="Dlaczego">Przy osobach ’s.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>She gave me a good advice.</em></td><td class="col-ok" data-label="Poprawa"><em>She gave me some good advice.</em></td><td data-label="Dlaczego">Niepoliczalne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>We have two homeworks.</em></td><td class="col-ok" data-label="Poprawa"><em>We have a lot of homework.</em></td><td data-label="Dlaczego">Bez -s.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>The childs are playing.</em></td><td class="col-ok" data-label="Poprawa"><em>The children are playing.</em></td><td data-label="Dlaczego">Nieregularne.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>My hair are long.</em></td><td class="col-ok" data-label="Poprawa"><em>My hair is long.</em></td><td data-label="Dlaczego">Włosy jako całość: is.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>The news are bad.</em></td><td class="col-ok" data-label="Poprawa"><em>The news is bad.</em></td><td data-label="Dlaczego">Pojedyncza mimo -s.</td></tr><tr class="error-row"><td class="col-blad" data-label="Błąd"><em>three bottle of waters</em></td><td class="col-ok" data-label="Poprawa"><em>three bottles of water</em></td><td data-label="Dlaczego">Mnożysz porcję.</td></tr></tbody></table>
+<div class="myth-grid"><div class="myth"><p class="myth-x"><span>Mit</span>Money to dużo monet, więc liczba mnoga.</p><p class="myth-ok"><span>Poprawnie</span>Money is. „Pieniądze są na stole” to The money is on the table.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Apostrof stawia się przed każdym s.</p><p class="myth-ok"><span>Poprawnie</span>Tylko przy „należy do” i w skrótach.</p></div><div class="myth"><p class="myth-x"><span>Mit</span>Fish nie ma liczby mnogiej.</p><p class="myth-ok"><span>Poprawnie</span>Ma, tylko wygląda tak samo: one fish, two fish.</p></div></div>
+</section>
+<section id="mapa">
+<div class="part-heading"><span class="part-num">7</span> Mapa pojęć</div>
+<div class="lk-tree"><ul><li><span>Rzeczownik</span><ul><li><span>policzalny</span><ul><li><span>jeden: a, an</span></li><li><span>kilka</span><ul><li><span>regularnie: -s, -es, -ies, -ves</span></li><li><span>nieregularnie: men, feet, children</span></li><li><span>bez zmian: sheep, fish</span></li></ul></li></ul></li><li><span>niepoliczalny</span><ul><li><span>bez -s i bez a</span></li><li><span>liczę porcje: a piece of</span></li></ul></li><li><span>podstępny</span><ul><li><span>news is, maths is</span></li><li><span>trousers are, glasses are</span></li></ul></li><li><span>właściciel</span><ul><li><span>jeden: ’s</span></li><li><span>kilku: s’</span></li><li><span>children’s, women’s</span></li></ul></li></ul></li></ul></div>
+</section>
+<section id="zadania">
+<div class="part-heading"><span class="part-num">8</span> Zadania</div>
+<div class="card card-exam">
+<span class="card-label">Zadanie 1 (0–5)</span>
+<p>Wpisz słowo z nawiasu w liczbie mnogiej, jeśli to możliwe.</p>
+<p><em>Three (1) ___ (person) work on this farm. They look after fifty (2) ___ (sheep) and two (3) ___ (pony). In autumn the ground is covered with (4) ___ (leaf). The work is hard, but they always have good (5) ___ (advice) for visitors.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>1 <em>people</em>, 2 <em>sheep</em>, 3 <em>ponies</em>, 4 <em>leaves</em>, 5 <em>advice</em>. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 2 (0–4)</span>
+<p>Przetłumacz fragmenty w nawiasach.</p>
+<p>a) <em>Is this ______ (kurtka twojego taty)?</em></p>
+<p>b) <em>We stayed at ______ (domu moich kuzynów) in July.</em></p>
+<p>c) <em>Can I have ______ (dwie kromki chleba)?</em></p>
+<p>d) <em>Where ______ (są moje okulary)?</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>your dad’s jacket</em>, b) <em>my cousins’ house</em> (<em>my cousins’</em>), c) <em>two slices of bread</em>, d) <em>are my glasses</em>. Po <strong>1 pkt</strong>. W b jest kilkoro kuzynów, więc apostrof stoi <strong>po</strong> s.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 3 (0–4)</span>
+<p>Wstaw brakujące apostrofy. W jednym zdaniu nie brakuje żadnego.</p>
+<p>a) <em>My friends name is Leo.</em> (jeden przyjaciel)</p>
+<p>b) <em>The girls are in the garden.</em></p>
+<p>c) <em>Those are the players shirts.</em> (kilku graczy)</p>
+<p>d) <em>Its my mums birthday today.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) <em>friend’s</em>, b) nic, c) <em>players’</em>, d) <em>It’s</em> oraz <em>mum’s</em>. Po <strong>1 pkt</strong> za zdanie. W d były dwa miejsca: skrót i właściciel.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 4 (0–3)</span>
+<p>Wyjaśnij różnicę.</p>
+<p>a) <em>my brother’s friends</em> / <em>my brothers’ friends</em></p>
+<p>b) <em>There’s a hair in my soup.</em> / <em>She has long hair.</em></p>
+<p>c) <em>I’d like some chocolate.</em> / <em>I’d like a chocolate.</em></p>
+</div>
+<details class="answer"><summary>Rozwiązanie</summary>
+<p>a) koledzy jednego brata / kilku braci, b) jeden włos / włosy, c) trochę czekolady / jedna czekoladka. Po <strong>1 pkt</strong>.</p>
+</details>
+<div class="card card-exam">
+<span class="card-label">Zadanie 5 (0–4)</span>
+<p>Napisz listę zakupów na urodziny: cztery produkty, każdy z porcją (<em>a bottle of, two packets of…</em>). Potem jedno zdanie o prezencie, z formą <em>’s</em>.</p>
+</div>
+<details class="answer"><summary>Przykładowe rozwiązanie</summary>
+<p><em>Two bottles of juice, three packets of crisps, a loaf of bread, a bar of chocolate. My sister’s present is a book about horses.</em> Po <strong>1 pkt</strong> za dwie poprawne porcje, <strong>2 pkt</strong> za zdanie: apostrof i właściwa kolejność.</p>
+</details>
+</section>
+<section id="konkurs">
+<div class="part-heading"><span class="part-num">9</span> Rozszerzenie i konkurs</div>
+<details class="adv"><summary>Rzeczowniki z kilku słów <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Liczba mnoga idzie na <strong>najważniejsze</strong> słowo: <em>mothers-in-law</em> (teściowe), <em>passers-by</em> (przechodnie), <em>runners-up</em> (zdobywcy drugiego miejsca). Ale <em>grown-ups</em> (dorośli), bo nie ma tam rzeczownika.</p>
+</div></details>
+<details class="adv"><summary>Wspólne czy osobne <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p><em>Tom and Ola’s dog</em> to <strong>jeden</strong> wspólny pies: apostrof tylko przy ostatniej osobie. <em>Tom’s and Ola’s dogs</em> to psy osobne, każde ma swojego.</p>
+</div></details>
+<details class="adv"><summary>Kilka uczonych form <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p><em>a series, two series; a species, two species</em> bez zmian. Z łaciny i greki: <em>phenomenon, phenomena; crisis, crises</em>. <em>Peoples</em> istnieje, ale znaczy „narody”.</p>
+</div></details>
+<details class="adv"><summary>Zadanie K1 (4 pkt) <span class="adv-tag">konkurs</span></summary><div class="adv-body">
+<p>Popraw po jednym błędzie w każdym zdaniu.</p>
+<p>a) <em>The informations on this website are wrong.</em></p>
+<p>b) <em>Both my brother-in-laws are doctors.</em></p>
+<p>c) <em>It was a two-hours journey.</em></p>
+<p>d) <em>The womens’ team won the match.</em></p>
+<p><strong>Rozwiązanie.</strong> a) <em>The information … is wrong</em>, b) <em>Both my <strong>brothers-in-law</strong></em>, c) <em>a two-<strong>hour</strong> journey</em>, d) <em>The <strong>women’s</strong> team</em>.</p>
+<p><strong>Punktacja:</strong> po 1 pkt. <strong>Pułapka:</strong> w c liczba przed rzeczownikiem działa jak przymiotnik, a przymiotnik nie ma liczby mnogiej.</p>
+</div></details>
+</section>
+<section id="test">
+<div class="part-heading"><span class="part-num">10</span> Test</div>
+<div class="che-quiz" id="quizWrap"><div class="quiz-q" data-ok="0" data-fb="Children nie ma s, więc ’s."><h5>1. <em>The ______ toys are under the bed.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="3">childs’</button><button type="button" class="quiz-opt" data-a="1">childrens’</button><button type="button" class="quiz-opt" data-a="0">children’s</button><button type="button" class="quiz-opt" data-a="2">childrens</button></div></div><div class="quiz-q" data-ok="0" data-fb="Niepoliczalne: bez an i bez -s."><h5>2. Które zdanie jest poprawne?</h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">I need some informations.</button><button type="button" class="quiz-opt" data-a="0">I need some information.</button><button type="button" class="quiz-opt" data-a="3">I need a informations.</button><button type="button" class="quiz-opt" data-a="1">I need an information.</button></div></div><div class="quiz-q" data-ok="0" data-fb="Dwaj bracia: s już jest, dokładasz apostrof."><h5>3. <em>My ______ names are Adam and Kuba.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">brothers</button><button type="button" class="quiz-opt" data-a="1">brother’s</button><button type="button" class="quiz-opt" data-a="3">brothers’s</button><button type="button" class="quiz-opt" data-a="0">brothers’</button></div></div><div class="quiz-q" data-ok="0" data-fb="Jeans, jak „dżinsy”, są w liczbie mnogiej."><h5>4. <em>Your jeans ______ on the chair.</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="0">are</button><button type="button" class="quiz-opt" data-a="3">has</button><button type="button" class="quiz-opt" data-a="2">was</button><button type="button" class="quiz-opt" data-a="1">is</button></div></div><div class="quiz-q" data-ok="0" data-fb="Mouse, mice."><h5>5. <em>There are two ______ in the kitchen!</em></h5><div class="quiz-opts"><button type="button" class="quiz-opt" data-a="2">mices</button><button type="button" class="quiz-opt" data-a="3">mouse</button><button type="button" class="quiz-opt" data-a="1">mouses</button><button type="button" class="quiz-opt" data-a="0">mice</button></div></div></div><div class="quiz-score" id="quizScore"></div>
+</section>
+<section id="slownik">
+<div class="part-heading"><span class="part-num">11</span> Słownik</div>
+<dl><div class="def-item"><dt>advice</dt><dd>rada, rady</dd></div><div class="def-item"><dt>a piece of advice</dt><dd>jedna rada</dd></div><div class="def-item"><dt>furniture</dt><dd>meble</dd></div><div class="def-item"><dt>luggage</dt><dd>bagaż</dd></div><div class="def-item"><dt>news</dt><dd>wiadomość, wiadomości</dd></div><div class="def-item"><dt>a slice of</dt><dd>kromka, plasterek</dd></div><div class="def-item"><dt>a loaf of bread</dt><dd>bochenek chleba</dd></div><div class="def-item"><dt>a pair of jeans</dt><dd>para dżinsów</dd></div><div class="def-item"><dt>scissors</dt><dd>nożyczki</dd></div><div class="def-item"><dt>at my grandma’s</dt><dd>u babci</dd></div><div class="def-item"><dt>people</dt><dd>ludzie</dd></div><div class="def-item"><dt>teeth</dt><dd>zęby</dd></div></dl>
+</section>
+<section id="fiszki">
+<div class="part-heading"><span class="part-num">12</span> Fiszki</div>
+<div id="flashcards" class="flashcard-grid"><button class="flashcard" type="button"><span class="front">dzieci</span><span class="back">children</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">kobiety</span><span class="back">women</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">stopy</span><span class="back">feet</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">zęby</span><span class="back">teeth</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">imprezy</span><span class="back">parties</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">noże</span><span class="back">knives</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">zdjęcia</span><span class="back">photos</span><span class="card-tag tag-exam">pisownia</span></button><button class="flashcard" type="button"><span class="front">Potrzebuję rady</span><span class="back">I need some advice</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">dużo pracy domowej</span><span class="back">a lot of homework</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">dwie butelki wody</span><span class="back">two bottles of water</span><span class="card-tag tag-basic">podstawa</span></button><button class="flashcard" type="button"><span class="front">pokój mojej siostry</span><span class="back">my sister’s room</span><span class="card-tag tag-exam">egzamin</span></button><button class="flashcard" type="button"><span class="front">dom moich rodziców</span><span class="back">my parents’ house</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">Jej włosy są ciemne</span><span class="back">Her hair is dark</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">To dobra wiadomość</span><span class="back">That’s good news</span><span class="card-tag tag-exam">pułapka</span></button><button class="flashcard" type="button"><span class="front">u Toma (w domu)</span><span class="back">at Tom’s</span><span class="card-tag tag-understand">rozumienie</span></button><button class="flashcard" type="button"><span class="front">przechodnie</span><span class="back">passers-by</span><span class="card-tag tag-extra">konkurs</span></button></div>
+</section>
+<section id="ciekawostki">
+<div class="part-heading"><span class="part-num">13</span> Mosty i ciekawostki</div>
+<p><strong>Biologia:</strong> <em>bacteria</em> to liczba mnoga, jedna to <em>bacterium</em>. <strong>Polski:</strong> „spodnie, drzwi, nożyczki” też nie mają liczby pojedynczej, ale angielskie <em>a door</em> już ma. <strong>Fizyka:</strong> „ile wody” mierzysz w litrach, a nie w sztukach, i to jest cały sekret niepoliczalnych.</p>
+<div class="card card-extra">
+<span class="card-label">Skąd feet i teeth</span>
+<p>Dawniej wiele angielskich słów tworzyło liczbę mnogą przez zmianę środka. Zostało ich kilka, za to bardzo częstych. Niemiecki robi to do dziś: <em>Fuß, Füße</em>.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Apostrof z targu</span>
+<p>W Anglii na straganach można zobaczyć napisy w rodzaju <em>apple’s 50p</em>. To błąd tak częsty, że ma własną nazwę: <em>greengrocer’s apostrophe</em>, apostrof sprzedawcy warzyw.</p>
+</div>
+<div class="card card-extra">
+<span class="card-label">Świnia i wieprzowina</span>
+<p>Zwierzę na polu ma nazwę staroangielską (<em>pig, cow, sheep</em>), a mięso na talerzu francuską (<em>pork, beef, mutton</em>). To pamiątka po czasach, gdy w Anglii rządzili Normanowie.</p>
+</div>
+</section>
+<section id="zrodla">
+<div class="part-heading"><span class="part-num">14</span> Źródła</div>
 <ul>
-<li>rozpoznasz rzeczowniki policzalne i niepoliczalne,</li>
-<li>poprawnie utworzysz liczbę mnogą (regularną i nieregularną),</li>
-<li>zastosujesz <em>much, many, a lot of, a few, a little</em>,</li>
-<li>użyjesz jednostek i pojemników: <em>a bottle of, a piece of</em>,</li>
-<li>utworzysz poprawną formę dzierżawczą,</li>
-<li>unikniesz typowych błędów Polaków na egzaminie E8.</li>
+<li>CKE, „Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025” (streszczenie w <code>angielski/plany/ZAKRES_CKE_2025.md</code>).</li>
+<li>British Council LearnEnglish, „Possessives: nouns”: ’s przy jednej osobie, sam apostrof po -s, ’s przy men, women, children, people, wspólna własność (wyniki wyszukiwania 2026-12-23, strony nie pobrane w całości).</li>
+<li>Ciekawostki z wiedzy ogólnej, do potwierdzenia w W1.</li>
 </ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s2">
-<div class="part-heading"><span class="part-num">1</span> Zanim zaczniesz – szybki test</div>
-<!-- UI: CLOZE --> <!-- UI: CHOICE -->
-<p>Instrukcja: Rozwiąż test samodzielnie, a następnie sprawdź odpowiedzi. Zapisz swój wynik i wróć do tych samych pytań po zakończeniu lekcji.</p>
-<ol>
-<li>Rzeczownik policzalny to taki, który mogę policzyć: one, two, three... Przykłady: _______, _______, _______</li>
-<li>Rzeczownik niepoliczalny to taki, którego nie mogę policzyć: Przykłady: _______, _______, _______</li>
-<li>Uzupełnij: <em>many</em> → rzeczowniki _______ ; <em>much</em> → rzeczowniki _______ ; <em>a lot of</em> → _______</li>
-<li>Jak powiesz po angielsku: butelka wody → _______ ; kawałek ciasta → _______</li>
-<li>Które zdanie jest poprawne? a) I need an advice. b) I need a piece of advice.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi do testu wstępnego</strong></summary>
-<ol>
-<li>(przykłady) apple, book, person / student, cat, chair</li>
-<li>water, advice, information / homework, furniture, milk</li>
-<li>policzalne / niepoliczalne / oba</li>
-<li>a bottle of water / a piece of cake</li>
-<li>b) I need a piece of advice.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s3">
-<div class="part-heading"><span class="part-num">2</span> Policzalne i niepoliczalne</div>
-<p>[POZIOM E8]</p>
-<p><strong>DLACZEGO rozróżnianie policzalnych i niepoliczalnych?</strong></p>
-<p>Po polsku mówimy: "Potrzebuję wody. Potrzebuję jabłek. Potrzebuję informacji." — wszyscy rozumieją.
-W angielskim każdy rzeczownik wymaga PRECYZJI:</p>
+<details class="lk-notatki"><summary>Notatki redakcyjne <span>1 · dla autora, nie do nauki</span></summary>
+<details class="lk-log"><summary>LOG ZMIAN — 2026-12-23</summary>
 <ul>
-<li><em>Water</em> (niepoliczalne) → <em>I need water.</em> (nie: <em>a water</em>)</li>
-<li><em>Apples</em> (policzalne) → <em>I need apples.</em> lub <em>I need some apples.</em></li>
-<li><em>Information</em> (niepoliczalne) → <em>I need information.</em> (nie: <em>an information</em>)</li>
+<li>Przebudowa od zera: trzy prace litery s, apostrof według liczby właścicieli, porcje, news i trousers. Dodane: of przy rzeczach, <em>at my grandma’s</em>, zadania na apostrof.</li>
+<li><em>Much, many, some, any, a few, a little</em> są teraz w jednym miejscu, w <strong>ANG-L025</strong>.</li>
+<li>Przeniesione do <strong>ANG-L032</strong>: zadania 1–6, mini-tekst, pisanie, dialogi, <em>no</em> i <em>none</em>, słowa zmieniające znaczenie, pełna lista porcji. Test wyjściowy pominięty, bo był identyczny z wstępnym. Kopia: <code>angielski/plany/niewykorzystane/</code>.</li>
+<li>Nowe klocki <code>ang-mnoga</code>, <code>ang-apostrof</code> (<code>ang_slowa.js</code>), zestawy <code>mnoga</code> i <code>apostrof</code> w <code>ang-wybor</code>.</li>
 </ul>
-<p>Angielski wymaga, byś wiedzial, czy możesz POLICZYĆ rzeczownik, czy nie. To determinuje wybór słów: <em>many/much</em>, <em>a few/a little</em>, <em>an/a</em>.</p>
-<h3>2.1. Najprostsza zasada</h3>
-<p>Jeśli możesz policzyć pojedyncze sztuki (one, two, three...) – rzeczownik jest policzalny. Jeśli nie możesz – jest niepoliczalny.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Policzalne</th><th>Niepoliczalne</th></tr></thead>
-<tbody>
-<tr><td>one apple, two apples</td><td>water</td></tr>
-<tr><td>one book, three books</td><td>information</td></tr>
-<tr><td>one person, two people</td><td>advice</td></tr>
-<tr><td>one child, two children</td><td>homework</td></tr>
-<tr><td>one chair, five chairs</td><td>furniture</td></tr>
-<tr><td>one car, two cars</td><td>milk</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *one apple, two apples / one book, three books / one person, two people*
-<h3>2.2. Dlaczego ta zasada czasami nie wystarcza?</h3>
-<p>Niektóre rzeczowniki zmieniają znaczenie w zależności od tego, czy są policzalne, czy nie.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Rzeczownik</th><th>Niepoliczalne</th><th>Policzalne</th></tr></thead>
-<tbody>
-<tr><td><strong>paper</strong></td><td>papier (materiał)</td><td>a paper = gazeta, referat</td></tr>
-<tr><td><strong>coffee</strong></td><td>kawa (napój)</td><td>two coffees = dwie kawy</td></tr>
-<tr><td><strong>glass</strong></td><td>szkło (materiał)</td><td>a glass = szklanka</td></tr>
-<tr><td><strong>chicken</strong></td><td>mięso z kurczaka</td><td>a chicken = kura</td></tr>
-<tr><td><strong>time</strong></td><td>czas</td><td>a time = raz, okres</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I like chicken. / There are three chickens. / I like coffee. / Two coffees, please.*
-<p><strong>Dlaczego to ważne na E8?</strong>
-Na egzaminie pojawiają się zdania, w których znaczenie zależy od tego, czy rzeczownik jest policzalny, czy nie.</p>
-<h3>2.3. Rzeczowniki typowo policzalne</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Kategoria</th><th>Przykłady</th></tr></thead>
-<tbody>
-<tr><td>osoby</td><td>a student, two teachers, three friends</td></tr>
-<tr><td>zwierzęta</td><td>a cat, a dog, two birds</td></tr>
-<tr><td>przedmioty</td><td>a chair, a table, a phone</td></tr>
-<tr><td>pojazdy</td><td>a car, a bus, two bikes</td></tr>
-</tbody></table></div>
-<p><strong>Uwaga o posiłkach:</strong> Posiłki jako czynności (breakfast, lunch, dinner) są zwykle <strong>niepoliczalne</strong> i występują bez przedimka.</p>
-<!-- UI: AUDIO --> *a student, two teachers / a cat, two dogs / a chair, three chairs*
-<h3>2.4. Rzeczowniki typowo niepoliczalne</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Kategoria</th><th>Przykłady</th></tr></thead>
-<tbody>
-<tr><td>płyny</td><td>water, milk, juice, oil, tea</td></tr>
-<tr><td>materiały</td><td>wood, plastic, glass, paper</td></tr>
-<tr><td>jedzenie (masowe)</td><td>bread, cheese, meat, rice, sugar</td></tr>
-<tr><td>abstrakcyjne</td><td>information, advice, homework, knowledge, luck</td></tr>
-<tr><td>języki</td><td>English, Spanish, Polish</td></tr>
-</tbody></table></div>
-<p><em>Nazwy przedmiotów szkolnych i sportów (*maths, history, football</em>) stosujemy bez przedimka i bez liczby mnogiej: <em>I like maths. She plays football.</em> Nie zaliczamy ich do rzeczowników niepoliczalnych w tabeli powyżej — to osobna, prosta reguła.</p>
-<!-- UI: AUDIO --> *water, milk, juice / information, advice, homework*
-<h3>2.5. Rzeczowniki zmieniające znaczenie – pułapka E8</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Rzeczownik</th><th>Niepoliczalne</th><th>Policzalne</th></tr></thead>
-<tbody>
-<tr><td><strong>work</strong></td><td>praca (czynność)</td><td>a work = dzieło sztuki, utwór literacki, dzieło muzyczne</td></tr>
-<tr><td><strong>room</strong></td><td>przestrzeń, miejsce</td><td>a room = pokój</td></tr>
-<tr><td><strong>light</strong></td><td>światło</td><td>a light = lampa</td></tr>
-<tr><td><strong>hair</strong></td><td>włosy (jako całość)</td><td>a hair = pojedynczy włos</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I need more room. / There are three rooms. / She has beautiful hair. / There's a hair on the floor.*
-<p><strong>Zadanie diagnostyczne</strong></p>
-<!-- UI: CHOICE -->
-<p>Wybierz poprawną formę:</p>
-<ol>
-<li>I need a piece of ______. (advice / advices)</li>
-<li>Can you give me some ______? (information / informations)</li>
-<li>She has beautiful ______. (hair / hairs)</li>
-<li>There is a ______ on the floor. (hair / hairs)</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>advice – niepoliczalne</li>
-<li>information – niepoliczalne</li>
-<li>hair – jako całość</li>
-<li>hair – pojedynczy włos</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s4">
-<div class="part-heading"><span class="part-num">3</span> Liczba pojedyncza i mnoga</div>
-<p>[POZIOM E8]</p>
-<h3>3.1. Zasada podstawowa: -s</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a book</td><td>books</td></tr>
-<tr><td>a pen</td><td>pens</td></tr>
-<tr><td>a car</td><td>cars</td></tr>
-<tr><td>a dog</td><td>dogs</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *a book – books / a pen – pens / a car – cars*
-<h3>3.2. -es</h3>
-<p>Dodajemy <strong>-es</strong>, gdy rzeczownik kończy się na: <strong>-s, -ss, -sh, -ch, -x, -o</strong> (większość).</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a bus</td><td>buses</td></tr>
-<tr><td>a glass</td><td>glasses</td></tr>
-<tr><td>a brush</td><td>brushes</td></tr>
-<tr><td>a watch</td><td>watches</td></tr>
-<tr><td>a box</td><td>boxes</td></tr>
-<tr><td>a potato</td><td>potatoes</td></tr>
-<tr><td>a tomato</td><td>tomatoes</td></tr>
-</tbody></table></div>
-<p>Wyjątki: <em>photo → photos, piano → pianos, radio → radios</em></p>
-<!-- UI: AUDIO --> *a bus – buses / a watch – watches / a box – boxes*
-<h3>3.3. -y → -ies</h3>
-<p>Jeśli rzeczownik kończy się na <strong>spółgłoskę + y</strong> → zmieniamy <strong>y</strong> na <strong>i</strong> i dodajemy <strong>-es</strong>.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a baby</td><td>babies</td></tr>
-<tr><td>a city</td><td>cities</td></tr>
-<tr><td>a country</td><td>countries</td></tr>
-</tbody></table></div>
-<p>Jeśli kończy się na <strong>samogłoskę + y</strong> → dodajemy tylko <strong>-s</strong>.</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a boy</td><td>boys</td></tr>
-<tr><td>a day</td><td>days</td></tr>
-<tr><td>a toy</td><td>toys</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *a baby – babies / a city – cities / a boy – boys*
-<h3>3.4. -f / -fe → -ves</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a leaf</td><td>leaves</td></tr>
-<tr><td>a knife</td><td>knives</td></tr>
-<tr><td>a wife</td><td>wives</td></tr>
-<tr><td>a shelf</td><td>shelves</td></tr>
-<tr><td>a wolf</td><td>wolves</td></tr>
-</tbody></table></div>
-<p>Wyjątki: <em>roof → roofs, chief → chiefs, safe → safes</em>
-<em>(Poprawione: dodano wyjątki)</em></p>
-<!-- UI: AUDIO --> *a leaf – leaves / a knife – knives / a wolf – wolves*
-<h3>3.5. Nieregularne – do nauki na pamięć</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a man</td><td>men</td></tr>
-<tr><td>a woman</td><td>women</td></tr>
-<tr><td>a child</td><td>children</td></tr>
-<tr><td>a person</td><td>people</td></tr>
-<tr><td>a foot</td><td>feet</td></tr>
-<tr><td>a tooth</td><td>teeth</td></tr>
-<tr><td>a mouse</td><td>mice</td></tr>
-<tr><td>a goose</td><td>geese</td></tr>
-<tr><td>an ox</td><td>oxen</td></tr>
-<tr><td>a sheep</td><td>sheep</td></tr>
-<tr><td>a fish</td><td>fish*</td></tr>
-<tr><td>a deer</td><td>deer</td></tr>
-<tr><td>a species</td><td>species</td></tr>
-</tbody></table></div>
-<p><em>Uwaga: *fishes</em> może oznaczać różne gatunki ryb, ale <em>fish</em> jest podstawową formą liczby mnogiej.</p>
-<!-- UI: AUDIO --> *a man – men / a child – children / a person – people / a foot – feet*
-<h3>3.6. Rzeczowniki zakończone na -s</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a series</td><td>series</td></tr>
-<tr><td>a species</td><td>species</td></tr>
-<tr><td>a crossroads</td><td>crossroads</td></tr>
-</tbody></table></div>
-<h3>3.7. People / Person</h3>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>a person (jedna osoba)</td><td>people (ludzie)</td></tr>
-<tr><td>a people (naród)</td><td>peoples (narody)</td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s5">
-<div class="part-heading"><span class="part-num">4</span> Many / Much / A lot of</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyraz</th><th>Użycie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>many</strong></td><td>rzeczowniki policzalne (l. mnoga)</td><td>many books, many people</td></tr>
-<tr><td><strong>much</strong></td><td>rzeczowniki niepoliczalne</td><td>much water, much advice</td></tr>
-<tr><td><strong>a lot of</strong></td><td>zarówno policzalne, jak i niepoliczalne</td><td>a lot of books / water</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *many books / much water / a lot of people*
-<p><em>Much</em> jest typowe dla pytań i przeczeń. W zdaniach twierdzących w codziennym angielskim częściej używa się <em>a lot of</em>:
-❌ <em>I have much homework.</em> (możliwe, ale formalne) → ✅ <em>I have a lot of homework.</em> (bardziej naturalne)
-<em>(Poprawione: dodano to wyjaśnienie)</em></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s6">
-<div class="part-heading"><span class="part-num">5</span> How many / How much</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Pytanie</th><th>Użycie</th></tr></thead>
-<tbody>
-<tr><td><strong>How many</strong></td><td>+ rzeczownik policzalny (l. mnoga)</td></tr>
-<tr><td><strong>How much</strong></td><td>+ rzeczownik niepoliczalny</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *How many apples do you need? / How much water do you drink?*
-<hr class="lk-hr"/>
-</section>
-<section id="s7">
-<div class="part-heading"><span class="part-num">6</span> A few / Few / A little / Little</div>
-<p>[POZIOM E8 – <em>a few / a little</em> są kluczowe; <em>few / little</em> są ambitne]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyraz</th><th>Użycie</th><th>Znaczenie</th><th>Przykład</th><th>Poziom</th></tr></thead>
-<tbody>
-<tr><td><strong>a few</strong></td><td>policzalne</td><td>kilka (jest trochę)</td><td>I have a few friends.</td><td><strong>E8</strong></td></tr>
-<tr><td><strong>few</strong></td><td>policzalne</td><td>niewiele (prawie wcale)</td><td>I have few friends.</td><td><strong>ambitny</strong></td></tr>
-<tr><td><strong>a little</strong></td><td>niepoliczalne</td><td>trochę (jest trochę)</td><td>I have a little time.</td><td><strong>E8</strong></td></tr>
-<tr><td><strong>little</strong></td><td>niepoliczalne</td><td>niewiele (prawie wcale)</td><td>I have little time.</td><td><strong>ambitny</strong></td></tr>
-</tbody></table></div>
-<p><em>a few / a little</em> → pozytywne (coś jest)
-<em>few / little</em> → negatywne (prawie nic nie ma)</p>
-<!-- UI: AUDIO --> *I have a few friends. / I have few friends. / I have a little time. / I have little time.*
-<hr class="lk-hr"/>
-</section>
-<section id="s8">
-<div class="part-heading"><span class="part-num">7</span> Some / Any</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyraz</th><th>Użycie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>some</strong></td><td>zdania twierdzące, prośby, oferty</td><td>I have some water. Would you like some tea?</td></tr>
-<tr><td><strong>any</strong></td><td>pytania, przeczenia</td><td>Do you have any milk? I don't have any money.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I have some water. / Do you have any milk? – No, I don't have any.*
-<hr class="lk-hr"/>
-</section>
-<section id="s9">
-<div class="part-heading"><span class="part-num">8</span> No / None</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Wyraz</th><th>Użycie</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td><strong>no</strong></td><td>przed rzeczownikiem</td><td>I have no money.</td></tr>
-<tr><td><strong>none</strong></td><td>samodzielnie</td><td>How much money do you have? None.</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I have no money. / How much money do you have? – None.*
-<hr class="lk-hr"/>
-</section>
-<section id="s10">
-<div class="part-heading"><span class="part-num">9</span> Jednostki i pojemniki</div>
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Jednostka</th><th>Przykład</th></tr></thead>
-<tbody>
-<tr><td>a bottle of</td><td>a bottle of water</td></tr>
-<tr><td>a glass of</td><td>a glass of milk</td></tr>
-<tr><td>a cup of</td><td>a cup of coffee</td></tr>
-<tr><td>a piece of</td><td>a piece of cake / advice / information</td></tr>
-<tr><td>a loaf of</td><td>a loaf of bread</td></tr>
-<tr><td>a slice of</td><td>a slice of pizza / bread</td></tr>
-<tr><td>a bar of</td><td>a bar of chocolate / soap</td></tr>
-<tr><td>a carton of</td><td>a carton of juice / milk</td></tr>
-<tr><td>a jar of</td><td>a jar of honey</td></tr>
-<tr><td>a tin of</td><td>a tin of tomatoes</td></tr>
-<tr><td>a tube of</td><td>a tube of toothpaste</td></tr>
-<tr><td>a kilo of</td><td>a kilo of apples</td></tr>
-<tr><td>a litre of</td><td>a litre of water</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *a bottle of water / a piece of cake / a loaf of bread / a slice of pizza*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong>
-❌ <em>I need an advice.</em> → ✅ <em>I need a piece of advice.</em> / <em>I need some advice.</em>
-❌ <em>Can you give me an information?</em> → ✅ <em>Can you give me a piece of information?</em> / <em>Can you give me some information?</em></p>
-<p><em>(Poprawione: dodano te przykłady)</em></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s11">
-<div class="part-heading"><span class="part-num">10</span> Information / Advice / Homework / Furniture</div>
-<p>[POZIOM E8]</p>
-<p>To są rzeczowniki <strong>niepoliczalne</strong>:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Rzeczownik</th><th>Błędna forma</th><th>Poprawna forma ilości</th></tr></thead>
-<tbody>
-<tr><td>information</td><td>informations</td><td>a piece of information / some information</td></tr>
-<tr><td>advice</td><td>advices</td><td>a piece of advice / some advice</td></tr>
-<tr><td>homework</td><td>homeworks</td><td>two pieces of homework / two homework assignments</td></tr>
-<tr><td>furniture</td><td>furnitures</td><td>a piece of furniture</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I need some advice. / Can you give me some information? / I have a lot of homework.*
-<hr class="lk-hr"/>
-</section>
-<section id="s12">
-<div class="part-heading"><span class="part-num">11</span> Forma dzierżawcza</div>
-<p>[POZIOM E8]</p>
-<h3>11.1. 's – osoba + 's</h3>
-<ul>
-<li><em>John's car</em></li>
-<li><em>Mary's bag</em></li>
-<li><em>my mother's house</em></li>
-</ul>
-<h3>11.2. s' – liczba mnoga zakończona na -s</h3>
-<ul>
-<li><em>my parents' car</em></li>
-<li><em>the students' books</em></li>
-</ul>
-<h3>11.3. Nieregularna liczba mnoga + 's</h3>
-<ul>
-<li><em>the children's toys</em></li>
-<li><em>the men's room</em></li>
-<li><em>the women's clothes</em></li>
-</ul>
-<h3>11.4. Wspólna i osobna własność</h3>
-<ul>
-<li><em>Tom and Mary's car</em> → jeden wspólny samochód</li>
-<li><em>Tom's and Mary's cars</em> → dwa osobne samochody</li>
-</ul>
-<h3>11.5. Nie myl 's dzierżawczego z is / has</h3>
-<p>Po dzierżawczym <strong>'s</strong> zawsze stoi rzeczownik: <em>John's book.</em></p>
-<!-- UI: AUDIO --> *John's car / my parents' car / the children's toys / Tom and Mary's car*
-<hr class="lk-hr"/>
-</section>
-<section id="s13">
-<div class="part-heading"><span class="part-num">12</span> Rzeczowniki złożone</div>
-<p>[POZIOM E8]</p>
-<p>Liczbę mnogą tworzymy na <strong>głównym rzeczowniku</strong>:</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Liczba pojedyncza</th><th>Liczba mnoga</th></tr></thead>
-<tbody>
-<tr><td>mother-in-law</td><td>mothers-in-law</td></tr>
-<tr><td>sister-in-law</td><td>sisters-in-law</td></tr>
-<tr><td>passer-by</td><td>passers-by</td></tr>
-<tr><td>runner-up</td><td>runners-up</td></tr>
-<tr><td>grown-up</td><td>grown-ups</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *mother-in-law – mothers-in-law / passer-by – passers-by*
-<hr class="lk-hr"/>
-</section>
-<section id="s14">
-<div class="part-heading"><span class="part-num">13</span> Pułapki egzaminacyjne – podsumowanie</div>
-<!-- UI: ERROR -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Błąd</th><th>Poprawnie</th><th>Dlaczego?</th></tr></thead>
-<tbody>
-<tr><td>advices</td><td>advice</td><td>niepoliczalne</td></tr>
-<tr><td>informations</td><td>information</td><td>niepoliczalne</td></tr>
-<tr><td>homeworks</td><td>homework</td><td>niepoliczalne</td></tr>
-<tr><td>furnitures</td><td>furniture</td><td>niepoliczalne</td></tr>
-<tr><td>I have much friends</td><td>I have many friends</td><td>many + policzalne</td></tr>
-<tr><td>I have many money</td><td>I have much money</td><td>much + niepoliczalne</td></tr>
-<tr><td>I have much homework</td><td>I have a lot of homework</td><td>naturalny angielski</td></tr>
-<tr><td>a advice</td><td>a piece of advice / some advice</td><td>advice jest niepoliczalne</td></tr>
-<tr><td>Johns car</td><td>John's car</td><td>brak apostrofu</td></tr>
-<tr><td>my parents's car</td><td>my parents' car</td><td>zła forma dzierżawcza</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I need some advice (nie: advices). / John's car (nie: Johns car).*
-<p><strong>ZAPAMIĘTAJ NA EGZAMIN:</strong></p>
-<ul>
-<li>❌ <em>an advice / advices / informations / homeworks / furnitures</em></li>
-<li>✅ <em>some advice / a piece of advice / some information / a lot of homework</em></li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s15">
-<div class="part-heading"><span class="part-num">14</span> Zadania egzaminacyjne (E8)</div>
-<!-- UI: EXAM --> <!-- UI: CLOZE -->
-<h3>Poziom podstawowy</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 1.</strong> Wstaw <em>many / much / a lot of</em>:</p>
-<ol>
-<li>How ______ apples do you need?</li>
-<li>There isn't ______ water in the glass.</li>
-<li>I have ______ books at home.</li>
-<li>She doesn't eat ______ sugar.</li>
-<li>We need ______ chairs for the party.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>many – policzalne</li>
-<li>much – niepoliczalne</li>
-<li>a lot of / many – policzalne</li>
-<li>much – niepoliczalne</li>
-<li>a lot of / many – policzalne</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 2.</strong> Wybierz poprawną formę:</p>
-<ol>
-<li>Can you give me (a / some) advice?</li>
-<li>I need (a / some / a piece of) information about the train.</li>
-<li>She has (a lot of / many) furniture in her room.</li>
-<li>How (much / many) students are there?</li>
-<li>I have (a little / a few) time, so I can help you.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>some – advice niepoliczalne</li>
-<li>some / a piece of – information niepoliczalne</li>
-<li>a lot of – furniture niepoliczalne</li>
-<li>many – students policzalne</li>
-<li>a little – time niepoliczalne</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Poziom średni</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 3.</strong> Wstaw <em>a few / few / a little / little</em>:</p>
-<ol>
-<li>I have ______ money, so I can't buy anything.</li>
-<li>She has ______ friends, so she's happy.</li>
-<li>There's ______ sugar in the bowl.</li>
-<li>He has ______ patience, so he gets angry easily.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>little – prawie wcale (negatywne)</li>
-<li>a few – kilka (pozytywne)</li>
-<li>a little – trochę (pozytywne)</li>
-<li>little – prawie wcale (negatywne)</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 4.</strong> Przetłumacz na angielski:</p>
-<ol>
-<li>Potrzebuję kawałek rady.</li>
-<li>Oni mają dużo pieniędzy.</li>
-<li>Jak dużo wody wypijasz?</li>
-<li>To są meble z drewna.</li>
-<li>To jest książka mojego brata.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>I need a piece of advice. / I need some advice.</li>
-<li>They have a lot of / much money.</li>
-<li>How much water do you drink?</li>
-<li>This is wooden furniture. / These are pieces of wooden furniture.</li>
-<li>This is my brother's book.</li>
-</ol>
-<p></details></p>
-<hr class="lk-hr"/>
-<h3>Master</h3>
-<p>[POZIOM E8]</p>
-<p><strong>Zadanie 5.</strong> Popraw błędy:</p>
-<ol>
-<li>I need an advice about this problem.</li>
-<li>How much apples do you need?</li>
-<li>She has a lot of informations about the exam.</li>
-<li>This is my parents's car.</li>
-<li>I have a few water in my bottle.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<ol>
-<li>I need a piece of advice / some advice about this problem.</li>
-<li>How many apples do you need?</li>
-<li>She has a lot of information about the exam.</li>
-<li>This is my parents' car.</li>
-<li>I have a little water in my bottle.</li>
-</ol>
-<p></details></p>
-<p><strong>Zadanie 6.</strong> Uzupełnij tekst:</p>
-<p>I have ______ (a lot of / many) homework today. I need ______ (some / any) help from my teacher. She gave me ______ (a few / a little) tips. I also need ______ (a / some) information about the test. I don't have ______ (much / many) time, so I must hurry.</p>
-<details>
-<summary><strong>Odpowiedzi z komentarzem</strong></summary>
-<p>a lot of / some / a few / some / much</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s16">
-<div class="part-heading"><span class="part-num">15</span> Mini-tekst</div>
-<p>[POZIOM E8]</p>
-<p>Przeczytaj i wstaw brakujące słowa:</p>
-<p><em>My sister has ______ (a lot of / many) toys. She also has ______ (a few / a little) books. She doesn't have ______ (much / many) time to play because she has ______ (much / many) homework. She needs ______ (a / some) advice about her school project. My mum gives her ______ (a few / a little) tips every day.</em></p>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<p>a lot of / a few / much / a lot of (lub much) / some / a few</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s17">
-<div class="part-heading"><span class="part-num">16</span> Writing</div>
-<p>[POZIOM E8]</p>
-<p>Napisz 8–10 zdań o swoim pokoju lub kuchni. Użyj: rzeczowników policzalnych i niepoliczalnych, <em>some, any, much, many, a lot of</em>, formy dzierżawczej, jednostek: <em>a bottle of, a piece of</em>.</p>
-<details>
-<summary><strong>Przykładowa odpowiedź</strong></summary>
-<p>In my room there is a lot of furniture. I have some books on my desk. I don't have many posters on the wall. My brother's room is bigger than mine. There is a bottle of water on the table. I also have a piece of cake from yesterday. My parents' room is next to mine. We have a lot of photos on the shelves.</p>
-<p></details></p>
-<hr class="lk-hr"/>
-</section>
-<section id="s18">
-<div class="part-heading"><span class="part-num">17</span> Speaking – Dialogi w parach</div>
-<!-- UI: SPEAK -->
-<h3>Ćwiczenie A – Uzupełnij dialog i odegraj go.</h3>
-<p>[POZIOM E8]</p>
-<p>A: How ______ (much / many) apples do we need for the cake?
-B: We need ______ (a few / a little). About five.
-A: And how ______ (much / many) flour?
-B: We need ______ (a few / a little), maybe 200 grams.
-A: Do we have ______ (some / any) sugar?
-B: Yes, we have ______ (some / any) in the cupboard.</p>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<p>many / a few / much / a little / any / some</p>
-<p></details></p>
-<h3>Ćwiczenie B</h3>
-<p>Stwórz własny dialog w sklepie spożywczym. Użyj: <em>How much, How many, a lot of, some, any, a bottle of, a piece of.</em></p>
-<!-- UI: AUDIO --> *How many apples do we need? – We need a few. / How much flour? – A little.*
-<hr class="lk-hr"/>
-</section>
-<section id="s19">
-<div class="part-heading"><span class="part-num">18</span> Podsumowanie</div>
-<!-- UI: COMPARE -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Zagadnienie</th><th>Zasada</th></tr></thead>
-<tbody>
-<tr><td>policzalne vs niepoliczalne</td><td>Czy mogę policzyć 1, 2, 3?</td></tr>
-<tr><td><strong>many</strong></td><td>policzalne (liczba mnoga)</td></tr>
-<tr><td><strong>much</strong></td><td>niepoliczalne</td></tr>
-<tr><td><strong>a lot of</strong></td><td>wszystko (bezpieczna opcja)</td></tr>
-<tr><td><strong>a few / a little</strong></td><td>kilka / trochę (pozytywne)</td></tr>
-<tr><td><strong>few / little</strong></td><td>niewiele / prawie wcale (negatywne) – ambitny</td></tr>
-<tr><td><strong>some</strong></td><td>twierdzenia, prośby, oferty</td></tr>
-<tr><td><strong>any</strong></td><td>pytania, przeczenia</td></tr>
-<tr><td><strong>'s</strong></td><td>osoba + 's (John's book)</td></tr>
-<tr><td><strong>s'</strong></td><td>liczba mnoga + ' (parents' car)</td></tr>
-<tr><td><strong>jednostki</strong></td><td>a piece of advice, a bottle of water</td></tr>
-</tbody></table></div>
-<!-- UI: AUDIO --> *I have many books. / I have much water. / I have a lot of friends.*
-<hr class="lk-hr"/>
-</section>
-<section id="s20">
-<div class="part-heading"><span class="part-num">19</span> Fiszki</div>
-<!-- UI: FISZKI -->
-<p>[POZIOM E8]</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Przód</th><th>Tył</th><th>Poziom</th></tr></thead>
-<tbody>
-<tr><td>I need ______ advice.</td><td>✅ a piece of advice ❌ an advice / advices</td><td><strong>E8</strong></td></tr>
-<tr><td>How ______ water do you drink?</td><td>✅ much (woda jest niepoliczalna)</td><td><strong>E8</strong></td></tr>
-<tr><td>I have ______ friends, so I'm not lonely.</td><td>✅ a few (kilka = jest trochę)</td><td><strong>E8</strong></td></tr>
-<tr><td>This is ______ car.</td><td>✅ my parents' car ❌ my parents's car</td><td><strong>E8</strong></td></tr>
-<tr><td>I have ______ money, so I can't buy anything.</td><td>little (prawie wcale) – ambitny</td><td><strong>ambitny</strong></td></tr>
-<tr><td>Can you give me ______ advice?</td><td>some (advice jest niepoliczalne)</td><td><strong>E8</strong></td></tr>
-<tr><td>How ______ apples do you need?</td><td>many (apples są policzalne)</td><td><strong>E8</strong></td></tr>
-<tr><td>John's car = ?</td><td>samochód Johna</td><td><strong>E8</strong></td></tr>
-<tr><td>my parents' car = ?</td><td>samochód moich rodziców</td><td><strong>E8</strong></td></tr>
-<tr><td>a bottle of ______</td><td>water / milk / juice</td><td><strong>E8</strong></td></tr>
-<tr><td>I need ______ advice.</td><td><strong>a piece of / some</strong> advice</td><td><strong>E8</strong></td></tr>
-<tr><td>Can you give me ______ information?</td><td><strong>some / a piece of</strong> information</td><td><strong>E8</strong></td></tr>
-<tr><td>many + ?</td><td>rzeczowniki <strong>policzalne</strong> (l. mnoga)</td><td><strong>E8</strong></td></tr>
-<tr><td>much + ?</td><td>rzeczowniki <strong>niepoliczalne</strong></td><td><strong>E8</strong></td></tr>
-<tr><td>a few + ?</td><td>policzalne (kilka = jest trochę)</td><td><strong>E8</strong></td></tr>
-<tr><td>a little + ?</td><td>niepoliczalne (trochę = jest trochę)</td><td><strong>E8</strong></td></tr>
-</tbody></table></div>
-<hr class="lk-hr"/>
-</section>
-<section id="s21">
-<div class="part-heading"><span class="part-num">20</span> FAQ – najczęstsze wątpliwości</div>
-<!-- UI: FAQ -->
-<ol>
-<li><strong>Jak odróżnić rzeczownik policzalny od niepoliczalnego?</strong>
-Zadaj sobie pytanie: czy mogę policzyć pojedyncze sztuki? Jeśli tak – policzalny. Jeśli nie – niepoliczalny.</li>
-</ol>
-<ol start="2" style="--od:2">
-<li><strong>Czy informacja jest policzalna?</strong>
-Nie. <em>Information</em> jest niepoliczalne. Mówimy <em>some information</em> lub <em>a piece of information</em>.</li>
-</ol>
-<ol start="3" style="--od:3">
-<li><strong>Czy advice jest policzalne?</strong>
-Nie. <em>Advice</em> jest niepoliczalne. Mówimy <em>some advice</em> lub <em>a piece of advice</em>.</li>
-</ol>
-<ol start="4" style="--od:4">
-<li><strong>Czy homework jest policzalne?</strong>
-Nie. <em>Homework</em> jest niepoliczalne. Mówimy <em>a lot of homework</em> lub <em>two pieces of homework</em>.</li>
-</ol>
-<ol start="5" style="--od:5">
-<li><strong>Kiedy używamy many, a kiedy much?</strong>
-<em>Many</em> z rzeczownikami policzalnymi (<em>many books</em>). <em>Much</em> z niepoliczalnymi (<em>much water</em>).</li>
-</ol>
-<ol start="6" style="--od:6">
-<li><strong>Kiedy używamy a few, a kiedy a little?</strong>
-<em>A few</em> z policzalnymi (<em>a few apples</em>). <em>A little</em> z niepoliczalnymi (<em>a little water</em>).</li>
-</ol>
-<ol start="7" style="--od:7">
-<li><strong>Jaka jest różnica między some a any?</strong>
-<em>Some</em> w twierdzeniach, prośbach i ofertach. <em>Any</em> w pytaniach i przeczeniach.</li>
-</ol>
-<ol start="8" style="--od:8">
-<li><strong>Jaka jest różnica między 's a s'?</strong>
-<em>'s</em> – dla osoby (<em>John's car</em>). <em>s'</em> – dla liczby mnogiej zakończonej na -s (<em>parents' car</em>).</li>
-</ol>
-<ol start="9" style="--od:9">
-<li><strong>Czy no i none to to samo?</strong>
-<em>No</em> stoi przed rzeczownikiem (<em>no money</em>). <em>None</em> stoi samodzielnie (<em>How much? – None</em>).</li>
-</ol>
-<ol start="10" style="--od:10">
-<li><strong>Jak tworzymy liczbę mnogą rzeczowników złożonych?</strong>
-Na głównym rzeczowniku: <em>mother-in-law → mothers-in-law</em>.</li>
-</ol>
-<ol start="11" style="--od:11">
-<li><strong>Czy <em>few</em> i <em>little</em> (bez <em>a</em>) są ważne na E8?</strong>
-Rzadziej niż <em>a few</em> i <em>a little</em>. Warto je znać, ale <em>a few / a little</em> są kluczowe.</li>
-</ol>
-<hr class="lk-hr"/>
-</section>
-<section id="s22">
-<div class="part-heading"><span class="part-num">21</span> Odnośniki do powiązanych lekcji</div>
-<ul>
-<li><strong>Lekcja 9</strong> – Przedimki: użycie <em>a/an</em> z rzeczownikami policzalnymi.</li>
-<li><strong>Lekcja 10</strong> – Przymiotniki: stopniowanie przymiotników.</li>
-<li><strong>Lekcja 11</strong> – Przysłówek: tworzenie przysłówków od przymiotników.</li>
-</ul>
-<hr class="lk-hr"/>
-</section>
-<section id="s23">
-<div class="part-heading"><span class="part-num">22</span> Test wyjściowy – sprawdź swój postęp</div>
-<!-- UI: PROGRESS -->
-<ol>
-<li>Rzeczownik policzalny to taki, który mogę policzyć: one, two, three... Przykłady: _______, _______, _______</li>
-<li>Rzeczownik niepoliczalny to taki, którego nie mogę policzyć: Przykłady: _______, _______, _______</li>
-<li>Uzupełnij: <em>many</em> → rzeczowniki _______ ; <em>much</em> → rzeczowniki _______ ; <em>a lot of</em> → _______</li>
-<li>Jak powiesz po angielsku: butelka wody → _______ ; kawałek ciasta → _______</li>
-<li>Które zdanie jest poprawne? a) I need an advice. b) I need a piece of advice.</li>
-</ol>
-<details>
-<summary><strong>Odpowiedzi</strong></summary>
-<ol>
-<li>(przykłady) apple, book, person / student, cat, chair</li>
-<li>water, advice, information / homework, furniture, milk</li>
-<li>policzalne / niepoliczalne / oba</li>
-<li>a bottle of water / a piece of cake</li>
-<li>b) I need a piece of advice.</li>
-</ol>
-<p>Porównaj swój wynik z testem wstępnym. Czy jest lepiej?</p>
-<p></details></p>
-<hr class="lk-hr"/>
-<p><strong>Koniec Lekcji 8 (wersja poprawiona 8.1)</strong></p>
-<hr class="lk-hr"/>
-<pre class="lk-pre" data-jezyk="markdown"><code># Część 4 – Lekcje 9–12 oraz Lekcje Dodatkowe 1–2 (wersja poprawiona 8.1)&#10;&#10;---&#10;</code></pre>
+</details>
+</details>
 </section>
 <nav class="lk-koniec" aria-label="Koniec lekcji"><button type="button" class="lk-zrob" id="lkZrob" aria-pressed="false">Oznacz lekcję jako zrobioną</button><div class="lk-dalej"><a class="lk-pop" href="ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html"><small>Poprzednia</small>Tryb rozkazujący, czasowniki stanów i phrasal verbs</a><a class="lk-nast" href="ANG.01.L009.przedimki.html"><small>Następna</small>Przedimki a, an, the: trzy pytania zamiast trzydziestu reguł</a></div><a class="lk-do-spisu" href="index.html">Wszystkie lekcje</a><a class="lk-do-spisu" href="../../index.html">Strona główna</a></nav>
-<footer class="footer"><p>Lekcja 8 – Rzeczownik • Pakiet gramatyki angielskiej • 2026-10-15</p></footer>
+<footer class="footer"><p>Język angielski · lekcja L008</p></footer>
 </main>
 <script>
+/* KLOCKI — lekkie komponenty wielokrotnego użytku dla lekcji (bez silnika).
+   Każdy klocek: KLOCKI.def(nazwa, {opis, dane, rysuj(canvas, stan, t)}) — rejestr,
+   KLOCKI.montuj(host, nazwa, opcje) — tworzy canvas, autostart gdy widoczny,
+   klik zatrzymuje/wznawia. Lekcja wymienia klocki w manifeście (klocki/manifest). */
+(function (g) {
+  var reg = {};
+  /* JEDEN zegar animacji dla wszystkich klocków: jedna pętla rAF, funkcje fn(now, dt); pętla stoi, gdy nikt nie gra. */
+  var zegar = (function () {
+    var fns = [], id = 0, ost = 0;
+    function petla(now) {
+      var dt = Math.min(0.05, (now - ost) / 1000); ost = now;
+      fns.slice().forEach(function (f) { try { f(now, dt); } catch (e) { } });
+      id = fns.length ? requestAnimationFrame(petla) : 0;
+    }
+    return {
+      dodaj: function (f) { if (fns.indexOf(f) < 0) fns.push(f); if (!id) { ost = performance.now(); id = requestAnimationFrame(petla); } },
+      usun: function (f) { var i = fns.indexOf(f); if (i >= 0) fns.splice(i, 1); },
+      liczba: function () { return fns.length; }
+    };
+  })();
+  var RM_ = !!(g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches);   // użytkownik prosi o brak animacji: bez autostartu
+  function def(nazwa, k) { reg[nazwa] = k; }
+  function montuj(host, nazwa, opc) {
+    var k = reg[nazwa];
+    if (!k) { host.textContent = 'Brak klocka: ' + nazwa; return null; }
+    opc = Object.assign({}, k.domyslne || {}, opc || {});
+    if (k.html) { host.innerHTML = ''; k.html(host, opc); return null; }
+    var c = document.createElement('canvas');
+    // rysunek liczy się w jednostkach W×H, a płótno ma tyle pikseli, ile ekran (telefony: 2–3×) — ostre linie i napisy
+    var W = opc.szer || 480, H = opc.wys || 300, D = Math.max(1, Math.min(3, g.devicePixelRatio || 1));
+    c.width = Math.round(W * D); c.height = Math.round(H * D);
+    c.style.width = '100%'; c.style.maxWidth = W + 'px'; c.style.height = 'auto'; c.style.display = 'block'; c.style.margin = '0 auto';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', (opc.opis || k.opis || nazwa));
+    host.innerHTML = ''; host.appendChild(c);
+    var stan = Object.assign({}, k.stan0 ? k.stan0(opc) : {}, {opc: opc});
+    var ctx = c.getContext('2d'); ctx.setTransform(D, 0, 0, D, 0, 0);
+    var t0 = performance.now(), grane = false;   // start() dodaje klocek do wspólnego zegara (IO albo od razu)
+    function klatka(now) {
+      try { k.rysuj(ctx, W, H, stan, (now - t0) / 1000, opc); } catch (e) { }
+    }
+    function start() { if (!grane) { grane = true; t0 = performance.now() - (stan._t || 0) * 1000; zegar.dodaj(klatka); } }
+    function stop() { if (grane) { stan._t = (performance.now() - t0) / 1000; } grane = false; zegar.usun(klatka); }
+    c.addEventListener('click', function () { grane ? stop() : start(); });
+    if ('IntersectionObserver' in g && !RM_) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? start() : stop(); }); });
+      io.observe(c);
+    } else if (!RM_) { start(); }
+    k.rysuj(ctx, W, H, stan, 0, opc);
+    return {stop: stop, start: start, stan: stan, canvas: c};
+  }
+  g.KLOCKI = {def: def, montuj: montuj, zegar: zegar, nazwy: function () { return Object.keys(reg); }};
+})(window);
+
+/* KLOCKI — wspólne narzędzia (kolejność: pierwsze w manifeście). Wyciągnięte z animacji P01. */
+/* ---------------------------- narzędzia ---------------------------- */
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+function sm(v) { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); }
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function hex2rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function rgba(h, a) { var c = hex2rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+function mixHex(a, b, k) {
+  var A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + [0, 1, 2].map(function (i) { return ('0' + Math.round(A[i] + (B[i] - A[i]) * k).toString(16)).slice(-2); }).join('');
+}
+function rr(x, a, b, w, h, r) {
+  x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r);
+  x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath();
+}
+
+
+/* ---------------------------- pętla animacji ---------------------------- */
+// jeden zegar: KLOCKI.zegar (klocki.js); uchwyt h ma metodę krok(dt)
+function wlacz(h) { if (!h._z) h._z = function (now, dt) { h.krok(dt); }; KLOCKI.zegar.dodaj(h._z); }
+function wylacz(h) { if (h._z) KLOCKI.zegar.usun(h._z); }
+function podepnij(canvas, h) {
+  h.rysuj();
+  if ('IntersectionObserver' in window && !RM) {
+    new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? wlacz(h) : wylacz(h); }); }, {threshold: .05}).observe(canvas);
+  } else if (!RM) wlacz(h);
+}
+
+
+function parsujListe(txt, dozwolone, domyslne) {
+  var l = String(txt || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return dozwolone[s]; });
+  return (l.length ? l : domyslne).slice(0, 3);
+}
+
+
+/* Wybór pierwiastka: tylko symbole, a znacznik ▸ pokazuje, że lista się rozwija (bez pełnych nazw obok). */
+function wyborSymbole(grupy, start, onChange, etykieta) {
+  var box = el('details', 'wyb-sym'), sum = el('summary', null), cur = el('span', 'wyb-cur', start);
+  sum.appendChild(cur); sum.appendChild(el('span', 'wyb-tri', '▸')); box.appendChild(sum);
+  var lst = el('div', 'wyb-lista'), btns = [];
+  lst.setAttribute('role', 'listbox'); lst.setAttribute('aria-label', etykieta || 'Wybór pierwiastka');
+  var NAG = {1: 'Litowce', 2: 'Berylowce', 3: 'Tlenki berylowców'};
+  Object.keys(grupy).forEach(function (g) {
+    var w = el('div', 'wyb-grupa'); w.appendChild(el('span', 'wyb-g', NAG[g] || ('grupa ' + g)));
+    grupy[g].forEach(function (s) {
+      var b = el('button', 'wyb-sy', s); b.type = 'button'; b.setAttribute('data-sym', s);
+      b.setAttribute('title', cap(NAZ[SYM.indexOf(s)] || s));
+      b.addEventListener('click', function () { ustaw(s); box.open = false; onChange(s); });
+      w.appendChild(b); btns.push(b);
+    });
+    lst.appendChild(w);
+  });
+  box.appendChild(lst);
+  function ustaw(s) { cur.textContent = s; btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sym') === s ? 'true' : 'false'); }); }
+  ustaw(start);
+  return {el: box, ustaw: ustaw};
+}
+
+/* ui_klocki.js — wspólne drobiazgi interfejsu dla klocków HTML/SVG (przyciski-chipy, suwak, autostart animacji w widoku).
+   KLOCKI.ui.btn(tekst, akcja) · .chip(tekst, aktywny, akcja) · .suwak(etykieta, min, max, krok, wartosc, akcja) · .anim(host, krok(dt, t)) → uchwyt {start, stop}. */
+(function () {
+  var BTN = 'font:inherit;font-size:13px;padding:5px 11px;border:1px solid var(--border-strong,#94a3b8);border-radius:999px;background:var(--surface,#fff);color:inherit;cursor:pointer;margin:2px';
+  var ui = {
+    BTN: BTN,
+    btn: function (t, f, tytul) { var b = document.createElement('button'); b.type = 'button'; b.style.cssText = BTN; b.innerHTML = t; if (tytul) b.title = tytul; b.addEventListener('click', f); return b; },
+    chip: function (t, on, f) { var b = ui.btn(t, f); ui.zaznacz(b, on); return b; },
+    zaznacz: function (b, on) { b.style.background = on ? 'var(--accent,#0d6868)' : 'var(--surface,#fff)'; b.style.color = on ? 'var(--bg,#fff)' : 'inherit'; b.style.borderColor = on ? 'var(--accent,#0d6868)' : 'var(--border-strong,#94a3b8)'; },
+    suwak: function (et, mn, mx, st, w, f) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;margin:4px 0';
+      l.innerHTML = '<span style="flex:0 1 auto;min-width:96px">' + et + '</span><input type="range" min="' + mn + '" max="' + mx + '" step="' + st + '" value="' + w + '" style="flex:1 1 90px;min-width:90px;accent-color:var(--accent,#0d6868)"><b class="sv" style="flex:0 0 auto;min-width:52px"></b>';
+      var i = l.querySelector('input'), v = l.querySelector('.sv');
+      i.addEventListener('input', function () { f(+i.value, v); }); f(+i.value, v); return l;
+    },
+    /* animacja startująca, gdy host jest widoczny; krok(dt_s, t_s). Reduced motion: jedna klatka. */
+    anim: function (host, krok) {
+      var raf = 0, t = 0, last = 0, on = false;
+      function p(now) { var dt = Math.min(.05, (now - last) / 1000); last = now; t += dt; krok(dt, t); raf = requestAnimationFrame(p); }
+      var h = {
+        start: function () { if (on) return; on = true; last = performance.now(); raf = requestAnimationFrame(p); },
+        stop: function () { on = false; cancelAnimationFrame(raf); },
+        t: function () { return t; }
+      };
+      if (typeof RM !== 'undefined' && RM) { krok(0, 0); return h; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { e.isIntersecting ? h.start() : h.stop(); }); }, {threshold: .05}).observe(host);
+      else h.start();
+      return h;
+    }
+  };
+  window.KLOCKI.ui = ui;
+})();
+
+/* Angielski, gramatyka E8:
+   ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
+   ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"|"jest"|"ilosc"|"wzgledne"|"opuscic"|"mnoga"|"apostrof"|"jakijak"|"hardly"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
+  function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  var CZ = {pr: ['Present Simple', 'every day', ['is', 'are'], 'teraz lub zwykle: is / are'], pa: ['Past Simple', 'yesterday', ['was', 'were'], 'przeszłość: was / were'], fu: ['Future Simple', 'tomorrow', ['will be', 'will be'], 'przyszłość: will be, bez zmian dla liczby']};
+  var RZ = [
+    {n: 'jedna rzecz', o: 'the bread', p: 0, k: 'the baker', v: ['makes', 'made', 'will make'], t: 'made', pl: ['Chleb jest robiony', 'Chleb został zrobiony', 'Chleb zostanie zrobiony'], w: 'przez piekarza'},
+    {n: 'kilka rzeczy', o: 'the letters', p: 1, k: 'Mr Brown', v: ['writes', 'wrote', 'will write'], t: 'written', pl: ['Listy są pisane', 'Listy zostały napisane', 'Listy zostaną napisane'], w: 'przez pana Browna'},
+    {n: 'coś, czego nie da się policzyć', o: 'the water', p: 0, k: 'Kate', v: ['checks', 'checked', 'will check'], t: 'checked', pl: ['Woda jest sprawdzana', 'Woda została sprawdzona', 'Woda zostanie sprawdzona'], w: 'przez Kate'}];
+  function duza(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  KLOCKI.def('ang-bierna', {
+    opis: 'Zamiana zdania czynnego na bierne: czas, liczba i wykonawca.', domyslne: {},
+    html: function (host) {
+      var c = 'pa', r = 0, by = 0; host.innerHTML = '<div class="a"></div><div class="r" style="margin:4px 0"></div><div class="y"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), Object.keys(CZ).map(function (k) { return [k, CZ[k][0]]; }), c, function (v) { c = v; rys(); }); rzad(q('r'), RZ.map(function (x, i) { return [i, x.n]; }), r, function (v) { r = v; rys(); }); rzad(q('y'), [[0, 'bez wykonawcy'], [1, 'z „by”']], by, function (v) { by = v; rys(); });
+      function rys() {
+        var C = CZ[c], R = RZ[r], i = ['pr', 'pa', 'fu'].indexOf(c);
+        q('z').innerHTML = '<small lang="pl" style="color:var(--text-soft,#51606e)">strona czynna</small><div>' + kl(duza(R.k), FIO) + kl(R.v[i], '#475569') + kl(R.o, NIEB) + C[1] + '.</div><div aria-hidden="true" style="font-size:20px;line-height:1.2">↓</div><small lang="pl" style="color:var(--text-soft,#51606e)">strona bierna</small><div>' + kl(duza(R.o), NIEB) + kl(C[2][R.p], POM) + kl(R.t, OK) + (by ? kl('by ' + R.k, FIO) : '') + C[1] + '.</div>';
+        q('w').innerHTML = '<div><b>' + R.pl[i] + (by ? ' ' + R.w : '') + '.</b></div><div><b style="color:' + NIEB + '">Rzecz</b> idzie na początek. <b style="color:' + POM + '">be</b> mówi o czasie: ' + C[3] + '. <b style="color:' + OK + '">III forma</b> się nie zmienia.</div>';
+      }
+      rys();
+    }
+  });
+
+  var W = {
+    '0': {n: 'typ 0: zawsze', w: 'if + Present Simple, Present Simple', z: [['you heat ice', 'it melts', 'Jeśli podgrzejesz lód, topi się.'], ['I don’t sleep well', 'I am tired', 'Kiedy źle śpię, jestem zmęczony.']], u: 'Tak jest za każdym razem. Zamiast if można wstawić when.'},
+    '1': {n: 'typ I: możliwe', w: 'if + Present Simple, will + forma podstawowa', z: [['it rains tomorrow', 'we will stay at home', 'Jeśli jutro będzie padać, zostaniemy w domu.'], ['you don’t hurry', 'you will miss the bus', 'Jeśli się nie pospieszysz, spóźnisz się na autobus.']], u: 'Mówisz o przyszłości, ale po if stoi Present Simple. Will jest tylko w drugiej części.'},
+    '2': {n: 'typ II: wyobrażone', w: 'if + Past Simple, would + forma podstawowa', z: [['I had a boat', 'I would sail to Sweden', 'Gdybym miał łódź, popłynąłbym do Szwecji.'], ['I were you', 'I would tell her', 'Na twoim miejscu powiedziałbym jej.']], u: 'Tak nie jest, tylko sobie wyobrażasz. Tego typu nie ma na liście egzaminu ósmoklasisty.'}};
+  KLOCKI.def('ang-warunki', {
+    opis: 'Zdanie warunkowe z dwóch części: typ, przykład, kolejność i przecinek.', domyslne: {},
+    html: function (host) {
+      var t = '1', p = 0, od = false; host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:10px 0;font-size:16.5px"></div><div class="b"></div><div class="w" aria-live="polite" style="line-height:1.6;margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      rzad(q('a'), ['0', '1', '2'].map(function (k) { return [k, W[k].n]; }), t, function (v) { t = v; rys(); });
+      [['Zamień kolejność', function () { od = !od; rys(); }], ['Inny przykład', function () { p = 1 - p; rys(); }]].forEach(function (x) { var b = KLOCKI.ui.btn(x[0], x[1]); b.style.minHeight = '44px'; q('b').appendChild(b); });
+      function rys() {
+        var X = W[t], z = X.z[p], I = z[0].charAt(0) === 'I' ? z[0] : z[0], sk = z[1], prz = '<b style="color:' + ZL + ';font-size:26px;line-height:1">,</b> ';
+        q('z').innerHTML = od ? kl(duza(sk), OK) + kl('if ' + I, NIEB) + '.' : kl('If ' + I, NIEB) + prz + kl(sk, OK) + '.';
+        q('w').innerHTML = '<div><b>' + z[2] + '</b></div><div><b>Wzór:</b> <span lang="en">' + X.w + '</span></div><div>' + X.u + '</div><div>' + (od ? 'Skutek jest pierwszy: <b>bez przecinka</b>.' : 'Zdanie zaczyna się od if: <b>przecinek</b> między częściami.') + '</div>';
+      }
+      rys();
+    }
+  });
+
+  /* [zdanie z ___, [odpowiedzi], indeks dobrej, wyjaśnienie] */
+  var Q = {
+    porownania: {pyt: 'Wybierz poprawną formę.', z: [
+      ['My brother is ___ than me.', ['more tall', 'taller', 'tallest'], 1, 'Krótkie słowo i than: taller.'],
+      ['This is ___ film I’ve ever seen.', ['the worst', 'the worse', 'the most bad'], 0, 'Najgorszy ze wszystkich: bad, worse, the worst.'],
+      ['Maths is ___ than history for me.', ['more easy', 'easyer', 'easier'], 2, 'Spółgłoska + y: y zmienia się w i. Easier.'],
+      ['The blue jacket is as ___ as the black one.', ['expensive', 'more expensive', 'expensiver'], 0, 'Między as i as stoi zwykła forma.'],
+      ['Today is ___ day of the year.', ['hotter', 'the hotest', 'the hottest'], 2, 'Jedna krótka samogłoska: podwójne t. I przedimek the.'],
+      ['Your phone is ___ than mine.', ['much better', 'more better', 'very better'], 0, 'Dużo lepszy: much better. Better to już stopień wyższy, więc bez more i bez very.']]},
+    ile: {pyt: 'Too, enough, so czy such?', z: [
+      ['I can’t buy this bike. It’s ___ expensive.', ['enough', 'too', 'such'], 1, 'Za drogi, przez to nie mogę go kupić: too.'],
+      ['He’s only twelve. He isn’t ___ to drive.', ['old enough', 'enough old', 'too old'], 0, 'Enough stoi po przymiotniku: old enough, wystarczająco dorosły.'],
+      ['We’ve got ___ chairs for everybody.', ['enough of', 'too', 'enough'], 2, 'Przed rzeczownikiem: enough chairs.'],
+      ['It was ___ a funny story!', ['so', 'such', 'how'], 1, 'Dalej jest rzeczownik (story): such a.'],
+      ['Your dog is ___ cute!', ['so', 'such', 'what'], 0, 'Sam przymiotnik: so cute.'],
+      ['___ a beautiful view!', ['How', 'So', 'What'], 2, 'Okrzyk z rzeczownikiem (view): What a …!']]},
+    zaimki: {pyt: 'Który zaimek?', z: [
+      ['Can you help ___, please?', ['we', 'our', 'us'], 2, 'Pomóc komu? Nam. Po czasowniku: us.'],
+      ['This isn’t my bag. ___ is black.', ['Mine', 'My', 'Me'], 0, 'Moja, bez rzeczownika: mine.'],
+      ['The cat is washing ___ paws.', ['it’s', 'its', 'itself'], 1, 'Jego łapy: its bez apostrofu. It’s znaczy it is.'],
+      ['Between you and ___, I don’t like this song.', ['me', 'I', 'my'], 0, 'Po przyimku (between) zawsze me.'],
+      ['Is that jacket ___?', ['her', 'she', 'hers'], 2, 'Dalej nie ma rzeczownika: hers.'],
+      ['Anna and ___ are in the same class.', ['me', 'I', 'mine'], 1, 'Kto jest w klasie? Usuń Annę i sprawdź: I am in the class.'],
+      ['These shoes are too small. Have you got bigger ___?', ['ones', 'one', 'them'], 0, 'Zastępuje shoes, czyli liczbę mnogą: ones.']]},
+    zwrotne: {pyt: 'Kto na kogo działa?', z: [
+      ['Be careful! You’ll hurt ___.', ['you', 'yourself', 'yours'], 1, 'Ty zranisz siebie: yourself.'],
+      ['We enjoyed ___ at the party.', ['us', 'each other', 'ourselves'], 2, 'Enjoy ourselves: dobrze się bawić.'],
+      ['Tom and Ola text ___ every day.', ['each other', 'themselves', 'them'], 0, 'On pisze do niej, a ona do niego: each other.'],
+      ['I ___ at seven every morning.', ['get up myself', 'get me up', 'get up'], 2, 'Polskie „wstaję” i tu nie ma zaimka: get up.'],
+      ['Did your brother make this cake ___?', ['himself', 'hisself', 'him'], 0, 'Sam, bez pomocy: himself.'],
+      ['Children, help ___ to some juice.', ['yourself', 'yourselves', 'you'], 1, 'Do kilku osób: yourselves. Help yourself znaczy „poczęstuj się”.']]},
+    ktos: {pyt: 'Some-, any-, no- czy every-?', z: [
+      ['There’s ___ at the door. Can you open it?', ['anyone', 'someone', 'no one'], 1, 'Ktoś jest, zdanie twierdzące: someone.'],
+      ['I’m bored. I haven’t got ___ to do.', ['nothing', 'something', 'anything'], 2, 'Jest już haven’t, więc anything. Drugie przeczenie byłoby błędem.'],
+      ['The room was empty. ___ was there.', ['Nobody', 'Anybody', 'Somebody'], 0, 'Nobody samo przeczy, dlatego czasownik jest twierdzący: was.'],
+      ['___ in my class has a phone.', ['All', 'Everyone', 'Every'], 1, 'Każdy: everyone, a czasownik w liczbie pojedynczej (has).'],
+      ['Have you seen my glasses ___?', ['anywhere', 'nowhere', 'everywhere is'], 0, 'Pytanie: anywhere, gdziekolwiek.']]},
+    jest: {pyt: 'Is, are, a może it?', z: [
+      ['There ___ two cinemas in my town.', ['is', 'are', 'have'], 1, 'Dwa kina, liczba mnoga: are.'],
+      ['There ___ some milk in the glass.', ['is', 'are', 'has'], 0, 'Mleko jest niepoliczalne: is, nawet z some.'],
+      ['___ there a park near your house?', ['Are', 'Does', 'Is'], 2, 'Pytanie: czasownik wskakuje przed there. Jeden park: Is.'],
+      ['There ___ a lot of people at the concert yesterday.', ['was', 'were', 'are'], 1, 'Yesterday i people (liczba mnoga): were.'],
+      ['Look at that house. ___ very old.', ['It’s', 'There’s', 'There are'], 0, 'O domu już mówisz, teraz go opisujesz: it’s. There is dopiero go przedstawia.'],
+      ['There ___ a school trip next month.', ['will have', 'will be', 'is be'], 1, 'Przyszłość: there will be.']]},
+    ilosc: {pyt: 'Które słowo ilości?', z: [
+      ['We haven’t got ___ bread. Can you buy some?', ['some', 'any', 'no'], 1, 'Przeczenie: any. No byłoby drugim przeczeniem.'],
+      ['How ___ sugar do you need?', ['many', 'few', 'much'], 2, 'Cukier jest niepoliczalny: much.'],
+      ['How ___ eggs do we need?', ['many', 'much', 'any'], 0, 'Jajka policzysz: many.'],
+      ['Would you like ___ tea?', ['any', 'a few', 'some'], 2, 'To propozycja, a nie zwykłe pytanie: some.'],
+      ['There are only ___ seats left.', ['a little', 'a few', 'much'], 1, 'Miejsca policzysz: a few, kilka.'],
+      ['There’s ___ time. We must go now!', ['no', 'any', 'many'], 0, 'Is jest twierdzące, więc przeczy samo no: nie ma czasu.'],
+      ['She’s got ___ friends.', ['much', 'a lot of', 'a lot'], 1, 'Przed rzeczownikiem a lot potrzebuje of.']]},
+    wzgledne: {pyt: 'Które słowo łączy?', z: [
+      ['The man ___ lives next door is a pilot.', ['which', 'who', 'where'], 1, 'Człowiek: who (albo that).'],
+      ['This is the hotel ___ we stayed last year.', ['which', 'who', 'where'], 2, 'Zatrzymaliśmy się tam: where. Po we stayed nie brakuje rzeczy, tylko miejsca.'],
+      ['This is the hotel ___ my uncle built.', ['which', 'where', 'whose'], 0, 'Wujek zbudował co? Hotel. Brakuje rzeczy: which albo that.'],
+      ['I’ve got a friend ___ dad is a chef.', ['who', 'whose', 'which'], 1, 'Czyj tata? Tata tej osoby: whose.'],
+      ['The film ___ we saw yesterday was great.', ['that', 'who', 'where'], 0, 'Film to rzecz: that albo which.'],
+      ['My brother, ___ is only six, can already swim.', ['that', 'which', 'who'], 2, 'Osoba i przecinek: who. Po przecinku nie stawiaj that.']]},
+    opuscic: {pyt: 'Czy słowo łączące można opuścić?', z: [
+      ['The book that I’m reading is funny.', ['można', 'nie można'], 0, 'Po that stoi nowa osoba (I), więc: The book I’m reading is funny.'],
+      ['The dog that bit me was small.', ['można', 'nie można'], 1, 'Po that od razu stoi czasownik (bit). Bez that nie wiadomo, kto gryzie.'],
+      ['The people who we met were friendly.', ['można', 'nie można'], 0, 'Dalej jest we: The people we met were friendly.'],
+      ['The teacher who helped me is retired.', ['można', 'nie można'], 1, 'Od razu czasownik (helped): who jest potrzebne.']]},
+    mnoga: {pyt: 'Wybierz poprawną formę.', z: [
+      ['Two ___ are waiting outside.', ['womans', 'women', 'womens'], 1, 'Woman, women. Nieregularne, bez s.'],
+      ['We visited three ___ last summer.', ['cities', 'citys', 'cityes'], 0, 'Spółgłoska + y: -ies.'],
+      ['I brush my ___ twice a day.', ['tooths', 'teeths', 'teeth'], 2, 'Tooth, teeth: zmienia się środek.'],
+      ['The news ___ good!', ['are', 'is', 'were'], 1, 'News ma s na końcu, ale to liczba pojedyncza: is.'],
+      ['Where ___ my trousers?', ['is', 'are', 'was'], 1, 'Trousers to zawsze liczba mnoga, tak jak polskie „spodnie”.'],
+      ['Put the ___ on the table, please.', ['knives', 'knifes', 'knive'], 0, 'Knife, knives: fe zmienia się w -ves.'],
+      ['Can you give me some ___?', ['advices', 'an advice', 'advice'], 2, 'Advice jest niepoliczalne: bez -s i bez an.']]},
+    apostrof: {pyt: 'Gdzie apostrof?', z: [
+      ['This is my ___ bike. (jedna siostra)', ['sisters', 'sister’s', 'sisters’'], 1, 'Jedna właścicielka: ’s.'],
+      ['My ___ house is near the forest. (oboje dziadków)', ['grandparents’', 'grandparent’s', 'grandparents'], 0, 'Dwie osoby, s już jest: sam apostrof na końcu.'],
+      ['The ___ room is upstairs.', ['childrens’', 'childrens', 'children’s'], 2, 'Children nie ma s na końcu, więc ’s.'],
+      ['I’ve got two ___.', ['cat’s', 'cats', 'cats’'], 1, 'To zwykła liczba mnoga. Nic do nikogo nie należy, więc bez apostrofu.'],
+      ['___ dog is very old. (pies Toma i Ani, wspólny)', ['Tom and Ania’s', 'Tom’s and Ania', 'Tom and Anias'], 0, 'Wspólna rzecz: jeden apostrof, po ostatnim imieniu.']]},
+    jakijak: {pyt: 'Jaki czy jak?', z: [
+      ['She sings ___.', ['beautiful', 'beautifully', 'beauty'], 1, 'Jak śpiewa? Pięknie: -ly.'],
+      ['He’s a ___ driver.', ['carefully', 'care', 'careful'], 2, 'Jaki kierowca? Ostrożny: przymiotnik przed rzeczownikiem.'],
+      ['My brother speaks English very ___.', ['well', 'good', 'goodly'], 0, 'Jak mówi? Dobrze: good, well.'],
+      ['This soup smells ___.', ['deliciously', 'delicious', 'deliciousness'], 1, 'Zupa jest pyszna. Po smell, look, taste, sound, feel stoi przymiotnik.'],
+      ['Usain Bolt ran very ___.', ['fastly', 'quick', 'fast'], 2, 'Fast ma jedną formę. Słowa „fastly” nie ma.'],
+      ['Tom answered the question ___.', ['correct', 'correctly', 'correcting'], 1, 'Jak odpowiedział? Poprawnie: -ly.'],
+      ['Ola speaks more ___ than her brother.', ['quietly', 'quiet', 'quieter'], 0, 'Jak mówi? Ciszej. Przysłówek na -ly stopniuje się przez more.']]},
+    hardly: {pyt: 'Hard, hardly, late, lately?', z: [
+      ['She works very ___ to pass the exam.', ['hardly', 'hard', 'harder'], 1, 'Ciężko pracuje: hard.'],
+      ['Speak up! I can ___ hear you.', ['hard', 'lately', 'hardly'], 2, 'Ledwo cię słyszę: hardly.'],
+      ['The bus came twenty minutes ___.', ['late', 'lately', 'later than'], 0, 'Spóźniony: late.'],
+      ['Have you seen any good films ___?', ['late', 'lately', 'hardly'], 1, 'Ostatnio: lately.'],
+      ['He ___ ever eats meat.', ['hard', 'never', 'hardly'], 2, 'Hardly ever: prawie nigdy.']]},
+    bycbierna: {pyt: 'Czynna czy bierna?', z: [
+      ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
+      ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],
+      ['My sister ___ this photo in 2019.', ['was taken', 'took', 'is took'], 1, 'Siostra robi zdjęcie, czyli jest wykonawcą. Strona czynna.'],
+      ['Rice ___ in many Asian countries.', ['is eaten', 'eats', 'is eating'], 0, 'Ryż jest jedzony. „Rice eats” znaczyłoby, że ryż je.'],
+      ['The winner ___ a new bike next Friday.', ['will be got', 'will get', 'is got'], 1, 'Zwycięzca dostanie rower. On jest podmiotem i to on „dostaje”: strona czynna.'],
+      ['The new school ___ next year.', ['will build', 'will be built', 'builds'], 1, 'Szkoła zostanie zbudowana: will be + III forma.']]},
+    bierna: {pyt: 'Wybierz poprawną formę.', z: [
+      ['These cars ___ in Japan.', ['is made', 'are made', 'are make'], 1, 'Cars to liczba mnoga: are. Potem III forma: made.'],
+      ['The window ___ last night.', ['was broken', 'was broke', 'is broken'], 0, 'Last night: was. III forma od break to broken, nie broke.'],
+      ['The results ___ tomorrow.', ['will announce', 'will be announced', 'are announce'], 1, 'Przyszłość: will + be + III forma. Bez be wyniki same by coś ogłaszały.'],
+      ['Where ___ this cheese produced?', ['does', 'is', 'has'], 1, 'W pytaniu be idzie przed podmiot: Is this cheese produced…?'],
+      ['The letter ___ to me.', ['wasn’t sent', 'didn’t sent', 'wasn’t send'], 0, 'Przeczenie robi się przez be: wasn’t. Potem III forma: sent.'],
+      ['“Harry Potter” was written ___ J.K. Rowling.', ['from', 'by', 'with'], 1, 'Wykonawcę wprowadza by. With mówi o narzędziu: written with a pen.']]},
+    warunki: {pyt: 'Uzupełnij zdanie.', z: [
+      ['If it ___ tomorrow, we’ll go to the lake.', ['will be sunny', 'is sunny', 'was sunny'], 1, 'Po if nie ma will, nawet gdy mowa o jutrze.'],
+      ['If you mix blue and yellow, you ___ green.', ['get', 'will got', 'got'], 0, 'To fakt, zawsze tak wychodzi: typ 0.'],
+      ['I ___ you if I finish early.', ['call', 'called', 'will call'], 2, 'Skutek w przyszłości: will + forma podstawowa. Stoi na początku, zasada się nie zmienia.'],
+      ['If Tom ___ his homework, his mum will be angry.', ['doesn’t do', 'won’t do', 'don’t do'], 0, 'Tom to on: doesn’t. Won’t po if nie pasuje.'],
+      ['What ___ if you lose your key?', ['do you will do', 'will you do', 'you will do'], 1, 'Pytanie tworzysz w części ze skutkiem: will + you + do.'],
+      ['If you are cold, ___ the window.', ['will close', 'close', 'you closing'], 1, 'Skutkiem może być polecenie: zamknij okno.']]},
+    przedimki: {pyt: 'a, an, the czy nic?', z: [
+      ['My sister is ___ engineer.', ['a', 'an', 'nic'], 1, 'Zawód: zawsze a albo an. Engineer zaczyna się od samogłoski.'],
+      ['Can you close ___ window? It’s cold.', ['a', 'the', 'nic'], 1, 'Oboje wiecie, które okno: to w tym pokoju.'],
+      ['I love ___ music.', ['the', 'a', 'nic'], 2, 'Muzyka w ogóle, a nie jakaś konkretna.'],
+      ['We saw ___ film yesterday. It was great.', ['a', 'the', 'an'], 0, 'Pierwszy raz o nim mówisz, rozmówca nie wie, który to film.'],
+      ['Tom plays ___ football every Friday.', ['the', 'nic', 'a'], 1, 'Sporty bez przedimka.'],
+      ['Ola plays ___ piano really well.', ['nic', 'a', 'the'], 2, 'Instrumenty z the.'],
+      ['This is ___ best pizza in town!', ['a', 'the', 'nic'], 1, 'Stopień najwyższy: najlepsza jest tylko jedna, więc the.'],
+      ['Let’s go ___ home.', ['nic', 'to the', 'the'], 0, 'Go home, bez to i bez the.']]},
+    dzwiek: {pyt: 'a czy an? Powiedz na głos.', z: [
+      ['It takes ___ hour.', ['a', 'an'], 1, 'H jest nieme, słyszysz „ałe”: samogłoska.'],
+      ['He goes to ___ university in London.', ['a', 'an'], 0, 'Słyszysz „ju”: dźwięk j to spółgłoska.'],
+      ['She has got ___ old bike.', ['a', 'an'], 1, 'Liczy się słowo zaraz po przedimku: old, a nie bike.'],
+      ['We need ___ new umbrella.', ['a', 'an'], 0, 'Zaraz po przedimku stoi new. Bez niego byłoby: an umbrella.'],
+      ['I had ___ egg for breakfast.', ['a', 'an'], 1, 'Egg zaczyna się od samogłoski.'],
+      ['It was ___ European project.', ['a', 'an'], 0, 'European wymawiasz przez „ju”, tak jak university.']]},
+    czas: {pyt: 'at, on, in czy nic?', z: [
+      ['The lesson starts ___ half past eight.', ['on', 'at', 'in'], 1, 'Godzina to punkt: at.'],
+      ['My birthday is ___ 3rd May.', ['in', 'at', 'on'], 2, 'Data to konkretny dzień: on. Sam miesiąc byłby z in.'],
+      ['We go skiing ___ winter.', ['in', 'on', 'at'], 0, 'Pora roku to długi okres: in.'],
+      ['What are you doing ___ next weekend?', ['on', 'at', 'nic'], 2, 'Przed next, last, this i every nie ma przyimka.'],
+      ['I can’t sleep ___ night.', ['in', 'at', 'on'], 1, 'Wyjątek: in the morning, ale at night.'],
+      ['We met ___ Friday evening.', ['on', 'in', 'at'], 0, 'Jest nazwa dnia, więc on, choć sam wieczór to in the evening.'],
+      ['He was born ___ 2013.', ['at', 'on', 'in'], 2, 'Rok: in.']]},
+    okres: {pyt: 'for, since, during, by czy until?', z: [
+      ['I’ve known her ___ 2020.', ['for', 'since', 'during'], 1, 'Rok 2020 to początek: since.'],
+      ['I’ve known her ___ six years.', ['for', 'since', 'during'], 0, 'Sześć lat to długość: for.'],
+      ['My phone rang ___ the film.', ['for', 'by', 'during'], 2, 'W trakcie filmu: during i nazwa wydarzenia.'],
+      ['The shop is open ___ 8 p.m.', ['by', 'until', 'since'], 1, 'Cały czas otwarty, aż do ósmej: until.'],
+      ['Finish your project ___ Monday, please.', ['until', 'for', 'by'], 2, 'Najpóźniej w poniedziałek: by. To termin.']]},
+    miejsce: {pyt: 'Który przyimek?', z: [
+      ['There’s a spider ___ the wall!', ['in', 'on', 'at'], 1, 'Ściana to powierzchnia: on.'],
+      ['Dad is ___ the car.', ['in', 'on', 'at'], 0, 'W aucie siedzisz jak w pudełku: in.'],
+      ['I read a book ___ the bus.', ['in', 'at', 'on'], 2, 'Do autobusu, pociągu i samolotu się wsiada i można w nich chodzić: on.'],
+      ['Let’s meet ___ the bus stop.', ['on', 'at', 'in'], 1, 'Przystanek jako punkt spotkania: at.'],
+      ['My grandparents live ___ a small village.', ['in', 'at', 'on'], 0, 'Miejscowość ma granice: in.'],
+      ['Our flat is ___ the third floor.', ['in', 'at', 'on'], 2, 'Piętro: on.'],
+      ['The bank is ___ the school and the cinema.', ['next', 'between', 'behind of'], 1, 'Między dwiema rzeczami: between … and ….']]},
+    gdy: {pyt: 'If czy when? A może unless?', z: [
+      ['___ I get home today, I’ll cook dinner.', ['If', 'When', 'Unless'], 1, 'Na pewno wrócę do domu, pytanie tylko o której: when.'],
+      ['___ I win the competition, I’ll buy a new phone.', ['If', 'When', 'Because'], 0, 'Nie wiadomo, czy wygram: if.'],
+      ['We’ll be late ___ we take a taxi.', ['if', 'unless', 'when'], 1, 'Spóźnimy się, chyba że weźmiemy taksówkę. Unless znaczy „jeśli nie”.'],
+      ['I’ll text you ___ the film finishes.', ['when', 'unless', 'if not'], 0, 'Film na pewno się skończy: when.']]}};
+  KLOCKI.def('ang-wybor', {
+    opis: 'Luka w zdaniu, trzy odpowiedzi i wyjaśnienie.', domyslne: {t: 'warunki'},
+    html: function (host, opc) {
+      var Z = Q[String(opc.t)] || Q.warunki, i = 0, dob = 0; host.innerHTML = '<div class="n" style="color:var(--text-soft,#51606e);font-size:14px"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:17px"></div><div class="b" lang="en"></div><div class="w" aria-live="polite" style="margin-top:8px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function start() {
+        var z = Z.z[i], os = i === Z.z.length - 1; q('n').textContent = Z.pyt + ' Zdanie ' + (i + 1) + ' z ' + Z.z.length; q('w').textContent = ''; q('w').style.cssText = 'margin-top:8px'; q('b').textContent = '';
+        q('z').innerHTML = z[0].replace('___', '<span style="display:inline-block;min-width:80px;border-bottom:2px dotted ' + POM + '">&nbsp;</span>');
+        z[1].forEach(function (o, j) {
+          var b = KLOCKI.ui.btn(o, function () {
+            var d = j === z[2]; if (d) dob++; q('z').innerHTML = z[1][z[2]] === 'nic' ? z[0].replace('___', '<b style="color:' + OK + '" title="bez wyrazu">–</b>') : z[0].replace('___', '<b style="color:' + OK + '">' + z[1][z[2]] + '</b>'); q('w').style.cssText = RAMKA + ';margin-top:8px;border-left:4px solid ' + (d ? OK : ZL);
+            q('w').innerHTML = '<b style="color:' + (d ? OK : ZL) + '">' + (d ? 'Dobrze.' : 'Nie: ' + o + '.') + '</b> ' + z[3] + (os ? '<div><b>Trafione: ' + dob + ' z ' + Z.z.length + '.</b></div>' : ''); q('b').textContent = '';
+            var n = KLOCKI.ui.btn(os ? 'Jeszcze raz' : 'Następne', function () { if (os) { i = 0; dob = 0; } else i++; start(); }); n.lang = 'pl'; n.style.minHeight = '44px'; q('b').appendChild(n);
+          }); b.style.minHeight = '44px'; b.style.fontSize = '16px'; q('b').appendChild(b);
+        });
+      }
+      start();
+    }
+  });
+})();
+
+/* Angielski, rzeczownik i przysłówek:
+   ang-mnoga     jak zmienia się słowo w liczbie mnogiej
+   ang-apostrof  jeden albo kilku właścicieli, jedna albo kilka rzeczy: brother’s, brothers’, children’s
+   ang-czestosc  suwak częstości: never … always i miejsce słowa w zdaniu */
+(function () {
+  var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.7';
+  function b(t, k) { return '<b style="color:' + k + '">' + t + '</b>'; }
+  function rzad(w, O, v, f) { var ch = O.map(function (o) { var c = KLOCKI.ui.chip(o[1], o[0] === v, function () { ch.forEach(function (d, j) { KLOCKI.ui.zaznacz(d, O[j][0] === o[0]); }); f(o[0]); }); w.appendChild(c); return c; }); }
+
+  /* słowo, [bez zmian, zmienione, końcówka], przykład, reguła */
+  var M = [
+    ['book', ['book', '', 's'], 'two books', 'Zwykle dodajesz samo -s.'], ['bus', ['bus', '', 'es'], 'two buses', 'Po -s, -x, -ch, -sh dodajesz -es. Bez e nie dałoby się tego wymówić. Tak samo boxes, watches, brushes.'],
+    ['city', ['cit', 'i', 'es'], 'two cities', 'Spółgłoska + y: y zmienia się w i, potem -es. Tak samo babies, countries.'], ['boy', ['boy', '', 's'], 'two boys', 'Samogłoska + y: nic się nie zmienia. Tak samo days, toys, keys.'],
+    ['leaf', ['lea', 'v', 'es'], 'two leaves', 'Często f lub fe zmienia się w -ves. Tak samo knives, wolves, shelves. Ale: roofs.'], ['potato', ['potato', '', 'es'], 'two potatoes', 'Kilka słów na -o bierze -es: potatoes, tomatoes, heroes. Skróty i słowa obce samo -s: photos, pianos.'],
+    ['child', ['', 'children', ''], 'two children', 'Nieregularne: do zapamiętania. Tak samo person, people.'], ['foot', ['f', 'ee', 't'], 'two feet', 'Zmienia się środek. Tak samo tooth, teeth i goose, geese, a także man, men.'], ['sheep', ['sheep', '', ''], 'two sheep', 'Bez zmian. Tak samo fish i deer. Liczbę poznasz po is, are albo po liczebniku.']];
+  KLOCKI.def('ang-mnoga', {
+    opis: 'Tworzenie liczby mnogiej rzeczownika.', domyslne: {},
+    html: function (host) {
+      host.innerHTML = '<div class="a"></div><div class="z" lang="en" style="' + RAMKA + ';margin:8px 0;font-size:19px"></div><div class="w" aria-live="polite" style="line-height:1.6"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function rys(i) { var m = M[i], f = m[1]; q('z').innerHTML = 'one ' + m[0] + ' → two ' + f[0] + b(f[1], ZL) + (m[0] === 'foot' ? f[2] : b(f[2], OK)); q('w').textContent = m[3]; }
+      rzad(q('a'), M.map(function (m, i) { return [i, m[0]]; }), 0, rys); rys(0);
+    }
+  });
+
+  KLOCKI.def('ang-apostrof', {
+    opis: 'Apostrof po jednym albo po kilku właścicielach.', domyslne: {},
+    html: function (host) {
+      var o = 'b1', n = 1; host.innerHTML = '<div class="a"></div><div class="i"></div><div class="r"></div><div class="z" aria-live="polite" style="' + RAMKA + '"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      var W = {b1: ['my brother', '’s', 1, 'mojego brata', 'Jeden właściciel: słowo + ’s.'], b2: ['my brothers', '’', 2, 'moich braci', 'Kilku właścicieli i s już stoi na końcu: dokładasz sam apostrof.'], ch: ['the children', '’s', 3, 'dzieci', 'Liczba mnoga bez s na końcu: zachowuje się jak jedna osoba, ’s.']};
+      function rys() {
+        var w = W[o], s = '<svg viewBox="0 0 320 120" role="img" aria-label="Właściciele i piłki" style="width:100%;max-width:360px;display:block;margin:6px auto">', i, x, k = o === 'ch' ? .75 : 1;
+        for (i = 0; i < w[2]; i++) { x = 75 + (i - (w[2] - 1) / 2) * 42; s += '<g transform="translate(' + x + ' ' + (k < 1 ? 26 : 0) + ') scale(' + k + ')"><circle cx="0" cy="38" r="15" fill="' + NIEB + '"/><path d="M-20 100Q0 38 20 100Z" fill="' + NIEB + '" opacity=".75"/></g>'; }
+        s += '<path d="M146 70H180" stroke="currentColor" stroke-width="3"/><path d="M178 63l11 7-11 7z" fill="currentColor"/>';
+        for (i = 0; i < n; i++) { x = 264 + (i - (n - 1) / 2) * 36; s += '<circle cx="' + x + '" cy="84" r="16" fill="' + POM + '"/><path d="M' + (x - 16) + ' 84Q' + x + ' 72 ' + (x + 16) + ' 84M' + x + ' 68V100" stroke="#fff" stroke-width="2" fill="none"/>'; }
+        q('r').innerHTML = s + '</svg>';
+        q('z').innerHTML = '<div lang="en" style="font-size:19px">' + w[0] + b(w[1], ZL) + ' ' + b(n > 1 ? 'balls' : 'ball', POM) + '</div><div>' + (n > 1 ? 'piłki ' : 'piłka ') + w[3] + '</div><div style="font-size:14.5px;color:var(--text-soft,#51606e)">' + w[4] + ' Liczba piłek nie ma wpływu na apostrof.</div>';
+      }
+      rzad(q('a'), [['b1', 'jeden brat'], ['b2', 'dwóch braci'], ['ch', 'dzieci']], o, function (v) { o = v; rys(); }); rzad(q('i'), [[1, 'jedna piłka'], [3, 'trzy piłki']], n, function (v) { n = v; rys(); }); rys();
+    }
+  });
+
+  var C = [['never', 'nigdy'], ['hardly ever', 'prawie nigdy'], ['sometimes', 'czasami'], ['often', 'często'], ['usually', 'zwykle'], ['always', 'zawsze']];
+  KLOCKI.def('ang-czestosc', {
+    opis: 'Jak często i w którym miejscu zdania.', domyslne: {},
+    html: function (host) {
+      var i = 2; host.innerHTML = '<div class="a"></div><div class="r"></div><div class="z" lang="en" aria-live="polite" style="' + RAMKA + ';font-size:17px"></div>';
+      function q(x) { return host.querySelector('.' + x); }
+      function rys() {
+        var c = C[i], s = '<svg viewBox="0 0 320 62" role="img" aria-label="Siedem dni tygodnia, zaznaczone dni pokazują częstość" style="width:100%;max-width:360px;display:block;margin:6px auto">', ile = [0, 0, 2, 4, 6, 7][i], d = [2, 5, 0, 3, 6, 1, 4].slice(0, ile);
+        ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (t, j) { var on = d.indexOf(j) >= 0; s += '<rect x="' + (8 + j * 44) + '" y="6" width="38" height="50" rx="8" fill="' + (on ? OK : 'none') + '" stroke="' + (on ? OK : '#8896a3') + '" stroke-width="2"/><text x="' + (27 + j * 44) + '" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="' + (on ? '#fff' : 'currentColor') + '">' + t + '</text>'; });
+        q('r').innerHTML = s + '</svg>';
+        var A = b(c[0], FIO), m = '<small lang="pl" style="color:var(--text-soft,#51606e)">';
+        q('z').innerHTML = '<div>She ' + A + ' ' + b('walks', OK) + ' to school.<br>' + m + 'przed zwykłym czasownikiem</small></div><div>She ' + b('is', POM) + ' ' + A + ' late.<br>' + m + 'po be</small></div><div>She ' + b('can', POM) + ' ' + A + ' help me.<br>' + m + 'po can, will, have, czyli przed głównym czasownikiem</small></div>' + '<div lang="pl"><b>' + c[0] + '</b>: ' + c[1] + (i < 2 ? '. To słowo już przeczy, więc bez don’t i doesn’t.' : '.') + '</div>';
+      }
+      rzad(q('a'), C.map(function (c, j) { return [j, c[0]]; }), i, function (v) { i = v; rys(); }); rys();
+    }
+  });
+})();
+
+(function(){document.querySelectorAll('[data-klocek]').forEach(function(f){var o={};try{o=JSON.parse(f.getAttribute('data-opt')||'{}')}catch(e){}Object.keys(o).forEach(function(k){if(o[k]!==''&&!isNaN(Number(o[k])))o[k]=Number(o[k])});KLOCKI.montuj(f.querySelector('.lk-fig-body'),f.getAttribute('data-klocek'),o)})})();
 /* lekcja.js — wspólne zachowanie lekcji wszystkich przedmiotów: fiszki, test, treści akademickie,
    postęp czytania, podświetlenie spisu, tryb ciemny, montaż grafik przedmiotu (window.BIO / window.LEKCJA_VIZ). Edytuj tylko tutaj. */
 (function(){

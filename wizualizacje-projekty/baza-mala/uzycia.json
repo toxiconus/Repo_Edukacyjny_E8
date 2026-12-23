@@ -352,6 +352,9 @@
   "sym-rowno": "klocek",
   "lek-scena": "klocek",
   "pis-korekta": "klocek",
+  "ang-mnoga": "klocek",
+  "ang-apostrof": "klocek",
+  "ang-czestosc": "klocek",
   "ang-bierna": "klocek",
   "ang-warunki": "klocek",
   "ang-wybor": "klocek",
@@ -1099,6 +1102,15 @@
   "pis-korekta": {
    "POL.04.D12.kontrola_jezyka_i_zapisu": 3
   },
+  "ang-mnoga": {
+   "ANG.01.L008.rzeczownik": 1
+  },
+  "ang-apostrof": {
+   "ANG.01.L008.rzeczownik": 1
+  },
+  "ang-czestosc": {
+   "ANG.01.L011.przyslowek": 1
+  },
   "ang-bierna": {
    "ANG.01.L013.strona_bierna": 1
   },
@@ -1106,8 +1118,10 @@
    "ANG.01.L014.zdania_warunkowe": 1
   },
   "ang-wybor": {
+   "ANG.01.L008.rzeczownik": 2,
    "ANG.01.L009.przedimki": 2,
    "ANG.01.L010.przymiotniki": 2,
+   "ANG.01.L011.przyslowek": 2,
    "ANG.01.L012.zaimki": 3,
    "ANG.01.L013.strona_bierna": 2,
    "ANG.01.L014.zdania_warunkowe": 2,
@@ -1883,6 +1897,9 @@
   "skala-ph",
   "estryfikacja",
   "lek-scena",
+  "ang-mnoga",
+  "ang-apostrof",
+  "ang-czestosc",
   "ang-bierna",
   "ang-warunki",
   "nadmiar-substratu",

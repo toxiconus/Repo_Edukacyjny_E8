@@ -1193,7 +1193,7 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
 /* Angielski, gramatyka E8:
    ang-bierna   zdanie czynne → bierne: czas × rzecz × wykonawca, kolorowe części
    ang-warunki  zdanie warunkowe z dwóch części: typ 0, I (E8) i II (rozszerzenie), zamiana kolejności i przecinek
-   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"|"jest"|"ilosc"|"wzgledne"|"opuscic"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
+   ang-wybor {t="bierna"|"bycbierna"|"warunki"|"gdy"|"przedimki"|"dzwiek"|"czas"|"okres"|"miejsce"|"porownania"|"ile"|"zaimki"|"zwrotne"|"ktos"|"jest"|"ilosc"|"wzgledne"|"opuscic"|"mnoga"|"apostrof"|"jakijak"|"hardly"}  luka, trzy odpowiedzi, wyjaśnienie — silnik do kolejnych lekcji (dopisz zestaw w Q) */
 (function () {
   var OK = '#15803d', ZL = '#b3261e', NIEB = '#1d4ed8', POM = '#b45309', FIO = '#6d28d9', RAMKA = 'padding:10px 12px;border:1px solid var(--border,#cfd6dd);border-radius:10px;background:var(--soft,#f4f7f9);line-height:1.6';
   function kl(w, k) { return '<span style="display:inline-block;margin:3px 4px 3px 0;padding:4px 9px;border-radius:8px;font-weight:700;color:#fff;background:' + k + '">' + w + '</span> '; }
@@ -1304,6 +1304,34 @@ function wyborSymbole(grupy, start, onChange, etykieta) {
       ['The dog that bit me was small.', ['można', 'nie można'], 1, 'Po that od razu stoi czasownik (bit). Bez that nie wiadomo, kto gryzie.'],
       ['The people who we met were friendly.', ['można', 'nie można'], 0, 'Dalej jest we: The people we met were friendly.'],
       ['The teacher who helped me is retired.', ['można', 'nie można'], 1, 'Od razu czasownik (helped): who jest potrzebne.']]},
+    mnoga: {pyt: 'Wybierz poprawną formę.', z: [
+      ['Two ___ are waiting outside.', ['womans', 'women', 'womens'], 1, 'Woman, women. Nieregularne, bez s.'],
+      ['We visited three ___ last summer.', ['cities', 'citys', 'cityes'], 0, 'Spółgłoska + y: -ies.'],
+      ['I brush my ___ twice a day.', ['tooths', 'teeths', 'teeth'], 2, 'Tooth, teeth: zmienia się środek.'],
+      ['The news ___ good!', ['are', 'is', 'were'], 1, 'News ma s na końcu, ale to liczba pojedyncza: is.'],
+      ['Where ___ my trousers?', ['is', 'are', 'was'], 1, 'Trousers to zawsze liczba mnoga, tak jak polskie „spodnie”.'],
+      ['Put the ___ on the table, please.', ['knives', 'knifes', 'knive'], 0, 'Knife, knives: fe zmienia się w -ves.'],
+      ['Can you give me some ___?', ['advices', 'an advice', 'advice'], 2, 'Advice jest niepoliczalne: bez -s i bez an.']]},
+    apostrof: {pyt: 'Gdzie apostrof?', z: [
+      ['This is my ___ bike. (jedna siostra)', ['sisters', 'sister’s', 'sisters’'], 1, 'Jedna właścicielka: ’s.'],
+      ['My ___ house is near the forest. (oboje dziadków)', ['grandparents’', 'grandparent’s', 'grandparents'], 0, 'Dwie osoby, s już jest: sam apostrof na końcu.'],
+      ['The ___ room is upstairs.', ['childrens’', 'childrens', 'children’s'], 2, 'Children nie ma s na końcu, więc ’s.'],
+      ['I’ve got two ___.', ['cat’s', 'cats', 'cats’'], 1, 'To zwykła liczba mnoga. Nic do nikogo nie należy, więc bez apostrofu.'],
+      ['___ dog is very old. (pies Toma i Ani, wspólny)', ['Tom and Ania’s', 'Tom’s and Ania', 'Tom and Anias'], 0, 'Wspólna rzecz: jeden apostrof, po ostatnim imieniu.']]},
+    jakijak: {pyt: 'Jaki czy jak?', z: [
+      ['She sings ___.', ['beautiful', 'beautifully', 'beauty'], 1, 'Jak śpiewa? Pięknie: -ly.'],
+      ['He’s a ___ driver.', ['carefully', 'care', 'careful'], 2, 'Jaki kierowca? Ostrożny: przymiotnik przed rzeczownikiem.'],
+      ['My brother speaks English very ___.', ['well', 'good', 'goodly'], 0, 'Jak mówi? Dobrze: good, well.'],
+      ['This soup smells ___.', ['deliciously', 'delicious', 'deliciousness'], 1, 'Zupa jest pyszna. Po smell, look, taste, sound, feel stoi przymiotnik.'],
+      ['Usain Bolt ran very ___.', ['fastly', 'quick', 'fast'], 2, 'Fast ma jedną formę. Słowa „fastly” nie ma.'],
+      ['Tom answered the question ___.', ['correct', 'correctly', 'correcting'], 1, 'Jak odpowiedział? Poprawnie: -ly.'],
+      ['Ola speaks more ___ than her brother.', ['quietly', 'quiet', 'quieter'], 0, 'Jak mówi? Ciszej. Przysłówek na -ly stopniuje się przez more.']]},
+    hardly: {pyt: 'Hard, hardly, late, lately?', z: [
+      ['She works very ___ to pass the exam.', ['hardly', 'hard', 'harder'], 1, 'Ciężko pracuje: hard.'],
+      ['Speak up! I can ___ hear you.', ['hard', 'lately', 'hardly'], 2, 'Ledwo cię słyszę: hardly.'],
+      ['The bus came twenty minutes ___.', ['late', 'lately', 'later than'], 0, 'Spóźniony: late.'],
+      ['Have you seen any good films ___?', ['late', 'lately', 'hardly'], 1, 'Ostatnio: lately.'],
+      ['He ___ ever eats meat.', ['hard', 'never', 'hardly'], 2, 'Hardly ever: prawie nigdy.']]},
     bycbierna: {pyt: 'Czynna czy bierna?', z: [
       ['The museum ___ at ten every day.', ['opens', 'is opened by', 'was open'], 0, 'Muzeum „otwiera się” o dziesiątej. Zwykłe Present Simple, tak mówimy o godzinach otwarcia.'],
       ['This photo ___ by my grandfather in 1975.', ['took', 'was taken', 'is taken'], 1, 'Zdjęcie samo niczego nie zrobiło. By i rok 1975: was + III forma.'],

@@ -24,7 +24,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`L006-EN-Past-Simple-Continuous.html` 130 KB
 - ⚠`L012-EN-Future-Simple.html` 121 KB
 
-## angielski/html  (33 pl., 4.3 MB)
+## angielski/html  (33 pl., 4.4 MB)
 - (zwinięte; `ls angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
@@ -35,7 +35,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## angielski/lekcje_md  (32 pl., 821 KB)
+## angielski/lekcje_md  (32 pl., 800 KB)
 - (zwinięte; `ls angielski/lekcje_md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -52,23 +52,27 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ULEPSZ_OLI_L004_2026-10-11.md` 55 KB
 - ⚠`ULEPSZ_OLI_L006_2026-10-11.md` 55 KB
 
-## angielski/plany/niewykorzystane  (7 pl., 106 KB)
+## angielski/plany/niewykorzystane  (9 pl., 121 KB)
 - `ANG-L009_przedimki_robocza_v1.md` 18 KB
 - `ANG-L010_przymiotniki_robocza_v1.md` 27 KB
 - `ANG-L012_zaimki_robocza_v1.md` 27 KB
 - `ANG-L013_strona_bierna_robocza_v1.md` 9 KB
 - `ANG-L014_zdania_warunkowe_robocza_v1.md` 10 KB
+- `ANG-L015_wzgledne_robocza_v1.md` 9 KB
 - `ANG-L023_przyimki_robocza_v1.md` 8 KB
+- `ANG-L025_there_is_robocza_v1.md` 7 KB
 - `ANG-L026_materialy_robocze_v1.md` 8 KB
 
-## angielski/slowniki  (10 pl., 5 KB)
+## angielski/slowniki  (12 pl., 6 KB)
 - `ANG-E01_slownik.md` 1 KB
 - `ANG-L009_slownik.md` 0 KB
 - `ANG-L010_slownik.md` 0 KB
 - `ANG-L012_slownik.md` 0 KB
 - `ANG-L013_slownik.md` 0 KB
 - `ANG-L014_slownik.md` 0 KB
+- `ANG-L015_slownik.md` 0 KB
 - `ANG-L023_slownik.md` 0 KB
+- `ANG-L025_slownik.md` 0 KB
 - `ANG-L026_slownik.md` 1 KB
 - `ANG-L028_slownik.md` 0 KB
 - `ANG-L029_slownik.md` 0 KB
@@ -377,7 +381,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## chemia/che-modular/engine/src/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## chemia/che-modular/engine/src/klocki  (109 pl., 1.2 MB)
+## chemia/che-modular/engine/src/klocki  (110 pl., 1.2 MB)
 - (zwinięte; `ls chemia/che-modular/engine/src/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
@@ -791,7 +795,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## eksport/grafiki  (1 pl., 7 KB)
 - `VIZ_START.html` 7 KB
 
-## eksport/paczki_W1  (35 pl., 1.7 MB)
+## eksport/paczki_W1  (36 pl., 1.7 MB)
 - (zwinięte; `ls eksport/paczki_W1`) — duże:
 - ⚠`W1_ANGIELSKI_PRZYMIOTNIKI_ZAIMKI.md` 65 KB
 - ⚠`W1_BIOLOGIA_GENETYKA_OD_NOWA.md` 75 KB
@@ -837,7 +841,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 
 ## narzedzia/testy  (11 pl., 23 KB)
 - `README.md` 0 KB
-- `klocki_ang.py` 4 KB
+- `klocki_ang.py` 5 KB
 - `klocki_pol_d01_d10.py` 3 KB
 - `klocki_pol_d02_d03.py` 3 KB
 - `klocki_pol_d04_d09.py` 2 KB
@@ -848,9 +852,9 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `kurs_odnosniki.py` 1 KB
 - `strony_360.py` 1 KB
 
-## okladki  (8 pl., 230 KB)
-- ⚠`index.html` 113 KB
-- `okladka_angielski.html` 14 KB
+## okladki  (8 pl., 232 KB)
+- ⚠`index.html` 114 KB
+- `okladka_angielski.html` 15 KB
 - `okladka_biologia.html` 24 KB
 - `okladka_chemia.html` 29 KB
 - `okladka_lko.html` 9 KB
@@ -858,7 +862,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `okladka_olimpiada.html` 5 KB
 - `okladka_polski.html` 28 KB
 
-## okladki/angielski/html  (32 pl., 4.2 MB)
+## okladki/angielski/html  (32 pl., 4.3 MB)
 - (zwinięte; `ls okladki/angielski/html`) — duże:
 - ⚠`ANG.01.E01.probny_e8_2026_12.html` 143 KB
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.html` 216 KB
@@ -869,7 +873,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 - ⚠`ANG.01.L006.czasowniki_modalne_i_have_to.html` 188 KB
 - ⚠`ANG.01.L007.tryb_rozkazujacy_stative_phrasal_verbs.html` 164 KB
 
-## okladki/angielski/md  (32 pl., 821 KB)
+## okladki/angielski/md  (32 pl., 800 KB)
 - (zwinięte; `ls okladki/angielski/md`) — duże:
 - ⚠`ANG.01.L001.operatory_i_czasowniki_posilkowe.md` 88 KB
 - ⚠`ANG.01.L003.present_perfect.md` 60 KB
@@ -1281,11 +1285,11 @@ Pominięte: .specstory/, .vscode/, .claude/
 - `PRZEKAZANIE.md` 3 KB
 - ⚠`wzorcownia.html` 59 KB
 
-## wizualizacje-projekty/baza-mala  (5 pl., 195 KB)
+## wizualizacje-projekty/baza-mala  (5 pl., 196 KB)
 - `BRAKI_WIZUALIZACJI.md` 16 KB
-- `KATALOG_KLOCKOW.md` 46 KB
+- `KATALOG_KLOCKOW.md` 47 KB
 - `README.md` 3 KB
-- ⚠`UZYCIA_WIZUALIZACJI.md` 83 KB
+- ⚠`UZYCIA_WIZUALIZACJI.md` 84 KB
 - `uzycia.json` 46 KB
 
 ## wizualizacje-projekty/baza-mala/biblioteki/biologia  (1 pl., 10 KB)
@@ -1393,7 +1397,7 @@ Pominięte: .specstory/, .vscode/, .claude/
 ## wizualizacje-projekty/baza-mala/gfx/wspolne/widoki  (1 pl., 4 KB)
 - `che-test-silnika-v01.js` 4 KB
 
-## wizualizacje-projekty/baza-mala/klocki  (109 pl., 1.2 MB)
+## wizualizacje-projekty/baza-mala/klocki  (110 pl., 1.2 MB)
 - (zwinięte; `ls wizualizacje-projekty/baza-mala/klocki`) — duże:
 - ⚠`wodorotlenki_n02.js` 83 KB
 
